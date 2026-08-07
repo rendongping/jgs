@@ -22,7 +22,7 @@ export default {
     // 注册 Service Worker（PWA 离线支持）
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/jgs/sw.js').catch(err => {
+        navigator.serviceWorker.register('/sw.js').catch(err => {
           console.warn('Service Worker 注册失败', err);
         });
       });

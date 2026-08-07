@@ -1,8 +1,8 @@
-const CACHE_NAME = 'jgs-v2-cache-v1';
+const CACHE_NAME = 'jgs-v2-cache-v2';
 const CORE_ASSETS = [
-  '/jgs/',
-  '/jgs/favicon.svg',
-  '/jgs/manifest.json',
+  '/',
+  '/favicon.svg',
+  '/manifest.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
           return response;
         })
-        .catch(() => caches.match(request).then(res => res || caches.match('/jgs/')))
+        .catch(() => caches.match(request).then(res => res || caches.match('/')))
     );
     return;
   }

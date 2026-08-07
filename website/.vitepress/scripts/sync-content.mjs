@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const rootDir = path.resolve(__dirname, '../../../');
 const websiteDir = path.resolve(__dirname, '../../');
-const siteBaseUrl = 'https://rendongping.github.io/jgs';
+const siteBaseUrl = 'https://jgs.rendongping.com';
 
 const md = new MarkdownIt({ html: true, breaks: false, linkify: false });
 
