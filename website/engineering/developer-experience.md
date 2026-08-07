@@ -581,6 +581,7 @@ vscode:
 npm install
 npm run dev
 ```
+```
 
 确保文档中的命令可以直接复制运行。
 
@@ -803,20 +804,20 @@ spec:
       input:
         url: ./skeleton
         values:
-          name: ${{ parameters.name }}
-          team: ${{ parameters.team }}
+          name: $&#123;&#123; parameters.name &#125;&#125;
+          team: $&#123;&#123; parameters.team &#125;&#125;
 
     - id: publish
       name: Publish to GitHub
       action: publish:github
       input:
-        repoUrl: github.com?repo=${{ parameters.name }}
+        repoUrl: github.com?repo=$&#123;&#123; parameters.name &#125;&#125;
 
     - id: register
       name: Register in Catalog
       action: catalog:register
       input:
-        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        repoContentsUrl: $&#123;&#123; steps.publish.output.repoContentsUrl &#125;&#125;
         catalogInfoPath: /catalog-info.yaml
 ```
 
@@ -1092,17 +1093,17 @@ module.exports = function (plop) {
       const actions = [
         {
           type: 'add',
-          path: 'src/components/{{pascalCase name}}/index.ts',
+          path: 'src/components/&#123;&#123;pascalCase name&#125;&#125;/index.ts',
           templateFile: 'templates/component/index.hbs',
         },
         {
           type: 'add',
-          path: 'src/components/{{pascalCase name}}/{{pascalCase name}}.tsx',
+          path: 'src/components/&#123;&#123;pascalCase name&#125;&#125;/&#123;&#123;pascalCase name&#125;&#125;.tsx',
           templateFile: 'templates/component/component.hbs',
         },
         {
           type: 'add',
-          path: 'src/components/{{pascalCase name}}/{{pascalCase name}}.module.css',
+          path: 'src/components/&#123;&#123;pascalCase name&#125;&#125;/&#123;&#123;pascalCase name&#125;&#125;.module.css',
           templateFile: 'templates/component/styles.hbs',
         },
       ];
@@ -1110,7 +1111,7 @@ module.exports = function (plop) {
       if (data.withTests) {
         actions.push({
           type: 'add',
-          path: 'src/components/{{pascalCase name}}/{{pascalCase name}}.test.tsx',
+          path: 'src/components/&#123;&#123;pascalCase name&#125;&#125;/&#123;&#123;pascalCase name&#125;&#125;.test.tsx',
           templateFile: 'templates/component/test.hbs',
         });
       }
@@ -1118,7 +1119,7 @@ module.exports = function (plop) {
       if (data.withStory) {
         actions.push({
           type: 'add',
-          path: 'src/components/{{pascalCase name}}/{{pascalCase name}}.stories.tsx',
+          path: 'src/components/&#123;&#123;pascalCase name&#125;&#125;/&#123;&#123;pascalCase name&#125;&#125;.stories.tsx',
           templateFile: 'templates/component/story.hbs',
         });
       }
@@ -1132,16 +1133,16 @@ module.exports = function (plop) {
 对应的 Handlebars 模板：
 
 ```handlebars
-{{! templates/component/component.hbs }}
+&#123;&#123;! templates/component/component.hbs &#125;&#125;
 import type { FC } from 'react';
-import styles from './{{pascalCase name}}.module.css';
+import styles from './&#123;&#123;pascalCase name&#125;&#125;.module.css';
 
-export interface {{pascalCase name}}Props {
+export interface &#123;&#123;pascalCase name&#125;&#125;Props {
   /** 子节点 */
   children?: React.ReactNode;
 }
 
-export const {{pascalCase name}}: FC<{{pascalCase name}}Props> = (props) => {
+export const &#123;&#123;pascalCase name&#125;&#125;: FC<&#123;&#123;pascalCase name&#125;&#125;Props> = (props) => {
   const { children } = props;
 
   return (

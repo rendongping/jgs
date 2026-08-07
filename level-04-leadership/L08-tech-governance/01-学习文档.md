@@ -387,6 +387,8 @@ docs/
 1. SWR：功能类似，生态不如 React Query
 2. Apollo Client：适合 GraphQL 场景，不是 REST 场景的最佳选择
 3. 自研方案：成本高，不必要
+```
+
 ### 3.7 ADR 工具生态
 
 | 工具 | 描述 | 适用场景 |

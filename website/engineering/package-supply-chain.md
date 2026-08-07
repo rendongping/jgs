@@ -601,6 +601,7 @@ npm audit --registry=https://registry.npmjs.org
 
 # 7. 生成的 SBOM
 npm sbom
+```
 
 
 ## 4. 供应链安全实战
@@ -616,7 +617,7 @@ npm sbom
 | 1.1 | 提交 lockfile 到版本库 | 确保 git 未忽略 lockfile |
 | 1.2 | 配置 CI 使用 --frozen-lockfile | npm ci --frozen-lockfile |
 | 1.3 | 运行初始审计并修复已知漏洞 | npm audit fix |
-| 1.4 | 检查所有包名是否与公共包冲突 | npm view <package-name> |
+| 1.4 | 检查所有包名是否与公共包冲突 | `npm view <package-name>` |
 | 1.5 | 为 npm 账号启用 2FA | npm profile enable-2fa auth-and-writes |
 | 1.6 | 配置 .npmrc 暴露最小 token | //registry.npmjs.org/:_authToken=${NPM_TOKEN} |
 
@@ -782,7 +783,7 @@ npm sbom
 依赖不再需要时，应当正式废弃并记录：
 
 1. 确认所有代码中不再引用该依赖。
-2. 检查传递依赖是否还依赖它（npm ls <package>）。
+2. 检查传递依赖是否还依赖它（`npm ls <package>`）。
 3. 从 package.json 中移除。
 4. 确保在 CI 和构建环境中也移除了。
 5. 在项目文档中记录移除原因。

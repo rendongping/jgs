@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-07-08T09:09:19.133Z",
+  "generatedAt": "2026-08-06T10:16:21.985Z",
   "totalChunks": 6984,
   "chunks": [
     {
@@ -7357,7 +7357,7 @@
       "id": 1245,
       "title": "GitHub Actions 示例",
       "heading": "",
-      "text": "# GitHub Actions 示例\nname: Accessibility Check\non: [pull_request]\njobs:\n  a11y:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci\n\n      # 静态检查\n      - run: npm run lint:a11y\n\n      # 构建并启动预览\n      - run: npm run build\n      - run: npm run preview &\n\n      # Pa11y CI 扫描\n      - run: npx pa11y-ci --sitemap http://localhost:3000/sitemap.xml\n\n      # 如果使用 Cypress\n      - run: npx cypress run --spec \"cypress/e2e/a11y/**\"\n\n---\n\n",
+      "text": "# GitHub Actions 示例\nname: Accessibility Check\non: [pull_request]\njobs:\n  a11y:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci\n\n      # 静态检查\n      - run: npm run lint:a11y\n\n      # 构建并启动预览\n      - run: npm run build\n      - run: npm run preview &\n\n      # Pa11y CI 扫描\n      - run: npx pa11y-ci --sitemap http://localhost:3000/sitemap.xml\n\n      # 如果使用 Cypress\n      - run: npx cypress run --spec \"cypress/e2e/a11y/**\"\n```\n\n---\n\n",
       "url": "/foundation/a11y"
     },
     {
@@ -21721,7 +21721,7 @@
       "id": 3663,
       "title": "",
       "heading": "快速开始",
-      "text": "## 快速开始\n\n```bash\nnpm install\nnpm run dev\n```\n\n确保文档中的命令可以直接复制运行。\n\n---\n\n",
+      "text": "## 快速开始\n\n```bash\nnpm install\nnpm run dev\n```\n```\n\n确保文档中的命令可以直接复制运行。\n\n---\n\n",
       "url": "/engineering/developer-experience"
     },
     {
@@ -24129,7 +24129,7 @@
       "id": 4069,
       "title": "",
       "heading": "4.1 初级阶段（1-2 周完成）",
-      "text": "### 4.1 初级阶段（1-2 周完成）\n\n**目标：消除最明显的安全隐患**\n\n| 步骤 | 操作 | 命令 / 配置 |\n|------|------|-------------|\n| 1.1 | 提交 lockfile 到版本库 | 确保 git 未忽略 lockfile |\n| 1.2 | 配置 CI 使用 --frozen-lockfile | npm ci --frozen-lockfile |\n| 1.3 | 运行初始审计并修复已知漏洞 | npm audit fix |\n| 1.4 | 检查所有包名是否与公共包冲突 | npm view <package-name> |\n| 1.5 | 为 npm 账号启用 2FA | npm profile enable-2fa auth-and-writes |\n| 1.6 | 配置 .npmrc 暴露最小 token | //registry.npmjs.org/:_authToken=${NPM_TOKEN} |\n\n**CI 安全配置模板：**\n\n\n\n",
+      "text": "### 4.1 初级阶段（1-2 周完成）\n\n**目标：消除最明显的安全隐患**\n\n| 步骤 | 操作 | 命令 / 配置 |\n|------|------|-------------|\n| 1.1 | 提交 lockfile 到版本库 | 确保 git 未忽略 lockfile |\n| 1.2 | 配置 CI 使用 --frozen-lockfile | npm ci --frozen-lockfile |\n| 1.3 | 运行初始审计并修复已知漏洞 | npm audit fix |\n| 1.4 | 检查所有包名是否与公共包冲突 | `npm view <package-name>` |\n| 1.5 | 为 npm 账号启用 2FA | npm profile enable-2fa auth-and-writes |\n| 1.6 | 配置 .npmrc 暴露最小 token | //registry.npmjs.org/:_authToken=${NPM_TOKEN} |\n\n**CI 安全配置模板：**\n\n\n\n",
       "url": "/engineering/package-supply-chain"
     },
     {
@@ -24178,7 +24178,7 @@
       "id": 4076,
       "title": "",
       "heading": "5.2 核心制度条款",
-      "text": "三：漏洞响应 SLA\n\n参见上文 2.2.3 节中的漏洞修复 SLA 表格。除此之外，补充：\n\n- **Critical 漏洞**：由安全负责人组建应急小组，每小时同步进展。\n- **通讯渠道**：内部安全公告 Slack 频道，所有依赖变更需要广播通知。\n- **回滚机制**：如有问题的更新已发布，记录回滚步骤和时间线。\n\n#### 条款四：废弃依赖管理\n\n依赖不再需要时，应当正式废弃并记录：\n\n1. 确认所有代码中不再引用该依赖。\n2. 检查传递依赖是否还依赖它（npm ls <package>）。\n3. 从 package.json 中移除。\n4. 确保在 CI 和构建环境中也移除了。\n5. 在项目文档中记录移除原因。\n6. 更新 SBOM 和依赖清单。",
+      "text": "三：漏洞响应 SLA\n\n参见上文 2.2.3 节中的漏洞修复 SLA 表格。除此之外，补充：\n\n- **Critical 漏洞**：由安全负责人组建应急小组，每小时同步进展。\n- **通讯渠道**：内部安全公告 Slack 频道，所有依赖变更需要广播通知。\n- **回滚机制**：如有问题的更新已发布，记录回滚步骤和时间线。\n\n#### 条款四：废弃依赖管理\n\n依赖不再需要时，应当正式废弃并记录：\n\n1. 确认所有代码中不再引用该依赖。\n2. 检查传递依赖是否还依赖它（`npm ls <package>`）。\n3. 从 package.json 中移除。\n4. 确保在 CI 和构建环境中也移除了。\n5. 在项目文档中记录移除原因。\n6. 更新 SBOM 和依赖清单。",
       "url": "/engineering/package-supply-chain"
     },
     {
@@ -25039,14 +25039,14 @@
       "id": 4209,
       "title": "",
       "heading": "第 43 题（🔴）",
-      "text": "### 第 43 题（🔴）\n\n::: details 查看答案与解析\n**参考方案**：\n\n**SBOM 格式选择**：CycloneDX（推荐，OWASP 支持）或 SPDX\n\n**生成管道设计**：\n\n```\n阶段 1: 构建时生成\n  └─ 使用 @cyclonedx/bom 插件在构建时自动生成 SBOM\n  └─ 命令：npx @cyclonedx/bom --output bom.json\n\n阶段 2: 版本管理\n  └─ SBOM 文件以构建产物形式存储在 CI 制品库\n  └─ 使用语义化版本标记（app-1.2.3-bom.json）\n  └─ 上传到 SBOM 管理平台（如 Dependency-Track）\n\n阶段 3: 差异分析\n  └─ 每次新构建与前一次 SBOM 对比\n  └─ 自动检测新增/移除/升级的依赖\n  └─ 标记所有变更需要在 PR 中说明原因\n\n阶段 4: 漏洞关联\n  └─ 将 SBOM 导入 Dependency-Track\n  └─ 自动匹配 CVE 数据库\n  └─ 生成漏洞影响分析报告\n\n阶段 5: 合规审计\n  └─ 扫描 SBOM 中的 License 合规性\n  └─ 生成合规报告供审计团队使用\n  └─ 导出 SPDX 格式满足法规要求（如美国 EO 14028）\n\nCI/CD 集成示例（GitHub Actions）：\n```yaml\n- name: Generate SBOM\n  run: npx @cyclonedx/bom --output bom-${GITHUB_SHA}.json\n- name: Upload SBOM\n  uses: actions/upload-artifact@v4\n  with:\n    name: sbom-${{ github.sha }}\n    path: bom-",
+      "text": "### 第 43 题（🔴）\n\n::: details 查看答案与解析\n**参考方案**：\n\n**SBOM 格式选择**：CycloneDX（推荐，OWASP 支持）或 SPDX\n\n**生成管道设计**：\n\n```\n阶段 1: 构建时生成\n  └─ 使用 @cyclonedx/bom 插件在构建时自动生成 SBOM\n  └─ 命令：npx @cyclonedx/bom --output bom.json\n\n阶段 2: 版本管理\n  └─ SBOM 文件以构建产物形式存储在 CI 制品库\n  └─ 使用语义化版本标记（app-1.2.3-bom.json）\n  └─ 上传到 SBOM 管理平台（如 Dependency-Track）\n\n阶段 3: 差异分析\n  └─ 每次新构建与前一次 SBOM 对比\n  └─ 自动检测新增/移除/升级的依赖\n  └─ 标记所有变更需要在 PR 中说明原因\n\n阶段 4: 漏洞关联\n  └─ 将 SBOM 导入 Dependency-Track\n  └─ 自动匹配 CVE 数据库\n  └─ 生成漏洞影响分析报告\n\n阶段 5: 合规审计\n  └─ 扫描 SBOM 中的 License 合规性\n  └─ 生成合规报告供审计团队使用\n  └─ 导出 SPDX 格式满足法规要求（如美国 EO 14028）\n```\n\nCI/CD 集成示例（GitHub Actions）：\n```yaml\n- name: Generate SBOM\n  run: npx @cyclonedx/bom --output bom-${GITHUB_SHA}.json\n- name: Upload SBOM\n  uses: actions/upload-artifact@v4\n  with:\n    name: sbom-${{ github.sha }}\n    path: ",
       "url": "/engineering/package-supply-chain-exercises"
     },
     {
       "id": 4210,
       "title": "",
       "heading": "第 43 题（🔴）",
-      "text": "*.json\n```\n\n**关键考量**：SBOM 的时效性和准确性——每次构建都要重新生成，且必须包含所有间接依赖。\n:::",
+      "text": "bom-*.json\n```\n\n**关键考量**：SBOM 的时效性和准确性——每次构建都要重新生成，且必须包含所有间接依赖。\n:::",
       "url": "/engineering/package-supply-chain-exercises"
     },
     {
@@ -30065,21 +30065,21 @@
       "id": 5052,
       "title": "",
       "heading": "3.2 OT（Operational Transformation）算法深入",
-      "text": "### 3.2 OT（Operational Transformation）算法深入\n\nOT 的核心思想：当多个用户同时编辑文档时，服务端将并发的操作进行变换，使得不同顺序应用操作也能得到一致的结果。\n\n**OT 基本原理**\n\n假设用户 A 在位置 3 插入字符 \"x\"，用户 B 在位置 5 删除字符 \"y\"。服务端收到 A 的操作后，B 的操作位置需要根据 A 的插入进行调整：\n\n```\n原始文档: \"hello world\"\n用户 A: insert(3, 'x')  -> \"hexllo world\"\n用户 B: delete(5, 'y')  -> \"hello world\"\n\n如果先应用 A 再应用 B（不对 B 变换）:\n\"hexllo world\" -> delete(5, 'y') 删除的是位置 5 的 'l'，而不是 'y' -> 错误！\n\n正确做法：对 B 的 delete(5, 'y') 进行变换：\nB 的操作在 A 之后应用，由于 A 在位置 3 插入了字符，位置 5 变为位置 6\n变换后 B': delete(6, 'y')  -> \"hexlo world\"\n\n**OT 核心函数**\n\n```\ntransform(op_a, op_b) -> (op_a', op_b')\n```\n\n对两个并发操作进行变换，使得无论以何种顺序应用变换后的操作，结果一致。\n\n**简单 OT 实现示例**\n\n```js\nclass Operation {\n  constructor(type, pos, chars) {\n    this.type = type;    // 'insert' | 'delete' | 'retain'\n    this.pos = pos;\n    this.chars = chars;\n  }\n}\n\nfunction trans",
+      "text": "### 3.2 OT（Operational Transformation）算法深入\n\nOT 的核心思想：当多个用户同时编辑文档时，服务端将并发的操作进行变换，使得不同顺序应用操作也能得到一致的结果。\n\n**OT 基本原理**\n\n假设用户 A 在位置 3 插入字符 \"x\"，用户 B 在位置 5 删除字符 \"y\"。服务端收到 A 的操作后，B 的操作位置需要根据 A 的插入进行调整：\n\n```\n原始文档: \"hello world\"\n用户 A: insert(3, 'x')  -> \"hexllo world\"\n用户 B: delete(5, 'y')  -> \"hello world\"\n\n如果先应用 A 再应用 B（不对 B 变换）:\n\"hexllo world\" -> delete(5, 'y') 删除的是位置 5 的 'l'，而不是 'y' -> 错误！\n\n正确做法：对 B 的 delete(5, 'y') 进行变换：\nB 的操作在 A 之后应用，由于 A 在位置 3 插入了字符，位置 5 变为位置 6\n变换后 B': delete(6, 'y')  -> \"hexlo world\"\n```\n\n**OT 核心函数**\n\n```\ntransform(op_a, op_b) -> (op_a', op_b')\n```\n\n对两个并发操作进行变换，使得无论以何种顺序应用变换后的操作，结果一致。\n\n**简单 OT 实现示例**\n\n```js\nclass Operation {\n  constructor(type, pos, chars) {\n    this.type = type;    // 'insert' | 'delete' | 'retain'\n    this.pos = pos;\n    this.chars = chars;\n  }\n}\n\nfunction t",
       "url": "/architecture/real-time"
     },
     {
       "id": 5053,
       "title": "",
       "heading": "3.2 OT（Operational Transformation）算法深入",
-      "text": "formInsert(op1, op2) {\n  if (op2.type === 'insert' && op2.pos <= op1.pos) {\n    return new Operation('insert', op1.pos + op2.chars.length, op1.chars);\n  }\n  if (op2.type === 'delete' && op2.pos < op1.pos) {\n    return new Operation('insert',\n      op1.pos - Math.min(op1.pos - op2.pos, op2.chars.length), op1.chars);\n  }\n  return op1;\n}\n\nfunction transformDelete(op1, op2) {\n  if (op2.type === 'insert' && op2.pos <= op1.pos) {\n    return new Operation('delete', op1.pos + op2.chars.length, op1.chars);\n  }\n  if (op2.type === 'delete') {\n    if (op2.pos < op1.pos) {\n      const shift = Math.min(op1.pos - op2.pos, op2.chars.length);\n      return new Operation('delete', op1.pos - shift, op1.chars);\n    }\n    if (op2.pos === op1.pos) {\n      return new Operation('delete', op1.pos,\n        op1.chars",
+      "text": "ransformInsert(op1, op2) {\n  if (op2.type === 'insert' && op2.pos <= op1.pos) {\n    return new Operation('insert', op1.pos + op2.chars.length, op1.chars);\n  }\n  if (op2.type === 'delete' && op2.pos < op1.pos) {\n    return new Operation('insert',\n      op1.pos - Math.min(op1.pos - op2.pos, op2.chars.length), op1.chars);\n  }\n  return op1;\n}\n\nfunction transformDelete(op1, op2) {\n  if (op2.type === 'insert' && op2.pos <= op1.pos) {\n    return new Operation('delete', op1.pos + op2.chars.length, op1.chars);\n  }\n  if (op2.type === 'delete') {\n    if (op2.pos < op1.pos) {\n      const shift = Math.min(op1.pos - op2.pos, op2.chars.length);\n      return new Operation('delete', op1.pos - shift, op1.chars);\n    }\n    if (op2.pos === op1.pos) {\n      return new Operation('delete', op1.pos,\n        op1.c",
       "url": "/architecture/real-time"
     },
     {
       "id": 5054,
       "title": "",
       "heading": "3.2 OT（Operational Transformation）算法深入",
-      "text": ".length > op2.chars.length ? op1.chars : '');\n    }\n  }\n  return op1;\n}\n```\n\n**OT 的优缺点**\n- 优点：响应速度快（本地操作无需等待服务端确认），带宽占用小，Google Docs 等产品验证成熟。\n- 缺点：实现极其复杂（需要处理所有边缘情况），对离线支持较弱，需要中心化服务端协调。",
+      "text": "hars.length > op2.chars.length ? op1.chars : '');\n    }\n  }\n  return op1;\n}\n```\n\n**OT 的优缺点**\n- 优点：响应速度快（本地操作无需等待服务端确认），带宽占用小，Google Docs 等产品验证成熟。\n- 缺点：实现极其复杂（需要处理所有边缘情况），对离线支持较弱，需要中心化服务端协调。",
       "url": "/architecture/real-time"
     },
     {
@@ -40040,7 +40040,7 @@
       "id": 6708,
       "title": "",
       "heading": "备选方案",
-      "text": "## 备选方案\n1. SWR：功能类似，生态不如 React Query\n2. Apollo Client：适合 GraphQL 场景，不是 REST 场景的最佳选择\n3. 自研方案：成本高，不必要\n",
+      "text": "## 备选方案\n1. SWR：功能类似，生态不如 React Query\n2. Apollo Client：适合 GraphQL 场景，不是 REST 场景的最佳选择\n3. 自研方案：成本高，不必要\n```\n\n",
       "url": "/leadership/tech-governance"
     },
     {

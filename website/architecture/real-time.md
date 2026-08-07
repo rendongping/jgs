@@ -446,6 +446,7 @@ OT 的核心思想：当多个用户同时编辑文档时，服务端将并发�
 正确做法：对 B 的 delete(5, 'y') 进行变换：
 B 的操作在 A 之后应用，由于 A 在位置 3 插入了字符，位置 5 变为位置 6
 变换后 B': delete(6, 'y')  -> "hexlo world"
+```
 
 **OT 核心函数**
 
@@ -909,8 +910,8 @@ function ChatRoom() {
 ```vue
 <template>
   <div>
-    <div>{{ connected ? '已连接' : '连接中...' }}</div>
-    <div v-for="msg in messages" :key="msg.id">{{ msg.text }}</div>
+    <div>&#123;&#123; connected ? '已连接' : '连接中...' &#125;&#125;</div>
+    <div v-for="msg in messages" :key="msg.id">&#123;&#123; msg.text &#125;&#125;</div>
     <button @click="send('Hello')">发送</button>
   </div>
 </template>

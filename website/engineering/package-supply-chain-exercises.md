@@ -1355,6 +1355,7 @@ dependencies:
   └─ 扫描 SBOM 中的 License 合规性
   └─ 生成合规报告供审计团队使用
   └─ 导出 SPDX 格式满足法规要求（如美国 EO 14028）
+```
 
 CI/CD 集成示例（GitHub Actions）：
 ```yaml
@@ -1363,7 +1364,7 @@ CI/CD 集成示例（GitHub Actions）：
 - name: Upload SBOM
   uses: actions/upload-artifact@v4
   with:
-    name: sbom-${{ github.sha }}
+    name: sbom-$&#123;&#123; github.sha &#125;&#125;
     path: bom-*.json
 ```
 
