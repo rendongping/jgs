@@ -1,12 +1,13 @@
-# 性能优化题
+# 按题型：性能优化题
 
-> 本文件按题型收录 **性能优化题** 相关前端面试题索引。
-> 共收录 **240** 道题（基础 13 / 进阶 115 / 深入 89 / 架构 23）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **PE（性能优化题）** 的题目。
+> 共收录 **237** 道题（基础 13 / 进阶 115 / 深入 86 / 架构 23），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（13 道）{#basic}
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-PE-B-001 什么是强缓存和协商缓存？分别由哪些 HTTP 头控制？](../by-domain/03-browser.md#FB-03-PE-B-001)
 
@@ -22,7 +23,7 @@
 
 - [FB-18-PE-B-039 如何降低前端 AI 功能的首屏加载时间？](../by-domain/18-ai-engineering.md#FB-18-PE-B-039)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-PE-B-001 平台工程团队如何度量和优化 pnpm 依赖安装性能](../by-domain/21-dx.md#FB-21-PE-B-001)
 
@@ -51,13 +52,13 @@
 
 - [FB-49-PE-B-008 WebAssembly 在哪些场景有性能优势？哪些场景不适合？](../by-domain/49-webassembly.md#FB-49-PE-B-008)
 
-### 多媒体（Multimedia）（1 道）
+### 音视频前端（1 道）
 
 - [FB-51-PE-B-006 video 标签的 preload 和 autoplay 属性有什么作用？](../by-domain/51-multimedia.md#FB-51-PE-B-006)
 
 ## 进阶题（115 道）{#advanced}
 
-### Browser（9 道）
+### 浏览器原理（9 道）
 
 - [FB-03-PE-A-001 如何识别并避免布局抖动（Layout Thrashing）？](../by-domain/03-browser.md#FB-03-PE-A-001)
 - [FB-03-PE-A-002 什么是关键渲染路径（CRP）？如何优化首屏加载？](../by-domain/03-browser.md#FB-03-PE-A-002)
@@ -73,7 +74,7 @@
 
 - [FB-04-PE-A-001 前端网络优化有哪些常用手段？](../by-domain/04-network.md#FB-04-PE-A-001)
 
-### HTML/CSS（2 道）
+### HTML / CSS（2 道）
 
 - [FB-06-PE-A-001 CSS 性能优化有哪些常见手段？](../by-domain/06-html-css.md#FB-06-PE-A-001)
 - [FB-06-PE-A-002 CSS 加载与渲染性能有哪些优化手段？](../by-domain/06-html-css.md#FB-06-PE-A-002)
@@ -112,11 +113,11 @@
 - [FB-19-PE-A-016 Node.js 服务有哪些常见的性能优化手段？](../by-domain/19-node-bff.md#FB-19-PE-A-016)
 - [FB-19-PE-A-042 Node.js 服务的日志规范应如何设计？如何接入 ELK/Loki？](../by-domain/19-node-bff.md#FB-19-PE-A-042)
 
-### Git 工作流与变更管理（1 道）
+### Git 工作流（1 道）
 
 - [FB-20-PE-A-001 大型 Git 仓库有哪些性能优化手段？](../by-domain/20-git-workflow.md#FB-20-PE-A-001)
 
-### 开发者体验与工程效能（4 道）
+### 开发者体验（4 道）
 
 - [FB-21-PE-A-011 大型前端项目冷启动慢，如何系统性地分析和优化构建性能？](../by-domain/21-dx.md#FB-21-PE-A-011)
 - [FB-21-PE-A-041 如何优化前端项目的依赖安装速度？](../by-domain/21-dx.md#FB-21-PE-A-041)
@@ -204,7 +205,7 @@
 - [FB-34-PE-A-016 3D 可视化性能优化](../by-domain/34-visualization-graphics.md#FB-34-PE-A-016)
 - [FB-34-PE-A-017 Canvas 离屏渲染优化](../by-domain/34-visualization-graphics.md#FB-34-PE-A-017)
 
-### Serverless/Edge（3 道）
+### Serverless / Edge（3 道）
 
 - [FB-35-PE-A-001 Serverless 冷启动如何优化？](../by-domain/35-serverless-edge.md#FB-35-PE-A-001)
 - [FB-35-PE-A-002 Serverless 成本优化策略](../by-domain/35-serverless-edge.md#FB-35-PE-A-002)
@@ -259,13 +260,13 @@
 - [FB-50-PE-A-017 WebGPU 应用如何调试性能问题？](../by-domain/50-webgpu-graphics.md#FB-50-PE-A-017)
 - [FB-50-PE-A-018 WebGPU 中如何高效管理 Uniform Buffer？](../by-domain/50-webgpu-graphics.md#FB-50-PE-A-018)
 
-### 多媒体（Multimedia）（3 道）
+### 音视频前端（3 道）
 
 - [FB-51-PE-A-010 视频播放卡顿如何排查和优化？](../by-domain/51-multimedia.md#FB-51-PE-A-010)
 - [FB-51-PE-A-011 多媒体前端开发中如何进行性能优化？](../by-domain/51-multimedia.md#FB-51-PE-A-011)
 - [FB-51-PE-A-012 前端如何实现视频预加载策略？](../by-domain/51-multimedia.md#FB-51-PE-A-012)
 
-### 低代码（2 道）
+### 低代码 / 搭建（2 道）
 
 - [FB-52-PE-A-006 低代码平台有哪些常见的性能优化手段？](../by-domain/52-low-code.md#FB-52-PE-A-006)
 - [FB-52-PE-A-007 低代码平台的性能瓶颈通常在哪里？如何优化？](../by-domain/52-low-code.md#FB-52-PE-A-007)
@@ -274,17 +275,13 @@
 
 - [FB-56-PE-A-005 游戏行业前端性能优化的关键维度有哪些？](../by-domain/56-industry.md#FB-56-PE-A-005)
 
-## 深入题（89 道）{#proficient}
+## 深入题（86 道）{#proficient}
 
 ### JavaScript（1 道）
 
 - [FB-01-PE-P-001 V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。](../by-domain/01-javascript.md#FB-01-PE-P-001)
 
-### TypeScript（1 道）
-
-- [FB-02-PE-P-001 如何优化大型 TypeScript 项目的编译性能？](../by-domain/02-typescript.md#FB-02-PE-P-001)
-
-### Browser（4 道）
+### 浏览器原理（4 道）
 
 - [FB-03-PE-P-001 为什么 transform 和 opacity 动画通常比 top/left 动画性能更好？](../by-domain/03-browser.md#FB-03-PE-P-001)
 - [FB-03-PE-P-002 长任务（Long Tasks）如何影响性能？如何检测和拆分？](../by-domain/03-browser.md#FB-03-PE-P-002)
@@ -297,11 +294,11 @@
 - [FB-04-PE-P-002 前端网络性能优化可以从哪些层面入手？](../by-domain/04-network.md#FB-04-PE-P-002)
 - [FB-04-PE-P-003 前端如何测量和优化 TTFB？](../by-domain/04-network.md#FB-04-PE-P-003)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-PE-P-001 什么是关键 CSS（Critical CSS）？如何提取和优化？](../by-domain/06-html-css.md#FB-06-PE-P-001)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-PE-P-001 无障碍性对页面性能有什么影响？如何优化？](../by-domain/07-a11y.md#FB-07-PE-P-001)
 
@@ -317,9 +314,8 @@
 - [FB-13-PE-P-001 前端如何做性能测试？请列举指标和工具。](../by-domain/13-code-quality.md#FB-13-PE-P-001)
 - [FB-13-PE-P-002 如何对前端构建产物进行体积回归测试？](../by-domain/13-code-quality.md#FB-13-PE-P-002)
 
-### React（5 道）
+### React（4 道）
 
-- [FB-15-PE-P-052 React 中如何实现虚拟列表优化长列表？](../by-domain/15-react.md#FB-15-PE-P-052)
 - [FB-15-PE-P-055 如何优化 React 应用的首屏加载性能？](../by-domain/15-react.md#FB-15-PE-P-055)
 - [FB-15-PE-P-056 React 中如何实现虚拟列表优化长列表？](../by-domain/15-react.md#FB-15-PE-P-056)
 - [FB-15-PE-P-057 React 中如何避免 context 导致的性能问题？](../by-domain/15-react.md#FB-15-PE-P-057)
@@ -354,14 +350,13 @@
 - [FB-19-PE-P-056 Node.js 服务如何做性能调优？](../by-domain/19-node-bff.md#FB-19-PE-P-056)
 - [FB-19-PE-P-057 Node.js 高并发优化](../by-domain/19-node-bff.md#FB-19-PE-P-057)
 
-### Git 工作流与变更管理（4 道）
+### Git 工作流（3 道）
 
 - [FB-20-PE-P-018 面对超大型仓库，Git 有哪些优化手段？](../by-domain/20-git-workflow.md#FB-20-PE-P-018)
 - [FB-20-PE-P-050 面对超大型仓库，有哪些 Git clone 加速策略？](../by-domain/20-git-workflow.md#FB-20-PE-P-050)
-- [FB-20-PE-P-055 shallow clone 和 git filter-repo 各适用于什么场景？](../by-domain/20-git-workflow.md#FB-20-PE-P-055)
 - [FB-20-PE-P-056 超大型仓库 clone 加速策略](../by-domain/20-git-workflow.md#FB-20-PE-P-056)
 
-### 开发者体验与工程效能（2 道）
+### 开发者体验（2 道）
 
 - [FB-21-PE-P-051 大型项目构建缓存失效的常见原因有哪些？如何应对？](../by-domain/21-dx.md#FB-21-PE-P-051)
 - [FB-21-PE-P-082 如何系统性地优化前端测试的执行速度和稳定性？](../by-domain/21-dx.md#FB-21-PE-P-082)
@@ -449,12 +444,12 @@
 
 - [FB-50-PE-P-021 如何用 WebGPU 设计一个高性能粒子系统？](../by-domain/50-webgpu-graphics.md#FB-50-PE-P-021)
 
-### 多媒体（Multimedia）（2 道）
+### 音视频前端（2 道）
 
 - [FB-51-PE-P-018 WebRTC 中的延迟、抖动和拥塞控制如何实现？](../by-domain/51-multimedia.md#FB-51-PE-P-018)
 - [FB-51-PE-P-021 图片和视频的前端压缩方案对比？](../by-domain/51-multimedia.md#FB-51-PE-P-021)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-PE-P-006 如何优化低代码平台中大数据量表格的性能？](../by-domain/52-low-code.md#FB-52-PE-P-006)
 
@@ -464,7 +459,7 @@
 
 - [FB-02-PE-R-001 如何优化大型 TypeScript 项目的编译性能？](../by-domain/02-typescript.md#FB-02-PE-R-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-PE-R-001 设计一个首屏渲染 CSS 优化方案。](../by-domain/06-html-css.md#FB-06-PE-R-001)
 
@@ -476,7 +471,7 @@
 
 - [FB-18-PE-R-064 面对亿级 AI 调用，前端如何进行性能与成本治理？](../by-domain/18-ai-engineering.md#FB-18-PE-R-064)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-PE-R-001 大型 TypeScript 仓库中 tsc 类型检查极慢，如何从架构层面系统排查与优化](../by-domain/21-dx.md#FB-21-PE-R-001)
 
@@ -521,4 +516,3 @@
 ### WebGPU / 图形学（1 道）
 
 - [FB-50-PE-R-027 如何对 WebGPU 应用进行 GPU 性能剖析与瓶颈定位？](../by-domain/50-webgpu-graphics.md#FB-50-PE-R-027)
-

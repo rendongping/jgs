@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-31-CO-B-001"></a>
 ### FB-31-CO-B-001：XSS 有哪几种类型？前端分别如何防御？
 
 **题型**：概念题
@@ -72,6 +73,7 @@ XSS（跨站脚本攻击）是攻击者向页面注入可执行脚本，使其�
 
 ---
 
+<a id="FB-31-CO-B-002"></a>
 ### FB-31-CO-B-002：CSRF 的攻击原理是什么？前端如何配合防御？
 
 **题型**：概念题
@@ -131,6 +133,7 @@ CSRF（跨站请求伪造）利用用户已登录的会话，诱导浏览器自�
 
 ---
 
+<a id="FB-31-CO-B-003"></a>
 ### FB-31-CO-B-003：CSP 的作用是什么？如何在前端项目中落地？
 
 **题型**：概念题
@@ -192,6 +195,7 @@ CSP（Content Security Policy）通过 HTTP 响应头告诉浏览器哪些来源
 
 ---
 
+<a id="FB-31-CO-B-004"></a>
 ### FB-31-CO-B-004：HTTPS/TLS 在前端安全中起到什么作用？
 
 **题型**：概念题
@@ -249,6 +253,7 @@ TLS 握手简化流程：
 
 ---
 
+<a id="FB-31-CO-B-005"></a>
 ### FB-31-CO-B-005：前端敏感数据存储有哪些风险？localStorage、sessionStorage、Cookie 该如何选择？
 
 **题型**：概念题
@@ -307,6 +312,7 @@ TLS 握手简化流程：
 
 ---
 
+<a id="FB-31-CO-B-006"></a>
 ### FB-31-CO-B-006：CORS 预检请求的作用是什么？前端如何正确配置？
 
 **题型**：概念题
@@ -363,6 +369,7 @@ CORS（跨域资源共享）是浏览器在非同源请求时实施的安全机�
 
 ---
 
+<a id="FB-31-CO-B-007"></a>
 ### FB-31-CO-B-007：什么是点击劫持？前端有哪些防御手段？
 
 **题型**：概念题
@@ -414,6 +421,7 @@ CORS（跨域资源共享）是浏览器在非同源请求时实施的安全机�
 
 ---
 
+<a id="FB-31-CO-B-008"></a>
 ### FB-31-CO-B-008：为什么输入校验不能替代输出编码？
 
 **题型**：概念题
@@ -471,6 +479,7 @@ CORS（跨域资源共享）是浏览器在非同源请求时实施的安全机�
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-31-CO-A-001"></a>
 ### FB-31-CO-A-001：OAuth 2.0 授权码流程中，前端扮演什么角色？
 
 **题型**：概念题
@@ -529,6 +538,7 @@ OAuth 2.0 授权码模式是授权第三方应用访问用户资源的标准流�
 
 ---
 
+<a id="FB-31-CO-A-002"></a>
 ### FB-31-CO-A-002：JWT 在前端有哪些安全使用方式与常见风险？
 
 **题型**：概念题
@@ -587,6 +597,7 @@ JWT 由 Header.Payload.Signature 组成，Payload 只是 Base64Url 编码，**�
 
 ---
 
+<a id="FB-31-CO-A-003"></a>
 ### FB-31-CO-A-003：第三方脚本（埋点、客服、广告）有哪些安全风险？如何隔离？
 
 **题型**：概念题
@@ -642,6 +653,7 @@ JWT 由 Header.Payload.Signature 组成，Payload 只是 Base64Url 编码，**�
 
 ---
 
+<a id="FB-31-CO-A-004"></a>
 ### FB-31-CO-A-004：前端供应链安全如何保障？
 
 **题型**：概念题
@@ -702,6 +714,7 @@ JWT 由 Header.Payload.Signature 组成，Payload 只是 Base64Url 编码，**�
 
 ---
 
+<a id="FB-31-CO-A-005"></a>
 ### FB-31-CO-A-005：CSP nonce 与 hash 有什么区别？如何选择？
 
 **题型**：概念题
@@ -764,6 +777,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 
 ---
 
+<a id="FB-31-CO-A-006"></a>
 ### FB-31-CO-A-006：会话管理应该注意哪些安全点？
 
 **题型**：概念题
@@ -827,6 +841,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 
 ---
 
+<a id="FB-31-SE-A-001"></a>
 ### FB-31-SE-A-001：前端加密与后端加密有什么区别？前端加密能否替代 HTTPS？
 
 **题型**：安全题
@@ -883,6 +898,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 
 ---
 
+<a id="FB-31-CO-A-007"></a>
 ### FB-31-CO-A-007：安全漏洞修复的标准流程是什么？
 
 **题型**：概念题
@@ -942,6 +958,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 ---
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-31-CO-P-001"></a>
 ### FB-31-CO-P-001：什么是安全左移（Shift Left Security）？前端如何落地？
 
 **题型**：概念题
@@ -1009,6 +1026,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 
 ---
 
+<a id="FB-31-CO-P-002"></a>
 ### FB-31-CO-P-002：前端密钥管理有哪些方案？各自的适用场景是什么？
 
 **题型**：概念题
@@ -1072,6 +1090,7 @@ CSP 默认禁止内联脚本（`unsafe-inline`）。nonce 和 hash 是两种安�
 
 ---
 
+<a id="FB-31-SE-P-001"></a>
 ### FB-31-SE-P-001：前端零信任架构的核心原则是什么？
 
 **题型**：安全题
@@ -1131,6 +1150,7 @@ API 网关/微服务体现：
 
 ---
 
+<a id="FB-31-SE-P-002"></a>
 ### FB-31-SE-P-002：CSP 有哪些常见绕过方式？如何构建深度防御？
 
 **题型**：安全题
@@ -1188,6 +1208,7 @@ CSP 绕过方式：
 
 ---
 
+<a id="FB-31-CD-P-001"></a>
 ### FB-31-CD-P-001：如何设计一个前端安全 SDK？
 
 **题型**：场景设计题
@@ -1260,6 +1281,7 @@ CSP 绕过方式：
 
 ---
 
+<a id="FB-31-CO-P-003"></a>
 ### FB-31-CO-P-003：隐私合规（GDPR/个人信息保护法）对前端有哪些技术要求？
 
 **题型**：概念题
@@ -1328,6 +1350,7 @@ CSP 绕过方式：
 
 ---
 
+<a id="FB-31-SE-P-003"></a>
 ### FB-31-SE-P-003：什么是前端运行时应用自保护（RASP）？
 
 **题型**：安全题
@@ -1396,6 +1419,7 @@ RASP（Runtime Application Self-Protection）是在应用运行时检测并阻�
 
 ## 架构题（50 道）{#architect}
 
+<a id="FB-31-SD-R-001"></a>
 ### FB-31-SD-R-001：如何为大型企业设计前端安全架构？
 
 **题型**：系统设计题
@@ -1464,6 +1488,7 @@ RASP（Runtime Application Self-Protection）是在应用运行时检测并阻�
 
 ---
 
+<a id="FB-31-CP-R-002"></a>
 ### FB-31-CP-R-002：如何构建组织级前端安全能力平台？
 
 **题型**：综合开放题
@@ -1540,6 +1565,7 @@ RASP（Runtime Application Self-Protection）是在应用运行时检测并阻�
 
 ---
 
+<a id="FB-31-CP-R-003"></a>
 ### FB-31-CP-R-003：安全事件应急响应流程应该如何设计？
 
 **题型**：综合开放题
@@ -1606,6 +1632,7 @@ RASP（Runtime Application Self-Protection）是在应用运行时检测并阻�
 
 ---
 
+<a id="FB-31-CP-R-004"></a>
 ### FB-31-CP-R-004：安全架构评审清单与 ADR 应该怎么写？
 
 **题型**：综合开放题
@@ -1667,6 +1694,7 @@ ADR（Architecture Decision Record）写法：
 
 ---
 
+<a id="FB-31-SD-R-002"></a>
 ### FB-31-SD-R-002：微前端场景下如何做好安全隔离？
 
 **题型**：系统设计题
@@ -1733,6 +1761,7 @@ ADR（Architecture Decision Record）写法：
 
 ---
 
+<a id="FB-31-SD-R-003"></a>
 ### FB-31-SD-R-003：前后端安全边界应该如何划分？
 
 **题型**：系统设计题
@@ -1795,6 +1824,7 @@ ADR（Architecture Decision Record）写法：
 
 ---
 
+<a id="FB-31-SS-R-001"></a>
 ### FB-31-SS-R-001：如何推动团队提升安全意识？
 
 **题型**：软技能题
@@ -1859,6 +1889,7 @@ ADR（Architecture Decision Record）写法：
 
 **口头回答版**：
 > 推动安全意识要让安全可感知、可衡量、低门槛。具体做法有真实案例培训、把扫描集成到 CI/IDE、量化指标进 OKR、提供 SDK 和模板、定期攻防演练、领导背书。遇到抵触先解决误报等痛点，用数据说话，不惩罚报告者。
+<a id="FB-31-CO-B-009"></a>
 ### FB-31-CO-B-009：什么是威胁建模？前端为什么需要威胁建模？
 
 **题型**：概念题
@@ -1897,6 +1928,7 @@ ADR（Architecture Decision Record）写法：
 
 ---
 
+<a id="FB-31-CO-B-010"></a>
 ### FB-31-CO-B-010：解释 STRIDE 模型。
 
 **题型**：概念题
@@ -1937,6 +1969,7 @@ STRIDE 是六种威胁类型的缩写：
 
 ---
 
+<a id="FB-31-CO-B-011"></a>
 ### FB-31-CO-B-011：CSP 能解决什么问题？给出一个基本配置示例。
 
 **题型**：概念题
@@ -1975,6 +2008,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-B-001"></a>
 ### FB-31-SE-B-001：什么是供应链安全？前端如何防护？
 
 **题型**：安全题
@@ -2013,6 +2047,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-B-002"></a>
 ### FB-31-SE-B-002：前端如何处理用户身份认证安全？
 
 **题型**：安全题
@@ -2057,6 +2092,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-002"></a>
 ### FB-31-SE-A-002：什么是安全左移？前端如何实践？
 
 **题型**：安全题
@@ -2095,6 +2131,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SD-A-001"></a>
 ### FB-31-SD-A-001：如何设计一个隐私合规的前端应用？
 
 **题型**：系统设计题
@@ -2142,6 +2179,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-008"></a>
 ### FB-31-CO-A-008：第三方脚本有哪些风险？如何治理？
 
 **题型**：概念题
@@ -2187,6 +2225,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 **口头回答版**：
 > 风险：窃取数据、篡改页面、引入漏洞、影响性能。 治理： - CSP 限制脚本来源。 - 使用 SRI 校验。 - iframe/Shadow DOM 隔离。
 
+<a id="FB-31-CO-B-012"></a>
 ### FB-31-CO-B-012：前端常见安全威胁有哪些
 
 **题型**：概念题
@@ -2243,6 +2282,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-009"></a>
 ### FB-31-CO-A-009：XSS 的类型与防护措施
 
 **题型**：概念题
@@ -2299,6 +2339,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-010"></a>
 ### FB-31-CO-A-010：CSRF 的原理与防御
 
 **题型**：概念题
@@ -2354,6 +2395,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-004"></a>
 ### FB-31-SE-P-004：内容安全策略 CSP 如何配置
 
 **题型**：安全题
@@ -2409,6 +2451,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-003"></a>
 ### FB-31-SE-A-003：前端如何安全存储 Token
 
 **题型**：安全题
@@ -2464,6 +2507,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-005"></a>
 ### FB-31-SE-P-005：前端供应链安全治理
 
 **题型**：安全题
@@ -2524,6 +2568,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-R-001"></a>
 ### FB-31-SE-R-001：设计一个企业级前端安全体系
 
 **题型**：安全题
@@ -2584,6 +2629,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-011"></a>
 ### FB-31-CO-A-011：什么是点击劫持及防御
 
 **题型**：概念题
@@ -2639,6 +2685,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-006"></a>
 ### FB-31-SE-P-006：前端如何处理富文本安全
 
 **题型**：安全题
@@ -2698,6 +2745,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-004"></a>
 ### FB-31-SE-A-004：HTTPS 在前端安全中的作用
 
 **题型**：安全题
@@ -2757,6 +2805,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-012"></a>
 ### FB-31-CO-A-012：什么是 Subresource Integrity
 
 **题型**：概念题
@@ -2812,6 +2861,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-007"></a>
 ### FB-31-SE-P-007：前端如何防止敏感信息泄露
 
 **题型**：安全题
@@ -2871,6 +2921,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-005"></a>
 ### FB-31-SE-A-005：前端如何处理文件上传安全
 
 **题型**：安全题
@@ -2930,6 +2981,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-P-004"></a>
 ### FB-31-CO-P-004：CORS 与前端安全的关系
 
 **题型**：概念题
@@ -2985,6 +3037,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-008"></a>
 ### FB-31-SE-P-008：前端如何防御 DOM Clobbering
 
 **题型**：安全题
@@ -3044,6 +3097,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-006"></a>
 ### FB-31-SE-A-006：如何安全使用第三方脚本
 
 **题型**：安全题
@@ -3104,6 +3158,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-013"></a>
 ### FB-31-CO-A-013：什么是开放重定向漏洞
 
 **题型**：概念题
@@ -3159,6 +3214,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-009"></a>
 ### FB-31-SE-P-009：前端如何做权限校验才安全
 
 **题型**：安全题
@@ -3218,6 +3274,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-R-002"></a>
 ### FB-31-SE-R-002：设计前端安全开发生命周期
 
 **题型**：安全题
@@ -3278,6 +3335,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-B-013"></a>
 ### FB-31-CO-B-013：Cookie 的 SameSite 属性
 
 **题型**：概念题
@@ -3333,6 +3391,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-007"></a>
 ### FB-31-SE-A-007：前端如何防止原型链污染
 
 **题型**：安全题
@@ -3392,6 +3451,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-010"></a>
 ### FB-31-SE-P-010：Web Storage 安全使用指南
 
 **题型**：安全题
@@ -3451,6 +3511,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-014"></a>
 ### FB-31-CO-A-014：什么是内容嗅探与 MIME 嗅探防御
 
 **题型**：概念题
@@ -3506,6 +3567,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-008"></a>
 ### FB-31-SE-A-008：前端如何处理 URL 参数安全
 
 **题型**：安全题
@@ -3565,6 +3627,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-P-011"></a>
 ### FB-31-SE-P-011：如何防御 JSONP 相关安全风险
 
 **题型**：安全题
@@ -3624,6 +3687,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-R-001"></a>
 ### FB-31-CO-R-001：前端零信任安全架构实践
 
 **题型**：概念题
@@ -3680,6 +3744,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-009"></a>
 ### FB-31-SE-A-009：前端如何应对供应链投毒事件
 
 **题型**：安全题
@@ -3740,6 +3805,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-P-005"></a>
 ### FB-31-CO-P-005：什么是安全标头及其前端价值
 
 **题型**：概念题
@@ -3796,6 +3862,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-010"></a>
 ### FB-31-SE-A-010：前端日志中的隐私合规
 
 **题型**：安全题
@@ -3855,6 +3922,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-B-014"></a>
 ### FB-31-CO-B-014：HTTPS 与混合内容安全
 
 **题型**：概念题
@@ -3910,6 +3978,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-011"></a>
 ### FB-31-SE-A-011：前端密钥管理
 
 **题型**：安全题
@@ -3969,6 +4038,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-A-015"></a>
 ### FB-31-CO-A-015：XSS 与 CSP 的关系
 
 **题型**：概念题
@@ -4024,6 +4094,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SE-A-012"></a>
 ### FB-31-SE-A-012：CSP report-only 模式的价值
 
 **题型**：安全题
@@ -4083,6 +4154,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-SC-A-001"></a>
 ### FB-31-SC-A-001：前端上传文件安全
 
 **题型**：场景设计题
@@ -4142,6 +4214,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
+<a id="FB-31-CO-P-006"></a>
 ### FB-31-CO-P-006：HSTS 与前端安全
 
 **题型**：概念题

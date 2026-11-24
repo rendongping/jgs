@@ -1,8 +1,9 @@
-# 安全题
+# 按题型：安全题
 
-> 本文件按题型收录 **安全题** 相关前端面试题索引。
-> 共收录 **148** 道题（基础 12 / 进阶 58 / 深入 65 / 架构 13）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **SE（安全题）** 的题目。
+> 共收录 **147** 道题（基础 12 / 进阶 58 / 深入 64 / 架构 13），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（12 道）{#basic}
 
@@ -25,7 +26,7 @@
 
 - [FB-18-SE-B-038 前端展示 AI 生成内容时应注意哪些安全风险？](../by-domain/18-ai-engineering.md#FB-18-SE-B-038)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SE-B-001 Jest 测试运行中的安全风险与敏感信息防护要点](../by-domain/21-dx.md#FB-21-SE-B-001)
 
@@ -44,7 +45,7 @@
 
 ## 进阶题（58 道）{#advanced}
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-SE-A-001 SameSite Cookie 的三种取值对跨站请求有什么影响？](../by-domain/03-browser.md#FB-03-SE-A-001)
 
@@ -95,7 +96,7 @@
 - [FB-18-SE-A-015 前端 AI 应用如何处理敏感数据脱敏与隐私保护？](../by-domain/18-ai-engineering.md#FB-18-SE-A-015)
 - [FB-18-SE-A-046 如何防范前端 AI 应用中的 Prompt 泄露？](../by-domain/18-ai-engineering.md#FB-18-SE-A-046)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SE-A-001 使用 Playwright 进行端到端测试时，如何防范测试脚本中的安全与数据风险](../by-domain/21-dx.md#FB-21-SE-A-001)
 
@@ -134,7 +135,7 @@
 
 - [FB-32-SE-A-001 实时系统中的鉴权与安全](../by-domain/32-real-time.md#FB-32-SE-A-001)
 
-### Serverless/Edge（1 道）
+### Serverless / Edge（1 道）
 
 - [FB-35-SE-A-001 Serverless 安全与权限如何管理？](../by-domain/35-serverless-edge.md#FB-35-SE-A-001)
 
@@ -155,13 +156,13 @@
 - [FB-48-SE-A-005 Electron 应用的代码签名流程是怎样的？](../by-domain/48-electron.md#FB-48-SE-A-005)
 - [FB-48-SE-A-006 Electron 应用如何保护本地敏感数据？](../by-domain/48-electron.md#FB-48-SE-A-006)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-SE-A-008 低代码平台需要考虑哪些安全问题？](../by-domain/52-low-code.md#FB-52-SE-A-008)
 
-## 深入题（65 道）{#proficient}
+## 深入题（64 道）{#proficient}
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-SE-P-001 Content Security Policy（CSP）如何限制 XSS 攻击？有哪些常用指令？](../by-domain/03-browser.md#FB-03-SE-P-001)
 
@@ -192,9 +193,8 @@
 - [FB-05-SE-P-020 npm 恶意包有哪些典型攻击手法与防御？](../by-domain/05-security.md#FB-05-SE-P-020)
 - [FB-05-SE-P-021 如何安全地实现前端端到端加密（E2EE）？](../by-domain/05-security.md#FB-05-SE-P-021)
 
-### CI/CD（2 道）
+### CI/CD（1 道）
 
-- [FB-12-SE-P-021 如何保障 CI/CD 软件供应链安全？](../by-domain/12-ci-cd.md#FB-12-SE-P-021)
 - [FB-12-SE-P-022 CI 中如何实现灰度发布？](../by-domain/12-ci-cd.md#FB-12-SE-P-022)
 
 ### 代码质量与测试（1 道）
@@ -221,14 +221,14 @@
 - [FB-19-SE-P-050 如何保障 Node.js/BFF 服务的安全性？](../by-domain/19-node-bff.md#FB-19-SE-P-050)
 - [FB-19-SE-P-051 Node.js 服务安全加固](../by-domain/19-node-bff.md#FB-19-SE-P-051)
 
-### Git 工作流与变更管理（4 道）
+### Git 工作流（4 道）
 
 - [FB-20-SE-P-021 Git 中如何保障提交安全和防止敏感信息泄露？](../by-domain/20-git-workflow.md#FB-20-SE-P-021)
 - [FB-20-SE-P-051 客户端 Git Hooks 能被绕过，如何保证规范落地？](../by-domain/20-git-workflow.md#FB-20-SE-P-051)
 - [FB-20-SE-P-056 Git 仓库中发生密钥泄露后，完整的应急处理流程是什么？](../by-domain/20-git-workflow.md#FB-20-SE-P-056)
 - [FB-20-SE-P-057 Git 仓库密钥泄露后的完整应急流程](../by-domain/20-git-workflow.md#FB-20-SE-P-057)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SE-P-001 Monorepo 使用 Turborepo 远程缓存时的安全风险与访问控制](../by-domain/21-dx.md#FB-21-SE-P-001)
 
@@ -265,7 +265,7 @@
 
 - [FB-32-SE-P-001 实时协同中的安全与权限如何设计？](../by-domain/32-real-time.md#FB-32-SE-P-001)
 
-### Serverless/Edge（1 道）
+### Serverless / Edge（1 道）
 
 - [FB-35-SE-P-001 Edge 上的认证与授权如何设计？](../by-domain/35-serverless-edge.md#FB-35-SE-P-001)
 
@@ -318,7 +318,6 @@
 
 - [FB-45-SE-R-006 小程序安全架构应考虑哪些方面？](../by-domain/45-mini-program.md#FB-45-SE-R-006)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-SE-R-008 如何设计低代码平台的安全架构？](../by-domain/52-low-code.md#FB-52-SE-R-008)
-

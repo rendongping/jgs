@@ -17,6 +17,7 @@
 
 ## 基础题（16 道）{#basic}
 
+<a id="FB-25-CO-B-001"></a>
 ### FB-25-CO-B-001：MVC、MVVM、MVP、MVI 四种架构模式有什么区别？分别对应哪些前端框架？
 
 **题型**：概念题
@@ -77,6 +78,7 @@
 
 ---
 
+<a id="FB-25-CO-B-002"></a>
 ### FB-25-CO-B-002：什么是 BFF（Backend for Frontend）？它解决了什么问题？
 
 **题型**：概念题
@@ -142,6 +144,7 @@ BFF 是“为前端服务的后端层”，位于前端应用与底层微服务/
 
 ---
 
+<a id="FB-25-EN-B-003"></a>
 ### FB-25-EN-B-003：Monorepo 是什么？与 Multirepo 相比有什么优劣？
 
 **题型**：工程化题
@@ -204,6 +207,7 @@ Monorepo 是把多个相关项目/包放在同一个代码仓库中管理；Mult
 
 ---
 
+<a id="FB-25-CO-B-004"></a>
 ### FB-25-CO-B-004：前端应用拆分有哪些常见策略？
 
 **题型**：概念题
@@ -279,6 +283,7 @@ Monorepo 是把多个相关项目/包放在同一个代码仓库中管理；Mult
 
 ---
 
+<a id="FB-25-CO-B-005"></a>
 ### FB-25-CO-B-005：技术选型的一般流程和关键维度有哪些？
 
 **题型**：概念题
@@ -352,6 +357,7 @@ Monorepo 是把多个相关项目/包放在同一个代码仓库中管理；Mult
 
 ---
 
+<a id="FB-25-CO-B-006"></a>
 ### FB-25-CO-B-006：什么是 ADR（Architecture Decision Record）？为什么要写 ADR？
 
 **题型**：概念题
@@ -430,6 +436,7 @@ ADR 是架构决策记录，用来记录“为什么做这个技术选择”的�
 
 ---
 
+<a id="FB-25-CO-B-007"></a>
 ### FB-25-CO-B-007：可维护性、可扩展性、可测试性在架构中分别指什么？
 
 **题型**：概念题
@@ -495,6 +502,7 @@ ADR 是架构决策记录，用来记录“为什么做这个技术选择”的�
 
 ---
 
+<a id="FB-25-CO-B-008"></a>
 ### FB-25-CO-B-008：什么是事件驱动架构？前端有哪些典型应用场景？
 
 **题型**：概念题
@@ -559,6 +567,7 @@ ADR 是架构决策记录，用来记录“为什么做这个技术选择”的�
 > 事件驱动架构就是组件之间不直接调用，而是通过事件来通信。有人产生事件，有总线或通道负责转发，有人订阅消费事件。前端里常见的有组件通信、埋点上报、WebSocket 实时消息、微前端子应用之间通信、表单联动。好处是解耦、容易扩展；坏处是事件流难追踪、调试麻烦，所以要做好事件命名和范围控制。
 
 ---
+<a id="FB-25-CO-B-009"></a>
 ### FB-25-CO-B-009：分层架构是什么？前端项目常见的分层方式有哪些？
 **题型**：概念题
 **难度**：🟢 基础
@@ -625,6 +634,7 @@ src/
 > 分层架构就是把系统按职责分成几层，每层只干自己的事。前端一般分视图层、业务逻辑层、数据访问层和基础设施层。视图层负责页面，业务层负责规则，数据层负责请求和缓存，基础设施层负责日志、埋点这些通用能力。关键是上层可以调下层，下层不能依赖上层，这样改底层实现不会影响上层业务逻辑。
 
 ---
+<a id="FB-25-CO-B-010"></a>
 ### FB-25-CO-B-010：什么是接口契约？前端如何利用契约进行协作与 Mock？
 **题型**：概念题
 **难度**：🟢 基础
@@ -691,6 +701,7 @@ src/
 > 接口契约就是前后端约定好的接口规范，包括地址、参数、返回结构和错误码。有了契约，前端可以在后端没完成时基于契约做 Mock，还能自动生成 TypeScript 类型。常用的有 OpenAPI、JSON Schema、GraphQL Schema。Mock 可以用 MSW 拦截请求，也可以用 Mock Server。关键是契约要前后端一起定、一起改，变更要通知到消费方。
 
 ---
+<a id="FB-25-CO-B-011"></a>
 ### FB-25-CO-B-011：什么是依赖注入（DI）和控制反转（IoC）？前端有哪些应用？
 **题型**：概念题
 **难度**：🟢 基础
@@ -765,6 +776,7 @@ const service = new UserService(new ConsoleLogger());
 > 控制反转是一种设计思想，就是把创建和管理依赖的权力从组件手里拿出去。依赖注入是其中一种实现，外部把依赖传给组件，组件只管用。前端里 React Context、Angular 的构造函数注入、Vue 的 provide/inject 都是这个思路。这样做的好处是组件之间解耦，测试时也能方便地注入 Mock 实现。
 
 ---
+<a id="FB-25-CO-B-012"></a>
 ### FB-25-CO-B-012：什么是防腐层（Anti-Corruption Layer）？前端为什么需要它？
 **题型**：概念题
 **难度**：🟢 基础
@@ -844,6 +856,7 @@ function toDomain(dto: BackendOrder): Order {
 > 防腐层是领域驱动设计里的一个模式，用来把外部系统的数据模型转成我们自己的领域模型，防止外部变化直接污染业务逻辑。前端里主要隔离后端接口，后端字段名、结构改了，只要改防腐层的转换逻辑，UI 和业务层不用动。它一般放在 API 层和业务层之间。
 
 ---
+<a id="FB-25-CO-B-013"></a>
 ### FB-25-CO-B-013：API 版本管理有哪些常见策略？前端应如何配合？
 **题型**：概念题
 **难度**：🟢 基础
@@ -904,6 +917,7 @@ API 版本管理策略：
 > API 版本管理常见有 URL 路径版本、请求头版本、Query 参数和 Content-Type 协商。URL 版本最直观，Header 版本 URL 干净。前端要在 API 配置里显式声明版本，注意兼容性，配合后端做灰度切换和迁移。版本不要维护太多，升级时要有迁移文档和回归清单。
 
 ---
+<a id="FB-25-CO-B-014"></a>
 ### FB-25-CO-B-014：集中式状态管理与局部状态管理各适用于什么场景？
 **题型**：概念题
 **难度**：🟢 基础
@@ -965,6 +979,7 @@ API 版本管理策略：
 > 集中式状态管理是把共享状态放到全局 Store，适合用户、权限、购物车这种跨组件的数据；局部状态是放在组件内部，适合表单输入、弹窗显隐这种只在局部使用的状态。原则是优先用局部，必要时再提升。全局状态要按业务域拆分，避免 Store 太大，并用选择器减少不必要的渲染。
 
 ---
+<a id="FB-25-EN-B-015"></a>
 ### FB-25-EN-B-015：如何分析前端构建产物并制定优化策略？
 **题型**：工程化题
 **难度**：🟢 基础
@@ -1035,6 +1050,7 @@ API 版本管理策略：
 > 前端构建产物分析主要靠 webpack-bundle-analyzer、rollup-plugin-visualizer 这些工具可视化体积。分析时要找大依赖、重复依赖、没用的代码和代码分割点。优化可以做 Tree Shaking、按需加载、把大库换成小的、提取公共代码、开启压缩。还要在 CI 里设体积阈值，防止回归。
 
 ---
+<a id="FB-25-CO-B-016"></a>
 ### FB-25-CO-B-016：什么是渐进式增强与优雅降级？前端如何实践？
 **题型**：概念题
 **难度**：🟢 基础
@@ -1100,6 +1116,7 @@ API 版本管理策略：
 
 ## 进阶题（17 道）{#advanced}
 
+<a id="FB-25-SC-A-001"></a>
 ### FB-25-SC-A-001：你负责一个大型中后台系统，如何进行模块拆分和分层？
 
 **题型**：场景设计题
@@ -1186,6 +1203,7 @@ src/
 
 ---
 
+<a id="FB-25-SD-A-002"></a>
 ### FB-25-SD-A-002：设计一个支持多终端接入的 BFF 层
 
 **题型**：系统设计题
@@ -1286,6 +1304,7 @@ src/
 
 ---
 
+<a id="FB-25-CO-A-003"></a>
 ### FB-25-CO-A-003：DDD（领域驱动设计）中的核心概念如何映射到前端架构？
 
 **题型**：概念题
@@ -1373,6 +1392,7 @@ export function usePlaceOrder() {
 
 ---
 
+<a id="FB-25-EN-A-004"></a>
 ### FB-25-EN-A-004：Monorepo 中如何设计包依赖关系、版本策略和发布流程？
 
 **题型**：工程化题
@@ -1464,6 +1484,7 @@ PR 合并 → changeset 收集 → Version Packages PR → 发布 → Git Tag �
 
 ---
 
+<a id="FB-25-CP-A-005"></a>
 ### FB-25-CP-A-005：如何评估一个前端架构的可扩展性？
 
 **题型**：综合开放题
@@ -1542,6 +1563,7 @@ interface FieldRendererRegistry {
 
 ---
 
+<a id="FB-25-PE-A-006"></a>
 ### FB-25-PE-A-006：从架构视角看，性能优化应该如何系统化思考？
 
 **题型**：性能优化题
@@ -1624,6 +1646,7 @@ interface FieldRendererRegistry {
 
 ---
 
+<a id="FB-25-SE-A-007"></a>
 ### FB-25-SE-A-007：从架构视角看，前端安全应该如何设计？
 
 **题型**：安全题
@@ -1710,6 +1733,7 @@ interface FieldRendererRegistry {
 
 ---
 
+<a id="FB-25-CO-A-008"></a>
 ### FB-25-CO-A-008：微前端有哪些实现方式？各自的优缺点是什么？
 
 **题型**：概念题
@@ -1780,6 +1804,7 @@ interface FieldRendererRegistry {
 > 微前端实现方式主要有 iframe、qiankun/single-spa、Module Federation、Web Components、路由分发这几种。iframe 隔离最强但体验差；qiankun 是 JS 沙箱加路由分发，比较成熟但样式隔离要注意；Module Federation 适合同技术栈团队，共享依赖最自然；Web Components 是标准方案但生态没那么成熟。选型看需求：强隔离用 iframe，体验好技术栈一致用 Module Federation，多技术栈独立部署用 qiankun。要注意样式隔离、JS 隔离、公共依赖共享和通信协议。
 
 ---
+<a id="FB-25-SC-A-009"></a>
 ### FB-25-SC-A-009：设计一个前端配置中心（Feature Flag）系统
 **题型**：场景设计题
 **难度**：🟡 进阶
@@ -1863,6 +1888,7 @@ interface FieldRendererRegistry {
 > 前端配置中心就是把功能开关和灰度规则统一管理起来。管理后台配置规则，配置服务下发，客户端 SDK 判断开关是否命中。规则可以按用户、百分比、地区、时间等维度。客户端要缓存配置、设置默认值，服务端异常时不能影响业务。还要支持一键回滚和定期清理废弃开关。
 
 ---
+<a id="FB-25-SC-A-010"></a>
 ### FB-25-SC-A-010：设计一个前端埋点与监控 SDK 架构
 **题型**：场景设计题
 **难度**：🟡 进阶
@@ -1940,6 +1966,7 @@ interface FieldRendererRegistry {
 > 前端监控 SDK 一般分为采集层、处理层和上报层。采集层负责行为埋点、性能指标和错误捕获；处理层做采样、聚合和脱敏；上报层负责批量、队列、重试和用 Beacon 发送。SDK 要异步加载，不影响首屏，上报域名最好和业务分开，关键监控实时，普通埋点聚合。
 
 ---
+<a id="FB-25-SC-A-011"></a>
 ### FB-25-SC-A-011：如何设计一个支持多租户的前端应用？
 **题型**：场景设计题
 **难度**：🟡 进阶
@@ -2011,6 +2038,7 @@ interface FieldRendererRegistry {
 > 多租户前端就是同一份代码服务多个客户，每个租户有自己的品牌、菜单、权限和数据。实现上通过子域名或租户 ID 识别，加载对应配置；用 CSS 变量换主题；菜单和路由动态生成；权限里加租户维度；所有请求带租户 ID，服务端做隔离校验。不要用 if-else 写死特例，要走配置化。
 
 ---
+<a id="FB-25-SD-A-012"></a>
 ### FB-25-SD-A-012：设计一个前端实时协同编辑系统的架构
 **题型**：系统设计题
 **难度**：🟡 进阶
@@ -2096,6 +2124,7 @@ interface FieldRendererRegistry {
 > 实时协同编辑要保证多人同时改一份文档最终一致。技术上可以选 OT，适合文本，需要中央服务器转换操作；也可以选 CRDT，适合去中心化和离线场景，本地能自动合并。数据模型里每个操作要有作者、时钟和操作 ID。同步用 WebSocket，断线后补操作或快照，还要做去重。光标、选区要单独同步，权限控制到字段级。
 
 ---
+<a id="FB-25-CO-A-013"></a>
 ### FB-25-CO-A-013：模块化、组件化、服务化之间有什么区别与联系？
 **题型**：概念题
 **难度**：🟡 进阶
@@ -2164,6 +2193,7 @@ interface FieldRendererRegistry {
 > 模块化是按功能拆分代码单元，组件化是 UI 层面的模块化，把界面拆成可复用的组件，服务化是更高层次的拆分，强调独立部署和团队自治。前端里，业务模块是模块化，组件库是组件化，微前端子应用或 BFF 是服务化。一般先做好模块化和组件化，再考虑服务化。
 
 ---
+<a id="FB-25-EN-A-014"></a>
 ### FB-25-EN-A-014：前端如何实现自动化回归与架构守护？
 **题型**：工程化题
 **难度**：🟡 进阶
@@ -2235,6 +2265,7 @@ interface FieldRendererRegistry {
 > 自动化回归就是通过各种测试保证改动不破坏功能，包括单元测试、集成测试、E2E、视觉回归。架构守护是用工具保证代码结构不腐烂，比如 dependency-cruiser 检测循环依赖、Nx 检测模块边界、ESLint 限制跨层引用。这些都要进 CI，失败就阻塞合并，还要定期 review 依赖图。
 
 ---
+<a id="FB-25-CP-A-015"></a>
 ### FB-25-CP-A-015：如何处理遗留系统的渐进式重构？
 **题型**：综合开放题
 **难度**：🟡 进阶
@@ -2308,6 +2339,7 @@ interface FieldRendererRegistry {
 > 处理遗留系统要用渐进式重构，不要一次性重写。先评估现状、建立安全网，比如补 E2E 测试和监控；然后用绞杀者模式，新功能用新架构做，通过适配层和老系统共存，逐步替换。每次只改一小块，保持可回滚。重构要跟业务需求结合，不要纯技术驱动。
 
 ---
+<a id="FB-25-PE-A-016"></a>
 ### FB-25-PE-A-016：从架构角度设计一个首屏加载优化方案
 **题型**：性能优化题
 **难度**：🟡 进阶
@@ -2389,6 +2421,7 @@ interface FieldRendererRegistry {
 > 首屏优化要从网络、构建、服务端和客户端一起搞。网络上用 CDN、压缩、HTTP2；构建上做代码分割、Tree Shaking、按需加载；服务端用 SSR、SSG、流式渲染；客户端内联关键 CSS、图片懒加载、字体优化、骨架屏。还要设性能基线，监控 LCP、FCP 这些指标。
 
 ---
+<a id="FB-25-SE-A-017"></a>
 ### FB-25-SE-A-017：从架构角度看，前端供应链安全应该如何设计？
 **题型**：安全题
 **难度**：🟡 进阶
@@ -2462,6 +2495,7 @@ interface FieldRendererRegistry {
 
 ## 深入题（16 道）{#proficient}
 
+<a id="FB-25-SD-P-001"></a>
 ### FB-25-SD-P-001：设计一个低代码/搭建平台的前端架构
 
 **题型**：系统设计题
@@ -2579,6 +2613,7 @@ interface FieldRendererRegistry {
 
 ---
 
+<a id="FB-25-SC-P-002"></a>
 ### FB-25-SC-P-002：设计一个 SDUI（Server-Driven UI）系统
 
 **题型**：场景设计题
@@ -2690,6 +2725,7 @@ interface FieldRendererRegistry {
 
 ---
 
+<a id="FB-25-CO-P-003"></a>
 ### FB-25-CO-P-003：整洁架构（Clean Architecture）和六边形架构（Hexagonal Architecture）如何在前端落地？
 
 **题型**：概念题
@@ -2794,6 +2830,7 @@ export function useOrder(id: string) {
 
 ---
 
+<a id="FB-25-CP-P-004"></a>
 ### FB-25-CP-P-004：你所在团队要引入一个新的前端框架或工具链，请描述完整的决策过程
 
 **题型**：综合开放题
@@ -2881,6 +2918,7 @@ export function useOrder(id: string) {
 
 ---
 
+<a id="FB-25-SC-P-005"></a>
 ### FB-25-SC-P-005：设计一个插件化的前端应用，支持第三方扩展
 
 **题型**：场景设计题
@@ -2994,6 +3032,7 @@ const plugin = {
 
 ---
 
+<a id="FB-25-CO-P-006"></a>
 ### FB-25-CO-P-006：CQRS 和事件溯源（Event Sourcing）在前端有哪些应用场景？
 
 **题型**：概念题
@@ -3088,6 +3127,7 @@ function addItem(productId: string, qty: number): CartEvent {
 
 ---
 
+<a id="FB-25-EN-P-007"></a>
 ### FB-25-EN-P-007：描述一个前端架构从单体应用到微前端再到模块化架构的演进过程
 
 **题型**：工程化题
@@ -3188,6 +3228,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 演进一般分三步。一开始是单体应用，所有代码放一起，构建慢、发布互相影响。先通过业务模块化、抽公共库、路由懒加载来优化。团队大了之后，为了独立部署上微前端，按团队或业务拆子应用，但运行时会变复杂，公共依赖和通信也麻烦。最后团队成熟、技术栈统一了，可以转向 Monorepo 模块化架构，业务模块作为包被壳应用引用，构建时拆分，性能更好，必要时再保留微前端能力。演进不是线性的，要看组织情况，数据层要稳定，回退策略也要考虑。
 
 ---
+<a id="FB-25-SD-P-008"></a>
 ### FB-25-SD-P-008：设计一个金融级前端安全收银台架构
 **题型**：系统设计题
 **难度**：🔴 深入
@@ -3269,6 +3310,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 金融收银台安全要求很高。输入上要用安全键盘、敏感字段即时加密；防篡改上用 SRI、CSP、运行时校验；风控上要采集设备指纹和行为特征，异常时二次验证；支付渠道要做多路路由和自动切换，超时主动查询；日志要脱敏，符合 PCI-DSS。核心逻辑要下沉到服务端，前端只做展示和触发。
 
 ---
+<a id="FB-25-SC-P-009"></a>
 ### FB-25-SC-P-009：设计一个支持百万级数据的表格前端架构
 **题型**：场景设计题
 **难度**：🔴 深入
@@ -3346,6 +3388,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 百万级表格不能一次渲染 DOM。数据上用服务端分页、游标和索引，避免前端处理全量；渲染上用虚拟滚动只渲染可视区，列多再用虚拟列，极端情况用 Canvas。交互上选中、编辑用行级状态，批量操作记录 ID。还要缓存、Web Worker、性能基线。多数业务其实不需要真的同时看百万行，分页就够了。
 
 ---
+<a id="FB-25-SC-P-010"></a>
 ### FB-25-SC-P-010：设计一个前端国际化架构
 **题型**：场景设计题
 **难度**：🔴 深入
@@ -3432,6 +3475,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 前端国际化不只是翻译文本，还要处理日期、数字、货币、RTL 布局和语言包加载。翻译用 ICU MessageFormat 支持复数和插值，key 结构化命名，和 TMS 平台同步。默认语言打包，其他语言异步加载。布局用 CSS 逻辑属性支持 RTL，图标注意镜像。发布时翻译变更走 CI 校验和灰度。
 
 ---
+<a id="FB-25-SC-P-011"></a>
 ### FB-25-SC-P-011：设计一个前端权限架构（RBAC/ABAC）
 **题型**：场景设计题
 **难度**：🔴 深入
@@ -3515,6 +3559,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 前端权限架构一般采用 RBAC 或 ABAC。登录后拉取权限码或角色，封装一个权限中心提供 hasPermission 这类方法。然后控制菜单、路由、按钮和字段显隐。数据权限主要还是靠服务端过滤，前端只做展示控制。关键操作服务端要二次校验，不能只信前端。
 
 ---
+<a id="FB-25-CO-P-012"></a>
 ### FB-25-CO-P-012：什么是数据一致性？前端如何保证最终一致性？
 **题型**：概念题
 **难度**：🔴 深入
@@ -3591,6 +3636,7 @@ function addItem(productId: string, qty: number): CartEvent {
 > 数据一致性就是多方看到的数据要一致。前端常用乐观更新，先改 UI 再发请求，失败回滚；弱网时把操作放队列里重试，每个操作带唯一 ID 保证幂等；数据带版本号，合并时以新的为准；离线场景用本地数据库或 CRDT 实现无冲突合并。关键操作失败要提示用户。
 
 ---
+<a id="FB-25-CO-P-013"></a>
 ### FB-25-CO-P-013：什么是无服务器/边缘渲染架构？前端如何落地？
 **题型**：概念题
 **难度**：🔴 深入
@@ -3661,6 +3707,7 @@ Serverless 指开发者无需管理服务器，按请求运行代码；边缘渲
 > Serverless 是不用管服务器，按请求跑代码；边缘渲染是把渲染逻辑放到 CDN 边缘节点，离用户更近，TTFB 更低。前端可以把 Next.js、Nuxt 部署到 Vercel 或 Cloudflare Workers 上。落地时要注意把静态部分缓存，动态部分边缘获取，注意运行时长和内存限制，还要有降级方案。
 
 ---
+<a id="FB-25-CP-P-014"></a>
 ### FB-25-CP-P-014：如何做技术债管理与架构演进路线图？
 **题型**：综合开放题
 **难度**：🔴 深入
@@ -3732,6 +3779,7 @@ Serverless 指开发者无需管理服务器，按请求运行代码；边缘渲
 > 技术债管理要先识别和记录，按影响和类型分类，再用复杂度、测试覆盖率、构建时间等指标度量。偿还可以顺手清理、迭代里预留时间、或者用绞杀者模式逐步替换。架构演进路线图要明确当前和目标状态，按季度设里程碑，和业务目标对齐，关键债要写 ADR。
 
 ---
+<a id="FB-25-EN-P-015"></a>
 ### FB-25-EN-P-015：Monorepo 中的构建性能优化与远程缓存架构
 **题型**：工程化题
 **难度**：🔴 深入
@@ -3815,6 +3863,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > Monorepo 构建慢主要是因为任务多、重复计算、依赖阻塞。优化要用 Turborepo 或 Nx 做任务编排，把没有依赖的任务并行跑；再用输入 hash 做本地和远程缓存，CI 和本地共享缓存；大型仓库还可以用分布式任务执行。要精细声明缓存输入，防止无关文件变动导致失效，远程缓存要有权限控制。
 
 ---
+<a id="FB-25-SS-P-016"></a>
 ### FB-25-SS-P-016：如何设计并落地前端技术委员会机制？
 **题型**：软技能题
 **难度**：🔴 深入
@@ -3889,6 +3938,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ## 架构题（71 道）{#architect}
 
+<a id="FB-25-SD-R-001"></a>
 ### FB-25-SD-R-001：设计一个组织级前端架构治理体系
 
 **题型**：系统设计题
@@ -3990,6 +4040,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-CP-R-002"></a>
 ### FB-25-CP-R-002：如何在大型组织中平衡前端技术栈的统一与团队的差异化需求？
 
 **题型**：综合开放题
@@ -4072,6 +4123,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-SC-R-003"></a>
 ### FB-25-SC-R-003：设计一个大型电商活动搭建平台的前端架构
 
 **题型**：场景设计题
@@ -4178,6 +4230,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-CO-R-004"></a>
 ### FB-25-CO-R-004：架构评审应该关注哪些方面？
 
 **题型**：概念题
@@ -4274,6 +4327,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-SS-R-005"></a>
 ### FB-25-SS-R-005：如何推动一个重大技术架构升级在多个业务线落地？
 
 **题型**：软技能题
@@ -4362,6 +4416,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-CP-R-006"></a>
 ### FB-25-CP-R-006：在复杂系统架构设计中，如何做权衡与取舍？
 
 **题型**：综合开放题
@@ -4445,6 +4500,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-SD-R-007"></a>
 ### FB-25-SD-R-007：设计一个跨团队共享的前端能力平台
 
 **题型**：系统设计题
@@ -4543,6 +4599,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-SD-R-008"></a>
 ### FB-25-SD-R-008：设计一个全球化多端统一前端架构
 **题型**：系统设计题
 **难度**：⚫ 架构
@@ -4627,6 +4684,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 全球化多端统一架构要分成业务应用、跨端适配层、共享能力层和区域部署。共享层放组件、Hooks、SDK，用 Monorepo 管理；适配层用编译时或运行时方案抽象平台差异；本地化做 i18n、RTL、货币、合规；区域部署按 CDN 和数据驻留要求分布。不要追求百分百复用，区域差异走配置和扩展点。
 
 ---
+<a id="FB-25-SD-R-009"></a>
 ### FB-25-SD-R-009：设计一个前端智能化研发平台架构
 **题型**：系统设计题
 **难度**：⚫ 架构
@@ -4716,6 +4774,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 前端智能化研发平台分入口层、能力层、编排层、模型层和数据层。能力包括 AI 辅助编码、智能审查、自动化测试和知识问答。通过 RAG 把仓库上下文喂给模型，用 Agent 拆解复杂任务，关键操作人工确认。安全上代码尽量不上传外部，敏感文件脱敏，AI 生成代码必须 review 和测试。
 
 ---
+<a id="FB-25-SD-R-010"></a>
 ### FB-25-SD-R-010：设计一个高可用的大促前端保障体系
 **题型**：系统设计题
 **难度**：⚫ 架构
@@ -4795,6 +4854,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 大促保障要分事前、事中、事后。事前做容量评估、压测、预案演练、静态化；事中实时监控、告警、按值班机制快速响应；事后复盘改进。降级包括功能降级、页面静态兜底、接口返回缓存、异地多活。大促前尽量冻结发布，所有降级开关都要演练过。
 
 ---
+<a id="FB-25-SC-R-011"></a>
 ### FB-25-SC-R-011：设计一个跨团队协作的组件共建与治理体系
 **题型**：场景设计题
 **难度**：⚫ 架构
@@ -4883,6 +4943,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 跨团队组件共建要有低门槛的贡献入口、清晰的评审流程和统一标准。提供脚手架、模板和导师，评审覆盖设计、代码、测试、可访问性。用 Design Token 和 API 规范保持一致。激励上用排行榜、晋升加分、组件大赛。组件委员会定期 review 使用数据和组件质量，允许业务组件先沉淀再升级。
 
 ---
+<a id="FB-25-CP-R-012"></a>
 ### FB-25-CP-R-012：如何在业务快速迭代中保持架构质量？
 **题型**：综合开放题
 **难度**：⚫ 架构
@@ -4960,6 +5021,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 业务快速迭代中保持架构质量，要靠流程内建：用 dependency-cruiser 等工具做架构守护，CI 设质量门禁，复杂需求先做设计评审，新功能用新架构、旧模块用绞杀者模式替换。还要监控线上健康度，定期评估架构，把代码质量纳入绩效。要学会用数据跟业务方沟通，争取重构窗口。
 
 ---
+<a id="FB-25-CP-R-013"></a>
 ### FB-25-CP-R-013：如何评估与引入新兴技术（如 AI 编码、WebAssembly）到生产？
 **题型**：综合开放题
 **难度**：⚫ 架构
@@ -5040,6 +5102,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 引入新兴技术要先明确痛点，调研成熟度和风险，然后选低风险场景做 PoC，设好成功指标和回滚方案，再写 ADR 决策。推广要渐进，先在非核心模块用，建立培训和文档。最后要持续评估价值，不行就计划退出。关键是不要为了新而新，要有赞助人和维护团队。
 
 ---
+<a id="FB-25-SS-R-014"></a>
 ### FB-25-SS-R-014：如何推动组织级前端工程文化变革？
 **题型**：软技能题
 **难度**：⚫ 架构
@@ -5113,6 +5176,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 推动工程文化变革要先明确愿景和可度量目标，找认同的团队试点，降低参与门槛，用培训和工具支持。然后把工程实践纳入绩效和晋升，制度化保障。对阻力要沟通化解，不要强制。领导者要以身作则，持续度量并宣传成果，允许团队渐进 adoption。
 
 ---
+<a id="FB-25-CO-R-015"></a>
 ### FB-25-CO-R-015：架构师如何进行风险建模与失效模式分析？
 **题型**：概念题
 **难度**：⚫ 架构
@@ -5183,6 +5247,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 架构师做风险建模可以用 FMEA、威胁建模、最坏情况分析和混沌工程。先识别系统边界和关键路径，再枚举失效模式，评估影响和优先级，然后制定冗余、降级、熔断、限流这些缓解措施，最后通过压测和混沌工程验证。前端里要特别注意 CDN 故障、接口超时、JS 异常、第三方 SDK 不可用这些场景。
 
 ---
+<a id="FB-25-CO-R-016"></a>
 ### FB-25-CO-R-016：什么是演进式架构？如何设计可演进的系统？
 **题型**：概念题
 **难度**：⚫ 架构
@@ -5253,6 +5318,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 > 演进式架构就是架构要随业务和技术环境持续演进，不是一次设计完美。关键原则是增量变更、可逆性、适应度函数、模块边界清晰、实验文化和可见的技术债。实践中用功能开关、防腐层、Monorepo、CI/CD 和自动化测试来支持演进。要定期评审架构，不要为未来不存在的需求过度设计。
 
 ---
+<a id="FB-25-CO-A-014"></a>
 ### FB-25-CO-A-014：什么是前端架构？它和框架有什么关系？
 
 **题型**：概念题
@@ -5291,6 +5357,7 @@ Monorepo 构建瓶颈主要来自任务重复执行、依赖图复杂、缓存�
 
 ---
 
+<a id="FB-25-CP-A-016"></a>
 ### FB-25-CP-A-016：简述 MVC、MVVM、MVP 的区别，并举例前端中的应用。
 
 **题型**：综合开放题
@@ -5329,6 +5396,7 @@ React 不是严格 MVVM，而是函数式 UI = f(state)。
 
 ---
 
+<a id="FB-25-CO-A-015"></a>
 ### FB-25-CO-A-015：为什么前端需要 BFF？直接调用后端微服务有什么问题？
 
 **题型**：概念题
@@ -5370,6 +5438,7 @@ BFF 的价值：面向前端做接口聚合、数据适配、统一鉴权、缓�
 
 ---
 
+<a id="FB-25-CO-A-016"></a>
 ### FB-25-CO-A-016：什么是 DDD？前端如何借鉴 DDD 思想？
 
 **题型**：概念题
@@ -5415,6 +5484,7 @@ DDD（领域驱动设计）是以业务领域为核心组织软件设计的方�
 
 ---
 
+<a id="FB-25-CO-A-017"></a>
 ### FB-25-CO-A-017：解释单一职责原则（SRP）在前端组件设计中的应用。
 
 **题型**：概念题
@@ -5460,6 +5530,7 @@ DDD（领域驱动设计）是以业务领域为核心组织软件设计的方�
 
 ---
 
+<a id="FB-25-CO-A-018"></a>
 ### FB-25-CO-A-018：什么是依赖倒置原则？举一个前端代码示例。
 
 **题型**：概念题
@@ -5526,6 +5597,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-019"></a>
 ### FB-25-CO-A-019：你如何理解“康威定律”？它对前端架构有什么影响？
 
 **题型**：概念题
@@ -5566,6 +5638,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-020"></a>
 ### FB-25-CO-A-020：分层架构中，UI 层、业务逻辑层、数据访问层各自应该做什么？
 
 **题型**：概念题
@@ -5609,6 +5682,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SS-P-017"></a>
 ### FB-25-SS-P-017：你在项目中如何落地模块化？遇到的最大挑战是什么？
 
 **题型**：软技能题
@@ -5655,6 +5729,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-P-014"></a>
 ### FB-25-CO-P-014：什么是防腐层？为什么前端也需要它？
 
 **题型**：概念题
@@ -5698,6 +5773,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SS-P-018"></a>
 ### FB-25-SS-P-018：如何评估一个项目是否需要引入微前端？
 
 **题型**：软技能题
@@ -5743,6 +5819,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-P-009"></a>
 ### FB-25-SD-P-009：设计一个电商系统的前端状态管理方案，说明如何组织状态。
 
 **题型**：系统设计题
@@ -5792,6 +5869,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SS-P-019"></a>
 ### FB-25-SS-P-019：你如何处理前端项目中的“技术债”？
 
 **题型**：软技能题
@@ -5833,6 +5911,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-P-015"></a>
 ### FB-25-CO-P-015：什么是“开闭原则”？前端中如何实现？
 
 **题型**：概念题
@@ -5876,6 +5955,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-P-010"></a>
 ### FB-25-SD-P-010：如何设计一个可扩展的前端组件库？
 
 **题型**：系统设计题
@@ -5923,6 +6003,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-R-011"></a>
 ### FB-25-SD-R-011：假设你要从零设计一个日活千万级的内容社区前端架构，你会关注哪些关键点？
 
 **题型**：系统设计题
@@ -5970,6 +6051,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-R-017"></a>
 ### FB-25-CO-R-017：你在设计前端架构时，如何平衡“交付速度”和“代码质量”？
 
 **题型**：概念题
@@ -6011,6 +6093,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SS-R-015"></a>
 ### FB-25-SS-R-015：如何在前端团队中推动架构规范的落地？
 
 **题型**：软技能题
@@ -6053,6 +6136,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-R-012"></a>
 ### FB-25-SC-R-012：如果你发现一个项目的架构严重影响了业务发展，但重写成本极高，你会怎么做？
 
 **题型**：场景设计题
@@ -6095,6 +6179,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-EN-R-002"></a>
 ### FB-25-EN-R-002：谈谈你对“前端工程化”的理解，它在前端架构中处于什么位置？
 
 **题型**：工程化题
@@ -6142,6 +6227,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-R-012"></a>
 ### FB-25-SD-R-012：你如何评价一个前端架构设计的好坏？
 
 **题型**：系统设计题
@@ -6216,6 +6302,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-R-014"></a>
 ### FB-25-CP-R-014：什么时候应该选择 Server-Driven UI？它和低代码平台有什么区别？
 
 **难度**：🟡
@@ -6268,6 +6355,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-R-015"></a>
 ### FB-25-CP-R-015：微内核架构和微前端有什么区别？
 
 **难度**：🟡
@@ -6325,6 +6413,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-R-018"></a>
 ### FB-25-CO-R-018：什么是六边形架构？它如何解决前端测试难的问题？
 
 **难度**：🟡
@@ -6376,6 +6465,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-R-016"></a>
 ### FB-25-CP-R-016：面对一个复杂业务系统，你会如何选择前端架构模式？
 
 **难度**：🔴
@@ -6433,6 +6523,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 **口头回答版**：
 > 选型步骤： 1. 理解业务：业务复杂度、变化频率、多端需求、团队规模。 2. 识别约束：性能要求、安全要求、技术栈约束、人员能力。 3. 列出候选：MVC/MVVM、BFF、DDD、微前端、微内核、SDUI、低代码、事件驱动、六边形架构等。 4. 评估打分：从业务契合度、团队能力、可维护性、性能影响、生态成熟度等维度评分。
 
+<a id="FB-25-CO-A-021"></a>
 ### FB-25-CO-A-021：MVC、MVVM、MVP、MVI 的取舍与前端映射
 
 **题型**：概念题
@@ -6488,6 +6579,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-B-017"></a>
 ### FB-25-CO-B-017：什么是 BFF（Backend for Frontend）
 
 **题型**：概念题
@@ -6542,6 +6634,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-P-016"></a>
 ### FB-25-CO-P-016：整洁架构与六边形架构如何在前端落地
 
 **题型**：概念题
@@ -6597,6 +6690,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-A-012"></a>
 ### FB-25-SC-A-012：大型中后台系统如何进行模块拆分
 
 **题型**：场景设计题
@@ -6652,6 +6746,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-R-013"></a>
 ### FB-25-SD-R-013：设计一个支持多终端的 BFF 层
 
 **题型**：系统设计题
@@ -6711,6 +6806,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-022"></a>
 ### FB-25-CO-A-022：什么是防腐层（Anti-Corruption Layer）
 
 **题型**：概念题
@@ -6766,6 +6862,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-P-012"></a>
 ### FB-25-SC-P-012：前端如何应对高并发秒杀活动的流量峰值
 
 **题型**：场景设计题
@@ -6825,6 +6922,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-A-013"></a>
 ### FB-25-SD-A-013：设计一个前端错误边界与降级渲染体系
 
 **题型**：系统设计题
@@ -6885,6 +6983,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-EN-A-015"></a>
 ### FB-25-EN-A-015：如何设计前端项目的 CI/CD 流水线
 
 **题型**：工程化题
@@ -6945,6 +7044,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SS-R-016"></a>
 ### FB-25-SS-R-016：作为前端架构师如何推动架构落地
 
 **题型**：软技能题
@@ -7000,6 +7100,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-P-017"></a>
 ### FB-25-CO-P-017：Bounded Context 如何映射到前端架构
 
 **题型**：概念题
@@ -7055,6 +7156,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-023"></a>
 ### FB-25-CO-A-023：什么是 Circuit Breaker，前端如何配合
 
 **题型**：概念题
@@ -7110,6 +7212,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-A-013"></a>
 ### FB-25-SC-A-013：前端应用灰度发布的技术方案
 
 **题型**：场景设计题
@@ -7169,6 +7272,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-R-017"></a>
 ### FB-25-CP-R-017：如何在组织中推进前端架构升级
 
 **题型**：综合开放题
@@ -7228,6 +7332,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-EN-R-003"></a>
 ### FB-25-EN-R-003：如何设计前端标准化工具链
 
 **题型**：工程化题
@@ -7287,6 +7392,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-024"></a>
 ### FB-25-CO-A-024：前端架构中的 Idempotency 是什么意思
 
 **题型**：概念题
@@ -7342,6 +7448,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-P-013"></a>
 ### FB-25-SC-P-013：微服务架构下前端的数据一致性策略
 
 **题型**：场景设计题
@@ -7400,6 +7507,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-025"></a>
 ### FB-25-CO-A-025：什么是 Service Mesh，前端需要关注吗
 
 **题型**：概念题
@@ -7454,6 +7562,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-R-014"></a>
 ### FB-25-SD-R-014：设计一个前端组件库/设计系统架构
 
 **题型**：系统设计题
@@ -7513,6 +7622,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-R-018"></a>
 ### FB-25-CP-R-018：前端架构如何应对业务高速变化和不确定性
 
 **题型**：综合开放题
@@ -7572,6 +7682,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-EN-P-016"></a>
 ### FB-25-EN-P-016：前端如何实现可重复可审计的构建与发布
 
 **题型**：工程化题
@@ -7631,6 +7742,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-P-014"></a>
 ### FB-25-SC-P-014：设计一个支持离线使用的复杂表单系统
 
 **题型**：场景设计题
@@ -7690,6 +7802,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-P-018"></a>
 ### FB-25-CO-P-018：API Composition 与 GraphQL BFF 的取舍
 
 **题型**：概念题
@@ -7745,6 +7858,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-R-015"></a>
 ### FB-25-SD-R-015：设计一个前端性能监控与预警平台
 
 **题型**：系统设计题
@@ -7804,6 +7918,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-A-026"></a>
 ### FB-25-CO-A-026：什么是金丝雀发布，前端如何实现
 
 **题型**：概念题
@@ -7859,6 +7974,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SC-A-014"></a>
 ### FB-25-SC-A-014：如何设计一个可扩展的权限前端架构
 
 **题型**：场景设计题
@@ -7918,6 +8034,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CP-P-015"></a>
 ### FB-25-CP-P-015：前端架构中的延迟决策原则如何实践
 
 **题型**：综合开放题
@@ -7977,6 +8094,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-EN-A-016"></a>
 ### FB-25-EN-A-016：前端如何管理软件包的依赖升级与兼容性
 
 **题型**：工程化题
@@ -8036,6 +8154,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-SD-A-014"></a>
 ### FB-25-SD-A-014：设计一个前端日志与审计系统
 
 **题型**：系统设计题
@@ -8096,6 +8215,7 @@ const prodOrderService = new OrderService(new SentryLogger());
 
 ---
 
+<a id="FB-25-CO-R-019"></a>
 ### FB-25-CO-R-019：什么是反脆弱前端架构
 
 **题型**：概念题

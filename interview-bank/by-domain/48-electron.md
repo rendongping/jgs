@@ -1,6 +1,6 @@
 # Electron 面试题
 
-> 本题库共收录 **55** 道面试题（基础 11 / 进阶 23 / 深入 11 / 架构 10）。
+> 本题库共收录 **54** 道面试题（基础 11 / 进阶 22 / 深入 11 / 架构 10）。
 > 本文件收录 Electron 相关面试题，目标题量 30 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题、系统设计题、工程化题、性能优化题、安全题、综合开放题、软技能题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-48-CO-B-001"></a>
 ### FB-48-CO-B-001：Electron 主进程与渲染进程有什么区别？
 
 **题型**：概念题
@@ -100,6 +101,7 @@
 
 ---
 
+<a id="FB-48-CO-B-002"></a>
 ### FB-48-CO-B-002：Electron 应用的启动流程是怎样的？
 
 **题型**：概念题
@@ -187,6 +189,7 @@
 
 ---
 
+<a id="FB-48-CO-B-003"></a>
 ### FB-48-CO-B-003：BrowserWindow 有哪些常用配置项？
 
 **题型**：概念题
@@ -282,6 +285,7 @@
 
 ---
 
+<a id="FB-48-CO-B-004"></a>
 ### FB-48-CO-B-004：preload 脚本是什么？为什么要使用它？
 
 **题型**：概念题
@@ -355,6 +359,7 @@
 
 ---
 
+<a id="FB-48-CO-B-005"></a>
 ### FB-48-CO-B-005：contextIsolation 和 nodeIntegration 各有什么作用？
 
 **题型**：概念题
@@ -429,6 +434,7 @@
 
 ---
 
+<a id="FB-48-CD-B-006"></a>
 ### FB-48-CD-B-006：请手写一个渲染进程调用主进程的完整 IPC 示例
 
 **题型**：手写代码题
@@ -527,6 +533,7 @@
 
 ---
 
+<a id="FB-48-CO-B-007"></a>
 ### FB-48-CO-B-007：Electron 中如何调试主进程和渲染进程？
 
 **题型**：概念题
@@ -605,6 +612,7 @@
 
 ---
 
+<a id="FB-48-CO-B-008"></a>
 ### FB-48-CO-B-008：Menu、Tray 和 Notification 的基本用法是什么？
 
 **题型**：概念题
@@ -698,6 +706,7 @@
 ---
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-48-CO-A-001"></a>
 ### FB-48-CO-A-001：Electron IPC 有哪些通信方式？如何选择？
 
 **题型**：概念题
@@ -783,6 +792,7 @@
 
 ---
 
+<a id="FB-48-CD-A-002"></a>
 ### FB-48-CD-A-002：如何在 preload 中通过 contextBridge 安全地暴露 API？
 
 **题型**：手写代码题
@@ -892,6 +902,7 @@
 
 ---
 
+<a id="FB-48-SE-A-003"></a>
 ### FB-48-SE-A-003：Electron 应用应该遵循哪些安全最佳实践？
 
 **题型**：安全题
@@ -977,6 +988,7 @@
 
 ---
 
+<a id="FB-48-SC-A-004"></a>
 ### FB-48-SC-A-004：如何实现 Electron 多窗口管理与状态同步？
 
 **题型**：场景设计题
@@ -1071,6 +1083,7 @@
 
 ---
 
+<a id="FB-48-PE-A-005"></a>
 ### FB-48-PE-A-005：Electron 应用有哪些性能优化手段？
 
 **题型**：性能优化题
@@ -1152,6 +1165,7 @@
 
 ---
 
+<a id="FB-48-CO-A-006"></a>
 ### FB-48-CO-A-006：Electron 自动更新是如何工作的？
 
 **题型**：概念题
@@ -1243,6 +1257,7 @@
 
 ---
 
+<a id="FB-48-EN-A-007"></a>
 ### FB-48-EN-A-007：Electron 打包与代码签名的流程是什么？
 
 **题型**：工程化题
@@ -1337,6 +1352,7 @@
 
 ---
 
+<a id="FB-48-EN-A-008"></a>
 ### FB-48-EN-A-008：Electron 应用如何制定测试策略？
 
 **题型**：工程化题
@@ -1413,6 +1429,7 @@
 ---
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-48-FS-P-001"></a>
 ### FB-48-FS-P-001：Electron 的进程模型与 Chromium 有什么关系？
 
 **题型**：框架原理题
@@ -1481,6 +1498,7 @@
 
 ---
 
+<a id="FB-48-SE-P-002"></a>
 ### FB-48-SE-P-002：preload 与 contextIsolation 的底层安全模型是怎样的？
 
 **题型**：安全题
@@ -1560,6 +1578,7 @@
 
 ---
 
+<a id="FB-48-PE-P-003"></a>
 ### FB-48-PE-P-003：Electron 如何进行内存管理与泄漏排查？
 
 **题型**：性能优化题
@@ -1644,6 +1663,7 @@
 
 ---
 
+<a id="FB-48-CD-P-004"></a>
 ### FB-48-CD-P-004：请手写一个带超时控制和类型安全的 IPC 调用封装
 
 **题型**：手写代码题
@@ -1780,6 +1800,7 @@
 
 ---
 
+<a id="FB-48-CO-P-005"></a>
 ### FB-48-CO-P-005：Electron 如何集成原生模块（Native Addon）？
 
 **题型**：概念题
@@ -1854,6 +1875,7 @@
 
 ---
 
+<a id="FB-48-CP-P-006"></a>
 ### FB-48-CP-P-006：如何设计 Electron 的崩溃报告与错误监控方案？
 
 **题型**：综合开放题
@@ -1935,6 +1957,7 @@
 
 ---
 
+<a id="FB-48-SC-P-007"></a>
 ### FB-48-SC-P-007：Electron 跨平台兼容性如何处理？
 
 **题型**：场景设计题
@@ -2014,8 +2037,9 @@
 > 跨平台我会封装一个 platform 适配层，用 process.platform 判断。路径统一用 path.join 和 app.getPath；外部链接用 shell.openExternal。窗口行为 macOS 关闭最后一个窗口不退出，Windows/Linux 退出。通知、托盘图标尺寸和权限各平台也不一样，要分别测。CI 里用矩阵构建三个平台安装包，不要在一台机器上交叉打包。
 
 ---
-## 架构题（32 道）{#architect}
+## 架构题（31 道）{#architect}
 
+<a id="FB-48-SD-R-001"></a>
 ### FB-48-SD-R-001：如何设计一个大型 Electron 桌面应用的整体架构？
 
 **题型**：系统设计题
@@ -2104,6 +2128,7 @@
 
 ---
 
+<a id="FB-48-SD-R-002"></a>
 ### FB-48-SD-R-002：如何设计一个安全的 Electron 应用架构？
 
 **题型**：系统设计题
@@ -2194,6 +2219,7 @@
 
 ---
 
+<a id="FB-48-SD-R-003"></a>
 ### FB-48-SD-R-003：如何设计 Electron 的自动更新与灰度分发策略？
 
 **题型**：系统设计题
@@ -2276,6 +2302,7 @@
 
 ---
 
+<a id="FB-48-CP-R-004"></a>
 ### FB-48-CP-R-004：electron-builder 与 electron-forge 如何选型？
 
 **题型**：综合开放题
@@ -2345,6 +2372,7 @@
 
 ---
 
+<a id="FB-48-SC-R-005"></a>
 ### FB-48-SC-R-005：如何设计多窗口/多标签 Electron 应用的状态共享方案？
 
 **题型**：场景设计题
@@ -2436,6 +2464,7 @@
 
 ---
 
+<a id="FB-48-EN-R-006"></a>
 ### FB-48-EN-R-006：如何设计 Electron 的 CI/CD、签名、公证与自动发布流水线？
 
 **题型**：工程化题
@@ -2512,6 +2541,7 @@
 
 ---
 
+<a id="FB-48-SS-R-007"></a>
 ### FB-48-SS-R-007：作为技术负责人，你如何推动 Electron 项目落地与团队治理？
 
 **题型**：软技能题
@@ -2589,6 +2619,7 @@
 > 推动 Electron 项目落地要从人、规范、安全、性能、协作五方面抓。团队上要培训 Electron 特性和安全要点，指定 Owner。规范上强制 contextIsolation true、nodeIntegration false，IPC 频道必须注册。安全上建立 checklist，做依赖扫描和渗透测试。性能上定义启动时间、包体积、内存的 SLO，CI 自动采集。还要和产品、运维、安全团队对齐签名、更新、崩溃上报这些职责。
 
 
+<a id="FB-48-CO-A-007"></a>
 ### FB-48-CO-A-007：Electron 是什么？它的基本架构是怎样的？
 
 **题型**：概念题
@@ -2645,15 +2676,18 @@ app.whenReady().then(() => {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 Electron 说成"给网页套个壳的浏览器"，忽略主进程的 Node.js 运行时与系统 API 能力，答不出 Chromium + Node.js 双层架构。
+- 认为渲染进程默认就能 `require('fs')`，不了解 `contextIsolation` / `nodeIntegration` 的默认隔离策略。
+- 说不清 preload 脚本的角色，把 IPC 描述成"渲染进程直接 import 主进程模块"。
+
 
 **口头回答版**：
 > Electron 是用 Web 技术构建桌面应用的框架。有主进程管理应用和窗口，渲染进程负责页面，预加载脚本桥接两者，通过 IPC 通信。底层是 Chromium 加 Node.js。
 
 ---
 
+<a id="FB-48-CO-A-008"></a>
 ### FB-48-CO-A-008：Electron 主进程和渲染进程有什么区别？
 
 **题型**：概念题
@@ -2696,15 +2730,19 @@ app.whenReady().then(() => {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为一个应用只有一个渲染进程，不知道每个 `BrowserWindow` 对应独立渲染进程。
+- 混淆进程与线程，把渲染进程说成"主进程开的子线程"。
+- 认为单个渲染进程崩溃会导致整个应用退出（实际是主进程崩溃才退出，渲染进程崩溃只影响对应窗口）。
+- 认为两个进程可以直接共享 JS 对象，不了解跨进程数据必须经过 IPC 序列化传输。
+
 
 **口头回答版**：
 > 主进程一个应用一个，跑 Node.js，管生命周期和系统 API；渲染进程每个窗口一个，跑 Chromium，负责 UI。两者通过 IPC 通信，渲染进程默认不直接访问 Node.js。
 
 ---
 
+<a id="FB-48-CO-A-009"></a>
 ### FB-48-CO-A-009：Electron 的预加载脚本（Preload Script）有什么作用？
 
 **题型**：概念题
@@ -2758,79 +2796,18 @@ const path = await window.electronAPI.openFile();
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为 preload 运行在主进程里（实际运行在渲染进程的独立上下文中，只是能访问部分 Node/Electron API）。
+- 把 `ipcRenderer` 整个对象挂到 `window` 上暴露给页面，绕过最小权限原则，页面可调用任意频道。
+- 认为关掉 `contextIsolation` 也无妨，不了解页面脚本会污染 preload 的全局对象和原型链。
+
 
 **口头回答版**：
 > 预加载脚本在页面加载前执行，桥接主进程和渲染进程，用 contextBridge 暴露有限 API。它让渲染进程在安全隔离环境中运行，是 Electron 安全模型的核心。
 
 ---
 
-### FB-48-CO-A-010：Electron 中主进程和渲染进程如何通信？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级
-**面试知识域**：Electron
-**标签**：Electron、IPC、通信、主进程、渲染进程
-**出现频率**：高频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-请说明 Electron 中主进程与渲染进程之间通信的方式。
-
-**参考答案**：
-Electron IPC 通信方式：
-
-1. **渲染 → 主（请求-响应）**
-   - 渲染：`ipcRenderer.invoke('channel', args)`
-   - 主进程：`ipcMain.handle('channel', (event, args) => result)`
-   - 推荐方式，支持 Promise。
-
-2. **渲染 → 主（单向）**
-   - 渲染：`ipcRenderer.send('channel', args)`
-   - 主进程：`ipcMain.on('channel', (event, args) => { ... })`
-
-3. **主 → 渲染（单向）**
-   - 主进程：`win.webContents.send('channel', args)`
-   - 渲染：`ipcRenderer.on('channel', (event, args) => { ... })`
-
-4. **渲染 → 渲染**
-   - 通过主进程转发。
-   - 渲染 A 发给主进程，主进程再发给渲染 B。
-
-示例：
-```js
-// 渲染进程
-const result = await window.electronAPI.invoke('get-data');
-
-// 主进程
-ipcMain.handle('get-data', async () => {
-  return await fetchDataFromDB();
-});
-```
-
-安全注意：
-- 不要在主进程中执行渲染进程传入的任意代码。
-- 对 IPC 参数做校验。
-- 避免暴露过多能力。
-
-**评分维度**：
-- 能准确理解问题并给出结构化回答（40%）
-- 能结合实际案例或数据说明（30%）
-- 能体现业务思维与技术落地的结合（30%）
-
-**常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
-
-**口头回答版**：
-> Electron IPC 有渲染 invoke 主进程 handle 的请求响应，send/on 单向通信，主进程通过 webContents.send 发消息给渲染。渲染间通信经主进程转发。要注意参数校验，不执行任意代码。
-
----
-
+<a id="FB-48-CO-A-011"></a>
 ### FB-48-CO-A-011：Electron 的 BrowserWindow 有哪些常用配置？
 
 **题型**：概念题
@@ -2888,15 +2865,18 @@ const win = new BrowserWindow({
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 `webPreferences` 里的配置（`preload`、`contextIsolation`、`sandbox`）错写成窗口顶层配置项。
+- 不知道 `show: false` + `ready-to-show` 的配合，直接 `show: true` 导致启动白屏闪烁。
+- 图省事开 `nodeIntegration: true`，被追问安全后果时说不出 XSS 演变为 RCE 的链路。
+
 
 **口头回答版**：
 > BrowserWindow 常用配置有尺寸、位置、show、frame、transparent、resizable、webPreferences 等。建议 show:false 等 ready-to-show 再显示，contextIsolation 开，nodeIntegration 关，用 preload 暴露 API。
 
 ---
 
+<a id="FB-48-CO-B-009"></a>
 ### FB-48-CO-B-009：Electron 应用如何做自动更新？
 
 **题型**：概念题
@@ -2955,15 +2935,18 @@ Electron 自动更新方案：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为内置 `autoUpdater` 在所有平台开箱即用，忽略 macOS 必须签名公证才能替换应用、Linux 基本不支持 autoUpdater。
+- 说不清 `latest.yml` 更新清单的角色，以为客户端靠比对安装包文件名判断新版本。
+- 更新服务器走 HTTP 或客户端不校验更新包签名，存在中间人替换安装包的风险。
+
 
 **口头回答版**：
 > Electron 自动更新常用 electron-updater，支持多平台，流程是检查、下载、提示重启。需要更新服务器、签名，可灰度发布。
 
 ---
 
+<a id="FB-48-CO-B-010"></a>
 ### FB-48-CO-B-010：Electron 如何打包和分发应用？
 
 **题型**：概念题
@@ -3024,15 +3007,18 @@ Electron 打包分发方式：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- `files` 配置不设白名单，把 `node_modules` 连同 devDependencies 整个打进安装包，包体积成倍膨胀。
+- 认为 macOS 只签名不公证也能正常分发（未公证的 dmg 会被 Gatekeeper 拦截，用户无法打开）。
+- 在一台机器上交叉打包所有平台，原生模块按错误的 ABI/架构编译，目标机器上启动即报 `NODE_MODULE_VERSION` 不匹配。
+
 
 **口头回答版**：
 > Electron 打包常用 electron-builder 或 electron-forge，支持多平台格式。要配置签名公证，通过官网、GitHub Releases、应用商店分发。
 
 ---
 
+<a id="FB-48-CO-B-011"></a>
 ### FB-48-CO-B-011：Electron 应用如何调用系统原生能力？
 
 **题型**：概念题
@@ -3096,15 +3082,18 @@ Electron 调用原生能力：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 不知道 `dialog`、`Tray`、`Notification` 是主进程专属模块，把调用代码写进页面脚本，靠开 `nodeIntegration` 硬撑。
+- 让用户输入的 URL 直接进 `shell.openExternal`，不校验协议白名单，`file://`、`javascript:` 等危险协议可被利用。
+- 渲染进程需要触发原生能力时，不知道如何通过 preload + `ipcRenderer.invoke` 走受控通道。
+
 
 **口头回答版**：
 > Electron 用 dialog、Notification、shell、clipboard、Tray 等模块调用原生能力，配合 Node.js 的 fs、os。系统能力在主进程调用，通过 IPC 安全暴露给渲染进程。
 
 ---
 
+<a id="FB-48-EN-A-009"></a>
 ### FB-48-EN-A-009：Electron 应用的安全最佳实践有哪些？
 
 **题型**：工程化题
@@ -3160,15 +3149,19 @@ Electron 安全最佳实践：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只会背配置清单说不出原因，比如不知道 `contextIsolation` 防的是页面脚本污染 preload 上下文。
+- CSP 里放行 `unsafe-inline` / `unsafe-eval`，策略形同虚设。
+- 主进程 handler 不校验 IPC 入参，把渲染进程传来的路径直接拼进 `fs.readFile`，造成任意文件读取。
+- 忽略 `will-navigate` / `new-window` 拦截，页面可被跳转到钓鱼站点或弹出不受控窗口。
+
 
 **口头回答版**：
 > Electron 安全要开 contextIsolation、关 nodeIntegration、用 preload 暴露有限 API、启用 CSP、不信任远程内容、校验 IPC 输入、禁用不安全内容、保持版本更新、代码签名、安全审计。
 
 ---
 
+<a id="FB-48-EN-A-010"></a>
 ### FB-48-EN-A-010：Electron 应用如何做崩溃收集和日志记录？
 
 **题型**：工程化题
@@ -3231,15 +3224,18 @@ crashReporter.start({
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只在渲染进程挂 `window.onerror`，主进程的 `uncaughtException` 和原生层崩溃（minidump）完全没有覆盖。
+- 崩溃 dump 上传了但没保留对应版本的 symbol 文件，堆栈无法符号化，定位不到代码行。
+- 日志原样记录 token、用户文件路径等敏感信息，且不做日志轮转，本地文件无限增长。
+
 
 **口头回答版**：
 > Electron 崩溃收集用 crashReporter 或 Sentry，日志用 electron-log/winston，分主进程和渲染进程，日志分级，生产只记录 warn/error，注意脱敏和隐私。
 
 ---
 
+<a id="FB-48-EN-A-011"></a>
 ### FB-48-EN-A-011：Electron 应用启动白屏如何优化？
 
 **题型**：工程化题
@@ -3301,15 +3297,18 @@ win.once('ready-to-show', () => win.show());
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只会说"用 `ready-to-show`"，但窗口创建前主进程做同步重初始化（同步读大配置、同步编译）照样阻塞，白屏只是推迟出现。
+- 用 `loadURL` 加载远程页面却不做缓存、骨架屏和失败兜底，弱网下白屏时间不可控。
+- 把 splash 启动屏本身也做成加载整套前端资源的完整窗口，启动屏自己先白屏。
+
 
 **口头回答版**：
 > 白屏是因为窗口显示时页面未加载好。优化方法有 show:false 等 ready-to-show、启动屏 splash、优化首屏、异步初始化、预加载资源、骨架屏、代码缓存。
 
 ---
 
+<a id="FB-48-SC-A-005"></a>
 ### FB-48-SC-A-005：Electron 中如何实现多窗口管理？
 
 **题型**：场景设计题
@@ -3378,15 +3377,18 @@ function getWindow(id) {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 窗口引用存了但关闭时不从 Map 中移除，主进程内存泄漏，再次操作报 `Object has been destroyed`。
+- 向窗口发消息前不判 `win.isDestroyed()`，已销毁窗口的 `webContents.send` 直接让主进程抛异常。
+- 窗口间用 `BroadcastChannel` / `localStorage` 直接通信，绕过主进程，多窗口状态不一致且无法审计。
+
 
 **口头回答版**：
 > Electron 多窗口在主进程创建，用 Map/数组管理引用，分配唯一 ID，单实例用 requestSingleInstanceLock，窗口间通信经主进程转发，保存状态，可创建父子模态窗口。
 
 ---
 
+<a id="FB-48-SC-A-006"></a>
 ### FB-48-SC-A-006：Electron 应用如何实现自定义标题栏？
 
 **题型**：场景设计题
@@ -3445,15 +3447,19 @@ function getWindow(id) {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 设了 `frame: false` 却忘记给标题栏加 `-webkit-app-region: drag`，窗口完全拖不动。
+- 最小化/关闭按钮区域没设 `no-drag`，点按钮变成拖动窗口。
+- 在渲染进程里直接调 `win.minimize()`（渲染进程拿不到 `win`），没有通过 IPC 通知主进程控制窗口。
+- macOS 上 `frame: false` 丢掉原生红绿灯按钮，不知道用 `titleBarStyle: 'hiddenInset'` 保留系统按钮区域。
+
 
 **口头回答版**：
 > 自定义标题栏用 frame:false 无边框，HTML/CSS 模拟，按钮通过 IPC 调主进程控制窗口，拖拽区用 -webkit-app-region:drag，注意平台差异和最大化状态。
 
 ---
 
+<a id="FB-48-SC-A-007"></a>
 ### FB-48-SC-A-007：Electron 中如何实现托盘图标和菜单？
 
 **题型**：场景设计题
@@ -3514,15 +3520,18 @@ Electron 托盘实现：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- `Tray` 实例没挂在主进程长生命周期变量上，被 GC 回收后托盘图标莫名消失（经典坑）。
+- macOS 上直接使用彩色大图做托盘图标，深色菜单栏下看不清，不知道用 Template Image。
+- 退出应用只调 `app.quit()` 不 `tray.destroy()`，托盘图标残留。
+
 
 **口头回答版**：
 > Electron 用 Tray 创建托盘图标，Menu.buildFromTemplate 创建右键菜单，监听 click 显示/隐藏窗口。可实现最小化到托盘，注意平台差异和退出时销毁 tray。
 
 ---
 
+<a id="FB-48-SC-A-008"></a>
 ### FB-48-SC-A-008：Electron 如何与本地数据库交互？
 
 **题型**：场景设计题
@@ -3580,15 +3589,19 @@ db.exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)');
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在渲染进程里直接操作 better-sqlite3，被迫开 `nodeIntegration`，破坏安全模型；正确做法是主进程操作 + IPC 暴露增删改查。
+- 数据库文件放进应用安装目录或 asar 包内（只读），运行即报错，应放 `app.getPath('userData')`。
+- 不知道 better-sqlite3 是原生模块，没做 `electron-rebuild`，启动报 `NODE_MODULE_VERSION` 不匹配。
+- 多窗口各自开数据库连接并发写，不在主进程统一串行化，出现锁冲突或数据损坏。
+
 
 **口头回答版**：
 > Electron 本地数据库常用 SQLite，在主进程操作，通过 IPC 暴露接口。也可用 IndexedDB、文件存储、LevelDB。数据库文件放 userData 目录。
 
 ---
 
+<a id="FB-48-SC-P-008"></a>
 ### FB-48-SC-P-008：Electron 应用的性能优化有哪些方向？
 
 **题型**：场景设计题
@@ -3649,15 +3662,18 @@ Electron 性能优化方向：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只套用网页优化手段（懒加载、虚拟列表），完全没提主进程阻塞、IPC 序列化开销、多渲染进程内存叠加这些桌面端特有问题。
+- 把耗时计算（大文件解析、加解密、批量压缩）放主进程同步执行，所有窗口一起卡死。
+- 优化全凭感觉，不会用 `app.getAppMetrics()`、DevTools Performance/Memory 面板先定位瓶颈再动手。
+
 
 **口头回答版**：
 > Electron 性能优化包括包体积、启动速度、内存、渲染性能、IPC、多进程、懒加载、增量更新、监控。要综合运用 Web 优化和桌面端特有优化。
 
 ---
 
+<a id="FB-48-SC-P-009"></a>
 ### FB-48-SC-P-009：Electron 应用如何做进程间状态共享？
 
 **题型**：场景设计题
@@ -3720,15 +3736,18 @@ ipcMain.on('set-state', (event, newState) => {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 让每个渲染进程各自维护一份状态副本、互不通知，多窗口数据不一致。
+- 状态一变就全量广播整个 state 对象，高频变更（如输入联想、进度条）打爆 IPC 通道。
+- 新窗口创建后只订阅增量事件、不先拉一次全量快照，窗口打开时状态为空。
+
 
 **口头回答版**：
 > Electron 状态共享常用主进程作为单一数据源，IPC 读写并广播；或用本地存储、Redux、事件总线。要避免各窗口状态不一致，注意 IPC 性能。
 
 ---
 
+<a id="FB-48-SC-P-010"></a>
 ### FB-48-SC-P-010：Electron 如何集成 WebRTC 或音视频能力？
 
 **题型**：场景设计题
@@ -3787,15 +3806,18 @@ videoElement.srcObject = stream;
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 不知道 Electron 里屏幕共享要先用主进程 `desktopCapturer.getSources` 拿 sourceId，再作为 `chromeMediaSource` 约束传给 `getUserMedia`，直接调 `getDisplayMedia` 期待弹出系统选择器。
+- macOS 漏配 `Info.plist` 的 `NSCameraUsageDescription` / `NSMicrophoneUsageDescription`，打包后权限弹窗不出现、采集静默失败。
+- 试图在主进程里做音视频采集（主进程没有 WebRTC 媒体 API），架构方向就错了。
+
 
 **口头回答版**：
 > Electron 支持 WebRTC，可用 desktopCapturer 做屏幕共享，也可集成 ffmpeg 或第三方音视频 SDK。要处理权限，macOS 需配置 plist，注意性能优化。
 
 ---
 
+<a id="FB-48-SC-P-011"></a>
 ### FB-48-SC-P-011：Electron 应用如何做国际化（i18n）？
 
 **题型**：场景设计题
@@ -3850,15 +3872,18 @@ Electron 国际化方案：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只国际化渲染进程页面，忘了主进程侧的应用菜单、托盘 tooltip、系统对话框文案也要多语言。
+- 切换语言后不重建 Menu 模板，菜单仍显示旧语言。
+- 语言包打进 asar 且主进程文案写死在代码里，用户反馈翻译错误只能发新版本修复。
+
 
 **口头回答版**：
 > Electron 国际化渲染进程用前端 i18n 库，主进程菜单等用 node i18n 库，通过 app.getLocale 检测系统语言，资源分文件管理，注意动态切换和 RTL 支持。
 
 ---
 
+<a id="FB-48-SE-A-004"></a>
 ### FB-48-SE-A-004：Electron 应用如何防止 XSS 和 RCE 攻击？
 
 **题型**：安全题
@@ -3914,15 +3939,19 @@ Electron 国际化方案：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 XSS 当成"页面被注入广告"级别的问题，不知道 Electron 中 XSS + `nodeIntegration: true` 等于直接 RCE，可读用户文件、执行系统命令。
+- 加载远程内容的窗口和本地窗口共用一套 `webPreferences`，远程窗口没有单独收紧沙箱和权限。
+- 渲染进程用 `innerHTML` 渲染 IPC 传来的主进程数据而不转义，形成存储型 XSS。
+- 只配 CSP 却不关 `nodeIntegration`，攻击者绕过 CSP 后仍握有完整 Node 能力。
+
 
 **口头回答版**：
 > Electron 防 XSS 和 RCE 要开 contextIsolation、关 nodeIntegration、用 contextBridge 暴露有限 API、启用 CSP、输入转义、不加载不可信内容、禁用 eval、及时更新、代码签名、安全审计。
 
 ---
 
+<a id="FB-48-SE-A-005"></a>
 ### FB-48-SE-A-005：Electron 应用的代码签名流程是怎样的？
 
 **题型**：安全题
@@ -3984,15 +4013,19 @@ electron-builder 配置示例：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- Windows 上用自签名证书，以为能消除 SmartScreen 拦截（只有受信 CA 签发的 OV/EV 证书才积累声誉，EV 可立即消除警告）。
+- macOS 混淆 Development 证书和 Developer ID Application 证书，用开发证书签的包在他人机器上被 Gatekeeper 拦截。
+- 证书文件和密码明文提交进仓库，或在 CI 日志中被打印出来。
+- macOS 公证提交后不等待 `notarytool` 结果就发布，公证失败的包直接流到用户手里。
+
 
 **口头回答版**：
 > Windows 用代码签名证书配置 electron-builder 自动签名；macOS 用 Apple Developer ID 证书签名并公证；Linux 一般不需要。证书要安全保管，CI 中用环境变量。
 
 ---
 
+<a id="FB-48-SE-A-006"></a>
 ### FB-48-SE-A-006：Electron 应用如何保护本地敏感数据？
 
 **题型**：安全题
@@ -4062,6 +4095,7 @@ const decrypted = safeStorage.decryptString(encrypted);
 
 ---
 
+<a id="FB-48-SS-R-008"></a>
 ### FB-48-SS-R-008：Electron 与 Tauri 相比各有什么优缺点？
 
 **题型**：软技能题
@@ -4115,6 +4149,7 @@ Electron vs Tauri：
 
 ---
 
+<a id="FB-48-SS-R-009"></a>
 ### FB-48-SS-R-009：Electron 应用的未来演进方向有哪些？
 
 **题型**：软技能题
@@ -4180,6 +4215,7 @@ Electron 未来演进方向：
 
 ---
 
+<a id="FB-48-SS-R-010"></a>
 ### FB-48-SS-R-010：设计一个 Electron 跨平台 IDE 的核心架构。
 
 **题型**：软技能题

@@ -1,6 +1,6 @@
 # React 面试题
 
-> 本题库共收录 **95** 道面试题（基础 23 / 进阶 25 / 深入 26 / 架构 21）。
+> 本题库共收录 **94** 道面试题（基础 23 / 进阶 25 / 深入 25 / 架构 21）。
 > 本文件收录 React 相关面试题，目标题量 250 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题、系统设计题、框架原理题、性能优化题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-15-CO-B-001"></a>
 ### FB-15-CO-B-001：什么是 JSX？它和 HTML 有什么区别？
 
 **题型**：概念题
@@ -77,6 +78,7 @@ JSX（JavaScript XML）是 React 推荐的一种语法扩展，允许在 JavaScr
 
 ---
 
+<a id="FB-15-CO-B-002"></a>
 ### FB-15-CO-B-002：React 组件是什么？函数组件和类组件有什么区别？
 
 **题型**：概念题
@@ -134,6 +136,7 @@ React 组件是 UI 的独立、可复用单元，接收输入（props）并返�
 
 ---
 
+<a id="FB-15-CO-B-003"></a>
 ### FB-15-CO-B-003：props 和 state 有什么区别？
 
 **题型**：概念题
@@ -200,6 +203,7 @@ React 组件是 UI 的独立、可复用单元，接收输入（props）并返�
 
 ---
 
+<a id="FB-15-CO-B-004"></a>
 ### FB-15-CO-B-004：什么是 React 的单向数据流？
 
 **题型**：概念题
@@ -252,7 +256,8 @@ React 的单向数据流指数据只能从父组件通过 props 流向子组件�
 
 ---
 
-### FB-15-CA-B-005：下面代码点击按钮后 count 的值是多少？为什么？
+<a id="FB-15-CA-B-005"></a>
+### FB-15-CA-B-005：下面代码点击按钮后 count 的值是多少？为什么？（React setState 批量更新）
 
 **题型**：代码分析题
 **难度**：🟢 基础
@@ -336,6 +341,7 @@ const handleClick = () => {
 
 ---
 
+<a id="FB-15-CO-B-006"></a>
 ### FB-15-CO-B-006：React 组件的生命周期有哪些？函数组件中如何模拟？
 
 **题型**：概念题
@@ -406,6 +412,7 @@ const handleClick = () => {
 
 ---
 
+<a id="FB-15-CO-B-007"></a>
 ### FB-15-CO-B-007：React 中的 key 有什么作用？为什么列表渲染不建议用 index？
 
 **题型**：概念题
@@ -470,6 +477,7 @@ const handleClick = () => {
 
 ---
 
+<a id="FB-15-CO-B-008"></a>
 ### FB-15-CO-B-008：受控组件和非受控组件有什么区别？
 
 **题型**：概念题
@@ -546,6 +554,7 @@ const inputRef = useRef(null);
 
 ## 进阶题（9 道）{#advanced}
 
+<a id="FB-15-CO-A-009"></a>
 ### FB-15-CO-A-009：useEffect 的依赖数组应该怎么写？清理函数什么时候执行？
 
 **题型**：概念题
@@ -631,6 +640,7 @@ useEffect(() => {
 
 ---
 
+<a id="FB-15-CO-A-010"></a>
 ### FB-15-CO-A-010：useMemo 和 useCallback 有什么区别？什么时候应该使用？
 
 **题型**：概念题
@@ -703,6 +713,7 @@ const handleSubmit = useCallback((values) => {
 
 ---
 
+<a id="FB-15-CO-A-011"></a>
 ### FB-15-CO-A-011：React.memo 是什么？什么时候使用？
 
 **题型**：概念题
@@ -775,6 +786,7 @@ React.memo(MyComponent, (prevProps, nextProps) => {
 
 ---
 
+<a id="FB-15-CO-A-012"></a>
 ### FB-15-CO-A-012：Context API 解决了什么问题？有什么性能陷阱？
 
 **题型**：概念题 / 场景设计题
@@ -861,6 +873,7 @@ function Toolbar() {
 
 ---
 
+<a id="FB-15-CO-A-013"></a>
 ### FB-15-CO-A-013：Refs 在 React 中有什么作用？forwardRef 和 useImperativeHandle 怎么用？
 
 **题型**：概念题 / 手写代码题
@@ -955,6 +968,7 @@ const FancyInput = forwardRef((props, ref) => {
 
 ---
 
+<a id="FB-15-CD-A-014"></a>
 ### FB-15-CD-A-014：如何封装一个 Custom Hook？请写一个 useWindowSize 的示例。
 
 **题型**：手写代码题
@@ -1060,6 +1074,7 @@ function useWindowSize() {
 
 ---
 
+<a id="FB-15-CO-A-015"></a>
 ### FB-15-CO-A-015：React Router v6 有哪些核心变化？
 
 **题型**：概念题
@@ -1148,6 +1163,7 @@ function LoginButton() {
 
 ---
 
+<a id="FB-15-CO-A-016"></a>
 ### FB-15-CO-A-016：React 中如何处理表单？React Hook Form 的优势是什么？
 
 **题型**：概念题 / 场景设计题
@@ -1232,6 +1248,7 @@ function LoginForm() {
 
 ---
 
+<a id="FB-15-CO-A-017"></a>
 ### FB-15-CO-A-017：Error Boundary 是什么？它的局限性有哪些？
 
 **题型**：概念题
@@ -1321,6 +1338,7 @@ class ErrorBoundary extends React.Component {
 
 ## 深入题（9 道）{#proficient}
 
+<a id="FB-15-FS-P-018"></a>
 ### FB-15-FS-P-018：React Fiber 架构解决了什么问题？请简述它的两个阶段。
 
 **题型**：框架原理题
@@ -1389,6 +1407,7 @@ Reconciliation 两个阶段：
 
 ---
 
+<a id="FB-15-FS-P-019"></a>
 ### FB-15-FS-P-019：setState 是异步还是同步的？React 18 的自动批量更新有什么变化？
 
 **题型**：框架原理题 / 代码分析题
@@ -1461,7 +1480,7 @@ flushSync(() => {
 - 为什么在 React 事件处理函数中 setState 不会立即生效？
 
 **相关题目**：
-- [FB-15-CA-B-005 setCount 连续调用](#FB-15-CA-B-005)
+- [FB-15-CA-B-005 下面代码点击按钮后 count 的值是多少？为什么？（React setState 批量更新）](#FB-15-CA-B-005)
 - [FB-15-CO-P-021 Concurrent 特性与 Suspense](#FB-15-CO-P-021)
 
 **参考资源**：
@@ -1473,6 +1492,7 @@ flushSync(() => {
 
 ---
 
+<a id="FB-15-FS-P-020"></a>
 ### FB-15-FS-P-020：React 的 Diff 算法是如何工作的？key 在其中起什么作用？
 
 **题型**：框架原理题 / 代码分析题
@@ -1548,6 +1568,7 @@ key 的作用：
 
 ---
 
+<a id="FB-15-FS-P-021"></a>
 ### FB-15-FS-P-021：React 18 的 Concurrent 特性有哪些？useTransition 和 useDeferredValue 怎么用？
 
 **题型**：框架原理题 / 概念题
@@ -1648,6 +1669,7 @@ function Search({ query }) {
 
 ---
 
+<a id="FB-15-CO-P-022"></a>
 ### FB-15-CO-P-022：React 18 新增了哪些 Hooks？useId、useSyncExternalStore、useInsertionEffect 分别解决什么问题？
 
 **题型**：概念题
@@ -1734,6 +1756,7 @@ useInsertionEffect -> DOM 变更前 -> useLayoutEffect -> 浏览器绘制 -> use
 
 ---
 
+<a id="FB-15-FS-P-023"></a>
 ### FB-15-FS-P-023：什么是 React Server Components（RSC）？它和 Client Components 有什么区别？
 
 **题型**：框架原理题 / 概念题
@@ -1808,6 +1831,7 @@ React Server Components 是一种只在服务端执行的组件，不会打包�
 
 ---
 
+<a id="FB-15-FS-P-024"></a>
 ### FB-15-FS-P-024：Suspense 是什么？如何与数据获取、Error Boundary 配合使用？
 
 **题型**：框架原理题 / 场景设计题
@@ -1902,6 +1926,7 @@ function UserProfile() {
 
 ---
 
+<a id="FB-15-FS-P-025"></a>
 ### FB-15-FS-P-025：React 19 的 Server Actions 和 useOptimistic 解决了什么问题？
 
 **题型**：框架原理题 / 概念题
@@ -2010,6 +2035,7 @@ function TodoList({ todos, addTodoAction }) {
 
 ---
 
+<a id="FB-15-FS-P-026"></a>
 ### FB-15-FS-P-026：什么是 Hydration？Hydration Mismatch 有哪些常见原因和解决办法？
 
 **题型**：框架原理题 / 概念题
@@ -2088,8 +2114,9 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 ---
 
-## 架构题（69 道）{#architect}
+## 架构题（68 道）{#architect}
 
+<a id="FB-15-SD-R-027"></a>
 ### FB-15-SD-R-027：大型 React 项目中如何选择状态管理方案？
 
 **题型**：系统设计题
@@ -2164,6 +2191,7 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 ---
 
+<a id="FB-15-SD-R-028"></a>
 ### FB-15-SD-R-028：如何系统地对 React 应用做性能优化？
 
 **题型**：系统设计题 / 性能优化题
@@ -2267,6 +2295,7 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 ---
 
+<a id="FB-15-SD-R-029"></a>
 ### FB-15-SD-R-029：微前端架构下使用 React 有哪些关键考虑点？
 
 **题型**：系统设计题
@@ -2354,6 +2383,7 @@ qiankun vs Module Federation：
 
 ---
 
+<a id="FB-15-SD-R-030"></a>
 ### FB-15-SD-R-030：如何设计一个高质量的 React 组件库？
 
 **题型**：系统设计题
@@ -2463,6 +2493,7 @@ qiankun vs Module Federation：
 
 ---
 
+<a id="FB-15-CO-B-031"></a>
 ### FB-15-CO-B-031：什么是 React 的 Strict Mode？它会在开发环境下做什么？
 
 **题型**：概念题
@@ -2506,6 +2537,7 @@ Strict Mode 是 React 的开发模式辅助工具，用于提前发现副作用�
 > Strict Mode 是 React 开发模式下的一个辅助检查工具，用来帮我们发现副作用。它会故意双重调用 render、effect 的清理和执行函数等，这样如果你的代码有副作用就会暴露出来。它还能检测过时 API 和不安全的生命周期。只在开发环境生效，生产环境不会。
 ---
 
+<a id="FB-15-CO-B-032"></a>
 ### FB-15-CO-B-032：React 的事件处理有什么特点？
 
 **题型**：概念题
@@ -2549,6 +2581,7 @@ React 事件处理使用合成事件（SyntheticEvent），提供跨浏览器一
 
 ---
 
+<a id="FB-15-CO-B-033"></a>
 ### FB-15-CO-B-033：React 中渲染列表时有什么要求？
 
 **题型**：概念题
@@ -2591,6 +2624,7 @@ React 事件处理使用合成事件（SyntheticEvent），提供跨浏览器一
 
 ---
 
+<a id="FB-15-CO-B-034"></a>
 ### FB-15-CO-B-034：什么是 React Fragment？它解决了什么问题？
 
 **题型**：概念题
@@ -2633,6 +2667,7 @@ React Fragment 允许组件返回多个元素而不需要额外包裹 DOM 节点
 
 ---
 
+<a id="FB-15-CO-B-035"></a>
 ### FB-15-CO-B-035：React 中有哪些条件渲染方式？
 
 **题型**：概念题
@@ -2682,6 +2717,7 @@ React Fragment 允许组件返回多个元素而不需要额外包裹 DOM 节点
 
 ---
 
+<a id="FB-15-CA-B-036"></a>
 ### FB-15-CA-B-036：下面 useEffect 的代码输出什么？为什么？
 
 **题型**：代码分析题
@@ -2741,6 +2777,7 @@ function Counter() {
 
 ---
 
+<a id="FB-15-CO-B-037"></a>
 ### FB-15-CO-B-037：React Portal 的作用是什么？
 
 **题型**：概念题
@@ -2783,6 +2820,7 @@ Portal 提供了一种将子组件渲染到父组件之外的 DOM 节点中的�
 
 ---
 
+<a id="FB-15-CO-B-038"></a>
 ### FB-15-CO-B-038：React 中的 children prop 是什么？
 
 **题型**：概念题
@@ -2824,6 +2862,7 @@ children 是 React 组件中特殊的 prop，表示组件标签体内部的内�
 > children 是组件标签中间的内容，是 React 里一种特殊的 prop。它可以是 JSX、文本、数字、数组等。我们常常用 children 来做可复用的容器组件，比如 Card、Layout，把具体内容从外面传进来，实现组合。
 ---
 
+<a id="FB-15-CO-A-039"></a>
 ### FB-15-CO-A-039：useReducer 和 useState 有什么区别？
 
 **题型**：概念题
@@ -2866,6 +2905,7 @@ useState 适合简单、独立的状态逻辑。useReducer 适合状态逻辑复
 
 ---
 
+<a id="FB-15-CO-A-040"></a>
 ### FB-15-CO-A-040：什么是 Render Props 和高阶组件（HOC）？
 
 **题型**：概念题
@@ -2911,6 +2951,7 @@ HOC 可能导致 props 命名冲突、嵌套地狱；Render Props 可能导致�
 
 ---
 
+<a id="FB-15-CO-A-041"></a>
 ### FB-15-CO-A-041：如何用 React.lazy 和 Suspense 做代码分割？
 
 **题型**：概念题 / 手写代码题
@@ -2974,6 +3015,7 @@ function App() {
 
 ---
 
+<a id="FB-15-CA-A-042"></a>
 ### FB-15-CA-A-042：下面代码在输入框快速输入时会出现什么问题？如何修复？
 
 **题型**：代码分析题
@@ -3046,6 +3088,7 @@ useEffect(() => {
 
 ---
 
+<a id="FB-15-CO-A-043"></a>
 ### FB-15-CO-A-043：React 合成事件和原生事件有什么区别？
 
 **题型**：概念题
@@ -3089,6 +3132,7 @@ React 合成事件是对原生事件的跨浏览器封装，提供一致的 API�
 
 ---
 
+<a id="FB-15-CO-A-044"></a>
 ### FB-15-CO-A-044：dangerouslySetInnerHTML 有什么风险？如何安全使用？
 
 **题型**：概念题 / 场景设计题
@@ -3137,6 +3181,7 @@ dangerouslySetInnerHTML 是 React 中类似 innerHTML 的属性，用于将 HTML
 
 ---
 
+<a id="FB-15-CD-A-045"></a>
 ### FB-15-CD-A-045：请手写一个 useDebounce Hook
 
 **题型**：手写代码题
@@ -3203,6 +3248,7 @@ const debouncedQuery = useDebounce(query, 500);
 > useDebounce 就是用一个 state 保存防抖后的值，useEffect 里设一个定时器，delay 时间到了把值更新。关键是每次 value 或 delay 变化时要清理掉旧定时器，避免旧值覆盖新值。常用于搜索输入，等用户停止输入一段时间再发请求。
 ---
 
+<a id="FB-15-CO-A-046"></a>
 ### FB-15-CO-A-046：如何用 useRef 保存上一次的 state 或 props？
 
 **题型**：概念题 / 手写代码题
@@ -3262,6 +3308,7 @@ function MyComponent({ value }) {
 
 ---
 
+<a id="FB-15-CO-A-047"></a>
 ### FB-15-CO-A-047：React.memo、useMemo、useCallback 如何配合使用？
 
 **题型**：概念题
@@ -3306,6 +3353,7 @@ React.memo 对函数组件 props 做浅比较，props 不变跳过渲染。useMe
 
 ---
 
+<a id="FB-15-FS-P-048"></a>
 ### FB-15-FS-P-048：React 的 Reconciliation 是什么？和 Diff 有什么关系？
 
 **题型**：框架原理题
@@ -3355,6 +3403,7 @@ Reconciliation 包含 Render 阶段（可中断，计算新树和副作用）和
 
 ---
 
+<a id="FB-15-FS-P-049"></a>
 ### FB-15-FS-P-049：React Scheduler 是如何调度任务的？
 
 **题型**：框架原理题
@@ -3398,6 +3447,7 @@ Scheduler 是 React 内部的任务调度器，负责按优先级调度渲染任
 
 ---
 
+<a id="FB-15-FS-P-050"></a>
 ### FB-15-FS-P-050：为什么 Hooks 必须在顶层调用？
 
 **题型**：框架原理题 / 概念题
@@ -3448,6 +3498,7 @@ React 通过调用顺序来关联 Hook 状态和 Fiber 节点。每个函数组�
 
 ---
 
+<a id="FB-15-FS-P-051"></a>
 ### FB-15-FS-P-051：React 的双缓冲机制是什么？
 
 **题型**：框架原理题
@@ -3491,58 +3542,7 @@ React 使用双缓冲机制维护两棵 Fiber 树：current 树是当前屏幕�
 
 ---
 
-### FB-15-PE-P-052：React 中如何实现虚拟列表优化长列表？
-
-**题型**：性能优化题
-**难度**：🔴 深入
-**岗位层级**：专家
-**面试知识域**：15 React
-**标签**：React、虚拟列表、性能优化、长列表、react-window
-**出现频率**：高频
-**预计回答时长**：8-12 分钟
-
-**题目描述**：
-请说明虚拟列表的原理，并给出在 React 中实现或使用现有库的方案。
-
-**参考答案**：
-
-虚拟列表只渲染可视区域内的列表项，而不是全部数据。通过计算 scrollTop、viewport 高度和 item 高度，确定当前需要渲染的 item 起始/结束索引，动态更新渲染内容。使用绝对定位或 transform 让可视项处于正确位置。常用库有 react-window、react-virtualized。
-
-实现要点：
-1. 计算总高度占位；
-2. 监听滚动；
-3. 复用 DOM 节点；
-4. 处理动态高度。
-
-
-**补充说明**：
-
-在实际落地 React 中如何实现虚拟列表优化长列表 时，建议结合 React、虚拟列表、性能优化 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
-**评分维度**：
-- 能说明只渲染可视区元素（30%）
-- 能说明计算可见索引的思路（30%）
-- 能提到 react-window 等库（20%）
-- 能提到动态高度处理（20%）
-
-**常见错误**：
-- 认为虚拟列表就是分页。
-- 忽略滚动监听性能。
-- 没有处理动态高度导致位置跳跃。
-
-**延伸追问**：
-- 如何实现动态高度的虚拟列表？
-- 虚拟列表和无限滚动如何结合？
-
-**相关题目**：
-- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
-
-**参考资源**：
-- [react-window 文档](https://github.com/bvaughn/react-window)
-
-**口头回答版**：
-> 虚拟列表就是只渲染当前可视区里的列表项，而不是把所有数据都渲染出来。我们根据滚动位置、容器高度和每项高度，算出该渲染哪些项，然后只渲染这些。常用库有 react-window。关键点是要有一个总高度占位，监听滚动，复用 DOM，动态高度的话还要额外处理。
----
-
+<a id="FB-15-FS-P-053"></a>
 ### FB-15-FS-P-053：React Compiler 是什么？它能解决什么问题？
 
 **题型**：框架原理题 / 概念题
@@ -3590,6 +3590,7 @@ React Compiler 是 React 团队开发的编译时自动 memoization 工具，目
 
 ---
 
+<a id="FB-15-FS-P-054"></a>
 ### FB-15-FS-P-054：React 19 的 use 特性有什么作用？
 
 **题型**：框架原理题 / 概念题
@@ -3637,6 +3638,7 @@ React 19 引入的 `use` 是一个新 API，用于在渲染时读取 Promise 或
 
 ---
 
+<a id="FB-15-PE-P-055"></a>
 ### FB-15-PE-P-055：如何优化 React 应用的首屏加载性能？
 
 **题型**：性能优化题 / 场景设计题
@@ -3685,6 +3687,7 @@ React 19 引入的 `use` 是一个新 API，用于在渲染时读取 Promise 或
 
 ---
 
+<a id="FB-15-FS-P-056"></a>
 ### FB-15-FS-P-056：React 19 还有哪些值得关注的新特性？
 
 **题型**：框架原理题 / 概念题
@@ -3737,6 +3740,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-057"></a>
 ### FB-15-SD-R-057：如何设计一个大型 React 前端工程体系？
 
 **题型**：系统设计题
@@ -3791,6 +3795,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-058"></a>
 ### FB-15-SD-R-058：如何设计一个 React SSR/SSG 架构？
 
 **题型**：系统设计题
@@ -3839,6 +3844,7 @@ React 19 的重要特性包括：
 > SSR/SSG 架构可以用 Next.js App Router。静态内容用 SSG 构建时生成，动态内容用 SSR 或 ISR。Server Components 直接拿数据，不进客户端 bundle；Client Components 负责交互，客户端再水合。数据流要分清楚服务端状态和客户端状态，缓存用 CDN 和页面缓存，部署可以走 serverless 或边缘节点，同时准备 CSR 降级。
 ---
 
+<a id="FB-15-SD-R-059"></a>
 ### FB-15-SD-R-059：React 应用如何与微服务后端集成？
 
 **题型**：系统设计题
@@ -3892,6 +3898,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-060"></a>
 ### FB-15-SD-R-060：大型 React 项目的路由设计应注意什么？
 
 **题型**：系统设计题
@@ -3945,6 +3952,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-061"></a>
 ### FB-15-SD-R-061：如何设计 React 组件库的 Monorepo 架构？
 
 **题型**：系统设计题
@@ -3996,6 +4004,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-062"></a>
 ### FB-15-SD-R-062：React 项目中 TypeScript 架构规范应如何制定？
 
 **题型**：系统设计题
@@ -4051,6 +4060,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-063"></a>
 ### FB-15-SD-R-063：如何设计一个基于 React 的 AI 应用前端架构？
 
 **题型**：系统设计题
@@ -4105,6 +4115,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-064"></a>
 ### FB-15-SD-R-064：React 跨平台方案如何选型？
 
 **题型**：系统设计题
@@ -4159,6 +4170,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-SD-R-065"></a>
 ### FB-15-SD-R-065：React 项目的可观测性体系如何设计？
 
 **题型**：系统设计题
@@ -4235,6 +4247,7 @@ React 19 的重要特性包括：
 
 
 
+<a id="FB-15-CO-B-039"></a>
 ### FB-15-CO-B-039：React 中的 SyntheticEvent 和 NativeEvent 有什么区别？
 
 **题型**：概念题
@@ -4293,6 +4306,7 @@ React 19 的重要特性包括：
 
 ---
 
+<a id="FB-15-CO-B-040"></a>
 ### FB-15-CO-B-040：什么是 React 的 Batch Update？
 
 **题型**：概念题
@@ -4357,6 +4371,7 @@ setTimeout(() => {
 
 ---
 
+<a id="FB-15-CO-B-041"></a>
 ### FB-15-CO-B-041：React 中 useLayoutEffect 和 useEffect 有什么区别？
 
 **题型**：概念题
@@ -4419,6 +4434,7 @@ useLayoutEffect(() => {
 
 ---
 
+<a id="FB-15-CO-B-042"></a>
 ### FB-15-CO-B-042：什么是 React 的 controlled input 的注意事项？
 
 **题型**：概念题
@@ -4482,6 +4498,7 @@ const [value, setValue] = useState('');
 
 ---
 
+<a id="FB-15-CO-B-043"></a>
 ### FB-15-CO-B-043：React 中如何实现组件懒加载？
 
 **题型**：概念题
@@ -4556,6 +4573,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'));
 
 ---
 
+<a id="FB-15-CO-B-044"></a>
 ### FB-15-CO-B-044：什么是 React 的 key prop 的最佳实践？
 
 **题型**：概念题
@@ -4620,6 +4638,7 @@ items.map(item => <Item key={item.id} />)
 
 ---
 
+<a id="FB-15-CO-B-045"></a>
 ### FB-15-CO-B-045：React 中 context 的 Provider 嵌套过多怎么办？
 
 **题型**：概念题
@@ -4689,6 +4708,7 @@ items.map(item => <Item key={item.id} />)
 
 ---
 
+<a id="FB-15-CO-A-048"></a>
 ### FB-15-CO-A-048：如何优化 React 组件的 re-render？
 
 **题型**：概念题
@@ -4754,6 +4774,7 @@ items.map(item => <Item key={item.id} />)
 
 ---
 
+<a id="FB-15-CO-A-049"></a>
 ### FB-15-CO-A-049：React 中如何正确获取异步数据？
 
 **题型**：概念题
@@ -4833,6 +4854,7 @@ useEffect(() => {
 
 ---
 
+<a id="FB-15-CO-A-050"></a>
 ### FB-15-CO-A-050：如何使用 useRef 操作 DOM？
 
 **题型**：概念题
@@ -4911,6 +4933,7 @@ useImperativeHandle(ref, () => ({
 
 ---
 
+<a id="FB-15-CO-A-051"></a>
 ### FB-15-CO-A-051：React 中 useMemo 的依赖项注意事项？
 
 **题型**：概念题
@@ -4974,6 +4997,7 @@ useImperativeHandle(ref, () => ({
 
 ---
 
+<a id="FB-15-CO-A-052"></a>
 ### FB-15-CO-A-052：什么是 React 的 lifting state up？
 
 **题型**：概念题
@@ -5040,6 +5064,7 @@ function Parent() {
 
 ---
 
+<a id="FB-15-CA-A-043"></a>
 ### FB-15-CA-A-043：分析一个 useEffect 依赖问题
 
 **题型**：代码分析题
@@ -5123,6 +5148,7 @@ function UserProfile({ userId }) {
 
 ---
 
+<a id="FB-15-CD-A-046"></a>
 ### FB-15-CD-A-046：请手写一个 useThrottle Hook
 
 **题型**：代码实现题
@@ -5198,6 +5224,7 @@ function useThrottle<T>(value: T, delay: number): T {
 
 ---
 
+<a id="FB-15-FS-P-057"></a>
 ### FB-15-FS-P-057：React 18 的 automatic batching 原理是什么？
 
 **题型**：原理题
@@ -5269,6 +5296,7 @@ setTimeout(() => {
 
 ---
 
+<a id="FB-15-FS-P-058"></a>
 ### FB-15-FS-P-058：React 的 useDeferredValue 使用场景是什么？
 
 **题型**：原理题
@@ -5334,6 +5362,7 @@ const deferredText = useDeferredValue(text);
 
 ---
 
+<a id="FB-15-PE-P-056"></a>
 ### FB-15-PE-P-056：React 中如何实现虚拟列表优化长列表？
 
 **题型**：性能题
@@ -5422,6 +5451,7 @@ function VirtualList({ items, itemHeight, height }) {
 
 ---
 
+<a id="FB-15-PE-P-057"></a>
 ### FB-15-PE-P-057：React 中如何避免 context 导致的性能问题？
 
 **题型**：性能题
@@ -5487,6 +5517,7 @@ function VirtualList({ items, itemHeight, height }) {
 
 ---
 
+<a id="FB-15-CO-P-023"></a>
 ### FB-15-CO-P-023：什么是 React Server Actions？
 
 **题型**：概念题
@@ -5558,6 +5589,7 @@ async function updateUser(formData: FormData) {
 
 ---
 
+<a id="FB-15-CO-P-024"></a>
 ### FB-15-CO-P-024：React 19 的 use hook 有什么作用？
 
 **题型**：概念题
@@ -5629,6 +5661,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-FS-P-059"></a>
 ### FB-15-FS-P-059：React 的 SuspenseList 是什么？
 
 **题型**：原理题
@@ -5695,6 +5728,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-PE-P-058"></a>
 ### FB-15-PE-P-058：React 中的代码分割策略有哪些？
 
 **题型**：性能题
@@ -5763,6 +5797,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-066"></a>
 ### FB-15-SD-R-066：设计一个 React 状态管理方案
 
 **题型**：系统设计题
@@ -5838,6 +5873,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-067"></a>
 ### FB-15-SD-R-067：如何设计 React 应用的性能监控体系？
 
 **题型**：系统设计题
@@ -5913,6 +5949,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-068"></a>
 ### FB-15-SD-R-068：设计一个 React 组件的低代码平台
 
 **题型**：系统设计题
@@ -6004,6 +6041,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-069"></a>
 ### FB-15-SD-R-069：React 项目如何进行微前端改造？
 
 **题型**：系统设计题
@@ -6077,6 +6115,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-070"></a>
 ### FB-15-SD-R-070：如何设计 React SSR 的缓存策略？
 
 **题型**：系统设计题
@@ -6150,6 +6189,7 @@ const theme = use(ThemeContext);
 
 ---
 
+<a id="FB-15-SD-R-071"></a>
 ### FB-15-SD-R-071：React 组件库如何支持多框架？
 
 **题型**：系统设计题
@@ -6225,6 +6265,7 @@ packages/
 
 ---
 
+<a id="FB-15-SD-R-072"></a>
 ### FB-15-SD-R-072：如何设计 React 应用的安全体系？
 
 **题型**：系统设计题
@@ -6296,6 +6337,7 @@ packages/
 
 ---
 
+<a id="FB-15-SD-R-073"></a>
 ### FB-15-SD-R-073：React 项目如何做国际化架构？
 
 **题型**：系统设计题

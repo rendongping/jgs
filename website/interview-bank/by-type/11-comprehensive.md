@@ -1,37 +1,35 @@
-# 综合开放题
+# 按题型：综合开放题
 
-> 本文件按题型收录 **综合开放题** 相关前端面试题索引。
-> 共收录 **329** 道题（基础 26 / 进阶 46 / 深入 99 / 架构 158）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **CP（综合开放题）** 的题目。
+> 共收录 **325** 道题（基础 22 / 进阶 46 / 深入 99 / 架构 158），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（26 道）{#basic}
+## 基础题（22 道）{#basic}
 
-### JavaScript（4 道）
+### JavaScript（1 道）
 
-- [FB-01-CP-B-001 == 和 === 的区别？什么情况下推荐使用 ==？](../by-domain/01-javascript.md#FB-01-CP-B-001)
-- [FB-01-CP-B-002 什么是变量提升？let、const、var 的区别？](../by-domain/01-javascript.md#FB-01-CP-B-002)
-- [FB-01-CP-B-003 箭头函数和普通函数的区别？](../by-domain/01-javascript.md#FB-01-CP-B-003)
 - [FB-01-CP-B-004 简述事件循环，宏任务和微任务有什么区别？](../by-domain/01-javascript.md#FB-01-CP-B-004)
 
 ### TypeScript（4 道）
 
-- [FB-02-CP-B-001 interface 和 type 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-001)
-- [FB-02-CP-B-002 any、unknown、never 的区别？](../by-domain/02-typescript.md#FB-02-CP-B-002)
-- [FB-02-CP-B-003 readonly 和 const 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-003)
-- [FB-02-CP-B-004 如何实现可选属性？? 和 undefined 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-004)
+- [FB-02-CP-B-001 `interface` 和 `type` 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-001)
+- [FB-02-CP-B-002 `any`、`unknown`、`never` 的区别？](../by-domain/02-typescript.md#FB-02-CP-B-002)
+- [FB-02-CP-B-003 `readonly` 和 `const` 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-003)
+- [FB-02-CP-B-004 如何实现可选属性？`?` 和 `undefined` 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-B-004)
 
-### Browser（2 道）
+### 浏览器原理（2 道）
 
 - [FB-03-CP-B-001 cookie、localStorage、sessionStorage、IndexedDB 的区别？](../by-domain/03-browser.md#FB-03-CP-B-001)
-- [FB-03-CP-B-002 &lt;script&gt; 标签的 defer 和 async 有什么区别？](../by-domain/03-browser.md#FB-03-CP-B-002)
+- [FB-03-CP-B-002 `<script>` 标签的 `defer` 和 `async` 有什么区别？](../by-domain/03-browser.md#FB-03-CP-B-002)
 
 ### 计算机网络（1 道）
 
 - [FB-04-CP-B-001 OSI 七层模型和 TCP/IP 四层模型有什么区别？](../by-domain/04-network.md#FB-04-CP-B-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
-- [FB-06-CP-B-001 CSS 中 em、rem、px、vw 有什么区别？如何选择？](../by-domain/06-html-css.md#FB-06-CP-B-001)
+- [FB-06-CP-B-001 CSS 中 `em`、`rem`、`px`、`vw` 有什么区别？如何选择？](../by-domain/06-html-css.md#FB-06-CP-B-001)
 
 ### 设计模式（1 道）
 
@@ -50,14 +48,13 @@
 - [FB-19-CP-B-001 Node.js 的事件循环和浏览器有什么区别？](../by-domain/19-node-bff.md#FB-19-CP-B-001)
 - [FB-19-CP-B-002 SSR、SSG、ISR 应该怎么选择？](../by-domain/19-node-bff.md#FB-19-CP-B-002)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CP-B-001 在 Docker 化前端工作流中如何落地 ESLint 并保证本地与 CI 一致性](../by-domain/21-dx.md#FB-21-CP-B-001)
 
-### 部署与 SRE（2 道）
+### 部署与 SRE（1 道）
 
 - [FB-22-CP-B-001 结合 RPO 与前端 HTTP 缓存机制，谈谈潜在风险与防御实践。](../by-domain/22-deployment-sre.md#FB-22-CP-B-001)
-- [FB-22-CP-B-002 灰度发布和 A/B 测试有什么区别？](../by-domain/22-deployment-sre.md#FB-22-CP-B-002)
 
 ### 包管理与供应链安全（1 道）
 
@@ -89,7 +86,7 @@
 
 - [FB-01-CP-A-001 ES6 模块与 CommonJS 模块有什么区别？](../by-domain/01-javascript.md#FB-01-CP-A-001)
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-CP-A-001 解释 requestAnimationFrame 和 setTimeout/setInterval 做动画的区别。](../by-domain/03-browser.md#FB-03-CP-A-001)
 
@@ -118,7 +115,7 @@
 
 - [FB-18-CP-A-049 如何评估一个 AI 功能对产品指标的影响？](../by-domain/18-ai-engineering.md#FB-18-CP-A-049)
 
-### 开发者体验与工程效能（3 道）
+### 开发者体验（3 道）
 
 - [FB-21-CP-A-045 如何在代码规范严格度与开发效率之间取得平衡？](../by-domain/21-dx.md#FB-21-CP-A-045)
 - [FB-21-CP-A-075 如何在不牺牲质量的前提下缩短 PR 合并周期？](../by-domain/21-dx.md#FB-21-CP-A-075)
@@ -166,7 +163,7 @@
 - [FB-39-CP-A-011 如何设计前端团队的长期技术能力建设路线图？](../by-domain/39-strategy.md#FB-39-CP-A-011)
 - [FB-39-CP-A-012 在技术战略中，如何平衡“标准化”与“业务灵活性”？](../by-domain/39-strategy.md#FB-39-CP-A-012)
 
-### 招聘（5 道）
+### 招聘与组织（5 道）
 
 - [FB-42-CP-A-015 如何平衡招聘速度与招聘质量？](../by-domain/42-hiring.md#FB-42-CP-A-015)
 - [FB-42-CP-A-016 如何设计一个有效的前端社招面试流程？](../by-domain/42-hiring.md#FB-42-CP-A-016)
@@ -174,7 +171,7 @@
 - [FB-42-CP-A-018 如何识别候选人的真实项目贡献，而不是简历包装？](../by-domain/42-hiring.md#FB-42-CP-A-018)
 - [FB-42-CP-A-019 面试中如何评估候选人的学习能力和成长潜力？](../by-domain/42-hiring.md#FB-42-CP-A-019)
 
-### 技术品牌与布道（5 道）
+### 技术品牌（5 道）
 
 - [FB-43-CP-A-006 技术博客/公众号的内容策略应该怎么做？请给出一个内容矩阵示例。](../by-domain/43-tech-branding.md#FB-43-CP-A-006)
 - [FB-43-CP-A-007 如何选择技术内容发布的平台和渠道？](../by-domain/43-tech-branding.md#FB-43-CP-A-007)
@@ -182,7 +179,7 @@
 - [FB-43-CP-A-009 如何利用技术大会提升团队品牌？](../by-domain/43-tech-branding.md#FB-43-CP-A-009)
 - [FB-43-CP-A-010 如何通过技术品牌建设支撑业务增长？](../by-domain/43-tech-branding.md#FB-43-CP-A-010)
 
-### 技术治理与合规（1 道）
+### 技术治理（1 道）
 
 - [FB-44-CP-A-001 如何平衡业务交付与技术债偿还？](../by-domain/44-tech-governance.md#FB-44-CP-A-001)
 
@@ -190,7 +187,7 @@
 
 - [FB-50-CP-A-001 如何处理 3D 场景中的大量相同对象（Instancing）？](../by-domain/50-webgpu-graphics.md#FB-50-CP-A-001)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CP-A-001 低代码平台的 undo/redo 如何实现？](../by-domain/52-low-code.md#FB-52-CP-A-001)
 
@@ -214,7 +211,7 @@
 
 ### TypeScript（1 道）
 
-- [FB-02-CP-P-001 satisfies 与类型注解 :T、类型断言 as T 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-P-001)
+- [FB-02-CP-P-001 `satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？](../by-domain/02-typescript.md#FB-02-CP-P-001)
 
 ### 计算机网络（3 道）
 
@@ -222,7 +219,7 @@
 - [FB-04-CP-P-002 TLS 1.2 和 TLS 1.3 握手过程有什么区别？为什么 TLS 1.3 更快？](../by-domain/04-network.md#FB-04-CP-P-002)
 - [FB-04-CP-P-003 DNS 劫持和 HTTP 劫持有什么区别？如何防御？](../by-domain/04-network.md#FB-04-CP-P-003)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CP-P-001 CSS 作用域和模块化的演进路线是怎样的？](../by-domain/06-html-css.md#FB-06-CP-P-001)
 
@@ -253,13 +250,13 @@
 - [FB-18-CP-P-059 什么是 MCP？它与 Function Calling 有什么区别？](../by-domain/18-ai-engineering.md#FB-18-CP-P-059)
 - [FB-18-CP-P-060 AI 应用如何做用户反馈闭环？](../by-domain/18-ai-engineering.md#FB-18-CP-P-060)
 
-### Git 工作流与变更管理（3 道）
+### Git 工作流（3 道）
 
 - [FB-20-CP-P-024 在团队协作中，如何约定 rebase 和 merge 的使用策略？](../by-domain/20-git-workflow.md#FB-20-CP-P-024)
 - [FB-20-CP-P-052 跨团队协作时，如何约定分支命名、权限和合并策略？](../by-domain/20-git-workflow.md#FB-20-CP-P-052)
 - [FB-20-CP-P-053 跨团队协作时如何约定分支命名、权限和合并策略？](../by-domain/20-git-workflow.md#FB-20-CP-P-053)
 
-### 开发者体验与工程效能（5 道）
+### 开发者体验（5 道）
 
 - [FB-21-CP-P-021 DORA 指标和 SPACE 框架分别衡量什么？如何把它们用于前端工程效能改进？](../by-domain/21-dx.md#FB-21-CP-P-021)
 - [FB-21-CP-P-050 如何评估一项新技术是否值得引入团队？](../by-domain/21-dx.md#FB-21-CP-P-050)
@@ -344,7 +341,7 @@
 - [FB-41-CP-P-004 项目复盘会议怎么开？如何确保复盘结论真正落地？](../by-domain/41-project-management.md#FB-41-CP-P-004)
 - [FB-41-CP-P-008 从 0 到 1 启动一个中台组件库项目，你的立项与推进计划是什么？](../by-domain/41-project-management.md#FB-41-CP-P-008)
 
-### 招聘（6 道）
+### 招聘与组织（6 道）
 
 - [FB-42-CP-P-018 如何构建数据驱动的招聘仪表盘？](../by-domain/42-hiring.md#FB-42-CP-P-018)
 - [FB-42-CP-P-022 校园招聘与社会招聘的策略差异是什么？](../by-domain/42-hiring.md#FB-42-CP-P-022)
@@ -353,12 +350,12 @@
 - [FB-42-CP-P-025 如何在面试中识别候选人的“Owner 意识”？](../by-domain/42-hiring.md#FB-42-CP-P-025)
 - [FB-42-CP-P-026 如何面试一位比你更资深的前端工程师？](../by-domain/42-hiring.md#FB-42-CP-P-026)
 
-### 技术品牌与布道（2 道）
+### 技术品牌（2 道）
 
 - [FB-43-CP-P-003 一次技术公关危机（如线上故障被外部放大）中，技术品牌团队应如何响应？](../by-domain/43-tech-branding.md#FB-43-CP-P-003)
 - [FB-43-CP-P-006 如何为前端框架/工具设计开发者体验（DX）以提升技术品牌？](../by-domain/43-tech-branding.md#FB-43-CP-P-006)
 
-### 技术治理与合规（1 道）
+### 技术治理（1 道）
 
 - [FB-44-CP-P-001 技术规范如何从制定到失效进行全生命周期管理？](../by-domain/44-tech-governance.md#FB-44-CP-P-001)
 
@@ -378,7 +375,7 @@
 - [FB-49-CP-P-010 WebAssembly 的 SIMD 是什么？有什么应用？](../by-domain/49-webassembly.md#FB-49-CP-P-010)
 - [FB-49-CP-P-011 WebAssembly 与 WASI 有什么关系？](../by-domain/49-webassembly.md#FB-49-CP-P-011)
 
-### 多媒体（Multimedia）（8 道）
+### 音视频前端（8 道）
 
 - [FB-51-CP-P-024 MSE（Media Source Extensions）在流媒体播放器中的作用是什么？](../by-domain/51-multimedia.md#FB-51-CP-P-024)
 - [FB-51-CP-P-025 如何实现音频可视化效果？](../by-domain/51-multimedia.md#FB-51-CP-P-025)
@@ -389,7 +386,7 @@
 - [FB-51-CP-P-030 如何实现 360 度全景视频播放？](../by-domain/51-multimedia.md#FB-51-CP-P-030)
 - [FB-51-CP-P-031 多媒体前端开发中如何处理不同浏览器的格式兼容性？](../by-domain/51-multimedia.md#FB-51-CP-P-031)
 
-### 低代码（6 道）
+### 低代码 / 搭建（6 道）
 
 - [FB-52-CP-P-008 低代码开发和传统 ProCode 开发的边界在哪里？](../by-domain/52-low-code.md#FB-52-CP-P-008)
 - [FB-52-CP-P-009 低代码平台如何支持逻辑编排？](../by-domain/52-low-code.md#FB-52-CP-P-009)
@@ -423,11 +420,11 @@
 
 - [FB-04-CP-R-001 从架构师视角，如何构建零信任前端安全架构？](../by-domain/04-network.md#FB-04-CP-R-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CP-R-001 原子化 CSS 与语义化类名如何权衡与选型？](../by-domain/06-html-css.md#FB-06-CP-R-001)
 
-### 可访问性（a11y）（3 道）
+### 可访问性（3 道）
 
 - [FB-07-CP-R-001 如何将无障碍测试集成到前端工程化与 CI/CD 中？](../by-domain/07-a11y.md#FB-07-CP-R-001)
 - [FB-07-CP-R-002 如果线上出现无障碍合规诉讼或用户投诉，你会如何处理与修复？](../by-domain/07-a11y.md#FB-07-CP-R-002)
@@ -482,7 +479,7 @@
 - [FB-13-CP-R-005 如何向非技术决策者证明质量投入的价值？](../by-domain/13-code-quality.md#FB-13-CP-R-005)
 - [FB-13-CP-R-006 如何在大型组织中推行代码质量文化？](../by-domain/13-code-quality.md#FB-13-CP-R-006)
 
-### 设计系统与组件库（1 道）
+### 设计体系与组件库（1 道）
 
 - [FB-14-CP-R-001 展望未来 3-5 年，设计系统与组件库会如何演进？](../by-domain/14-design-system.md#FB-14-CP-R-001)
 
@@ -495,13 +492,13 @@
 - [FB-18-CP-R-033 AI 应用的商业化策略](../by-domain/18-ai-engineering.md#FB-18-CP-R-033)
 - [FB-18-CP-R-065 规划传统 Web 应用向 AI 原生应用演进](../by-domain/18-ai-engineering.md#FB-18-CP-R-065)
 
-### Git 工作流与变更管理（3 道）
+### Git 工作流（3 道）
 
 - [FB-20-CP-R-031 Git 工作流如何与合规审计要求结合？](../by-domain/20-git-workflow.md#FB-20-CP-R-031)
 - [FB-20-CP-R-064 公司并购后，如何整合多代码平台的 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-CP-R-064)
 - [FB-20-CP-R-065 AI 辅助代码生成场景下如何治理 Git 提交和审查？](../by-domain/20-git-workflow.md#FB-20-CP-R-065)
 
-### 开发者体验与工程效能（8 道）
+### 开发者体验（8 道）
 
 - [FB-21-CP-R-026 如何在保证质量的前提下将 CI 反馈时间从 30 分钟降到 5 分钟？给出分层优化方案。](../by-domain/21-dx.md#FB-21-CP-R-026)
 - [FB-21-CP-R-028 如何从 DX 角度度量并改进自动化测试的投资回报率（ROI）？](../by-domain/21-dx.md#FB-21-CP-R-028)
@@ -589,7 +586,7 @@
 - [FB-34-CP-R-030 从 0 到 1 落地一个数据可视化产品，如何在业务价值、性能、团队成本、可维护性之间做权衡？](../by-domain/34-visualization-graphics.md#FB-34-CP-R-030)
 - [FB-34-CP-R-031 可视化系统的性能与体验平衡](../by-domain/34-visualization-graphics.md#FB-34-CP-R-031)
 
-### Serverless/Edge（3 道）
+### Serverless / Edge（3 道）
 
 - [FB-35-CP-R-001 组织级 Serverless 治理如何推进？](../by-domain/35-serverless-edge.md#FB-35-CP-R-001)
 - [FB-35-CP-R-002 Serverless 成本控制策略有哪些？](../by-domain/35-serverless-edge.md#FB-35-CP-R-002)
@@ -634,21 +631,21 @@
 - [FB-41-CP-R-004 多项目共用同一前端团队时，如何设计资源池与调度机制？](../by-domain/41-project-management.md#FB-41-CP-R-004)
 - [FB-41-CP-R-006 如何从项目治理角度防止“前端技术债雪球”越滚越大？](../by-domain/41-project-management.md#FB-41-CP-R-006)
 
-### 招聘（4 道）
+### 招聘与组织（4 道）
 
 - [FB-42-CP-R-026 如何从组织战略出发制定年度招聘规划？](../by-domain/42-hiring.md#FB-42-CP-R-026)
 - [FB-42-CP-R-028 如何设计招聘质量的事后评估与反馈闭环？](../by-domain/42-hiring.md#FB-42-CP-R-028)
 - [FB-42-CP-R-030 技术 leader 如何从事务型招聘转向人才运营？](../by-domain/42-hiring.md#FB-42-CP-R-030)
 - [FB-42-CP-R-032 如何在招聘中落地 DEI（多元化、公平与包容）战略？](../by-domain/42-hiring.md#FB-42-CP-R-032)
 
-### 技术品牌与布道（4 道）
+### 技术品牌（4 道）
 
 - [FB-43-CP-R-002 从战略层面看，技术品牌如何与业务增长、人才招聘、开源生态形成飞轮？](../by-domain/43-tech-branding.md#FB-43-CP-R-002)
 - [FB-43-CP-R-004 全球化背景下，如何运营跨国技术品牌（multi-region tech branding）？](../by-domain/43-tech-branding.md#FB-43-CP-R-004)
 - [FB-43-CP-R-006 面对竞对在技术品牌上的强势投入，如何制定差异化技术品牌策略？](../by-domain/43-tech-branding.md#FB-43-CP-R-006)
 - [FB-43-CP-R-007 技术品牌建设的长期投入与短期业务压力冲突时，架构师/CTO 如何做出决策？](../by-domain/43-tech-branding.md#FB-43-CP-R-007)
 
-### 技术治理与合规（3 道）
+### 技术治理（3 道）
 
 - [FB-44-CP-R-001 如何从 0 到 1 建立技术债治理长效机制？](../by-domain/44-tech-governance.md#FB-44-CP-R-001)
 - [FB-44-CP-R-002 如何在大型前端组织推行架构治理？](../by-domain/44-tech-governance.md#FB-44-CP-R-002)
@@ -676,11 +673,11 @@
 - [FB-50-CP-R-032 WebGPU 在 AI/机器学习推理中的应用有哪些？](../by-domain/50-webgpu-graphics.md#FB-50-CP-R-032)
 - [FB-50-CP-R-033 WebGPU 的安全性设计有哪些特点？](../by-domain/50-webgpu-graphics.md#FB-50-CP-R-033)
 
-### 多媒体（Multimedia）（1 道）
+### 音视频前端（1 道）
 
 - [FB-51-CP-R-031 多媒体前端技术未来 3-5 年的演进趋势是什么？](../by-domain/51-multimedia.md#FB-51-CP-R-031)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CP-R-006 企业应该自研低代码平台还是采购商业化产品？](../by-domain/52-low-code.md#FB-52-CP-R-006)
 
@@ -709,4 +706,3 @@
 - [FB-56-CP-R-002 如何带领前端团队进入新行业？](../by-domain/56-industry.md#FB-56-CP-R-002)
 - [FB-56-CP-R-004 前沿技术（AI/Web3/云原生）行业落地判断框架](../by-domain/56-industry.md#FB-56-CP-R-004)
 - [FB-56-CP-R-007 行业下行周期的技术战略调整](../by-domain/56-industry.md#FB-56-CP-R-007)
-

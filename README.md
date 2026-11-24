@@ -25,12 +25,21 @@ docs/
 ├── case-studies/          # 跨领域综合案例
 │   ├── 01-from-url-to-interactive.md
 │   ├── 02-large-admin-system.md
-│   └── 03-technology-selection.md
+│   ├── 03-technology-selection.md
+│   ├── 04-ai-native-dashboard.md
+│   └── 05-cross-platform-commerce.md
 └── learning-path/         # 学习路径
     ├── 01-knowledge-dependency-map.md
     ├── 02-capability-self-assessment.md
     └── 03-learning-routes.md
 quizzes/                   # 客观题题库（43 领域，585 题）
+interview-bank/            # 面试题库（56 个领域，4267 题）
+│   ├── by-domain/         # 主库（按领域）
+│   ├── by-type/           # 按题型视图
+│   ├── by-level/          # 按岗位层级视图
+│   ├── flashcards/        # 速记卡
+│   ├── mock-papers/       # 模拟试卷
+│   └── data/              # 结构化数据与质量审计
 website/                   # VitePress 增强型静态网站
 └── .vitepress/
     ├── theme/             # 自定义 Vue 组件
@@ -283,11 +292,13 @@ level-04-leadership/       # 第四层：业务洞察 / 团队领导力 / 技术
 
 ## 统计概览
 
-- **知识领域数**：24 个
-- **学习文档**：24 份
-- **练习册**：24 份
-- **面试题**：24 份
-- **总文件数**：72 份学习资料 + 2 份规划索引 + 9 份规范/资源/手册文档 + 5 份工具模板 + 5 个综合案例 + 3 份学习路径文档 + 1 个检查脚本 + 4 个 GitHub 模板
+- **知识领域数**：43 个（基础层 9 + 工程化层 14 + 架构层 12 + 领导力层 8）
+- **学习文档**：43 份
+- **练习册**：43 份
+- **面试题文档**：43 份（随学习模块配套）
+- **客观题测验**：43 卷，共 585 题（quizzes/）
+- **面试题库**：56 个领域，共 4267 题（interview-bank/）
+- **总文件数**：129 份学习资料 + 2 份规划索引 + 9 份规范/资源/手册文档 + 5 份工具模板 + 5 个综合案例 + 3 份学习路径文档 + 4 个 GitHub 模板
 
 ---
 
@@ -299,7 +310,7 @@ level-04-leadership/       # 第四层：业务洞察 / 团队领导力 / 技术
 
 网站特性：
 
-- 按四层金字塔组织的 24 个知识领域
+- 按四层金字塔组织的 43 个知识领域
 - 可视化知识依赖图
 - 在线能力自评表
 - 面试题折叠答案与掌握标记

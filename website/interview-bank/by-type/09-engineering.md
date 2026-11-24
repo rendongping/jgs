@@ -1,8 +1,9 @@
-# 工程化题
+# 按题型：工程化题
 
-> 本文件按题型收录 **工程化题** 相关前端面试题索引。
-> 共收录 **315** 道题（基础 55 / 进阶 133 / 深入 93 / 架构 34）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **EN（工程化题）** 的题目。
+> 共收录 **312** 道题（基础 55 / 进阶 132 / 深入 92 / 架构 33），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（55 道）{#basic}
 
@@ -62,11 +63,11 @@
 
 - [FB-18-EN-B-037 前端接入大模型 API 时有哪些常见工程化问题？](../by-domain/18-ai-engineering.md#FB-18-EN-B-037)
 
-### Git 工作流与变更管理（1 道）
+### Git 工作流（1 道）
 
 - [FB-20-EN-B-001 描述 Git Flow 的主要分支和流程。](../by-domain/20-git-workflow.md#FB-20-EN-B-001)
 
-### 开发者体验与工程效能（11 道）
+### 开发者体验（11 道）
 
 - [FB-21-EN-B-002 前端脚手架通常要解决哪些问题？举例说明 create-vite 或 create-next-app 的设计目标。](../by-domain/21-dx.md#FB-21-EN-B-002)
 - [FB-21-EN-B-005 Git Hooks 最常见的两个场景是什么？简述 pre-commit 和 commit-msg 的作用。](../by-domain/21-dx.md#FB-21-EN-B-005)
@@ -100,9 +101,9 @@
 - [FB-25-EN-B-003 Monorepo 是什么？与 Multirepo 相比有什么优劣？](../by-domain/25-system-architecture.md#FB-25-EN-B-003)
 - [FB-25-EN-B-015 如何分析前端构建产物并制定优化策略？](../by-domain/25-system-architecture.md#FB-25-EN-B-015)
 
-## 进阶题（133 道）{#advanced}
+## 进阶题（132 道）{#advanced}
 
-### HTML/CSS（2 道）
+### HTML / CSS（2 道）
 
 - [FB-06-EN-A-001 什么是 CSS 工程化？前端项目中为什么需要 CSS 工程化？](../by-domain/06-html-css.md#FB-06-EN-A-001)
 - [FB-06-EN-A-002 CSS 预处理器与 PostCSS 在现代工程中的角色](../by-domain/06-html-css.md#FB-06-EN-A-002)
@@ -137,7 +138,7 @@
 - [FB-11-EN-A-021 如何在 Monorepo 中统一管理 secrets 和敏感配置？](../by-domain/11-monorepo.md#FB-11-EN-A-021)
 - [FB-11-EN-A-022 如何配置 Monorepo 中的依赖升级策略？](../by-domain/11-monorepo.md#FB-11-EN-A-022)
 
-### CI/CD（22 道）
+### CI/CD（21 道）
 
 - [FB-12-EN-A-001 如何在 GitHub Actions 中为前端 Monorepo 设计一条合理的 CI/CD 流水线？](../by-domain/12-ci-cd.md#FB-12-EN-A-001)
 - [FB-12-EN-A-002 如何为前端项目设计一条完整的 GitLab CI 流水线？](../by-domain/12-ci-cd.md#FB-12-EN-A-002)
@@ -157,7 +158,6 @@
 - [FB-12-EN-A-016 如何为每个 PR 自动创建和销毁预览环境？](../by-domain/12-ci-cd.md#FB-12-EN-A-016)
 - [FB-12-EN-A-017 如何在 CI/CD 中集成可视化回归测试？](../by-domain/12-ci-cd.md#FB-12-EN-A-017)
 - [FB-12-EN-A-019 如何在 GitLab CI 中实现 DAG（有向无环图）编排？](../by-domain/12-ci-cd.md#FB-12-EN-A-019)
-- [FB-12-EN-A-022 GitHub Actions 的 Reusable Workflow 与 Composite Action 有什么区别？](../by-domain/12-ci-cd.md#FB-12-EN-A-022)
 - [FB-12-EN-A-024 如何在 CI 中集成 Lighthouse CI？](../by-domain/12-ci-cd.md#FB-12-EN-A-024)
 - [FB-12-EN-A-026 如何在 CI 中实现前端依赖的安全审计？](../by-domain/12-ci-cd.md#FB-12-EN-A-026)
 - [FB-12-EN-A-027 如何设计 CI 中的 lint/typecheck/test 任务顺序？](../by-domain/12-ci-cd.md#FB-12-EN-A-027)
@@ -188,7 +188,7 @@
 
 - [FB-19-EN-A-047 Node.js 项目中的代码质量工具链应如何配置？](../by-domain/19-node-bff.md#FB-19-EN-A-047)
 
-### Git 工作流与变更管理（6 道）
+### Git 工作流（6 道）
 
 - [FB-20-EN-A-010 什么是 Conventional Commits？它能带来哪些自动化收益？](../by-domain/20-git-workflow.md#FB-20-EN-A-010)
 - [FB-20-EN-A-011 Git Hooks 是什么？常见钩子有哪些？](../by-domain/20-git-workflow.md#FB-20-EN-A-011)
@@ -197,7 +197,7 @@
 - [FB-20-EN-A-046 Monorepo 中如何锁定依赖变更与源码变更的一致性？](../by-domain/20-git-workflow.md#FB-20-EN-A-046)
 - [FB-20-EN-A-047 如何为一个团队选择合适的 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-EN-A-047)
 
-### 开发者体验与工程效能（13 道）
+### 开发者体验（13 道）
 
 - [FB-21-EN-A-009 如何设计一个团队级项目模板（boilerplate）？需要包含哪些核心文件和配置？](../by-domain/21-dx.md#FB-21-EN-A-009)
 - [FB-21-EN-A-010 如何利用 pnpm workspace + Turborepo 提升 Monorepo 的构建和安装速度？](../by-domain/21-dx.md#FB-21-EN-A-010)
@@ -287,11 +287,11 @@
 - [FB-41-EN-A-008 如何用数据和指标驱动项目管理？](../by-domain/41-project-management.md#FB-41-EN-A-008)
 - [FB-41-EN-A-009 如何设计一个适合前端团队的轻量级项目管理流程？](../by-domain/41-project-management.md#FB-41-EN-A-009)
 
-### 招聘（1 道）
+### 招聘与组织（1 道）
 
 - [FB-42-EN-A-014 如何设计校招培养体系？](../by-domain/42-hiring.md#FB-42-EN-A-014)
 
-### 技术治理与合规（2 道）
+### 技术治理（2 道）
 
 - [FB-44-EN-A-001 如何通过 CI/CD 流水线实现技术治理的自动化？](../by-domain/44-tech-governance.md#FB-44-EN-A-001)
 - [FB-44-EN-A-002 如何建立前端代码规范并保证执行？](../by-domain/44-tech-governance.md#FB-44-EN-A-002)
@@ -317,7 +317,7 @@
 - [FB-49-EN-A-008 Emscripten 编译 WebAssembly 时常用哪些编译选项？](../by-domain/49-webassembly.md#FB-49-EN-A-008)
 - [FB-49-EN-A-009 WebAssembly 在前端工程化中如何加载和打包？](../by-domain/49-webassembly.md#FB-49-EN-A-009)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-EN-A-007 低代码平台的组件物料如何做版本管理？](../by-domain/52-low-code.md#FB-52-EN-A-007)
 
@@ -325,7 +325,7 @@
 
 - [FB-56-EN-A-006 跨行业迁移时如何评估技术栈复用性？](../by-domain/56-industry.md#FB-56-EN-A-006)
 
-## 深入题（93 道）{#proficient}
+## 深入题（92 道）{#proficient}
 
 ### 构建工具（2 道）
 
@@ -398,16 +398,15 @@
 - [FB-18-EN-P-023 如何构建前端 AI 组件库与 Prompt 市场？](../by-domain/18-ai-engineering.md#FB-18-EN-P-023)
 - [FB-18-EN-P-055 如何为 LLM 应用设计语义缓存层？](../by-domain/18-ai-engineering.md#FB-18-EN-P-055)
 
-### Git 工作流与变更管理（6 道）
+### Git 工作流（5 道）
 
 - [FB-20-EN-P-017 Monorepo 中如何使用 Changesets 管理版本和发布？](../by-domain/20-git-workflow.md#FB-20-EN-P-017)
 - [FB-20-EN-P-022 Git 如何与 CI/CD 流水线集成？](../by-domain/20-git-workflow.md#FB-20-EN-P-022)
 - [FB-20-EN-P-049 partial clone 和 sparse checkout 能解决什么问题？](../by-domain/20-git-workflow.md#FB-20-EN-P-049)
 - [FB-20-EN-P-053 Git 工作流如何与 npm/yarn/pnpm 变更联动？](../by-domain/20-git-workflow.md#FB-20-EN-P-053)
 - [FB-20-EN-P-057 如何设计 Git 操作的原子性和可回滚脚本？](../by-domain/20-git-workflow.md#FB-20-EN-P-057)
-- [FB-20-EN-P-058 Git 工作流如何与 npm/yarn/pnpm 变更联动？](../by-domain/20-git-workflow.md#FB-20-EN-P-058)
 
-### 开发者体验与工程效能（8 道）
+### 开发者体验（8 道）
 
 - [FB-21-EN-P-018 代码生成（Code Generation）在前端工程中的应用场景和边界是什么？](../by-domain/21-dx.md#FB-21-EN-P-018)
 - [FB-21-EN-P-019 Dev Container 如何解决本地开发环境一致性？给出一个 .devcontainer/devcontainer.json 配置示例。](../by-domain/21-dx.md#FB-21-EN-P-019)
@@ -476,17 +475,17 @@
 
 - [FB-49-EN-P-006 如何调试 WebAssembly？有哪些工具和方法？](../by-domain/49-webassembly.md#FB-49-EN-P-006)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-EN-P-007 低代码平台的多人协作与实时同步如何实现？](../by-domain/52-low-code.md#FB-52-EN-P-007)
 
-## 架构题（34 道）{#architect}
+## 架构题（33 道）{#architect}
 
 ### TypeScript（1 道）
 
 - [FB-02-EN-R-001 Monorepo 中 TypeScript 配置应该如何设计？](../by-domain/02-typescript.md#FB-02-EN-R-001)
 
-### HTML/CSS（2 道）
+### HTML / CSS（2 道）
 
 - [FB-06-EN-R-001 如何在大型前端项目中管理 CSS？](../by-domain/06-html-css.md#FB-06-EN-R-001)
 - [FB-06-EN-R-002 在 Monorepo 中如何组织样式代码和防止样式污染？](../by-domain/06-html-css.md#FB-06-EN-R-002)
@@ -524,12 +523,11 @@
 
 - [FB-19-EN-R-030 Node.js 服务如何做容器化部署与 CI/CD？](../by-domain/19-node-bff.md#FB-19-EN-R-030)
 
-### Git 工作流与变更管理（6 道）
+### Git 工作流（5 道）
 
 - [FB-20-EN-R-027 如何构建 Git 工作流中的自动化质量门禁？](../by-domain/20-git-workflow.md#FB-20-EN-R-027)
 - [FB-20-EN-R-030 Git 灾难恢复和备份策略应该如何设计？](../by-domain/20-git-workflow.md#FB-20-EN-R-030)
 - [FB-20-EN-R-059 Git 工作流如何与 DORA 指标联动？](../by-domain/20-git-workflow.md#FB-20-EN-R-059)
-- [FB-20-EN-R-062 GitOps 如何与 Git 工作流结合？](../by-domain/20-git-workflow.md#FB-20-EN-R-062)
 - [FB-20-EN-R-065 AI 辅助代码生成场景下，如何治理 Git 提交和审查？](../by-domain/20-git-workflow.md#FB-20-EN-R-065)
 - [FB-20-EN-R-066 GitOps 如何与 Git 工作流结合？](../by-domain/20-git-workflow.md#FB-20-EN-R-066)
 
@@ -566,4 +564,3 @@
 ### Electron（1 道）
 
 - [FB-48-EN-R-006 如何设计 Electron 的 CI/CD、签名、公证与自动发布流水线？](../by-domain/48-electron.md#FB-48-EN-R-006)
-

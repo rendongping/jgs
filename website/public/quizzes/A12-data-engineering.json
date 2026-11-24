@@ -1,136 +1,212 @@
 {
   "domainId": "A12-data-engineering",
   "domainName": "前端数据工程",
+  "version": 1,
   "questions": [
     {
       "id": "A12-q01",
-      "type": "single",
+      "type": "single-choice",
+      "level": "basic",
       "question": "埋点中的\"曝光\"是指？",
+      "answer": [
+        "元素进入可视区"
+      ],
+      "explanation": "曝光埋点指元素进入用户可视区。",
+      "tags": [
+        "埋点",
+        "曝光"
+      ],
       "options": [
         "用户点击元素",
         "元素进入可视区",
         "页面加载完成",
         "用户离开页面"
-      ],
-      "answer": 1,
-      "explanation": "曝光埋点指元素进入用户可视区。"
+      ]
     },
     {
       "id": "A12-q02",
-      "type": "single",
+      "type": "single-choice",
+      "level": "basic",
       "question": "AB 实验中，对照组和实验组必须？",
+      "answer": [
+        "随机分流"
+      ],
+      "explanation": "AB 实验需要随机分流，保证两组可比。",
+      "tags": [
+        "AB 实验"
+      ],
       "options": [
         "人数相等",
         "随机分流",
         "同时看到两个版本",
         "来自不同地区"
-      ],
-      "answer": 1,
-      "explanation": "AB 实验需要随机分流，保证两组可比。"
+      ]
     },
     {
       "id": "A12-q03",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "北极星指标的特点是？",
+      "answer": [
+        "最能反映产品核心价值"
+      ],
+      "explanation": "北极星指标是最能反映产品核心价值的单一指标。",
+      "tags": [
+        "指标体系",
+        "北极星指标"
+      ],
       "options": [
         "越多越好",
         "最能反映产品核心价值",
         "只关注技术",
         "每天变化"
-      ],
-      "answer": 1,
-      "explanation": "北极星指标是最能反映产品核心价值的单一指标。"
+      ]
     },
     {
       "id": "A12-q04",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "以下哪项是护栏指标？",
+      "answer": [
+        "页面加载时间"
+      ],
+      "explanation": "页面加载时间是护栏指标，防止实验带来性能副作用。",
+      "tags": [
+        "护栏指标",
+        "AB 实验"
+      ],
       "options": [
         "转化率",
         "页面加载时间",
         "销售额",
         "新增用户"
-      ],
-      "answer": 1,
-      "explanation": "页面加载时间是护栏指标，防止实验带来性能副作用。"
+      ]
     },
     {
       "id": "A12-q05",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "埋点口径不一致会导致？",
+      "answer": [
+        "数据分析结果不可信"
+      ],
+      "explanation": "口径不一致会导致数据分析结果不可信。",
+      "tags": [
+        "埋点",
+        "数据质量"
+      ],
       "options": [
         "代码更简洁",
         "数据分析结果不可信",
         "页面加载更快",
         "用户流失"
-      ],
-      "answer": 1,
-      "explanation": "口径不一致会导致数据分析结果不可信。"
+      ]
     },
     {
       "id": "A12-q06",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "basic",
       "question": "埋点类型包括？",
-      "options": [
+      "answer": [
         "点击埋点",
         "曝光埋点",
         "页面埋点",
         "自定义事件"
       ],
-      "answer": [0, 1, 2, 3],
-      "explanation": "点击、曝光、页面、自定义事件都是常见埋点类型。"
+      "explanation": "点击、曝光、页面、自定义事件都是常见埋点类型。",
+      "tags": [
+        "埋点"
+      ],
+      "options": [
+        "点击埋点",
+        "曝光埋点",
+        "页面埋点",
+        "自定义事件"
+      ]
     },
     {
       "id": "A12-q07",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "intermediate",
       "question": "AB 实验设计要素包括？",
-      "options": [
+      "answer": [
         "假设和指标",
         "随机分流",
         "样本量计算",
         "护栏指标"
       ],
-      "answer": [0, 1, 2, 3],
-      "explanation": "科学的 AB 实验需要假设、指标、随机分流、样本量和护栏指标。"
+      "explanation": "科学的 AB 实验需要假设、指标、随机分流、样本量和护栏指标。",
+      "tags": [
+        "AB 实验",
+        "实验设计"
+      ],
+      "options": [
+        "假设和指标",
+        "随机分流",
+        "样本量计算",
+        "护栏指标"
+      ]
     },
     {
       "id": "A12-q08",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "intermediate",
       "question": "指标体系分层通常包括？",
+      "answer": [
+        "业务指标",
+        "产品指标",
+        "技术指标"
+      ],
+      "explanation": "指标体系通常分业务、产品、技术三层。",
+      "tags": [
+        "指标体系"
+      ],
       "options": [
         "业务指标",
         "产品指标",
         "技术指标",
         "个人指标"
-      ],
-      "answer": [0, 1, 2],
-      "explanation": "指标体系通常分业务、产品、技术三层。"
+      ]
     },
     {
       "id": "A12-q09",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "以下哪项不是埋点设计原则？",
+      "answer": [
+        "覆盖所有交互"
+      ],
+      "explanation": "埋点应围绕核心目标，不是越多越好，过度埋点会增加治理成本。",
+      "tags": [
+        "埋点",
+        "设计原则"
+      ],
       "options": [
         "口径统一",
         "覆盖所有交互",
         "属性标准化",
         "服务业务目标"
-      ],
-      "answer": 1,
-      "explanation": "埋点应围绕核心目标，不是越多越好，过度埋点会增加治理成本。"
+      ]
     },
     {
       "id": "A12-q10",
-      "type": "single",
+      "type": "single-choice",
+      "level": "advanced",
       "question": "AB 实验中的\"样本污染\"是指？",
+      "answer": [
+        "对照组受到实验组影响"
+      ],
+      "explanation": "样本污染指对照组和实验组互相影响，导致结果不可信。",
+      "tags": [
+        "AB 实验",
+        "样本污染"
+      ],
       "options": [
         "样本量太少",
         "对照组受到实验组影响",
         "实验时间太短",
         "分流不均匀"
-      ],
-      "answer": 1,
-      "explanation": "样本污染指对照组和实验组互相影响，导致结果不可信。"
+      ]
     }
   ]
 }

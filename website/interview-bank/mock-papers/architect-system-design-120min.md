@@ -10,12 +10,12 @@
 
 ## 进阶题（2 道）{#advanced}
 
-1. [FB-01-CA-A-001 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-A-001)
+1. [FB-01-CA-A-001 下面代码的输出是什么？（事件循环嵌套进阶）](../by-domain/01-javascript.md#FB-01-CA-A-001)
 2. [FB-01-CA-A-002 setTimeout 一定准时执行吗？](../by-domain/01-javascript.md#FB-01-CA-A-002)
 
 ## 深入题（3 道）{#proficient}
 
-1. [FB-01-CA-P-001 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-P-001)
+1. [FB-01-CA-P-001 下面代码的输出是什么？（async/await 执行顺序）](../by-domain/01-javascript.md#FB-01-CA-P-001)
 2. [FB-01-CA-P-002 下面代码的输出顺序是什么？catch 能否捕获到错误？](../by-domain/01-javascript.md#FB-01-CA-P-002)
 3. [FB-01-CD-P-001 手写一个符合 Promise/A+ 规范的 Promise。](../by-domain/01-javascript.md#FB-01-CD-P-001)
 

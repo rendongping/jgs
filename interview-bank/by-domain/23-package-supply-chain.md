@@ -1,6 +1,6 @@
 # 包管理与供应链安全面试题
 
-> 本题库共收录 **90** 道面试题（基础 24 / 进阶 24 / 深入 21 / 架构 21）。
+> 本题库共收录 **88** 道面试题（基础 24 / 进阶 24 / 深入 21 / 架构 19）。
 > 本文件收录包管理（Package Management）与供应链安全（Supply Chain Security）相关面试题，目标题量 30 道。
 > 题型覆盖：概念题、代码分析题、场景设计题、系统设计题、工程化题、安全题、性能优化题、综合开放题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-23-CO-B-001"></a>
 ### FB-23-CO-B-001：npm、yarn 与 pnpm 的核心区别是什么？
 
 **题型**：概念题
@@ -80,6 +81,7 @@
 
 ---
 
+<a id="FB-23-CO-B-002"></a>
 ### FB-23-CO-B-002：`dependencies`、`devDependencies` 与 `peerDependencies` 有什么区别？
 
 **题型**：概念题
@@ -154,6 +156,7 @@
 
 ---
 
+<a id="FB-23-CO-B-003"></a>
 ### FB-23-CO-B-003：SemVer 版本号规则是什么？`^`、`~`、`*` 分别代表什么？
 
 **题型**：概念题
@@ -224,6 +227,7 @@ SemVer 格式为 `MAJOR.MINOR.PATCH`，例如 `2.3.1`：
 
 ---
 
+<a id="FB-23-CO-B-004"></a>
 ### FB-23-CO-B-004：什么是 lockfile？为什么需要它？
 
 **题型**：概念题
@@ -289,6 +293,7 @@ lockfile 是包管理器在解析依赖后生成的快照文件，记录了每�
 
 ---
 
+<a id="FB-23-CO-B-005"></a>
 ### FB-23-CO-B-005：执行 `npm install` 后，node_modules 里发生了什么？
 
 **题型**：概念题
@@ -357,6 +362,7 @@ npm install --package-lock-only  # 只更新 lockfile，不安装
 
 ---
 
+<a id="FB-23-CO-B-006"></a>
 ### FB-23-CO-B-006：`peerDependencies` 的作用是什么？什么情况下应该使用？
 
 **题型**：概念题
@@ -435,6 +441,7 @@ npm 7+ 行为变化：
 
 ---
 
+<a id="FB-23-CO-B-007"></a>
 ### FB-23-CO-B-007：什么是幽灵依赖（phantom dependencies）？它有什么危害？
 
 **题型**：概念题
@@ -501,6 +508,7 @@ npm 7+ 行为变化：
 
 ---
 
+<a id="FB-23-CO-B-008"></a>
 ### FB-23-CO-B-008：`npm audit` 是什么？如何用它做依赖安全审计？
 
 **题型**：概念题 / 工程化题
@@ -586,6 +594,7 @@ npm audit --json               # 输出 JSON，便于 CI 集成
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-23-CO-A-009"></a>
 ### FB-23-CO-A-009：包管理器的依赖解析算法与 deduplication 机制是怎样的？
 
 **题型**：概念题
@@ -663,6 +672,7 @@ app
 
 ---
 
+<a id="FB-23-CO-A-010"></a>
 ### FB-23-CO-A-010：npm、yarn Classic、yarn Berry PnP 与 pnpm 的 node_modules 结构有什么区别？
 
 **题型**：概念题
@@ -785,6 +795,7 @@ node_modules/
 
 ---
 
+<a id="FB-23-EN-A-011"></a>
 ### FB-23-EN-A-011：Monorepo 中的 workspace 如何设计？包管理器 workspace 解决了什么问题？
 
 **题型**：工程化题 / 场景设计题
@@ -898,6 +909,7 @@ workspace 协议示例（pnpm）：
 
 ---
 
+<a id="FB-23-CO-A-012"></a>
 ### FB-23-CO-A-012：lockfile 安全与完整性校验是如何工作的？
 
 **题型**：概念题 / 安全题
@@ -986,6 +998,7 @@ npm install
 
 ---
 
+<a id="FB-23-SE-A-013"></a>
 ### FB-23-SE-A-013：供应链攻击有哪些常见手段？如何防御 typosquatting 与恶意包？
 
 **题型**：安全题
@@ -1064,6 +1077,7 @@ Typosquatting 防御：
 
 ---
 
+<a id="FB-23-PE-A-014"></a>
 ### FB-23-PE-A-014：如何做包体积分析？有哪些常用工具和优化手段？
 
 **题型**：性能优化题
@@ -1178,6 +1192,7 @@ npx depcheck
 
 ---
 
+<a id="FB-23-CO-A-015"></a>
 ### FB-23-CO-A-015：`tree-shaking` 是什么？`sideEffects` 字段如何影响它？
 
 **题型**：概念题 / 性能优化题
@@ -1273,6 +1288,7 @@ console.log(add(1, 2));
 
 ---
 
+<a id="FB-23-EN-A-016"></a>
 ### FB-23-EN-A-016：CI 中的依赖缓存策略如何设计？lockfile 在其中起什么作用？
 
 **题型**：工程化题
@@ -1380,6 +1396,7 @@ jobs:
 
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-23-FS-P-017"></a>
 ### FB-23-FS-P-017：pnpm 的 content-addressable store 与 hard link 机制是如何工作的？
 
 **题型**：框架原理题
@@ -1488,6 +1505,7 @@ node_modules/
 
 ---
 
+<a id="FB-23-SE-P-018"></a>
 ### FB-23-SE-P-018：Sigstore、Provenance 与 NPM 发布签名是什么？它们如何提升供应链安全？
 
 **题型**：安全题
@@ -1597,6 +1615,7 @@ npm audit signatures
 
 ---
 
+<a id="FB-23-CO-P-019"></a>
 ### FB-23-CO-P-019：什么是依赖地狱？如何解决版本冲突、循环依赖与依赖分身？
 
 **题型**：概念题
@@ -1733,6 +1752,7 @@ Node.js 会返回未完成的 exports，可能拿到空对象或部分对象。
 
 ---
 
+<a id="FB-23-EN-P-020"></a>
 ### FB-23-EN-P-020：私有 Registry / Verdaccio 如何企业级部署？
 
 **题型**：工程化题 / 系统设计题
@@ -1855,6 +1875,7 @@ GitHub Actions 示例：
 
 ---
 
+<a id="FB-23-SE-P-021"></a>
 ### FB-23-SE-P-021：SBOM 是什么？如何做许可证合规？
 
 **题型**：安全题 / 工程化题
@@ -1969,6 +1990,7 @@ npx license-checker --onlyAllow 'MIT;Apache-2.0;BSD-3-Clause;ISC' --json > licen
 
 ---
 
+<a id="FB-23-CA-P-022"></a>
 ### FB-23-CA-P-022：分析一个依赖版本冲突场景
 
 **题型**：代码分析题
@@ -2080,6 +2102,7 @@ npm install @company/ui-kit@2
 
 ---
 
+<a id="FB-23-CP-P-023"></a>
 ### FB-23-CP-P-023：如何为一个团队选择包管理器？请给出决策矩阵。
 
 **题型**：综合开放题
@@ -2169,8 +2192,9 @@ npm install @company/ui-kit@2
 
 ---
 
-## 架构题（67 道）{#architect}
+## 架构题（65 道）{#architect}
 
+<a id="FB-23-SD-R-024"></a>
 ### FB-23-SD-R-024：如何设计企业级前端依赖治理体系？
 
 **题型**：系统设计题
@@ -2288,6 +2312,7 @@ steps:
 
 ---
 
+<a id="FB-23-SD-R-025"></a>
 ### FB-23-SD-R-025：如何设计前端供应链安全防御体系？
 
 **题型**：系统设计题
@@ -2385,6 +2410,7 @@ steps:
 
 ---
 
+<a id="FB-23-SC-R-026"></a>
 ### FB-23-SC-R-026：从 0 开始设计一个 Monorepo 包管理方案
 
 **题型**：场景设计题 / 系统设计题
@@ -2516,6 +2542,7 @@ jobs:
 
 ---
 
+<a id="FB-23-SD-R-027"></a>
 ### FB-23-SD-R-027：如何设计 lockfile 安全审计与自动化修复平台？
 
 **题型**：系统设计题
@@ -2632,6 +2659,7 @@ jobs:
 
 ---
 
+<a id="FB-23-CP-R-028"></a>
 ### FB-23-CP-R-028：大前端团队如何进行包管理标准化与工具链建设？
 
 **题型**：综合开放题
@@ -2753,6 +2781,7 @@ packages/
 
 ---
 
+<a id="FB-23-SC-R-029"></a>
 ### FB-23-SC-R-029：设计一个依赖漏洞应急响应流程
 
 **题型**：场景设计题
@@ -2872,6 +2901,7 @@ packages/
 
 ---
 
+<a id="FB-23-SD-R-030"></a>
 ### FB-23-SD-R-030：如何设计前端构建产物的 SBOM 与可追溯体系？
 
 **题型**：系统设计题
@@ -2999,6 +3029,7 @@ CI/CD 构建
 **口头回答版**：
 > 可追溯体系要让每个线上产物都能追溯到源码 commit、CI 构建、依赖版本和签名。构建时生成产物、SBOM、Provenance Attestation，并对产物签名，一起归档到产物仓库。SBOM 用 npm sbom 或 CycloneDX 生成，包含依赖和许可证。Provenance 用 GitHub Actions 的 npm provenance 或 Sigstore cosign，记录 commit 和工作流。部署时先验证签名和完整性。还要建一个查询平台，输入版本号就能查来源、扫漏洞。密钥要用 KMS 管理并定期轮换。
 
+<a id="FB-23-CO-B-009"></a>
 ### FB-23-CO-B-009：content-addressable store 中版本号与内容哈希如何协同定位依赖？
 
 **题型**：概念题
@@ -3071,6 +3102,7 @@ registry 理论上禁止覆盖已发布版本，但某些私有 registry 或误�
 
 ---
 
+<a id="FB-23-SC-B-001"></a>
 ### FB-23-SC-B-001：如何为 pnpm 项目启用 npm provenance 并保证 lockfile 与构建来源可审计？
 
 **题型**：场景设计题
@@ -3172,6 +3204,7 @@ jobs:
 
 ---
 
+<a id="FB-23-PE-B-001"></a>
 ### FB-23-PE-B-001：pnpm install 因版本冲突导致解析变慢，如何排查与优化？
 
 **题型**：性能优化题
@@ -3265,6 +3298,7 @@ pnpm 对 peerDependencies 的处理非常严格：
 
 ---
 
+<a id="FB-23-EN-B-001"></a>
 ### FB-23-EN-B-001：在 pnpm 项目中如何检测并清理幽灵依赖？
 
 **题型**：工程化题
@@ -3348,6 +3382,7 @@ pnpm 通过严格依赖树和 hard link 大幅减少了幽灵依赖（phantom de
 
 ---
 
+<a id="FB-23-SE-B-001"></a>
 ### FB-23-SE-B-001：npm install 生命周期脚本（postinstall）有哪些供应链风险？企业应如何防御？
 
 **题型**：安全题
@@ -3432,6 +3467,7 @@ pnpm 通过严格依赖树和 hard link 大幅减少了幽灵依赖（phantom de
 
 ---
 
+<a id="FB-23-SD-B-001"></a>
 ### FB-23-SD-B-001：如何设计企业内部 npm 代理 Registry，实现跨项目依赖去重与统一缓存？
 
 **题型**：系统设计题
@@ -3534,6 +3570,7 @@ pnpm 通过严格依赖树和 hard link 大幅减少了幽灵依赖（phantom de
 
 ---
 
+<a id="FB-23-CP-B-001"></a>
 ### FB-23-CP-B-001：结合 package.json 规范与 lockfile 管理，谈谈依赖标准化的实践经验
 
 **题型**：综合开放题
@@ -3622,6 +3659,7 @@ pnpm 通过严格依赖树和 hard link 大幅减少了幽灵依赖（phantom de
 
 ---
 
+<a id="FB-23-CA-B-001"></a>
 ### FB-23-CA-B-001：分析以下 workspace 引用代码的输出与原因
 
 **题型**：代码分析题
@@ -3723,6 +3761,7 @@ packages/app/node_modules/
 
 ---
 
+<a id="FB-23-SS-A-001"></a>
 ### FB-23-SS-A-001：谈谈你处理 typosquatting 或恶意包供应链事件的实践经验
 
 **题型**：软技能题
@@ -3799,6 +3838,7 @@ packages/app/node_modules/
 
 ---
 
+<a id="FB-23-CO-A-016"></a>
 ### FB-23-CO-A-016：lockfile 中的 integrity 校验与 SBOM 清单有什么核心区别？
 
 **题型**：概念题
@@ -3889,6 +3929,7 @@ packages/app/node_modules/
 
 ---
 
+<a id="FB-23-SC-A-001"></a>
 ### FB-23-SC-A-001：前端 CDN 资源如何引入 Subresource Integrity（SRI）并与 CI 构建流程集成？
 
 **题型**：场景设计题
@@ -3985,6 +4026,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-PE-A-015"></a>
 ### FB-23-PE-A-015：前端项目依赖数量庞大时，如何优化许可证扫描的性能与准确性？
 
 **题型**：性能优化题
@@ -4075,6 +4117,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-EN-A-017"></a>
 ### FB-23-EN-A-017：在 pnpm Monorepo 中如何落地供应链纵深防御体系？
 
 **题型**：工程化题
@@ -4174,6 +4217,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-SE-A-014"></a>
 ### FB-23-SE-A-014：企业私有 npm registry（Verdaccio / Nexus）有哪些常见安全风险与加固措施？
 
 **题型**：安全题
@@ -4273,6 +4317,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-SD-A-001"></a>
 ### FB-23-SD-A-001：在组件库/插件平台中，如何设计 peerDependencies 机制以避免多版本 React/Vue 冲突？
 
 **题型**：系统设计题
@@ -4370,6 +4415,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-CP-A-001"></a>
 ### FB-23-CP-A-001：前端多团队如何建立依赖治理体系？
 
 **题型**：综合开放题
@@ -4473,6 +4519,7 @@ SRI（Subresource Integrity）通过为外部资源指定内容哈希，让浏�
 
 ---
 
+<a id="FB-23-CA-A-001"></a>
 ### FB-23-CA-A-001：分析以下 tree-shaking / sideEffects 相关代码的输出与原因
 
 **题型**：代码分析题
@@ -4574,6 +4621,7 @@ export const Modal = () => <dialog>Open</dialog>;
 
 ---
 
+<a id="FB-23-EN-P-021"></a>
 ### FB-23-EN-P-021：React/Vue 组件库作为宿主依赖项目，如何管理 package-lock.json 与 peerDependencies？
 
 **题型**：工程化题
@@ -4673,6 +4721,7 @@ export const Modal = () => <dialog>Open</dialog>;
 
 ---
 
+<a id="FB-23-SE-P-022"></a>
 ### FB-23-SE-P-022：如何建立第三方依赖的漏洞修复 SLA 与版本维护策略？
 
 **题型**：安全题
@@ -4770,6 +4819,7 @@ export const Modal = () => <dialog>Open</dialog>;
 
 ---
 
+<a id="FB-23-SD-P-001"></a>
 ### FB-23-SD-P-001：如何为 yarn 项目设计 SBOM（软件物料清单）生成与合规审计系统？
 
 **题型**：系统设计题
@@ -4870,6 +4920,7 @@ SBOM 仓库（S3/对象存储 + 数据库索引）
 
 ---
 
+<a id="FB-23-CP-P-024"></a>
 ### FB-23-CP-P-024：lockfile 如何与前端工具链（CI、Docker、Renovate）协同管理？
 
 **题型**：综合开放题
@@ -4968,6 +5019,7 @@ lockfile 不仅是安装快照，也是 CI 缓存、Docker 构建层缓存、自
 
 ---
 
+<a id="FB-23-CA-P-023"></a>
 ### FB-23-CA-P-023：分析以下插件依赖声明代码的输出与原因
 
 **题型**：代码分析题
@@ -5083,6 +5135,7 @@ webpack loader 应该将 webpack 声明为 **peerDependency**，而不是 depend
 
 ---
 
+<a id="FB-23-CD-P-001"></a>
 ### FB-23-CD-P-001：手写一个解析依赖图中某包所有引入路径的工具函数
 
 **题型**：手写代码题
@@ -5205,6 +5258,7 @@ console.log(findDependencyPaths(graph, "lodash"));
 
 ---
 
+<a id="FB-23-FS-P-018"></a>
 ### FB-23-FS-P-018：license-checker 等工具如何扫描 node_modules 并识别许可证冲突？
 
 **题型**：框架原理题
@@ -5292,6 +5346,7 @@ console.log(findDependencyPaths(graph, "lodash"));
 
 ---
 
+<a id="FB-23-SS-P-001"></a>
 ### FB-23-SS-P-001：如何优化大型 Monorepo 的 npm install / pnpm install 流程？
 
 **题型**：软技能题
@@ -5377,6 +5432,7 @@ console.log(findDependencyPaths(graph, "lodash"));
 
 ---
 
+<a id="FB-23-CO-P-020"></a>
 ### FB-23-CO-P-020：node_modules 体积膨胀的原因及包管理器层面的优化原理
 
 **题型**：概念题
@@ -5465,6 +5521,7 @@ console.log(findDependencyPaths(graph, "lodash"));
 
 ---
 
+<a id="FB-23-SD-R-031"></a>
 ### FB-23-SD-R-031：设计一个企业级前端依赖管理平台
 
 **题型**：系统设计题
@@ -5576,6 +5633,7 @@ CI/CD 插件 / CLI（npm/pnpm/yarn 集成）
 
 ---
 
+<a id="FB-23-CP-R-029"></a>
 ### FB-23-CP-R-029：结合 node_modules 结构与包管理器选型，谈谈实践经验
 
 **题型**：综合开放题
@@ -5663,6 +5721,7 @@ CI/CD 插件 / CLI（npm/pnpm/yarn 集成）
 
 ---
 
+<a id="FB-23-CA-R-001"></a>
 ### FB-23-CA-R-001：分析以下 semver 范围解析代码的输出与原因
 
 **题型**：代码分析题
@@ -5765,6 +5824,7 @@ SemVer 规范认为 `0.x.x` 是不稳定版本，任何 minor 更新都可能引
 
 ---
 
+<a id="FB-23-CD-R-001"></a>
 ### FB-23-CD-R-001：手写一个包管理器选型决策矩阵评分函数
 
 **题型**：手写代码题
@@ -5902,6 +5962,7 @@ console.log(result.ranked);
 
 ---
 
+<a id="FB-23-FS-R-001"></a>
 ### FB-23-FS-R-001：前端构建工具链如何处理 node_modules 的 bundle size 优化？
 
 **题型**：框架原理题
@@ -5999,6 +6060,7 @@ console.log(result.ranked);
 
 ---
 
+<a id="FB-23-SS-R-001"></a>
 ### FB-23-SS-R-001：谈谈你在 SemVer 治理与版本发布流程方面的实践经验
 
 **题型**：软技能题
@@ -6086,6 +6148,7 @@ console.log(result.ranked);
 
 ---
 
+<a id="FB-23-CO-R-001"></a>
 ### FB-23-CO-R-001：包管理器选型与 workspace 机制有什么核心区别？
 
 **题型**：概念题
@@ -6172,6 +6235,7 @@ workspace 是包管理器之上的一层组织能力：
 
 ---
 
+<a id="FB-23-SC-R-030"></a>
 ### FB-23-SC-R-030：如何设计前端构建产物供应链安全方案？
 
 **题型**：场景设计题
@@ -6268,6 +6332,7 @@ HTML 中嵌入 SRI 属性
 
 ---
 
+<a id="FB-23-PE-R-001"></a>
 ### FB-23-PE-R-001：大型 Monorepo 中 npm install 变慢，如何在保证安全校验的前提下优化性能？
 
 **题型**：性能优化题
@@ -6356,6 +6421,7 @@ HTML 中嵌入 SRI 属性
 > 大型 Monorepo 安装慢，很多时间是 integrity 校验和 provenance 验证。优化要分层：store 缓存已校验的 tarball，命中时跳过校验；企业代理缓存 Sigstore 结果；开发环境可以关闭 provenance，只在发布 CI 开启；提高并发、多 worker 并行；治理依赖冲突减少虚拟包。但 integrity 不能全局关，缓存本身也要防篡改。
 
 ---
+<a id="FB-23-CO-B-010"></a>
 ### FB-23-CO-B-010：npm 的语义化版本规范是什么？
 
 **题型**：概念题
@@ -6397,6 +6463,7 @@ npm 的语义化版本规范是什么。
 
 ---
 
+<a id="FB-23-CO-B-011"></a>
 ### FB-23-CO-B-011：什么是幽灵依赖？如何避免？
 
 **题型**：概念题
@@ -6435,6 +6502,7 @@ npm 的语义化版本规范是什么。
 
 ---
 
+<a id="FB-23-CO-B-012"></a>
 ### FB-23-CO-B-012：lockfile 是否应该提交到版本控制？为什么？
 
 **题型**：概念题
@@ -6475,6 +6543,7 @@ lockfile 是否应该提交到版本控制？为什么。
 
 ---
 
+<a id="FB-23-CO-A-017"></a>
 ### FB-23-CO-A-017：如何评估是否引入一个新的 npm 包？
 
 **题型**：概念题
@@ -6519,6 +6588,7 @@ lockfile 是否应该提交到版本控制？为什么。
 
 ---
 
+<a id="FB-23-SE-A-015"></a>
 ### FB-23-SE-A-015：供应链攻击有哪些常见形式？
 
 **题型**：安全题
@@ -6566,6 +6636,7 @@ lockfile 是否应该提交到版本控制？为什么。
 
 
 
+<a id="FB-23-CO-B-013"></a>
 ### FB-23-CO-B-013：什么是 npm registry？
 
 **题型**：概念题
@@ -6630,6 +6701,7 @@ registry=https://registry.example.com
 
 ---
 
+<a id="FB-23-CO-B-014"></a>
 ### FB-23-CO-B-014：什么是 scope 包？
 
 **题型**：概念题
@@ -6697,6 +6769,7 @@ scope 包是以 `@scope/name` 形式命名的包，用于将相关包分组到�
 
 ---
 
+<a id="FB-23-CO-B-015"></a>
 ### FB-23-CO-B-015：npm 的 scripts 中 pre/post 钩子是什么？
 
 **题型**：概念题
@@ -6764,6 +6837,7 @@ prebuild → build → postbuild
 
 ---
 
+<a id="FB-23-CO-B-016"></a>
 ### FB-23-CO-B-016：什么是 bundledDependencies？
 
 **题型**：概念题
@@ -6830,6 +6904,7 @@ prebuild → build → postbuild
 
 ---
 
+<a id="FB-23-CO-B-017"></a>
 ### FB-23-CO-B-017：什么是 optionalDependencies？
 
 **题型**：概念题
@@ -6896,6 +6971,7 @@ try {
 
 ---
 
+<a id="FB-23-CO-A-018"></a>
 ### FB-23-CO-A-018：如何评估 npm 包质量？
 
 **题型**：概念题
@@ -6971,6 +7047,7 @@ try {
 
 ---
 
+<a id="FB-23-CO-A-019"></a>
 ### FB-23-CO-A-019：什么是 npm 的 resolutions / overrides？
 
 **题型**：概念题
@@ -7047,6 +7124,7 @@ try {
 
 ---
 
+<a id="FB-23-CO-A-020"></a>
 ### FB-23-CO-A-020：如何处理依赖版本冲突？
 
 **题型**：概念题
@@ -7114,6 +7192,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-CO-A-021"></a>
 ### FB-23-CO-A-021：什么是依赖地狱？
 
 **题型**：概念题
@@ -7179,6 +7258,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-CO-A-022"></a>
 ### FB-23-CO-A-022：node_modules 体积膨胀如何治理？
 
 **题型**：概念题
@@ -7241,6 +7321,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-FS-P-019"></a>
 ### FB-23-FS-P-019：pnpm 的 workspace 协议是什么？
 
 **题型**：原理题
@@ -7309,6 +7390,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-SE-P-023"></a>
 ### FB-23-SE-P-023：私有 registry 有哪些安全风险与加固？
 
 **题型**：安全题
@@ -7385,6 +7467,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-CO-P-021"></a>
 ### FB-23-CO-P-021：node_modules 体积优化原理
 
 **题型**：概念题
@@ -7448,6 +7531,7 @@ yarn why <package>
 
 ---
 
+<a id="FB-23-EN-P-022"></a>
 ### FB-23-EN-P-022：lockfile 与 Renovate 协同管理
 
 **题型**：工程化题
@@ -7521,6 +7605,7 @@ Renovate 是自动化依赖升级工具，会扫描仓库依赖，创建升级 P
 
 ---
 
+<a id="FB-23-CP-P-025"></a>
 ### FB-23-CP-P-025：包管理器标准化实践经验
 
 **题型**：综合开放题
@@ -7590,84 +7675,7 @@ Renovate 是自动化依赖升级工具，会扫描仓库依赖，创建升级 P
 
 ---
 
-### FB-23-SD-R-032：设计一个企业级前端依赖管理平台
-
-**题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
-**面试知识域**：23 包管理与供应链安全
-**标签**：依赖管理、平台、企业级、供应链安全、Monorepo
-**出现频率**：低频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请设计一个企业级前端依赖管理平台，支持依赖治理、安全审计和供应链风险管理。
-
-**参考答案**：
-
-一、平台架构：
-
-```
-项目接入 → 依赖分析 → 安全扫描 → 策略引擎 → 报告与告警
-  ↓           ↓           ↓            ↓
-SBOM 生成   漏洞库      白名单      自动修复 PR
-```
-
-二、核心能力：
-
-1. **依赖画像**：
-   - 自动分析项目依赖树。
-   - 生成 SBOM（软件物料清单）。
-   - 识别过期、未使用、重复依赖。
-
-2. **安全审计**：
-   - 集成 npm audit、Snyk、OSV。
-   - 检测 typosquatting、恶意包。
-   - 扫描 postinstall 脚本风险。
-
-3. **策略引擎**：
-   - 定义允许/禁止使用的包列表。
-   - 版本范围策略。
-   - 许可证合规策略。
-
-4. **自动修复**：
-   - 自动生成升级 PR。
-   - 提供一键修复建议。
-
-5. **可视化**：
-   - 依赖关系图。
-   - 漏洞热力图。
-   - 趋势报表。
-
-三、集成方式：
-
-1. CLI 工具供本地扫描。
-2. CI/CD 插件自动检查。
-3. Web 平台展示治理大盘。
-
-四、治理流程：
-
-1. 新项目接入时扫描基线。
-2. PR 阶段自动检查新增依赖。
-3. 定期全量扫描和历史趋势对比。
-4. 高危漏洞强制修复。
-
-**评分维度**：
-- 架构完整（20%）
-- 核心能力（35%）
-- 集成方式（15%）
-- 治理流程（20%）
-- 可视化（10%）
-
-**常见错误**：
-- 只做扫描不做自动修复
-- 策略过于严格导致业务无法推进
-
-**口头回答版**：
-> 企业级依赖管理平台要有依赖画像、安全审计、策略引擎、自动修复、可视化。接入项目后生成 SBOM，扫描漏洞和恶意包，定义允许使用的包和许可证策略。提供 CLI、CI 插件、Web 平台。PR 阶段检查新增依赖，高危漏洞强制修复。
-
----
-
+<a id="FB-23-CP-R-030"></a>
 ### FB-23-CP-R-030：包管理器选型实践经验
 
 **题型**：综合开放题
@@ -7736,79 +7744,7 @@ SBOM 生成   漏洞库      白名单      自动修复 PR
 
 ---
 
-### FB-23-SC-R-031：如何设计前端构建产物供应链安全方案？
-
-**题型**：场景设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
-**面试知识域**：23 包管理与供应链安全
-**标签**：供应链安全、构建产物、SRI、SBOM、签名
-**出现频率**：低频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请设计一个前端构建产物的供应链安全方案。
-
-**参考答案**：
-
-一、构建环境安全：
-
-1. 使用受信任的 CI/CD runner。
-2. 构建镜像固定版本，定期扫描漏洞。
-3. 构建过程不可变，禁止手动干预。
-
-二、依赖安全：
-
-1. lockfile 完整性校验。
-2. CI 中校验依赖 hash。
-3. 使用私有 registry，控制包来源。
-
-三、产物签名与校验：
-
-1. 构建完成后对产物计算 hash。
-2. 使用 Sigstore/cosign 对产物签名。
-3. 部署时校验签名和 hash。
-
-四、Subresource Integrity（SRI）：
-
-1. HTML 中引用的 JS/CSS 添加 integrity 属性。
-2. 防止 CDN 或传输过程中被篡改。
-
-```html
-<script src="https://cdn.example.com/app.js"
-  integrity="sha384-xxx"
-  crossorigin="anonymous"></script>
-```
-
-五、SBOM 与可追溯：
-
-1. 每次构建生成 SBOM。
-2. 记录依赖来源和构建信息。
-3. 与版本号关联，便于追溯。
-
-六、部署安全：
-
-1. 产物上传到受控存储。
-2. CDN 开启 HTTPS 和版本化路径。
-3. 回滚时使用签名验证的旧版本。
-
-**评分维度**：
-- 构建环境（15%）
-- 依赖安全（20%）
-- 签名校验（20%）
-- SRI（15%）
-- SBOM（15%）
-- 部署安全（15%）
-
-**常见错误**：
-- 只关注依赖安全，忽略产物安全
-- CDN 资源不加 SRI
-
-**口头回答版**：
-> 构建产物供应链安全要从构建环境、依赖、产物签名、SRI、SBOM、部署几方面做。用受信任的 CI runner，lockfile 校验，私有 registry。产物算 hash 并签名，HTML 引用加 SRI。生成 SBOM 记录依赖和构建信息。CDN 用 HTTPS 和版本化路径，回滚要验证签名。
-
----
-
+<a id="FB-23-CO-R-002"></a>
 ### FB-23-CO-R-002：包管理器选型与 workspace 机制的核心区别
 
 **题型**：概念题
@@ -7867,6 +7803,7 @@ SBOM 生成   漏洞库      白名单      自动修复 PR
 
 ---
 
+<a id="FB-23-SD-R-033"></a>
 ### FB-23-SD-R-033：大型 Monorepo 中 install 性能优化
 
 **题型**：系统设计题

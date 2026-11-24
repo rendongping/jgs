@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-51-CO-B-001"></a>
 ### FB-51-CO-B-001：视频编码和封装有什么区别？
 
 **题型**：概念题
@@ -90,6 +91,7 @@ MP4 文件（容器）
 
 ---
 
+<a id="FB-51-CO-B-002"></a>
 ### FB-51-CO-B-002：HLS 和 DASH 流媒体协议的基本原理是什么？
 
 **题型**：概念题
@@ -161,6 +163,7 @@ HLS（HTTP Live Streaming）和 DASH（Dynamic Adaptive Streaming over HTTP）�
 
 ---
 
+<a id="FB-51-CO-B-003"></a>
 ### FB-51-CO-B-003：如何使用 getUserMedia 获取摄像头和麦克风？
 
 **题型**：概念题 / 手写代码题
@@ -248,6 +251,7 @@ const constraints = {
 
 ---
 
+<a id="FB-51-CO-B-004"></a>
 ### FB-51-CO-B-004：Canvas 上绘制视频帧的基本步骤是什么？
 
 **题型**：概念题 / 手写代码题
@@ -329,6 +333,7 @@ video.addEventListener('play', renderFrame);
 
 ---
 
+<a id="FB-51-CO-B-005"></a>
 ### FB-51-CO-B-005：Web Audio API 中的 AudioContext 是什么？
 
 **题型**：概念题
@@ -411,6 +416,7 @@ AudioBufferSourceNode -> AudioContext.destination
 
 ---
 
+<a id="FB-51-PE-B-006"></a>
 ### FB-51-PE-B-006：video 标签的 preload 和 autoplay 属性有什么作用？
 
 **题型**：性能优化题
@@ -478,6 +484,7 @@ AudioBufferSourceNode -> AudioContext.destination
 
 ---
 
+<a id="FB-51-CO-B-007"></a>
 ### FB-51-CO-B-007：字幕文件 WebVTT 和 SRT 有什么区别？
 
 **题型**：概念题
@@ -556,6 +563,7 @@ AudioBufferSourceNode -> AudioContext.destination
 
 ---
 
+<a id="FB-51-CO-B-008"></a>
 ### FB-51-CO-B-008：多媒体内容的无障碍访问需要注意什么？
 
 **题型**：概念题
@@ -642,6 +650,7 @@ AudioBufferSourceNode -> AudioContext.destination
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-51-CO-A-009"></a>
 ### FB-51-CO-A-009：HLS 的 m3u8 文件结构是怎样的？TS 分片的优势是什么？
 
 **题型**：概念题
@@ -733,6 +742,7 @@ high.m3u8
 
 ---
 
+<a id="FB-51-PE-A-010"></a>
 ### FB-51-PE-A-010：视频播放卡顿如何排查和优化？
 
 **题型**：性能优化题
@@ -831,6 +841,7 @@ video.addEventListener('playing', () => console.log('恢复播放'));
 
 ---
 
+<a id="FB-51-CO-A-011"></a>
 ### FB-51-CO-A-011：WebRTC 建立连接的基本流程是什么？
 
 **题型**：概念题
@@ -938,6 +949,7 @@ A                     信令服务器                     B
 
 ---
 
+<a id="FB-51-CD-A-012"></a>
 ### FB-51-CD-A-012：用 Canvas 实现视频截图功能
 
 **题型**：手写代码题
@@ -1056,6 +1068,7 @@ function downloadFrame(video, filename = 'screenshot.png') {
 
 ---
 
+<a id="FB-51-CO-A-013"></a>
 ### FB-51-CO-A-013：MediaRecorder API 如何录制音视频？
 
 **题型**：概念题 / 手写代码题
@@ -1168,6 +1181,7 @@ if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')) {
 
 ---
 
+<a id="FB-51-CO-A-014"></a>
 ### FB-51-CO-A-014：Web Audio API 如何处理音频可视化？
 
 **题型**：概念题 / 手写代码题
@@ -1283,6 +1297,7 @@ audioElement.addEventListener('play', () => {
 
 ---
 
+<a id="FB-51-CO-A-015"></a>
 ### FB-51-CO-A-015：内容保护 DRM 在前端有哪些常见方案？
 
 **题型**：概念题
@@ -1368,6 +1383,7 @@ CDM 解密 -> 解码渲染
 
 ---
 
+<a id="FB-51-CO-A-016"></a>
 ### FB-51-CO-A-016：Web Codecs API 解决了什么问题？
 
 **题型**：概念题
@@ -1463,6 +1479,7 @@ decoder.decode(new EncodedVideoChunk({
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-51-FS-P-017"></a>
 ### FB-51-FS-P-017：HLS 直播低延迟优化方案（LL-HLS）的原理是什么？
 
 **题型**：框架原理题
@@ -1567,6 +1584,7 @@ segment0.m4s
 
 ---
 
+<a id="FB-51-PE-P-018"></a>
 ### FB-51-PE-P-018：WebRTC 中的延迟、抖动和拥塞控制如何实现？
 
 **题型**：性能优化题
@@ -1669,6 +1687,7 @@ stats.forEach(report => {
 
 ---
 
+<a id="FB-51-CO-P-019"></a>
 ### FB-51-CO-P-019：Widevine、FairPlay、PlayReady 三种 DRM 方案有什么区别？
 
 **题型**：概念题
@@ -1757,6 +1776,7 @@ const keys = await access.createMediaKeys();
 
 ---
 
+<a id="FB-51-CD-P-020"></a>
 ### FB-51-CD-P-020：如何用 requestVideoFrameCallback 实现精确的视频帧处理？
 
 **题型**：手写代码题
@@ -1863,6 +1883,7 @@ function processFrame(now, metadata) {
 
 ---
 
+<a id="FB-51-PE-P-021"></a>
 ### FB-51-PE-P-021：图片和视频的前端压缩方案对比？
 
 **题型**：性能优化题
@@ -1966,6 +1987,7 @@ const data = await ffmpeg.readFile('output.mp4');
 
 ---
 
+<a id="FB-51-SC-P-022"></a>
 ### FB-51-SC-P-022：如何实现一个支持多音轨切换的视频播放器？
 
 **题型**：场景设计题
@@ -2061,6 +2083,7 @@ hls.audioTrack = 1;
 
 ---
 
+<a id="FB-51-FS-P-023"></a>
 ### FB-51-FS-P-023：Web Audio 中的 AudioWorklet 和 ScriptProcessorNode 有什么区别？
 
 **题型**：框架原理题
@@ -2159,6 +2182,7 @@ registerProcessor('noise-processor', NoiseProcessor);
 
 ---
 
+<a id="FB-51-CP-P-024"></a>
 ### FB-51-CP-P-024：MSE（Media Source Extensions）在流媒体播放器中的作用是什么？
 
 **题型**：综合开放题
@@ -2267,6 +2291,7 @@ SourceBuffer 管理要点：
 
 ## 架构题（32 道）{#architect}
 
+<a id="FB-51-SD-R-025"></a>
 ### FB-51-SD-R-025：设计一个支持 HLS/DASH/WebRTC 的多协议播放器架构
 
 **题型**：系统设计题
@@ -2381,6 +2406,7 @@ SourceBuffer 管理要点：
 
 ---
 
+<a id="FB-51-SD-R-026"></a>
 ### FB-51-SD-R-026：设计一个低延迟直播系统的前端方案
 
 **题型**：系统设计题
@@ -2498,6 +2524,7 @@ SourceBuffer 管理要点：
 
 ---
 
+<a id="FB-51-SD-R-027"></a>
 ### FB-51-SD-R-027：设计一个浏览器端音视频剪辑工具的技术架构
 
 **题型**：系统设计题
@@ -2629,6 +2656,7 @@ MP4/WebM 文件输出
 
 ---
 
+<a id="FB-51-SC-R-028"></a>
 ### FB-51-SC-R-028：如何实现跨浏览器的统一媒体录制方案？
 
 **题型**：场景设计题
@@ -2746,6 +2774,7 @@ function getSupportedMimeTypes() {
 
 ---
 
+<a id="FB-51-SD-R-029"></a>
 ### FB-51-SD-R-029：设计一个支持 DRM 的商业视频播放器安全架构
 
 **题型**：系统设计题
@@ -2848,6 +2877,7 @@ function getSupportedMimeTypes() {
 
 ---
 
+<a id="FB-51-SD-R-030"></a>
 ### FB-51-SD-R-030：如何评估和监控一个多媒体前端平台的质量？
 
 **题型**：系统设计题
@@ -2992,6 +3022,7 @@ setInterval(() => {
 
 ---
 
+<a id="FB-51-CP-R-031"></a>
 ### FB-51-CP-R-031：多媒体前端技术未来 3-5 年的演进趋势是什么？
 
 **题型**：综合开放题
@@ -3080,6 +3111,7 @@ setInterval(() => {
 > 未来 3 到 5 年，多媒体前端会有几个明显趋势：一是浏览器原生能力越来越强，WebCodecs 让前端能直接编解码，WebTransport 提供更低延迟传输；二是 AV1 这些新编码格式会普及，同等画质更省码率；三是低延迟直播会变成常态，WebRTC、LL-HLS、WebTransport 并用；四是 AI 和多媒体结合更紧密，比如实时字幕、翻译、智能剪辑；五是 WebXR 带来沉浸式体验。对架构师来说，不能只懂前端框架，要懂编解码、协议、性能工程、AI 部署、安全合规，还要能建立多媒体中台和监控体系。
 
 
+<a id="FB-51-CO-A-017"></a>
 ### FB-51-CO-A-017：HTML5 音频和视频标签有哪些常用属性？
 
 **题型**：概念题
@@ -3139,6 +3171,7 @@ HTML5 媒体标签常用属性：
 
 ---
 
+<a id="FB-51-CO-A-018"></a>
 ### FB-51-CO-A-018：如何实现自定义视频播放器控件？
 
 **题型**：概念题
@@ -3205,6 +3238,7 @@ HTML5 媒体标签常用属性：
 
 ---
 
+<a id="FB-51-CO-A-019"></a>
 ### FB-51-CO-A-019：浏览器中的 Media Source Extensions（MSE）是什么？有什么作用？
 
 **题型**：概念题
@@ -3272,6 +3306,7 @@ mediaSource.addEventListener('sourceopen', () => {
 
 ---
 
+<a id="FB-51-CO-A-020"></a>
 ### FB-51-CO-A-020：HLS 和 DASH 有什么区别？
 
 **题型**：概念题
@@ -3327,6 +3362,7 @@ DASH：
 
 ---
 
+<a id="FB-51-CO-A-021"></a>
 ### FB-51-CO-A-021：WebRTC 的核心组件有哪些？
 
 **题型**：概念题
@@ -3390,6 +3426,7 @@ WebRTC 核心组件：
 
 ---
 
+<a id="FB-51-CO-B-009"></a>
 ### FB-51-CO-B-009：浏览器如何捕获屏幕或摄像头？
 
 **题型**：概念题
@@ -3460,6 +3497,7 @@ WebRTC 核心组件：
 
 ---
 
+<a id="FB-51-CO-B-010"></a>
 ### FB-51-CO-B-010：Canvas 如何实现视频帧处理？
 
 **题型**：概念题
@@ -3527,6 +3565,7 @@ Canvas 视频帧处理：
 
 ---
 
+<a id="FB-51-CO-B-011"></a>
 ### FB-51-CO-B-011：什么是 Web Audio API？它有哪些应用场景？
 
 **题型**：概念题
@@ -3597,6 +3636,7 @@ oscillator.start();
 
 ---
 
+<a id="FB-51-CP-P-025"></a>
 ### FB-51-CP-P-025：如何实现音频可视化效果？
 
 **题型**：综合开放题
@@ -3672,6 +3712,7 @@ draw();
 
 ---
 
+<a id="FB-51-CP-P-026"></a>
 ### FB-51-CP-P-026：如何实现浏览器端录音并导出音频文件？
 
 **题型**：综合开放题
@@ -3738,6 +3779,7 @@ draw();
 
 ---
 
+<a id="FB-51-CP-P-027"></a>
 ### FB-51-CP-P-027：如何实现视频转码或格式转换？
 
 **题型**：综合开放题
@@ -3808,6 +3850,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-CP-P-028"></a>
 ### FB-51-CP-P-028：如何实现视频直播的低延迟播放？
 
 **题型**：综合开放题
@@ -3872,6 +3915,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-CP-P-029"></a>
 ### FB-51-CP-P-029：浏览器端如何实现视频剪辑功能？
 
 **题型**：综合开放题
@@ -3938,6 +3982,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-CP-P-030"></a>
 ### FB-51-CP-P-030：如何实现 360 度全景视频播放？
 
 **题型**：综合开放题
@@ -4010,6 +4055,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-CP-P-031"></a>
 ### FB-51-CP-P-031：多媒体前端开发中如何处理不同浏览器的格式兼容性？
 
 **题型**：综合开放题
@@ -4078,6 +4124,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-FS-P-024"></a>
 ### FB-51-FS-P-024：如何实现图片/视频的懒加载和预加载策略？
 
 **题型**：框架原理题
@@ -4144,6 +4191,7 @@ const data = ffmpeg.FS('readFile', 'output.webm');
 
 ---
 
+<a id="FB-51-FS-P-025"></a>
 ### FB-51-FS-P-025：浏览器端如何处理大文件上传？
 
 **题型**：框架原理题
@@ -4216,6 +4264,7 @@ for (let i = 0; i < chunks; i++) {
 
 ---
 
+<a id="FB-51-PE-A-011"></a>
 ### FB-51-PE-A-011：多媒体前端开发中如何进行性能优化？
 
 **题型**：性能优化题
@@ -4283,6 +4332,7 @@ for (let i = 0; i < chunks; i++) {
 
 ---
 
+<a id="FB-51-CO-B-012"></a>
 ### FB-51-CO-B-012：HLS 和 DASH 两种流媒体协议有什么区别？
 
 **题型**：概念题
@@ -4334,6 +4384,7 @@ HLS vs DASH：
 
 ---
 
+<a id="FB-51-PE-A-012"></a>
 ### FB-51-PE-A-012：前端如何实现视频预加载策略？
 
 **题型**：性能优化题
@@ -4394,6 +4445,7 @@ HLS vs DASH：
 
 ---
 
+<a id="FB-51-CO-P-020"></a>
 ### FB-51-CO-P-020：什么是音视频同步（A/V Sync）？前端如何保证？
 
 **题型**：概念题
@@ -4458,6 +4510,7 @@ A/V Sync 概念：
 
 ---
 
+<a id="FB-51-SC-A-001"></a>
 ### FB-51-SC-A-001：如何处理直播中的网络抖动和卡顿？
 
 **题型**：场景设计题
@@ -4521,6 +4574,7 @@ A/V Sync 概念：
 
 ---
 
+<a id="FB-51-CD-A-013"></a>
 ### FB-51-CD-A-013：前端如何生成视频缩略图（thumbnail）？
 
 **题型**：手写代码题
@@ -4587,6 +4641,7 @@ A/V Sync 概念：
 
 ---
 
+<a id="FB-51-CO-P-021"></a>
 ### FB-51-CO-P-021：什么是 CMAF？它如何统一 HLS 和 DASH？
 
 **题型**：概念题
@@ -4649,6 +4704,7 @@ CMAF（Common Media Application Format）：
 
 ---
 
+<a id="FB-51-SC-P-023"></a>
 ### FB-51-SC-P-023：如何在 Web 端实现音视频剪辑功能？
 
 **题型**：场景设计题

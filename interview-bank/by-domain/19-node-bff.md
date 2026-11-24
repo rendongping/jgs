@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-19-CO-B-001"></a>
 ### FB-19-CO-B-001：Node.js 的事件循环是什么？它和浏览器事件循环有什么区别？
 
 **题型**：概念题
@@ -90,6 +91,7 @@ Node.js 事件循环的主要阶段（按顺序执行）：
 
 ---
 
+<a id="FB-19-CO-B-002"></a>
 ### FB-19-CO-B-002：CommonJS 和 ES Module 有什么区别？Node.js 中如何混用？
 
 **题型**：概念题
@@ -166,6 +168,7 @@ Node.js 中混用方式：
 
 ---
 
+<a id="FB-19-CO-B-003"></a>
 ### FB-19-CO-B-003：Buffer 是什么？它有哪些典型使用场景？
 
 **题型**：概念题
@@ -247,6 +250,7 @@ Buffer 是 Node.js 提供的用于处理二进制数据的类。JavaScript 字�
 
 ---
 
+<a id="FB-19-CO-B-004"></a>
 ### FB-19-CO-B-004：Node.js 的 Stream 有哪些类型？各适用于什么场景？
 
 **题型**：概念题
@@ -330,6 +334,7 @@ await pipeline(
 
 ---
 
+<a id="FB-19-CO-B-005"></a>
 ### FB-19-CO-B-005：Promise、async/await 和回调函数有什么区别？Node.js 中如何处理异步错误？
 
 **题型**：概念题
@@ -416,6 +421,7 @@ async function read() {
 
 ---
 
+<a id="FB-19-CO-B-006"></a>
 ### FB-19-CO-B-006：NestJS 的核心概念有哪些？依赖注入（DI）有什么好处？
 
 **题型**：概念题
@@ -499,6 +505,7 @@ export class CatsController {
 
 ---
 
+<a id="FB-19-CO-B-007"></a>
 ### FB-19-CO-B-007：JWT 鉴权的原理是什么？它有什么优缺点？
 
 **题型**：概念题
@@ -576,6 +583,7 @@ JWT 与 Session 对比：
 
 ---
 
+<a id="FB-19-CO-B-008"></a>
 ### FB-19-CO-B-008：什么是 BFF（Backend for Frontend）？为什么需要它？
 
 **题型**：概念题
@@ -656,6 +664,7 @@ Web App / Mobile App
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-19-CA-A-009"></a>
 ### FB-19-CA-A-009：下面代码的输出顺序是什么？为什么？
 
 **题型**：代码分析题
@@ -751,6 +760,7 @@ I/O setTimeout
 
 ---
 
+<a id="FB-19-CD-A-010"></a>
 ### FB-19-CD-A-010：请手写一个简版 EventEmitter
 
 **题型**：手写代码题
@@ -860,6 +870,7 @@ Node.js 原生 EventEmitter 还提供更多功能：
 
 ---
 
+<a id="FB-19-CO-A-011"></a>
 ### FB-19-CO-A-011：Node.js 中进程和线程有什么区别？cluster 模块的作用是什么？
 
 **题型**：概念题
@@ -949,6 +960,7 @@ cluster 的使用场景：
 
 ---
 
+<a id="FB-19-CO-A-012"></a>
 ### FB-19-CO-A-012：RESTful、GraphQL 和 tRPC 各有什么优缺点？如何选择？
 
 **题型**：概念题
@@ -1041,6 +1053,7 @@ BFF 场景选型建议：
 
 ---
 
+<a id="FB-19-CO-A-013"></a>
 ### FB-19-CO-A-013：Redis 缓存有哪些使用策略？如何应对缓存穿透、击穿、雪崩？
 
 **题型**：概念题
@@ -1121,6 +1134,7 @@ async function getUser(id) {
 
 ---
 
+<a id="FB-19-CO-A-014"></a>
 ### FB-19-CO-A-014：Kafka、RabbitMQ、RocketMQ 有什么区别？如何选型？
 
 **题型**：概念题
@@ -1190,6 +1204,7 @@ Node.js 中常用客户端：
 
 ---
 
+<a id="FB-19-CO-A-015"></a>
 ### FB-19-CO-A-015：Prisma 和 TypeORM 有什么区别？如何选择？
 
 **题型**：概念题
@@ -1279,6 +1294,7 @@ export class User {
 
 ---
 
+<a id="FB-19-PE-A-016"></a>
 ### FB-19-PE-A-016：Node.js 服务有哪些常见的性能优化手段？
 
 **题型**：性能优化题
@@ -1359,6 +1375,7 @@ Node.js 服务性能优化可以从多个层面入手：
 
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-19-FS-P-017"></a>
 ### FB-19-FS-P-017：NestJS 的装饰器（Decorator）原理是什么？如何手写一个装饰器？
 
 **题型**：框架原理题
@@ -1476,6 +1493,7 @@ userService.findUser();
 
 ---
 
+<a id="FB-19-CD-P-018"></a>
 ### FB-19-CD-P-018：请手写一个简版 Koa 洋葱圈中间件模型
 
 **题型**：手写代码题
@@ -1586,6 +1604,7 @@ run({}).then(() => console.log('done'));
 
 ---
 
+<a id="FB-19-CO-P-019"></a>
 ### FB-19-CO-P-019：Node.js 的内存管理是怎样的？如何排查内存泄漏？
 
 **题型**：概念题
@@ -1680,6 +1699,7 @@ Node.js 内存限制：
 
 ---
 
+<a id="FB-19-SE-P-020"></a>
 ### FB-19-SE-P-020：Node.js 服务常见的安全漏洞有哪些？如何防御？
 
 **题型**：安全题
@@ -1751,6 +1771,7 @@ app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
 ---
 
+<a id="FB-19-CO-P-021"></a>
 ### FB-19-CO-P-021：gRPC 相比 REST 有什么优势？它基于 HTTP/2 的哪些特性？
 
 **题型**：概念题
@@ -1853,6 +1874,7 @@ message User {
 
 ---
 
+<a id="FB-19-CO-P-022"></a>
 ### FB-19-CO-P-022：微服务之间有哪些通信模式？分布式事务如何解决？
 
 **题型**：概念题
@@ -1934,6 +1956,7 @@ Node.js / BFF 中的实践：
 
 ---
 
+<a id="FB-19-CO-P-023"></a>
 ### FB-19-CO-P-023：数据库连接池、索引优化和慢查询排查有哪些实践经验？
 
 **题型**：概念题
@@ -2017,8 +2040,9 @@ Node.js 中常用连接池：
 
 ---
 
-## 架构题（7 道）{#architect}
+## 架构题（78 道）{#architect}
 
+<a id="FB-19-SD-R-024"></a>
 ### FB-19-SD-R-024：如何设计一个高并发、高可用的 BFF 网关？
 
 **题型**：系统设计题
@@ -2123,6 +2147,7 @@ BFF 网关核心职责：
 
 ---
 
+<a id="FB-19-SD-R-025"></a>
 ### FB-19-SD-R-025：如何设计一个基于 Node.js 的微服务架构？
 
 **题型**：系统设计题
@@ -2220,6 +2245,7 @@ Node.js 技术栈选型：
 
 ---
 
+<a id="FB-19-SD-R-026"></a>
 ### FB-19-SD-R-026：Serverless / Edge 场景下，BFF 应该如何设计？
 
 **题型**：系统设计题
@@ -2320,6 +2346,7 @@ BFF 在 Serverless / Edge 中的设计原则：
 
 ---
 
+<a id="FB-19-SD-R-027"></a>
 ### FB-19-SD-R-027：如何为 Node.js 服务设计一套完整的可观测性体系？
 
 **题型**：系统设计题
@@ -2408,6 +2435,7 @@ Node.js App
 
 ---
 
+<a id="FB-19-SD-R-028"></a>
 ### FB-19-SD-R-028：BFF 如何进行分层与领域聚合设计？
 
 **题型**：系统设计题
@@ -2502,6 +2530,7 @@ Infrastructure Layer（基础设施层）
 
 ---
 
+<a id="FB-19-SD-R-029"></a>
 ### FB-19-SD-R-029：Deno、Bun 与 Node.js 相比各有什么优劣？如何选型？
 
 **题型**：系统设计题
@@ -2580,6 +2609,7 @@ BFF/后端场景：
 
 ---
 
+<a id="FB-19-EN-R-030"></a>
 ### FB-19-EN-R-030：Node.js 服务如何做容器化部署与 CI/CD？
 
 **题型**：工程化题
@@ -2690,6 +2720,7 @@ CI/CD 流程：
 
 ## 基础题（8 道）{#basic-2}
 
+<a id="FB-19-CO-B-031"></a>
 ### FB-19-CO-B-031：package.json 中 dependencies、devDependencies、peerDependencies 有什么区别？
 
 **题型**：概念题
@@ -2745,6 +2776,7 @@ CI/CD 流程：
 
 ---
 
+<a id="FB-19-CO-B-032"></a>
 ### FB-19-CO-B-032：Express / Koa 中间件的工作机制是什么？next() 起什么作用？
 
 **题型**：概念题
@@ -2814,6 +2846,7 @@ Express 适合快速开发，Koa 更适合需要精细控制响应阶段或异�
 
 ---
 
+<a id="FB-19-CO-B-033"></a>
 ### FB-19-CO-B-033：Node.js 中如何处理未捕获的异常，避免进程崩溃？
 
 **题型**：概念题
@@ -2872,6 +2905,7 @@ Express 适合快速开发，Koa 更适合需要精细控制响应阶段或异�
 
 ---
 
+<a id="FB-19-CO-B-034"></a>
 ### FB-19-CO-B-034：Cookie 与 Session 的区别是什么？Node.js 中如何设置 Cookie？
 
 **题型**：概念题
@@ -2935,6 +2969,7 @@ res.cookie('token', 'abc', { httpOnly: true, secure: true, sameSite: 'strict', m
 
 ---
 
+<a id="FB-19-CO-B-035"></a>
 ### FB-19-CO-B-035：什么是 CORS？如何在 Node.js 服务端配置跨域？
 
 **题型**：概念题
@@ -3003,6 +3038,7 @@ app.use((req, res, next) => {
 
 ---
 
+<a id="FB-19-CO-B-036"></a>
 ### FB-19-CO-B-036：常见的 HTTP 状态码有哪些？分别代表什么含义？
 
 **题型**：概念题
@@ -3067,6 +3103,7 @@ BFF 设计建议：
 
 ---
 
+<a id="FB-19-CO-B-037"></a>
 ### FB-19-CO-B-037：Node.js 中如何管理不同环境的配置与敏感信息？
 
 **题型**：概念题
@@ -3132,6 +3169,7 @@ BFF 设计建议：
 
 ---
 
+<a id="FB-19-CD-B-038"></a>
 ### FB-19-CD-B-038：请手写一个极简的 Node.js HTTP 服务器，支持 GET /hello 返回 JSON
 
 **题型**：手写代码题
@@ -3209,6 +3247,7 @@ const parsed = new URL(req.url, `http://${req.headers.host}`);
 
 ## 进阶题（9 道）{#advanced-2}
 
+<a id="FB-19-CO-A-039"></a>
 ### FB-19-CO-A-039：如何为 BFF 下游接口设计超时与重试机制？
 
 **题型**：概念题
@@ -3281,6 +3320,7 @@ await retry(async bail => {
 
 ---
 
+<a id="FB-19-CO-A-040"></a>
 ### FB-19-CO-A-040：什么是熔断、限流、降级？在 BFF 中如何落地？
 
 **题型**：概念题
@@ -3339,6 +3379,7 @@ BFF 落地：
 
 ---
 
+<a id="FB-19-CO-A-041"></a>
 ### FB-19-CO-A-041：如何在 Node.js 接口中实现幂等性设计？
 
 **题型**：概念题
@@ -3408,6 +3449,7 @@ BFF 透传 -> 下游服务 Redis SET key result NX EX 3600
 
 ---
 
+<a id="FB-19-PE-A-042"></a>
 ### FB-19-PE-A-042：Node.js 服务的日志规范应如何设计？如何接入 ELK/Loki？
 
 **题型**：性能优化题
@@ -3472,6 +3514,7 @@ BFF 透传 -> 下游服务 Redis SET key result NX EX 3600
 
 ---
 
+<a id="FB-19-CA-A-043"></a>
 ### FB-19-CA-A-043：分析以下 Express 异步路由的错误处理问题
 
 **题型**：代码分析题
@@ -3556,6 +3599,7 @@ app.get('/user/:id', asyncHandler(async (req, res) => { /* ... */ }));
 
 ---
 
+<a id="FB-19-CD-A-044"></a>
 ### FB-19-CD-A-044：请手写一个基于 Promise 的请求调度器，支持最大并发数
 
 **题型**：手写代码题
@@ -3640,6 +3684,7 @@ promisePool(tasks, 3).then(console.log);
 
 ---
 
+<a id="FB-19-CO-A-045"></a>
 ### FB-19-CO-A-045：TypeScript Node.js 项目有哪些编译运行方案？如何选择？
 
 **题型**：概念题
@@ -3698,6 +3743,7 @@ promisePool(tasks, 3).then(console.log);
 
 ---
 
+<a id="FB-19-CO-A-046"></a>
 ### FB-19-CO-A-046：如何对 Node.js 服务做健康检查？liveness/readiness/startup probe 有什么区别？
 
 **题型**：概念题
@@ -3762,6 +3808,7 @@ app.get('/ready', async (req, res) => {
 
 ---
 
+<a id="FB-19-EN-A-047"></a>
 ### FB-19-EN-A-047：Node.js 项目中的代码质量工具链应如何配置？
 
 **题型**：工程化题
@@ -3827,6 +3874,7 @@ app.get('/ready', async (req, res) => {
 
 ## 深入题（9 道）{#proficient-2}
 
+<a id="FB-19-FS-P-048"></a>
 ### FB-19-FS-P-048：NestJS 中 Guard、Interceptor、Pipe、ExceptionFilter 的执行顺序是什么？
 
 **题型**：框架原理题
@@ -3894,6 +3942,7 @@ Middleware -> Guard -> Interceptor(before) -> Pipe -> Controller -> Interceptor(
 
 ---
 
+<a id="FB-19-SE-P-049"></a>
 ### FB-19-SE-P-049：Node.js 服务如何防御 CSRF、XSS、SQL 注入等常见 Web 攻击？
 
 **题型**：安全题
@@ -3957,6 +4006,7 @@ Node.js 实践：
 
 ---
 
+<a id="FB-19-PE-P-050"></a>
 ### FB-19-PE-P-050：如何定位并优化 Node.js 服务的 CPU 高占用问题？
 
 **题型**：性能优化题
@@ -4021,6 +4071,7 @@ Node.js 实践：
 
 ---
 
+<a id="FB-19-SC-P-051"></a>
 ### FB-19-SC-P-051：BFF 层如何对下游微服务进行统一超时、重试、降级与缓存？
 
 **题型**：场景设计题
@@ -4101,6 +4152,7 @@ Node.js 实践：
 
 ---
 
+<a id="FB-19-CD-P-052"></a>
 ### FB-19-CD-P-052：请手写一个基于 Redis 的分布式限流器
 
 **题型**：手写代码题
@@ -4186,6 +4238,7 @@ async function isAllowed(key, limit, windowMs) {
 
 ---
 
+<a id="FB-19-CO-P-053"></a>
 ### FB-19-CO-P-053：Node.js 中的 AsyncLocalStorage / Async Hooks 有什么作用？
 
 **题型**：概念题
@@ -4252,6 +4305,7 @@ als.run({ traceId: 'xxx' }, async () => {
 
 ---
 
+<a id="FB-19-SC-P-054"></a>
 ### FB-19-SC-P-054：如何设计 BFF 层的统一错误码与响应结构？
 
 **题型**：场景设计题
@@ -4323,6 +4377,7 @@ als.run({ traceId: 'xxx' }, async () => {
 
 ---
 
+<a id="FB-19-PE-P-055"></a>
 ### FB-19-PE-P-055：Node.js 中如何对大文件进行流式上传、下载与断点续传？
 
 **题型**：性能优化题
@@ -4393,6 +4448,7 @@ fs.createReadStream(filePath, { start, end: chunkEnd }).pipe(res);
 
 ---
 
+<a id="FB-19-CO-P-056"></a>
 ### FB-19-CO-P-056：GraphQL BFF 相比 REST BFF 有什么优劣？落地时要注意什么？
 
 **题型**：概念题
@@ -4454,6 +4510,7 @@ fs.createReadStream(filePath, { start, end: chunkEnd }).pipe(res);
 
 ## 架构题（45 道）{#architect-2}
 
+<a id="FB-19-SD-R-057"></a>
 ### FB-19-SD-R-057：如何设计一个多租户、可水平扩展的 BFF 平台？
 
 **题型**：系统设计题
@@ -4525,6 +4582,7 @@ fs.createReadStream(filePath, { start, end: chunkEnd }).pipe(res);
 
 ---
 
+<a id="FB-19-SD-R-058"></a>
 ### FB-19-SD-R-058：如何为 Node.js BFF 设计完整的可观测性体系？
 
 **题型**：系统设计题
@@ -4597,6 +4655,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-059"></a>
 ### FB-19-SD-R-059：如何为 BFF 设计统一的 API 版本治理与兼容性策略？
 
 **题型**：系统设计题
@@ -4661,6 +4720,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-060"></a>
 ### FB-19-SD-R-060：如何设计一个支持多端（Web/H5/小程序/App）的 BFF 数据聚合网关？
 
 **题型**：系统设计题
@@ -4734,6 +4794,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-061"></a>
 ### FB-19-SD-R-061：Node.js 服务在 Kubernetes 中如何做到优雅关闭、弹性伸缩与成本优化？
 
 **题型**：系统设计题
@@ -4798,6 +4859,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-062"></a>
 ### FB-19-SD-R-062：如何设计基于事件驱动与 CQRS 的 BFF 数据同步架构？
 
 **题型**：系统设计题
@@ -4867,6 +4929,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-063"></a>
 ### FB-19-SD-R-063：BFF 层如何与 API 网关、Service Mesh、鉴权中心协同工作？
 
 **题型**：系统设计题
@@ -4930,6 +4993,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-064"></a>
 ### FB-19-SD-R-064：设计一个支持 Serverless / Edge 部署的 BFF 框架需要考虑哪些因素？
 
 **题型**：系统设计题
@@ -4997,6 +5061,7 @@ BFF -> OpenTelemetry SDK
 
 ---
 
+<a id="FB-19-SD-R-065"></a>
 ### FB-19-SD-R-065：单体 BFF 如何演进为领域驱动的微前端 + 微服务协同架构？
 
 **题型**：系统设计题
@@ -5062,6 +5127,7 @@ BFF -> OpenTelemetry SDK
 
 **口头回答版**：
 > 单体 BFF 演进要先做领域建模，划分用户、订单等限界上下文。按微前端和领域逐步拆分，用 Strangler Fig 模式替换旧接口。每个微前端对应一个 BFF 子域，BFF 只编排不持核心业务逻辑。统一错误码、日志、traceId 治理。
+<a id="FB-19-CP-B-001"></a>
 ### FB-19-CP-B-001：Node.js 的事件循环和浏览器有什么区别？
 
 **题型**：综合开放题
@@ -5120,6 +5186,7 @@ console.log('5');
 
 ---
 
+<a id="FB-19-CO-B-038"></a>
 ### FB-19-CO-B-038：什么是 BFF？它解决了什么问题？
 
 **题型**：概念题
@@ -5168,6 +5235,7 @@ BFF 的核心职责：
 
 ---
 
+<a id="FB-19-SC-B-001"></a>
 ### FB-19-SC-B-001：生产环境为什么不建议前端直接调用后端通用服务？
 
 **题型**：场景设计题
@@ -5213,6 +5281,7 @@ BFF 的核心职责：
 
 ---
 
+<a id="FB-19-CP-B-002"></a>
 ### FB-19-CP-B-002：SSR、SSG、ISR 应该怎么选择？
 
 **题型**：综合开放题
@@ -5265,6 +5334,7 @@ SSR、SSG、ISR 应该怎么选择。
 
 ---
 
+<a id="FB-19-CO-A-047"></a>
 ### FB-19-CO-A-047：如何处理 Node.js 服务中的未捕获异常？
 
 **题型**：概念题
@@ -5321,6 +5391,7 @@ SSR、SSG、ISR 应该怎么选择。
 
 ---
 
+<a id="FB-19-CO-A-048"></a>
 ### FB-19-CO-A-048：Serverless 的冷启动问题如何解决？
 
 **题型**：概念题
@@ -5366,6 +5437,7 @@ Serverless 的冷启动问题如何解决。
 
 ---
 
+<a id="FB-19-SD-A-001"></a>
 ### FB-19-SD-A-001：如何设计一个支持高并发的 BFF 服务？
 
 **题型**：系统设计题
@@ -5438,6 +5510,7 @@ app.use(rateLimit({
 
 ---
 
+<a id="FB-19-SD-A-002"></a>
 ### FB-19-SD-A-002：如何设计一个前后端共享类型的 Monorepo 方案？
 
 **题型**：系统设计题
@@ -5510,6 +5583,7 @@ export type User = z.infer<typeof UserSchema>;
 
 ---
 
+<a id="FB-19-SD-P-001"></a>
 ### FB-19-SD-P-001：如何设计一个 Node.js 微服务或 BFF 的日志与链路追踪方案？
 
 **题型**：系统设计题
@@ -5571,6 +5645,7 @@ function log(level, message, meta) {
 
 ---
 
+<a id="FB-19-PE-P-056"></a>
 ### FB-19-PE-P-056：Node.js 服务如何做性能调优？
 
 **题型**：性能优化题
@@ -5630,6 +5705,7 @@ const agent = new http.Agent({ keepAlive: true, maxSockets: 50 });
 
 ---
 
+<a id="FB-19-SE-P-050"></a>
 ### FB-19-SE-P-050：如何保障 Node.js/BFF 服务的安全性？
 
 **题型**：安全题
@@ -5674,6 +5750,7 @@ BFF 安全需要从输入、输出、认证、部署多个层面保障：
 
 ---
 
+<a id="FB-19-SC-P-055"></a>
 ### FB-19-SC-P-055：Deno 和 Bun 与 Node.js 相比各有什么优缺点？什么场景下会选择它们？
 
 **题型**：场景设计题
@@ -5729,6 +5806,7 @@ Node.js、Deno、Bun 都是 JavaScript 运行时，但设计理念不同。
 
 ---
 
+<a id="FB-19-CO-P-057"></a>
 ### FB-19-CO-P-057：谈谈 NestJS 的 Guard、Interceptor、Pipe 分别解决什么问题？
 
 **题型**：概念题
@@ -5810,6 +5888,7 @@ Middleware → Guard → Interceptor（入） → Pipe → Controller → Interc
 
 ---
 
+<a id="FB-19-SC-P-056"></a>
 ### FB-19-SC-P-056：tRPC 和 gRPC 各适用于什么场景？在 BFF 中如何选择？
 
 **题型**：场景设计题
@@ -5864,6 +5943,7 @@ tRPC 和 gRPC 各适用于什么场景？在 BFF 中如何选择。
 
 ---
 
+<a id="FB-19-SC-P-057"></a>
 ### FB-19-SC-P-057：在 BFF 中使用消息队列有哪些典型场景？如何保证消息不丢失？
 
 **题型**：场景设计题
@@ -5922,6 +6002,7 @@ const worker = new Worker('order', async (job) => {
 
 ---
 
+<a id="FB-19-CO-P-058"></a>
 ### FB-19-CO-P-058：如何为 Node.js BFF 服务设计可观测性方案？
 
 **题型**：概念题
@@ -6004,6 +6085,7 @@ const httpDuration = new client.Histogram({
 > 可观测性三大支柱是日志、指标、链路追踪。 1. 日志（Logs）： - 使用结构化 JSON 日志（Pino/Winston）。 - 每个请求生成 traceId，贯穿全链路。 - 使用 AsyncLocalStorage 传递上下文。
 
 
+<a id="FB-19-CO-B-039"></a>
 ### FB-19-CO-B-039：Node.js 中的 process.nextTick 和 setImmediate 有什么区别？
 
 **题型**：概念题
@@ -6067,6 +6149,7 @@ Promise.resolve().then(() => console.log('promise'));
 
 ---
 
+<a id="FB-19-CO-B-040"></a>
 ### FB-19-CO-B-040：什么是 Node.js 中的 EventEmitter？
 
 **题型**：概念题
@@ -6128,6 +6211,7 @@ emitter.emit('message', 'hello');
 
 ---
 
+<a id="FB-19-CO-B-041"></a>
 ### FB-19-CO-B-041：Node.js 中如何读取环境变量？
 
 **题型**：概念题
@@ -6196,6 +6280,7 @@ node --env-file=.env app.js
 
 ---
 
+<a id="FB-19-CO-B-042"></a>
 ### FB-19-CO-B-042：Node.js 中的 path 模块常用方法有哪些？
 
 **题型**：概念题
@@ -6261,6 +6346,7 @@ node --env-file=.env app.js
 
 ---
 
+<a id="FB-19-CO-B-043"></a>
 ### FB-19-CO-B-043：Node.js 中 fs 模块的 readFile 和 createReadStream 有什么区别？
 
 **题型**：概念题
@@ -6330,6 +6416,7 @@ fs.createReadStream('large.log')
 
 ---
 
+<a id="FB-19-CO-A-049"></a>
 ### FB-19-CO-A-049：Node.js 中如何设计 RESTful API 的错误处理？
 
 **题型**：概念题
@@ -6415,6 +6502,7 @@ app.use((err, req, res, next) => {
 
 ---
 
+<a id="FB-19-CO-A-050"></a>
 ### FB-19-CO-A-050：如何在 Node.js 中实现请求限流？
 
 **题型**：概念题
@@ -6504,6 +6592,7 @@ return 1
 
 ---
 
+<a id="FB-19-CO-A-051"></a>
 ### FB-19-CO-A-051：Node.js 中如何处理跨服务事务？
 
 **题型**：概念题
@@ -6573,6 +6662,7 @@ return 1
 
 ---
 
+<a id="FB-19-CO-A-052"></a>
 ### FB-19-CO-A-052：BFF 层如何做数据聚合？
 
 **题型**：概念题
@@ -6651,6 +6741,7 @@ const [user, orders, coupons] = await Promise.all([
 
 ---
 
+<a id="FB-19-CO-A-053"></a>
 ### FB-19-CO-A-053：Node.js 中如何做健康检查？
 
 **题型**：概念题
@@ -6722,6 +6813,7 @@ app.get('/ready', async (req, res) => {
 
 ---
 
+<a id="FB-19-FS-P-049"></a>
 ### FB-19-FS-P-049：NestJS 依赖注入原理是什么？
 
 **题型**：原理题
@@ -6792,6 +6884,7 @@ NestJS 使用 IoC（Inversion of Control）容器管理对象的生命周期和�
 
 ---
 
+<a id="FB-19-SE-P-051"></a>
 ### FB-19-SE-P-051：Node.js 服务安全加固
 
 **题型**：安全题
@@ -6863,6 +6956,7 @@ NestJS 使用 IoC（Inversion of Control）容器管理对象的生命周期和�
 
 ---
 
+<a id="FB-19-PE-P-057"></a>
 ### FB-19-PE-P-057：Node.js 高并发优化
 
 **题型**：性能题
@@ -6936,6 +7030,7 @@ NestJS 使用 IoC（Inversion of Control）容器管理对象的生命周期和�
 
 ---
 
+<a id="FB-19-SC-P-058"></a>
 ### FB-19-SC-P-058：BFF 层统一响应结构设计
 
 **题型**：场景设计题
@@ -7011,6 +7106,7 @@ NestJS 使用 IoC（Inversion of Control）容器管理对象的生命周期和�
 
 ---
 
+<a id="FB-19-CO-P-059"></a>
 ### FB-19-CO-P-059：Node.js 中的 Worker Threads 使用场景
 
 **题型**：概念题
@@ -7085,6 +7181,7 @@ if (isMainThread) {
 
 ---
 
+<a id="FB-19-SD-R-066"></a>
 ### FB-19-SD-R-066：设计一个多租户 BFF 平台
 
 **题型**：系统设计题
@@ -7158,6 +7255,7 @@ if (isMainThread) {
 
 ---
 
+<a id="FB-19-SD-R-067"></a>
 ### FB-19-SD-R-067：Node.js 服务可观测性体系
 
 **题型**：系统设计题
@@ -7226,6 +7324,7 @@ if (isMainThread) {
 
 ---
 
+<a id="FB-19-SD-R-068"></a>
 ### FB-19-SD-R-068：BFF 与 Service Mesh 协同
 
 **题型**：系统设计题
@@ -7295,6 +7394,7 @@ if (isMainThread) {
 
 ---
 
+<a id="FB-19-SD-R-069"></a>
 ### FB-19-SD-R-069：Node.js 服务容器化与 CI/CD
 
 **题型**：系统设计题
@@ -7381,6 +7481,7 @@ CMD ["node", "dist/main.js"]
 
 ---
 
+<a id="FB-19-SD-R-070"></a>
 ### FB-19-SD-R-070：BFF 领域驱动设计
 
 **题型**：系统设计题

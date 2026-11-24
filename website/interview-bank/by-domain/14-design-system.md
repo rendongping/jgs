@@ -16,6 +16,7 @@
 
 ## 基础题（10 道）{#basic}
 
+<a id="FB-14-CO-B-001"></a>
 ### FB-14-CO-B-001：什么是 Design Token？它解决了什么问题？
 
 **题型**：概念题
@@ -77,6 +78,7 @@ Design Token 是设计系统中用于存储视觉设计原子值（如颜色、�
 
 ---
 
+<a id="FB-14-CO-B-002"></a>
 ### FB-14-CO-B-002：原子设计（Atomic Design）的五个层级是什么？
 
 **题型**：概念题
@@ -131,6 +133,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-003"></a>
 ### FB-14-CO-B-003：什么是受控组件（Controlled）和非受控组件（Uncontrolled）？
 
 **题型**：概念题
@@ -184,6 +187,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-004"></a>
 ### FB-14-CO-B-004：组件库 API 命名应该遵循哪些约定？
 
 **题型**：概念题
@@ -233,6 +237,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-005"></a>
 ### FB-14-CO-B-005：组件库中为什么要关注可访问性（a11y）？基础做法有哪些？
 
 **题型**：概念题
@@ -292,6 +297,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-006"></a>
 ### FB-14-CO-B-006：主题切换在前端有哪些实现方式？
 
 **题型**：概念题
@@ -358,6 +364,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-007"></a>
 ### FB-14-CO-B-007：组合（Composition）与配置（Configuration）式组件有什么区别？
 
 **题型**：概念题
@@ -429,6 +436,7 @@ Pages     -> HomePage、ProfilePage
 
 ---
 
+<a id="FB-14-CO-B-008"></a>
 ### FB-14-CO-B-008：BEM 命名规范是什么？在组件库 CSS 架构中如何应用？
 
 **题型**：概念题
@@ -481,6 +489,7 @@ BEM 是 Block-Element-Modifier 的缩写：
 
 ---
 
+<a id="FB-14-CO-B-009"></a>
 ### FB-14-CO-B-009：Storybook 在组件库开发中的主要作用是什么？
 
 **题型**：概念题
@@ -535,6 +544,7 @@ export const Primary = {
 
 ---
 
+<a id="FB-14-CO-B-010"></a>
 ### FB-14-CO-B-010：组件库版本号为什么要遵循语义化版本（SemVer）？
 
 **题型**：概念题
@@ -586,6 +596,7 @@ SemVer 格式 `MAJOR.MINOR.PATCH`：
 **口头回答版**：
 > SemVer 格式 MAJOR.MINOR.PATCH： - MAJOR：破坏性变更（Breaking Change），不兼容的 API 修改。 - MINOR：向后兼容的功能新增。 - PATCH：向后兼容的问题修复。
 
+<a id="FB-14-SC-A-001"></a>
 ### FB-14-SC-A-001：如何基于 Design Token 实现多主题切换？
 
 **题型**：场景设计题
@@ -660,6 +671,7 @@ SemVer 格式 `MAJOR.MINOR.PATCH`：
 
 ---
 
+<a id="FB-14-SC-A-002"></a>
 ### FB-14-SC-A-002：设计一个组件库的深色模式（Dark Mode）方案时需要考虑哪些问题？
 
 **题型**：场景设计题
@@ -708,6 +720,7 @@ if (mq.matches) setTheme('dark');
 
 ---
 
+<a id="FB-14-SC-A-003"></a>
 ### FB-14-SC-A-003：如何提高组件库的可组合性（Composability）？
 
 **题型**：场景设计题
@@ -764,6 +777,7 @@ if (mq.matches) setTheme('dark');
 
 ---
 
+<a id="FB-14-CO-A-001"></a>
 ### FB-14-CO-A-001：什么是 Headless UI？它解决了什么问题？
 
 **题型**：概念题
@@ -824,6 +838,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 ---
 
+<a id="FB-14-SC-A-004"></a>
 ### FB-14-SC-A-004：设计一个通用 Modal 组件时，API 应该如何设计？
 
 **题型**：场景设计题
@@ -890,6 +905,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 ---
 
+<a id="FB-14-SC-A-005"></a>
 ### FB-14-SC-A-005：如何为组件库设计一致且可访问的键盘导航？
 
 **题型**：场景设计题
@@ -939,6 +955,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 ---
 
+<a id="FB-14-CO-A-002"></a>
 ### FB-14-CO-A-002：CSS-in-JS、CSS Modules、BEM 三种方案如何选型？
 
 **题型**：概念题
@@ -990,6 +1007,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 ---
 
+<a id="FB-14-SC-A-006"></a>
 ### FB-14-SC-A-006：如何设计支持响应式的组件？
 
 **题型**：场景设计题
@@ -1073,6 +1091,7 @@ const breakpoints = {
 
 ---
 
+<a id="FB-14-CO-A-003"></a>
 ### FB-14-CO-A-003：视觉回归测试（Visual Regression Testing）是什么？
 
 **题型**：概念题
@@ -1127,6 +1146,7 @@ const breakpoints = {
 
 ---
 
+<a id="FB-14-SC-A-007"></a>
 ### FB-14-SC-A-007：如何建立高效的 design-dev handoff（设计-研发交付）流程？
 
 **题型**：场景设计题
@@ -1179,6 +1199,7 @@ const breakpoints = {
 **口头回答版**：
 > 单一事实来源：以组件库文档站点 + Storybook 作为设计实现的最终参考。 Design Token 双向同步： - 设计侧：Figma Variables 维护 Token。 - 研发侧：JSON/YAML 维护 Token，通过 Style Dictionary 生成代码。
 
+<a id="FB-14-SD-P-001"></a>
 ### FB-14-SD-P-001：如何从 0 到 1 设计一个企业级组件库？
 
 **题型**：系统设计题
@@ -1260,6 +1281,7 @@ tools/
 
 ---
 
+<a id="FB-14-SC-P-001"></a>
 ### FB-14-SC-P-001：组件库出现破坏性变更（Breaking Change）时应如何处理？
 
 **题型**：场景设计题
@@ -1325,6 +1347,7 @@ function Button({ type, variant, ...rest }) {
 
 ---
 
+<a id="FB-14-CO-P-001"></a>
 ### FB-14-CO-P-001：什么是复合组件（Compound Components）模式？
 
 **题型**：概念题
@@ -1399,6 +1422,7 @@ Tabs.Panel = function Panel({ index, children }) {
 
 ---
 
+<a id="FB-14-CO-P-002"></a>
 ### FB-14-CO-P-002：受控组件与非受控组件同时支持时，内部状态如何设计？
 
 **题型**：概念题
@@ -1459,6 +1483,7 @@ function useControllableState({ value, defaultValue, onChange }) {
 
 ---
 
+<a id="FB-14-SC-P-002"></a>
 ### FB-14-SC-P-002：如何设计可扩展的主题系统，支持业务线二次定制？
 
 **题型**：场景设计题
@@ -1531,6 +1556,7 @@ const customTheme = {
 
 ---
 
+<a id="FB-14-CO-P-003"></a>
 ### FB-14-CO-P-003：Design Token 如何与 Figma 设计变量保持同步？
 
 **题型**：概念题
@@ -1587,6 +1613,7 @@ const customTheme = {
 
 ---
 
+<a id="FB-14-SC-P-003"></a>
 ### FB-14-SC-P-003：组件库大版本升级时，如何制定迁移方案？
 
 **题型**：场景设计题
@@ -1649,6 +1676,7 @@ const customTheme = {
 
 ---
 
+<a id="FB-14-CO-P-004"></a>
 ### FB-14-CO-P-004：Render Props、Hooks 与 Compound Components 三种组合模式如何取舍？
 
 **题型**：概念题
@@ -1695,6 +1723,7 @@ const customTheme = {
 
 ---
 
+<a id="FB-14-SC-P-004"></a>
 ### FB-14-SC-P-004：组件库的性能优化有哪些手段？
 
 **题型**：场景设计题
@@ -1759,6 +1788,7 @@ const customTheme = {
 
 ---
 
+<a id="FB-14-CO-P-005"></a>
 ### FB-14-CO-P-005：组件库 Monorepo 工程结构应如何组织？
 
 **题型**：概念题
@@ -1828,6 +1858,7 @@ ds/
 **口头回答版**：
 > - tokens：不依赖其他包，被所有包消费。 - theme：依赖 tokens，提供主题上下文与默认主题。 - shared：被 components、docs 等使用。 - icons：独立包，支持按需引入。
 
+<a id="FB-14-SD-R-001"></a>
 ### FB-14-SD-R-001：如何设计一个跨框架（React/Vue/Svelte）的组件库？
 
 **题型**：系统设计题
@@ -1894,6 +1925,7 @@ packages/
 
 ---
 
+<a id="FB-14-SD-R-002"></a>
 ### FB-14-SD-R-002：如何设计一套 DesignOps 与设计系统平台？
 
 **题型**：系统设计题
@@ -1962,6 +1994,7 @@ packages/
 
 ---
 
+<a id="FB-14-SD-R-003"></a>
 ### FB-14-SD-R-003：如何建设组件库的文档与开发者生态？
 
 **题型**：系统设计题
@@ -2029,6 +2062,7 @@ packages/
 
 ---
 
+<a id="FB-14-SD-R-004"></a>
 ### FB-14-SD-R-004：如何构建组件库的视觉回归测试体系？
 
 **题型**：系统设计题
@@ -2099,6 +2133,7 @@ packages/
 
 ---
 
+<a id="FB-14-SD-R-005"></a>
 ### FB-14-SD-R-005：如何设计支持多品牌的设计系统主题架构？
 
 **题型**：系统设计题
@@ -2172,6 +2207,7 @@ themes/
 
 ---
 
+<a id="FB-14-SD-R-006"></a>
 ### FB-14-SD-R-006：如何治理与度量大型组件库的健康度？
 
 **题型**：系统设计题
@@ -2240,6 +2276,7 @@ themes/
 
 ---
 
+<a id="FB-14-SC-R-001"></a>
 ### FB-14-SC-R-001：从 0 到 1 建设组件库，如何进行技术选型？
 
 **题型**：场景设计题
@@ -2304,6 +2341,7 @@ themes/
 
 ---
 
+<a id="FB-14-SD-R-007"></a>
 ### FB-14-SD-R-007：如何保障设计与研发实现的一致性？
 
 **题型**：系统设计题
@@ -2367,6 +2405,7 @@ themes/
 
 ---
 
+<a id="FB-14-CP-R-001"></a>
 ### FB-14-CP-R-001：展望未来 3-5 年，设计系统与组件库会如何演进？
 
 **题型**：综合开放题
@@ -2434,6 +2473,7 @@ themes/
 
 ---
 
+<a id="FB-14-SD-R-008"></a>
 ### FB-14-SD-R-008：如何构建组件库的可访问性工程化体系？
 
 **题型**：系统设计题
@@ -2509,6 +2549,7 @@ themes/
 
 ---
 
+<a id="FB-14-CO-B-011"></a>
 ### FB-14-CO-B-011：什么是组件库的图标系统（Icon System）？有哪些常见方案？
 
 **题型**：概念题
@@ -2576,6 +2617,7 @@ import { CloseIcon } from '@ds/icons';
 
 ---
 
+<a id="FB-14-CO-B-012"></a>
 ### FB-14-CO-B-012：组件库中的 Slot/插槽机制有什么作用？
 
 **题型**：概念题
@@ -2639,6 +2681,7 @@ Slot/插槽机制允许组件在预定义位置接收外部传入的内容（DOM
 
 ---
 
+<a id="FB-14-CO-B-013"></a>
 ### FB-14-CO-B-013：如何理解组件的 Props 透传（Props Spreading）？
 
 **题型**：概念题
@@ -2702,6 +2745,7 @@ function Button({ loading, children, ...rest }: ButtonProps) {
 
 ---
 
+<a id="FB-14-CO-B-014"></a>
 ### FB-14-CO-B-014：什么是 CSS 自定义属性（CSS Variables）？在组件库中如何使用？
 
 **题型**：概念题
@@ -2766,6 +2810,7 @@ CSS 自定义属性（CSS Variables）是原生支持的变量机制，以 `--` 
 
 ---
 
+<a id="FB-14-CO-B-015"></a>
 ### FB-14-CO-B-015：组件库文档应该包含哪些核心内容？
 
 **题型**：概念题
@@ -2829,6 +2874,7 @@ CSS 自定义属性（CSS Variables）是原生支持的变量机制，以 `--` 
 
 ---
 
+<a id="FB-14-CO-B-016"></a>
 ### FB-14-CO-B-016：什么是 Polymorphic Component（多态组件）？
 
 **题型**：概念题
@@ -2883,6 +2929,7 @@ Polymorphic Component 是指可以通过一个 prop（通常是 `as`）改变其
 
 ---
 
+<a id="FB-14-CO-B-017"></a>
 ### FB-14-CO-B-017：组件库中如何处理浏览器兼容性问题？
 
 **题型**：概念题
@@ -2940,6 +2987,7 @@ Polymorphic Component 是指可以通过一个 prop（通常是 `as`）改变其
 
 ---
 
+<a id="FB-14-CO-B-018"></a>
 ### FB-14-CO-B-018：什么是 Tree Shaking？组件库如何支持它？
 
 **题型**：概念题
@@ -3007,6 +3055,7 @@ Tree Shaking 是构建工具（如 Rollup、Webpack、Vite）在打包时移除�
 
 ---
 
+<a id="FB-14-SC-A-008"></a>
 ### FB-14-SC-A-008：如何设计一个支持多尺寸变体的 Button 组件？
 
 **题型**：场景设计题
@@ -3081,6 +3130,7 @@ interface ButtonProps {
 
 ---
 
+<a id="FB-14-SC-A-009"></a>
 ### FB-14-SC-A-009：设计一个通用 Form 组件时，如何统一校验与错误提示？
 
 **题型**：场景设计题
@@ -3148,6 +3198,7 @@ interface ButtonProps {
 
 ---
 
+<a id="FB-14-SC-A-010"></a>
 ### FB-14-SC-A-010：如何为组件库设计一套图标按需加载方案？
 
 **题型**：场景设计题
@@ -3218,6 +3269,7 @@ import CloseIcon from '@ds/icons/esm/CloseIcon';
 
 ---
 
+<a id="FB-14-SC-A-011"></a>
 ### FB-14-SC-A-011：设计一个可复用的 Table 组件需要考虑哪些扩展点？
 
 **题型**：场景设计题
@@ -3289,6 +3341,7 @@ interface TableProps<T> {
 
 ---
 
+<a id="FB-14-SC-A-012"></a>
 ### FB-14-SC-A-012：如何在组件库中实现平滑的动画与过渡效果？
 
 **题型**：场景设计题
@@ -3358,6 +3411,7 @@ interface TableProps<T> {
 
 ---
 
+<a id="FB-14-SC-A-013"></a>
 ### FB-14-SC-A-013：如何设计一个通用 Notification/Toast 组件？
 
 **题型**：场景设计题
@@ -3430,6 +3484,7 @@ Toast.close(id);
 
 ---
 
+<a id="FB-14-SC-A-014"></a>
 ### FB-14-SC-A-014：如何为组件库设计一致的间距与布局系统？
 
 **题型**：场景设计题
@@ -3490,6 +3545,7 @@ Toast.close(id);
 
 ---
 
+<a id="FB-14-SC-A-015"></a>
 ### FB-14-SC-A-015：组件库如何与 TypeScript 类型系统深度结合？
 
 **题型**：场景设计题
@@ -3552,6 +3608,7 @@ export type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
 
 ---
 
+<a id="FB-14-SC-A-016"></a>
 ### FB-14-SC-A-016：如何设计组件库的按需加载（Tree Shaking + 按需引入）？
 
 **题型**：场景设计题
@@ -3622,6 +3679,7 @@ import '@ds/button/style';
 
 ---
 
+<a id="FB-14-SC-P-005"></a>
 ### FB-14-SC-P-005：如何设计一个支持动态表单的 Form Engine？
 
 **题型**：场景设计题
@@ -3692,6 +3750,7 @@ import '@ds/button/style';
 
 ---
 
+<a id="FB-14-SC-P-006"></a>
 ### FB-14-SC-P-006：组件库如何做 API 兼容与废弃治理？
 
 **题型**：场景设计题
@@ -3756,6 +3815,7 @@ if (process.env.NODE_ENV !== 'production' && props.visible !== undefined) {
 
 ---
 
+<a id="FB-14-SC-P-007"></a>
 ### FB-14-SC-P-007：如何设计支持国际化的组件库？
 
 **题型**：场景设计题
@@ -3829,6 +3889,7 @@ if (process.env.NODE_ENV !== 'production' && props.visible !== undefined) {
 
 ---
 
+<a id="FB-14-SC-P-008"></a>
 ### FB-14-SC-P-008：组件库与低代码平台如何结合？
 
 **题型**：场景设计题
@@ -3895,6 +3956,7 @@ if (process.env.NODE_ENV !== 'production' && props.visible !== undefined) {
 
 ---
 
+<a id="FB-14-SC-P-009"></a>
 ### FB-14-SC-P-009：如何设计组件库的插件与扩展机制？
 
 **题型**：场景设计题
@@ -3964,6 +4026,7 @@ pluginManager.register({
 
 ---
 
+<a id="FB-14-SC-P-010"></a>
 ### FB-14-SC-P-010：大型组件库如何做版本灰度与 AB 实验？
 
 **题型**：场景设计题
@@ -4026,6 +4089,7 @@ pluginManager.register({
 
 ---
 
+<a id="FB-14-CO-P-006"></a>
 ### FB-14-CO-P-006：什么是 Design Token 的 W3C 社区组规范？
 
 **题型**：概念题
@@ -4094,6 +4158,7 @@ W3C Design Tokens Community Group（DTCG）是一个致力于制定 Design Token
 
 ---
 
+<a id="FB-14-CO-P-007"></a>
 ### FB-14-CO-P-007：组件库中的状态机与交互模式如何抽象？
 
 **题型**：概念题
@@ -4160,6 +4225,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-CO-P-008"></a>
 ### FB-14-CO-P-008：如何评估组件库的 bundle size 与运行时性能？
 
 **题型**：概念题
@@ -4217,6 +4283,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-009"></a>
 ### FB-14-SD-R-009：如何设计一个企业级设计系统平台（Design System Platform）？
 
 **题型**：系统设计题
@@ -4273,6 +4340,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-010"></a>
 ### FB-14-SD-R-010：如何构建跨团队的组件库贡献与 Review 流程？
 
 **题型**：系统设计题
@@ -4329,6 +4397,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-011"></a>
 ### FB-14-SD-R-011：如何设计支持 AI 辅助的组件库生成与维护流程？
 
 **题型**：系统设计题
@@ -4389,6 +4458,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-012"></a>
 ### FB-14-SD-R-012：如何设计组件库的长期演进与 Deprecation 战略？
 
 **题型**：系统设计题
@@ -4451,6 +4521,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-013"></a>
 ### FB-14-SD-R-013：如何保障组件库在微前端架构下的样式与行为隔离？
 
 **题型**：系统设计题
@@ -4509,6 +4580,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SD-R-014"></a>
 ### FB-14-SD-R-014：如何设计一套组件库的语义化版本自动化与变更管理？
 
 **题型**：系统设计题
@@ -4576,6 +4648,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SC-R-002"></a>
 ### FB-14-SC-R-002：如何从业务组件沉淀到通用组件库？
 
 **题型**：场景设计题
@@ -4636,6 +4709,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SC-R-003"></a>
 ### FB-14-SC-R-003：如何平衡组件库的一致性与业务灵活性？
 
 **题型**：场景设计题
@@ -4692,6 +4766,7 @@ const popover = usePopover({ ...disclosure });
 
 ---
 
+<a id="FB-14-SC-R-004"></a>
 ### FB-14-SC-R-004：组件库团队如何与产品、设计、业务团队协作？
 
 **题型**：场景设计题
@@ -4751,6 +4826,7 @@ const popover = usePopover({ ...disclosure });
 
 
 
+<a id="FB-14-CO-B-019"></a>
 ### FB-14-CO-B-019：什么是组件库中的 spacing scale？
 
 **题型**：概念题
@@ -4807,6 +4883,7 @@ Spacing scale 是一组预定义的间距值（如 4px、8px、16px、24px、32p
 
 ---
 
+<a id="FB-14-CO-B-020"></a>
 ### FB-14-CO-B-020：什么是 Container Queries？
 
 **题型**：概念题
@@ -4864,6 +4941,7 @@ Container Queries 是 CSS 的一种新特性，允许元素根据其所在容器
 
 ---
 
+<a id="FB-14-CO-B-021"></a>
 ### FB-14-CO-B-021：组件库中为什么要避免 magic number？
 
 **题型**：概念题
@@ -4917,6 +4995,7 @@ Magic number 指代码中没有明确含义、随意写出的数值（如 `width
 
 ---
 
+<a id="FB-14-CO-B-022"></a>
 ### FB-14-CO-B-022：什么是 CSS 的 layer (@layer) ？
 
 **题型**：概念题
@@ -4976,6 +5055,7 @@ Magic number 指代码中没有明确含义、随意写出的数值（如 `width
 
 ---
 
+<a id="FB-14-CO-B-023"></a>
 ### FB-14-CO-B-023：组件库中如何处理 focus 状态？
 
 **题型**：概念题
@@ -5044,6 +5124,7 @@ Magic number 指代码中没有明确含义、随意写出的数值（如 `width
 
 ---
 
+<a id="FB-14-SC-A-017"></a>
 ### FB-14-SC-A-017：如何设计一个 DatePicker 组件？
 
 **题型**：场景设计题
@@ -5119,6 +5200,7 @@ interface DatePickerProps {
 
 ---
 
+<a id="FB-14-SC-A-018"></a>
 ### FB-14-SC-A-018：如何设计一个支持虚拟滚动的 Select？
 
 **题型**：场景设计题
@@ -5193,6 +5275,7 @@ interface VirtualSelectProps {
 
 ---
 
+<a id="FB-14-SC-A-019"></a>
 ### FB-14-SC-A-019：如何设计一个 Skeleton 加载组件？
 
 **题型**：场景设计题
@@ -5278,6 +5361,7 @@ interface VirtualSelectProps {
 
 ---
 
+<a id="FB-14-SC-A-020"></a>
 ### FB-14-SC-A-020：如何设计一个 Steps 步骤条组件？
 
 **题型**：场景设计题
@@ -5357,6 +5441,7 @@ interface StepItem {
 
 ---
 
+<a id="FB-14-SC-A-021"></a>
 ### FB-14-SC-A-021：组件库中如何实现响应式断点？
 
 **题型**：场景设计题
@@ -5438,6 +5523,7 @@ interface StepItem {
 
 ---
 
+<a id="FB-14-SC-P-011"></a>
 ### FB-14-SC-P-011：如何设计一个可拖拽的组件？
 
 **题型**：场景设计题
@@ -5518,6 +5604,7 @@ interface SortableListProps {
 
 ---
 
+<a id="FB-14-SC-P-012"></a>
 ### FB-14-SC-P-012：如何设计组件库的国际化文案管理？
 
 **题型**：场景设计题
@@ -5593,6 +5680,7 @@ import zhCN from '@scope/ui/locale/zh-CN';
 
 ---
 
+<a id="FB-14-SC-P-013"></a>
 ### FB-14-SC-P-013：如何设计组件库的错误边界和降级策略？
 
 **题型**：场景设计题
@@ -5662,6 +5750,7 @@ interface SafeComponentProps {
 
 ---
 
+<a id="FB-14-SC-P-014"></a>
 ### FB-14-SC-P-014：组件库如何支持微前端下的样式隔离？
 
 **题型**：场景设计题
@@ -5728,6 +5817,7 @@ interface SafeComponentProps {
 
 ---
 
+<a id="FB-14-SC-P-015"></a>
 ### FB-14-SC-P-015：如何设计组件库的埋点与可观测性？
 
 **题型**：场景设计题
@@ -5806,6 +5896,7 @@ interface TrackEvent {
 
 ---
 
+<a id="FB-14-SD-R-015"></a>
 ### FB-14-SD-R-015：如何设计组件库的 CI/CD 与发布流水线？
 
 **题型**：系统设计题
@@ -5879,6 +5970,7 @@ install → lint → typecheck → unit test → visual regression → build
 
 ---
 
+<a id="FB-14-SD-R-016"></a>
 ### FB-14-SD-R-016：如何构建组件库的开发者体验（DX）？
 
 **题型**：系统设计题
@@ -5946,6 +6038,7 @@ install → lint → typecheck → unit test → visual regression → build
 
 ---
 
+<a id="FB-14-SD-R-017"></a>
 ### FB-14-SD-R-017：如何设计组件库的暗色/浅色主题自动切换？
 
 **题型**：系统设计题
@@ -6038,6 +6131,7 @@ install → lint → typecheck → unit test → visual regression → build
 
 ---
 
+<a id="FB-14-SC-R-005"></a>
 ### FB-14-SC-R-005：如何从设计系统沉淀业务设计语言？
 
 **题型**：场景设计题
@@ -6105,6 +6199,7 @@ install → lint → typecheck → unit test → visual regression → build
 
 ---
 
+<a id="FB-14-SC-R-006"></a>
 ### FB-14-SC-R-006：如何评估组件库的商业价值？
 
 **题型**：场景设计题

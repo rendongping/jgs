@@ -1,136 +1,205 @@
 {
   "domainId": "L08-tech-governance",
   "domainName": "技术治理与变革管理",
+  "version": 1,
   "questions": [
     {
       "id": "L08-q01",
-      "type": "single",
+      "type": "single-choice",
+      "level": "basic",
       "question": "技术治理的核心目标是？",
+      "answer": [
+        "在创新和规范间平衡，提升协作效率"
+      ],
+      "explanation": "技术治理在创新和规范之间找到平衡，提升协作效率。",
+      "tags": [
+        "技术治理"
+      ],
       "options": [
         "限制创新",
         "在创新和规范间平衡，提升协作效率",
         "增加审批流程",
         "减少技术人员"
-      ],
-      "answer": 1,
-      "explanation": "技术治理在创新和规范之间找到平衡，提升协作效率。"
+      ]
     },
     {
       "id": "L08-q02",
-      "type": "single",
+      "type": "single-choice",
+      "level": "basic",
       "question": "技术债登记册的主要作用是？",
+      "answer": [
+        "可视化和管理技术债"
+      ],
+      "explanation": "技术债登记册用于可视化和管理技术债。",
+      "tags": [
+        "技术债"
+      ],
       "options": [
         "记录 bug",
         "可视化和管理技术债",
         "替代代码注释",
         "统计代码行数"
-      ],
-      "answer": 1,
-      "explanation": "技术债登记册用于可视化和管理技术债。"
+      ]
     },
     {
       "id": "L08-q03",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "以下哪项不是技术治理的常见领域？",
+      "answer": [
+        "员工考勤"
+      ],
+      "explanation": "员工考勤不属于技术治理领域。",
+      "tags": [
+        "技术治理"
+      ],
       "options": [
         "架构治理",
         "代码治理",
         "员工考勤",
         "安全治理"
-      ],
-      "answer": 2,
-      "explanation": "员工考勤不属于技术治理领域。"
+      ]
     },
     {
       "id": "L08-q04",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "推动技术变革时，第一步应该？",
+      "answer": [
+        "找到痛点并建立共识"
+      ],
+      "explanation": "推动变革应先找到痛点并建立共识。",
+      "tags": [
+        "变革管理"
+      ],
       "options": [
         "强制所有人执行",
         "找到痛点并建立共识",
         "购买新工具",
         "立即全面推广"
-      ],
-      "answer": 1,
-      "explanation": "推动变革应先找到痛点并建立共识。"
+      ]
     },
     {
       "id": "L08-q05",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "技术标准的生命周期通常是？",
+      "answer": [
+        "提案 → 评审 → 试行 → 正式发布 → 监督 → 复审"
+      ],
+      "explanation": "技术标准应经过提案、评审、试行、发布、监督、复审。",
+      "tags": [
+        "技术标准"
+      ],
       "options": [
         "提案 → 评审 → 试行 → 正式发布 → 监督 → 复审",
         "领导决定 → 发布 → 结束",
         "写文档 → 发邮件 → 完成",
         "不需要生命周期"
-      ],
-      "answer": 0,
-      "explanation": "技术标准应经过提案、评审、试行、发布、监督、复审。"
+      ]
     },
     {
       "id": "L08-q06",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "basic",
       "question": "技术治理的常见领域包括？",
-      "options": [
+      "answer": [
         "架构治理",
         "代码治理",
         "安全治理",
         "数据治理"
       ],
-      "answer": [0, 1, 2, 3],
-      "explanation": "架构、代码、安全、数据都是技术治理常见领域。"
+      "explanation": "架构、代码、安全、数据都是技术治理常见领域。",
+      "tags": [
+        "技术治理"
+      ],
+      "options": [
+        "架构治理",
+        "代码治理",
+        "安全治理",
+        "数据治理"
+      ]
     },
     {
       "id": "L08-q07",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "basic",
       "question": "技术债类型包括？",
-      "options": [
+      "answer": [
         "代码债",
         "架构债",
         "测试债",
         "文档债"
       ],
-      "answer": [0, 1, 2, 3],
-      "explanation": "代码债、架构债、测试债、文档债都是常见技术债类型。"
+      "explanation": "代码债、架构债、测试债、文档债都是常见技术债类型。",
+      "tags": [
+        "技术债"
+      ],
+      "options": [
+        "代码债",
+        "架构债",
+        "测试债",
+        "文档债"
+      ]
     },
     {
       "id": "L08-q08",
-      "type": "multi",
+      "type": "multiple-choice",
+      "level": "intermediate",
       "question": "推动变革的有效方法包括？",
+      "answer": [
+        "找到痛点",
+        "小范围试点",
+        "展示早期成果"
+      ],
+      "explanation": "找到痛点、试点、展示成果是有效方法，强制全面执行容易遇到阻力。",
+      "tags": [
+        "变革管理"
+      ],
       "options": [
         "找到痛点",
         "小范围试点",
         "展示早期成果",
         "强制全面执行"
-      ],
-      "answer": [0, 1, 2],
-      "explanation": "找到痛点、试点、展示成果是有效方法，强制全面执行容易遇到阻力。"
+      ]
     },
     {
       "id": "L08-q09",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "技术债的最佳管理策略是？",
+      "answer": [
+        "可视、可控、可持续偿还"
+      ],
+      "explanation": "技术债需要可视、可控、可持续偿还，不可能也不必要全部立即还清。",
+      "tags": [
+        "技术债"
+      ],
       "options": [
         "立即全部还清",
         "可视、可控、可持续偿还",
         "视而不见",
         "只还代码债"
-      ],
-      "answer": 1,
-      "explanation": "技术债需要可视、可控、可持续偿还，不可能也不必要全部立即还清。"
+      ]
     },
     {
       "id": "L08-q10",
-      "type": "single",
+      "type": "single-choice",
+      "level": "intermediate",
       "question": "变革阻力通常不来自？",
+      "answer": [
+        "充分的沟通和信任"
+      ],
+      "explanation": "充分沟通和信任会减少阻力，而不是产生阻力。",
+      "tags": [
+        "变革管理"
+      ],
       "options": [
         "习惯改变",
         "对不确定性的恐惧",
         "充分的沟通和信任",
         "利益受损"
-      ],
-      "answer": 2,
-      "explanation": "充分沟通和信任会减少阻力，而不是产生阻力。"
+      ]
     }
   ]
 }

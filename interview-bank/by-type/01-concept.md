@@ -1,20 +1,21 @@
-# 概念题
+# 按题型：概念题
 
-> 本文件按题型收录 **概念题** 相关前端面试题索引。
-> 共收录 **1645** 道题（基础 741 / 进阶 574 / 深入 301 / 架构 29）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **CO（概念题）** 的题目。
+> 共收录 **1638** 道题（基础 740 / 进阶 569 / 深入 300 / 架构 29），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（741 道）{#basic}
+## 基础题（740 道）{#basic}
 
-### JavaScript（19 道）
+### JavaScript（18 道）
 
 - [FB-01-CO-B-001 JavaScript 有哪些数据类型？如何区分原始类型和引用类型？](../by-domain/01-javascript.md#FB-01-CO-B-001)
-- [FB-01-CO-B-002 什么是变量提升？let、const、var 的区别？](../by-domain/01-javascript.md#FB-01-CO-B-002)
+- [FB-01-CO-B-002 什么是变量提升？`let`、`const`、`var` 的区别？](../by-domain/01-javascript.md#FB-01-CO-B-002)
 - [FB-01-CO-B-003 解释一下闭包，并举一个实际应用场景。](../by-domain/01-javascript.md#FB-01-CO-B-003)
 - [FB-01-CO-B-004 箭头函数和普通函数的区别？](../by-domain/01-javascript.md#FB-01-CO-B-004)
-- [FB-01-CO-B-005 解释 this 的指向规则。](../by-domain/01-javascript.md#FB-01-CO-B-005)
-- [FB-01-CO-B-006 map、filter、reduce 的区别是什么？](../by-domain/01-javascript.md#FB-01-CO-B-006)
-- [FB-01-CO-B-007 null 和 undefined 的区别？](../by-domain/01-javascript.md#FB-01-CO-B-007)
+- [FB-01-CO-B-005 解释 `this` 的指向规则。](../by-domain/01-javascript.md#FB-01-CO-B-005)
+- [FB-01-CO-B-006 `map`、`filter`、`reduce` 的区别是什么？](../by-domain/01-javascript.md#FB-01-CO-B-006)
+- [FB-01-CO-B-007 `null` 和 `undefined` 的区别？](../by-domain/01-javascript.md#FB-01-CO-B-007)
 - [FB-01-CO-B-008 什么是深拷贝和浅拷贝？如何实现？](../by-domain/01-javascript.md#FB-01-CO-B-008)
 - [FB-01-CO-B-009 解释事件委托（Event Delegation）。](../by-domain/01-javascript.md#FB-01-CO-B-009)
 - [FB-01-CO-B-010 什么是原型和原型链？](../by-domain/01-javascript.md#FB-01-CO-B-010)
@@ -22,10 +23,9 @@
 - [FB-01-CO-B-012 模板字符串有什么特性？什么是标签模板？](../by-domain/01-javascript.md#FB-01-CO-B-012)
 - [FB-01-CO-B-013 默认参数、剩余参数与展开运算符有什么区别和联系？](../by-domain/01-javascript.md#FB-01-CO-B-013)
 - [FB-01-CO-B-014 正则表达式中常用元字符有哪些？如何写一个简单的手机号校验？](../by-domain/01-javascript.md#FB-01-CO-B-014)
-- [FB-01-CO-B-015 JavaScript 中如何捕获和处理异常？finally 在 return 前后会如何执行？](../by-domain/01-javascript.md#FB-01-CO-B-015)
-- [FB-01-CO-B-016 严格模式下 this 的指向有哪些不同？](../by-domain/01-javascript.md#FB-01-CO-B-016)
-- [FB-01-CO-B-017 JavaScript 有哪些数据类型？如何区分原始类型和引用类型？](../by-domain/01-javascript.md#FB-01-CO-B-017)
-- [FB-01-CO-B-018 Promise 的三种状态是什么？.then 和 .catch 如何链式调用？](../by-domain/01-javascript.md#FB-01-CO-B-018)
+- [FB-01-CO-B-015 JavaScript 中如何捕获和处理异常？`finally` 在 `return` 前后会如何执行？](../by-domain/01-javascript.md#FB-01-CO-B-015)
+- [FB-01-CO-B-016 严格模式下 `this` 的指向有哪些不同？](../by-domain/01-javascript.md#FB-01-CO-B-016)
+- [FB-01-CO-B-018 `Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？](../by-domain/01-javascript.md#FB-01-CO-B-018)
 - [FB-01-CO-B-019 Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？](../by-domain/01-javascript.md#FB-01-CO-B-019)
 
 ### TypeScript（16 道）
@@ -47,7 +47,7 @@
 - [FB-02-CO-B-015 可选属性 ? 与 undefined 在类型上有什么区别？](../by-domain/02-typescript.md#FB-02-CO-B-015)
 - [FB-02-CO-B-016 TypeScript 中 enum 与 const enum 有什么区别？](../by-domain/02-typescript.md#FB-02-CO-B-016)
 
-### Browser（22 道）
+### 浏览器原理（22 道）
 
 - [FB-03-CO-B-001 从输入 URL 到页面首次渲染，浏览器经历了哪些主要阶段？](../by-domain/03-browser.md#FB-03-CO-B-001)
 - [FB-03-CO-B-002 DOM 树和 CSSOM 树分别是什么？浏览器如何构建它们？](../by-domain/03-browser.md#FB-03-CO-B-002)
@@ -105,7 +105,7 @@
 - [FB-05-CO-B-008 HTTPS 证书过期或域名不匹配会发生什么？](../by-domain/05-security.md#FB-05-CO-B-008)
 - [FB-05-CO-B-009 Referrer-Policy 有哪些常见取值？对隐私有什么影响？](../by-domain/05-security.md#FB-05-CO-B-009)
 
-### HTML/CSS（19 道）
+### HTML / CSS（19 道）
 
 - [FB-06-CO-B-001 什么是语义化 HTML？为什么要使用语义化标签？](../by-domain/06-html-css.md#FB-06-CO-B-001)
 - [FB-06-CO-B-002 标准盒模型和 IE 盒模型有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-002)
@@ -127,14 +127,14 @@
 - [FB-06-CO-B-018 HTML5 新增了哪些结构化标签？](../by-domain/06-html-css.md#FB-06-CO-B-018)
 - [FB-06-CO-B-019 meta viewport 有哪些常见属性及作用？](../by-domain/06-html-css.md#FB-06-CO-B-019)
 
-### 可访问性（a11y）（16 道）
+### 可访问性（16 道）
 
 - [FB-07-CO-B-001 什么是语义化 HTML？它对可访问性有什么价值？](../by-domain/07-a11y.md#FB-07-CO-B-001)
-- [FB-07-CO-B-002 图片的 alt 属性应该怎么写？哪些情况可以留空？](../by-domain/07-a11y.md#FB-07-CO-B-002)
+- [FB-07-CO-B-002 图片的 `alt` 属性应该怎么写？哪些情况可以留空？](../by-domain/07-a11y.md#FB-07-CO-B-002)
 - [FB-07-CO-B-003 如何为表单控件提供可访问的标签？](../by-domain/07-a11y.md#FB-07-CO-B-003)
-- [FB-07-CO-B-004 键盘导航的基础原则是什么？tabindex 如何使用？](../by-domain/07-a11y.md#FB-07-CO-B-004)
+- [FB-07-CO-B-004 键盘导航的基础原则是什么？`tabindex` 如何使用？](../by-domain/07-a11y.md#FB-07-CO-B-004)
 - [FB-07-CO-B-005 颜色对比度对可访问性有什么要求？如何检测？](../by-domain/07-a11y.md#FB-07-CO-B-005)
-- [FB-07-CO-B-006 为什么 placeholder 不能替代 label？](../by-domain/07-a11y.md#FB-07-CO-B-006)
+- [FB-07-CO-B-006 为什么 `placeholder` 不能替代 `label`？](../by-domain/07-a11y.md#FB-07-CO-B-006)
 - [FB-07-CO-B-007 如何为表单错误提示提供无障碍支持？](../by-domain/07-a11y.md#FB-07-CO-B-007)
 - [FB-07-CO-B-008 什么是 Web 无障碍（a11y）？为什么要关注它？](../by-domain/07-a11y.md#FB-07-CO-B-008)
 - [FB-07-CO-B-009 解释 WCAG 的 POUR 四项原则。](../by-domain/07-a11y.md#FB-07-CO-B-009)
@@ -256,14 +256,14 @@
 - [FB-13-CO-B-015 什么是回归测试（Regression Testing）？](../by-domain/13-code-quality.md#FB-13-CO-B-015)
 - [FB-13-CO-B-016 什么是 CI？前端为什么要在 CI 中跑测试？](../by-domain/13-code-quality.md#FB-13-CO-B-016)
 - [FB-13-CO-B-017 .gitignore 与 .eslintignore 的作用和区别是什么？](../by-domain/13-code-quality.md#FB-13-CO-B-017)
-- [FB-13-CO-B-018 为什么测试文件常用 __tests__ 或 *.test.ts 命名？](../by-domain/13-code-quality.md#FB-13-CO-B-018)
+- [FB-13-CO-B-018 为什么测试文件常用 `__tests__` 或 `*.test.ts` 命名？](../by-domain/13-code-quality.md#FB-13-CO-B-018)
 - [FB-13-CO-B-019 什么是测试环境（test environment）？为什么需要配置它？](../by-domain/13-code-quality.md#FB-13-CO-B-019)
 - [FB-13-CO-B-020 什么是测试用例（test case）？一条好的测试用例有哪些特征？](../by-domain/13-code-quality.md#FB-13-CO-B-020)
 - [FB-13-CO-B-021 ESLint 和 Prettier 有什么区别？](../by-domain/13-code-quality.md#FB-13-CO-B-021)
 - [FB-13-CO-B-022 什么是 Husky 和 lint-staged？](../by-domain/13-code-quality.md#FB-13-CO-B-022)
 - [FB-13-CO-B-023 什么是测试金字塔？](../by-domain/13-code-quality.md#FB-13-CO-B-023)
 
-### 设计系统与组件库（23 道）
+### 设计体系与组件库（23 道）
 
 - [FB-14-CO-B-001 什么是 Design Token？它解决了什么问题？](../by-domain/14-design-system.md#FB-14-CO-B-001)
 - [FB-14-CO-B-002 原子设计（Atomic Design）的五个层级是什么？](../by-domain/14-design-system.md#FB-14-CO-B-002)
@@ -404,7 +404,7 @@
 - [FB-19-CO-B-042 Node.js 中的 path 模块常用方法有哪些？](../by-domain/19-node-bff.md#FB-19-CO-B-042)
 - [FB-19-CO-B-043 Node.js 中 fs 模块的 readFile 和 createReadStream 有什么区别？](../by-domain/19-node-bff.md#FB-19-CO-B-043)
 
-### Git 工作流与变更管理（24 道）
+### Git 工作流（24 道）
 
 - [FB-20-CO-B-001 请简述 Git 中工作区、暂存区和本地仓库的关系](../by-domain/20-git-workflow.md#FB-20-CO-B-001)
 - [FB-20-CO-B-002 Git 中 branch 是什么？如何创建和切换分支？](../by-domain/20-git-workflow.md#FB-20-CO-B-002)
@@ -431,7 +431,7 @@
 - [FB-20-CO-B-046 git clean 的作用？](../by-domain/20-git-workflow.md#FB-20-CO-B-046)
 - [FB-20-CO-B-047 git archive 是什么？](../by-domain/20-git-workflow.md#FB-20-CO-B-047)
 
-### 开发者体验与工程效能（13 道）
+### 开发者体验（13 道）
 
 - [FB-21-CO-B-001 什么是开发者体验（DX），它和用户体验（UX）有什么关系？](../by-domain/21-dx.md#FB-21-CO-B-001)
 - [FB-21-CO-B-003 Monorepo 和 Multirepo 在开发者体验上有什么差异？](../by-domain/21-dx.md#FB-21-CO-B-003)
@@ -466,13 +466,13 @@
 ### 包管理与供应链安全（17 道）
 
 - [FB-23-CO-B-001 npm、yarn 与 pnpm 的核心区别是什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-001)
-- [FB-23-CO-B-002 dependencies、devDependencies 与 peerDependencies 有什么区别？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-002)
-- [FB-23-CO-B-003 SemVer 版本号规则是什么？^、~、* 分别代表什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-003)
+- [FB-23-CO-B-002 `dependencies`、`devDependencies` 与 `peerDependencies` 有什么区别？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-002)
+- [FB-23-CO-B-003 SemVer 版本号规则是什么？`^`、`~`、`*` 分别代表什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-003)
 - [FB-23-CO-B-004 什么是 lockfile？为什么需要它？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-004)
-- [FB-23-CO-B-005 执行 npm install 后，node_modules 里发生了什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-005)
-- [FB-23-CO-B-006 peerDependencies 的作用是什么？什么情况下应该使用？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-006)
+- [FB-23-CO-B-005 执行 `npm install` 后，node_modules 里发生了什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-005)
+- [FB-23-CO-B-006 `peerDependencies` 的作用是什么？什么情况下应该使用？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-006)
 - [FB-23-CO-B-007 什么是幽灵依赖（phantom dependencies）？它有什么危害？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-007)
-- [FB-23-CO-B-008 npm audit 是什么？如何用它做依赖安全审计？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-008)
+- [FB-23-CO-B-008 `npm audit` 是什么？如何用它做依赖安全审计？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-008)
 - [FB-23-CO-B-009 content-addressable store 中版本号与内容哈希如何协同定位依赖？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-009)
 - [FB-23-CO-B-010 npm 的语义化版本规范是什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-010)
 - [FB-23-CO-B-011 什么是幽灵依赖？如何避免？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-011)
@@ -642,7 +642,7 @@
 - [FB-34-CO-B-010 什么是图表的可访问性](../by-domain/34-visualization-graphics.md#FB-34-CO-B-010)
 - [FB-34-CO-B-011 可视化图表的基本元素](../by-domain/34-visualization-graphics.md#FB-34-CO-B-011)
 
-### Serverless/Edge（13 道）
+### Serverless / Edge（13 道）
 
 - [FB-35-CO-B-001 什么是 Serverless/FaaS？它解决了什么问题？](../by-domain/35-serverless-edge.md#FB-35-CO-B-001)
 - [FB-35-CO-B-002 Edge Computing 与传统 CDN 有什么区别？](../by-domain/35-serverless-edge.md#FB-35-CO-B-002)
@@ -726,7 +726,7 @@
 - [FB-41-CO-B-009 Scrum 中的三个角色是什么？](../by-domain/41-project-management.md#FB-41-CO-B-009)
 - [FB-41-CO-B-010 什么是 OKR？](../by-domain/41-project-management.md#FB-41-CO-B-010)
 
-### 招聘（8 道）
+### 招聘与组织（8 道）
 
 - [FB-42-CO-B-001 什么是人才画像？前端岗位的人才画像通常包含哪些维度？](../by-domain/42-hiring.md#FB-42-CO-B-001)
 - [FB-42-CO-B-002 一份好的前端 JD 应该包含哪些要素？](../by-domain/42-hiring.md#FB-42-CO-B-002)
@@ -737,7 +737,7 @@
 - [FB-42-CO-B-009 什么是人才画像？](../by-domain/42-hiring.md#FB-42-CO-B-009)
 - [FB-42-CO-B-010 绩效反馈的 SBI 模型是什么？](../by-domain/42-hiring.md#FB-42-CO-B-010)
 
-### 技术品牌与布道（12 道）
+### 技术品牌（12 道）
 
 - [FB-43-CO-B-001 什么是技术品牌？它对企业或技术团队有什么价值？](../by-domain/43-tech-branding.md#FB-43-CO-B-001)
 - [FB-43-CO-B-002 技术影响力与技术品牌有什么区别和联系？](../by-domain/43-tech-branding.md#FB-43-CO-B-002)
@@ -752,7 +752,7 @@
 - [FB-43-CO-B-011 如何鼓励不擅长写作的工程师参与技术内容创作？](../by-domain/43-tech-branding.md#FB-43-CO-B-011)
 - [FB-43-CO-B-012 技术演讲前，你会做哪些准备？](../by-domain/43-tech-branding.md#FB-43-CO-B-012)
 
-### 技术治理与合规（14 道）
+### 技术治理（14 道）
 
 - [FB-44-CO-B-001 什么是技术治理？它和日常技术管理有什么区别？](../by-domain/44-tech-governance.md#FB-44-CO-B-001)
 - [FB-44-CO-B-002 前端技术规范与标准通常包含哪些类型？](../by-domain/44-tech-governance.md#FB-44-CO-B-002)
@@ -798,12 +798,12 @@
 
 ### Flutter（11 道）
 
-- [FB-47-CO-B-001 Dart 的 null safety 是什么？?、!、late 分别怎么用？](../by-domain/47-flutter.md#FB-47-CO-B-001)
+- [FB-47-CO-B-001 Dart 的 null safety 是什么？`?`、`!`、`late` 分别怎么用？](../by-domain/47-flutter.md#FB-47-CO-B-001)
 - [FB-47-CO-B-002 StatelessWidget 和 StatefulWidget 有什么区别？](../by-domain/47-flutter.md#FB-47-CO-B-002)
-- [FB-47-CO-B-003 Flutter 中 Key 的作用是什么？什么时候需要用 Key？](../by-domain/47-flutter.md#FB-47-CO-B-003)
+- [FB-47-CO-B-003 Flutter 中 `Key` 的作用是什么？什么时候需要用 `Key`？](../by-domain/47-flutter.md#FB-47-CO-B-003)
 - [FB-47-CO-B-004 Hot Reload 和 Hot Restart 有什么区别？](../by-domain/47-flutter.md#FB-47-CO-B-004)
-- [FB-47-CO-B-005 StatefulWidget 中 setState 做了什么？使用时有何注意？](../by-domain/47-flutter.md#FB-47-CO-B-005)
-- [FB-47-CO-B-007 pubspec.yaml 在 Flutter 项目中的作用是什么？](../by-domain/47-flutter.md#FB-47-CO-B-007)
+- [FB-47-CO-B-005 StatefulWidget 中 `setState` 做了什么？使用时有何注意？](../by-domain/47-flutter.md#FB-47-CO-B-005)
+- [FB-47-CO-B-007 `pubspec.yaml` 在 Flutter 项目中的作用是什么？](../by-domain/47-flutter.md#FB-47-CO-B-007)
 - [FB-47-CO-B-008 请简述 Flutter 的 Widget Tree、Element Tree 和 Render Tree 之间的关系。](../by-domain/47-flutter.md#FB-47-CO-B-008)
 - [FB-47-CO-B-009 Flutter 中的路由管理有哪些方式？](../by-domain/47-flutter.md#FB-47-CO-B-009)
 - [FB-47-CO-B-010 Flutter 如何实现异步编程？Future 和 Stream 有什么区别？](../by-domain/47-flutter.md#FB-47-CO-B-010)
@@ -840,16 +840,16 @@
 
 - [FB-50-CO-B-001 WebGPU 与 WebGL 的核心区别是什么？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-001)
 - [FB-50-CO-B-002 简述 WebGPU 的渲染管线主要阶段。](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-002)
-- [FB-50-CO-B-003 GPUAdapter、GPUDevice 和 GPUQueue 之间是什么关系？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-003)
+- [FB-50-CO-B-003 `GPUAdapter`、`GPUDevice` 和 `GPUQueue` 之间是什么关系？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-003)
 - [FB-50-CO-B-004 WebGPU 中 Buffer 有哪些主要用途和 Usage 标志？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-004)
-- [FB-50-CO-B-005 GPUTexture 与 GPUSampler 有什么区别？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-005)
+- [FB-50-CO-B-005 `GPUTexture` 与 `GPUSampler` 有什么区别？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-005)
 - [FB-50-CO-B-006 Bind Group 在 WebGPU 中起什么作用？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-006)
 - [FB-50-CO-B-008 Three.js / Babylon.js 与 WebGPU 是什么关系？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-008)
 - [FB-50-CO-B-009 WebGPU 中如何实现一个基本的三角形渲染？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-009)
 - [FB-50-CO-B-010 WebGPU 的 BindGroup 是什么？有什么作用？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-010)
 - [FB-50-CO-B-011 WebGPU 如何实现通用计算（GPGPU）？](../by-domain/50-webgpu-graphics.md#FB-50-CO-B-011)
 
-### 多媒体（Multimedia）（11 道）
+### 音视频前端（11 道）
 
 - [FB-51-CO-B-001 视频编码和封装有什么区别？](../by-domain/51-multimedia.md#FB-51-CO-B-001)
 - [FB-51-CO-B-002 HLS 和 DASH 流媒体协议的基本原理是什么？](../by-domain/51-multimedia.md#FB-51-CO-B-002)
@@ -863,7 +863,7 @@
 - [FB-51-CO-B-011 什么是 Web Audio API？它有哪些应用场景？](../by-domain/51-multimedia.md#FB-51-CO-B-011)
 - [FB-51-CO-B-012 HLS 和 DASH 两种流媒体协议有什么区别？](../by-domain/51-multimedia.md#FB-51-CO-B-012)
 
-### 低代码（8 道）
+### 低代码 / 搭建（8 道）
 
 - [FB-52-CO-B-001 低代码（Low-Code）和无代码（No-Code）有什么区别？](../by-domain/52-low-code.md#FB-52-CO-B-001)
 - [FB-52-CO-B-002 什么是搭建协议（Schema）？它在低代码平台中起什么作用？](../by-domain/52-low-code.md#FB-52-CO-B-002)
@@ -912,20 +912,20 @@
 - [FB-56-CO-B-007 低代码/无代码平台主要解决什么问题？](../by-domain/56-industry.md#FB-56-CO-B-007)
 - [FB-56-CO-B-008 AI 工程化浪潮对前端岗位带来了哪些影响？](../by-domain/56-industry.md#FB-56-CO-B-008)
 
-## 进阶题（574 道）{#advanced}
+## 进阶题（569 道）{#advanced}
 
 ### JavaScript（17 道）
 
-- [FB-01-CO-A-001 解释 Promise 的链式调用原理。](../by-domain/01-javascript.md#FB-01-CO-A-001)
-- [FB-01-CO-A-002 for...of 和 for...in 的区别？](../by-domain/01-javascript.md#FB-01-CO-A-002)
-- [FB-01-CO-A-003 解释 Object.defineProperty 和 Proxy 的区别。](../by-domain/01-javascript.md#FB-01-CO-A-003)
-- [FB-01-CO-A-004 解释 Symbol 的用途。](../by-domain/01-javascript.md#FB-01-CO-A-004)
-- [FB-01-CO-A-005 Map、Set、WeakMap、WeakSet 的区别和使用场景是什么？](../by-domain/01-javascript.md#FB-01-CO-A-005)
-- [FB-01-CO-A-006 ES6 class 继承的原理是什么？与 ES5 寄生组合式继承如何对应？](../by-domain/01-javascript.md#FB-01-CO-A-006)
-- [FB-01-CO-A-007 new 操作符在执行时具体做了哪些事？](../by-domain/01-javascript.md#FB-01-CO-A-007)
-- [FB-01-CO-A-008 CommonJS 和 ES Module 在循环依赖时的行为有什么不同？](../by-domain/01-javascript.md#FB-01-CO-A-008)
-- [FB-01-CO-A-009 如何理解 this 的绑定规则？优先级是怎样的？](../by-domain/01-javascript.md#FB-01-CO-A-009)
-- [FB-01-CO-A-010 原型链是什么？__proto__、prototype、constructor 的关系？](../by-domain/01-javascript.md#FB-01-CO-A-010)
+- [FB-01-CO-A-001 解释 `Promise` 的链式调用原理。](../by-domain/01-javascript.md#FB-01-CO-A-001)
+- [FB-01-CO-A-002 `for...of` 和 `for...in` 的区别？](../by-domain/01-javascript.md#FB-01-CO-A-002)
+- [FB-01-CO-A-003 解释 `Object.defineProperty` 和 `Proxy` 的区别。](../by-domain/01-javascript.md#FB-01-CO-A-003)
+- [FB-01-CO-A-004 解释 `Symbol` 的用途。](../by-domain/01-javascript.md#FB-01-CO-A-004)
+- [FB-01-CO-A-005 `Map`、`Set`、`WeakMap`、`WeakSet` 的区别和使用场景是什么？](../by-domain/01-javascript.md#FB-01-CO-A-005)
+- [FB-01-CO-A-006 ES6 `class` 继承的原理是什么？与 ES5 寄生组合式继承如何对应？](../by-domain/01-javascript.md#FB-01-CO-A-006)
+- [FB-01-CO-A-007 `new` 操作符在执行时具体做了哪些事？](../by-domain/01-javascript.md#FB-01-CO-A-007)
+- [FB-01-CO-A-008 `CommonJS` 和 `ES Module` 在循环依赖时的行为有什么不同？](../by-domain/01-javascript.md#FB-01-CO-A-008)
+- [FB-01-CO-A-009 如何理解 `this` 的绑定规则？优先级是怎样的？](../by-domain/01-javascript.md#FB-01-CO-A-009)
+- [FB-01-CO-A-010 原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？](../by-domain/01-javascript.md#FB-01-CO-A-010)
 - [FB-01-CO-A-011 解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？](../by-domain/01-javascript.md#FB-01-CO-A-011)
 - [FB-01-CO-A-012 Object.is 与 === 有什么区别？](../by-domain/01-javascript.md#FB-01-CO-A-012)
 - [FB-01-CO-A-013 ArrayBuffer、SharedArrayBuffer 和 Atomics 各是什么？](../by-domain/01-javascript.md#FB-01-CO-A-013)
@@ -943,10 +943,10 @@
 - [FB-02-CO-A-005 TypeScript 有哪些常用内置工具类型？](../by-domain/02-typescript.md#FB-02-CO-A-005)
 - [FB-02-CO-A-006 Index Signatures（索引签名）是什么？](../by-domain/02-typescript.md#FB-02-CO-A-006)
 - [FB-02-CO-A-007 Function Overloads（函数重载）是什么？](../by-domain/02-typescript.md#FB-02-CO-A-007)
-- [FB-02-CO-A-008 keyof 和 typeof 操作符在类型上下文中有什么作用？](../by-domain/02-typescript.md#FB-02-CO-A-008)
+- [FB-02-CO-A-008 `keyof` 和 `typeof` 操作符在类型上下文中有什么作用？](../by-domain/02-typescript.md#FB-02-CO-A-008)
 - [FB-02-CO-A-009 TypeScript 类的访问修饰符有哪些？](../by-domain/02-typescript.md#FB-02-CO-A-009)
 - [FB-02-CO-A-010 TypeScript 的模块解析策略有哪些？](../by-domain/02-typescript.md#FB-02-CO-A-010)
-- [FB-02-CO-A-011 解释 keyof、typeof、in、as 在类型系统中的作用。](../by-domain/02-typescript.md#FB-02-CO-A-011)
+- [FB-02-CO-A-011 解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。](../by-domain/02-typescript.md#FB-02-CO-A-011)
 - [FB-02-CO-A-012 解释 discriminated union（可辨识联合），并说明其优势。](../by-domain/02-typescript.md#FB-02-CO-A-012)
 - [FB-02-CO-A-013 如何处理第三方库没有类型声明的问题？](../by-domain/02-typescript.md#FB-02-CO-A-013)
 - [FB-02-CO-A-014 函数重载的使用场景和实现方式是什么？](../by-domain/02-typescript.md#FB-02-CO-A-014)
@@ -957,9 +957,9 @@
 - [FB-02-CO-A-019 字面量类型与联合类型如何结合使用？](../by-domain/02-typescript.md#FB-02-CO-A-019)
 - [FB-02-CO-A-020 TypeScript 中的类型保护（Type Guards）有哪些？](../by-domain/02-typescript.md#FB-02-CO-A-020)
 - [FB-02-CO-A-021 泛型默认值如何与条件类型结合使用？](../by-domain/02-typescript.md#FB-02-CO-A-021)
-- [FB-02-CO-A-022 TypeScript 中类型断言 as 与尖括号语法有什么区别？](../by-domain/02-typescript.md#FB-02-CO-A-022)
+- [FB-02-CO-A-022 TypeScript 中类型断言 `as` 与尖括号语法有什么区别？](../by-domain/02-typescript.md#FB-02-CO-A-022)
 
-### Browser（19 道）
+### 浏览器原理（19 道）
 
 - [FB-03-CO-A-001 浏览器的合成层（Compositing Layer）是什么？如何触发？](../by-domain/03-browser.md#FB-03-CO-A-001)
 - [FB-03-CO-A-002 Service Worker 的生命周期是怎样的？如何注册和激活？](../by-domain/03-browser.md#FB-03-CO-A-002)
@@ -1019,7 +1019,7 @@
 - [FB-05-CO-A-009 什么是 DOM Invader？它如何帮助前端安全测试？](../by-domain/05-security.md#FB-05-CO-A-009)
 - [FB-05-CO-A-010 什么是 Web Inject 技术？](../by-domain/05-security.md#FB-05-CO-A-010)
 
-### HTML/CSS（16 道）
+### HTML / CSS（15 道）
 
 - [FB-06-CO-A-001 什么是层叠上下文（stacking context）？](../by-domain/06-html-css.md#FB-06-CO-A-001)
 - [FB-06-CO-A-002 响应式设计的实现方式有哪些？移动优先和桌面优先有什么区别？](../by-domain/06-html-css.md#FB-06-CO-A-002)
@@ -1029,7 +1029,6 @@
 - [FB-06-CO-A-006 什么是原子化 CSS（Atomic CSS）？Tailwind 的优缺点是什么？](../by-domain/06-html-css.md#FB-06-CO-A-006)
 - [FB-06-CO-A-007 如何减少 CSS 引起的重排和重绘？](../by-domain/06-html-css.md#FB-06-CO-A-007)
 - [FB-06-CO-A-008 Design Token 是什么？为什么现代设计系统需要它？](../by-domain/06-html-css.md#FB-06-CO-A-008)
-- [FB-06-CO-A-009 什么是重排（Reflow）、重绘（Repaint）和合成（Composite）？](../by-domain/06-html-css.md#FB-06-CO-A-009)
 - [FB-06-CO-A-010 如何减少重排和重绘？](../by-domain/06-html-css.md#FB-06-CO-A-010)
 - [FB-06-CO-A-011 CSS 层叠与继承如何工作？](../by-domain/06-html-css.md#FB-06-CO-A-011)
 - [FB-06-CO-A-012 CSS 的 :is()、:where()、:has() 伪类有什么作用？](../by-domain/06-html-css.md#FB-06-CO-A-012)
@@ -1038,7 +1037,7 @@
 - [FB-06-CO-A-015 如何实现单行文本溢出省略与多行溢出省略？](../by-domain/06-html-css.md#FB-06-CO-A-015)
 - [FB-06-CO-A-016 什么是渐进增强与优雅降级？](../by-domain/06-html-css.md#FB-06-CO-A-016)
 
-### 可访问性（a11y）（15 道）
+### 可访问性（15 道）
 
 - [FB-07-CO-A-001 ARIA 是什么？何时应该使用 ARIA，何时应避免？](../by-domain/07-a11y.md#FB-07-CO-A-001)
 - [FB-07-CO-A-002 请解释 WCAG 的 A / AA / AAA 三个等级及其实际意义。](../by-domain/07-a11y.md#FB-07-CO-A-002)
@@ -1126,7 +1125,7 @@
 - [FB-13-CO-A-019 什么是架构测试？如何用 ts-arch 约束模块依赖？](../by-domain/13-code-quality.md#FB-13-CO-A-019)
 - [FB-13-CO-A-020 如何定义代码质量度量指标？](../by-domain/13-code-quality.md#FB-13-CO-A-020)
 
-### 设计系统与组件库（3 道）
+### 设计体系与组件库（3 道）
 
 - [FB-14-CO-A-001 什么是 Headless UI？它解决了什么问题？](../by-domain/14-design-system.md#FB-14-CO-A-001)
 - [FB-14-CO-A-002 CSS-in-JS、CSS Modules、BEM 三种方案如何选型？](../by-domain/14-design-system.md#FB-14-CO-A-002)
@@ -1175,14 +1174,13 @@
 - [FB-16-CO-A-024 Vue 中如何处理组件卸载时的副作用？](../by-domain/16-vue.md#FB-16-CO-A-024)
 - [FB-16-CO-A-025 Vue 中的 defineAsyncComponent 怎么用？](../by-domain/16-vue.md#FB-16-CO-A-025)
 
-### 跨端技术（11 道）
+### 跨端技术（10 道）
 
 - [FB-17-CO-A-008 Taro 和 UniApp 有什么异同？各自适合什么场景？](../by-domain/17-cross-platform.md#FB-17-CO-A-008)
 - [FB-17-CO-A-010 小程序和 H5 有什么区别？](../by-domain/17-cross-platform.md#FB-17-CO-A-010)
 - [FB-17-CO-A-011 什么是 Hybrid App？它的核心问题是什么？](../by-domain/17-cross-platform.md#FB-17-CO-A-011)
 - [FB-17-CO-A-014 鸿蒙 ArkTS / ArkUI 是什么？对跨端开发有什么影响？](../by-domain/17-cross-platform.md#FB-17-CO-A-014)
 - [FB-17-CO-A-040 React Native 的 Fabric 渲染器解决了什么问题？](../by-domain/17-cross-platform.md#FB-17-CO-A-040)
-- [FB-17-CO-A-044 Flutter 的热重载（Hot Reload）和热重启（Hot Restart）有什么区别？](../by-domain/17-cross-platform.md#FB-17-CO-A-044)
 - [FB-17-CO-A-045 Taro 和 UniApp 的运行时适配层是怎么工作的？](../by-domain/17-cross-platform.md#FB-17-CO-A-045)
 - [FB-17-CO-A-046 小程序的双线程模型有什么优势和限制？](../by-domain/17-cross-platform.md#FB-17-CO-A-046)
 - [FB-17-CO-A-047 React Native 的 Hermes 引擎有什么优势？](../by-domain/17-cross-platform.md#FB-17-CO-A-047)
@@ -1227,7 +1225,7 @@
 - [FB-19-CO-A-052 BFF 层如何做数据聚合？](../by-domain/19-node-bff.md#FB-19-CO-A-052)
 - [FB-19-CO-A-053 Node.js 中如何做健康检查？](../by-domain/19-node-bff.md#FB-19-CO-A-053)
 
-### Git 工作流与变更管理（14 道）
+### Git 工作流（13 道）
 
 - [FB-20-CO-A-009 Git Flow、GitHub Flow 和 Trunk-Based Development 有什么区别？](../by-domain/20-git-workflow.md#FB-20-CO-A-009)
 - [FB-20-CO-A-013 git rebase -i（交互式变基）有哪些常见用法？](../by-domain/20-git-workflow.md#FB-20-CO-A-013)
@@ -1242,9 +1240,8 @@
 - [FB-20-CO-A-050 Feature Toggle 是什么？](../by-domain/20-git-workflow.md#FB-20-CO-A-050)
 - [FB-20-CO-A-051 git rebase --onto 的使用场景？](../by-domain/20-git-workflow.md#FB-20-CO-A-051)
 - [FB-20-CO-A-052 如何处理代码审查中的敏感信息？](../by-domain/20-git-workflow.md#FB-20-CO-A-052)
-- [FB-20-CO-A-053 git worktree 有什么用？](../by-domain/20-git-workflow.md#FB-20-CO-A-053)
 
-### 开发者体验与工程效能（2 道）
+### 开发者体验（2 道）
 
 - [FB-21-CO-A-016 什么是开发者反馈循环（Developer Feedback Loop）？缩短反馈循环有哪些典型手段？](../by-domain/21-dx.md#FB-21-CO-A-016)
 - [FB-21-CO-A-017 Cypress 与 Playwright 在端到端测试架构与 DX 上有哪些核心区别](../by-domain/21-dx.md#FB-21-CO-A-017)
@@ -1266,7 +1263,7 @@
 - [FB-23-CO-A-009 包管理器的依赖解析算法与 deduplication 机制是怎样的？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-009)
 - [FB-23-CO-A-010 npm、yarn Classic、yarn Berry PnP 与 pnpm 的 node_modules 结构有什么区别？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-010)
 - [FB-23-CO-A-012 lockfile 安全与完整性校验是如何工作的？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-012)
-- [FB-23-CO-A-015 tree-shaking 是什么？sideEffects 字段如何影响它？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-015)
+- [FB-23-CO-A-015 `tree-shaking` 是什么？`sideEffects` 字段如何影响它？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-015)
 - [FB-23-CO-A-016 lockfile 中的 integrity 校验与 SBOM 清单有什么核心区别？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-016)
 - [FB-23-CO-A-017 如何评估是否引入一个新的 npm 包？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-017)
 - [FB-23-CO-A-018 如何评估 npm 包质量？](../by-domain/23-package-supply-chain.md#FB-23-CO-A-018)
@@ -1321,7 +1318,7 @@
 - [FB-27-CO-A-015 SSR 与 CSR 的性能权衡](../by-domain/27-performance.md#FB-27-CO-A-015)
 - [FB-27-CO-A-016 什么是 Time to Interactive](../by-domain/27-performance.md#FB-27-CO-A-016)
 
-### 质量保障（18 道）
+### 质量保障（17 道）
 
 - [FB-28-CO-A-009 前端测试框架如何选型？](../by-domain/28-quality.md#FB-28-CO-A-009)
 - [FB-28-CO-A-010 Cypress 与 Playwright 有什么核心差异？如何选型？](../by-domain/28-quality.md#FB-28-CO-A-010)
@@ -1332,7 +1329,6 @@
 - [FB-28-CO-A-015 前端质量保障体系包括哪些方面？](../by-domain/28-quality.md#FB-28-CO-A-015)
 - [FB-28-CO-A-016 测试金字塔是什么？前端如何实践？](../by-domain/28-quality.md#FB-28-CO-A-016)
 - [FB-28-CO-A-017 单元测试应该覆盖哪些内容？什么不应该测？](../by-domain/28-quality.md#FB-28-CO-A-017)
-- [FB-28-CO-A-018 什么是契约测试？前端为什么需要它？](../by-domain/28-quality.md#FB-28-CO-A-018)
 - [FB-28-CO-A-019 什么是灰度发布？前端如何实现？](../by-domain/28-quality.md#FB-28-CO-A-019)
 - [FB-28-CO-A-020 前端错误监控应该覆盖哪些类型？](../by-domain/28-quality.md#FB-28-CO-A-020)
 - [FB-28-CO-A-021 可观测性是什么？前端如何实现？](../by-domain/28-quality.md#FB-28-CO-A-021)
@@ -1438,7 +1434,7 @@
 - [FB-34-CO-A-019 什么是图表中的视觉欺骗](../by-domain/34-visualization-graphics.md#FB-34-CO-A-019)
 - [FB-34-CO-A-020 数据可视化颜色无障碍](../by-domain/34-visualization-graphics.md#FB-34-CO-A-020)
 
-### Serverless/Edge（14 道）
+### Serverless / Edge（14 道）
 
 - [FB-35-CO-A-001 什么是 SSR at Edge？它解决了什么问题？](../by-domain/35-serverless-edge.md#FB-35-CO-A-001)
 - [FB-35-CO-A-002 边缘缓存策略如何设计？](../by-domain/35-serverless-edge.md#FB-35-CO-A-002)
@@ -1506,12 +1502,12 @@
 - [FB-41-CO-A-005 敏捷估算中 Story Point 是什么？为什么不用绝对人天？](../by-domain/41-project-management.md#FB-41-CO-A-005)
 - [FB-41-CO-A-006 技术债在项目中的典型表现有哪些？如何与产品/项目经理沟通排期偿还？](../by-domain/41-project-management.md#FB-41-CO-A-006)
 
-### 招聘（2 道）
+### 招聘与组织（2 道）
 
 - [FB-42-CO-A-011 面试官培训应该覆盖哪些内容？](../by-domain/42-hiring.md#FB-42-CO-A-011)
 - [FB-42-CO-A-012 如何处理绩效不达标的员工？](../by-domain/42-hiring.md#FB-42-CO-A-012)
 
-### 技术品牌与布道（5 道）
+### 技术品牌（5 道）
 
 - [FB-43-CO-A-004 开源项目的技术品牌运营有哪些关键要素？](../by-domain/43-tech-branding.md#FB-43-CO-A-004)
 - [FB-43-CO-A-008 技术奖项、专利对技术品牌建设有什么作用？如何规划？](../by-domain/43-tech-branding.md#FB-43-CO-A-008)
@@ -1519,7 +1515,7 @@
 - [FB-43-CO-A-010 如何衡量技术品牌建设的 ROI？](../by-domain/43-tech-branding.md#FB-43-CO-A-010)
 - [FB-43-CO-A-011 如何衡量技术布道活动的 ROI？](../by-domain/43-tech-branding.md#FB-43-CO-A-011)
 
-### 技术治理与合规（1 道）
+### 技术治理（1 道）
 
 - [FB-44-CO-A-001 变革阻力通常来自哪里？](../by-domain/44-tech-governance.md#FB-44-CO-A-001)
 
@@ -1559,14 +1555,13 @@
 - [FB-47-CO-A-012 Flutter 中的 BuildContext 是什么？有什么作用？](../by-domain/47-flutter.md#FB-47-CO-A-012)
 - [FB-47-CO-A-013 Flutter 的 pubspec.yaml 文件主要配置哪些内容？](../by-domain/47-flutter.md#FB-47-CO-A-013)
 
-### Electron（7 道）
+### Electron（6 道）
 
 - [FB-48-CO-A-001 Electron IPC 有哪些通信方式？如何选择？](../by-domain/48-electron.md#FB-48-CO-A-001)
 - [FB-48-CO-A-006 Electron 自动更新是如何工作的？](../by-domain/48-electron.md#FB-48-CO-A-006)
 - [FB-48-CO-A-007 Electron 是什么？它的基本架构是怎样的？](../by-domain/48-electron.md#FB-48-CO-A-007)
 - [FB-48-CO-A-008 Electron 主进程和渲染进程有什么区别？](../by-domain/48-electron.md#FB-48-CO-A-008)
 - [FB-48-CO-A-009 Electron 的预加载脚本（Preload Script）有什么作用？](../by-domain/48-electron.md#FB-48-CO-A-009)
-- [FB-48-CO-A-010 Electron 中主进程和渲染进程如何通信？](../by-domain/48-electron.md#FB-48-CO-A-010)
 - [FB-48-CO-A-011 Electron 的 BrowserWindow 有哪些常用配置？](../by-domain/48-electron.md#FB-48-CO-A-011)
 
 ### WebAssembly（9 道）
@@ -1583,9 +1578,9 @@
 
 ### WebGPU / 图形学（12 道）
 
-- [FB-50-CO-A-009 GPUCommandEncoder 与 GPURenderPassEncoder 的关系是什么？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-009)
+- [FB-50-CO-A-009 `GPUCommandEncoder` 与 `GPURenderPassEncoder` 的关系是什么？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-009)
 - [FB-50-CO-A-011 Uniform Buffer 与 Storage Buffer 有什么区别？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-011)
-- [FB-50-CO-A-012 配置 GPURenderPipeline 时需要指定哪些关键状态？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-012)
+- [FB-50-CO-A-012 配置 `GPURenderPipeline` 时需要指定哪些关键状态？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-012)
 - [FB-50-CO-A-014 3D 渲染中常用的坐标系和 MVP 变换是什么？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-014)
 - [FB-50-CO-A-016 WebGPU 目前的浏览器支持情况如何？如何降级？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-016)
 - [FB-50-CO-A-017 WebGPU 是什么？与 WebGL 有什么区别？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-017)
@@ -1596,7 +1591,7 @@
 - [FB-50-CO-A-022 WebGPU 中如何管理纹理内存和避免泄漏？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-022)
 - [FB-50-CO-A-023 WebGL 与 WebGPU 在 shader 编写上有什么主要区别？](../by-domain/50-webgpu-graphics.md#FB-50-CO-A-023)
 
-### 多媒体（Multimedia）（11 道）
+### 音视频前端（11 道）
 
 - [FB-51-CO-A-009 HLS 的 m3u8 文件结构是怎样的？TS 分片的优势是什么？](../by-domain/51-multimedia.md#FB-51-CO-A-009)
 - [FB-51-CO-A-011 WebRTC 建立连接的基本流程是什么？](../by-domain/51-multimedia.md#FB-51-CO-A-011)
@@ -1610,7 +1605,7 @@
 - [FB-51-CO-A-020 HLS 和 DASH 有什么区别？](../by-domain/51-multimedia.md#FB-51-CO-A-020)
 - [FB-51-CO-A-021 WebRTC 的核心组件有哪些？](../by-domain/51-multimedia.md#FB-51-CO-A-021)
 
-### 低代码（8 道）
+### 低代码 / 搭建（8 道）
 
 - [FB-52-CO-A-001 低代码平台中的事件与动作编排机制是如何工作的？](../by-domain/52-low-code.md#FB-52-CO-A-001)
 - [FB-52-CO-A-002 低代码表单设计器中的关键技术点有哪些？](../by-domain/52-low-code.md#FB-52-CO-A-002)
@@ -1644,24 +1639,24 @@
 - [FB-56-CO-A-001 云原生趋势如何影响前端部署与工程化？](../by-domain/56-industry.md#FB-56-CO-A-001)
 - [FB-56-CO-A-008 如何判断一个行业技术趋势的成熟度？](../by-domain/56-industry.md#FB-56-CO-A-008)
 
-## 深入题（301 道）{#proficient}
+## 深入题（300 道）{#proficient}
 
 ### JavaScript（10 道）
 
 - [FB-01-CO-P-001 解释 V8 的垃圾回收机制。](../by-domain/01-javascript.md#FB-01-CO-P-001)
 - [FB-01-CO-P-002 解释 JavaScript 的事件循环（Event Loop）完整机制。](../by-domain/01-javascript.md#FB-01-CO-P-002)
 - [FB-01-CO-P-003 解释 JavaScript 的模块化发展历程。](../by-domain/01-javascript.md#FB-01-CO-P-003)
-- [FB-01-CO-P-004 解释 Generator 和 Iterator 的关系。](../by-domain/01-javascript.md#FB-01-CO-P-004)
+- [FB-01-CO-P-004 解释 `Generator` 和 `Iterator` 的关系。](../by-domain/01-javascript.md#FB-01-CO-P-004)
 - [FB-01-CO-P-005 JavaScript 中常见的内存泄漏场景有哪些？如何排查？](../by-domain/01-javascript.md#FB-01-CO-P-005)
-- [FB-01-CO-P-006 为什么 Proxy 通常要和 Reflect 一起使用？它们的关系是什么？](../by-domain/01-javascript.md#FB-01-CO-P-006)
+- [FB-01-CO-P-006 为什么 `Proxy` 通常要和 `Reflect` 一起使用？它们的关系是什么？](../by-domain/01-javascript.md#FB-01-CO-P-006)
 - [FB-01-CO-P-007 解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？](../by-domain/01-javascript.md#FB-01-CO-P-007)
-- [FB-01-CO-P-008 什么是 Iterator / Iterable 协议？如何让一个对象支持 for…of？](../by-domain/01-javascript.md#FB-01-CO-P-008)
+- [FB-01-CO-P-008 什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？](../by-domain/01-javascript.md#FB-01-CO-P-008)
 - [FB-01-CO-P-009 Top-level await 是什么？有什么兼容和降级方案？](../by-domain/01-javascript.md#FB-01-CO-P-009)
 - [FB-01-CO-P-010 Temporal API 是什么？它解决了 Date 的哪些问题？](../by-domain/01-javascript.md#FB-01-CO-P-010)
 
 ### TypeScript（21 道）
 
-- [FB-02-CO-P-001 infer 关键字的作用是什么？](../by-domain/02-typescript.md#FB-02-CO-P-001)
+- [FB-02-CO-P-001 `infer` 关键字的作用是什么？](../by-domain/02-typescript.md#FB-02-CO-P-001)
 - [FB-02-CO-P-002 什么是 Template Literal Types（模板字面量类型）？](../by-domain/02-typescript.md#FB-02-CO-P-002)
 - [FB-02-CO-P-003 什么是 Recursive Types（递归类型）？](../by-domain/02-typescript.md#FB-02-CO-P-003)
 - [FB-02-CO-P-004 什么是 Branded Types（品牌类型）？](../by-domain/02-typescript.md#FB-02-CO-P-004)
@@ -1669,10 +1664,10 @@
 - [FB-02-CO-P-006 什么是 Module Augmentation（模块增强）？](../by-domain/02-typescript.md#FB-02-CO-P-006)
 - [FB-02-CO-P-007 什么是 Variance（型变）？请解释协变、逆变、双变和不变。](../by-domain/02-typescript.md#FB-02-CO-P-007)
 - [FB-02-CO-P-008 TypeScript 的类型兼容性是基于名义类型还是结构类型？](../by-domain/02-typescript.md#FB-02-CO-P-008)
-- [FB-02-CO-P-009 tsconfig.json 中的 strict 模式包含哪些选项？](../by-domain/02-typescript.md#FB-02-CO-P-009)
+- [FB-02-CO-P-009 `tsconfig.json` 中的 `strict` 模式包含哪些选项？](../by-domain/02-typescript.md#FB-02-CO-P-009)
 - [FB-02-CO-P-010 Declaration Files（.d.ts）的作用是什么？](../by-domain/02-typescript.md#FB-02-CO-P-010)
 - [FB-02-CO-P-011 解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。](../by-domain/02-typescript.md#FB-02-CO-P-011)
-- [FB-02-CO-P-012 什么是类型体操？请实现 TupleToUnion&lt;T&gt;、DeepReadonly&lt;T&gt;。](../by-domain/02-typescript.md#FB-02-CO-P-012)
+- [FB-02-CO-P-012 什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。](../by-domain/02-typescript.md#FB-02-CO-P-012)
 - [FB-02-CO-P-013 Vue3 和 React 中是如何利用 TypeScript 类型系统的？](../by-domain/02-typescript.md#FB-02-CO-P-013)
 - [FB-02-CO-P-014 什么是 Branded Type？它解决了什么问题？](../by-domain/02-typescript.md#FB-02-CO-P-014)
 - [FB-02-CO-P-015 TypeScript 的类型兼容性是基于结构类型还是名义类型？](../by-domain/02-typescript.md#FB-02-CO-P-015)
@@ -1683,7 +1678,7 @@
 - [FB-02-CO-P-020 TypeScript 装饰器有哪些类型？其原理是什么？](../by-domain/02-typescript.md#FB-02-CO-P-020)
 - [FB-02-CO-P-021 类型体操的度在哪里？如何保持可维护性？](../by-domain/02-typescript.md#FB-02-CO-P-021)
 
-### Browser（13 道）
+### 浏览器原理（13 道）
 
 - [FB-03-CO-P-001 详细描述浏览器渲染流水线中的分层（Layer）和光栅化（Raster）阶段。](../by-domain/03-browser.md#FB-03-CO-P-001)
 - [FB-03-CO-P-002 合成器线程（Compositor Thread）如何接收并处理输入事件？](../by-domain/03-browser.md#FB-03-CO-P-002)
@@ -1721,10 +1716,10 @@
 - [FB-05-CO-P-001 什么是 Prototype Pollution？如何防御？](../by-domain/05-security.md#FB-05-CO-P-001)
 - [FB-05-CO-P-002 WebAuthn / Passkeys 的基本原理和优势是什么？](../by-domain/05-security.md#FB-05-CO-P-002)
 
-### HTML/CSS（8 道）
+### HTML / CSS（8 道）
 
 - [FB-06-CO-P-001 深入解析 CSS 视觉格式化模型。](../by-domain/06-html-css.md#FB-06-CO-P-001)
-- [FB-06-CO-P-002 will-change 的原理是什么？滥用有什么风险？](../by-domain/06-html-css.md#FB-06-CO-P-002)
+- [FB-06-CO-P-002 `will-change` 的原理是什么？滥用有什么风险？](../by-domain/06-html-css.md#FB-06-CO-P-002)
 - [FB-06-CO-P-003 比较 OOCSS、SMACSS、BEM、ITCSS 等 CSS 架构方法论。](../by-domain/06-html-css.md#FB-06-CO-P-003)
 - [FB-06-CO-P-004 CSS Houdini 是什么？Paint API 能做什么？](../by-domain/06-html-css.md#FB-06-CO-P-004)
 - [FB-06-CO-P-005 CSS 的 @layer 层叠层有什么作用？](../by-domain/06-html-css.md#FB-06-CO-P-005)
@@ -1732,11 +1727,11 @@
 - [FB-06-CO-P-007 什么是 CSS 逻辑属性（Logical Properties）？](../by-domain/06-html-css.md#FB-06-CO-P-007)
 - [FB-06-CO-P-008 渲染合成层（Compositing Layer）与 will-change 的关系？](../by-domain/06-html-css.md#FB-06-CO-P-008)
 
-### 可访问性（a11y）（9 道）
+### 可访问性（9 道）
 
 - [FB-07-CO-P-001 浏览器如何构建可访问性树（accessibility tree）？它与 DOM 树的关系是什么？](../by-domain/07-a11y.md#FB-07-CO-P-001)
 - [FB-07-CO-P-002 屏幕阅读器是如何浏览网页的？虚拟光标与焦点模式有什么区别？](../by-domain/07-a11y.md#FB-07-CO-P-002)
-- [FB-07-CO-P-003 什么是 ARIA 实时区域（live region）？如何使用 aria-live、aria-atomic、aria-relevant？](../by-domain/07-a11y.md#FB-07-CO-P-003)
+- [FB-07-CO-P-003 什么是 ARIA 实时区域（live region）？如何使用 `aria-live`、`aria-atomic`、`aria-relevant`？](../by-domain/07-a11y.md#FB-07-CO-P-003)
 - [FB-07-CO-P-004 常用的无障碍测试工具有哪些？如何建立测试流程？](../by-domain/07-a11y.md#FB-07-CO-P-004)
 - [FB-07-CO-P-005 如何实现一个可访问的 Tabs 组件？](../by-domain/07-a11y.md#FB-07-CO-P-005)
 - [FB-07-CO-P-006 如何实现一个可访问的 Accordion 组件？](../by-domain/07-a11y.md#FB-07-CO-P-006)
@@ -1789,7 +1784,7 @@
 
 - [FB-12-CO-P-025 什么是 CI/CD 中的 observability？](../by-domain/12-ci-cd.md#FB-12-CO-P-025)
 
-### 代码质量与测试（17 道）
+### 代码质量与测试（16 道）
 
 - [FB-13-CO-P-001 Jest 中 Mock 模块有哪些常见陷阱？](../by-domain/13-code-quality.md#FB-13-CO-P-001)
 - [FB-13-CO-P-002 什么是契约测试（Contract Testing）？前端如何应用？](../by-domain/13-code-quality.md#FB-13-CO-P-002)
@@ -1798,7 +1793,6 @@
 - [FB-13-CO-P-005 大规模测试套件如何加速执行？](../by-domain/13-code-quality.md#FB-13-CO-P-005)
 - [FB-13-CO-P-006 代码覆盖率是如何被收集的？简单说明 Istanbul 的原理。](../by-domain/13-code-quality.md#FB-13-CO-P-006)
 - [FB-13-CO-P-007 使用 React Testing Library 测试组件时应避免哪些反模式？](../by-domain/13-code-quality.md#FB-13-CO-P-007)
-- [FB-13-CO-P-008 如何评估一套测试套件是否“有效”？](../by-domain/13-code-quality.md#FB-13-CO-P-008)
 - [FB-13-CO-P-009 什么是测试污染（Test Pollution）？有哪些表现和治理方法？](../by-domain/13-code-quality.md#FB-13-CO-P-009)
 - [FB-13-CO-P-010 什么是测试债务（Test Debt）？如何偿还？](../by-domain/13-code-quality.md#FB-13-CO-P-010)
 - [FB-13-CO-P-011 前端测试如何处理浏览器兼容性与设备差异？](../by-domain/13-code-quality.md#FB-13-CO-P-011)
@@ -1809,7 +1803,7 @@
 - [FB-13-CO-P-016 什么是 Smoke Test 与 Canary Test？前端如何设计？](../by-domain/13-code-quality.md#FB-13-CO-P-016)
 - [FB-13-CO-P-017 什么是 mutation testing？](../by-domain/13-code-quality.md#FB-13-CO-P-017)
 
-### 设计系统与组件库（8 道）
+### 设计体系与组件库（8 道）
 
 - [FB-14-CO-P-001 什么是复合组件（Compound Components）模式？](../by-domain/14-design-system.md#FB-14-CO-P-001)
 - [FB-14-CO-P-002 受控组件与非受控组件同时支持时，内部状态如何设计？](../by-domain/14-design-system.md#FB-14-CO-P-002)
@@ -1828,7 +1822,7 @@
 
 ### Vue（5 道）
 
-- [FB-16-CO-P-022 script setup 解决了什么问题？defineProps、defineEmits、defineExpose 怎么用？](../by-domain/16-vue.md#FB-16-CO-P-022)
+- [FB-16-CO-P-022 `script setup` 解决了什么问题？defineProps、defineEmits、defineExpose 怎么用？](../by-domain/16-vue.md#FB-16-CO-P-022)
 - [FB-16-CO-P-023 Vue 3 中 toRef、toRefs、isRef、unref 有什么区别？](../by-domain/16-vue.md#FB-16-CO-P-023)
 - [FB-16-CO-P-024 Vue 3 的 defineModel 是什么？](../by-domain/16-vue.md#FB-16-CO-P-024)
 - [FB-16-CO-P-025 Vue 中的 h 函数和 render 函数](../by-domain/16-vue.md#FB-16-CO-P-025)
@@ -1861,7 +1855,7 @@
 - [FB-19-CO-P-058 如何为 Node.js BFF 服务设计可观测性方案？](../by-domain/19-node-bff.md#FB-19-CO-P-058)
 - [FB-19-CO-P-059 Node.js 中的 Worker Threads 使用场景](../by-domain/19-node-bff.md#FB-19-CO-P-059)
 
-### Git 工作流与变更管理（5 道）
+### Git 工作流（5 道）
 
 - [FB-20-CO-P-019 Git LFS 是什么？什么时候应该使用？](../by-domain/20-git-workflow.md#FB-20-CO-P-019)
 - [FB-20-CO-P-020 Git submodule 和 subtree 有什么区别？如何选择？](../by-domain/20-git-workflow.md#FB-20-CO-P-020)
@@ -1869,7 +1863,7 @@
 - [FB-20-CO-P-054 git rerere 是什么？如何减少重复冲突？](../by-domain/20-git-workflow.md#FB-20-CO-P-054)
 - [FB-20-CO-P-055 shallow clone 和 git filter-repo 各适用于什么场景？](../by-domain/20-git-workflow.md#FB-20-CO-P-055)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CO-P-001 Webpack 构建过程的可观测性指标有哪些？如何通过 stats 与 telemetry 实现](../by-domain/21-dx.md#FB-21-CO-P-001)
 
@@ -1989,7 +1983,7 @@
 - [FB-34-CO-P-025 颜色与主题系统在可视化中的设计](../by-domain/34-visualization-graphics.md#FB-34-CO-P-025)
 - [FB-34-CO-P-026 可视化中的坐标系与投影](../by-domain/34-visualization-graphics.md#FB-34-CO-P-026)
 
-### Serverless/Edge（11 道）
+### Serverless / Edge（11 道）
 
 - [FB-35-CO-P-001 边缘函数与微服务边界如何划分？](../by-domain/35-serverless-edge.md#FB-35-CO-P-001)
 - [FB-35-CO-P-002 多区域部署与一致性如何权衡？](../by-domain/35-serverless-edge.md#FB-35-CO-P-002)
@@ -2058,13 +2052,13 @@
 - [FB-50-CO-P-026 WebGPU 中如何实现阴影映射（Shadow Mapping）？](../by-domain/50-webgpu-graphics.md#FB-50-CO-P-026)
 - [FB-50-CO-P-027 什么是 PBR 渲染？前端如何实现简化版 PBR？](../by-domain/50-webgpu-graphics.md#FB-50-CO-P-027)
 
-### 多媒体（Multimedia）（3 道）
+### 音视频前端（3 道）
 
 - [FB-51-CO-P-019 Widevine、FairPlay、PlayReady 三种 DRM 方案有什么区别？](../by-domain/51-multimedia.md#FB-51-CO-P-019)
 - [FB-51-CO-P-020 什么是音视频同步（A/V Sync）？前端如何保证？](../by-domain/51-multimedia.md#FB-51-CO-P-020)
 - [FB-51-CO-P-021 什么是 CMAF？它如何统一 HLS 和 DASH？](../by-domain/51-multimedia.md#FB-51-CO-P-021)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CO-P-003 低代码平台的出码（Code Generation）和二次开发如何设计？](../by-domain/52-low-code.md#FB-52-CO-P-003)
 
@@ -2111,7 +2105,7 @@
 
 - [FB-18-CO-R-059 作为架构师如何界定大模型能力边界并据此设计前端架构？](../by-domain/18-ai-engineering.md#FB-18-CO-R-059)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CO-R-001 Babel 插件体系的可观测性如何设计？如何度量转译耗时与插件影响](../by-domain/21-dx.md#FB-21-CO-R-001)
 
@@ -2148,4 +2142,3 @@
 ### 安全架构（1 道）
 
 - [FB-31-CO-R-001 前端零信任安全架构实践](../by-domain/31-security-architecture.md#FB-31-CO-R-001)
-

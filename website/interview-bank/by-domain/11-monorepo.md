@@ -16,6 +16,7 @@
 
 ## 基础题（16 道）{#basic}
 
+<a id="FB-11-CO-B-001"></a>
 ### FB-11-CO-B-001：什么是 Monorepo？它与 Multirepo 有什么区别？
 
 **题型**：概念题
@@ -77,6 +78,7 @@ monorepo/
 > Monorepo（单一代码库）指将多个项目、包或服务放在同一个版本控制仓库中统一管理的策略。 Multirepo 则是每个项目一个独立仓库。 | 维度 | Monorepo | Multirepo | |------|----------|-----------|
 
 ---
+<a id="FB-11-CO-B-002"></a>
 ### FB-11-CO-B-002：npm / yarn / pnpm 的 workspace 分别是什么？如何启用？
 
 **题型**：概念题
@@ -147,6 +149,7 @@ Workspace 是包管理器提供的单仓库多包管理能力，允许在根目�
 
 ---
 
+<a id="FB-11-CO-B-003"></a>
 ### FB-11-CO-B-003：什么是 workspace protocol（workspace:）？它的作用是什么？
 
 **题型**：概念题
@@ -208,6 +211,7 @@ Workspace 是包管理器提供的单仓库多包管理能力，允许在根目�
 
 ---
 
+<a id="FB-11-CO-B-004"></a>
 ### FB-11-CO-B-004：Monorepo 中的 internal package（内部包）是什么？如何被其他包引用？
 
 **题型**：概念题
@@ -264,6 +268,7 @@ Internal package 指只在 Monorepo 内部使用的包，不发布到外部 npm 
 > Internal package 指只在 Monorepo 内部使用的包，不发布到外部 npm registry。 例如共享的 utils、types、config、ui-kit 等。 在子包的 package.json 中声明依赖： - internal package 也要有完整的 package.json，包含 name、version、main / module / types / exports。
 
 ---
+<a id="FB-11-EN-B-001"></a>
 ### FB-11-EN-B-001：如何初始化一个最小的 pnpm workspace Monorepo？
 
 **题型**：工程化题
@@ -358,6 +363,7 @@ packages:
 
 ---
 
+<a id="FB-11-CO-B-005"></a>
 ### FB-11-CO-B-005：什么是依赖提升（hoisting）？它在 workspace 中有什么优缺点？
 
 **题型**：概念题
@@ -409,6 +415,7 @@ pnpm 默认采用严格依赖隔离（content-addressable store + hard links）�
 
 ---
 
+<a id="FB-11-CO-B-006"></a>
 ### FB-11-CO-B-006：lockfile 在 Monorepo 中有什么作用？常见有哪些 lockfile？
 
 **题型**：概念题
@@ -464,6 +471,7 @@ lockfile 用于锁定依赖的确切版本和解析后的依赖树结构，保�
 
 ---
 
+<a id="FB-11-CO-B-007"></a>
 ### FB-11-CO-B-007：Monorepo 中常见的代码共享方式有哪些？
 
 **题型**：概念题
@@ -525,6 +533,7 @@ lockfile 用于锁定依赖的确切版本和解析后的依赖树结构，保�
 
 ---
 
+<a id="FB-11-CO-B-008"></a>
 ### FB-11-CO-B-008：Monorepo 中 root package.json 的作用是什么？
 
 **题型**：概念题
@@ -591,6 +600,7 @@ lockfile 用于锁定依赖的确切版本和解析后的依赖树结构，保�
 
 ---
 
+<a id="FB-11-CO-B-009"></a>
 ### FB-11-CO-B-009：什么是 package.json 中的 exports 字段？在 Monorepo 中有什么用？
 
 **题型**：概念题
@@ -659,6 +669,7 @@ lockfile 用于锁定依赖的确切版本和解析后的依赖树结构，保�
 
 ---
 
+<a id="FB-11-CO-B-010"></a>
 ### FB-11-CO-B-010：Monorepo 中常见的目录结构有哪些约定？
 
 **题型**：概念题
@@ -724,6 +735,7 @@ my-monorepo/
 
 ---
 
+<a id="FB-11-CO-B-011"></a>
 ### FB-11-CO-B-011：什么是 workspace 的 nohoist 配置？什么时候用？
 
 **题型**：概念题
@@ -781,6 +793,7 @@ yarn 配置方式：
 
 ---
 
+<a id="FB-11-CO-B-012"></a>
 ### FB-11-CO-B-012：Monorepo 中如何运行单个包的脚本？
 
 **题型**：概念题
@@ -851,6 +864,7 @@ yarn 配置方式：
 
 ---
 
+<a id="FB-11-CO-B-013"></a>
 ### FB-11-CO-B-013：什么是 peer dependencies？在 Monorepo 中如何管理？
 
 **题型**：概念题
@@ -923,6 +937,7 @@ Monorepo 管理注意事项：
 
 ---
 
+<a id="FB-11-EN-B-002"></a>
 ### FB-11-EN-B-002：如何在 Monorepo 中统一 TypeScript 配置？
 
 **题型**：工程化题
@@ -1003,6 +1018,7 @@ Monorepo 管理注意事项：
 
 ---
 
+<a id="FB-11-EN-B-003"></a>
 ### FB-11-EN-B-003：如何给 Monorepo 添加一个新的 internal package？
 
 **题型**：工程化题
@@ -1090,6 +1106,7 @@ Monorepo 管理注意事项：
 
 ## 进阶题（17 道）{#advanced}
 
+<a id="FB-11-EN-A-001"></a>
 ### FB-11-EN-A-001：如何优化 Monorepo 的依赖安装速度？
 
 **题型**：工程化题
@@ -1149,6 +1166,7 @@ Monorepo 管理注意事项：
 
 ---
 
+<a id="FB-11-EN-A-002"></a>
 ### FB-11-EN-A-002：pnpm 的依赖管理机制与 npm / yarn 有何不同？
 
 **题型**：工程化题
@@ -1205,6 +1223,7 @@ pnpm 原理：
 
 ---
 
+<a id="FB-11-EN-A-003"></a>
 ### FB-11-EN-A-003：什么是幽灵依赖（phantom dependencies）？如何解决？
 
 **题型**：工程化题
@@ -1265,6 +1284,7 @@ import lodash from 'lodash'; // lodash 未在 web 的 package.json 中声明
 > 幽灵依赖指代码中引用了某个依赖，但该依赖并没有在当前包的 package.json 中声明。 它通常由依赖提升（hoisting）导致：依赖被安装到根目录 node_modules，子包虽然没有声明，但仍能解析到。 如果 lodash 因为其他子包的依赖被提升到了根目录，apps/web 本地可以运行，但单独发布或安装时会报错。 使用 pnpm：默认严格依赖隔离，不会出现幽灵依赖。
 
 ---
+<a id="FB-11-EN-A-004"></a>
 ### FB-11-EN-A-004：Monorepo 中如何管理内部包的版本号？
 
 **题型**：工程化题
@@ -1321,6 +1341,7 @@ import lodash from 'lodash'; // lodash 未在 web 的 package.json 中声明
 
 ---
 
+<a id="FB-11-EN-A-005"></a>
 ### FB-11-EN-A-005：changesets 的工作流程是什么？
 
 **题型**：工程化题
@@ -1393,6 +1414,7 @@ Changesets 是一个用于 Monorepo 版本管理和发布的工具，常与 pnpm
 
 ---
 
+<a id="FB-11-EN-A-006"></a>
 ### FB-11-EN-A-006：如何配置 Turborepo 的 pipeline？
 
 **题型**：工程化题
@@ -1471,6 +1493,7 @@ turbo run test --filter=...@scope/web
 
 ---
 
+<a id="FB-11-SC-A-001"></a>
 ### FB-11-SC-A-001：设计一个 Monorepo 下组件库的发布流程。
 
 **题型**：场景设计题
@@ -1536,6 +1559,7 @@ turbo run test --filter=...@scope/web
 
 ---
 
+<a id="FB-11-EN-A-007"></a>
 ### FB-11-EN-A-007：Monorepo 中 CI 可以做哪些优化？
 
 **题型**：工程化题
@@ -1598,6 +1622,7 @@ turbo run test --filter=...@scope/web
 
 ---
 
+<a id="FB-11-CO-A-001"></a>
 ### FB-11-CO-A-001：什么是拓扑排序？在 Monorepo 构建中有什么用？
 
 **题型**：概念题
@@ -1657,6 +1682,7 @@ Nx 通过 project graph 自动计算 affected 和拓扑顺序。
 
 ---
 
+<a id="FB-11-EN-A-008"></a>
 ### FB-11-EN-A-008：如何配置 pnpm 的 catalog 功能统一管理依赖版本？
 
 **题型**：工程化题
@@ -1742,6 +1768,7 @@ pnpm catalog 是 pnpm 9.5+ 的功能，可以在根目录集中声明常用依�
 
 ---
 
+<a id="FB-11-EN-A-009"></a>
 ### FB-11-EN-A-009：如何处理 Monorepo 中不同子包的 Node.js 版本要求？
 
 **题型**：工程化题
@@ -1822,6 +1849,7 @@ Monorepo 中不同子包可能对 Node.js 版本有不同要求。请说明如�
 
 ---
 
+<a id="FB-11-EN-A-010"></a>
 ### FB-11-EN-A-010：如何检测和清理 Monorepo 中的未使用依赖？
 
 **题型**：工程化题
@@ -1898,6 +1926,7 @@ CI 集成：
 
 ---
 
+<a id="FB-11-EN-A-011"></a>
 ### FB-11-EN-A-011：pnpm 的 --filter 有哪些常见用法？
 
 **题型**：工程化题
@@ -1983,6 +2012,7 @@ CI 集成：
 
 ---
 
+<a id="FB-11-EN-A-012"></a>
 ### FB-11-EN-A-012：如何在 Monorepo 中统一管理环境变量？
 
 **题型**：工程化题
@@ -2061,6 +2091,7 @@ packages/config/env.ts
 
 ---
 
+<a id="FB-11-EN-A-013"></a>
 ### FB-11-EN-A-013：如何配置 Turborepo 的 remote cache？
 
 **题型**：工程化题
@@ -2144,6 +2175,7 @@ Remote cache 就是把构建缓存存到远程，让大家和 CI 都能复用。
 
 ---
 
+<a id="FB-11-SC-A-002"></a>
 ### FB-11-SC-A-002：设计一个 Monorepo 下共享 hooks 包的管理方案。
 
 **题型**：场景设计题
@@ -2235,6 +2267,7 @@ Remote cache 就是把构建缓存存到远程，让大家和 CI 都能复用。
 
 ---
 
+<a id="FB-11-SC-A-003"></a>
 ### FB-11-SC-A-003：设计一个 Monorepo 中共享 types 包的演进方案。
 
 **题型**：场景设计题
@@ -2324,6 +2357,7 @@ Monorepo 中很多子包需要共享类型定义。请设计一个共享 types �
 
 ## 深入题（17 道）{#proficient}
 
+<a id="FB-11-EN-P-001"></a>
 ### FB-11-EN-P-001：Turborepo 和 Nx 的核心差异是什么？如何选择？
 
 **题型**：工程化题
@@ -2386,6 +2420,7 @@ Monorepo 中很多子包需要共享类型定义。请设计一个共享 types �
 
 ---
 
+<a id="FB-11-EN-P-002"></a>
 ### FB-11-EN-P-002：Nx 的 affected 命令原理是什么？
 
 **题型**：工程化题
@@ -2448,6 +2483,7 @@ Monorepo 中很多子包需要共享类型定义。请设计一个共享 types �
 
 ---
 
+<a id="FB-11-EN-P-003"></a>
 ### FB-11-EN-P-003：如何设计 Monorepo 的 build caching 策略？
 
 **题型**：工程化题
@@ -2525,6 +2561,7 @@ Monorepo 中很多子包需要共享类型定义。请设计一个共享 types �
 > - 任务名称（如 build、test）。 - 包的 source files hash。 - 依赖包的任务输出 hash（递归）。 - 环境变量（如 NODE_ENV、CI）。
 
 ---
+<a id="FB-11-EN-P-004"></a>
 ### FB-11-EN-P-004：Lerna 在现代 Monorepo 中的定位是什么？
 
 **题型**：工程化题
@@ -2582,6 +2619,7 @@ Lerna 是早期流行的 Monorepo 工具，主要功能包括：
 
 ---
 
+<a id="FB-11-EN-P-005"></a>
 ### FB-11-EN-P-005：Rush 如何解决大型 Monorepo 的依赖一致性问题？
 
 **题型**：工程化题
@@ -2645,6 +2683,7 @@ Rush 是微软开源的 Monorepo 管理工具，面向大型企业和大量包�
 
 ---
 
+<a id="FB-11-EN-P-006"></a>
 ### FB-11-EN-P-006：如何处理 Monorepo 中的循环依赖？
 
 **题型**：工程化题
@@ -2717,6 +2756,7 @@ Rush 是微软开源的 Monorepo 管理工具，面向大型企业和大量包�
 
 ---
 
+<a id="FB-11-EN-P-007"></a>
 ### FB-11-EN-P-007：workspace protocol 与相对路径引用内部包有什么区别？
 
 **题型**：工程化题
@@ -2761,6 +2801,7 @@ Rush 是微软开源的 Monorepo 管理工具，面向大型企业和大量包�
 
 ---
 
+<a id="FB-11-SC-P-001"></a>
 ### FB-11-SC-P-001：多包版本策略：fixed mode vs independent mode
 
 **题型**：场景设计题
@@ -2820,6 +2861,7 @@ Rush 是微软开源的 Monorepo 管理工具，面向大型企业和大量包�
 
 ---
 
+<a id="FB-11-EN-P-008"></a>
 ### FB-11-EN-P-008：深入解析 pnpm 的 content-addressable store 原理。
 
 **题型**：工程化题
@@ -2898,6 +2940,7 @@ pnpm 把所有依赖的真实文件存在一个全局 store 里，按内容 hash
 
 ---
 
+<a id="FB-11-EN-P-009"></a>
 ### FB-11-EN-P-009：如何在 Monorepo 中实现跨包类型检查？
 
 **题型**：工程化题
@@ -2977,6 +3020,7 @@ pnpm 把所有依赖的真实文件存在一个全局 store 里，按内容 hash
 
 ---
 
+<a id="FB-11-EN-P-010"></a>
 ### FB-11-EN-P-010：详细说明 changesets 的 fixed 与 independent 模式内部实现差异。
 
 **题型**：工程化题
@@ -3053,6 +3097,7 @@ Independent 模式下每个包按自己的 changeset 单独算版本。Fixed 模
 
 ---
 
+<a id="FB-11-EN-P-011"></a>
 ### FB-11-EN-P-011：pnpm 的 patch 机制在 Monorepo 中如何使用？
 
 **题型**：工程化题
@@ -3129,6 +3174,7 @@ Independent 模式下每个包按自己的 changeset 单独算版本。Fixed 模
 
 ---
 
+<a id="FB-11-EN-P-012"></a>
 ### FB-11-EN-P-012：如何分析 Monorepo 中的依赖图并优化构建顺序？
 
 **题型**：工程化题
@@ -3206,6 +3252,7 @@ pnpm list -r --depth=2
 
 ---
 
+<a id="FB-11-EN-P-013"></a>
 ### FB-11-EN-P-013：如何处理 Monorepo 中大型二进制产物或 generated code 的缓存？
 
 **题型**：工程化题
@@ -3280,6 +3327,7 @@ pnpm list -r --depth=2
 
 ---
 
+<a id="FB-11-SC-P-002"></a>
 ### FB-11-SC-P-002：多团队 Monorepo 中如何防止包依赖失控？
 
 **题型**：场景设计题
@@ -3360,6 +3408,7 @@ pnpm list -r --depth=2
 
 ---
 
+<a id="FB-11-SC-P-003"></a>
 ### FB-11-SC-P-003：设计 Monorepo 下多包联合调试方案。
 
 **题型**：场景设计题
@@ -3442,6 +3491,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-P-001"></a>
 ### FB-11-SD-P-001：如何设计 Monorepo 的模块边界规则？
 
 **题型**：系统设计题
@@ -3522,6 +3572,7 @@ turbo run dev --filter=@scope/web...
 
 ## 架构题（70 道）{#architect}
 
+<a id="FB-11-SD-R-001"></a>
 ### FB-11-SD-R-001：设计一个大型前端 Monorepo 的整体架构。
 
 **题型**：系统设计题
@@ -3605,6 +3656,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-002"></a>
 ### FB-11-SD-R-002：如何从 Multirepo 迁移到 Monorepo？
 
 **题型**：系统设计题
@@ -3675,6 +3727,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-003"></a>
 ### FB-11-SD-R-003：设计 Monorepo 下的 CI/CD 流水线。
 
 **题型**：系统设计题
@@ -3753,6 +3806,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-004"></a>
 ### FB-11-SD-R-004：Monorepo 下如何平衡代码共享与包独立发布？
 
 **题型**：系统设计题
@@ -3815,6 +3869,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-CP-R-001"></a>
 ### FB-11-CP-R-001：比较各家 Monorepo 工具（Turborepo / Nx / Rush / Lerna / Bazel）的适用场景。
 
 **题型**：综合开放题
@@ -3864,6 +3919,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-CP-R-002"></a>
 ### FB-11-CP-R-002：Monorepo 的优劣及何时不应该使用 Monorepo？
 
 **题型**：综合开放题
@@ -3922,6 +3978,7 @@ turbo run dev --filter=@scope/web...
 ---
 
 
+<a id="FB-11-SD-R-005"></a>
 ### FB-11-SD-R-005：设计一个跨团队 Monorepo 的代码所有权与评审策略。
 
 **题型**：系统设计题
@@ -3994,6 +4051,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-006"></a>
 ### FB-11-SD-R-006：如何设计 Monorepo 下的渐进式迁移与拆分策略？
 
 **题型**：系统设计题
@@ -4066,6 +4124,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-007"></a>
 ### FB-11-SD-R-007：设计一个支持微前端聚合的 Monorepo 架构。
 
 **题型**：系统设计题
@@ -4144,6 +4203,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-008"></a>
 ### FB-11-SD-R-008：如何设计 Monorepo 的依赖治理与自动化审计体系？
 
 **题型**：系统设计题
@@ -4213,6 +4273,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-CP-R-003"></a>
 ### FB-11-CP-R-003：讨论 Monorepo 中"一个仓库"与"多个仓库"的决策框架。
 
 **题型**：综合开放题
@@ -4283,6 +4344,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-009"></a>
 ### FB-11-SD-R-009：设计支持多语言（前端 + Node + Python）的 Monorepo 架构。
 
 **题型**：系统设计题
@@ -4368,6 +4430,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-CP-R-004"></a>
 ### FB-11-CP-R-004：如何向管理层论证 Monorepo 的 ROI？
 
 **题型**：综合开放题
@@ -4440,6 +4503,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-010"></a>
 ### FB-11-SD-R-010：设计一个 Monorepo 下的共享服务与 API 治理方案。
 
 **题型**：系统设计题
@@ -4519,6 +4583,7 @@ turbo run dev --filter=@scope/web...
 
 ---
 
+<a id="FB-11-SD-R-011"></a>
 ### FB-11-SD-R-011：设计 Monorepo 下的文档站点与开发者门户。
 
 **题型**：系统设计题
@@ -4604,6 +4669,7 @@ turbo run dev --filter=@scope/web...
 
 ## 基础题（续）
 
+<a id="FB-11-CO-B-014"></a>
 ### FB-11-CO-B-014：pnpm-workspace.yaml 中的 packages glob 如何匹配子包？
 
 **题型**：概念题
@@ -4685,6 +4751,7 @@ pnpm list -r --depth=-1
 
 ---
 
+<a id="FB-11-CO-B-015"></a>
 ### FB-11-CO-B-015：.npmrc 在 Monorepo 中通常用于配置哪些行为？
 
 **题型**：概念题
@@ -4762,6 +4829,7 @@ hoist=false
 
 ---
 
+<a id="FB-11-EN-B-016"></a>
 ### FB-11-EN-B-016：如何在 Monorepo 中统一 ESLint / Prettier 配置？
 
 **题型**：工程化题
@@ -4893,6 +4961,7 @@ module.exports = {
 
 ---
 
+<a id="FB-11-CO-B-017"></a>
 ### FB-11-CO-B-017：package.json 中的 packageManager 字段有什么用？
 
 **题型**：概念题
@@ -4961,6 +5030,7 @@ corepack prepare pnpm@8.15.0 --activate
 
 ---
 
+<a id="FB-11-EN-B-018"></a>
 ### FB-11-EN-B-018：如何给 Monorepo 中的 internal package 添加测试？
 
 **题型**：工程化题
@@ -5062,6 +5132,7 @@ packages/utils/
 
 ---
 
+<a id="FB-11-CO-B-019"></a>
 ### FB-11-CO-B-019：Monorepo 中 workspace 子包的 bin 命令是如何被使用的？
 
 **题型**：概念题
@@ -5161,6 +5232,7 @@ pnpm exec my-cli
 
 ---
 
+<a id="FB-11-CO-B-020"></a>
 ### FB-11-CO-B-020：什么是 pnpm 的 workspace-concurrency？如何配置？
 
 **题型**：概念题
@@ -5237,6 +5309,7 @@ PNPM_WORKSPACE_CONCURRENCY=2
 
 ---
 
+<a id="FB-11-EN-B-021"></a>
 ### FB-11-EN-B-021：changeset 文件的作用是什么？它的基本结构是怎样的？
 
 **题型**：工程化题
@@ -5318,6 +5391,7 @@ changeset 文件记录每个包要做什么级别的版本升级和变更说明�
 
 ## 进阶题（续）
 
+<a id="FB-11-EN-A-014"></a>
 ### FB-11-EN-A-014：如何使用 pnpm 的 overrides 和 hooks 治理依赖版本？
 
 **题型**：工程化题
@@ -5400,6 +5474,7 @@ Monorepo 治理场景：
 
 ---
 
+<a id="FB-11-EN-A-015"></a>
 ### FB-11-EN-A-015：如何配置 Turborepo generator 来创建新包？
 
 **题型**：工程化题
@@ -5531,6 +5606,7 @@ Turborepo generator 是用来快速生成新包或文件的脚手架。配置时
 
 ---
 
+<a id="FB-11-SC-A-016"></a>
 ### FB-11-SC-A-016：设计一个 Monorepo 下共享 icons / assets 资源包的管理方案。
 
 **题型**：场景设计题
@@ -5632,6 +5708,7 @@ import '@scope/assets/styles/tokens.css';
 
 ---
 
+<a id="FB-11-EN-A-017"></a>
 ### FB-11-EN-A-017：如何处理 Monorepo 中不同子包依赖不同框架版本的问题？
 
 **题型**：工程化题
@@ -5723,6 +5800,7 @@ pnpm 的严格隔离会让两个版本分别存在于各自 `node_modules`，互
 
 ---
 
+<a id="FB-11-EN-A-018"></a>
 ### FB-11-EN-A-018：如何在 Monorepo 中做包体积分析？
 
 **题型**：工程化题
@@ -5827,6 +5905,7 @@ pnpm analyze
 
 ---
 
+<a id="FB-11-EN-A-019"></a>
 ### FB-11-EN-A-019：如何配置 GitHub Actions 只跑 affected 的任务？
 
 **题型**：工程化题
@@ -5909,6 +5988,7 @@ pnpm --filter [...packages] run test
 
 ---
 
+<a id="FB-11-CP-A-020"></a>
 ### FB-11-CP-A-020：如何看待 Monorepo 中工具链日益碎片化的问题？
 
 **题型**：综合开放题
@@ -5974,6 +6054,7 @@ Monorepo 工具链碎片化是规模化的正常现象，但过度碎片化会�
 
 ---
 
+<a id="FB-11-EN-A-021"></a>
 ### FB-11-EN-A-021：如何在 Monorepo 中统一管理 secrets 和敏感配置？
 
 **题型**：工程化题
@@ -6060,6 +6141,7 @@ apps/web/
 
 ---
 
+<a id="FB-11-SC-A-022"></a>
 ### FB-11-SC-A-022：设计一个 Monorepo 下共享设计 tokens 和主题包的管理方案。
 
 **题型**：场景设计题
@@ -6173,6 +6255,7 @@ import '@scope/design-tokens/dist/variables.css';
 
 ## 深入题（续）
 
+<a id="FB-11-EN-P-014"></a>
 ### FB-11-EN-P-014：如何实现自定义 Turborepo remote cache backend？
 
 **题型**：工程化题
@@ -6275,6 +6358,7 @@ Turborepo 的 remote cache 是根据任务输入算 hash，命中就直接下载
 
 ---
 
+<a id="FB-11-EN-P-015"></a>
 ### FB-11-EN-P-015：深入解析 pnpm 的 dedupe 机制。
 
 **题型**：工程化题
@@ -6357,6 +6441,7 @@ pnpm 7.23+ 支持自动去重 peer dependents，减少因 peer dependencies 导�
 
 ---
 
+<a id="FB-11-SC-P-016"></a>
 ### FB-11-SC-P-016：如何设计和执行 Monorepo 的包拆分或重构？
 
 **题型**：场景设计题
@@ -6435,6 +6520,7 @@ export * from '@scope/string-utils';
 
 ---
 
+<a id="FB-11-EN-P-017"></a>
 ### FB-11-EN-P-017：如何自己实现一个 affected 检测机制？
 
 **题型**：工程化题
@@ -6542,6 +6628,7 @@ pnpm --filter @scope/web --filter @scope/admin run test
 
 ---
 
+<a id="FB-11-EN-P-018"></a>
 ### FB-11-EN-P-018：大型 Monorepo 如何优化 Git 性能？
 
 **题型**：工程化题
@@ -6634,6 +6721,7 @@ Windows 上可用 Scalar 或 GVFS；Git 2.38+ 内置 `scalar` 命令。
 
 ---
 
+<a id="FB-11-SD-P-019"></a>
 ### FB-11-SD-P-019：如何设计 Monorepo 下的包级权限模型？
 
 **题型**：系统设计题
@@ -6720,6 +6808,7 @@ turbo.json         @frontend-platform-team
 
 ---
 
+<a id="FB-11-EN-P-020"></a>
 ### FB-11-EN-P-020：如何处理跨包类型导出导致的 tree-shaking 问题？
 
 **题型**：工程化题
@@ -6824,6 +6913,7 @@ export type { User } from './user';
 
 ---
 
+<a id="FB-11-EN-P-021"></a>
 ### FB-11-EN-P-021：如何保证 Monorepo 中 generated files 在 CI 中的幂等性？
 
 **题型**：工程化题
@@ -6911,6 +7001,7 @@ generated files 要保证幂等，首先生成器版本要锁定，输入文件�
 
 ---
 
+<a id="FB-11-CP-P-022"></a>
 ### FB-11-CP-P-022：如何评估和降低 Monorepo 中的“单点失败”风险？
 
 **题型**：综合开放题
@@ -6997,6 +7088,7 @@ Monorepo 的单点失败风险包括 CI 故障、共享依赖 bug 扩散、git �
 
 ## 架构题（续）
 
+<a id="FB-11-SD-R-012"></a>
 ### FB-11-SD-R-012：如何设计一个支持领域驱动设计（DDD）的 Monorepo 分层架构？
 
 **题型**：系统设计题
@@ -7083,6 +7175,7 @@ packages/
 
 ---
 
+<a id="FB-11-CP-R-013"></a>
 ### FB-11-CP-R-013：Monorepo 与平台工程（Platform Engineering）有什么关系？
 
 **题型**：综合开放题
@@ -7162,6 +7255,7 @@ Monorepo 是平台工程很好的载体，因为代码集中，便于统一工�
 
 ---
 
+<a id="FB-11-SD-R-014"></a>
 ### FB-11-SD-R-014：如何设计 Monorepo 下的 release train 发布模式？
 
 **题型**：系统设计题
@@ -7247,6 +7341,7 @@ release train 是按固定周期统一发版。每周从 main 切一个 release 
 
 ---
 
+<a id="FB-11-CP-R-015"></a>
 ### FB-11-CP-R-015：如何评估 Monorepo 是否应该拆分为多个仓库？
 
 **题型**：综合开放题
@@ -7321,6 +7416,7 @@ release train 是按固定周期统一发版。每周从 main 切一个 release 
 
 ---
 
+<a id="FB-11-SD-R-016"></a>
 ### FB-11-SD-R-016：如何设计 Monorepo 的安全供应链体系？
 
 **题型**：系统设计题
@@ -7397,6 +7493,7 @@ Monorepo 安全供应链要覆盖全生命周期。引入阶段用私有 registr
 
 ---
 
+<a id="FB-11-SD-R-017"></a>
 ### FB-11-SD-R-017：如何设计 Monorepo 的构建可观测性体系？
 
 **题型**：系统设计题
@@ -7487,6 +7584,7 @@ turbo run build --summarize
 
 ---
 
+<a id="FB-11-CP-R-018"></a>
 ### FB-11-CP-R-018：Monorepo 中如何平衡技术民主与技术治理？
 
 **题型**：综合开放题
@@ -7558,6 +7656,7 @@ turbo run build --summarize
 
 ---
 
+<a id="FB-11-SD-R-019"></a>
 ### FB-11-SD-R-019：如何设计 Monorepo 下的 AI Coding 辅助策略？
 
 **题型**：系统设计题
@@ -7631,6 +7730,7 @@ AI 辅助 Monorepo 首先要增强上下文，比如用 `.cursorrules` 文件说
 
 ---
 
+<a id="FB-11-SD-R-020"></a>
 ### FB-11-SD-R-020：如何制定 Monorepo 的长期演进路线图？
 
 **题型**：系统设计题
@@ -7704,6 +7804,7 @@ AI 辅助 Monorepo 首先要增强上下文，比如用 `.cursorrules` 文件说
 
 
 
+<a id="FB-11-CO-B-021"></a>
 ### FB-11-CO-B-021：什么是 Monorepo 中的 changeset？有什么作用？
 
 **题型**：概念题
@@ -7758,6 +7859,7 @@ Added formatDate utility and fixed Button padding.
 
 ---
 
+<a id="FB-11-EN-B-022"></a>
 ### FB-11-EN-B-022：如何在 Monorepo 中配置统一的 lint 和 format？
 
 **题型**：工程化题
@@ -7846,6 +7948,7 @@ module.exports = {
 
 ---
 
+<a id="FB-11-CO-B-022"></a>
 ### FB-11-CO-B-022：什么是 pnpm 的 catalog 依赖版本管理？
 
 **题型**：概念题
@@ -7905,6 +8008,7 @@ catalog:
 
 ---
 
+<a id="FB-11-EN-B-023"></a>
 ### FB-11-EN-B-023：如何在 Monorepo 中统一版本发布？
 
 **题型**：工程化题
@@ -7956,6 +8060,7 @@ catalog:
 
 ---
 
+<a id="FB-11-CO-B-023"></a>
 ### FB-11-CO-B-023：什么是 Monorepo 中 package 的 public API 边界？
 
 **题型**：概念题
@@ -8015,6 +8120,7 @@ import { helper } from '@scope/utils/dist/internal/helper';
 
 ---
 
+<a id="FB-11-CO-A-002"></a>
 ### FB-11-CO-A-002：Monorepo 中如何处理循环依赖？
 
 **题型**：概念题
@@ -8074,6 +8180,7 @@ import { helper } from '@scope/utils/dist/internal/helper';
 
 ---
 
+<a id="FB-11-SC-A-023"></a>
 ### FB-11-SC-A-023：如何为 Monorepo 设计 CI/CD 流水线？
 
 **题型**：场景设计题
@@ -8146,6 +8253,7 @@ import { helper } from '@scope/utils/dist/internal/helper';
 
 ---
 
+<a id="FB-11-CP-A-021"></a>
 ### FB-11-CP-A-021：比较 Turborepo、Nx、Rush 的适用场景
 
 **题型**：对比题
@@ -8191,6 +8299,7 @@ import { helper } from '@scope/utils/dist/internal/helper';
 
 ---
 
+<a id="FB-11-EN-A-022"></a>
 ### FB-11-EN-A-022：如何配置 Monorepo 中的依赖升级策略？
 
 **题型**：工程化题
@@ -8259,6 +8368,7 @@ Renovate 配置示例：
 
 ---
 
+<a id="FB-11-CO-A-003"></a>
 ### FB-11-CO-A-003：什么是 pnpm 的 peerDependencyRules？
 
 **题型**：概念题
@@ -8324,6 +8434,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-SC-P-017"></a>
 ### FB-11-SC-P-017：Monorepo 中如何设计子包的测试策略？
 
 **题型**：场景设计题
@@ -8385,6 +8496,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-EN-P-022"></a>
 ### FB-11-EN-P-022：如何优化 Monorepo 的 install 和 build 性能？
 
 **题型**：工程化题
@@ -8447,6 +8559,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-SD-P-020"></a>
 ### FB-11-SD-P-020：如何设计 Monorepo 的变更影响分析？
 
 **题型**：系统设计题
@@ -8511,6 +8624,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-CP-P-023"></a>
 ### FB-11-CP-P-023：Monorepo 中如何处理 Breaking Change？
 
 **题型**：综合开放题
@@ -8572,6 +8686,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-CO-P-001"></a>
 ### FB-11-CO-P-001：Monorepo 中的版本一致性策略有哪些？
 
 **题型**：概念题
@@ -8634,6 +8749,7 @@ strict-peer-dependencies=false
 
 ---
 
+<a id="FB-11-SD-R-021"></a>
 ### FB-11-SD-R-021：设计一个企业级 Monorepo 治理方案
 
 **题型**：系统设计题
@@ -8716,6 +8832,7 @@ root/
 
 ---
 
+<a id="FB-11-CP-R-019"></a>
 ### FB-11-CP-R-019：大型 Monorepo 中的权限和代码所有权如何设计？
 
 **题型**：综合开放题
@@ -8790,6 +8907,7 @@ root/
 
 ---
 
+<a id="FB-11-SC-R-001"></a>
 ### FB-11-SC-R-001：如何设计 Monorepo 的文档和示例站点？
 
 **题型**：场景设计题
@@ -8851,6 +8969,7 @@ root/
 
 ---
 
+<a id="FB-11-CO-R-001"></a>
 ### FB-11-CO-R-001：Monorepo 与 Polyrepo 在长期演进中的取舍
 
 **题型**：概念题
@@ -8923,6 +9042,7 @@ root/
 
 ---
 
+<a id="FB-11-EN-R-001"></a>
 ### FB-11-EN-R-001：如何设计 Monorepo 的发布火车？
 
 **题型**：工程化题

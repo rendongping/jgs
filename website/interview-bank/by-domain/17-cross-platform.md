@@ -1,6 +1,6 @@
 # 跨端技术 面试题
 
-> 本题库共收录 **85** 道面试题（基础 20 / 进阶 22 / 深入 22 / 架构 21）。
+> 本题库共收录 **83** 道面试题（基础 20 / 进阶 21 / 深入 21 / 架构 21）。
 > 本文件收录跨端技术相关面试题，目标题量 120 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题、系统设计题、框架原理题、性能优化题、安全题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -17,6 +17,7 @@
 
 ## 基础题（7 道）{#basic}
 
+<a id="FB-17-CO-B-001"></a>
 ### FB-17-CO-B-001：什么是跨端开发？与原生开发相比有哪些优缺点？
 
 **题型**：概念题
@@ -86,6 +87,7 @@
 
 ---
 
+<a id="FB-17-CO-B-002"></a>
 ### FB-17-CO-B-002：常见的跨端方案可以分为哪几类？各有什么代表技术？
 
 **题型**：概念题
@@ -153,6 +155,7 @@
 
 ---
 
+<a id="FB-17-CO-B-003"></a>
 ### FB-17-CO-B-003：小程序的运行机制是什么？为什么会有逻辑层和渲染层分离？
 
 **题型**：概念题
@@ -219,6 +222,7 @@
 
 ---
 
+<a id="FB-17-CO-B-004"></a>
 ### FB-17-CO-B-004：小程序的页面生命周期有哪些？App 生命周期呢？
 
 **题型**：概念题
@@ -292,6 +296,7 @@ Page 生命周期（在页面中）：
 
 ---
 
+<a id="FB-17-CO-B-005"></a>
 ### FB-17-CO-B-005：React Native 的基本原理是什么？JS 和 Native 如何通信？
 
 **题型**：概念题
@@ -358,6 +363,7 @@ JS 与 Native 通信：
 
 ---
 
+<a id="FB-17-CO-B-006"></a>
 ### FB-17-CO-B-006：Flutter 的基本原理是什么？它和 React Native 有什么区别？
 
 **题型**：概念题
@@ -430,6 +436,7 @@ Flutter vs React Native：
 
 ---
 
+<a id="FB-17-CO-B-007"></a>
 ### FB-17-CO-B-007：Electron 的主进程和渲染进程有什么区别？
 
 **题型**：概念题
@@ -505,6 +512,7 @@ Electron 基于 Chromium 和 Node.js，采用多进程架构：
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-17-CO-A-008"></a>
 ### FB-17-CO-A-008：Taro 和 UniApp 有什么异同？各自适合什么场景？
 
 **题型**：概念题
@@ -573,6 +581,7 @@ UniApp 适用场景：
 
 ---
 
+<a id="FB-17-PE-A-009"></a>
 ### FB-17-PE-A-009：小程序有哪些常见的性能优化手段？
 
 **题型**：性能优化题
@@ -660,6 +669,7 @@ UniApp 适用场景：
 
 ---
 
+<a id="FB-17-CO-A-010"></a>
 ### FB-17-CO-A-010：小程序和 H5 有什么区别？
 
 **题型**：概念题
@@ -721,6 +731,7 @@ UniApp 适用场景：
 
 ---
 
+<a id="FB-17-CO-A-011"></a>
 ### FB-17-CO-A-011：什么是 Hybrid App？它的核心问题是什么？
 
 **题型**：概念题
@@ -799,6 +810,7 @@ JSBridge -> 执行 H5 回调函数
 
 ---
 
+<a id="FB-17-CD-A-012"></a>
 ### FB-17-CD-A-012：请手写一个简单的 JSBridge
 
 **题型**：手写代码题
@@ -921,6 +933,7 @@ func userContentController(_ userContentController: WKUserContentController, did
 
 ---
 
+<a id="FB-17-SE-A-013"></a>
 ### FB-17-SE-A-013：Electron 应用有哪些安全注意事项？
 
 **题型**：安全题
@@ -995,6 +1008,7 @@ Electron 桌面应用的安全风险主要来自于渲染进程可以加载远�
 
 ---
 
+<a id="FB-17-CO-A-014"></a>
 ### FB-17-CO-A-014：鸿蒙 ArkTS / ArkUI 是什么？对跨端开发有什么影响？
 
 **题型**：概念题
@@ -1062,6 +1076,7 @@ ArkTS 是华为基于 TypeScript 扩展的声明式开发语言，主要用于 H
 
 ---
 
+<a id="FB-17-SC-A-015"></a>
 ### FB-17-SC-A-015：跨端技术选型时应该考虑哪些因素？
 
 **题型**：场景设计题
@@ -1149,6 +1164,7 @@ ToC 电商 App：
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-17-FS-P-016"></a>
 ### FB-17-FS-P-016：小程序的底层渲染原理是什么？Skyline 和 WebView 渲染有什么区别？
 
 **题型**：框架原理题
@@ -1229,6 +1245,7 @@ Skyline 渲染引擎（微信新渲染引擎）：
 
 ---
 
+<a id="FB-17-FS-P-017"></a>
 ### FB-17-FS-P-017：React Native 新架构（New Architecture）解决了什么问题？
 
 **题型**：框架原理题
@@ -1309,6 +1326,7 @@ React Native 新架构主要解决旧架构 Bridge 异步通信带来的性能�
 
 ---
 
+<a id="FB-17-FS-P-018"></a>
 ### FB-17-FS-P-018：Flutter 的渲染管线是怎样的？三棵树分别负责什么？
 
 **题型**：框架原理题
@@ -1393,6 +1411,7 @@ Widget Tree -> Element Tree -> RenderObject Tree -> Layer Tree -> Skia -> GPU
 
 ---
 
+<a id="FB-17-CO-P-019"></a>
 ### FB-17-CO-P-019：Flutter 中常见的状态管理方案有哪些？如何选择？
 
 **题型**：概念题
@@ -1474,6 +1493,7 @@ ChangeNotifierProvider(
 
 ---
 
+<a id="FB-17-PE-P-020"></a>
 ### FB-17-PE-P-020：跨端动画性能如何保证一致性？
 
 **题型**：性能优化题
@@ -1550,6 +1570,7 @@ ChangeNotifierProvider(
 
 ---
 
+<a id="FB-17-SC-P-021"></a>
 ### FB-17-SC-P-021：跨端应用如何做好路由管理和深层链接（Deep Link）？
 
 **题型**：场景设计题
@@ -1640,6 +1661,7 @@ const routeMap = {
 
 ---
 
+<a id="FB-17-SC-P-022"></a>
 ### FB-17-SC-P-022：如何为 React Native / Flutter / Electron 开发原生模块？
 
 **题型**：场景设计题 / 手写代码题
@@ -1750,6 +1772,7 @@ const info = await ipcRenderer.invoke('get-device-info');
 
 ---
 
+<a id="FB-17-SC-P-023"></a>
 ### FB-17-SC-P-023：跨端应用如何适配不同屏幕尺寸、安全区和暗黑模式？
 
 **题型**：场景设计题
@@ -1836,8 +1859,9 @@ const info = await ipcRenderer.invoke('get-device-info');
 
 ---
 
-## 架构题（7 道）{#architect}
+## 架构题（60 道）{#architect}
 
+<a id="FB-17-SD-R-024"></a>
 ### FB-17-SD-R-024：如何设计一个大型跨端应用的架构？
 
 **题型**：系统设计题
@@ -1929,6 +1953,7 @@ packages/
 
 ---
 
+<a id="FB-17-SD-R-025"></a>
 ### FB-17-SD-R-025：跨端应用的数据层和状态共享如何设计？
 
 **题型**：系统设计题
@@ -2006,6 +2031,7 @@ Data Layer
 
 ---
 
+<a id="FB-17-SD-R-026"></a>
 ### FB-17-SD-R-026：如何设计一个跨端组件库？
 
 **题型**：系统设计题
@@ -2096,6 +2122,7 @@ packages/
 
 ---
 
+<a id="FB-17-SD-R-027"></a>
 ### FB-17-SD-R-027：跨端应用的性能监控和错误处理如何设计？
 
 **题型**：系统设计题
@@ -2180,6 +2207,7 @@ packages/
 
 ---
 
+<a id="FB-17-SD-R-028"></a>
 ### FB-17-SD-R-028：跨端应用的 CI/CD 和热更新策略如何设计？
 
 **题型**：系统设计题
@@ -2258,6 +2286,7 @@ packages/
 
 ---
 
+<a id="FB-17-SD-R-029"></a>
 ### FB-17-SD-R-029：如何将一个原生或 H5 项目迁移到跨端框架？
 
 **题型**：系统设计题
@@ -2343,6 +2372,7 @@ packages/
 
 ---
 
+<a id="FB-17-SD-R-030"></a>
 ### FB-17-SD-R-030：设计一个从 URL 到小程序/H5/App 任意页面打开的通用跳转系统。
 
 **题型**：系统设计题
@@ -2441,6 +2471,7 @@ weixin://miniapp/product/detail?id=123
 
 ## 基础题（8 道）{#basic-2}
 
+<a id="FB-17-CO-B-031"></a>
 ### FB-17-CO-B-031：小程序中父子组件和兄弟组件如何通信？
 
 **题型**：概念题
@@ -2498,6 +2529,7 @@ weixin://miniapp/product/detail?id=123
 
 ---
 
+<a id="FB-17-CO-B-032"></a>
 ### FB-17-CO-B-032：Taro 中 React/Vue 组件生命周期如何映射到小程序？
 
 **题型**：概念题
@@ -2556,6 +2588,7 @@ Taro 通过编译 + 运行时适配，将 React/Vue 生命周期映射到小程�
 
 ---
 
+<a id="FB-17-CO-B-033"></a>
 ### FB-17-CO-B-033：React Native 中内置组件和原生模块有什么关系？
 
 **题型**：概念题
@@ -2612,6 +2645,7 @@ Taro 通过编译 + 运行时适配，将 React/Vue 生命周期映射到小程�
 
 ---
 
+<a id="FB-17-CO-B-034"></a>
 ### FB-17-CO-B-034：Flutter 中 StatelessWidget 和 StatefulWidget 有什么区别？
 
 **题型**：概念题
@@ -2671,6 +2705,7 @@ Taro 通过编译 + 运行时适配，将 React/Vue 生命周期映射到小程�
 
 ---
 
+<a id="FB-17-CO-B-035"></a>
 ### FB-17-CO-B-035：UniApp 中如何处理平台差异？
 
 **题型**：概念题
@@ -2733,6 +2768,7 @@ Taro 通过编译 + 运行时适配，将 React/Vue 生命周期映射到小程�
 
 ---
 
+<a id="FB-17-CO-B-036"></a>
 ### FB-17-CO-B-036：Electron 的 preload 脚本有什么作用？
 
 **题型**：概念题
@@ -2800,6 +2836,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ---
 
+<a id="FB-17-CO-B-037"></a>
 ### FB-17-CO-B-037：微信小程序的分包加载和独立分包有什么区别？
 
 **题型**：概念题
@@ -2861,6 +2898,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ---
 
+<a id="FB-17-CO-B-038"></a>
 ### FB-17-CO-B-038：跨端开发中处理平台差异有哪些常见思路？
 
 **题型**：概念题
@@ -2927,6 +2965,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ## 进阶题（9 道）{#advanced-2}
 
+<a id="FB-17-PE-A-039"></a>
 ### FB-17-PE-A-039：跨端应用的首屏加载可以从哪些方面优化？
 
 **题型**：性能优化题
@@ -2992,6 +3031,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ---
 
+<a id="FB-17-CO-A-040"></a>
 ### FB-17-CO-A-040：React Native 的 Fabric 渲染器解决了什么问题？
 
 **题型**：概念题
@@ -3052,6 +3092,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ---
 
+<a id="FB-17-CA-A-041"></a>
 ### FB-17-CA-A-041：分析以下小程序 setData 代码的执行结果和性能影响
 
 **题型**：代码分析题
@@ -3128,6 +3169,7 @@ this.setData({ list: newList.slice(0, 20) });
 
 ---
 
+<a id="FB-17-SC-A-042"></a>
 ### FB-17-SC-A-042：跨端应用的登录态如何同步和保持一致？
 
 **题型**：场景设计题
@@ -3192,6 +3234,7 @@ this.setData({ list: newList.slice(0, 20) });
 
 ---
 
+<a id="FB-17-EN-A-043"></a>
 ### FB-17-EN-A-043：跨端项目如何使用 Monorepo 组织代码？
 
 **题型**：工程化题
@@ -3265,63 +3308,7 @@ packages/
 
 ---
 
-### FB-17-CO-A-044：Flutter 的热重载（Hot Reload）和热重启（Hot Restart）有什么区别？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级
-**面试知识域**：17 跨端技术
-**标签**：Flutter、热更新、Dart、状态管理、开发效率
-**出现频率**：中频
-**预计回答时长**：3-5 分钟
-
-**题目描述**：
-请说明 Flutter 中 Hot Reload 和 Hot Restart 的原理及使用场景差异。
-
-**参考答案**：
-
-1. **Hot Reload（热重载）**
-   - 将更新后的 Dart 代码注入到运行中的 Dart VM。
-   - 保留应用状态，不需要重新构建 Widget 树以上的状态。
-   - 耗时通常在毫秒级。
-   - 限制：不支持 main() 修改、全局变量初始化、枚举修改等。
-
-2. **Hot Restart（热重启）**
-   - 重新启动 Dart VM，重新加载代码，不重新编译原生代码。
-   - 应用状态会丢失，相当于重新启动应用。
-   - 耗时比重载长，但比冷启动短。
-   - 适用于需要重置状态或热重载不生效的场景。
-
-3. **与生产热更新区别**
-   - Hot Reload/Restart 只在开发调试时使用。
-   - 生产环境 Flutter 热更新受限（iOS 审核限制），常用 Code Push 需合规。
-
-**评分维度**：
-- 能说明 Hot Reload 原理和状态保留（40%）
-- 能说明 Hot Restart 和热重载的区别（30%）
-- 能提到生产环境限制（30%）
-
-**常见错误**：
-- 认为热重载会重新初始化所有状态。
-- 把 Flutter 热重载等同于生产热更新。
-- 热重载失效时不知道用热重启。
-
-**延伸追问**：
-- 为什么 Flutter 在 iOS 上生产热更新受限？
-- 哪些代码改动热重载无法生效？
-
-**相关题目**：
-- [FB-17-CO-B-006 Flutter 基本原理](#FB-17-CO-B-006)
-- [FB-17-SD-R-059 跨端热更新平台](#FB-17-SD-R-059)
-
-**参考资源**：
-- [Flutter Hot Reload](https://docs.flutter.dev/tools/hot-reload)
-
-**口头回答版**：
-> Flutter 热重载是把新代码注入运行中的 Dart VM，保留状态，速度很快；热重启是重新启动 Dart VM，状态会丢失，比热重载慢但比冷启动快。它们只在开发时用，生产热更新 Flutter 受 iOS 审核限制。
-
----
-
+<a id="FB-17-SE-A-045"></a>
 ### FB-17-SE-A-045：小程序有哪些常见安全风险？如何防御？
 
 **题型**：安全题
@@ -3388,6 +3375,7 @@ packages/
 
 ---
 
+<a id="FB-17-CD-A-046"></a>
 ### FB-17-CD-A-046：请手写一个跨端 Storage 封装
 
 **题型**：手写代码题
@@ -3497,6 +3485,7 @@ export default storage;
 
 ---
 
+<a id="FB-17-PE-A-047"></a>
 ### FB-17-PE-A-047：React Native 长列表如何优化性能？
 
 **题型**：性能优化题
@@ -3562,6 +3551,7 @@ export default storage;
 
 ## 深入题（9 道）{#proficient-2}
 
+<a id="FB-17-FS-P-048"></a>
 ### FB-17-FS-P-048：小程序 Skyline 渲染引擎相比 WebView 有哪些改进？
 
 **题型**：框架原理题
@@ -3624,6 +3614,7 @@ export default storage;
 
 ---
 
+<a id="FB-17-FS-P-049"></a>
 ### FB-17-FS-P-049：React Native 的 JSI 和 TurboModules 解决了什么问题？
 
 **题型**：框架原理题
@@ -3687,6 +3678,7 @@ export default storage;
 
 ---
 
+<a id="FB-17-FS-P-050"></a>
 ### FB-17-FS-P-050：Flutter 的渲染管线是怎样的？Impeller 替代 Skia 有什么意义？
 
 **题型**：框架原理题
@@ -3750,6 +3742,7 @@ export default storage;
 
 ---
 
+<a id="FB-17-PE-P-051"></a>
 ### FB-17-PE-P-051：跨端应用的内存优化和泄漏治理怎么做？
 
 **题型**：性能优化题
@@ -3814,75 +3807,7 @@ export default storage;
 
 ---
 
-### FB-17-SD-P-052：如何设计一个跨端组件库？
-
-**题型**：系统设计题
-**难度**：🔴 深入
-**岗位层级**：专家
-**面试知识域**：17 跨端技术
-**标签**：跨端、组件库、组件、设计系统、Monorepo
-**出现频率**：中频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请设计一个同时支持 H5、微信小程序、React Native 的跨端组件库，说明架构分层、平台适配和发布策略。
-
-**参考答案**：
-
-1. **架构分层**
-   - **Design Tokens**：颜色、字体、间距、阴影、圆角等变量。
-   - **Core 层**：平台无关的逻辑、类型、工具函数。
-   - **Adapter 层**：封装平台差异（事件、动画、布局、API）。
-   - **Component 层**：基于 Core + Adapter 实现组件。
-   - **Platform 层**：按平台输出产物（h5、weapp、rn）。
-
-2. **平台适配**
-   - 公共 API 抽象：统一 Props 和事件回调。
-   - 平台专属实现：如弹层在 H5 用 div fixed，小程序用原生组件，RN 用 Modal。
-   - 条件编译或运行时判断：Taro/UniApp 用条件编译，RN 用平台文件 `.ios.js` / `.android.js`。
-
-3. **样式方案**
-   - 使用 Design Tokens 保证视觉一致。
-   - H5/RN 用 CSS-in-JS 或 StyleSheet，小程序用 WXSS/SCSS。
-   - 响应式和安全区、暗黑模式统一适配。
-
-4. **工程化和发布**
-   - Monorepo 管理，Changesets 版本发布。
-   - 每个平台单独构建产物，按需引入。
-   - 文档站 + 示例工程 + 视觉回归测试。
-
-5. **质量保障**
-   - 单元测试覆盖核心逻辑。
-   - 各端示例应用人工 + 自动化验证。
-   - API 变更走破坏性变更评审。
-
-**评分维度**：
-- 能给出清晰分层设计（30%）
-- 能说明平台适配策略（30%）
-- 能说明样式和 Design Token 方案（20%）
-- 能提到工程化和质量保障（20%）
-
-**常见错误**：
-- 组件库直接依赖某平台 API，无法迁移。
-- 各端样式各自维护，视觉不一致。
-- 没有版本管理，导致应用引用混乱。
-
-**延伸追问**：
-- 如何处理 Button 组件在各端的默认样式差异？
-- 组件库更新后如何通知所有应用升级？
-
-**相关题目**：
-- [FB-17-SD-R-026 跨端组件库设计](#FB-17-SD-R-026)
-- [FB-17-SD-R-058 跨端统一设计系统](#FB-17-SD-R-058)
-
-**参考资源**：
-- [Atomic Design](https://atomicdesign.bradfrost.com/)
-
-**口头回答版**：
-> 跨端组件库分 Design Tokens、Core、Adapter、Component、Platform 五层。公共 API 统一，平台差异在 Adapter 层用条件编译或平台文件处理。样式用 Design Tokens 保持一致，Monorepo 管理，按平台发产物，配套文档、示例和测试。
-
----
-
+<a id="FB-17-CD-P-053"></a>
 ### FB-17-CD-P-053：手写一个跨端网络请求库封装
 
 **题型**：手写代码题
@@ -4015,6 +3940,7 @@ export default http;
 
 ---
 
+<a id="FB-17-FS-P-054"></a>
 ### FB-17-FS-P-054：Electron 的进程模型和上下文隔离机制是怎样的？
 
 **题型**：框架原理题
@@ -4077,6 +4003,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SC-P-055"></a>
 ### FB-17-SC-P-055：跨端应用中的音视频播放方案如何设计？
 
 **题型**：场景设计题
@@ -4147,6 +4074,7 @@ export default http;
 
 ---
 
+<a id="FB-17-PE-P-056"></a>
 ### FB-17-PE-P-056：跨端应用的包体积优化有哪些深入手段？
 
 **题型**：性能优化题
@@ -4217,6 +4145,7 @@ export default http;
 
 ## 架构题（29 道）{#architect-2}
 
+<a id="FB-17-SD-R-057"></a>
 ### FB-17-SD-R-057：如何设计跨端微前端架构？
 
 **题型**：系统设计题
@@ -4283,6 +4212,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-058"></a>
 ### FB-17-SD-R-058：如何构建跨端统一设计系统？
 
 **题型**：系统设计题
@@ -4351,6 +4281,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-059"></a>
 ### FB-17-SD-R-059：如何设计跨端应用的灰度发布和热更新平台？
 
 **题型**：系统设计题
@@ -4411,7 +4342,7 @@ export default http;
 
 **相关题目**：
 - [FB-17-SD-R-028 跨端 CI/CD](#FB-17-SD-R-028)
-- [FB-17-CO-A-044 Flutter 热重载](#FB-17-CO-A-044)
+- [FB-47-FS-P-011 Flutter 的热重载（Hot Reload）和热重启（Hot Restart）有什么区别？](47-flutter.md#FB-47-FS-P-011)
 
 **参考资源**：
 - [CodePush](https://github.com/microsoft/code-push)
@@ -4421,6 +4352,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-060"></a>
 ### FB-17-SD-R-060：如何设计跨端应用的监控告警体系？
 
 **题型**：系统设计题
@@ -4489,6 +4421,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-061"></a>
 ### FB-17-SD-R-061：跨端技术选型应该建立怎样的决策框架？
 
 **题型**：系统设计题
@@ -4558,6 +4491,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-062"></a>
 ### FB-17-SD-R-062：跨端应用的国际化与本地化架构如何设计？
 
 **题型**：系统设计题
@@ -4625,6 +4559,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-063"></a>
 ### FB-17-SD-R-063：跨端应用如何与原生应用形成混合架构？
 
 **题型**：系统设计题
@@ -4692,6 +4627,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-064"></a>
 ### FB-17-SD-R-064：跨端应用如何建立性能度量体系和性能基线？
 
 **题型**：系统设计题
@@ -4760,6 +4696,7 @@ export default http;
 
 ---
 
+<a id="FB-17-SD-R-065"></a>
 ### FB-17-SD-R-065：跨端应用的长期演进和技术债务如何治理？
 
 **题型**：系统设计题
@@ -4824,6 +4761,7 @@ export default http;
 **口头回答版**：
 > 跨端技术债务治理要先识别代码、架构、工程层面的债务，建立登记册按影响和风险排序。高息债务优先还，新代码严把质量关，大重构拆小步灰度验证。同时通过模块化、共享层治理、平台抽象推进架构演进，预留迭代带宽做偿还。
 
+<a id="FB-17-CO-B-039"></a>
 ### FB-17-CO-B-039：小程序的 rpx 和 px 有什么区别？
 
 **题型**：概念题
@@ -4882,6 +4820,7 @@ export default http;
 
 ---
 
+<a id="FB-17-CO-B-040"></a>
 ### FB-17-CO-B-040：React Native 的 Flexbox 布局和 Web 有什么不同？
 
 **题型**：概念题
@@ -4951,6 +4890,7 @@ const styles = StyleSheet.create({
 
 ---
 
+<a id="FB-17-CO-B-041"></a>
 ### FB-17-CO-B-041：Flutter 中的 Widget、Element、RenderObject 有什么关系？
 
 **题型**：概念题
@@ -5014,6 +4954,7 @@ Widget（配置） → Element（实例） → RenderObject（渲染）
 
 ---
 
+<a id="FB-17-CO-B-042"></a>
 ### FB-17-CO-B-042：Electron 中主进程和渲染进程如何通信？
 
 **题型**：概念题
@@ -5088,6 +5029,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 ---
 
+<a id="FB-17-CO-B-043"></a>
 ### FB-17-CO-B-043：什么是小程序的 setData？为什么要避免频繁调用？
 
 **题型**：概念题
@@ -5153,6 +5095,7 @@ this.setData({
 
 ---
 
+<a id="FB-17-CO-A-045"></a>
 ### FB-17-CO-A-045：Taro 和 UniApp 的运行时适配层是怎么工作的？
 
 **题型**：概念题
@@ -5219,6 +5162,7 @@ this.setData({
 
 ---
 
+<a id="FB-17-CO-A-046"></a>
 ### FB-17-CO-A-046：小程序的双线程模型有什么优势和限制？
 
 **题型**：概念题
@@ -5283,6 +5227,7 @@ this.setData({
 
 ---
 
+<a id="FB-17-CO-A-047"></a>
 ### FB-17-CO-A-047：React Native 的 Hermes 引擎有什么优势？
 
 **题型**：概念题
@@ -5342,6 +5287,7 @@ Hermes 是 Facebook 为 React Native 开发的 JavaScript 引擎，替代原来�
 
 ---
 
+<a id="FB-17-CO-A-048"></a>
 ### FB-17-CO-A-048：Flutter 的 Dart 语言有什么特点？
 
 **题型**：概念题
@@ -5398,6 +5344,7 @@ Hermes 是 Facebook 为 React Native 开发的 JavaScript 引擎，替代原来�
 
 ---
 
+<a id="FB-17-CO-A-049"></a>
 ### FB-17-CO-A-049：Electron 应用如何打包和自动更新？
 
 **题型**：概念题
@@ -5476,6 +5423,7 @@ Hermes 是 Facebook 为 React Native 开发的 JavaScript 引擎，替代原来�
 
 ---
 
+<a id="FB-17-FS-P-055"></a>
 ### FB-17-FS-P-055：小程序 Skyline 的架构演进是怎样的？
 
 **题型**：原理题
@@ -5538,6 +5486,7 @@ Hermes 是 Facebook 为 React Native 开发的 JavaScript 引擎，替代原来�
 
 ---
 
+<a id="FB-17-FS-P-056"></a>
 ### FB-17-FS-P-056：React Native 的 Fabric 和 TurboModules 解决了什么问题？
 
 **题型**：原理题
@@ -5603,6 +5552,7 @@ Hermes 是 Facebook 为 React Native 开发的 JavaScript 引擎，替代原来�
 
 ---
 
+<a id="FB-17-FS-P-057"></a>
 ### FB-17-FS-P-057：Flutter Impeller 渲染引擎是什么？
 
 **题型**：原理题
@@ -5669,6 +5619,7 @@ Impeller 是 Flutter 自研的渲染引擎，目标是替代 Skia，解决着色
 
 ---
 
+<a id="FB-17-PE-P-057"></a>
 ### FB-17-PE-P-057：跨端应用包体积优化有哪些深入手段？
 
 **题型**：性能题
@@ -5744,6 +5695,7 @@ Impeller 是 Flutter 自研的渲染引擎，目标是替代 Skia，解决着色
 
 ---
 
+<a id="FB-17-SC-P-056"></a>
 ### FB-17-SC-P-056：跨端应用中的 JSBridge 设计
 
 **题型**：场景设计题
@@ -5828,6 +5780,7 @@ bridge.invoke('device.getDeviceInfo').then(info => {
 
 ---
 
+<a id="FB-17-SD-R-066"></a>
 ### FB-17-SD-R-066：跨端应用安全架构
 
 **题型**：系统设计题
@@ -5900,6 +5853,7 @@ bridge.invoke('device.getDeviceInfo').then(info => {
 
 ---
 
+<a id="FB-17-SD-R-067"></a>
 ### FB-17-SD-R-067：跨端应用 CI/CD 与热更新
 
 **题型**：系统设计题
@@ -5970,6 +5924,7 @@ bridge.invoke('device.getDeviceInfo').then(info => {
 
 ---
 
+<a id="FB-17-SD-R-068"></a>
 ### FB-17-SD-R-068：跨端应用性能度量体系
 
 **题型**：系统设计题
@@ -6038,6 +5993,7 @@ bridge.invoke('device.getDeviceInfo').then(info => {
 
 ---
 
+<a id="FB-17-SD-R-069"></a>
 ### FB-17-SD-R-069：跨端应用与原生应用混合架构
 
 **题型**：系统设计题
@@ -6104,6 +6060,7 @@ bridge.invoke('device.getDeviceInfo').then(info => {
 
 ---
 
+<a id="FB-17-SD-R-070"></a>
 ### FB-17-SD-R-070：跨端技术长期演进规划
 
 **题型**：系统设计题

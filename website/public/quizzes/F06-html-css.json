@@ -33,7 +33,7 @@
       "type": "single-choice",
       "level": "basic",
       "question": "CSS 中 rem 单位的参考基准是什么？",
-      "answer": ["根元素（html）的字体大小"],
+      "answer": ["根元素的字体大小"],
       "explanation": "rem 是相对于根元素（html）字体大小的单位，常用于实现整体可缩放的布局。",
       "tags": ["css", "units"],
       "options": [

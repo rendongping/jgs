@@ -1,14 +1,11 @@
-# 场景设计题
+# 按题型：场景设计题
 
-> 本文件按题型收录 **场景设计题** 相关前端面试题索引。
-> 共收录 **513** 道题（基础 18 / 进阶 230 / 深入 179 / 架构 86）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **SC（场景设计题）** 的题目。
+> 共收录 **511** 道题（基础 17 / 进阶 230 / 深入 179 / 架构 85），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（18 道）{#basic}
-
-### JavaScript（1 道）
-
-- [FB-01-SC-B-001 解释一下闭包，并举一个实际应用场景。](../by-domain/01-javascript.md#FB-01-SC-B-001)
+## 基础题（17 道）{#basic}
 
 ### 计算机网络（1 道）
 
@@ -27,11 +24,11 @@
 
 - [FB-19-SC-B-001 生产环境为什么不建议前端直接调用后端通用服务？](../by-domain/19-node-bff.md#FB-19-SC-B-001)
 
-### Git 工作流与变更管理（1 道）
+### Git 工作流（1 道）
 
 - [FB-20-SC-B-001 解释 git merge 和 git rebase 的区别及适用场景。](../by-domain/20-git-workflow.md#FB-20-SC-B-001)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SC-B-001 如何为前端构建流水线设计可观测性方案以持续优化构建性能](../by-domain/21-dx.md#FB-21-SC-B-001)
 
@@ -47,7 +44,7 @@
 
 - [FB-32-SC-B-001 WebSocket 和 SSE 有什么区别？分别适用什么场景？](../by-domain/32-real-time.md#FB-32-SC-B-001)
 
-### Serverless/Edge（1 道）
+### Serverless / Edge（1 道）
 
 - [FB-35-SC-B-001 Edge 计算适合哪些前端场景？](../by-domain/35-serverless-edge.md#FB-35-SC-B-001)
 
@@ -58,11 +55,11 @@
 - [FB-38-SC-B-008 如何在团队中建立有效的 1:1 机制？](../by-domain/38-team.md#FB-38-SC-B-008)
 - [FB-38-SC-B-009 作为 Tech Lead，你如何平衡编码与管理工作？](../by-domain/38-team.md#FB-38-SC-B-009)
 
-### 招聘（1 道）
+### 招聘与组织（1 道）
 
 - [FB-42-SC-B-007 面试官在面试中常犯的偏见有哪些？如何避免？](../by-domain/42-hiring.md#FB-42-SC-B-007)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-SC-B-008 如何设计一个低代码表单设计器？](../by-domain/52-low-code.md#FB-52-SC-B-008)
 
@@ -72,7 +69,7 @@
 
 - [FB-02-SC-A-001 如何用 TypeScript 设计一个可辨识联合（Discriminated Union）处理业务状态？](../by-domain/02-typescript.md#FB-02-SC-A-001)
 
-### Browser（2 道）
+### 浏览器原理（2 道）
 
 - [FB-03-SC-A-001 如何设计一个支持离线访问的 Web 应用缓存策略？](../by-domain/03-browser.md#FB-03-SC-A-001)
 - [FB-03-SC-A-002 如何在前端实现图片懒加载？](../by-domain/03-browser.md#FB-03-SC-A-002)
@@ -85,14 +82,14 @@
 
 - [FB-05-SC-A-001 如何安全地实现一个富文本编辑器？](../by-domain/05-security.md#FB-05-SC-A-001)
 
-### HTML/CSS（4 道）
+### HTML / CSS（4 道）
 
 - [FB-06-SC-A-001 设计一个响应式导航栏。](../by-domain/06-html-css.md#FB-06-SC-A-001)
 - [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景。](../by-domain/06-html-css.md#FB-06-SC-A-002)
 - [FB-06-SC-A-003 如何设计一个响应式图片组件？](../by-domain/06-html-css.md#FB-06-SC-A-003)
 - [FB-06-SC-A-004 实现一个可拖拽排序列表的 HTML/CSS 思路](../by-domain/06-html-css.md#FB-06-SC-A-004)
 
-### 可访问性（a11y）（3 道）
+### 可访问性（3 道）
 
 - [FB-07-SC-A-001 设计一个带错误提示的可访问表单。](../by-domain/07-a11y.md#FB-07-SC-A-001)
 - [FB-07-SC-A-002 设计一个无障碍文件上传组件](../by-domain/07-a11y.md#FB-07-SC-A-002)
@@ -133,7 +130,7 @@
 - [FB-13-SC-A-003 如何为一个带防抖的搜索输入框设计测试？](../by-domain/13-code-quality.md#FB-13-SC-A-003)
 - [FB-13-SC-A-004 如何为一个使用 localStorage 的自定义 Hook 设计测试？](../by-domain/13-code-quality.md#FB-13-SC-A-004)
 
-### 设计系统与组件库（21 道）
+### 设计体系与组件库（21 道）
 
 - [FB-14-SC-A-001 如何基于 Design Token 实现多主题切换？](../by-domain/14-design-system.md#FB-14-SC-A-001)
 - [FB-14-SC-A-002 设计一个组件库的深色模式（Dark Mode）方案时需要考虑哪些问题？](../by-domain/14-design-system.md#FB-14-SC-A-002)
@@ -171,14 +168,14 @@
 - [FB-18-SC-A-001 如何为前端团队设计一个 AI 代码审查助手？](../by-domain/18-ai-engineering.md#FB-18-SC-A-001)
 - [FB-18-SC-A-044 设计一个智能表单填充功能](../by-domain/18-ai-engineering.md#FB-18-SC-A-044)
 
-### Git 工作流与变更管理（4 道）
+### Git 工作流（4 道）
 
 - [FB-20-SC-A-012 遇到 Git 冲突时，你的解决流程是什么？如何预防冲突？](../by-domain/20-git-workflow.md#FB-20-SC-A-012)
 - [FB-20-SC-A-041 代码审查中发现敏感信息已提交到仓库，如何处理？](../by-domain/20-git-workflow.md#FB-20-SC-A-041)
 - [FB-20-SC-A-044 线上发现缺陷，如何回滚已合并到 main 的提交？](../by-domain/20-git-workflow.md#FB-20-SC-A-044)
 - [FB-20-SC-A-048 多人协作时，如何优雅地处理 rebase 后的冲突？](../by-domain/20-git-workflow.md#FB-20-SC-A-048)
 
-### 开发者体验与工程效能（7 道）
+### 开发者体验（7 道）
 
 - [FB-21-SC-A-014 团队里不同成员使用 VS Code / WebStorm，如何保证编辑器配置和扩展一致？](../by-domain/21-dx.md#FB-21-SC-A-014)
 - [FB-21-SC-A-040 新工具引入团队时，如何制定推广策略？](../by-domain/21-dx.md#FB-21-SC-A-040)
@@ -295,7 +292,7 @@
 - [FB-34-SC-A-016 图表响应式适配方案](../by-domain/34-visualization-graphics.md#FB-34-SC-A-016)
 - [FB-34-SC-A-017 图表导出图片方案](../by-domain/34-visualization-graphics.md#FB-34-SC-A-017)
 
-### Serverless/Edge（7 道）
+### Serverless / Edge（7 道）
 
 - [FB-35-SC-A-001 前端如何使用边缘函数做 A/B 测试](../by-domain/35-serverless-edge.md#FB-35-SC-A-001)
 - [FB-35-SC-A-002 前端 BFF 放在 Serverless 的考量](../by-domain/35-serverless-edge.md#FB-35-SC-A-002)
@@ -374,7 +371,7 @@
 - [FB-41-SC-A-011 项目上线前，你会做哪些检查和准备？](../by-domain/41-project-management.md#FB-41-SC-A-011)
 - [FB-41-SC-A-012 项目上线后出现严重 Bug，你如何组织应急响应？](../by-domain/41-project-management.md#FB-41-SC-A-012)
 
-### 招聘（7 道）
+### 招聘与组织（7 道）
 
 - [FB-42-SC-A-009 如何为一个新业务设计完整的面试流程？](../by-domain/42-hiring.md#FB-42-SC-A-009)
 - [FB-42-SC-A-012 如何识别简历中的“水分”和过度包装？](../by-domain/42-hiring.md#FB-42-SC-A-012)
@@ -384,7 +381,7 @@
 - [FB-42-SC-A-019 如何通过技术博客/开源贡献吸引优秀前端人才？](../by-domain/42-hiring.md#FB-42-SC-A-019)
 - [FB-42-SC-A-020 面试中如何评估候选人的代码可维护性意识？](../by-domain/42-hiring.md#FB-42-SC-A-020)
 
-### 技术品牌与布道（8 道）
+### 技术品牌（8 道）
 
 - [FB-43-SC-A-001 如何从 0 到 1 运营一个团队技术公众号或博客？](../by-domain/43-tech-branding.md#FB-43-SC-A-001)
 - [FB-43-SC-A-002 如何在公司内部组织一场高质量的技术分享会？](../by-domain/43-tech-branding.md#FB-43-SC-A-002)
@@ -395,7 +392,7 @@
 - [FB-43-SC-A-010 如何衡量一篇技术文章是否成功？](../by-domain/43-tech-branding.md#FB-43-SC-A-010)
 - [FB-43-SC-A-011 如何帮助团队成员建立个人技术影响力？](../by-domain/43-tech-branding.md#FB-43-SC-A-011)
 
-### 技术治理与合规（10 道）
+### 技术治理（10 道）
 
 - [FB-44-SC-A-001 如何在前端团队落地一套代码规范并保证执行？](../by-domain/44-tech-governance.md#FB-44-SC-A-001)
 - [FB-44-SC-A-002 如何识别和量化前端技术债？](../by-domain/44-tech-governance.md#FB-44-SC-A-002)
@@ -416,11 +413,11 @@
 - [FB-48-SC-A-007 Electron 中如何实现托盘图标和菜单？](../by-domain/48-electron.md#FB-48-SC-A-007)
 - [FB-48-SC-A-008 Electron 如何与本地数据库交互？](../by-domain/48-electron.md#FB-48-SC-A-008)
 
-### 多媒体（Multimedia）（1 道）
+### 音视频前端（1 道）
 
 - [FB-51-SC-A-001 如何处理直播中的网络抖动和卡顿？](../by-domain/51-multimedia.md#FB-51-SC-A-001)
 
-### 低代码（3 道）
+### 低代码 / 搭建（3 道）
 
 - [FB-52-SC-A-005 如何实现低代码表单中的字段联动？](../by-domain/52-low-code.md#FB-52-SC-A-005)
 - [FB-52-SC-A-006 低代码平台如何与现有代码仓库集成？](../by-domain/52-low-code.md#FB-52-SC-A-006)
@@ -445,10 +442,10 @@
 
 ### TypeScript（2 道）
 
-- [FB-02-SC-P-001 解释 declare、namespace、module 的区别与使用场景。](../by-domain/02-typescript.md#FB-02-SC-P-001)
-- [FB-02-SC-P-002 TypeScript 编译配置 strict: true 会开启哪些检查？实际项目中如何取舍？](../by-domain/02-typescript.md#FB-02-SC-P-002)
+- [FB-02-SC-P-001 解释 `declare`、`namespace`、`module` 的区别与使用场景。](../by-domain/02-typescript.md#FB-02-SC-P-001)
+- [FB-02-SC-P-002 TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？](../by-domain/02-typescript.md#FB-02-SC-P-002)
 
-### Browser（3 道）
+### 浏览器原理（3 道）
 
 - [FB-03-SC-P-001 设计一个浏览器端图片懒加载与占位方案。](../by-domain/03-browser.md#FB-03-SC-P-001)
 - [FB-03-SC-P-002 浏览器的内存泄漏常见场景有哪些？如何排查？](../by-domain/03-browser.md#FB-03-SC-P-002)
@@ -466,11 +463,11 @@
 
 - [FB-05-SC-P-001 在 SPA 中实现 OAuth 2.0 + PKCE，请描述安全细节。](../by-domain/05-security.md#FB-05-SC-P-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-SC-P-001 设计一个企业级多主题切换系统。](../by-domain/06-html-css.md#FB-06-SC-P-001)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-SC-P-001 如何为一个复杂的自定义组件（如 Autocomplete）设计无障碍方案？](../by-domain/07-a11y.md#FB-07-SC-P-001)
 
@@ -508,7 +505,7 @@
 - [FB-13-SC-P-005 如何为一个基于 WebSocket 的实时消息列表设计测试？](../by-domain/13-code-quality.md#FB-13-SC-P-005)
 - [FB-13-SC-P-006 如何设计质量门禁（Quality Gate）？](../by-domain/13-code-quality.md#FB-13-SC-P-006)
 
-### 设计系统与组件库（15 道）
+### 设计体系与组件库（15 道）
 
 - [FB-14-SC-P-001 组件库出现破坏性变更（Breaking Change）时应如何处理？](../by-domain/14-design-system.md#FB-14-SC-P-001)
 - [FB-14-SC-P-002 如何设计可扩展的主题系统，支持业务线二次定制？](../by-domain/14-design-system.md#FB-14-SC-P-002)
@@ -551,7 +548,7 @@
 - [FB-19-SC-P-057 在 BFF 中使用消息队列有哪些典型场景？如何保证消息不丢失？](../by-domain/19-node-bff.md#FB-19-SC-P-057)
 - [FB-19-SC-P-058 BFF 层统一响应结构设计](../by-domain/19-node-bff.md#FB-19-SC-P-058)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SC-P-023 如何为新成员设计高效的 onboarding 流程？请给出 30-60-90 天计划框架。](../by-domain/21-dx.md#FB-21-SC-P-023)
 
@@ -630,7 +627,7 @@
 - [FB-34-SC-P-022 如何设计交互式地图应用](../by-domain/34-visualization-graphics.md#FB-34-SC-P-022)
 - [FB-34-SC-P-023 如何设计可视化组件的测试策略](../by-domain/34-visualization-graphics.md#FB-34-SC-P-023)
 
-### Serverless/Edge（4 道）
+### Serverless / Edge（4 道）
 
 - [FB-35-SC-P-001 设计一个基于边缘的 SSR 渲染方案](../by-domain/35-serverless-edge.md#FB-35-SC-P-001)
 - [FB-35-SC-P-002 Serverless 下如何管理环境变量和密钥](../by-domain/35-serverless-edge.md#FB-35-SC-P-002)
@@ -690,18 +687,18 @@
 - [FB-41-SC-P-008 如何在敏捷开发中做好版本规划和发布管理？](../by-domain/41-project-management.md#FB-41-SC-P-008)
 - [FB-41-SC-P-009 项目资源不足时，你如何调整项目计划？](../by-domain/41-project-management.md#FB-41-SC-P-009)
 
-### 招聘（2 道）
+### 招聘与组织（2 道）
 
 - [FB-42-SC-P-020 背调与定薪的流程和关键注意点有哪些？](../by-domain/42-hiring.md#FB-42-SC-P-020)
 - [FB-42-SC-P-024 如何在雇主品牌建设中落地技术招聘？](../by-domain/42-hiring.md#FB-42-SC-P-024)
 
-### 技术品牌与布道（3 道）
+### 技术品牌（3 道）
 
 - [FB-43-SC-P-002 开源项目从“没人用”到“有人用、有人贡献”的冷启动策略有哪些？](../by-domain/43-tech-branding.md#FB-43-SC-P-002)
 - [FB-43-SC-P-004 如何打造一支“技术明星团队”，既出业务结果又出行业影响力？](../by-domain/43-tech-branding.md#FB-43-SC-P-004)
 - [FB-43-SC-P-005 技术布道的内容如何从“自嗨”变成“对用户/开发者真正有价值”？](../by-domain/43-tech-branding.md#FB-43-SC-P-005)
 
-### 技术治理与合规（9 道）
+### 技术治理（9 道）
 
 - [FB-44-SC-P-001 如何建立前端开源合规治理体系？](../by-domain/44-tech-governance.md#FB-44-SC-P-001)
 - [FB-44-SC-P-002 如何设计和实施前端 IT 内控？](../by-domain/44-tech-governance.md#FB-44-SC-P-002)
@@ -733,12 +730,12 @@
 - [FB-48-SC-P-010 Electron 如何集成 WebRTC 或音视频能力？](../by-domain/48-electron.md#FB-48-SC-P-010)
 - [FB-48-SC-P-011 Electron 应用如何做国际化（i18n）？](../by-domain/48-electron.md#FB-48-SC-P-011)
 
-### 多媒体（Multimedia）（2 道）
+### 音视频前端（2 道）
 
 - [FB-51-SC-P-022 如何实现一个支持多音轨切换的视频播放器？](../by-domain/51-multimedia.md#FB-51-SC-P-022)
 - [FB-51-SC-P-023 如何在 Web 端实现音视频剪辑功能？](../by-domain/51-multimedia.md#FB-51-SC-P-023)
 
-### 低代码（3 道）
+### 低代码 / 搭建（3 道）
 
 - [FB-52-SC-P-005 如何设计一个低代码流程设计器？](../by-domain/52-low-code.md#FB-52-SC-P-005)
 - [FB-52-SC-P-006 如何保证低代码生成的代码质量和可维护性？](../by-domain/52-low-code.md#FB-52-SC-P-006)
@@ -749,7 +746,7 @@
 - [FB-56-SC-P-004 电商实时数据大屏的技术方案](../by-domain/56-industry.md#FB-56-SC-P-004)
 - [FB-56-SC-P-006 toB 复杂业务表单配置化方案](../by-domain/56-industry.md#FB-56-SC-P-006)
 
-## 架构题（86 道）{#architect}
+## 架构题（85 道）{#architect}
 
 ### JavaScript（1 道）
 
@@ -759,7 +756,7 @@
 
 - [FB-02-SC-R-001 如何制定一个从 JavaScript 迁移到 TypeScript 的方案？](../by-domain/02-typescript.md#FB-02-SC-R-001)
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-SC-R-001 如何设计浏览器端的前端监控与可观测性体系？](../by-domain/03-browser.md#FB-03-SC-R-001)
 
@@ -768,7 +765,7 @@
 - [FB-05-SC-R-001 如何设计"零信任"视角下的前端安全架构？](../by-domain/05-security.md#FB-05-SC-R-001)
 - [FB-05-SC-R-002 如何安全地集成第三方脚本、iframe 和广告？](../by-domain/05-security.md#FB-05-SC-R-002)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-SC-R-001 如何设计一个支持 RTL、暗黑模式、多尺寸的主题系统？](../by-domain/06-html-css.md#FB-06-SC-R-001)
 
@@ -806,7 +803,7 @@
 
 - [FB-13-SC-R-001 如何设计全链路质量度量体系？](../by-domain/13-code-quality.md#FB-13-SC-R-001)
 
-### 设计系统与组件库（6 道）
+### 设计体系与组件库（6 道）
 
 - [FB-14-SC-R-001 从 0 到 1 建设组件库，如何进行技术选型？](../by-domain/14-design-system.md#FB-14-SC-R-001)
 - [FB-14-SC-R-002 如何从业务组件沉淀到通用组件库？](../by-domain/14-design-system.md#FB-14-SC-R-002)
@@ -822,7 +819,7 @@
 - [FB-18-SC-R-031 如何设计一个支持多人协作的 AI 白板系统？](../by-domain/18-ai-engineering.md#FB-18-SC-R-031)
 - [FB-18-SC-R-061 设计一个跨端 AI Agent 系统](../by-domain/18-ai-engineering.md#FB-18-SC-R-061)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SC-R-001 如何为前端团队设计基于 GitHub Actions 与 Docker 的云端开发/CI 一体化环境](../by-domain/21-dx.md#FB-21-SC-R-001)
 
@@ -831,12 +828,11 @@
 - [FB-22-SC-R-001 在 Kubernetes 容器化场景下，如何为前端服务设计 Error Budget 与发布节奏？](../by-domain/22-deployment-sre.md#FB-22-SC-R-001)
 - [FB-22-SC-R-002 Kubernetes 前端 Error Budget 与发布节奏](../by-domain/22-deployment-sre.md#FB-22-SC-R-002)
 
-### 包管理与供应链安全（4 道）
+### 包管理与供应链安全（3 道）
 
 - [FB-23-SC-R-026 从 0 开始设计一个 Monorepo 包管理方案](../by-domain/23-package-supply-chain.md#FB-23-SC-R-026)
 - [FB-23-SC-R-029 设计一个依赖漏洞应急响应流程](../by-domain/23-package-supply-chain.md#FB-23-SC-R-029)
 - [FB-23-SC-R-030 如何设计前端构建产物供应链安全方案？](../by-domain/23-package-supply-chain.md#FB-23-SC-R-030)
-- [FB-23-SC-R-031 如何设计前端构建产物供应链安全方案？](../by-domain/23-package-supply-chain.md#FB-23-SC-R-031)
 
 ### 系统架构设计（3 道）
 
@@ -870,7 +866,7 @@
 - [FB-30-SC-R-029 如何在大型前端工程中平衡监控覆盖度与性能开销？](../by-domain/30-observability.md#FB-30-SC-R-029)
 - [FB-30-SC-R-030 设计前端监控数据平台架构](../by-domain/30-observability.md#FB-30-SC-R-030)
 
-### Serverless/Edge（1 道）
+### Serverless / Edge（1 道）
 
 - [FB-35-SC-R-001 设计一个 Serverless 实时数据处理前端展示](../by-domain/35-serverless-edge.md#FB-35-SC-R-001)
 
@@ -893,11 +889,11 @@
 
 - [FB-41-SC-R-005 项目交付后，如何量化前端项目对业务的实际价值？](../by-domain/41-project-management.md#FB-41-SC-R-005)
 
-### 技术品牌与布道（1 道）
+### 技术品牌（1 道）
 
 - [FB-43-SC-R-005 如果公司决定 All-in 开源，前端团队应该如何制定 3 年技术品牌路线图？](../by-domain/43-tech-branding.md#FB-43-SC-R-005)
 
-### 技术治理与合规（1 道）
+### 技术治理（1 道）
 
 - [FB-44-SC-R-001 发生安全合规事件时，前端团队应如何应急响应？](../by-domain/44-tech-governance.md#FB-44-SC-R-001)
 
@@ -935,13 +931,12 @@
 - [FB-50-SC-R-031 设计一个基于 WebGPU 的浏览器端 3D 数据可视化引擎。](../by-domain/50-webgpu-graphics.md#FB-50-SC-R-031)
 - [FB-50-SC-R-032 WebGPU 的未来发展趋势是什么？](../by-domain/50-webgpu-graphics.md#FB-50-SC-R-032)
 
-### 多媒体（Multimedia）（1 道）
+### 音视频前端（1 道）
 
 - [FB-51-SC-R-028 如何实现跨浏览器的统一媒体录制方案？](../by-domain/51-multimedia.md#FB-51-SC-R-028)
 
-### 低代码（3 道）
+### 低代码 / 搭建（3 道）
 
 - [FB-52-SC-R-001 低代码平台与 ProCode 开发的边界在哪里？](../by-domain/52-low-code.md#FB-52-SC-R-001)
 - [FB-52-SC-R-002 设计一个可扩展的低代码组件库体系。](../by-domain/52-low-code.md#FB-52-SC-R-002)
 - [FB-52-SC-R-003 低代码平台的常见陷阱有哪些？如何避免？](../by-domain/52-low-code.md#FB-52-SC-R-003)
-

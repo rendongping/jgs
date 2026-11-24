@@ -16,6 +16,7 @@
 
 ## 基础题（13 道）{#basic}
 
+<a id="FB-05-CO-B-001"></a>
 ### FB-05-CO-B-001：什么是 XSS？它有哪些常见类型？
 
 **题型**：概念题
@@ -76,6 +77,7 @@ https://example.com/search?q=<script>alert(document.cookie)</script>
 
 ---
 
+<a id="FB-05-CO-B-002"></a>
 ### FB-05-CO-B-002：什么是 CSRF？如何防御？
 
 **题型**：概念题
@@ -134,6 +136,7 @@ Set-Cookie: session=xxx; HttpOnly; Secure; SameSite=Lax
 
 ---
 
+<a id="FB-05-CO-B-003"></a>
 ### FB-05-CO-B-003：Cookie 的 HttpOnly、Secure、SameSite 属性分别有什么作用？
 
 **题型**：概念题
@@ -188,6 +191,7 @@ Set-Cookie: session=xxx; HttpOnly; Secure; SameSite=Lax; Path=/
 
 ---
 
+<a id="FB-05-CO-B-004"></a>
 ### FB-05-CO-B-004：HTTPS 为什么比 HTTP 更安全？TLS 握手过程是怎样的？
 
 **题型**：概念题
@@ -246,6 +250,7 @@ TLS 1.3 简化为 1-RTT（甚至 0-RTT 会话恢复），并移除了不安全�
 
 ---
 
+<a id="FB-05-CO-B-005"></a>
 ### FB-05-CO-B-005：什么是 CORS？为什么会出现 CORS 错误？
 
 **题型**：概念题
@@ -305,6 +310,7 @@ Access-Control-Allow-Credentials: true
 
 ---
 
+<a id="FB-05-CO-B-006"></a>
 ### FB-05-CO-B-006：什么是 CSP？它如何帮助防御 XSS？
 
 **题型**：概念题
@@ -369,6 +375,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.examp
 
 ---
 
+<a id="FB-05-SE-B-001"></a>
 ### FB-05-SE-B-001：localStorage 和 sessionStorage 的安全风险有哪些？
 
 **题型**：安全题
@@ -429,6 +436,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.examp
 
 ---
 
+<a id="FB-05-SE-B-002"></a>
 ### FB-05-SE-B-002：前端视角下，SQL 注入是如何发生的？如何防御？
 
 **题型**：安全题
@@ -487,6 +495,7 @@ fetch('/api/search', {
 
 ---
 
+<a id="FB-05-SE-B-003"></a>
 ### FB-05-SE-B-003：为什么说“永远不信任用户输入”？前端应如何处理不可信数据？
 
 **题型**：安全题
@@ -557,6 +566,7 @@ element.textContent = userInput;
 
 ---
 
+<a id="FB-05-SE-B-004"></a>
 ### FB-05-SE-B-004：什么是点击劫持（Clickjacking）？如何防御？
 
 **题型**：安全题
@@ -618,6 +628,7 @@ Content-Security-Policy: frame-ancestors 'none'
 > 点击劫持是指攻击者通过 iframe 将目标网站透明覆盖在恶意页面上，诱导用户点击目标网站的按钮，从而执行非用户本意的操作（如点赞、转账、关注）。 X-Frame-Options HTTP 头： - DENY：禁止任何页面嵌入。 - SAMEORIGIN：仅允许同域嵌入。
 
 ---
+<a id="FB-05-CO-B-007"></a>
 ### FB-05-CO-B-007：输入验证在前端应遵循哪些原则？
 
 **题型**：概念题
@@ -654,6 +665,7 @@ Content-Security-Policy: frame-ancestors 'none'
 **口头回答版**：
 > 前端输入验证使用白名单、多层校验，并不可信数据进入 DOM 前按上下文转义；服务端必须再次校验。
 
+<a id="FB-05-CO-B-008"></a>
 ### FB-05-CO-B-008：HTTPS 证书过期或域名不匹配会发生什么？
 
 **题型**：概念题
@@ -690,6 +702,7 @@ Content-Security-Policy: frame-ancestors 'none'
 **口头回答版**：
 > 证书过期、域名不匹配或 CA 不受信任时浏览器会拦截并警告，生产环境需监控证书有效期。
 
+<a id="FB-05-CO-B-009"></a>
 ### FB-05-CO-B-009：Referrer-Policy 有哪些常见取值？对隐私有什么影响？
 
 **题型**：概念题
@@ -728,6 +741,7 @@ Content-Security-Policy: frame-ancestors 'none'
 **口头回答版**：
 > 点击劫持是指攻击者通过 iframe 将目标网站透明覆盖在恶意页面上，诱导用户点击目标网站的按钮，从而执行非用户本意的操作（如点赞、转账、关注）。 X-Frame-Options HTTP 头： - DENY：禁止任何页面嵌入。 - SAMEORIGIN：仅允许同域嵌入。
 
+<a id="FB-05-SE-A-001"></a>
 ### FB-05-SE-A-001：如何系统性地防御 XSS？
 
 **题型**：安全题
@@ -796,6 +810,7 @@ Set-Cookie: session=xxx; HttpOnly; Secure; SameSite=Lax
 
 ---
 
+<a id="FB-05-SE-A-002"></a>
 ### FB-05-SE-A-002：CSRF Token 应该如何生成、分发和校验？
 
 **题型**：安全题
@@ -865,6 +880,7 @@ CSRF Token 是一种随机、不可预测、与用户会话绑定的值，用于
 
 ---
 
+<a id="FB-05-SE-A-003"></a>
 ### FB-05-SE-A-003：如何为生产环境配置一套合理的 CSP 策略？
 
 **题型**：安全题
@@ -942,6 +958,7 @@ Content-Security-Policy:
 
 ---
 
+<a id="FB-05-SE-A-004"></a>
 ### FB-05-SE-A-004：JWT 在前端应该如何安全存储和传输？
 
 **题型**：安全题
@@ -1005,6 +1022,7 @@ Set-Cookie: refresh_token=xxx; HttpOnly; Secure; SameSite=Strict; Path=/api/auth
 
 ---
 
+<a id="FB-05-SE-A-005"></a>
 ### FB-05-SE-A-005：CORS 配置错误可能带来哪些安全风险？
 
 **题型**：安全题
@@ -1072,6 +1090,7 @@ Set-Cookie: refresh_token=xxx; HttpOnly; Secure; SameSite=Strict; Path=/api/auth
 
 ---
 
+<a id="FB-05-SE-A-006"></a>
 ### FB-05-SE-A-006：使用 postMessage 跨窗口通信时有哪些安全注意事项？
 
 **题型**：安全题
@@ -1151,6 +1170,7 @@ window.addEventListener('message', (e) => {
 
 ---
 
+<a id="FB-05-CA-A-001"></a>
 ### FB-05-CA-A-001：下面代码存在什么安全问题？如何修复？
 
 **题型**：代码分析题
@@ -1251,6 +1271,7 @@ function renderComment(comment) {
 
 ---
 
+<a id="FB-05-SC-A-001"></a>
 ### FB-05-SC-A-001：如何安全地实现一个富文本编辑器？
 
 **题型**：场景设计题
@@ -1334,6 +1355,7 @@ const clean = DOMPurify.sanitize(dirtyHtml, {
 
 ---
 
+<a id="FB-05-SE-A-007"></a>
 ### FB-05-SE-A-007：什么是中间人攻击（MITM）？HTTPS 如何防御？前端还能做什么？
 
 **题型**：安全题
@@ -1401,6 +1423,7 @@ const clean = DOMPurify.sanitize(dirtyHtml, {
 
 ---
 
+<a id="FB-05-SE-A-008"></a>
 ### FB-05-SE-A-008：请简述 OAuth 2.0 授权码模式的基本流程及前端注意事项。
 
 **题型**：安全题
@@ -1470,6 +1493,7 @@ const clean = DOMPurify.sanitize(dirtyHtml, {
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
 ---
+<a id="FB-05-CO-A-001"></a>
 ### FB-05-CO-A-001：什么是会话固定攻击？如何防御？
 
 **题型**：概念题
@@ -1502,6 +1526,7 @@ const clean = DOMPurify.sanitize(dirtyHtml, {
 **口头回答版**：
 > 会话固定攻击通过预设 session ID 冒充用户；登录成功后应重新生成会话 ID 并加固 Cookie。
 
+<a id="FB-05-CO-A-002"></a>
 ### FB-05-CO-A-002：X-Frame-Options 与 CSP frame-ancestors 如何防御点击劫持？
 
 **题型**：概念题
@@ -1534,6 +1559,7 @@ X-Frame-Options: DENY 禁止任何框架嵌入；SAMEORIGIN 只允许同源。CS
 **口头回答版**：
 > X-Frame-Options 和 CSP frame-ancestors 限制页面被嵌入 iframe，frame-ancestors 更灵活，推荐两者结合。
 
+<a id="FB-05-CO-A-003"></a>
 ### FB-05-CO-A-003：什么是 HSTS？它如何防御 SSL 剥离攻击？
 
 **题型**：概念题
@@ -1566,6 +1592,7 @@ HSTS（HTTP Strict Transport Security）通过响应头 Strict-Transport-Securit
 **口头回答版**：
 > HSTS 强制浏览器使用 HTTPS 访问域名，防御 SSL 剥离，可配合 preload 列表。
 
+<a id="FB-05-CO-A-004"></a>
 ### FB-05-CO-A-004：Subresource Integrity（SRI）的原理和使用方式
 
 **题型**：概念题
@@ -1600,6 +1627,7 @@ SRI 通过给 script/link 标签添加 integrity 属性指定资源哈希，浏�
 **口头回答版**：
 > SRI 通过 integrity 属性校验外部资源哈希，防止 CDN 投毒，需配合 crossorigin 使用。
 
+<a id="FB-05-CO-A-005"></a>
 ### FB-05-CO-A-005：如何安全地集成第三方脚本和 iframe？
 
 **题型**：概念题
@@ -1632,6 +1660,7 @@ SRI 通过给 script/link 标签添加 integrity 属性指定资源哈希，浏�
 **口头回答版**：
 > 第三方脚本应使用 SRI 和 CSP 限制，iframe 应使用 sandbox 和 allow 控制权限，并定期审计。
 
+<a id="FB-05-CO-A-006"></a>
 ### FB-05-CO-A-006：什么是凭证填充攻击（Credential Stuffing）？前端能做什么？
 
 **题型**：概念题
@@ -1668,6 +1697,7 @@ SRI 通过给 script/link 标签添加 integrity 属性指定资源哈希，浏�
 **口头回答版**：
 > 凭证填充攻击使用泄露凭据批量登录，前端可配合验证码、频率限制和账户锁定缓解。
 
+<a id="FB-05-CO-A-007"></a>
 ### FB-05-CO-A-007：JSONP 有哪些安全风险？
 
 **题型**：概念题
@@ -1701,6 +1731,7 @@ JSONP 把响应作为 JS 执行，若服务端未校验 callback 参数，可能
 **口头回答版**：
 > JSONP 存在 XSS、CSRF 和数据泄露风险，现代项目应使用 CORS 替代。
 
+<a id="FB-05-CO-A-008"></a>
 ### FB-05-CO-A-008：前端敏感日志如何脱敏？
 
 **题型**：概念题
@@ -1735,6 +1766,7 @@ JSONP 把响应作为 JS 执行，若服务端未校验 callback 参数，可能
 **口头回答版**：
 > 前端日志应对手机号、证件号、Token 等敏感信息脱敏，方法包括掩码、哈希和替换。
 
+<a id="FB-05-SE-A-009"></a>
 ### FB-05-SE-A-009：什么是 IDOR（不安全的直接对象引用）？前端如何参与防御？
 
 **题型**：安全题
@@ -1772,6 +1804,7 @@ IDOR 指攻击者通过修改 URL/参数中的对象 ID 访问其他用户数据
 **口头回答版**：
 > IDOR 通过篡改对象 ID 越权访问，服务端必须校验权限，前端应避免暴露内部自增 ID。
 
+<a id="FB-05-SE-A-010"></a>
 ### FB-05-SE-A-010：什么是路径遍历攻击？前端如何参与防御？
 
 **题型**：安全题
@@ -1811,6 +1844,7 @@ IDOR 指攻击者通过修改 URL/参数中的对象 ID 访问其他用户数据
 **口头回答版**：
 > 路径遍历通过 ../ 访问非授权文件，前端应使用 ID 映射、限制文件名，服务端做路径规范化。
 
+<a id="FB-05-SE-A-011"></a>
 ### FB-05-SE-A-011：CSP Report-Only 模式有什么用？
 
 **题型**：安全题
@@ -1847,6 +1881,7 @@ Report-Only 模式不会阻止违规资源加载，只向 report-uri/report-to �
 **口头回答版**：
 > CSP Report-Only 只报告不阻止，适合在正式启用前评估策略影响并修复违规。
 
+<a id="FB-05-CO-A-009"></a>
 ### FB-05-CO-A-009：什么是 DOM Invader？它如何帮助前端安全测试？
 
 **题型**：概念题
@@ -1879,6 +1914,7 @@ DOM Invader 是 Burp Suite 的浏览器扩展，用于检测 DOM XSS 漏洞。�
 **口头回答版**：
 > DOM Invader 是 Burp Suite 的 DOM XSS 检测工具，通过 canary 追踪 source 到 sink 的链路。
 
+<a id="FB-05-CO-A-010"></a>
 ### FB-05-CO-A-010：什么是 Web Inject 技术？
 
 **题型**：概念题
@@ -1911,6 +1947,7 @@ Web Inject 是银行木马等恶意软件在浏览器层面注入或修改网页
 **口头回答版**：
 > Web Inject 是恶意软件在浏览器层修改网页内容的技术，防御依赖终端安全和异常行为检测。
 
+<a id="FB-05-SE-A-012"></a>
 ### FB-05-SE-A-012：如何防止用户凭证被自动填充到钓鱼页面？
 
 **题型**：安全题
@@ -1953,6 +1990,7 @@ Web Inject 是银行木马等恶意软件在浏览器层面注入或修改网页
 **口头回答版**：
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
+<a id="FB-05-SE-P-001"></a>
 ### FB-05-SE-P-001：深入分析 DOM 型 XSS 的触发原理与防御难点。
 
 **题型**：安全题
@@ -2028,6 +2066,7 @@ document.getElementById('output').innerHTML = decodeURIComponent(hash);
 
 ---
 
+<a id="FB-05-SE-P-002"></a>
 ### FB-05-SE-P-002：什么是原型污染（Prototype Pollution）？前端如何利用或防御？
 
 **题型**：安全题
@@ -2117,6 +2156,7 @@ function safeMerge(target, source) {
 
 ---
 
+<a id="FB-05-SE-P-003"></a>
 ### FB-05-SE-P-003：什么是 DOM Clobbering？它如何绕过某些安全控制？
 
 **题型**：安全题
@@ -2203,6 +2243,7 @@ DOM Clobbering 是指攻击者通过注入 HTML 元素（特别是带有 `id` �
 
 ---
 
+<a id="FB-05-SE-P-004"></a>
 ### FB-05-SE-P-004：什么是 MIME Sniffing / Content Sniffing 攻击？如何防御？
 
 **题型**：安全题
@@ -2275,6 +2316,7 @@ X-Content-Type-Options: nosniff
 
 ---
 
+<a id="FB-05-SE-P-005"></a>
 ### FB-05-SE-P-005：什么是开放重定向（Open Redirect）？前端如何参与防御？
 
 **题型**：安全题
@@ -2362,6 +2404,7 @@ function isSafeRedirect(url) {
 
 ---
 
+<a id="FB-05-CA-P-001"></a>
 ### FB-05-CA-P-001：分析下面代码是否存在原型污染漏洞，并修复。
 
 **题型**：代码分析题
@@ -2459,6 +2502,7 @@ console.log({}.role); // undefined
 
 ---
 
+<a id="FB-05-SC-P-001"></a>
 ### FB-05-SC-P-001：在 SPA 中实现 OAuth 2.0 + PKCE，请描述安全细节。
 
 **题型**：场景设计题
@@ -2538,6 +2582,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 
 ---
 
+<a id="FB-05-SE-P-006"></a>
 ### FB-05-SE-P-006：XSS 过滤/转义有哪些常见绕过手法？如何设计更健壮的防御？
 
 **题型**：安全题
@@ -2618,6 +2663,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 
 ---
 
+<a id="FB-05-SE-P-007"></a>
 ### FB-05-SE-P-007：什么是供应链攻击？前端项目中有哪些典型风险点？
 
 **题型**：安全题
@@ -2700,6 +2746,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 
 ---
 
+<a id="FB-05-SE-P-008"></a>
 ### FB-05-SE-P-008：除了 X-Frame-Options，点击劫持还有哪些高级防御手段？
 
 **题型**：安全题
@@ -2773,6 +2820,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
 ---
+<a id="FB-05-SE-P-012"></a>
 ### FB-05-SE-P-012：OAuth 2.0 隐式授权模式有什么问题？PKCE 如何解决？
 
 **题型**：安全题
@@ -2809,6 +2857,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 **口头回答版**：
 > OAuth 隐式授权存在 token 泄露风险，SPA 应使用带 PKCE 的授权码模式。
 
+<a id="FB-05-SE-P-013"></a>
 ### FB-05-SE-P-013：什么是刷新令牌轮换（Refresh Token Rotation）？
 
 **题型**：安全题
@@ -2845,6 +2894,7 @@ const codeVerifier = btoa(String.fromCharCode(...verifier))
 **口头回答版**：
 > 刷新令牌轮换每次刷新时更换 refresh token，并检测重放，降低长期 token 泄露风险。
 
+<a id="FB-05-SE-P-014"></a>
 ### FB-05-SE-P-014：CSP 的 script-src、style-src、img-src 等指令如何配置？
 
 **题型**：安全题
@@ -2877,6 +2927,7 @@ script-src 控制 JS 来源，可设 'self'、'unsafe-inline'、'unsafe-eval'、
 **口头回答版**：
 > CSP 通过 script-src、style-src、img-src 等指令限制资源来源，推荐禁用 unsafe-inline/eval 并使用 nonce 或哈希。
 
+<a id="FB-05-SE-P-015"></a>
 ### FB-05-SE-P-015：如何防御 DOM Clobbering 攻击？
 
 **题型**：安全题
@@ -2909,6 +2960,7 @@ DOM Clobbering 利用 HTML 元素 id/name 会映射为 window/global 对象属�
 **口头回答版**：
 > DOM Clobbering 通过 DOM 元素 id/name 覆盖全局属性，防御需避免全局安全配置、使用 hasOwn 和 Trusted Types。
 
+<a id="FB-05-SE-P-016"></a>
 ### FB-05-SE-P-016：前端密钥管理有哪些原则和最佳实践？
 
 **题型**：安全题
@@ -2945,6 +2997,7 @@ DOM Clobbering 利用 HTML 元素 id/name 会映射为 window/global 对象属�
 **口头回答版**：
 > 前端不应存放服务端私钥，必要客户端凭证需限制作用域、按环境注入、定期轮换并配合服务端鉴权。
 
+<a id="FB-05-SE-P-017"></a>
 ### FB-05-SE-P-017：Secure Cookie 与 SameSite=None 的兼容处理
 
 **题型**：安全题
@@ -2981,6 +3034,7 @@ Chrome 等现代浏览器要求 SameSite=None 的 Cookie 必须同时设置 Secu
 **口头回答版**：
 > SameSite=None 必须配合 Secure，旧浏览器可能解析异常，需按 User-Agent 做兼容降级。
 
+<a id="FB-05-SE-P-018"></a>
 ### FB-05-SE-P-018：什么是 Trusted Types？如何缓解 DOM XSS？
 
 **题型**：安全题
@@ -3016,6 +3070,7 @@ Trusted Types 要求 DOM 注入 API（innerHTML、eval、script.src 等）只接
 **口头回答版**：
 > Trusted Types 要求 DOM 注入只接受受信对象，配合 CSP 强制可显著缓解 DOM XSS。
 
+<a id="FB-05-SE-P-019"></a>
 ### FB-05-SE-P-019：如何对富文本进行安全过滤？
 
 **题型**：安全题
@@ -3052,6 +3107,7 @@ Trusted Types 要求 DOM 注入 API（innerHTML、eval、script.src 等）只接
 **口头回答版**：
 > 富文本过滤应使用白名单和成熟库，过滤危险标签、属性和协议，注意 HTML 实体和 SVG 等绕过方式。
 
+<a id="FB-05-SE-P-020"></a>
 ### FB-05-SE-P-020：npm 恶意包有哪些典型攻击手法与防御？
 
 **题型**：安全题
@@ -3088,6 +3144,7 @@ Trusted Types 要求 DOM 注入 API（innerHTML、eval、script.src 等）只接
 **口头回答版**：
 > npm 恶意包常用手法包括拼写混淆、依赖混淆和 postinstall 脚本，防御需私有仓库、锁定、SCA 扫描和审计。
 
+<a id="FB-05-SE-P-021"></a>
 ### FB-05-SE-P-021：如何安全地实现前端端到端加密（E2EE）？
 
 **题型**：安全题
@@ -3131,6 +3188,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 **口头回答版**：
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
+<a id="FB-05-SD-R-001"></a>
 ### FB-05-SD-R-001：如何为大型企业级前端应用设计一套完整的安全体系？
 
 **题型**：系统设计题
@@ -3224,6 +3282,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SD-R-002"></a>
 ### FB-05-SD-R-002：如何设计一个企业级 SSO/OIDC 认证架构？
 
 **题型**：系统设计题
@@ -3300,6 +3359,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SC-R-001"></a>
 ### FB-05-SC-R-001：如何设计"零信任"视角下的前端安全架构？
 
 **题型**：场景设计题
@@ -3379,6 +3439,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SE-R-001"></a>
 ### FB-05-SE-R-001：如何在团队中落地安全 SDL（安全开发生命周期）？
 
 **题型**：安全题
@@ -3461,6 +3522,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SE-R-002"></a>
 ### FB-05-SE-R-002：如何治理前端供应链安全风险？
 
 **题型**：安全题
@@ -3540,6 +3602,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SD-R-003"></a>
 ### FB-05-SD-R-003：如何为大型站点设计和分阶段部署 CSP？
 
 **题型**：系统设计题
@@ -3619,6 +3682,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SC-R-002"></a>
 ### FB-05-SC-R-002：如何安全地集成第三方脚本、iframe 和广告？
 
 **题型**：场景设计题
@@ -3696,6 +3760,7 @@ E2EE 保证只有通信双方能读取消息。前端使用 WebCrypto API 生成
 
 ---
 
+<a id="FB-05-SE-R-003"></a>
 ### FB-05-SE-R-003：前端加密与密钥管理有哪些原则和最佳实践？
 
 **题型**：安全题
@@ -3785,6 +3850,7 @@ const key = await crypto.subtle.generateKey(
 
 ---
 
+<a id="FB-05-SD-R-004"></a>
 ### FB-05-SD-R-004：如何从前端视角设计一个安全的 API Gateway？
 
 **题型**：系统设计题
@@ -3874,6 +3940,7 @@ const key = await crypto.subtle.generateKey(
 
 ---
 
+<a id="FB-05-SE-R-004"></a>
 ### FB-05-SE-R-004：前端隐私合规（GDPR/个保法）需要关注哪些技术点？
 
 **题型**：安全题
@@ -3965,6 +4032,7 @@ const key = await crypto.subtle.generateKey(
 > - 只收集业务必需的数据。 - 表单字段按需展示，不预收集敏感信息。 用户同意（Consent）： - 提供清晰的 Cookie/数据收集同意弹窗。
 
 ---
+<a id="FB-05-SE-P-011"></a>
 ### FB-05-SE-P-011：什么是供应链安全？前端项目如何做好依赖安全？
 
 **题型**：安全题
@@ -4009,6 +4077,7 @@ const key = await crypto.subtle.generateKey(
 
 ---
 
+<a id="FB-05-CO-P-001"></a>
 ### FB-05-CO-P-001：什么是 Prototype Pollution？如何防御？
 
 **题型**：概念题
@@ -4066,6 +4135,7 @@ console.log({}.isAdmin); // true
 
 ---
 
+<a id="FB-05-CO-P-002"></a>
 ### FB-05-CO-P-002：WebAuthn / Passkeys 的基本原理和优势是什么？
 
 **题型**：概念题
@@ -4116,6 +4186,7 @@ WebAuthn 是 W3C/FIDO 制定的基于公钥密码学的认证标准。Passkeys �
 **口头回答版**：
 > WebAuthn 是 W3C/FIDO 制定的基于公钥密码学的认证标准。 Passkeys 是其用户友好实现。 注册时，浏览器生成公私钥对，私钥保存在设备，公钥发送服务器。 认证时，服务器发送 challenge，设备用私钥签名，服务器用公钥验证。
 
+<a id="FB-05-SE-R-005"></a>
 ### FB-05-SE-R-005：如何建立企业级前端安全运营指标体系？
 
 **题型**：安全题
@@ -4158,6 +4229,7 @@ WebAuthn 是 W3C/FIDO 制定的基于公钥密码学的认证标准。Passkeys �
 **口头回答版**：
 > 前端安全运营指标应覆盖漏洞、配置、依赖、事件和流程，通过看板持续度量与改进。
 
+<a id="FB-05-SE-R-006"></a>
 ### FB-05-SE-R-006：如何在团队内建立前端安全红蓝演练机制？
 
 **题型**：安全题
@@ -4194,6 +4266,7 @@ WebAuthn 是 W3C/FIDO 制定的基于公钥密码学的认证标准。Passkeys �
 **口头回答版**：
 > 前端安全红蓝演练通过模拟攻击验证防御能力，成果需修复、沉淀并转化为自动化检测。
 
+<a id="FB-05-SE-R-007"></a>
 ### FB-05-SE-R-007：零信任视角下如何实现前端持续认证与设备绑定？
 
 **题型**：安全题

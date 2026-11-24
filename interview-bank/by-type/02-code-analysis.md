@@ -1,17 +1,18 @@
-# 代码分析题
+# 按题型：代码分析题
 
-> 本文件按题型收录 **代码分析题** 相关前端面试题索引。
-> 共收录 **78** 道题（基础 27 / 进阶 34 / 深入 14 / 架构 3）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **CA（代码分析题）** 的题目。
+> 共收录 **78** 道题（基础 27 / 进阶 34 / 深入 14 / 架构 3），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（27 道）{#basic}
 
 ### JavaScript（5 道）
 
-- [FB-01-CA-B-001 == 和 === 的区别？什么情况下推荐使用 ==？](../by-domain/01-javascript.md#FB-01-CA-B-001)
-- [FB-01-CA-B-002 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-002)
-- [FB-01-CA-B-003 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-003)
-- [FB-01-CA-B-004 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-004)
+- [FB-01-CA-B-001 `==` 和 `===` 的区别？什么情况下推荐使用 `==`？](../by-domain/01-javascript.md#FB-01-CA-B-001)
+- [FB-01-CA-B-002 下面代码的输出是什么？（变量提升与函数声明覆盖）](../by-domain/01-javascript.md#FB-01-CA-B-002)
+- [FB-01-CA-B-003 下面代码的输出是什么？（`==` 隐式类型转换）](../by-domain/01-javascript.md#FB-01-CA-B-003)
+- [FB-01-CA-B-004 下面代码的输出是什么？（宏任务与微任务）](../by-domain/01-javascript.md#FB-01-CA-B-004)
 - [FB-01-CA-B-005 下面代码的输出是什么？如何正确输出 0、1、2？](../by-domain/01-javascript.md#FB-01-CA-B-005)
 
 ### TypeScript（3 道）
@@ -20,25 +21,25 @@
 - [FB-02-CA-B-002 分析可选属性与默认值的类型行为](../by-domain/02-typescript.md#FB-02-CA-B-002)
 - [FB-02-CA-B-003 分析联合类型的类型收窄行为](../by-domain/02-typescript.md#FB-02-CA-B-003)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-CA-B-001 下面这段代码存在哪些可访问性问题？](../by-domain/07-a11y.md#FB-07-CA-B-001)
 
 ### 构建工具（3 道）
 
 - [FB-10-CA-B-001 分析下面 Webpack 配置中 noParse 和 alias 的作用](../by-domain/10-build-tools.md#FB-10-CA-B-001)
-- [FB-10-CA-B-018 分析下面 Webpack 配置中 chunkFilename 和 publicPath 的作用。](../by-domain/10-build-tools.md#FB-10-CA-B-018)
+- [FB-10-CA-B-018 分析下面 Webpack 配置中 `chunkFilename` 和 `publicPath` 的作用。](../by-domain/10-build-tools.md#FB-10-CA-B-018)
 - [FB-10-CA-B-019 分析下面 Webpack 配置中 output.library 的作用](../by-domain/10-build-tools.md#FB-10-CA-B-019)
 
 ### 代码质量与测试（3 道）
 
-- [FB-13-CA-B-001 下面 Jest 测试的输出和结果是什么？](../by-domain/13-code-quality.md#FB-13-CA-B-001)
-- [FB-13-CA-B-002 下面 Jest 测试的输出和结果是什么？](../by-domain/13-code-quality.md#FB-13-CA-B-002)
+- [FB-13-CA-B-001 下面 Jest 测试的输出和结果是什么？（toBe 与 toEqual 断言）](../by-domain/13-code-quality.md#FB-13-CA-B-001)
+- [FB-13-CA-B-002 下面 Jest 测试的输出和结果是什么？（beforeEach/afterEach 生命周期）](../by-domain/13-code-quality.md#FB-13-CA-B-002)
 - [FB-13-CA-B-003 下面这段 Jest 代码中的断言会成功吗？](../by-domain/13-code-quality.md#FB-13-CA-B-003)
 
 ### React（2 道）
 
-- [FB-15-CA-B-005 下面代码点击按钮后 count 的值是多少？为什么？](../by-domain/15-react.md#FB-15-CA-B-005)
+- [FB-15-CA-B-005 下面代码点击按钮后 count 的值是多少？为什么？（React setState 批量更新）](../by-domain/15-react.md#FB-15-CA-B-005)
 - [FB-15-CA-B-036 下面 useEffect 的代码输出什么？为什么？](../by-domain/15-react.md#FB-15-CA-B-036)
 
 ### Vue（1 道）
@@ -50,7 +51,7 @@
 - [FB-18-CA-B-001 分析以下调用 OpenAI API 的代码是否存在安全隐患](../by-domain/18-ai-engineering.md#FB-18-CA-B-001)
 - [FB-18-CA-B-035 下面这段前端调用大模型的代码存在什么问题？](../by-domain/18-ai-engineering.md#FB-18-CA-B-035)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CA-B-001 分析下面这段 barrel export 导致构建性能与产物体积问题的代码，并说明原因](../by-domain/21-dx.md#FB-21-CA-B-001)
 
@@ -68,13 +69,13 @@
 
 ### Flutter（1 道）
 
-- [FB-47-CA-B-006 下面代码点击按钮后 count 的值是多少？为什么？](../by-domain/47-flutter.md#FB-47-CA-B-006)
+- [FB-47-CA-B-006 下面代码点击按钮后 count 的值是多少？为什么？（Flutter setState 异步更新）](../by-domain/47-flutter.md#FB-47-CA-B-006)
 
 ### WebAssembly（1 道）
 
 - [FB-49-CA-B-007 下面代码的输出是什么？为什么？](../by-domain/49-webassembly.md#FB-49-CA-B-007)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CA-B-006 下面 Schema 渲染后的结果是什么？](../by-domain/52-low-code.md#FB-52-CA-B-006)
 
@@ -82,16 +83,16 @@
 
 ### JavaScript（4 道）
 
-- [FB-01-CA-A-001 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-A-001)
-- [FB-01-CA-A-002 setTimeout 一定准时执行吗？](../by-domain/01-javascript.md#FB-01-CA-A-002)
+- [FB-01-CA-A-001 下面代码的输出是什么？（事件循环嵌套进阶）](../by-domain/01-javascript.md#FB-01-CA-A-001)
+- [FB-01-CA-A-002 `setTimeout` 一定准时执行吗？](../by-domain/01-javascript.md#FB-01-CA-A-002)
 - [FB-01-CA-A-003 下面代码的输出顺序是什么？](../by-domain/01-javascript.md#FB-01-CA-A-003)
-- [FB-01-CA-A-004 解释 async/await 的执行过程，下面代码输出什么？](../by-domain/01-javascript.md#FB-01-CA-A-004)
+- [FB-01-CA-A-004 解释 `async/await` 的执行过程，下面代码输出什么？](../by-domain/01-javascript.md#FB-01-CA-A-004)
 
 ### TypeScript（1 道）
 
 - [FB-02-CA-A-001 分析以下泛型代码的推断结果](../by-domain/02-typescript.md#FB-02-CA-A-001)
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-CA-A-001 分析下面代码的打印顺序，并说明原因。](../by-domain/03-browser.md#FB-03-CA-A-001)
 
@@ -103,13 +104,13 @@
 
 - [FB-05-CA-A-001 下面代码存在什么安全问题？如何修复？](../by-domain/05-security.md#FB-05-CA-A-001)
 
-### HTML/CSS（3 道）
+### HTML / CSS（3 道）
 
 - [FB-06-CA-A-001 分析下面代码中 z-index 为什么不生效？](../by-domain/06-html-css.md#FB-06-CA-A-001)
 - [FB-06-CA-A-002 分析下面选择器的优先级。](../by-domain/06-html-css.md#FB-06-CA-A-002)
 - [FB-06-CA-A-003 分析下面布局问题的原因。](../by-domain/06-html-css.md#FB-06-CA-A-003)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-CA-A-001 分析下面自定义弹窗代码的可访问性问题。](../by-domain/07-a11y.md#FB-07-CA-A-001)
 
@@ -149,7 +150,7 @@
 - [FB-19-CA-A-009 下面代码的输出顺序是什么？为什么？](../by-domain/19-node-bff.md#FB-19-CA-A-009)
 - [FB-19-CA-A-043 分析以下 Express 异步路由的错误处理问题](../by-domain/19-node-bff.md#FB-19-CA-A-043)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CA-A-001 分析一段 Turborepo pipeline 配置，指出缓存命中失败的原因](../by-domain/21-dx.md#FB-21-CA-A-001)
 
@@ -181,14 +182,14 @@
 
 ### JavaScript（2 道）
 
-- [FB-01-CA-P-001 下面代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-P-001)
-- [FB-01-CA-P-002 下面代码的输出顺序是什么？catch 能否捕获到错误？](../by-domain/01-javascript.md#FB-01-CA-P-002)
+- [FB-01-CA-P-001 下面代码的输出是什么？（async/await 执行顺序）](../by-domain/01-javascript.md#FB-01-CA-P-001)
+- [FB-01-CA-P-002 下面代码的输出顺序是什么？`catch` 能否捕获到错误？](../by-domain/01-javascript.md#FB-01-CA-P-002)
 
 ### Web 安全（1 道）
 
 - [FB-05-CA-P-001 分析下面代码是否存在原型污染漏洞，并修复。](../by-domain/05-security.md#FB-05-CA-P-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CA-P-001 分析下面复杂选择器的性能问题。](../by-domain/06-html-css.md#FB-06-CA-P-001)
 
@@ -206,7 +207,7 @@
 
 - [FB-18-CA-P-052 分析以下 RAG 索引代码的召回率问题](../by-domain/18-ai-engineering.md#FB-18-CA-P-052)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CA-P-001 分析一段 GitHub Actions 工作流，找出影响 CI 反馈时间和一致性的问题](../by-domain/21-dx.md#FB-21-CA-P-001)
 
@@ -225,7 +226,7 @@
 
 ## 架构题（3 道）{#architect}
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CA-R-001 分析一段 GitHub Actions + Turborepo 的 CI 配置，指出远程缓存失效和任务并行化问题](../by-domain/21-dx.md#FB-21-CA-R-001)
 
@@ -236,4 +237,3 @@
 ### 包管理与供应链安全（1 道）
 
 - [FB-23-CA-R-001 分析以下 semver 范围解析代码的输出与原因](../by-domain/23-package-supply-chain.md#FB-23-CA-R-001)
-

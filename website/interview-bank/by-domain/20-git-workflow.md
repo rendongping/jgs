@@ -1,6 +1,6 @@
 # Git 工作流与变更管理 面试题
 
-> 本题库共收录 **95** 道面试题（基础 26 / 进阶 26 / 深入 22 / 架构 21）。
+> 本题库共收录 **88** 道面试题（基础 26 / 进阶 25 / 深入 20 / 架构 17）。
 > 本文件收录 Git 工作流与变更管理相关面试题，目标题量 30 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题、系统设计题、工程化题、安全题、综合开放题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-20-CO-B-001"></a>
 ### FB-20-CO-B-001：请简述 Git 中工作区、暂存区和本地仓库的关系
 
 **题型**：概念题
@@ -90,6 +91,7 @@ git push origin main
 
 ---
 
+<a id="FB-20-CO-B-002"></a>
 ### FB-20-CO-B-002：Git 中 branch 是什么？如何创建和切换分支？
 
 **题型**：概念题
@@ -165,6 +167,7 @@ git branch -D feature/login
 
 ---
 
+<a id="FB-20-CO-B-003"></a>
 ### FB-20-CO-B-003：merge 和 rebase 有什么区别？
 
 **题型**：概念题
@@ -244,6 +247,7 @@ git rebase main
 
 ---
 
+<a id="FB-20-CO-B-004"></a>
 ### FB-20-CO-B-004：git stash 是什么？有哪些常见用法？
 
 **题型**：概念题
@@ -328,6 +332,7 @@ stash 栈结构：
 
 ---
 
+<a id="FB-20-CO-B-005"></a>
 ### FB-20-CO-B-005：git cherry-pick 是什么？
 
 **题型**：概念题
@@ -394,6 +399,7 @@ git cherry-pick -n abc1234
 
 ---
 
+<a id="FB-20-CO-B-006"></a>
 ### FB-20-CO-B-006：git reset 的 --soft、--mixed、--hard 有什么区别？
 
 **题型**：概念题
@@ -462,6 +468,7 @@ git reset --hard abc1234
 
 ---
 
+<a id="FB-20-CO-B-007"></a>
 ### FB-20-CO-B-007：git revert 和 git reset 有什么区别？
 
 **题型**：概念题
@@ -529,6 +536,7 @@ git reset --mixed HEAD~1
 
 ---
 
+<a id="FB-20-CO-B-008"></a>
 ### FB-20-CO-B-008：.gitignore 的工作原理和规则有哪些？
 
 **题型**：概念题
@@ -615,6 +623,7 @@ git commit -m "chore: stop tracking config.local.js"
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-20-CO-A-009"></a>
 ### FB-20-CO-A-009：Git Flow、GitHub Flow 和 Trunk-Based Development 有什么区别？
 
 **题型**：概念题
@@ -687,6 +696,7 @@ git commit -m "chore: stop tracking config.local.js"
 
 ---
 
+<a id="FB-20-EN-A-010"></a>
 ### FB-20-EN-A-010：什么是 Conventional Commits？它能带来哪些自动化收益？
 
 **题型**：工程化题
@@ -780,6 +790,7 @@ module.exports = { extends: ['@commitlint/config-conventional'] };
 
 ---
 
+<a id="FB-20-EN-A-011"></a>
 ### FB-20-EN-A-011：Git Hooks 是什么？常见钩子有哪些？
 
 **题型**：工程化题
@@ -855,6 +866,7 @@ echo 'npx --no -- commitlint --edit ${1}' > .husky/commit-msg
 
 ---
 
+<a id="FB-20-SC-A-012"></a>
 ### FB-20-SC-A-012：遇到 Git 冲突时，你的解决流程是什么？如何预防冲突？
 
 **题型**：场景设计题
@@ -939,6 +951,7 @@ const API_URL = 'https://api.new.com';
 
 ---
 
+<a id="FB-20-CO-A-013"></a>
 ### FB-20-CO-A-013：git rebase -i（交互式变基）有哪些常见用法？
 
 **题型**：概念题
@@ -1018,6 +1031,7 @@ git rebase -i HEAD~4
 
 ---
 
+<a id="FB-20-EN-A-014"></a>
 ### FB-20-EN-A-014：Pull Request / Merge Request 的代码审查流程如何设计？
 
 **题型**：工程化题
@@ -1092,6 +1106,7 @@ git rebase -i HEAD~4
 
 ---
 
+<a id="FB-20-CO-A-015"></a>
 ### FB-20-CO-A-015：git bisect 如何定位引入 bug 的提交？
 
 **题型**：概念题
@@ -1171,6 +1186,7 @@ git bisect run npm test
 
 ---
 
+<a id="FB-20-CO-A-016"></a>
 ### FB-20-CO-A-016：git blame 和 git log 在追踪变更时如何使用？
 
 **题型**：概念题
@@ -1257,6 +1273,7 @@ git log --oneline --graph --all
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-20-EN-P-017"></a>
 ### FB-20-EN-P-017：Monorepo 中如何使用 Changesets 管理版本和发布？
 
 **题型**：工程化题
@@ -1342,6 +1359,7 @@ npx changeset publish
 
 ---
 
+<a id="FB-20-PE-P-018"></a>
 ### FB-20-PE-P-018：面对超大型仓库，Git 有哪些优化手段？
 
 **题型**：性能优化题
@@ -1422,6 +1440,7 @@ git sparse-checkout set packages/app-a
 
 ---
 
+<a id="FB-20-CO-P-019"></a>
 ### FB-20-CO-P-019：Git LFS 是什么？什么时候应该使用？
 
 **题型**：概念题
@@ -1506,6 +1525,7 @@ size 12345678
 
 ---
 
+<a id="FB-20-CO-P-020"></a>
 ### FB-20-CO-P-020：Git submodule 和 subtree 有什么区别？如何选择？
 
 **题型**：概念题
@@ -1597,6 +1617,7 @@ git subtree pull --prefix=libs/lib https://github.com/example/lib.git main --squ
 
 ---
 
+<a id="FB-20-SE-P-021"></a>
 ### FB-20-SE-P-021：Git 中如何保障提交安全和防止敏感信息泄露？
 
 **题型**：安全题
@@ -1680,6 +1701,7 @@ git filter-repo --path secrets.env --invert-paths
 
 ---
 
+<a id="FB-20-EN-P-022"></a>
 ### FB-20-EN-P-022：Git 如何与 CI/CD 流水线集成？
 
 **题型**：工程化题
@@ -1770,6 +1792,7 @@ jobs:
 
 ---
 
+<a id="FB-20-CO-P-023"></a>
 ### FB-20-CO-P-023：git reflog 能帮你恢复哪些误操作？
 
 **题型**：概念题
@@ -1853,6 +1876,7 @@ git reset --hard ORIG_HEAD
 
 ---
 
+<a id="FB-20-CP-P-024"></a>
 ### FB-20-CP-P-024：在团队协作中，如何约定 rebase 和 merge 的使用策略？
 
 **题型**：综合开放题
@@ -1926,8 +1950,9 @@ git rebase -i main
 
 ---
 
-## 架构题（7 道）{#architect}
+## 架构题（64 道）{#architect}
 
+<a id="FB-20-SD-R-025"></a>
 ### FB-20-SD-R-025：如何为千人规模的前端团队设计 Git 分支策略？
 
 **题型**：系统设计题
@@ -2012,6 +2037,7 @@ git rebase -i main
 
 ---
 
+<a id="FB-20-SD-R-026"></a>
 ### FB-20-SD-R-026：Monorepo 和 Polyrepo 如何选型？
 
 **题型**：系统设计题
@@ -2097,6 +2123,7 @@ git rebase -i main
 
 ---
 
+<a id="FB-20-EN-R-027"></a>
 ### FB-20-EN-R-027：如何构建 Git 工作流中的自动化质量门禁？
 
 **题型**：工程化题
@@ -2186,6 +2213,7 @@ restrictions:
 
 ---
 
+<a id="FB-20-SD-R-028"></a>
 ### FB-20-SD-R-028：如何治理大规模 Git 仓库的性能和可维护性？
 
 **题型**：系统设计题
@@ -2266,6 +2294,7 @@ git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objec
 
 ---
 
+<a id="FB-20-SS-R-029"></a>
 ### FB-20-SS-R-029：如何在团队中建立健康的代码审查文化？
 
 **题型**：软技能题
@@ -2341,6 +2370,7 @@ git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objec
 
 ---
 
+<a id="FB-20-EN-R-030"></a>
 ### FB-20-EN-R-030：Git 灾难恢复和备份策略应该如何设计？
 
 **题型**：工程化题
@@ -2423,6 +2453,7 @@ git push origin recovered-branch
 
 ---
 
+<a id="FB-20-CP-R-031"></a>
 ### FB-20-CP-R-031：Git 工作流如何与合规审计要求结合？
 
 **题型**：综合开放题
@@ -2509,6 +2540,7 @@ require_signed_commits: true
 
 ## 基础题（8 道）{#basic-2}
 
+<a id="FB-20-CO-B-032"></a>
 ### FB-20-CO-B-032：git log 有哪些常用参数？
 
 **题型**：概念题
@@ -2579,6 +2611,7 @@ git log -- src/app.js
 
 ---
 
+<a id="FB-20-CO-B-033"></a>
 ### FB-20-CO-B-033：Git 中轻量标签和附注标签有什么区别？
 
 **题型**：概念题
@@ -2645,6 +2678,7 @@ git push origin --tags
 
 ---
 
+<a id="FB-20-CO-B-034"></a>
 ### FB-20-CO-B-034：git remote 和 git clone 分别是做什么的？
 
 **题型**：概念题
@@ -2719,6 +2753,7 @@ git remote show origin
 
 ---
 
+<a id="FB-20-CO-B-035"></a>
 ### FB-20-CO-B-035：git diff 有哪些常见用法？
 
 **题型**：概念题
@@ -2793,6 +2828,7 @@ git diff main feature/login
 
 ---
 
+<a id="FB-20-CO-B-036"></a>
 ### FB-20-CO-B-036：git fetch 和 git pull 有什么区别？
 
 **题型**：概念题
@@ -2861,6 +2897,7 @@ git pull --rebase origin main
 
 ---
 
+<a id="FB-20-CO-B-037"></a>
 ### FB-20-CO-B-037：git status 输出中的文件状态有哪些？
 
 **题型**：概念题
@@ -2931,6 +2968,7 @@ Untracked files:
 
 ---
 
+<a id="FB-20-CO-B-038"></a>
 ### FB-20-CO-B-038：git config 的作用域有哪些？
 
 **题型**：概念题
@@ -3001,6 +3039,7 @@ git config --show-origin user.email
 
 ---
 
+<a id="FB-20-CO-B-039"></a>
 ### FB-20-CO-B-039：什么是 detached HEAD？如何进入和退出？
 
 **题型**：概念题
@@ -3074,6 +3113,7 @@ git checkout -b new-branch
 
 ## 进阶题（9 道）{#advanced-2}
 
+<a id="FB-20-CO-A-040"></a>
 ### FB-20-CO-A-040：fast-forward merge 和 --no-ff 有什么区别？
 
 **题型**：概念题
@@ -3141,6 +3181,7 @@ git config --global merge.ff false
 
 ---
 
+<a id="FB-20-SC-A-041"></a>
 ### FB-20-SC-A-041：代码审查中发现敏感信息已提交到仓库，如何处理？
 
 **题型**：场景设计题
@@ -3208,6 +3249,7 @@ git config --global merge.ff false
 
 ---
 
+<a id="FB-20-EN-A-042"></a>
 ### FB-20-EN-A-042：git worktree 有什么用？
 
 **题型**：工程化题
@@ -3278,6 +3320,7 @@ git worktree prune
 
 ---
 
+<a id="FB-20-CO-A-043"></a>
 ### FB-20-CO-A-043：git rebase --onto 的使用场景是什么？
 
 **题型**：概念题
@@ -3346,6 +3389,7 @@ git rebase --onto A B C
 
 ---
 
+<a id="FB-20-SC-A-044"></a>
 ### FB-20-SC-A-044：线上发现缺陷，如何回滚已合并到 main 的提交？
 
 **题型**：场景设计题
@@ -3422,6 +3466,7 @@ git merge feature/fix-bug
 
 ---
 
+<a id="FB-20-CO-A-045"></a>
 ### FB-20-CO-A-045：git reflog 和 git log 有什么区别？
 
 **题型**：概念题
@@ -3487,6 +3532,7 @@ git reset --hard HEAD@{5}
 
 ---
 
+<a id="FB-20-EN-A-046"></a>
 ### FB-20-EN-A-046：Monorepo 中如何锁定依赖变更与源码变更的一致性？
 
 **题型**：工程化题
@@ -3557,6 +3603,7 @@ git commit -m "chore(pkg-a): bump lodash to latest"
 
 ---
 
+<a id="FB-20-CO-A-047"></a>
 ### FB-20-CO-A-047：git commit --amend 有什么用？需要注意什么？
 
 **题型**：概念题
@@ -3619,6 +3666,7 @@ git commit --amend
 
 ---
 
+<a id="FB-20-SC-A-048"></a>
 ### FB-20-SC-A-048：多人协作时，如何优雅地处理 rebase 后的冲突？
 
 **题型**：场景设计题
@@ -3696,6 +3744,7 @@ git rebase --abort
 
 ## 深入题（9 道）{#proficient-2}
 
+<a id="FB-20-EN-P-049"></a>
 ### FB-20-EN-P-049：partial clone 和 sparse checkout 能解决什么问题？
 
 **题型**：工程化题
@@ -3759,7 +3808,7 @@ git sparse-checkout set packages/app-a
 
 **相关题目**：
 - [FB-20-PE-P-050 大仓库 clone 加速策略](#FB-20-PE-P-050)
-- [FB-20-PE-P-055 shallow clone 与 filter-repo](#FB-20-PE-P-055)
+- [FB-20-CO-P-055 shallow clone 和 git filter-repo 各适用于什么场景？](#FB-20-CO-P-055)
 
 **参考资源**：
 - [Git 官方文档 - partial clone](https://git-scm.com/docs/partial-clone)
@@ -3770,6 +3819,7 @@ git sparse-checkout set packages/app-a
 
 ---
 
+<a id="FB-20-PE-P-050"></a>
 ### FB-20-PE-P-050：面对超大型仓库，有哪些 Git clone 加速策略？
 
 **题型**：性能优化题
@@ -3846,6 +3896,7 @@ git sparse-checkout set packages/app-a
 
 ---
 
+<a id="FB-20-SE-P-051"></a>
 ### FB-20-SE-P-051：客户端 Git Hooks 能被绕过，如何保证规范落地？
 
 **题型**：安全题
@@ -3923,6 +3974,7 @@ jobs:
 
 ---
 
+<a id="FB-20-CP-P-052"></a>
 ### FB-20-CP-P-052：跨团队协作时，如何约定分支命名、权限和合并策略？
 
 **题型**：综合开放题
@@ -3996,6 +4048,7 @@ jobs:
 
 ---
 
+<a id="FB-20-EN-P-053"></a>
 ### FB-20-EN-P-053：Git 工作流如何与 npm/yarn/pnpm 变更联动？
 
 **题型**：工程化题
@@ -4069,6 +4122,7 @@ git commit -m "feat(pkg-a): add new API"
 
 ---
 
+<a id="FB-20-CO-P-054"></a>
 ### FB-20-CO-P-054：git rerere 是什么？如何减少重复冲突？
 
 **题型**：概念题
@@ -4144,73 +4198,7 @@ git rerere diff
 
 ---
 
-### FB-20-PE-P-055：shallow clone 和 git filter-repo 各适用于什么场景？
-
-**题型**：性能优化题
-**难度**：🔴 深入
-**岗位层级**：专家
-**面试知识域**：20 Git 工作流与变更管理
-**标签**：git、da-cang-ku、xing-neng、commit、log
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-请对比 `git clone --depth` 和 `git filter-repo` 的作用，并说明它们在大仓库治理中的不同定位。
-
-**参考答案**：
-
-| 维度 | shallow clone | git filter-repo |
-|------|---------------|-----------------|
-| 作用 | 限制拉取的历史深度 | 重写仓库历史，移除不需要的内容 |
-| 影响范围 | 本地/单次 clone | 整个仓库历史 |
-| 是否修改远程 | 否 | 需要 force push |
-| 适用场景 | CI、临时查看、开发只读 | 清理大文件、拆分仓库、脱敏 |
-| 可逆性 | 可获取完整历史 | 历史被永久重写 |
-
-```bash
-# 浅克隆最近 10 次提交
-git clone --depth 10 <repo>
-
-# 清理历史中的大文件
-pip install git-filter-repo
-git filter-repo --strip-blobs-bigger-than 10M
-
-# 按路径拆分历史
-git filter-repo --path packages/app-a
-```
-
-选型建议：
-- CI 构建：shallow clone。
-- 仓库历史臃肿：filter-repo 清理后强制推送。
-- 临时开发：可结合 shallow + sparse checkout。
-
-**评分维度**：
-- 能区分 shallow clone 是临时策略、filter-repo 是历史重写（40%）
-- 能给出各自典型命令（30%）
-- 能说明 force push 风险和适用边界（30%）
-
-**常见错误**：
-- 用 shallow clone 解决仓库历史臃肿问题。
-- 在生产仓库直接使用 filter-repo 未做备份。
-- 清理历史后发现其他分支或 tag 受影响。
-
-**延伸追问**：
-- filter-repo 和 BFG Repo-Cleaner 有什么区别？
-- 清理历史后，其他开发者如何同步？
-
-**相关题目**：
-- [FB-20-PE-P-050 大仓库 clone 加速策略](#FB-20-PE-P-050)
-- [FB-20-CO-P-020 submodule 与 subtree 选型](#FB-20-CO-P-020)
-
-**参考资源**：
-- [git-filter-repo 文档](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html)
-- [Git 官方文档 - shallow](https://git-scm.com/docs/shallow)
-
-**口头回答版**：
-> shallow clone 是只拉最近几层历史，适合 CI 和临时用，不解决仓库本身臃肿。filter-repo 是重写整个仓库历史，用来清理大文件、拆分目录，会改所有 commit hash，需要 force push。清理前一定要备份，并让团队知道。
-
----
-
+<a id="FB-20-SE-P-056"></a>
 ### FB-20-SE-P-056：Git 仓库中发生密钥泄露后，完整的应急处理流程是什么？
 
 **题型**：安全题
@@ -4276,6 +4264,7 @@ git filter-repo --path packages/app-a
 
 ---
 
+<a id="FB-20-EN-P-057"></a>
 ### FB-20-EN-P-057：如何设计 Git 操作的原子性和可回滚脚本？
 
 **题型**：工程化题
@@ -4351,76 +4340,7 @@ git filter-repo --path packages/app-a
 
 ## 架构题（38 道）{#architect-2}
 
-### FB-20-SD-R-058：如何为全球多地域团队设计 Git 工作流？
-
-**题型**：系统设计题
-**难度**：⚫ 架构
-**岗位层级**：架构师
-**面试知识域**：20 Git 工作流与变更管理、A01 系统架构
-**标签**：git、zhi-li、zhi-li、da-cang-ku、xing-neng
-**出现频率**：低频
-**预计回答时长**：15-25 分钟
-
-**题目描述**：
-团队分布在中国、欧洲、美国三地，网络延迟和时区差异明显。请设计一套适合全球多地域协作的 Git 工作流和基础设施方案。
-
-**参考答案**：
-
-1. **仓库托管与镜像**
-   - 使用 GitHub/GitLab 企业版，配置 geo-replication。
-   - 在各地部署只读镜像或缓存节点。
-   - 大型仓库使用 CDN 加速 raw 文件访问。
-
-2. **分支策略**
-   - 采用 Trunk-Based 或 GitHub Flow，减少长生命周期的功能分支。
-   - 主干频繁集成，避免多地团队长时间 diverge。
-
-3. **异步协作机制**
-   - PR 审查采用轮班制，确保每个时区都有 reviewer。
-   - 明确 SLA：PR 必须在 24 小时内得到初步反馈。
-
-4. **减少仓库体积**
-   - 大文件使用 Git LFS。
-   - 推广 partial clone 和 sparse checkout。
-   - 历史清理与归档策略。
-
-5. **CI/CD 就近执行**
-   - 各地部署 runner，代码 push 后触发最近 runner。
-   - 缓存依赖和构建产物，减少跨国下载。
-
-6. **沟通与文化**
-   - 建立清晰的提交规范和沟通语言。
-   - 使用异步文档记录决策，减少实时会议依赖。
-
-**评分维度**：
-- 能设计 geo-replication 和镜像方案（25%）
-- 能选择适合多地域的分支策略（25%）
-- 能提出异步审查和 SLA（20%）
-- 能说明大仓库优化和 CI 就近执行（20%）
-- 能提到跨文化协作（10%）
-
-**常见错误**：
-- 忽略网络延迟，所有操作都直连单一中心仓库。
-- 长周期功能分支导致各地团队冲突频繁。
-- 没有考虑时区差异下的 on-call 和 review 机制。
-
-**延伸追问**：
-- 如果某地域网络不稳定，如何设计离线工作模式？
-- 多地域团队中，Git 服务器选型有哪些考虑？
-
-**相关题目**：
-- [FB-20-SD-R-025 设计千人团队的 Git 分支策略](#FB-20-SD-R-025)
-- [FB-20-PE-P-050 大仓库 clone 加速策略](#FB-20-PE-P-050)
-
-**参考资源**：
-- [GitHub Enterprise - Geo-replication](https://docs.github.com/en/enterprise-server/admin/installation/setting-up-a-github-enterprise-server-instance)
-- [Trunk-Based Development](https://trunkbaseddevelopment.com/)
-
-**口头回答版**：
-> 全球团队要做 geo-replication 或镜像，让各地拉代码快。分支策略用短周期分支或 Trunk-Based，避免长时间 diverge。PR 审查要跨时区轮班，定 SLA。大仓库用 LFS、partial clone、sparse checkout。CI runner 就近部署。还要注意异步沟通和文化差异。
-
----
-
+<a id="FB-20-EN-R-059"></a>
 ### FB-20-EN-R-059：Git 工作流如何与 DORA 指标联动？
 
 **题型**：工程化题
@@ -4493,6 +4413,7 @@ DORA 指标包括部署频率、变更前置时间、变更失败率、服务恢
 
 ---
 
+<a id="FB-20-SD-R-060"></a>
 ### FB-20-SD-R-060：多产品线的统一代码仓应该如何治理？
 
 **题型**：系统设计题
@@ -4567,147 +4488,7 @@ DORA 指标包括部署频率、变更前置时间、变更失败率、服务恢
 
 ---
 
-### FB-20-SS-R-061：如何推动团队从旧工作流迁移到新 Git 工作流？
-
-**题型**：软技能题
-**难度**：⚫ 架构
-**岗位层级**：架构师 / 技术负责人
-**面试知识域**：20 Git 工作流与变更管理、L04 沟通协作
-**标签**：git、zhi-li、zhi-li、zhi-li、zhi-li
-**出现频率**：低频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-团队长期使用集中式工作流或旧分支模型，现在希望迁移到基于 PR 的 GitHub Flow。请说明你的推动策略。
-
-**参考答案**：
-
-1. **诊断现状**
-   - 访谈开发、测试、运维，了解痛点。
-   - 统计当前冲突频率、发布周期、回滚次数。
-
-2. **设计目标工作流**
-   - 明确分支模型、PR 规范、合并策略。
-   - 制定过渡期方案，允许并行运行旧流程一段时间。
-
-3. **工具与自动化先行**
-   - 配置分支保护、CI checks、Husky 钩子。
-   - 提供脚手架和模板，降低学习成本。
-
-4. **分阶段推广**
-   - 先在试点团队运行 2-4 周。
-   - 收集反馈，调整规范。
-   - 再逐步推广到其他团队。
-
-5. **培训与文档**
-   - 举办工作坊，演示常见场景。
-   - 编写 FAQ 和故障排查手册。
-   - 指定 Git 工作流负责人解答问题。
-
-6. **度量与持续优化**
-   - 跟踪 PR 合并时长、冲突率、缺陷率。
-   - 定期回顾，庆祝改进成果。
-
-**评分维度**：
-- 能说明现状诊断和痛点收集（20%）
-- 能设计过渡方案（20%）
-- 能强调工具自动化降低阻力（20%）
-- 能提出分阶段推广和培训（20%）
-- 能提到度量与持续优化（20%）
-
-**常见错误**：
-- 一刀切强制切换，导致团队抵触。
-- 只改流程不改工具，增加手动负担。
-- 缺少反馈机制，规范与实际脱节。
-
-**延伸追问**：
-- 如果资深工程师反对新工作流，如何应对？
-- 迁移过程中出现生产力下降，如何向管理层解释？
-
-**相关题目**：
-- [FB-20-SS-R-029 建立健康的代码审查文化](#FB-20-SS-R-029)
-- [FB-20-EN-R-059 Git 与 DORA 指标联动](#FB-20-EN-R-059)
-
-**参考资源**：
-- [Atlassian - 版本控制工作流](https://www.atlassian.com/git/tutorials/comparing-workflows)
-- [Pro Git - 分布式工作流](https://git-scm.com/book/zh/v2/Git-%E5%88%86%E5%B8%83%E5%BC%8F-Git-%E5%88%86%E5%B8%83%E5%BC%8F%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B)
-
-**口头回答版**：
-> 推工作流迁移不能一刀切。先访谈团队，了解痛点；然后设计目标流程和过渡期方案；工具自动化先跟上，比如分支保护、CI、Husky。找一个小团队试点几周，收集反馈再推广。培训和文档很重要，还要指定负责人答疑。最后看数据：PR 合并时长、冲突率、缺陷率，持续优化。
-
----
-
-### FB-20-EN-R-062：GitOps 如何与 Git 工作流结合？
-
-**题型**：工程化题
-**难度**：⚫ 架构
-**岗位层级**：架构师
-**面试知识域**：20 Git 工作流与变更管理、A01 系统架构
-**标签**：git、zhi-li、ci-cd、zi-dong-hua、fa-bu
-**出现频率**：中频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请解释 GitOps 的核心理念，并说明如何设计前端部署的 GitOps 工作流。
-
-**参考答案**：
-
-GitOps 核心理念：
-- 将基础设施和应用的期望状态以声明式配置存储在 Git 中。
-- 通过监控 Git 仓库变更自动同步到实际环境。
-- 所有变更可审计、可回滚。
-
-前端 GitOps 工作流：
-
-1. **源码与配置分离**
-   - 源码仓库：应用代码、构建脚本。
-   - 配置仓库：环境变量、部署清单、Ingress 规则。
-
-2. **构建与产物提交**
-   - CI 在源码合并后构建产物。
-   - 将产物信息（如 Docker image tag）提交到配置仓库对应环境分支。
-
-3. **环境分支模型**
-   - `config/main`：开发环境。
-   - `config/staging`：预发环境。
-   - `config/production`：生产环境。
-
-4. **自动同步**
-   - ArgoCD/Flux 监听配置仓库，自动部署到 Kubernetes。
-   - 回滚时直接 revert 配置仓库提交。
-
-5. **安全与审计**
-   - 生产环境变更需要审批。
-   - 所有部署对应唯一 Git commit。
-
-**评分维度**：
-- 能说明 GitOps 声明式和以 Git 为单一事实来源（25%）
-- 能设计源码与配置分离（25%）
-- 能说明 CI 提交产物信息和环境分支模型（25%）
-- 能提到回滚和安全审计（25%）
-
-**常见错误**：
-- 将构建产物直接提交到源码仓库。
-- 生产环境变更没有审批和审计。
-- 忽略配置仓库与源码仓库版本不一致问题。
-
-**延伸追问**：
-- GitOps 下如何实现蓝绿部署？
-- 如果配置仓库和源码仓库版本不一致，如何排查？
-
-**相关题目**：
-- [FB-20-EN-P-022 Git 如何与 CI/CD 流水线集成](#FB-20-EN-P-022)
-- [FB-20-EN-R-027 Git 工作流与自动化质量门禁](#FB-20-EN-R-027)
-
-**参考资源**：
-- [GitOps 原则](https://opengitops.dev/)
-- [ArgoCD 官方文档](https://argo-cd.readthedocs.io/)
-
-**口头回答版**：
-> GitOps 就是把系统期望状态放在 Git 里，改动自动同步到环境。前端可以做源码仓库和配置仓库分离，CI 构建完把镜像 tag 写到配置仓库对应环境分支，ArgoCD 或 Flux 自动部署。回滚就 revert 配置仓库。生产环境要审批，每次部署对应一个 Git commit，便于审计。
-
----
-
+<a id="FB-20-SD-R-063"></a>
 ### FB-20-SD-R-063：微前端仓库应该如何拆分或统一管理？
 
 **题型**：系统设计题
@@ -4771,6 +4552,7 @@ Git 工作流设计：
 
 ---
 
+<a id="FB-20-CP-R-064"></a>
 ### FB-20-CP-R-064：公司并购后，如何整合多代码平台的 Git 工作流？
 
 **题型**：综合开放题
@@ -4830,7 +4612,7 @@ Git 工作流设计：
 - 并购后如何平衡短期业务交付和长期平台整合？
 
 **相关题目**：
-- [FB-20-SS-R-061 推动团队迁移新工作流](#FB-20-SS-R-061)
+- [FB-20-SS-R-067 如何推动团队从旧工作流迁移到新 Git 工作流？](#FB-20-SS-R-067)
 - [FB-20-CP-R-031 Git 工作流与合规审计](#FB-20-CP-R-031)
 
 **参考资源**：
@@ -4842,6 +4624,7 @@ Git 工作流设计：
 
 ---
 
+<a id="FB-20-EN-R-065"></a>
 ### FB-20-EN-R-065：AI 辅助代码生成场景下，如何治理 Git 提交和审查？
 
 **题型**：工程化题
@@ -4910,6 +4693,7 @@ Git 工作流设计：
 
 ---
 
+<a id="FB-20-SS-R-066"></a>
 ### FB-20-SS-R-066：如何在团队中构建 blameless 的提交与发布文化？
 
 **题型**：软技能题
@@ -4975,6 +4759,7 @@ Git 工作流设计：
 
 **口头回答版**：
 > blameless 文化就是复盘时关注流程怎么改进，而不是找人背锅。Git blame 可以用来定位代码，但不能用来追责。提交和发布记录要清晰，关联需求和审批，方便追溯。要有快速回滚能力，减少故障影响。领导要带头不处罚个人，鼓励大家主动报告问题。定期做 blameless postmortem，把改进项跟进闭环。
+<a id="FB-20-SC-B-001"></a>
 ### FB-20-SC-B-001：解释 git merge 和 git rebase 的区别及适用场景。
 
 **题型**：场景设计题
@@ -5019,6 +4804,7 @@ Git 工作流设计：
 
 ---
 
+<a id="FB-20-CO-B-040"></a>
 ### FB-20-CO-B-040：什么是 Conventional Commits？为什么要用它？
 
 **题型**：概念题
@@ -5061,6 +4847,7 @@ Conventional Commits 是一种提交消息规范，格式为 `<type>(<scope>): <
 
 ---
 
+<a id="FB-20-EN-B-001"></a>
 ### FB-20-EN-B-001：描述 Git Flow 的主要分支和流程。
 
 **题型**：工程化题
@@ -5107,6 +4894,7 @@ Conventional Commits 是一种提交消息规范，格式为 `<type>(<scope>): <
 
 ---
 
+<a id="FB-20-CO-B-041"></a>
 ### FB-20-CO-B-041：Code Review 应该关注哪些方面？
 
 **题型**：概念题
@@ -5147,6 +4935,7 @@ Code Review 应该关注哪些方面。
 
 ---
 
+<a id="FB-20-CO-B-042"></a>
 ### FB-20-CO-B-042：语义化版本 SemVer 中 MAJOR、MINOR、PATCH 分别代表什么？
 
 **题型**：概念题
@@ -5191,6 +4980,7 @@ Code Review 应该关注哪些方面。
 
 ---
 
+<a id="FB-20-EN-A-047"></a>
 ### FB-20-EN-A-047：如何为一个团队选择合适的 Git 工作流？
 
 **题型**：工程化题
@@ -5235,6 +5025,7 @@ Code Review 应该关注哪些方面。
 
 ---
 
+<a id="FB-20-CO-A-048"></a>
 ### FB-20-CO-A-048：什么是 Feature Toggle？什么时候使用？
 
 **题型**：概念题
@@ -5277,6 +5068,7 @@ Feature Toggle（特性开关）是一种在代码中通过配置控制功能是
 
 ---
 
+<a id="FB-20-PE-A-001"></a>
 ### FB-20-PE-A-001：大型 Git 仓库有哪些性能优化手段？
 
 **题型**：性能优化题
@@ -5321,6 +5113,7 @@ Feature Toggle（特性开关）是一种在代码中通过配置控制功能是
 
 ---
 
+<a id="FB-20-SS-A-001"></a>
 ### FB-20-SS-A-001：如何处理代码冲突？
 
 **题型**：软技能题
@@ -5370,6 +5163,7 @@ Feature Toggle（特性开关）是一种在代码中通过配置控制功能是
 
 
 
+<a id="FB-20-CO-B-043"></a>
 ### FB-20-CO-B-043：git tag 和 git branch 有什么区别？
 
 **题型**：概念题
@@ -5434,6 +5228,7 @@ git push origin v1.0.0                # 推送标签到远程
 
 ---
 
+<a id="FB-20-CO-B-044"></a>
 ### FB-20-CO-B-044：git commit --amend 的注意事项？
 
 **题型**：概念题
@@ -5498,6 +5293,7 @@ git commit --amend --no-edit
 
 ---
 
+<a id="FB-20-CO-B-045"></a>
 ### FB-20-CO-B-045：git remote prune origin 是什么？
 
 **题型**：概念题
@@ -5553,6 +5349,7 @@ git branch -r                  # 查看远程分支
 
 ---
 
+<a id="FB-20-CO-B-046"></a>
 ### FB-20-CO-B-046：git clean 的作用？
 
 **题型**：概念题
@@ -5616,6 +5413,7 @@ git clean -fdx    # 同时删除忽略文件
 
 ---
 
+<a id="FB-20-CO-B-047"></a>
 ### FB-20-CO-B-047：git archive 是什么？
 
 **题型**：概念题
@@ -5678,6 +5476,7 @@ git archive --format=zip -o src.zip HEAD src/
 
 ---
 
+<a id="FB-20-CO-A-049"></a>
 ### FB-20-CO-A-049：如何为团队选择合适的 Git 工作流？
 
 **题型**：概念题
@@ -5747,6 +5546,7 @@ git archive --format=zip -o src.zip HEAD src/
 
 ---
 
+<a id="FB-20-CO-A-050"></a>
 ### FB-20-CO-A-050：Feature Toggle 是什么？
 
 **题型**：概念题
@@ -5811,6 +5611,7 @@ Feature Toggle 是一种软件开发技术，通过配置开关控制功能是�
 
 ---
 
+<a id="FB-20-CO-A-051"></a>
 ### FB-20-CO-A-051：git rebase --onto 的使用场景？
 
 **题型**：概念题
@@ -5875,6 +5676,7 @@ git rebase --onto main old-branch feature
 
 ---
 
+<a id="FB-20-CO-A-052"></a>
 ### FB-20-CO-A-052：如何处理代码审查中的敏感信息？
 
 **题型**：概念题
@@ -5938,131 +5740,7 @@ git filter-repo --path secrets.txt --invert-paths
 
 ---
 
-### FB-20-CO-A-053：git worktree 有什么用？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 专家
-**面试知识域**：20 Git 工作流
-**标签**：Git、worktree、多分支、并行开发
-**出现频率**：中频
-**预计回答时长**：3-5 分钟
-
-**题目描述**：
-请说明 `git worktree` 的作用和使用场景。
-
-**参考答案**：
-
-`git worktree` 允许在同一个 Git 仓库中创建多个工作目录，每个目录可以检出不同的分支。
-
-一、作用：
-
-1. 避免频繁切换分支导致的环境重建。
-2. 同时处理多个分支的任务，比如修复线上 bug 和开发新功能。
-
-二、基本用法：
-
-```bash
-# 为 feature-x 创建新工作目录
-git worktree add ../project-feature-x feature-x
-
-# 列出所有 worktree
-git worktree list
-
-# 删除 worktree
-git worktree remove ../project-feature-x
-```
-
-三、使用场景：
-
-1. 需要同时构建和测试多个分支。
-2. 紧急修复时不想中断当前 feature 开发。
-3. 大型项目切换分支成本高。
-
-四、注意事项：
-
-1. 同一个分支不能同时检出到多个 worktree。
-2. worktree 共享同一个 `.git` 目录，只是工作区不同。
-3. 不用的 worktree 要及时清理。
-
-**评分维度**：
-- 作用说明（30%）
-- 基本用法（25%）
-- 使用场景（25%）
-- 注意事项（20%）
-
-**常见错误**：
-- 同一个分支创建多个 worktree
-- 认为 worktree 是完全独立的仓库
-
-**口头回答版**：
-> git worktree 可以在同一个仓库里创建多个工作目录，每个目录检不同分支。适合同时处理多个任务，比如修 bug 和开发新功能，不用频繁切换分支。用法是 `git worktree add ../dir branch-name`。同一个分支不能同时多个 worktree，共享同一个 .git。
-
----
-
-### FB-20-EN-P-058：Git 工作流如何与 npm/yarn/pnpm 变更联动？
-
-**题型**：工程化题
-**难度**：🟠 高级
-**岗位层级**：高级 / 专家
-**面试知识域**：20 Git 工作流
-**标签**：Git、包管理、lockfile、Monorepo、Changesets
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-请说明 Git 工作流如何与 npm/yarn/pnpm 的依赖变更协同，避免 lockfile 冲突和版本不一致。
-
-**参考答案**：
-
-一、lockfile 管理：
-
-1. lockfile 必须提交到 Git，保证安装一致性。
-2. 避免不同成员使用不同包管理器产生不一致 lockfile。
-3. 使用 `packageManager` 字段指定包管理器版本（corepack）。
-
-二、依赖变更流程：
-
-1. 修改 `package.json` 后运行安装命令生成 lockfile。
-2. 将 `package.json` 和 lockfile 一起提交。
-3. PR 中单独 review lockfile 变更。
-
-三、Monorepo 场景：
-
-1. 使用 Changesets 管理包版本变更。
-2. PR 中包含 changeset 文件。
-3. 发布 PR 自动更新版本和 changelog。
-
-四、冲突解决：
-
-1. lockfile 冲突时，优先 accept 目标分支再重新安装。
-   ```bash
-   git checkout --theirs pnpm-lock.yaml
-   pnpm install
-   ```
-2. 避免手动编辑 lockfile。
-
-五、CI 校验：
-
-1. CI 中跑 `pnpm install --frozen-lockfile`，确保 lockfile 和 package.json 一致。
-2. 检查是否有未提交的 lockfile 变更。
-
-**评分维度**：
-- lockfile 管理（25%）
-- 变更流程（20%）
-- Monorepo 联动（20%）
-- 冲突解决（15%）
-- CI 校验（20%）
-
-**常见错误**：
-- 不提交 lockfile
-- 手动编辑 lockfile 解决冲突
-
-**口头回答版**：
-> lockfile 必须提交 Git，用 packageManager 指定包管理器。改 package.json 后重安装，一起提交。Monorepo 用 Changesets 管版本。lockfile 冲突时 accept 目标分支再重新安装，别手动改。CI 跑 frozen-lockfile 校验一致性。
-
----
-
+<a id="FB-20-SE-P-057"></a>
 ### FB-20-SE-P-057：Git 仓库密钥泄露后的完整应急流程
 
 **题型**：安全题
@@ -6131,6 +5809,7 @@ git worktree remove ../project-feature-x
 
 ---
 
+<a id="FB-20-PE-P-056"></a>
 ### FB-20-PE-P-056：超大型仓库 clone 加速策略
 
 **题型**：性能题
@@ -6211,6 +5890,7 @@ git lfs clone --exclude="*.psd"
 
 ---
 
+<a id="FB-20-CO-P-055"></a>
 ### FB-20-CO-P-055：shallow clone 和 git filter-repo 各适用于什么场景？
 
 **题型**：概念题
@@ -6277,6 +5957,7 @@ git lfs clone --exclude="*.psd"
 
 ---
 
+<a id="FB-20-CP-P-053"></a>
 ### FB-20-CP-P-053：跨团队协作时如何约定分支命名、权限和合并策略？
 
 **题型**：综合开放题
@@ -6355,6 +6036,7 @@ hotfix/auth-789-fix-token-leak
 
 ---
 
+<a id="FB-20-SD-R-067"></a>
 ### FB-20-SD-R-067：如何为全球多地域团队设计 Git 工作流？
 
 **题型**：系统设计题
@@ -6429,6 +6111,7 @@ hotfix/auth-789-fix-token-leak
 
 ---
 
+<a id="FB-20-EN-R-066"></a>
 ### FB-20-EN-R-066：GitOps 如何与 Git 工作流结合？
 
 **题型**：工程化题
@@ -6496,6 +6179,7 @@ hotfix/auth-789-fix-token-leak
 
 ---
 
+<a id="FB-20-SS-R-067"></a>
 ### FB-20-SS-R-067：如何推动团队从旧工作流迁移到新 Git 工作流？
 
 **题型**：综合开放题
@@ -6563,6 +6247,7 @@ hotfix/auth-789-fix-token-leak
 
 ---
 
+<a id="FB-20-CP-R-065"></a>
 ### FB-20-CP-R-065：AI 辅助代码生成场景下如何治理 Git 提交和审查？
 
 **题型**：综合开放题
@@ -6622,81 +6307,5 @@ hotfix/auth-789-fix-token-leak
 
 **口头回答版**：
 > AI 生成代码要标注范围，最好单独提交。审查时重点看正确性、安全性、可维护性、版权。CI 加静态扫描，核心代码必须人工审。要明确 AI 可用和禁用场景，开发者对结果负责，不降低审查标准。
-
----
-
-### FB-20-SD-R-068：多产品线的统一代码仓应该如何治理？
-
-**题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
-**面试知识域**：20 Git 工作流
-**标签**：Git、Monorepo、多产品线、治理、代码仓
-**出现频率**：低频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请说明如何治理包含多个产品线的统一代码仓（Monorepo）。
-
-**参考答案**：
-
-一、目录结构：
-
-```text
-repo/
-  apps/           # 各产品线应用
-    product-a/
-    product-b/
-  packages/       # 共享库
-    ui-kit/
-    utils/
-  tools/          # 构建和发布工具
-  docs/
-```
-
-二、权限与所有权：
-
-1. CODEOWNERS 按目录分配 owner。
-2. 跨产品线修改需要多方 review。
-3. 核心共享库由专门团队维护。
-
-三、构建与发布：
-
-1. 使用 Turborepo/Nx 的 affected 机制，只构建变更部分。
-2. 各产品线独立版本和发布节奏。
-3. Changesets 管理多包版本。
-
-四、依赖管理：
-
-1. 统一 lockfile 和包管理器。
-2. 公共依赖用 catalog 或共享依赖包。
-3. 避免产品线间循环依赖。
-
-五、CI/CD：
-
-1. PR 阶段只跑 affected 检查。
-2. main 合并后按产品线独立部署。
-3. 发布火车或独立发布可选。
-
-六、沟通与治理：
-
-1. 定期跨产品线架构 review。
-2. 共享技术决策和 ADR。
-3. 建立公共组件贡献流程。
-
-**评分维度**：
-- 目录结构（15%）
-- 权限所有权（20%）
-- 构建发布（20%）
-- 依赖管理（15%）
-- CI/CD（15%）
-- 治理机制（15%）
-
-**常见错误**：
-- 所有产品线共用同一发布节奏
-- 共享库变更不考虑下游影响
-
-**口头回答版**：
-> 多产品线 Monorepo 要按 apps、packages、tools 组织。用 CODEOWNERS 分权限，共享库专人维护。构建用 Turborepo affected 只构建变更，各产品线独立发布。统一 lockfile，避免循环依赖。CI 跑 affected，main 后独立部署。定期跨产品线 review，共享 ADR。
 
 ---

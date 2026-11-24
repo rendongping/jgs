@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-18-CO-B-001"></a>
 ### FB-18-CO-B-001：什么是 LLM？前端为什么需要 AI 工程化？
 
 **题型**：概念题
@@ -75,6 +76,7 @@ LLM（Large Language Model，大语言模型）是基于 Transformer 架构、�
 
 ---
 
+<a id="FB-18-CO-B-002"></a>
 ### FB-18-CO-B-002：Prompt Engineering 的基本原则有哪些？
 
 **题型**：概念题
@@ -146,6 +148,7 @@ function Counter() {
 
 ---
 
+<a id="FB-18-CO-B-003"></a>
 ### FB-18-CO-B-003：什么是 Function Calling？前端场景有什么用？
 
 **题型**：概念题
@@ -230,6 +233,7 @@ const response = await openai.chat.completions.create({
 
 ---
 
+<a id="FB-18-CO-B-004"></a>
 ### FB-18-CO-B-004：流式输出和一次性输出有什么区别？前端如何处理？
 
 **题型**：概念题
@@ -313,6 +317,7 @@ const { messages, input, handleInputChange, handleSubmit } = useChat();
 
 ---
 
+<a id="FB-18-CO-B-005"></a>
 ### FB-18-CO-B-005：Embedding 是什么？有什么用？
 
 **题型**：概念题
@@ -382,6 +387,7 @@ function cosineSimilarity(a: number[], b: number[]): number {
 
 ---
 
+<a id="FB-18-CO-B-006"></a>
 ### FB-18-CO-B-006：什么是 RAG？它解决了 LLM 的什么问题？
 
 **题型**：概念题
@@ -449,6 +455,7 @@ LLM 基于该段落生成回答，并标注来源。
 
 ---
 
+<a id="FB-18-CO-B-007"></a>
 ### FB-18-CO-B-007：Agent 和 LLM 有什么区别？
 
 **题型**：概念题
@@ -520,6 +527,7 @@ Agent 的核心组件：
 
 ---
 
+<a id="FB-18-CO-B-008"></a>
 ### FB-18-CO-B-008：前端 AI SDK 有哪些？请简述 OpenAI SDK 或 Vercel AI SDK 的基本用法。
 
 **题型**：概念题 / 手写代码题
@@ -634,6 +642,7 @@ export default function Chat() {
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-18-CO-A-009"></a>
 ### FB-18-CO-A-009：RAG 的完整流程是什么？每个环节有哪些优化点？
 
 **题型**：概念题
@@ -723,6 +732,7 @@ RAG 完整流程可分为“离线索引”和“在线检索生成”两个阶�
 
 ---
 
+<a id="FB-18-CD-A-010"></a>
 ### FB-18-CD-A-010：手写一个前端流式对话组件
 
 **题型**：手写代码题
@@ -880,6 +890,7 @@ export default function Chat() {
 
 ---
 
+<a id="FB-18-CO-A-011"></a>
 ### FB-18-CO-A-011：什么是结构化输出？如何实现 JSON mode / Structured Outputs？
 
 **题型**：概念题
@@ -997,6 +1008,7 @@ const { object } = await generateObject({
 
 ---
 
+<a id="FB-18-CO-A-012"></a>
 ### FB-18-CO-A-012：微调（Fine-tuning）和 RAG 如何选择？
 
 **题型**：概念题 / 场景设计题
@@ -1064,6 +1076,7 @@ const { object } = await generateObject({
 
 ---
 
+<a id="FB-18-PE-A-013"></a>
 ### FB-18-PE-A-013：LLM 应用的成本与延迟如何优化？
 
 **题型**：性能优化题
@@ -1146,6 +1159,7 @@ LLM 应用的成本主要来自 token 消耗（输入 + 输出），延迟主要
 
 ---
 
+<a id="FB-18-SE-A-014"></a>
 ### FB-18-SE-A-014：AI 应用中的安全与护栏（Guardrails）包括哪些方面？
 
 **题型**：安全题
@@ -1236,6 +1250,7 @@ if (moderation.results[0].flagged) {
 
 ---
 
+<a id="FB-18-CO-A-015"></a>
 ### FB-18-CO-A-015：向量数据库如何选型？常见索引算法有哪些？
 
 **题型**：概念题
@@ -1317,6 +1332,7 @@ if (moderation.results[0].flagged) {
 
 ---
 
+<a id="FB-18-EN-A-016"></a>
 ### FB-18-EN-A-016：什么是 Vibe Coding？前端如何落地 AI 辅助编码？
 
 **题型**：工程化题
@@ -1395,6 +1411,7 @@ Vibe Coding 指开发者通过自然语言描述意图，由 AI 生成、修改�
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-18-SD-P-017"></a>
 ### FB-18-SD-P-017：如何设计一个前端 RAG 客服系统？
 
 **题型**：系统设计题
@@ -1497,6 +1514,7 @@ Vibe Coding 指开发者通过自然语言描述意图，由 AI 生成、修改�
 
 ---
 
+<a id="FB-18-FS-P-018"></a>
 ### FB-18-FS-P-018：LangChain / LlamaIndex 的核心抽象是什么？前端如何选择？
 
 **题型**：框架原理题
@@ -1588,6 +1606,7 @@ LlamaIndex 核心抽象：
 
 ---
 
+<a id="FB-18-CO-P-019"></a>
 ### FB-18-CO-P-019：什么是 MCP（Model Context Protocol）？它解决了什么问题？
 
 **题型**：概念题
@@ -1663,6 +1682,7 @@ MCP 与 Function Calling 的关系：
 
 ---
 
+<a id="FB-18-PE-P-020"></a>
 ### FB-18-PE-P-020：多模态 AI 和 Edge AI 如何在前端落地？
 
 **题型**：性能优化题 / 综合开放题
@@ -1745,6 +1765,7 @@ Edge AI（端侧 AI）指在浏览器、移动设备或边缘节点上运行模�
 
 ---
 
+<a id="FB-18-CP-P-021"></a>
 ### FB-18-CP-P-021：如何评估 LLM 应用的效果？
 
 **题型**：综合开放题
@@ -1834,6 +1855,7 @@ LLM 应用评估需要多维度、持续进行，分为离线评估和在线评�
 
 ---
 
+<a id="FB-18-EN-P-022"></a>
 ### FB-18-EN-P-022：LLM 应用有哪些缓存策略？
 
 **题型**：工程化题
@@ -1923,6 +1945,7 @@ async function getCachedAnswer(query: string): Promise<string | null> {
 
 ---
 
+<a id="FB-18-SE-P-023"></a>
 ### FB-18-SE-P-023：什么是 Prompt Injection？如何防御？
 
 **题型**：安全题
@@ -2011,6 +2034,7 @@ Prompt Injection 是攻击者通过构造特殊输入，覆盖或绕过模型的
 
 ---
 
+<a id="FB-18-CP-P-024"></a>
 ### FB-18-CP-P-024：LLM 应用如何做 A/B 测试？
 
 **题型**：综合开放题
@@ -2095,8 +2119,9 @@ A/B 测试方法：
 
 ---
 
-## 架构题（43 道）{#architect}
+## 架构题（113 道）{#architect}
 
+<a id="FB-18-SD-R-025"></a>
 ### FB-18-SD-R-025：如何设计一个前端 AI Copilot 的架构？
 
 **题型**：系统设计题
@@ -2203,6 +2228,7 @@ AI Copilot 的核心架构：
 
 ---
 
+<a id="FB-18-SD-R-026"></a>
 ### FB-18-SD-R-026：如何设计一个企业级 AI 中台？
 
 **题型**：系统设计题
@@ -2315,6 +2341,7 @@ AI Copilot 的核心架构：
 
 ---
 
+<a id="FB-18-CP-R-027"></a>
 ### FB-18-CP-R-027：如何设计多模型路由与 Fallback 策略？
 
 **题型**：综合开放题
@@ -2415,6 +2442,7 @@ const routingRules = [
 
 ---
 
+<a id="FB-18-EN-R-028"></a>
 ### FB-18-EN-R-028：如何建设 LLM 应用的可观测性体系？
 
 **题型**：工程化题
@@ -2499,6 +2527,7 @@ LLM 可观测性三支柱：
 
 ---
 
+<a id="FB-18-SC-R-029"></a>
 ### FB-18-SC-R-029：如何设计一个 Agent 系统？对比 ReAct 和 Plan-and-Execute
 
 **题型**：场景设计题
@@ -2599,6 +2628,7 @@ Final Answer: 北京今天晴，25度。
 
 ---
 
+<a id="FB-18-CP-R-030"></a>
 ### FB-18-CP-R-030：AI 工程化的技术选型与落地路线如何规划？
 
 **题型**：综合开放题
@@ -2693,6 +2723,7 @@ AI 工程化落地路线（分阶段）：
 
 ---
 
+<a id="FB-18-SD-R-031"></a>
 ### FB-18-SD-R-031：如何设计一个多租户 AI SaaS 平台？
 
 **题型**：系统设计题
@@ -2790,6 +2821,7 @@ AI 工程化落地路线（分阶段）：
 
 ---
 
+<a id="FB-18-EN-R-032"></a>
 ### FB-18-EN-R-032：AI 工程化如何做 CI/CD、模型版本管理与合规治理？
 
 **题型**：工程化题
@@ -2871,6 +2903,7 @@ Prompt/模型变更 -> PR 评审 -> CI 自动评估 -> 灰度发布 -> A/B 测�
 
 ---
 
+<a id="FB-18-CO-B-033"></a>
 ### FB-18-CO-B-033：什么是 Token？前端工程师为什么要关注 Token 消耗？
 
 **题型**：概念题
@@ -2927,6 +2960,7 @@ Token 是大语言模型处理文本的最小单位，由 Tokenizer 将文本切
 
 ---
 
+<a id="FB-18-CD-B-034"></a>
 ### FB-18-CD-B-034：手写一个调用流式大模型 API 的 React Hook
 
 **题型**：手写代码题
@@ -3025,6 +3059,7 @@ export function useStreamingLLM() {
 
 ---
 
+<a id="FB-18-CA-B-035"></a>
 ### FB-18-CA-B-035：下面这段前端调用大模型的代码存在什么问题？
 
 **题型**：代码分析题
@@ -3099,6 +3134,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-SC-B-036"></a>
 ### FB-18-SC-B-036：如何为技术文档站点设计 AI 问答助手？
 
 **题型**：场景设计题
@@ -3155,6 +3191,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-EN-B-037"></a>
 ### FB-18-EN-B-037：前端接入大模型 API 时有哪些常见工程化问题？
 
 **题型**：工程化题
@@ -3207,6 +3244,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-SE-B-038"></a>
 ### FB-18-SE-B-038：前端展示 AI 生成内容时应注意哪些安全风险？
 
 **题型**：安全题
@@ -3263,6 +3301,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-PE-B-039"></a>
 ### FB-18-PE-B-039：如何降低前端 AI 功能的首屏加载时间？
 
 **题型**：性能优化题
@@ -3315,6 +3354,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-CP-B-040"></a>
 ### FB-18-CP-B-040：如何向非技术人员解释 RAG？
 
 **题型**：综合开放题
@@ -3373,6 +3413,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-CO-A-041"></a>
 ### FB-18-CO-A-041：什么是上下文窗口？前端如何处理超长对话？
 
 **题型**：概念题
@@ -3425,6 +3466,7 @@ async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-CD-A-042"></a>
 ### FB-18-CD-A-042：手写一个支持 Function Calling 的前端 AI 组件
 
 **题型**：手写代码题
@@ -3541,6 +3583,7 @@ export default function WeatherAgent() {
 
 ---
 
+<a id="FB-18-CA-A-043"></a>
 ### FB-18-CA-A-043：分析一段 SSE 流式处理代码的潜在 Bug
 
 **题型**：代码分析题
@@ -3630,6 +3673,7 @@ function useChatStream() {
 
 ---
 
+<a id="FB-18-SC-A-044"></a>
 ### FB-18-SC-A-044：设计一个智能表单填充功能
 
 **题型**：场景设计题
@@ -3686,6 +3730,7 @@ function useChatStream() {
 
 ---
 
+<a id="FB-18-EN-A-045"></a>
 ### FB-18-EN-A-045：如何管理前端 AI 应用的 Prompt 版本？
 
 **题型**：工程化题
@@ -3738,6 +3783,7 @@ Prompt 版本管理策略：
 
 ---
 
+<a id="FB-18-SE-A-046"></a>
 ### FB-18-SE-A-046：如何防范前端 AI 应用中的 Prompt 泄露？
 
 **题型**：安全题
@@ -3790,6 +3836,7 @@ Prompt 版本管理策略：
 
 ---
 
+<a id="FB-18-PE-A-047"></a>
 ### FB-18-PE-A-047：如何优化前端 RAG 应用的检索延迟？
 
 **题型**：性能优化题
@@ -3842,6 +3889,7 @@ Prompt 版本管理策略：
 
 ---
 
+<a id="FB-18-CO-A-048"></a>
 ### FB-18-CO-A-048：什么是模型幻觉？前端产品层面有哪些兜底策略？
 
 **题型**：概念题
@@ -3894,6 +3942,7 @@ Prompt 版本管理策略：
 
 ---
 
+<a id="FB-18-CP-A-049"></a>
 ### FB-18-CP-A-049：如何评估一个 AI 功能对产品指标的影响？
 
 **题型**：综合开放题
@@ -3946,6 +3995,7 @@ Prompt 版本管理策略：
 
 ---
 
+<a id="FB-18-CO-P-050"></a>
 ### FB-18-CO-P-050：什么是 RLHF 和对齐？对前端 AI 产品有什么影响？
 
 **题型**：概念题
@@ -4001,6 +4051,7 @@ RLHF 和对齐：
 
 ---
 
+<a id="FB-18-CD-P-051"></a>
 ### FB-18-CD-P-051：实现一个 RAG 检索结果的引用渲染组件
 
 **题型**：手写代码题
@@ -4101,6 +4152,7 @@ export default function CitationAnswer({ answer, citations }: Props) {
 
 ---
 
+<a id="FB-18-CA-P-052"></a>
 ### FB-18-CA-P-052：分析以下 RAG 索引代码的召回率问题
 
 **题型**：代码分析题
@@ -4176,6 +4228,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SC-P-053"></a>
 ### FB-18-SC-P-053：设计一个前端 AI Copilot 的意图识别模块
 
 **题型**：场景设计题
@@ -4234,6 +4287,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SD-P-054"></a>
 ### FB-18-SD-P-054：设计一个支持多模态输入的前端 AI 交互系统
 
 **题型**：系统设计题
@@ -4297,6 +4351,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-EN-P-055"></a>
 ### FB-18-EN-P-055：如何为 LLM 应用设计语义缓存层？
 
 **题型**：工程化题
@@ -4351,6 +4406,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SE-P-056"></a>
 ### FB-18-SE-P-056：如何构建企业级 AI 应用的权限与审计体系？
 
 **题型**：安全题
@@ -4405,6 +4461,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-PE-P-057"></a>
 ### FB-18-PE-P-057：如何对 LLM 推理链路进行性能剖析与优化？
 
 **题型**：性能优化题
@@ -4465,6 +4522,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-CP-P-058"></a>
 ### FB-18-CP-P-058：如何看待 LLM 幻觉问题在产品设计中的兜底方案？
 
 **题型**：综合开放题
@@ -4520,6 +4578,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-CO-R-059"></a>
 ### FB-18-CO-R-059：作为架构师如何界定大模型能力边界并据此设计前端架构？
 
 **题型**：概念题
@@ -4577,6 +4636,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SD-R-060"></a>
 ### FB-18-SD-R-060：设计一个低延迟实时 AI 协作编辑器前端
 
 **题型**：系统设计题
@@ -4639,6 +4699,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SC-R-061"></a>
 ### FB-18-SC-R-061：设计一个跨端 AI Agent 系统
 
 **题型**：场景设计题
@@ -4700,6 +4761,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-EN-R-062"></a>
 ### FB-18-EN-R-062：如何建设企业级 AI 工程化的标准前端组件与平台能力？
 
 **题型**：工程化题
@@ -4761,6 +4823,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SE-R-063"></a>
 ### FB-18-SE-R-063：如何设计覆盖全链路的 AI 安全架构？
 
 **题型**：安全题
@@ -4822,6 +4885,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-PE-R-064"></a>
 ### FB-18-PE-R-064：面对亿级 AI 调用，前端如何进行性能与成本治理？
 
 **题型**：性能优化题
@@ -4875,6 +4939,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-CP-R-065"></a>
 ### FB-18-CP-R-065：规划传统 Web 应用向 AI 原生应用演进
 
 **题型**：综合开放题
@@ -4938,6 +5003,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-SD-R-066"></a>
 ### FB-18-SD-R-066：设计一个可插拔的多模型适配层
 
 **题型**：系统设计题
@@ -5000,6 +5066,7 @@ async function search(query: string) {
 
 ---
 
+<a id="FB-18-EN-R-067"></a>
 ### FB-18-EN-R-067：如何从治理角度保障企业 AI 工程化可持续发展？
 
 **题型**：工程化题
@@ -5064,6 +5131,7 @@ async function search(query: string) {
 
 ## 基础题（8 道）{#basic-2}
 
+<a id="FB-18-CO-B-009"></a>
 ### FB-18-CO-B-009：什么是 Token？为什么前端需要关注 Token 消耗？
 
 **题型**：概念题
@@ -5120,6 +5188,7 @@ Token 是大模型处理文本时的最小单位，可能是一个字、一个�
 
 ---
 
+<a id="FB-18-CO-B-010"></a>
 ### FB-18-CO-B-010：大模型的 temperature 和 top_p 是什么？有什么区别？
 
 **题型**：概念题
@@ -5180,6 +5249,7 @@ Temperature 和 top_p 都是控制大模型输出随机性的采样参数：
 
 ---
 
+<a id="FB-18-CD-B-001"></a>
 ### FB-18-CD-B-001：手写一个调用大模型 API 并解析 JSON 响应的函数
 
 **题型**：手写代码题
@@ -5270,6 +5340,7 @@ async function chatWithLLM(
 
 ---
 
+<a id="FB-18-CO-B-011"></a>
 ### FB-18-CO-B-011：什么是上下文窗口（Context Window）？对前端开发有什么影响？
 
 **题型**：概念题
@@ -5332,6 +5403,7 @@ async function chatWithLLM(
 
 ---
 
+<a id="FB-18-CA-B-001"></a>
 ### FB-18-CA-B-001：分析以下调用 OpenAI API 的代码是否存在安全隐患
 
 **题型**：代码分析题
@@ -5422,6 +5494,7 @@ export async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-CO-B-012"></a>
 ### FB-18-CO-B-012：什么是 LLM 的"幻觉"？前端如何降低幻觉影响？
 
 **题型**：概念题
@@ -5475,6 +5548,7 @@ export async function askAI(question: string) {
 
 ---
 
+<a id="FB-18-CD-B-002"></a>
 ### FB-18-CD-B-002：用 JavaScript 实现一个简单的 Prompt 模板渲染函数
 
 **题型**：手写代码题
@@ -5555,6 +5629,7 @@ renderPrompt(template, {
 
 ---
 
+<a id="FB-18-CO-B-013"></a>
 ### FB-18-CO-B-013：System Prompt、User Prompt、Assistant Prompt 有什么区别？
 
 **题型**：概念题
@@ -5618,6 +5693,7 @@ renderPrompt(template, {
 
 ## 进阶题（9 道）{#advanced-2}
 
+<a id="FB-18-CO-A-016"></a>
 ### FB-18-CO-A-016：Long Context 模型和 RAG 如何选择？
 
 **题型**：概念题
@@ -5682,6 +5758,7 @@ Long Context 和 RAG 是处理大上下文/私有知识的两种主流方案：
 
 ---
 
+<a id="FB-18-CD-A-011"></a>
 ### FB-18-CD-A-011：手写一个带重试和指数退避的模型调用封装
 
 **题型**：手写代码题
@@ -5798,6 +5875,7 @@ async function callWithRetry<T>(
 
 ---
 
+<a id="FB-18-CO-A-017"></a>
 ### FB-18-CO-A-017：什么是模型网关（Model Gateway）？它解决了什么问题？
 
 **题型**：概念题
@@ -5870,6 +5948,7 @@ Model Gateway（统一 API）
 
 ---
 
+<a id="FB-18-PE-A-014"></a>
 ### FB-18-PE-A-014：如何优化 AI 聊天应用的首屏体验和交互流畅度？
 
 **题型**：性能优化题
@@ -5936,6 +6015,7 @@ AI 聊天应用的性能优化可分为首屏、消息列表、流式输出三�
 
 ---
 
+<a id="FB-18-SC-A-001"></a>
 ### FB-18-SC-A-001：如何为前端团队设计一个 AI 代码审查助手？
 
 **题型**：场景设计题
@@ -6003,6 +6083,7 @@ AI 代码审查助手的核心目标是自动发现代码中的潜在问题、�
 
 ---
 
+<a id="FB-18-CO-A-018"></a>
 ### FB-18-CO-A-018：什么是指令遵循能力（Instruction Following）？如何评估？
 
 **题型**：概念题
@@ -6065,6 +6146,7 @@ AI 代码审查助手的核心目标是自动发现代码中的潜在问题、�
 
 ---
 
+<a id="FB-18-SE-A-015"></a>
 ### FB-18-SE-A-015：前端 AI 应用如何处理敏感数据脱敏与隐私保护？
 
 **题型**：安全题
@@ -6132,6 +6214,7 @@ AI 代码审查助手的核心目标是自动发现代码中的潜在问题、�
 
 ---
 
+<a id="FB-18-CD-A-012"></a>
 ### FB-18-CD-A-012：手写一个基于 SSE 的前端 Hook useEventSource
 
 **题型**：手写代码题
@@ -6253,6 +6336,7 @@ export function useEventSource<T = string>(options: UseEventSourceOptions) {
 
 ---
 
+<a id="FB-18-EN-A-017"></a>
 ### FB-18-EN-A-017：如何管理前端项目中的 Prompt 版本与热更新？
 
 **题型**：工程化题
@@ -6320,6 +6404,7 @@ Prompt 版本管理与热更新方案：
 
 ## 深入题（9 道）{#proficient-2}
 
+<a id="FB-18-SD-P-018"></a>
 ### FB-18-SD-P-018：如何设计一个支持多模态输入的 AI 创作工作台？
 
 **题型**：系统设计题
@@ -6407,6 +6492,7 @@ Prompt 版本管理与热更新方案：
 
 ---
 
+<a id="FB-18-FS-P-019"></a>
 ### FB-18-FS-P-019：浅析 Vercel AI SDK 的 streamText / generateObject 实现原理
 
 **题型**：框架原理题
@@ -6470,6 +6556,7 @@ Vercel AI SDK 是面向全栈 AI 应用的工具集，核心抽象包括 Provide
 
 ---
 
+<a id="FB-18-CP-P-025"></a>
 ### FB-18-CP-P-025：如何为大厂前端文档系统设计 RAG 搜索？
 
 **题型**：综合开放题
@@ -6539,6 +6626,7 @@ Vercel AI SDK 是面向全栈 AI 应用的工具集，核心抽象包括 Provide
 
 ---
 
+<a id="FB-18-PE-P-021"></a>
 ### FB-18-PE-P-021：如何对 LLM 应用做全链路性能剖析？
 
 **题型**：性能优化题
@@ -6608,6 +6696,7 @@ LLM 应用全链路性能指标：
 
 ---
 
+<a id="FB-18-EN-P-023"></a>
 ### FB-18-EN-P-023：如何构建前端 AI 组件库与 Prompt 市场？
 
 **题型**：工程化题
@@ -6673,6 +6762,7 @@ LLM 应用全链路性能指标：
 
 ---
 
+<a id="FB-18-CO-P-020"></a>
 ### FB-18-CO-P-020：什么是 GraphRAG？与传统 RAG 有何不同？
 
 **题型**：概念题
@@ -6736,6 +6826,7 @@ GraphRAG（Graph Retrieval-Augmented Generation）是将知识图谱与 RAG 结�
 
 ---
 
+<a id="FB-18-SE-P-024"></a>
 ### FB-18-SE-P-024：如何设计 AI 应用的内容安全审核与越狱防御体系？
 
 **题型**：安全题
@@ -6803,6 +6894,7 @@ AI 内容安全防御体系：
 
 ---
 
+<a id="FB-18-SD-P-019"></a>
 ### FB-18-SD-P-019：如何设计一个实时协作的 AI 编程助手？
 
 **题型**：系统设计题
@@ -6886,6 +6978,7 @@ AI 内容安全防御体系：
 
 ---
 
+<a id="FB-18-CP-P-026"></a>
 ### FB-18-CP-P-026：如何设计 LLM 应用的离线评估与在线监控闭环？
 
 **题型**：综合开放题
@@ -6957,6 +7050,7 @@ LLM 评估与监控闭环：
 
 ## 架构题（44 道）{#architect-2}
 
+<a id="FB-18-SD-R-032"></a>
 ### FB-18-SD-R-032：如何设计一个前端智能体的插件化生态？
 
 **题型**：系统设计题
@@ -7043,6 +7137,7 @@ LLM 评估与监控闭环：
 
 ---
 
+<a id="FB-18-CP-R-031"></a>
 ### FB-18-CP-R-031：如何规划企业级 AI 知识平台的演进路线？
 
 **题型**：综合开放题
@@ -7114,6 +7209,7 @@ LLM 评估与监控闭环：
 
 ---
 
+<a id="FB-18-EN-R-033"></a>
 ### FB-18-EN-R-033：如何设计支持百万人同时在线的 AI 流式服务？
 
 **题型**：工程化题
@@ -7200,6 +7296,7 @@ CDN / Edge（静态资源、握手卸载）
 
 ---
 
+<a id="FB-18-SC-R-030"></a>
 ### FB-18-SC-R-030：如何设计一个面向复杂表单的 AI 自动填充 Agent？
 
 **题型**：场景设计题
@@ -7270,6 +7367,7 @@ CDN / Edge（静态资源、握手卸载）
 
 ---
 
+<a id="FB-18-SD-R-033"></a>
 ### FB-18-SD-R-033：如何设计一个多模态 AI 中台？
 
 **题型**：系统设计题
@@ -7360,6 +7458,7 @@ CDN / Edge（静态资源、握手卸载）
 
 ---
 
+<a id="FB-18-CP-R-032"></a>
 ### FB-18-CP-R-032：如何设计 AI 应用的定价与商业化策略？
 
 **题型**：综合开放题
@@ -7431,6 +7530,7 @@ AI 应用定价策略：
 
 ---
 
+<a id="FB-18-EN-R-034"></a>
 ### FB-18-EN-R-034：如何设计 LLM 应用的异地多活与灾备架构？
 
 **题型**：工程化题
@@ -7513,6 +7613,7 @@ LLM 应用异地多活与灾备架构：
 
 ---
 
+<a id="FB-18-SC-R-031"></a>
 ### FB-18-SC-R-031：如何设计一个支持多人协作的 AI 白板系统？
 
 **题型**：场景设计题
@@ -7579,6 +7680,7 @@ AI 白板系统设计：
 
 ---
 
+<a id="FB-18-SD-R-034"></a>
 ### FB-18-SD-R-034：如何设计一个面向金融行业的可信 AI 前端架构？
 
 **题型**：系统设计题
@@ -7667,6 +7769,7 @@ AI 白板系统设计：
 
 **口头回答版**：
 > 金融可信 AI 前端要强调可解释性，展示结论依据和置信度；数据安全上敏感数据本地化、前端脱敏；决策要留痕，记录输入输出模型版本；高风险决策必须人工复核；合规上要满足等保、数据安全法、个人信息保护法，AI 只辅助不替代人工判断。
+<a id="FB-18-CO-B-034"></a>
 ### FB-18-CO-B-034：什么是 Prompt Engineering？有哪些常用的 Prompt 模式？
 
 **题型**：概念题
@@ -7712,6 +7815,7 @@ Prompt Engineering 是设计和优化输入文本，让 LLM 产生更准确、�
 
 ---
 
+<a id="FB-18-CO-B-035"></a>
 ### FB-18-CO-B-035：RAG 是什么？它的核心流程是怎样的？
 
 **题型**：概念题
@@ -7757,6 +7861,7 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是一种让 LLM 在
 
 ---
 
+<a id="FB-18-CO-B-036"></a>
 ### FB-18-CO-B-036：前端如何优雅地展示 LLM 的流式输出？
 
 **题型**：概念题
@@ -7823,6 +7928,7 @@ useEffect(() => {
 
 ---
 
+<a id="FB-18-CO-B-037"></a>
 ### FB-18-CO-B-037：Function Calling 是什么？前端在其中扮演什么角色？
 
 **题型**：概念题
@@ -7868,6 +7974,7 @@ Function Calling（也称 Tool Calling）是 LLM 根据用户输入判断需要�
 
 ---
 
+<a id="FB-18-SC-B-037"></a>
 ### FB-18-SC-B-037：生产环境中，前端为什么不建议直接调用大模型 API？
 
 **题型**：场景设计题
@@ -7914,6 +8021,7 @@ Function Calling（也称 Tool Calling）是 LLM 根据用户输入判断需要�
 
 ---
 
+<a id="FB-18-CO-A-049"></a>
 ### FB-18-CO-A-049：如何评估一个 AI 功能的效果？
 
 **题型**：概念题
@@ -7968,6 +8076,7 @@ Function Calling（也称 Tool Calling）是 LLM 根据用户输入判断需要�
 
 ---
 
+<a id="FB-18-SD-A-001"></a>
 ### FB-18-SD-A-001：设计一个 AI 客服系统的前端架构。
 
 **题型**：系统设计题
@@ -8020,6 +8129,7 @@ AI 客服前端需要兼顾对话体验、工具调用、状态管理和可观�
 
 ---
 
+<a id="FB-18-CO-A-050"></a>
 ### FB-18-CO-A-050：AI Native 应用与传统 GUI 应用有什么不同？前端工程师需要哪些新能力？
 
 **题型**：概念题
@@ -8071,6 +8181,7 @@ AI Native 应用以自然语言对话和智能代理为核心交互方式，与�
 
 ---
 
+<a id="FB-18-SD-P-055"></a>
 ### FB-18-SD-P-055：如何设计一个支持多模型切换的 AI 应用层？
 
 **题型**：系统设计题
@@ -8122,6 +8233,7 @@ interface LLMProvider {
 
 ---
 
+<a id="FB-18-CO-P-051"></a>
 ### FB-18-CO-P-051：如何降低 LLM 应用中的幻觉问题？
 
 **题型**：概念题
@@ -8167,6 +8279,7 @@ interface LLMProvider {
 
 ---
 
+<a id="FB-18-PE-P-058"></a>
 ### FB-18-PE-P-058：大模型应用的性能优化有哪些手段？
 
 **题型**：性能优化题
@@ -8211,6 +8324,7 @@ interface LLMProvider {
 
 ---
 
+<a id="FB-18-SE-P-057"></a>
 ### FB-18-SE-P-057：如何保障 AI 应用的内容安全与合规？
 
 **题型**：安全题
@@ -8263,6 +8377,7 @@ AI 应用的内容安全需要从输入、输出、存储、审计全流程保�
 
 ---
 
+<a id="FB-18-SD-P-056"></a>
 ### FB-18-SD-P-056：设计一个支持 Agent 工作流的前端交互框架。
 
 **题型**：系统设计题
@@ -8313,6 +8428,7 @@ Agent 工作流前端需要清晰展示“思考-行动-观察-输出”的循�
 
 ---
 
+<a id="FB-18-CP-P-059"></a>
 ### FB-18-CP-P-059：什么是 MCP？它与 Function Calling 有什么区别？
 
 **难度**：🟡
@@ -8368,6 +8484,7 @@ MCP（Model Context Protocol）是 Anthropic 提出的开放协议，旨在标�
 
 ---
 
+<a id="FB-18-PE-P-059"></a>
 ### FB-18-PE-P-059：如何保证 LLM 返回的结果可以被前端稳定渲染？
 
 **难度**：🟡
@@ -8419,6 +8536,7 @@ MCP（Model Context Protocol）是 Anthropic 提出的开放协议，旨在标�
 
 ---
 
+<a id="FB-18-CO-P-052"></a>
 ### FB-18-CO-P-052：如何评估一个 RAG 系统的效果？
 
 **难度**：🟡
@@ -8473,6 +8591,7 @@ MCP（Model Context Protocol）是 Anthropic 提出的开放协议，旨在标�
 
 ---
 
+<a id="FB-18-CO-P-053"></a>
 ### FB-18-CO-P-053：什么是 Vibe Coding？前端工程师应如何适应？
 
 **难度**：🟢
@@ -8526,6 +8645,7 @@ Vibe Coding 指开发者用自然语言描述需求，由 AI Agent 自动生成�
 
 ---
 
+<a id="FB-18-SD-P-057"></a>
 ### FB-18-SD-P-057：设计一个 LLM 可观测性方案，前端需要关注哪些指标？
 
 **难度**：🟡
@@ -8582,6 +8702,7 @@ Vibe Coding 指开发者用自然语言描述需求，由 AI Agent 自动生成�
 
 ---
 
+<a id="FB-18-CO-P-054"></a>
 ### FB-18-CO-P-054：如何在前端实现多模态输入（如图片、语音）的 AI 应用？
 
 **难度**：🟡
@@ -8635,6 +8756,7 @@ Vibe Coding 指开发者用自然语言描述需求，由 AI Agent 自动生成�
 
 ---
 
+<a id="FB-18-SE-P-058"></a>
 ### FB-18-SE-P-058：如何防止 AI 应用中的 Prompt 注入和数据泄露？
 
 **难度**：🔴
@@ -8703,6 +8825,7 @@ Vibe Coding 指开发者用自然语言描述需求，由 AI Agent 自动生成�
 
 
 
+<a id="FB-18-CO-B-038"></a>
 ### FB-18-CO-B-038：什么是 LLM 的 System Prompt？
 
 **题型**：概念题
@@ -8752,6 +8875,7 @@ System Prompt（系统提示）是发送给 LLM 的一条高层指令，用于�
 
 ---
 
+<a id="FB-18-CO-B-039"></a>
 ### FB-18-CO-B-039：什么是 Few-shot Prompting？
 
 **题型**：概念题
@@ -8814,6 +8938,7 @@ Few-shot Prompting 是指在 Prompt 中提供几个输入-输出示例，让模�
 
 ---
 
+<a id="FB-18-CO-B-040"></a>
 ### FB-18-CO-B-040：什么是 Embedding 和向量检索？
 
 **题型**：概念题
@@ -8878,6 +9003,7 @@ Embedding 是将文本、图片、音频等数据转换为高维向量的技术�
 
 ---
 
+<a id="FB-18-CO-B-041"></a>
 ### FB-18-CO-B-041：什么是 AI Agent 的 ReAct 模式？
 
 **题型**：概念题
@@ -8938,6 +9064,7 @@ Final Answer: 北京今天晴天，气温 25°C。
 
 ---
 
+<a id="FB-18-CO-A-051"></a>
 ### FB-18-CO-A-051：如何选择 Embedding 模型？
 
 **题型**：概念题
@@ -9002,6 +9129,7 @@ Final Answer: 北京今天晴天，气温 25°C。
 
 ---
 
+<a id="FB-18-CO-A-052"></a>
 ### FB-18-CO-A-052：什么是 RAG 中的 Chunking 策略？
 
 **题型**：概念题
@@ -9068,6 +9196,7 @@ Chunking 是将长文档切分成适合 Embedding 和检索的小块。
 
 ---
 
+<a id="FB-18-CO-A-053"></a>
 ### FB-18-CO-A-053：什么是 LLM 的上下文压缩？
 
 **题型**：概念题
@@ -9131,6 +9260,7 @@ Chunking 是将长文档切分成适合 Embedding 和检索的小块。
 
 ---
 
+<a id="FB-18-CO-A-054"></a>
 ### FB-18-CO-A-054：如何评估 RAG 的召回率？
 
 **题型**：概念题
@@ -9200,6 +9330,7 @@ Chunking 是将长文档切分成适合 Embedding 和检索的小块。
 
 ---
 
+<a id="FB-18-CO-P-055"></a>
 ### FB-18-CO-P-055：如何设计 LLM 的 Fallback 策略？
 
 **题型**：综合开放题
@@ -9280,6 +9411,7 @@ async function callWithFallback(primary, fallback) {
 
 ---
 
+<a id="FB-18-CP-P-060"></a>
 ### FB-18-CP-P-060：AI 应用如何做用户反馈闭环？
 
 **题型**：综合开放题
@@ -9353,6 +9485,7 @@ async function callWithFallback(primary, fallback) {
 
 ---
 
+<a id="FB-18-SE-P-059"></a>
 ### FB-18-SE-P-059：AI 应用中的内容审核怎么做？
 
 **题型**：安全题
@@ -9423,6 +9556,7 @@ async function callWithFallback(primary, fallback) {
 
 ---
 
+<a id="FB-18-SD-P-058"></a>
 ### FB-18-SD-P-058：如何设计 AI Agent 的工作流？
 
 **题型**：系统设计题
@@ -9513,6 +9647,7 @@ async function callWithFallback(primary, fallback) {
 
 ---
 
+<a id="FB-18-SD-R-035"></a>
 ### FB-18-SD-R-035：设计一个企业级 AI Agent 平台
 
 **题型**：系统设计题
@@ -9588,6 +9723,7 @@ Agent 设计器 → 工作流引擎 → 模型网关 → 工具市场
 
 ---
 
+<a id="FB-18-CP-R-033"></a>
 ### FB-18-CP-R-033：AI 应用的商业化策略
 
 **题型**：综合开放题
@@ -9660,6 +9796,7 @@ Agent 设计器 → 工作流引擎 → 模型网关 → 工具市场
 
 ---
 
+<a id="FB-18-EN-R-035"></a>
 ### FB-18-EN-R-035：AI 工程化的 CI/CD 最佳实践
 
 **题型**：工程化题

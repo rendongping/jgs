@@ -1,11 +1,9 @@
-# 框架原理题
+# 按题型：框架原理题
 
-> 本文件按题型收录 **框架原理题** 相关前端面试题索引。
-> 共收录 **103** 道题（基础 0 / 进阶 13 / 深入 87 / 架构 3）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
-
-## 基础题（0 道）{#basic}
-
+> **筛选逻辑**：仅收录题型代码为 **FS（框架原理题）** 的题目。
+> 共收录 **103** 道题（基础 0 / 进阶 13 / 深入 87 / 架构 3），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 进阶题（13 道）{#advanced}
 
@@ -103,7 +101,7 @@
 - [FB-19-FS-P-048 NestJS 中 Guard、Interceptor、Pipe、ExceptionFilter 的执行顺序是什么？](../by-domain/19-node-bff.md#FB-19-FS-P-048)
 - [FB-19-FS-P-049 NestJS 依赖注入原理是什么？](../by-domain/19-node-bff.md#FB-19-FS-P-049)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-FS-P-001 Prettier 的 AST 打印流程是什么？如何为文档站点定制代码格式化插件](../by-domain/21-dx.md#FB-21-FS-P-001)
 
@@ -175,20 +173,20 @@
 - [FB-49-FS-P-008 WebAssembly 的 Component Model 是什么？](../by-domain/49-webassembly.md#FB-49-FS-P-008)
 - [FB-49-FS-P-009 WebAssembly 在边缘计算中的应用有哪些？](../by-domain/49-webassembly.md#FB-49-FS-P-009)
 
-### 多媒体（Multimedia）（4 道）
+### 音视频前端（4 道）
 
 - [FB-51-FS-P-017 HLS 直播低延迟优化方案（LL-HLS）的原理是什么？](../by-domain/51-multimedia.md#FB-51-FS-P-017)
 - [FB-51-FS-P-023 Web Audio 中的 AudioWorklet 和 ScriptProcessorNode 有什么区别？](../by-domain/51-multimedia.md#FB-51-FS-P-023)
 - [FB-51-FS-P-024 如何实现图片/视频的懒加载和预加载策略？](../by-domain/51-multimedia.md#FB-51-FS-P-024)
 - [FB-51-FS-P-025 浏览器端如何处理大文件上传？](../by-domain/51-multimedia.md#FB-51-FS-P-025)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-FS-P-001 低代码渲染引擎的核心原理是什么？](../by-domain/52-low-code.md#FB-52-FS-P-001)
 
 ## 架构题（3 道）{#architect}
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-FS-R-001 Design Token 的多平台转换原理是什么？如何设计可扩展的 Token 编译管线](../by-domain/21-dx.md#FB-21-FS-R-001)
 
@@ -199,4 +197,3 @@
 ### 包管理与供应链安全（1 道）
 
 - [FB-23-FS-R-001 前端构建工具链如何处理 node_modules 的 bundle size 优化？](../by-domain/23-package-supply-chain.md#FB-23-FS-R-001)
-

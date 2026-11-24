@@ -16,6 +16,7 @@
 
 ## 基础题（19 道）{#basic}
 
+<a id="FB-03-CO-B-001"></a>
 ### FB-03-CO-B-001：从输入 URL 到页面首次渲染，浏览器经历了哪些主要阶段？
 
 **题型**：概念题
@@ -68,6 +69,7 @@
 
 ---
 
+<a id="FB-03-CO-B-002"></a>
 ### FB-03-CO-B-002：DOM 树和 CSSOM 树分别是什么？浏览器如何构建它们？
 
 **题型**：概念题
@@ -121,6 +123,7 @@
 
 ---
 
+<a id="FB-03-CO-B-003"></a>
 ### FB-03-CO-B-003：什么是重排（Reflow）、重绘（Repaint）和合成（Composite）？
 
 **题型**：概念题
@@ -168,6 +171,7 @@
 
 ---
 
+<a id="FB-03-CO-B-004"></a>
 ### FB-03-CO-B-004：CSS 哪些属性的修改会触发重排、重绘或仅触发合成？
 
 **题型**：概念题
@@ -216,6 +220,7 @@
 
 ---
 
+<a id="FB-03-CO-B-005"></a>
 ### FB-03-CO-B-005：事件传播的三个阶段是什么？它们的执行顺序如何？
 
 **题型**：概念题
@@ -267,6 +272,7 @@ element.addEventListener('click', handler, true); // 捕获阶段
 
 ---
 
+<a id="FB-03-CO-B-006"></a>
 ### FB-03-CO-B-006：什么是事件委托？它适合哪些场景？
 
 **题型**：概念题
@@ -330,6 +336,7 @@ document.getElementById('list').addEventListener('click', function(e) {
 
 ---
 
+<a id="FB-03-CO-B-007"></a>
 ### FB-03-CO-B-007：浏览器事件循环中的宏任务和微任务有什么区别？
 
 **题型**：概念题
@@ -389,6 +396,7 @@ document.getElementById('list').addEventListener('click', function(e) {
 
 ---
 
+<a id="FB-03-CO-B-008"></a>
 ### FB-03-CO-B-008：Cookie、localStorage、sessionStorage 有何区别？
 
 **题型**：概念题
@@ -439,6 +447,7 @@ document.getElementById('list').addEventListener('click', function(e) {
 
 ---
 
+<a id="FB-03-CO-B-009"></a>
 ### FB-03-CO-B-009：什么是同源策略（Same-Origin Policy）？它限制了什么？
 
 **题型**：概念题
@@ -489,6 +498,7 @@ document.getElementById('list').addEventListener('click', function(e) {
 
 ---
 
+<a id="FB-03-CO-B-010"></a>
 ### FB-03-CO-B-010：简述 CORS 的工作原理，什么是简单请求和预检请求？
 
 **题型**：概念题
@@ -543,6 +553,7 @@ CORS（Cross-Origin Resource Sharing，跨域资源共享）通过服务器返�
 
 ---
 
+<a id="FB-03-CO-B-011"></a>
 ### FB-03-CO-B-011：XSS 和 CSRF 是什么？浏览器端分别如何防御？
 
 **题型**：概念题
@@ -598,6 +609,7 @@ CORS（Cross-Origin Resource Sharing，跨域资源共享）通过服务器返�
 
 ---
 
+<a id="FB-03-CO-B-012"></a>
 ### FB-03-CO-B-012：Web Worker 是什么？它适合做什么、不适合做什么？
 
 **题型**：概念题
@@ -655,6 +667,7 @@ worker.onmessage = e => console.log(e.data);
 
 ---
 
+<a id="FB-03-CO-B-013"></a>
 ### FB-03-CO-B-013：requestAnimationFrame 和 setTimeout 做动画有什么区别？
 
 **题型**：概念题
@@ -705,6 +718,7 @@ worker.onmessage = e => console.log(e.data);
 
 ---
 
+<a id="FB-03-CO-B-014"></a>
 ### FB-03-CO-B-014：浏览器主要有哪些进程？各自职责是什么？
 
 **题型**：概念题
@@ -754,6 +768,7 @@ worker.onmessage = e => console.log(e.data);
 > 现代浏览器采用多进程架构，主要进程包括： Browser 进程：浏览器主进程，负责地址栏、书签、标签页管理、网络请求协调、本地存储等。 Renderer 进程：每个标签页或站点通常运行在独立的渲染进程中，负责解析 HTML/CSS、执行 JS、布局、绘制。 GPU 进程：负责处理 GPU 相关的绘制任务，如图层合成、3D 变换、视频解码。
 
 ---
+<a id="FB-03-CO-B-018"></a>
 ### FB-03-CO-B-018：Intersection Observer 的原理与典型使用场景
 
 **题型**：概念题
@@ -794,6 +809,7 @@ Intersection Observer 异步监听目标元素与视口或祖先元素的交叉�
 **口头回答版**：
 > Intersection Observer 异步检测元素进入视口，适合图片懒加载和无限滚动，避免 scroll 监听导致的强制同步布局。
 
+<a id="FB-03-CO-B-019"></a>
 ### FB-03-CO-B-019：DOMContentLoaded 与 load 事件的区别
 
 **题型**：概念题
@@ -826,6 +842,7 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 **口头回答版**：
 > DOMContentLoaded 在 DOM 解析完成后触发，适合初始化交互；load 在所有资源加载完成后触发，适合完整加载后的操作。
 
+<a id="FB-03-CO-B-020"></a>
 ### FB-03-CO-B-020：事件捕获、冒泡和事件委托的区别
 
 **题型**：概念题
@@ -860,6 +877,7 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 **口头回答版**：
 > 事件传播分捕获、目标、冒泡三阶段。事件委托通过父元素代理子元素事件，减少监听器并支持动态元素。
 
+<a id="FB-03-CO-B-021"></a>
 ### FB-03-CO-B-021：同源策略是什么？跨域有哪些解决方案？
 
 **题型**：概念题
@@ -892,6 +910,7 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 **口头回答版**：
 > 同源策略限制协议、域名、端口不一致的资源访问。跨域推荐 CORS 或代理，JSONP 用于兼容但安全性差。
 ---
+<a id="FB-03-CO-B-022"></a>
 ### FB-03-CO-B-022：什么是 Paint Holding 与 First Paint？
 
 **题型**：概念题
@@ -930,6 +949,7 @@ FCP 是更贴近用户体验的指标。
 **口头回答版**：
 > 现代浏览器采用多进程架构，主要进程包括： Browser 进程：浏览器主进程，负责地址栏、书签、标签页管理、网络请求协调、本地存储等。 Renderer 进程：每个标签页或站点通常运行在独立的渲染进程中，负责解析 HTML/CSS、执行 JS、布局、绘制。 GPU 进程：负责处理 GPU 相关的绘制任务，如图层合成、3D 变换、视频解码。
 
+<a id="FB-03-PE-A-001"></a>
 ### FB-03-PE-A-001：如何识别并避免布局抖动（Layout Thrashing）？
 
 **题型**：性能优化题
@@ -992,6 +1012,7 @@ for (let i = 0; i < 100; i++) {
 
 ---
 
+<a id="FB-03-PE-A-002"></a>
 ### FB-03-PE-A-002：什么是关键渲染路径（CRP）？如何优化首屏加载？
 
 **题型**：性能优化题
@@ -1047,6 +1068,7 @@ for (let i = 0; i < 100; i++) {
 
 ---
 
+<a id="FB-03-CO-A-001"></a>
 ### FB-03-CO-A-001：浏览器的合成层（Compositing Layer）是什么？如何触发？
 
 **题型**：概念题
@@ -1101,6 +1123,7 @@ for (let i = 0; i < 100; i++) {
 
 ---
 
+<a id="FB-03-CA-A-001"></a>
 ### FB-03-CA-A-001：分析下面代码的打印顺序，并说明原因。
 
 **题型**：代码分析题
@@ -1173,6 +1196,7 @@ timeout
 
 ---
 
+<a id="FB-03-CO-A-002"></a>
 ### FB-03-CO-A-002：Service Worker 的生命周期是怎样的？如何注册和激活？
 
 **题型**：概念题
@@ -1223,6 +1247,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-SC-A-001"></a>
 ### FB-03-SC-A-001：如何设计一个支持离线访问的 Web 应用缓存策略？
 
 **题型**：场景设计题
@@ -1280,6 +1305,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-CO-A-003"></a>
 ### FB-03-CO-A-003：HTTP 强缓存和协商缓存的判断流程是怎样的？
 
 **题型**：概念题
@@ -1329,6 +1355,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-CO-A-004"></a>
 ### FB-03-CO-A-004：浏览器如何处理跨域图片、脚本和 iframe 的访问限制？
 
 **题型**：概念题
@@ -1375,6 +1402,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-SE-A-001"></a>
 ### FB-03-SE-A-001：SameSite Cookie 的三种取值对跨站请求有什么影响？
 
 **题型**：安全题
@@ -1423,6 +1451,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-PE-A-003"></a>
 ### FB-03-PE-A-003：Performance API 中 LCP、FID、CLS 分别衡量什么？如何优化？
 
 **题型**：性能优化题
@@ -1470,6 +1499,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-CO-A-005"></a>
 ### FB-03-CO-A-005：浏览器资源加载的优先级是如何确定的？
 
 **题型**：概念题
@@ -1520,6 +1550,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-CO-A-006"></a>
 ### FB-03-CO-A-006：渲染进程内部有哪些主要线程？它们如何协作？
 
 **题型**：概念题
@@ -1571,6 +1602,7 @@ Service Worker 的生命周期包括：
 
 ---
 
+<a id="FB-03-CD-A-001"></a>
 ### FB-03-CD-A-001：手写一个防抖（debounce）函数，并说明在浏览器输入场景中的应用。
 
 **题型**：手写代码题
@@ -1648,6 +1680,7 @@ input.addEventListener('input', debounce(e => {
 
 ---
 
+<a id="FB-03-PE-A-004"></a>
 ### FB-03-PE-A-004：如何通过 PerformanceObserver 采集性能指标？
 
 **题型**：手写代码题
@@ -1721,6 +1754,7 @@ observeMetrics();
 > buffered: true 的作用： - 允许 Observer 注册时获取已经发生的、符合条件的性能条目，避免因为注册时机较晚而遗漏首屏数据。 - 注意：buffered 需配合 type 单类型使用，不能与 entryTypes 数组一起使用。
 
 ---
+<a id="FB-03-CO-A-011"></a>
 ### FB-03-CO-A-011：什么是 Back-Forward Cache（bfcache）？
 
 **题型**：概念题
@@ -1753,6 +1787,7 @@ bfcache 是浏览器为前进/后退保留的页面快照，可瞬间恢复页�
 **口头回答版**：
 > bfcache 让浏览器快速恢复前进后退的页面快照。应避免 unload 事件和持久连接，改用 pagehide/pageshow 处理状态恢复。
 
+<a id="FB-03-CO-A-012"></a>
 ### FB-03-CO-A-012：CSS 的 content-visibility 属性有什么作用？
 
 **题型**：概念题
@@ -1788,6 +1823,7 @@ content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包�
 **口头回答版**：
 > content-visibility: auto 让浏览器延迟渲染视口外元素，适合长列表。需要配合 contain-intrinsic-size 预留空间，避免布局偏移。
 
+<a id="FB-03-SC-A-002"></a>
 ### FB-03-SC-A-002：如何在前端实现图片懒加载？
 
 **题型**：场景设计题
@@ -1824,6 +1860,7 @@ content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包�
 **口头回答版**：
 > 现代浏览器优先用 img loading="lazy"，旧浏览器用 Intersection Observer。要预留占位尺寸、处理加载失败和 SEO 回退。
 
+<a id="FB-03-CO-A-013"></a>
 ### FB-03-CO-A-013：requestIdleCallback 与 requestAnimationFrame 的区别
 
 **题型**：概念题
@@ -1856,6 +1893,7 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 **口头回答版**：
 > rAF 用于与刷新同步的动画；requestIdleCallback 用于浏览器空闲时的低优先级任务。不要把耗时任务放进 rAF。
 
+<a id="FB-03-CO-A-014"></a>
 ### FB-03-CO-A-014：浏览器标签页之间有哪些通信方式？
 
 **题型**：概念题
@@ -1891,6 +1929,7 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 **口头回答版**：
 > 标签页通信可用 BroadcastChannel、localStorage storage 事件、SharedWorker 或 Service Worker。选择时需考虑兼容性、数据大小和实时性。
 
+<a id="FB-03-PE-A-007"></a>
 ### FB-03-PE-A-007：什么是渲染阻塞资源？如何减少阻塞？
 
 **题型**：性能优化题
@@ -1927,6 +1966,7 @@ CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才�
 **口头回答版**：
 > CSS 和同步 JS 是常见的渲染阻塞资源。优化方式包括 defer/async、内联关键 CSS、按需加载非关键资源。
 
+<a id="FB-03-PE-A-008"></a>
 ### FB-03-PE-A-008：DNS 预解析和预连接对首屏有什么帮助？
 
 **题型**：性能优化题
@@ -1959,6 +1999,7 @@ CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才�
 **口头回答版**：
 > dns-prefetch 提前解析域名，preconnect 提前建立连接，preload 预加载当前关键资源，prefetch 预取后续资源。合理配置能显著降低首屏关键路径耗时。
 
+<a id="FB-03-CO-A-015"></a>
 ### FB-03-CO-A-015：浏览器存储方案对比：Cookie、localStorage、sessionStorage、IndexedDB
 
 **题型**：概念题
@@ -1992,6 +2033,7 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 **口头回答版**：
 > Cookie 小且自动携带，localStorage 持久大容量，sessionStorage 会话级，IndexedDB 适合结构化大数据。敏感数据应避免 localStorage。
 
+<a id="FB-03-CO-A-016"></a>
 ### FB-03-CO-A-016：什么是关键渲染路径（CRP）？如何优化？
 
 **题型**：概念题
@@ -2028,6 +2070,7 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 **口头回答版**：
 > 关键渲染路径是浏览器生成首帧的步骤。优化重点是减少阻塞资源、内联关键 CSS、异步加载 JS 和预加载关键资源。
 
+<a id="FB-03-CO-A-017"></a>
 ### FB-03-CO-A-017：浏览器资源加载优先级是如何确定的？
 
 **题型**：概念题
@@ -2060,6 +2103,7 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 **口头回答版**：
 > 浏览器根据资源类型、位置、async/defer、preload 等确定加载优先级。关键资源应优先加载，非关键资源延后。
 
+<a id="FB-03-PE-A-009"></a>
 ### FB-03-PE-A-009：如何用 PerformanceObserver 采集性能指标？
 
 **题型**：性能优化题
@@ -2097,6 +2141,7 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 **口头回答版**：
 > PerformanceObserver 异步订阅性能条目，适合采集 LCP、CLS、INP 等 Web Vitals 指标。
 
+<a id="FB-03-CO-A-018"></a>
 ### FB-03-CO-A-018：浏览器的主要进程与线程模型是什么？
 
 **题型**：概念题
@@ -2129,6 +2174,7 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 **口头回答版**：
 > Chrome 采用多进程架构：Browser 管理 UI，Renderer 渲染网页，GPU 合成图形，Network 处理请求。渲染进程内有主线程、合成器线程等。
 ---
+<a id="FB-03-CO-A-019"></a>
 ### FB-03-CO-A-019：Chrome Lighthouse 性能评分机制是怎样的？
 
 **题型**：概念题
@@ -2167,6 +2213,7 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 **口头回答版**：
 > buffered: true 的作用： - 允许 Observer 注册时获取已经发生的、符合条件的性能条目，避免因为注册时机较晚而遗漏首屏数据。 - 注意：buffered 需配合 type 单类型使用，不能与 entryTypes 数组一起使用。
 
+<a id="FB-03-CO-P-001"></a>
 ### FB-03-CO-P-001：详细描述浏览器渲染流水线中的分层（Layer）和光栅化（Raster）阶段。
 
 **题型**：概念题
@@ -2224,6 +2271,7 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 ---
 
+<a id="FB-03-CO-P-002"></a>
 ### FB-03-CO-P-002：合成器线程（Compositor Thread）如何接收并处理输入事件？
 
 **题型**：概念题
@@ -2278,6 +2326,7 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 ---
 
+<a id="FB-03-PE-P-001"></a>
 ### FB-03-PE-P-001：为什么 transform 和 opacity 动画通常比 top/left 动画性能更好？
 
 **题型**：性能优化题
@@ -2328,6 +2377,7 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 ---
 
+<a id="FB-03-CO-P-003"></a>
 ### FB-03-CO-P-003：浏览器如何处理 JavaScript 执行对渲染和输入响应的影响？
 
 **题型**：概念题
@@ -2385,6 +2435,7 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 ---
 
+<a id="FB-03-SE-P-001"></a>
 ### FB-03-SE-P-001：Content Security Policy（CSP）如何限制 XSS 攻击？有哪些常用指令？
 
 **题型**：安全题
@@ -2440,6 +2491,7 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 
 ---
 
+<a id="FB-03-CO-P-004"></a>
 ### FB-03-CO-P-004：浏览器的内存管理机制是怎样的？前端常见的内存泄漏有哪些？
 
 **题型**：概念题
@@ -2497,6 +2549,7 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 
 ---
 
+<a id="FB-03-CO-P-005"></a>
 ### FB-03-CO-P-005：Service Worker 的缓存更新策略与“activate”陷阱如何解决？
 
 **题型**：概念题
@@ -2555,6 +2608,7 @@ Service Worker 更新流程：
 
 ---
 
+<a id="FB-03-CO-P-006"></a>
 ### FB-03-CO-P-006：跨域资源共享中，Credentials 与 CORS 响应头如何配合？
 
 **题型**：概念题
@@ -2608,6 +2662,7 @@ Service Worker 更新流程：
 
 ---
 
+<a id="FB-03-PE-P-002"></a>
 ### FB-03-PE-P-002：长任务（Long Tasks）如何影响性能？如何检测和拆分？
 
 **题型**：性能优化题
@@ -2682,6 +2737,7 @@ function processChunk(items, chunkSize, callback) {
 
 ---
 
+<a id="FB-03-CO-P-007"></a>
 ### FB-03-CO-P-007：浏览器 DNS 解析、TCP 连接和 TLS 握手过程如何优化？
 
 **题型**：概念题
@@ -2736,6 +2792,7 @@ function processChunk(items, chunkSize, callback) {
 
 ---
 
+<a id="FB-03-CO-P-008"></a>
 ### FB-03-CO-P-008：浏览器 DevTools 的 Performance 面板如何分析页面性能瓶颈？
 
 **题型**：概念题
@@ -2797,6 +2854,7 @@ Performance 面板分析步骤：
 
 ---
 
+<a id="FB-03-SC-P-001"></a>
 ### FB-03-SC-P-001：设计一个浏览器端图片懒加载与占位方案。
 
 **题型**：场景设计题
@@ -2866,6 +2924,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 > - 原生：<img loading="lazy" />（现代浏览器支持）。 - 自定义：使用 IntersectionObserver 监听目标元素进入视口。 占位与防止 CLS： - 提前设置图片 width 和 height 属性，或使用 aspect-ratio 预留空间。
 
 ---
+<a id="FB-03-SC-P-003"></a>
 ### FB-03-SC-P-003：如何设计浏览器端的安全架构防御 XSS、CSRF、点击劫持？
 
 **题型**：场景设计题
@@ -2909,6 +2968,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 **口头回答版**：
 > - 原生：`<img loading="lazy" />`（现代浏览器支持）。 - 自定义：使用 IntersectionObserver 监听目标元素进入视口。 占位与防止 CLS： - 提前设置图片 width 和 height 属性，或使用 aspect-ratio 预留空间。
 
+<a id="FB-03-SD-R-001"></a>
 ### FB-03-SD-R-001：设计一个大型 SPA 的首屏性能优化体系。
 
 **题型**：系统设计题
@@ -2974,6 +3034,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-002"></a>
 ### FB-03-SD-R-002：如何设计浏览器端的安全架构以防御 XSS、CSRF、点击劫持和数据窃取？
 
 **题型**：系统设计题
@@ -3044,6 +3105,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-003"></a>
 ### FB-03-SD-R-003：设计一个基于 Service Worker 的前端缓存与离线可用架构。
 
 **题型**：系统设计题
@@ -3107,6 +3169,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-004"></a>
 ### FB-03-SD-R-004：针对高交互 Web 应用，如何设计 60fps 动画与输入响应保障方案？
 
 **题型**：系统设计题
@@ -3169,6 +3232,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-005"></a>
 ### FB-03-SD-R-005：如何设计跨窗口/跨 Tab 的前端状态同步方案？
 
 **题型**：系统设计题
@@ -3225,6 +3289,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-006"></a>
 ### FB-03-SD-R-006：设计一个浏览器端前端监控与可观测性体系。
 
 **题型**：系统设计题
@@ -3292,6 +3357,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-007"></a>
 ### FB-03-SD-R-007：如何设计浏览器端资源加载策略以平衡性能与实时性？
 
 **题型**：系统设计题
@@ -3354,6 +3420,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-008"></a>
 ### FB-03-SD-R-008：针对微前端架构，浏览器端隔离方案如何设计？
 
 **题型**：系统设计题
@@ -3420,6 +3487,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-009"></a>
 ### FB-03-SD-R-009：设计一个浏览器端内存优化与防泄漏方案。
 
 **题型**：系统设计题
@@ -3482,6 +3550,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SD-R-010"></a>
 ### FB-03-SD-R-010：如何设计一个多环境、多角色的前端权限与安全模型？
 
 **题型**：系统设计题
@@ -3547,6 +3616,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 > - 后端为权威：所有敏感操作必须由后端鉴权，前端只做 UI 层控制。 - 最小权限：只下发当前角色所需的最小权限集合。 - RBAC：用户 -> 角色 -> 权限（菜单、按钮、数据范围、API）。 - 前端从登录接口获取角色和权限码列表，避免在前端硬编码角色。
 
 ---
+<a id="FB-03-CO-B-015"></a>
 ### FB-03-CO-B-015：浏览器有哪些主要进程？各自负责什么？
 
 **题型**：概念题
@@ -3588,6 +3658,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-SS-B-001"></a>
 ### FB-03-SS-B-001：从输入 URL 到页面显示，浏览器经历了哪些步骤？
 
 **题型**：软技能题
@@ -3633,6 +3704,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-CO-B-016"></a>
 ### FB-03-CO-B-016：什么是重排（Reflow）和重绘（Repaint）？如何减少？
 
 **题型**：概念题
@@ -3673,6 +3745,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-CO-B-017"></a>
 ### FB-03-CO-B-017：解释事件捕获、冒泡和事件委托。
 
 **题型**：概念题
@@ -3714,6 +3787,7 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 ---
 
+<a id="FB-03-CP-B-001"></a>
 ### FB-03-CP-B-001：cookie、localStorage、sessionStorage、IndexedDB 的区别？
 
 **题型**：综合开放题
@@ -3758,6 +3832,7 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 ---
 
+<a id="FB-03-PE-B-001"></a>
 ### FB-03-PE-B-001：什么是强缓存和协商缓存？分别由哪些 HTTP 头控制？
 
 **题型**：性能优化题
@@ -3797,6 +3872,7 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 ---
 
+<a id="FB-03-CP-B-002"></a>
 ### FB-03-CP-B-002：`<script>` 标签的 `defer` 和 `async` 有什么区别？
 
 **题型**：综合开放题
@@ -3836,6 +3912,7 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 **口头回答版**：
 > - 默认 script：阻塞 HTML 解析，下载并执行完才继续。 - async：异步下载，下载完立即执行，不保证执行顺序，可能阻塞解析。 - defer：异步下载，DOM 解析完成后按脚本出现顺序执行，不阻塞解析。 - ES Module 默认行为类似 defer，可添加 async 改变。
 
+<a id="FB-03-SC-R-001"></a>
 ### FB-03-SC-R-001：如何设计浏览器端的前端监控与可观测性体系？
 
 **题型**：场景设计题
@@ -3886,6 +3963,7 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 ---
 
+<a id="FB-03-PE-A-005"></a>
 ### FB-03-PE-A-005：浏览器渲染主流程是什么？DOM、CSSOM、Render Tree 的关系？
 
 **题型**：性能优化题
@@ -3931,6 +4009,7 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 
 ---
 
+<a id="FB-03-PE-A-006"></a>
 ### FB-03-PE-A-006：什么是 CRP（Critical Rendering Path）？如何优化？
 
 **题型**：性能优化题
@@ -3974,6 +4053,7 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 
 ---
 
+<a id="FB-03-CO-A-007"></a>
 ### FB-03-CO-A-007：什么是布局抖动（Layout Thrashing）？如何避免？
 
 **题型**：概念题
@@ -4017,6 +4097,7 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 
 ---
 
+<a id="FB-03-CO-A-008"></a>
 ### FB-03-CO-A-008：解释合成层（Compositing Layer）和硬件加速。
 
 **题型**：概念题
@@ -4054,6 +4135,7 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 
 ---
 
+<a id="FB-03-CO-A-009"></a>
 ### FB-03-CO-A-009：浏览器的同源策略是什么？跨域有哪些解决方案？
 
 **题型**：概念题
@@ -4096,6 +4178,7 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 
 ---
 
+<a id="FB-03-CO-A-010"></a>
 ### FB-03-CO-A-010：什么是 Web Worker？它的作用和使用限制？
 
 **题型**：概念题
@@ -4142,6 +4225,7 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 
 ---
 
+<a id="FB-03-CP-A-001"></a>
 ### FB-03-CP-A-001：解释 requestAnimationFrame 和 setTimeout/setInterval 做动画的区别。
 
 **题型**：综合开放题
@@ -4183,6 +4267,7 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 
 ---
 
+<a id="FB-03-PE-P-003"></a>
 ### FB-03-PE-P-003：浏览器是如何保证渲染进程安全的？什么是站点隔离（Site Isolation）？
 
 **题型**：性能优化题
@@ -4223,6 +4308,7 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 
 ---
 
+<a id="FB-03-CO-P-009"></a>
 ### FB-03-CO-P-009：详细描述 Chrome 的合成器线程（Compositor Thread）和主线程的关系。
 
 **题型**：概念题
@@ -4260,6 +4346,7 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 
 ---
 
+<a id="FB-03-PE-P-004"></a>
 ### FB-03-PE-P-004：如何分析并优化首屏加载时间（FCP/LCP）？
 
 **题型**：性能优化题
@@ -4304,6 +4391,7 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 
 ---
 
+<a id="FB-03-CO-P-010"></a>
 ### FB-03-CO-P-010：Service Worker 是什么？它能做什么？生命周期是怎样的？
 
 **题型**：概念题
@@ -4344,6 +4432,7 @@ Service Worker 是运行在浏览器后台的独立线程脚本，可拦截网�
 
 ---
 
+<a id="FB-03-SD-P-001"></a>
 ### FB-03-SD-P-001：如何设计一个高性能的虚拟列表（Virtual List）？
 
 **题型**：系统设计题
@@ -4389,6 +4478,7 @@ Service Worker 是运行在浏览器后台的独立线程脚本，可拦截网�
 
 ---
 
+<a id="FB-03-SC-P-002"></a>
 ### FB-03-SC-P-002：浏览器的内存泄漏常见场景有哪些？如何排查？
 
 **题型**：场景设计题
@@ -4433,6 +4523,7 @@ Service Worker 是运行在浏览器后台的独立线程脚本，可拦截网�
 
 ---
 
+<a id="FB-03-CO-P-011"></a>
 ### FB-03-CO-P-011：什么是 Web Vitals？LCP、INP、CLS 分别衡量什么？
 
 **题型**：概念题
@@ -4483,6 +4574,7 @@ new PerformanceObserver((list) => {
 
 ---
 
+<a id="FB-03-CO-P-012"></a>
 ### FB-03-CO-P-012：什么是 Passkeys？相比传统密码有什么优势？
 
 **题型**：概念题
@@ -4530,6 +4622,7 @@ Passkeys 是基于 FIDO2 / WebAuthn 的无密码认证技术，使用设备上�
 
 ---
 
+<a id="FB-03-CO-P-013"></a>
 ### FB-03-CO-P-013：什么是 RenderingNG？它对前端开发者有什么意义？
 
 **题型**：概念题

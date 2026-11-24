@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-24-CO-B-001"></a>
 ### FB-24-CO-B-001：什么是前端可观测性？它与传统“看日志”有什么区别？
 
 **题型**：概念题
@@ -82,6 +83,7 @@
 
 ---
 
+<a id="FB-24-CO-B-002"></a>
 ### FB-24-CO-B-002：Core Web Vitals 包含哪些指标？各自的目标阈值是多少？
 
 **题型**：概念题
@@ -144,6 +146,7 @@ Core Web Vitals 是 Google 提出的一组衡量真实用户体验质量的网�
 
 ---
 
+<a id="FB-24-CO-B-003"></a>
 ### FB-24-CO-B-003：前端错误监控要关注哪些指标和错误类型？
 
 **题型**：概念题
@@ -211,6 +214,7 @@ Core Web Vitals 是 Google 提出的一组衡量真实用户体验质量的网�
 
 ---
 
+<a id="FB-24-CO-B-004"></a>
 ### FB-24-CO-B-004：RUM 监控与 Synthetic 监控有什么区别？
 
 **题型**：概念题
@@ -272,6 +276,7 @@ Core Web Vitals 是 Google 提出的一组衡量真实用户体验质量的网�
 
 ---
 
+<a id="FB-24-CO-B-005"></a>
 ### FB-24-CO-B-005：前端埋点有哪些类型？设计埋点方案时要注意什么？
 
 **题型**：概念题
@@ -337,6 +342,7 @@ Core Web Vitals 是 Google 提出的一组衡量真实用户体验质量的网�
 
 ---
 
+<a id="FB-24-PE-B-006"></a>
 ### FB-24-PE-B-006：页面性能监控通常需要采集哪些指标？
 
 **题型**：性能优化题
@@ -416,6 +422,7 @@ new PerformanceObserver((list) => {
 
 ---
 
+<a id="FB-24-EN-B-007"></a>
 ### FB-24-EN-B-007：CDN 与缓存监控需要关注哪些指标？
 
 **题型**：工程化题
@@ -481,6 +488,7 @@ CDN 与缓存监控核心维度：
 
 ---
 
+<a id="FB-24-SS-B-008"></a>
 ### FB-24-SS-B-008：什么是 on-call 机制？前端团队为什么也需要？
 
 **题型**：软技能题
@@ -546,6 +554,7 @@ on-call（值班待命）机制是指团队成员按轮值方式在非工作时�
 ---
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-24-SC-A-001"></a>
 ### FB-24-SC-A-001：如何在项目中接入 Sentry 并设置性能监控？
 
 **题型**：场景设计题
@@ -650,6 +659,7 @@ on-call（值班待命）机制是指团队成员按轮值方式在非工作时�
 
 ---
 
+<a id="FB-24-SD-A-002"></a>
 ### FB-24-SD-A-002：如何设计一个前端 RUM SDK？
 
 **题型**：系统设计题
@@ -744,6 +754,7 @@ RumSDK.init({
 
 ---
 
+<a id="FB-24-EN-A-003"></a>
 ### FB-24-EN-A-003：如何设计前端日志采集方案？
 
 **题型**：工程化题
@@ -822,6 +833,7 @@ RumSDK.init({
 
 ---
 
+<a id="FB-24-PE-A-004"></a>
 ### FB-24-PE-A-004：如何检测和分析前端长任务与页面卡顿？
 
 **题型**：性能优化题
@@ -896,6 +908,7 @@ RumSDK.init({
 
 ---
 
+<a id="FB-24-SC-A-005"></a>
 ### FB-24-SC-A-005：如何设计前端告警策略，避免告警疲劳？
 
 **题型**：场景设计题
@@ -963,6 +976,7 @@ RumSDK.init({
 
 ---
 
+<a id="FB-24-EN-A-006"></a>
 ### FB-24-EN-A-006：前端灰度发布与回滚的监控要点有哪些？
 
 **题型**：工程化题
@@ -1035,6 +1049,7 @@ RumSDK.init({
 
 ---
 
+<a id="FB-24-SC-A-007"></a>
 ### FB-24-SC-A-007：前端服务降级有哪些常见策略？
 
 **题型**：场景设计题
@@ -1115,6 +1130,7 @@ async function fetchRecommend() {
 
 ---
 
+<a id="FB-24-PE-A-008"></a>
 ### FB-24-PE-A-008：如何监控前端网络质量？
 
 **题型**：性能优化题
@@ -1199,6 +1215,7 @@ const ttfb = nav.responseStart - nav.requestStart;
 ---
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-24-SD-P-001"></a>
 ### FB-24-SD-P-001：如何设计一个前端可观测性平台？
 
 **题型**：系统设计题
@@ -1288,6 +1305,7 @@ const ttfb = nav.responseStart - nav.requestStart;
 
 ---
 
+<a id="FB-24-CO-P-002"></a>
 ### FB-24-CO-P-002：如何制定前端 SLI/SLO？
 
 **题型**：概念题
@@ -1367,6 +1385,7 @@ const ttfb = nav.responseStart - nav.requestStart;
 
 ---
 
+<a id="FB-24-SS-P-003"></a>
 ### FB-24-SS-P-003：线上故障的 Incident Response 流程和 Runbook 应该怎么设计？
 
 **题型**：软技能题
@@ -1446,6 +1465,7 @@ Runbook 内容：
 
 ---
 
+<a id="FB-24-PE-P-004"></a>
 ### FB-24-PE-P-004：如何通过监控优化资源加载与 LCP？
 
 **题型**：性能优化题
@@ -1524,6 +1544,7 @@ Runbook 内容：
 
 ---
 
+<a id="FB-24-EN-P-005"></a>
 ### FB-24-EN-P-005：前端版本管理与缓存失效如何设计？
 
 **题型**：工程化题
@@ -1610,6 +1631,7 @@ if (serverVersion && serverVersion !== window.__APP_VERSION__) {
 
 ---
 
+<a id="FB-24-SE-P-006"></a>
 ### FB-24-SE-P-006：前端限流与客户端防护如何设计？
 
 **题型**：安全题
@@ -1705,6 +1727,7 @@ class TokenBucket {
 
 ---
 
+<a id="FB-24-CP-P-007"></a>
 ### FB-24-CP-P-007：如何通过用户终端分布分析驱动运维决策？
 
 **题型**：综合开放题
@@ -1785,6 +1808,7 @@ class TokenBucket {
 ---
 ## 架构题（7 道）{#architect}
 
+<a id="FB-24-SD-R-001"></a>
 ### FB-24-SD-R-001：如何设计前端 on-call 与告警升级系统？
 
 **题型**：系统设计题
@@ -1872,6 +1896,7 @@ class TokenBucket {
 
 ---
 
+<a id="FB-24-CP-R-002"></a>
 ### FB-24-CP-R-002：如何在前端开展混沌工程？
 
 **题型**：综合开放题
@@ -1951,6 +1976,7 @@ class TokenBucket {
 
 ---
 
+<a id="FB-24-SD-R-003"></a>
 ### FB-24-SD-R-003：如何设计全球化的前端可观测性与成本优化架构？
 
 **题型**：系统设计题
@@ -2034,6 +2060,7 @@ User (APAC) → Edge Collector (Singapore) → Regional Kafka → Regional Stora
 
 ---
 
+<a id="FB-24-SD-R-004"></a>
 ### FB-24-SD-R-004：如何设计多 CDN 监控与自动切换？
 
 **题型**：系统设计题
@@ -2126,6 +2153,7 @@ User (APAC) → Edge Collector (Singapore) → Regional Kafka → Regional Stora
 
 ---
 
+<a id="FB-24-SS-R-005"></a>
 ### FB-24-SS-R-005：如何让前端 SLO 与业务结果挂钩，并推动可靠性文化？
 
 **题型**：软技能题
@@ -2203,6 +2231,7 @@ User (APAC) → Edge Collector (Singapore) → Regional Kafka → Regional Stora
 
 ---
 
+<a id="FB-24-SD-R-006"></a>
 ### FB-24-SD-R-006：如何设计从前端到后端的全链路 Trace？
 
 **题型**：系统设计题
@@ -2298,6 +2327,7 @@ fetch('/api/order', {
 
 ---
 
+<a id="FB-24-CP-R-007"></a>
 ### FB-24-CP-R-007：大规模前端团队如何建立故障治理机制？
 
 **题型**：综合开放题

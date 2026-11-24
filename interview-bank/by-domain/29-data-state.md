@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-29-CO-B-001"></a>
 ### FB-29-CO-B-001：什么是客户端状态和服务端状态？它们有什么区别？
 
 **题型**：概念题
@@ -77,6 +78,7 @@
 
 ---
 
+<a id="FB-29-CO-B-002"></a>
 ### FB-29-CO-B-002：全局状态和局部状态有什么区别？如何选择作用域？
 
 **题型**：概念题
@@ -140,6 +142,7 @@ const useUserStore = create(() => ({ user: null }));
 
 ---
 
+<a id="FB-29-CO-B-003"></a>
 ### FB-29-CO-B-003：Redux 的核心概念有哪些？简述它的数据流
 
 **题型**：概念题
@@ -224,6 +227,7 @@ document.getElementById('add').addEventListener('click', () => {
 
 ---
 
+<a id="FB-29-CO-B-004"></a>
 ### FB-29-CO-B-004：Pinia 和 Vuex 有什么区别？为什么 Vue 3 推荐 Pinia？
 
 **题型**：概念题
@@ -297,6 +301,7 @@ Vue 3 推荐 Pinia 的原因：
 
 ---
 
+<a id="FB-29-CO-B-005"></a>
 ### FB-29-CO-B-005：Zustand 和 Redux 相比有什么优势和劣势？
 
 **题型**：概念题
@@ -370,6 +375,7 @@ const count = useStore((state) => state.count);
 
 ---
 
+<a id="FB-29-CO-B-006"></a>
 ### FB-29-CO-B-006：React Query / TanStack Query 主要解决什么问题？
 
 **题型**：概念题
@@ -448,6 +454,7 @@ function UserProfile({ userId }) {
 
 ---
 
+<a id="FB-29-CO-B-007"></a>
 ### FB-29-CO-B-007：SWR 是什么？它和 React Query 有什么区别？
 
 **题型**：概念题
@@ -525,6 +532,7 @@ function Profile() {
 
 ---
 
+<a id="FB-29-CO-B-008"></a>
 ### FB-29-CO-B-008：表单状态为什么要单独管理？受控与非受控表单如何选择？
 
 **题型**：概念题
@@ -606,6 +614,7 @@ const { register, handleSubmit } = useForm();
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-29-CO-A-009"></a>
 ### FB-29-CO-A-009：SWR 缓存策略是什么？stale-while-revalidate 如何在前端应用？
 
 **题型**：概念题
@@ -696,6 +705,7 @@ const { data } = useQuery({
 
 ---
 
+<a id="FB-29-CO-A-010"></a>
 ### FB-29-CO-A-010：前端缓存失效策略有哪些？如何选择？
 
 **题型**：概念题
@@ -797,6 +807,7 @@ const mutation = useMutation({
 
 ---
 
+<a id="FB-29-CO-A-011"></a>
 ### FB-29-CO-A-011：乐观更新是什么？适用场景和风险有哪些？
 
 **题型**：概念题
@@ -898,6 +909,7 @@ const mutation = useMutation({
 
 ---
 
+<a id="FB-29-CO-A-012"></a>
 ### FB-29-CO-A-012：MobX 和 Redux 的响应式模型有什么区别？
 
 **题型**：概念题
@@ -990,6 +1002,7 @@ counter.increment();
 
 ---
 
+<a id="FB-29-CO-A-013"></a>
 ### FB-29-CO-A-013：Jotai 和 Zustand 的设计理念有什么不同？
 
 **题型**：概念题
@@ -1075,6 +1088,7 @@ function Counter() {
 
 ---
 
+<a id="FB-29-CO-A-014"></a>
 ### FB-29-CO-A-014：React Hook Form 和 Formik 有什么区别？
 
 **题型**：概念题
@@ -1167,6 +1181,7 @@ function App() {
 
 ---
 
+<a id="FB-29-CO-A-015"></a>
 ### FB-29-CO-A-015：数据一致性在前端有哪些常见问题？如何处理？
 
 **题型**：概念题
@@ -1246,6 +1261,7 @@ function App() {
 
 ---
 
+<a id="FB-29-CO-A-016"></a>
 ### FB-29-CO-A-016：状态提升（Lifting State Up）和状态下沉（State Colocation）各有什么适用场景？
 
 **题型**：概念题
@@ -1342,6 +1358,7 @@ function Form() {
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-29-FS-P-017"></a>
 ### FB-29-FS-P-017：Redux 中间件原理是什么？请手写一个 logger 中间件
 
 **题型**：框架原理题 / 手写代码题
@@ -1464,6 +1481,7 @@ const thunkMiddleware = (store) => (next) => (action) => {
 
 ---
 
+<a id="FB-29-FS-P-018"></a>
 ### FB-29-FS-P-018：React Query 的缓存和失效机制底层是怎么工作的？
 
 **题型**：框架原理题
@@ -1554,6 +1572,7 @@ queryClient.invalidateQueries({ queryKey: ['orders'] });
 
 ---
 
+<a id="FB-29-CO-P-019"></a>
 ### FB-29-CO-P-019：状态机在前端状态管理中的应用是什么？XState 的核心概念有哪些？
 
 **题型**：概念题
@@ -1634,6 +1653,7 @@ service.send('TOGGLE');
 
 ---
 
+<a id="FB-29-CO-P-020"></a>
 ### FB-29-CO-P-020：乐观更新和悲观更新如何选择？如何处理失败回滚？
 
 **题型**：概念题
@@ -1726,6 +1746,7 @@ const mutation = useMutation({
 
 ---
 
+<a id="FB-29-CO-P-021"></a>
 ### FB-29-CO-P-021：离线同步和数据冲突解决有哪些策略？
 
 **题型**：概念题
@@ -1806,6 +1827,7 @@ const mutation = useMutation({
 
 ---
 
+<a id="FB-29-CD-P-022"></a>
 ### FB-29-CD-P-022：如何手写一个简化的状态管理库（类似 Zustand）？
 
 **题型**：手写代码题
@@ -1927,6 +1949,7 @@ function Counter() {
 
 ---
 
+<a id="FB-29-CO-P-023"></a>
 ### FB-29-CO-P-023：Event Sourcing 和 CQRS 在前端如何应用？
 
 **题型**：概念题
@@ -2033,6 +2056,7 @@ const currentState = events.reduce(applyEvent, []);
 
 ---
 
+<a id="FB-29-CO-P-024"></a>
 ### FB-29-CO-P-024：Repository 模式和 Data Mapper 模式在前端数据层有什么区别？
 
 **题型**：概念题
@@ -2152,6 +2176,7 @@ class UserRepository {
 
 ## 架构题（55 道）{#architect}
 
+<a id="FB-29-SD-R-025"></a>
 ### FB-29-SD-R-025：如何设计一个前端数据层抽象层，支持多数据源切换和缓存？
 
 **题型**：系统设计题
@@ -2300,6 +2325,7 @@ const userRepo = new UserRepository(
 
 ---
 
+<a id="FB-29-SD-R-026"></a>
 ### FB-29-SD-R-026：如何为大型 SPA 设计状态管理架构？
 
 **题型**：系统设计题
@@ -2420,6 +2446,7 @@ export default userSlice.reducer;
 
 ---
 
+<a id="FB-29-SC-R-027"></a>
 ### FB-29-SC-R-027：设计一个高并发的购物车状态管理方案
 
 **题型**：场景设计题
@@ -2538,6 +2565,7 @@ async function addToCart(skuId: string, quantity: number) {
 
 ---
 
+<a id="FB-29-SC-R-028"></a>
 ### FB-29-SC-R-028：如何设计多端状态同步方案（Web、小程序、App）？
 
 **题型**：场景设计题
@@ -2655,6 +2683,7 @@ async function syncProgress(changes: ReadingProgressChange[]) {
 
 ---
 
+<a id="FB-29-CP-R-029"></a>
 ### FB-29-CP-R-029：如何评估和选择状态管理库？请给出决策矩阵
 
 **题型**：综合开放题
@@ -2746,6 +2775,7 @@ Vue 项目决策矩阵：
 
 ---
 
+<a id="FB-29-SD-R-030"></a>
 ### FB-29-SD-R-030：设计一个支持离线优先的协作编辑状态同步系统
 
 **题型**：系统设计题
@@ -2868,6 +2898,7 @@ const provider = new WebsocketProvider('wss://demo.yjs.dev', 'room', doc);
 **口头回答版**：
 > 离线优先的协作编辑系统我推荐用 CRDT，比如 Yjs 或 Automerge，它们天然支持离线编辑和最终一致。架构上：编辑器下面是 CRDT 文档，再下面是 IndexedDB 本地持久化，然后是同步层用 WebSocket 和其他客户端同步。离线时操作本地排队，联网后交换差异。光标和选区要用相对位置避免漂移，awareness 用来显示协作者。CRDT 比 OT 更适合离线场景，因为不需要中心服务器做转换。
 
+<a id="FB-29-SD-R-031"></a>
 ### FB-29-SD-R-031：如何设计前端 URL 状态管理方案？
 
 **题型**：系统设计题
@@ -2976,6 +3007,7 @@ function ProductList() {
 
 ---
 
+<a id="FB-29-PE-R-032"></a>
 ### FB-29-PE-R-032：全局状态管理下如何进行性能优化？
 
 **题型**：性能优化题
@@ -3083,6 +3115,7 @@ const UserContext = createContext();
 
 **口头回答版**：
 > 全局状态管理常见的性能问题有不必要的重渲染、状态粒度太大、高频和低频状态混在一起、派生状态重复计算。优化方法包括：用 selector 只订阅需要的字段，比如 Zustand 的 useStore(selector)；把大 Store 按业务域拆分；高频状态单独放；派生状态用 computed 或 reselect 缓存。还要尽量少放全局状态，多用 React Profiler 找问题。
+<a id="FB-29-SS-B-001"></a>
 ### FB-29-SS-B-001：前端应用中有哪些类型的状态？分别应该怎么管理？
 
 **题型**：软技能题
@@ -3126,6 +3159,7 @@ const UserContext = createContext();
 
 ---
 
+<a id="FB-29-CO-B-009"></a>
 ### FB-29-CO-B-009：Redux、Zustand、React Query 分别解决什么问题？可以互相替代吗？
 
 **题型**：概念题
@@ -3171,6 +3205,7 @@ Redux、Zustand、React Query 分别解决什么问题？可以互相替代吗�
 
 ---
 
+<a id="FB-29-CP-B-001"></a>
 ### FB-29-CP-B-001：React Query 的 staleTime 和 cacheTime 有什么区别？
 
 **题型**：综合开放题
@@ -3224,6 +3259,7 @@ useQuery({
 
 ---
 
+<a id="FB-29-CO-B-010"></a>
 ### FB-29-CO-B-010：什么是乐观更新？实现时需要注意什么？
 
 **题型**：概念题
@@ -3288,6 +3324,7 @@ const mutation = useMutation({
 
 ---
 
+<a id="FB-29-SD-A-001"></a>
 ### FB-29-SD-A-001：如何设计一个大型列表页的状态管理？
 
 **题型**：系统设计题
@@ -3349,6 +3386,7 @@ const { data, isLoading } = useQuery({
 
 ---
 
+<a id="FB-29-SS-A-001"></a>
 ### FB-29-SS-A-001：服务端状态管理和客户端状态管理有什么区别？
 
 **题型**：软技能题
@@ -3395,6 +3433,7 @@ const { data, isLoading } = useQuery({
 
 ---
 
+<a id="FB-29-CO-A-017"></a>
 ### FB-29-CO-A-017：如何处理数据一致性问题？
 
 **题型**：概念题
@@ -3444,6 +3483,7 @@ const { data, isLoading } = useQuery({
 
 ---
 
+<a id="FB-29-SD-A-002"></a>
 ### FB-29-SD-A-002：如何设计一个支持乐观更新的全局状态方案？
 
 **题型**：系统设计题
@@ -3502,6 +3542,7 @@ interface OptimisticUpdate<T> {
 
 ---
 
+<a id="FB-29-SD-P-001"></a>
 ### FB-29-SD-P-001：设计一个支持离线编辑的协同文档应用的数据层。
 
 **题型**：系统设计题
@@ -3553,6 +3594,7 @@ interface OptimisticUpdate<T> {
 
 ---
 
+<a id="FB-29-SD-P-002"></a>
 ### FB-29-SD-P-002：如何设计一个大型前端应用的状态管理架构？
 
 **题型**：系统设计题
@@ -3617,6 +3659,7 @@ const useUserStore = create<UserState & UserActions>((set) => ({
 
 ---
 
+<a id="FB-29-SC-P-001"></a>
 ### FB-29-SC-P-001：Redux Toolkit、Zustand、Jotai、Recoil 的适用场景分别是什么？
 
 **题型**：场景设计题
@@ -3665,6 +3708,7 @@ Redux Toolkit、Zustand、Jotai、Recoil 的适用场景分别是什么。
 
 ---
 
+<a id="FB-29-CO-P-025"></a>
 ### FB-29-CO-P-025：如何处理跨组件、跨页面的状态共享与持久化？
 
 **题型**：概念题
@@ -3736,6 +3780,7 @@ const useStore = create(persist(
 **口头回答版**：
 > 跨组件、跨页面状态共享与持久化需要统一方案： 1. 全局状态库：Zustand / Redux / Pinia 管理跨页面共享状态。 2. URL 状态：适合可分享、可刷新的页面级状态。 3. 本地存储持久化：    - 使用 localStorage / sessionStorage / IndexedDB。 - 注意序列化、版本迁移、容量限制。
 
+<a id="FB-29-CO-B-011"></a>
 ### FB-29-CO-B-011：前端状态管理要解决什么问题
 
 **题型**：概念题
@@ -3791,6 +3836,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-018"></a>
 ### FB-29-CO-A-018：Redux 与 MobX 的设计哲学差异
 
 **题型**：概念题
@@ -3846,6 +3892,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-026"></a>
 ### FB-29-CO-P-026：集中式状态与局部状态的边界
 
 **题型**：概念题
@@ -3901,6 +3948,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-001"></a>
 ### FB-29-SC-A-001：如何设计前端数据缓存策略
 
 **题型**：场景设计题
@@ -3960,6 +4008,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SD-R-032"></a>
 ### FB-29-SD-R-032：设计一个前端数据同步与状态管理方案
 
 **题型**：系统设计题
@@ -4020,6 +4069,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-019"></a>
 ### FB-29-CO-A-019：什么是 CQRS 与 Event Sourcing
 
 **题型**：概念题
@@ -4075,6 +4125,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-P-002"></a>
 ### FB-29-SC-P-002：如何处理前端表单复杂状态
 
 **题型**：场景设计题
@@ -4134,6 +4185,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-027"></a>
 ### FB-29-CO-P-027：乐观更新与悲观更新的取舍
 
 **题型**：概念题
@@ -4189,6 +4241,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-002"></a>
 ### FB-29-SC-A-002：如何设计跨组件共享的数据源
 
 **题型**：场景设计题
@@ -4248,6 +4301,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-020"></a>
 ### FB-29-CO-A-020：什么是规范化状态（Normalized State）
 
 **题型**：概念题
@@ -4303,6 +4357,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-PE-A-001"></a>
 ### FB-29-PE-A-001：状态管理库的性能优化
 
 **题型**：性能优化题
@@ -4362,6 +4417,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-P-003"></a>
 ### FB-29-SC-P-003：如何设计前端权限状态与路由联动
 
 **题型**：场景设计题
@@ -4421,6 +4477,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-028"></a>
 ### FB-29-CO-P-028：前端状态管理中的派生状态
 
 **题型**：概念题
@@ -4476,6 +4533,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SD-R-033"></a>
 ### FB-29-SD-R-033：设计一个支持 Undo/Redo 的前端状态系统
 
 **题型**：系统设计题
@@ -4535,6 +4593,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-003"></a>
 ### FB-29-SC-A-003：如何处理前端分页与无限滚动状态
 
 **题型**：场景设计题
@@ -4594,6 +4653,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-B-012"></a>
 ### FB-29-CO-B-012：useState 与 useReducer 如何选择
 
 **题型**：概念题
@@ -4649,6 +4709,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-P-004"></a>
 ### FB-29-SC-P-004：前端如何处理多标签页状态同步
 
 **题型**：场景设计题
@@ -4708,6 +4769,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-029"></a>
 ### FB-29-CO-P-029：什么是时间旅行调试
 
 **题型**：概念题
@@ -4763,6 +4825,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-R-029"></a>
 ### FB-29-SC-R-029：设计一个前端实时协作的状态系统
 
 **题型**：场景设计题
@@ -4823,6 +4886,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-021"></a>
 ### FB-29-CO-A-021：Zustand 与 Redux Toolkit 的取舍
 
 **题型**：概念题
@@ -4878,6 +4942,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-PE-A-002"></a>
 ### FB-29-PE-A-002：前端大数据表格的状态与渲染优化
 
 **题型**：性能优化题
@@ -4938,6 +5003,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-030"></a>
 ### FB-29-CO-P-030：前端状态管理中的副作用处理
 
 **题型**：概念题
@@ -4993,6 +5059,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-004"></a>
 ### FB-29-SC-A-004：如何设计前端搜索筛选状态
 
 **题型**：场景设计题
@@ -5052,6 +5119,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-022"></a>
 ### FB-29-CO-A-022：什么是不可变数据，为什么重要
 
 **题型**：概念题
@@ -5107,6 +5175,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SD-P-003"></a>
 ### FB-29-SD-P-003：设计一个前端配置化表单状态引擎
 
 **题型**：系统设计题
@@ -5167,6 +5236,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-005"></a>
 ### FB-29-SC-A-005：前端购物车状态如何设计
 
 **题型**：场景设计题
@@ -5226,6 +5296,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-P-031"></a>
 ### FB-29-CO-P-031：状态管理中的selector模式
 
 **题型**：概念题
@@ -5281,6 +5352,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-FS-A-001"></a>
 ### FB-29-FS-A-001：状态更新后 UI 未更新如何排查
 
 **题型**：故障排查题
@@ -5341,6 +5413,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-B-013"></a>
 ### FB-29-CO-B-013：什么是单向数据流
 
 **题型**：概念题
@@ -5396,6 +5469,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-P-005"></a>
 ### FB-29-SC-P-005：前端如何处理服务端推送状态
 
 **题型**：场景设计题
@@ -5455,6 +5529,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SD-R-034"></a>
 ### FB-29-SD-R-034：设计一个跨页面共享的状态层
 
 **题型**：系统设计题
@@ -5515,6 +5590,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-A-023"></a>
 ### FB-29-CO-A-023：状态管理中的副作用隔离
 
 **题型**：概念题
@@ -5570,6 +5646,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-SC-A-006"></a>
 ### FB-29-SC-A-006：如何设计前端搜索状态与历史记录
 
 **题型**：场景设计题
@@ -5629,6 +5706,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-CO-B-014"></a>
 ### FB-29-CO-B-014：什么是状态提升（Lifting State Up）
 
 **题型**：概念题
@@ -5684,6 +5762,7 @@ const useStore = create(persist(
 
 ---
 
+<a id="FB-29-PE-A-003"></a>
 ### FB-29-PE-A-003：状态更新批处理与性能
 
 **题型**：性能优化题

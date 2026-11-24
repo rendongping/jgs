@@ -16,6 +16,7 @@
 
 ## 基础题（18 道）{#basic}
 
+<a id="FB-10-CO-B-001"></a>
 ### FB-10-CO-B-001：常见前端构建工具 Webpack、Vite、Rollup 有什么区别？
 
 **题型**：概念题
@@ -74,6 +75,7 @@
 
 ---
 
+<a id="FB-10-CO-B-002"></a>
 ### FB-10-CO-B-002：什么是 Loader 和 Plugin？它们有什么区别？
 
 **题型**：概念题
@@ -134,6 +136,7 @@
 
 ---
 
+<a id="FB-10-CO-B-003"></a>
 ### FB-10-CO-B-003：什么是 Tree Shaking？什么条件下能生效？
 
 **题型**：概念题
@@ -200,6 +203,7 @@ Tree Shaking（摇树优化）是一种 Dead Code Elimination（DCE，死代码�
 
 ---
 
+<a id="FB-10-CO-B-004"></a>
 ### FB-10-CO-B-004：什么是 HMR？在开发环境中有什么好处？
 
 **题型**：概念题
@@ -255,6 +259,7 @@ HMR 需要构建工具和运行时配合：Webpack 通过 `module.hot.accept` �
 
 ---
 
+<a id="FB-10-CO-B-005"></a>
 ### FB-10-CO-B-005：什么是 Source Map？生产环境应该如何配置？
 
 **题型**：概念题
@@ -309,6 +314,7 @@ Source Map 是一种映射文件，记录了构建产物（压缩、转译后的
 
 ---
 
+<a id="FB-10-CO-B-006"></a>
 ### FB-10-CO-B-006：Babel 的作用是什么？preset 和 plugin 有什么区别？
 
 **题型**：概念题
@@ -373,6 +379,7 @@ preset 与 plugin 区别：
 
 ---
 
+<a id="FB-10-CO-B-007"></a>
 ### FB-10-CO-B-007：什么是 Polyfill？前端项目中常见的 Polyfill 方案有哪些？
 
 **题型**：概念题
@@ -431,6 +438,7 @@ Polyfill 是一段代码，用于在旧浏览器或旧运行环境中补齐新 A
 
 ---
 
+<a id="FB-10-CO-B-008"></a>
 ### FB-10-CO-B-008：前端构建中如何使用环境变量？
 
 **题型**：概念题
@@ -495,6 +503,7 @@ Polyfill 是一段代码，用于在旧浏览器或旧运行环境中补齐新 A
 
 ---
 
+<a id="FB-10-CO-B-009"></a>
 ### FB-10-CO-B-009：什么是代码分割（Code Splitting）？有什么好处？
 
 **题型**：概念题
@@ -558,6 +567,7 @@ Code Splitting（代码分割）是将打包产物拆分成多个小块（chunk�
 
 ---
 
+<a id="FB-10-CO-B-010"></a>
 ### FB-10-CO-B-010：构建工具中静态资源（图片、字体、CSS）通常如何处理？
 
 **题型**：概念题
@@ -629,6 +639,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-CO-B-011"></a>
 ### FB-10-CO-B-011：Webpack 的 resolve 配置中 alias、extensions、modules 有什么作用？
 
 **题型**：概念题
@@ -696,6 +707,7 @@ module.exports = {
 > Webpack 的 resolve 配置主要是管模块怎么找。alias 用来配路径别名，比如 `@` 指向 `src`；extensions 是导入时自动补全扩展名，默认有 `.js` 等；modules 是告诉 Webpack 去哪找 `node_modules`。配好了能减少相对路径、提升解析效率。
 ---
 
+<a id="FB-10-CO-B-012"></a>
 ### FB-10-CO-B-012：Vite 中 .env 环境文件的加载顺序和规则是什么？
 
 **题型**：概念题
@@ -756,6 +768,7 @@ console.log(import.meta.env.VITE_API_URL);
 > Vite 会按 `.env`、`.env.local`、`.env.[mode]`、`.env.[mode].local` 的顺序加载，后面的覆盖前面的。客户端只能读到以 `VITE_` 开头的变量，通过 `import.meta.env` 访问。mode 决定加载哪个环境文件，比如 development 或 production。
 ---
 
+<a id="FB-10-CO-B-013"></a>
 ### FB-10-CO-B-013：什么是 Browserslist？它在构建工具中起什么作用？
 
 **题型**：概念题
@@ -821,6 +834,7 @@ Browserslist 是一个用于声明目标浏览器/Node 版本的配置工具，�
 > Browserslist 就是用来声明项目要兼容哪些浏览器和版本的。Babel、Autoprefixer、core-js 都会读它来决定转译哪些语法、加哪些前缀、注入哪些 polyfill。通常写在 `package.json` 或 `.browserslistrc` 里，比如 `last 2 versions`、`> 1%`。
 ---
 
+<a id="FB-10-CO-B-014"></a>
 ### FB-10-CO-B-014：构建产物中的 hash、chunkhash、contenthash 有什么区别？
 
 **题型**：概念题
@@ -878,6 +892,7 @@ output: {
 > Webpack 里 hash 有三种。`hash` 是整个构建共用的，任何文件改动所有文件名都变；`chunkhash` 是按 chunk 内容算的，一个 chunk 变只影响自己；`contenthash` 是按单个文件内容算的，最细粒度，CSS 和 JS 分离时常用它做长期缓存。
 ---
 
+<a id="FB-10-CD-B-001"></a>
 ### FB-10-CD-B-001：手写一个 Babel Plugin，将 console.log 替换为 console.info
 
 **题型**：手写代码题
@@ -953,6 +968,7 @@ module.exports = {
 > 手写 Babel 插件，核心是在 visitor 里访问 `CallExpression`。如果看到 callee 是 `console.log`，就把它改成 `console.info`。用 `@babel/types` 判断和生成节点更安全。
 ---
 
+<a id="FB-10-CA-B-001"></a>
 ### FB-10-CA-B-001：分析下面 Webpack 配置中 noParse 和 alias 的作用
 
 **题型**：代码分析题
@@ -1020,6 +1036,7 @@ module.exports = {
 > `noParse` 是告诉 Webpack 哪些模块不需要解析内部依赖，比如 jQuery 没有 import，可以直接打包，省解析时间。`alias` 是路径别名，简化导入路径。它们都不会改变代码逻辑，只是构建期的配置。
 ---
 
+<a id="FB-10-EN-B-001"></a>
 ### FB-10-EN-B-001：前端项目如何根据环境选择不同的构建配置？
 
 **题型**：工程化题
@@ -1095,6 +1112,7 @@ module.exports = {
 > 常见做法有几种：写多套 webpack 配置然后用 webpack-merge 合并公共部分；在单一配置里根据 process.env.NODE_ENV 判断；Vite 可以用 defineConfig 和 mode 区分；还可以通过 .env 文件或 CI 注入变量。
 ---
 
+<a id="FB-10-PE-B-001"></a>
 ### FB-10-PE-B-001：构建产物体积过大时有哪些基础排查方法？
 
 **题型**：性能优化题
@@ -1159,6 +1177,7 @@ module.exports = {
 
 ## 进阶题（19 道）{#advanced}
 
+<a id="FB-10-CO-A-001"></a>
 ### FB-10-CO-A-001：请描述 Webpack 的完整构建流程。
 
 **题型**：概念题
@@ -1229,6 +1248,7 @@ Webpack 构建流程大致分为以下阶段：
 
 ---
 
+<a id="FB-10-CO-A-002"></a>
 ### FB-10-CO-A-002：Vite 为什么快？开发环境和生产环境构建有什么区别？
 
 **题型**：概念题
@@ -1295,6 +1315,7 @@ Vite 快的原因：
 
 ---
 
+<a id="FB-10-CO-A-003"></a>
 ### FB-10-CO-A-003：Rollup 适合什么场景？与 Webpack 如何选型？
 
 **题型**：概念题
@@ -1365,6 +1386,7 @@ Webpack vs Rollup：
 
 ---
 
+<a id="FB-10-CD-A-001"></a>
 ### FB-10-CD-A-001：手写一个最简单的 Webpack Loader，将文件内容转为大写。
 
 **题型**：手写代码题
@@ -1445,6 +1467,7 @@ module.exports = function(source) {
 
 ---
 
+<a id="FB-10-CA-A-001"></a>
 ### FB-10-CA-A-001：分析下面 Webpack 配置的作用与产物结构。
 
 **题型**：代码分析题
@@ -1539,6 +1562,7 @@ dist/
 
 ---
 
+<a id="FB-10-CO-A-005"></a>
 ### FB-10-CO-A-005：Bundle Splitting 和 Code Splitting 有什么区别？
 
 **题型**：概念题
@@ -1591,6 +1615,7 @@ dist/
 
 ---
 
+<a id="FB-10-PE-A-001"></a>
 ### FB-10-PE-A-001：如何优化 Webpack 构建速度？请列举至少 5 种方法。
 
 **题型**：性能优化题
@@ -1662,6 +1687,7 @@ dist/
 
 ---
 
+<a id="FB-10-PE-A-002"></a>
 ### FB-10-PE-A-002：如何分析并优化前端打包体积？
 
 **题型**：性能优化题
@@ -1734,6 +1760,7 @@ dist/
 
 ---
 
+<a id="FB-10-CO-A-006"></a>
 ### FB-10-CO-A-006：esbuild、SWC、Rspack 是什么？为什么比传统工具快？
 
 **题型**：概念题
@@ -1800,6 +1827,7 @@ dist/
 
 ---
 
+<a id="FB-10-EN-A-001"></a>
 ### FB-10-EN-A-001：如何设计前端构建的缓存策略？
 
 **题型**：工程化题
@@ -1871,6 +1899,7 @@ dist/
 
 ---
 
+<a id="FB-10-CO-A-007"></a>
 ### FB-10-CO-A-007：Webpack optimization 中 usedExports、sideEffects、minimize 如何配合 Tree Shaking？
 
 **题型**：概念题
@@ -1938,6 +1967,7 @@ optimization: {
 > `usedExports` 负责标记哪些导出被用了；`sideEffects` 告诉 Webpack 模块有没有副作用，可以放心删；`minimize` 用 Terser 最终去掉死代码。三者配合：先标记、再判断安全、最后删除。
 ---
 
+<a id="FB-10-CO-A-008"></a>
 ### FB-10-CO-A-008：Vite 的插件机制与 Rollup 插件有什么关系？
 
 **题型**：概念题
@@ -2015,6 +2045,7 @@ export default function myVitePlugin() {
 > Vite 插件接口基本兼容 Rollup，所以大部分 Rollup 插件可以直接在 Vite 里用。Vite 自己又加了开发服务器相关的钩子，比如 `configureServer`、`handleHotUpdate`，还有 `enforce` 控制插件顺序、`apply` 限定只在 build 或 serve 生效。
 ---
 
+<a id="FB-10-CO-A-009"></a>
 ### FB-10-CO-A-009：什么是 CSS Modules？构建工具如何处理它？
 
 **题型**：概念题
@@ -2087,6 +2118,7 @@ import styles from './Button.module.css';
 > CSS Modules 就是把 CSS 的类名局部化，构建时会把 `.title` 改成带 hash 的唯一名，避免全局冲突。Webpack 通过 css-loader 的 modules 配置支持，Vite 原生支持 `.module.css`。导入后得到一个对象，key 是原名，value 是 hash 后的类名。
 ---
 
+<a id="FB-10-CO-A-010"></a>
 ### FB-10-CO-A-010：如何理解 Webpack 中的 runtimeChunk 和 moduleGraph？
 
 **题型**：概念题
@@ -2146,6 +2178,7 @@ import styles from './Button.module.css';
 > `runtimeChunk` 是把 Webpack 的运行时代码单独提取出来，因为 runtime 里记录了模块 ID 映射，容易随构建变化，单独提取可以让业务 chunk 更稳定地缓存。`moduleGraph` 是 Webpack 内部维护的模块关系图，在 seal 阶段用来生成 chunk 和代码。
 ---
 
+<a id="FB-10-CD-A-002"></a>
 ### FB-10-CD-A-002：手写一个 Vite 插件，在构建结束时输出所有产物文件大小
 
 **题型**：手写代码题
@@ -2225,6 +2258,7 @@ export default function buildSizePlugin() {
 > 写一个 Vite 插件，在 build 阶段用 `closeBundle` 钩子读取 dist 目录，stat 每个文件大小，然后打印成表格。注意用异步读取避免阻塞，`apply` 设为 `build`。
 ---
 
+<a id="FB-10-CA-A-002"></a>
 ### FB-10-CA-A-002：分析以下 splitChunks 配置可能产生的问题及优化方向
 
 **题型**：代码分析题
@@ -2308,6 +2342,7 @@ optimization: {
 > 这个配置把所有 node_modules 打成一个 vendors，会导致首屏加载巨大；maxSize 设得太小又会拆分出太多小文件，增加请求开销。优化时可以把核心框架单独成组，业务代码按路由动态导入，调整 minSize 和 maxAsyncRequests。
 ---
 
+<a id="FB-10-PE-A-003"></a>
 ### FB-10-PE-A-003：如何针对大型依赖做按需加载和构建优化？
 
 **题型**：性能优化题
@@ -2374,6 +2409,7 @@ optimization: {
 > 对于 Ant Design 这类库，可以用 babel-plugin-import 或 unplugin 按需引入组件和样式，而不是全量导入。Monaco 这种大型编辑器可以用动态导入并按语言分包，worker 也可以走 CDN。构建层面再配好 manualChunks 和 splitChunks。
 ---
 
+<a id="FB-10-EN-A-002"></a>
 ### FB-10-EN-A-002：Monorepo 中如何设计构建任务依赖和缓存？
 
 **题型**：工程化题
@@ -2440,6 +2476,7 @@ optimization: {
 > Monorepo 里要用任务调度工具，比如 Turborepo 或 Nx。核心是先按包的依赖拓扑执行 build，子包先构建，父包后构建。缓存要基于源码 hash、lockfile 和环境变量，远程缓存能让团队共享。只构建受影响的包可以大幅提升效率。
 ---
 
+<a id="FB-10-PE-A-004"></a>
 ### FB-10-PE-A-004：如何分析 Webpack 构建耗时分布并定位瓶颈？
 
 **题型**：性能优化题
@@ -2505,6 +2542,7 @@ optimization: {
 
 ## 深入题（19 道）{#proficient}
 
+<a id="FB-10-CO-P-001"></a>
 ### FB-10-CO-P-001：Webpack Module Federation 的原理是什么？解决了什么问题？
 
 **题型**：概念题
@@ -2599,6 +2637,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-CO-P-002"></a>
 ### FB-10-CO-P-002：Tree Shaking 的底层原理是什么？为什么有时会失效？
 
 **题型**：概念题
@@ -2674,6 +2713,7 @@ Tree Shaking 的底层原理：
 
 ---
 
+<a id="FB-10-CO-P-003"></a>
 ### FB-10-CO-P-003：HMR 的底层实现原理是什么？
 
 **题型**：概念题
@@ -2747,6 +2787,7 @@ if (module.hot) {
 
 ---
 
+<a id="FB-10-CO-P-004"></a>
 ### FB-10-CO-P-004：Source Map 的各种类型有什么区别？如何选择？
 
 **题型**：概念题
@@ -2816,6 +2857,7 @@ Source Map 类型由几个维度组合：
 
 ---
 
+<a id="FB-10-CO-P-005"></a>
 ### FB-10-CO-P-005：Webpack Plugin 的生命周期和 Tapable 机制是怎样的？
 
 **题型**：概念题
@@ -2895,6 +2937,7 @@ Plugin 通过在指定 Hook 上 tap 来介入构建过程，可以读取和修�
 
 ---
 
+<a id="FB-10-CD-P-001"></a>
 ### FB-10-CD-P-001：手写一个 Webpack Plugin，在构建完成后输出所有 chunk 文件名。
 
 **题型**：手写代码题
@@ -2986,6 +3029,7 @@ compiler.hooks.done.tap('ChunkInfoPlugin', (stats) => {
 
 ---
 
+<a id="FB-10-CO-P-006"></a>
 ### FB-10-CO-P-006：Vite 的依赖预构建（Pre-bundle）原理和作用是什么？
 
 **题型**：概念题
@@ -3050,6 +3094,7 @@ Vite 开发环境基于原生 ESM，但 npm 包大多以 CommonJS 发布，直�
 
 ---
 
+<a id="FB-10-CO-P-007"></a>
 ### FB-10-CO-P-007：Babel 的编译流程是怎样的？AST 转换在这个过程中起什么作用？
 
 **题型**：概念题
@@ -3124,6 +3169,7 @@ const output = generate(ast, {}, code);
 
 ---
 
+<a id="FB-10-SC-P-001"></a>
 ### FB-10-SC-P-001：在微前端项目中，构建工具应该如何配合设计？
 
 **题型**：场景设计题
@@ -3198,6 +3244,7 @@ const output = generate(ast, {}, code);
 
 ---
 
+<a id="FB-10-PE-P-001"></a>
 ### FB-10-PE-P-001：大型前端项目构建性能优化实战方案。
 
 **题型**：性能优化题
@@ -3286,6 +3333,7 @@ const output = generate(ast, {}, code);
 
 ---
 
+<a id="FB-10-CO-P-008"></a>
 ### FB-10-CO-P-008：Webpack 5 的 Persistent Caching 原理是什么？如何配置？
 
 **题型**：概念题
@@ -3353,6 +3401,7 @@ cache: {
 > Webpack 5 持久化缓存会把模块和 chunk 的编译结果序列化到磁盘，下次构建时直接复用。配置时要指定 cacheDirectory、buildDependencies 包含配置文件，这样配置变了缓存才会失效。CI 里要把缓存目录也保存起来。
 ---
 
+<a id="FB-10-CO-P-009"></a>
 ### FB-10-CO-P-009：Vite 为什么要用 esbuild 对依赖进行预构建？
 
 **题型**：概念题
@@ -3411,6 +3460,7 @@ Vite 会在首次启动时扫描源码中的 `import` 语句，确定需要预�
 > 直接用 node_modules 的问题是，很多包是 CJS 或 UMD，浏览器 ESM 不支持；而且一个包可能拆成很多小文件，请求会爆炸。Vite 用 esbuild 把这些依赖提前打包成 ESM，并尽量合并成单个文件，减少请求。esbuild 是 Go 写的，所以很快。
 ---
 
+<a id="FB-10-CO-P-010"></a>
 ### FB-10-CO-P-010：Rollup 和 Webpack 的 Tree Shaking 实现有什么差异？
 
 **题型**：概念题
@@ -3470,6 +3520,7 @@ Rollup 和 Webpack 都能做 Tree Shaking，但实现方式和效果有何差异
 > Rollup 原生基于 ESM，Tree Shaking 是在模块级别直接分析哪些语句被用到，产物也更干净。Webpack 要经过 usedExports 标记和 Terser 压缩来消除死代码，还要兼容 CJS，所以有时会保守一些。Rollup 对库打包通常更彻底。
 ---
 
+<a id="FB-10-CO-P-011"></a>
 ### FB-10-CO-P-011：Babel Plugin 中的 visitor 模式如何遍历和修改 AST？
 
 **题型**：概念题
@@ -3538,6 +3589,7 @@ visitor 模式让插件可以只关心特定节点类型，而无需自己实现
 > Babel 遍历 AST 时用 visitor 模式，插件里写一个 visitor 对象，key 是节点类型，值是进入或离开该节点时执行的函数。通过 path 可以替换、删除或插入节点。默认是深度优先前序遍历。
 ---
 
+<a id="FB-10-CO-P-012"></a>
 ### FB-10-CO-P-012：Webpack 中的 Dependency Graph 和 Module Graph 有什么区别？
 
 **题型**：概念题
@@ -3593,6 +3645,7 @@ visitor 模式让插件可以只关心特定节点类型，而无需自己实现
 > Dependency Graph 是编译早期根据 import 建立起来的原始依赖关系；Module Graph 是 Webpack 规范化后的模块连接图，包含导出导入信息和依赖原因。后面的 chunk 图、代码生成、Tree Shaking 都基于 Module Graph。
 ---
 
+<a id="FB-10-CD-P-002"></a>
 ### FB-10-CD-P-002：手写一个 Rollup 插件，将多个 JSON 文件合并为虚拟模块导出
 
 **题型**：手写代码题
@@ -3681,6 +3734,7 @@ export default mergeLocalesPlugin;
 > Rollup 插件可以通过 `resolveId` 拦截 `virtual:locales`，然后在 `load` 里读取 `src/locales` 下所有 JSON 合并成一个对象，最后返回 `export default {...}` 的代码。需要把 id 标记为虚拟模块，避免真正去文件系统找这个路径。
 ---
 
+<a id="FB-10-SC-P-002"></a>
 ### FB-10-SC-P-002：构建工具如何配合微前端实现独立部署与共享依赖？
 
 **题型**：场景设计题
@@ -3743,6 +3797,7 @@ export default mergeLocalesPlugin;
 > 微前端里每个应用应该独立构建、独立部署，产物可以用 UMD 或 SystemJS。共享依赖可以用 Module Federation 的 shared 配置，设置 singleton 和 requiredVersion，让主应用在运行时只加载一份。构建时要配置好 publicPath，确保子应用资源路径正确。
 ---
 
+<a id="FB-10-SC-P-003"></a>
 ### FB-10-SC-P-003：如何在构建阶段实现国际化资源的分包和按需加载？
 
 **题型**：场景设计题
@@ -3809,6 +3864,7 @@ export default mergeLocalesPlugin;
 > 国际化资源可以按语言拆成独立 chunk，通过动态 import 加载。默认语言可以内联或预加载，其他语言在切换时按需加载。构建时可以用 Rollup/Vite 的代码分割，也可以用插件提取翻译 key 生成 JSON，避免把全部语言打进主包。
 ---
 
+<a id="FB-10-PE-P-002"></a>
 ### FB-10-PE-P-002：如何设计一个大型前端项目的增量构建方案？
 
 **题型**：性能优化题
@@ -3877,6 +3933,7 @@ export default mergeLocalesPlugin;
 
 ## 架构题（64 道）{#architect}
 
+<a id="FB-10-SD-R-001"></a>
 ### FB-10-SD-R-001：设计一个企业级前端构建体系。
 
 **题型**：系统设计题
@@ -3964,6 +4021,7 @@ export default mergeLocalesPlugin;
 
 ---
 
+<a id="FB-10-CO-R-001"></a>
 ### FB-10-CO-R-001：Monorepo 场景下的构建方案如何选型？
 
 **题型**：概念题
@@ -4030,6 +4088,7 @@ Monorepo 构建挑战：
 
 ---
 
+<a id="FB-10-CO-R-002"></a>
 ### FB-10-CO-R-002：模块联邦的架构设计、共享依赖与版本冲突如何解决？
 
 **题型**：概念题
@@ -4121,6 +4180,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-SC-R-001"></a>
 ### FB-10-SC-R-001：设计一个支持多环境、多团队的前端构建平台。
 
 **题型**：场景设计题
@@ -4203,6 +4263,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-CO-R-003"></a>
 ### FB-10-CO-R-003：Rspack、Parcel、Turbopack 等下一代构建工具的架构有何异同？
 
 **题型**：概念题
@@ -4279,6 +4340,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-SD-R-002"></a>
 ### FB-10-SD-R-002：设计一个前端产物发布与回滚系统。
 
 **题型**：系统设计题
@@ -4360,6 +4422,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-CO-R-004"></a>
 ### FB-10-CO-R-004：前端构建产物安全与供应链安全如何保障？
 
 **题型**：概念题
@@ -4442,6 +4505,7 @@ new ModuleFederationPlugin({
 
 ---
 
+<a id="FB-10-EN-R-001"></a>
 ### FB-10-EN-R-001：CI/CD 中的构建优化与并行化策略。
 
 **题型**：工程化题
@@ -4529,6 +4593,7 @@ build:
 
 ---
 
+<a id="FB-10-CP-R-001"></a>
 ### FB-10-CP-R-001：如何评估和迁移前端构建工具？
 
 **题型**：综合开放题
@@ -4606,6 +4671,7 @@ build:
 
 ---
 
+<a id="FB-10-SD-R-003"></a>
 ### FB-10-SD-R-003：设计一个前端组件库/Monorepo 的构建与发布流程。
 
 **题型**：系统设计题
@@ -4707,6 +4773,7 @@ playground/      # 调试场
 
 ---
 
+<a id="FB-10-SD-R-004"></a>
 ### FB-10-SD-R-004：设计一个企业级前端构建产物质量门禁体系
 
 **题型**：系统设计题
@@ -4770,6 +4837,7 @@ playground/      # 调试场
 > 质量门禁要在构建和产物两个阶段做检查。构建时跑 lint、类型检查、单测；产物侧检查体积预算、重复依赖、安全漏洞、sourcemap 完整性。超阈值就阻断流水线，并把报告推送到群里或看板。
 ---
 
+<a id="FB-10-SD-R-005"></a>
 ### FB-10-SD-R-005：设计一个支持多构建工具统一配置的前端工程平台
 
 **题型**：系统设计题
@@ -4838,6 +4906,7 @@ playground/      # 调试场
 > 统一配置平台要先把常用构建能力抽象成一套 schema，比如入口、输出、loader、优化项。然后针对 Webpack、Vite、Rspack 写适配器，把 schema 翻译成各自配置。平台还要支持预设模板、插件市场和项目级覆盖，保证既能统一也能灵活。
 ---
 
+<a id="FB-10-CO-R-005"></a>
 ### FB-10-CO-R-005：如何设计跨团队的前端构建规范与最佳实践？
 
 **题型**：概念题
@@ -4902,6 +4971,7 @@ playground/      # 调试场
 > 先成立一个负责工程化的团队，制定基础规范，比如统一的 browserslist、构建工具版本、体积预算和缓存策略。然后通过脚手架、CLI、文档和培训推广。还要建立度量看板，看各项目构建时间、体积、合规率，逐步推进而不是一刀切。
 ---
 
+<a id="FB-10-CO-R-006"></a>
 ### FB-10-CO-R-006：前端构建体系的演进路线应如何规划？
 
 **题型**：概念题
@@ -4968,6 +5038,7 @@ playground/      # 调试场
 > 演进要先评估现状，定好构建时间、兼容性这些基线。先挑低风险项目试点，兼容层封装好自定义 loader 和 plugin，先切开发再切生产。迁移过程中要双跑验证产物一致性，培训团队，逐步下线老工具。
 ---
 
+<a id="FB-10-SC-R-002"></a>
 ### FB-10-SC-R-002：设计一个支持 A/B 测试的前端构建与发布方案
 
 **题型**：场景设计题
@@ -5030,6 +5101,7 @@ playground/      # 调试场
 > A/B 测试方案可以通过构建时注入不同特性开关，产出多个版本产物。流量侧用 CDN 或边缘计算根据用户分组返回不同版本，也可以在运行时通过特性开关控制。要注意版本资源独立、回滚机制和分组一致性，避免缓存串版。
 ---
 
+<a id="FB-10-SC-R-003"></a>
 ### FB-10-SC-R-003：设计一个前端依赖治理与构建安全审计流程
 
 **题型**：场景设计题
@@ -5098,6 +5170,7 @@ playground/      # 调试场
 > 依赖治理要从准入抓起，统一使用私有镜像和审批流程。CI 里跑 npm audit、Snyk 这类扫描，生成 SBOM，检查许可证和漏洞。构建时校验 lockfile 和包完整性，限制 install 脚本。还要定期审计，制定升级和应急响应流程。
 ---
 
+<a id="FB-10-EN-R-002"></a>
 ### FB-10-EN-R-002：如何设计前端构建的标准化流水线？
 
 **题型**：工程化题
@@ -5168,6 +5241,7 @@ playground/      # 调试场
 > 标准化流水线包括代码提交后的 lint、类型检查，安装依赖时校验 lockfile，构建用缓存，并行跑单测和 e2e，然后做安全扫描和产物门禁。部署到 staging 做冒烟测试，再灰度到生产，最后监控和可回滚。要用模板化 CI 和制品库保证一致性。
 ---
 
+<a id="FB-10-CP-R-002"></a>
 ### FB-10-CP-R-002：前端构建工具选型时需要做哪些 POC 和迁移风险评估？
 
 **题型**：综合开放题
@@ -5238,6 +5312,7 @@ POC 维度：
 > 选型 POC 要看开发和生产的构建速度、产物体积、HMR、与现有插件和框架的兼容性，以及团队学习成本。风险方面要关注缺失的功能、自定义 loader 迁移、sourcemap 调试、测试环境、长期维护。最后用打分卡决策，不要只盯着速度。
 ---
 
+<a id="FB-10-PE-R-001"></a>
 ### FB-10-PE-R-001：如何在组织架构层面推动前端构建性能优化落地？
 
 **题型**：性能优化题
@@ -5304,6 +5379,7 @@ POC 维度：
 ---
 
 
+<a id="FB-10-CO-B-015"></a>
 ### FB-10-CO-B-015：package.json 中的 main、module、exports、browser 字段有什么区别？
 
 **题型**：概念题
@@ -5369,6 +5445,7 @@ POC 维度：
 
 ---
 
+<a id="FB-10-CO-B-016"></a>
 ### FB-10-CO-B-016：PostCSS 在前端构建中的作用是什么？常见插件有哪些？
 
 **题型**：概念题
@@ -5430,6 +5507,7 @@ PostCSS 本身不转换 CSS，它是一套插件化的 CSS 处理框架。常见
 
 ---
 
+<a id="FB-10-CO-B-017"></a>
 ### FB-10-CO-B-017：构建产物文件名中的 hash 有什么作用？contenthash、chunkhash、hash 有什么区别？
 
 **题型**：概念题
@@ -5495,6 +5573,7 @@ plugins: [
 
 ---
 
+<a id="FB-10-CA-B-018"></a>
 ### FB-10-CA-B-018：分析下面 Webpack 配置中 `chunkFilename` 和 `publicPath` 的作用。
 
 **题型**：代码分析题
@@ -5555,6 +5634,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-EN-B-019"></a>
 ### FB-10-EN-B-019：前端构建脚本中如何管理多环境（dev/test/prod）配置？
 
 **题型**：工程化题
@@ -5619,6 +5699,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-CD-B-020"></a>
 ### FB-10-CD-B-020：手写一个 Babel Plugin，删除代码中的所有 `console.log`。
 
 **题型**：手写代码题
@@ -5689,6 +5770,7 @@ module.exports = function removeConsoleLogPlugin({ types: t }) {
 
 ---
 
+<a id="FB-10-CO-A-011"></a>
 ### FB-10-CO-A-011：Webpack 的 resolve 配置如何影响模块解析？
 
 **题型**：概念题
@@ -5752,6 +5834,7 @@ Webpack 用 `enhanced-resolve` 找模块。`alias` 配路径别名，`extensions
 
 ---
 
+<a id="FB-10-CO-A-012"></a>
 ### FB-10-CO-A-012：@babel/preset-env 的 targets 与 useBuiltIns 该如何配置？
 
 **题型**：概念题
@@ -5818,6 +5901,7 @@ Webpack 用 `enhanced-resolve` 找模块。`alias` 配路径别名，`extensions
 
 ---
 
+<a id="FB-10-CA-A-013"></a>
 ### FB-10-CA-A-013：分析下面代码中 Tree Shaking 为什么会失效。
 
 **题型**：代码分析题
@@ -5891,6 +5975,7 @@ console.log(foo());
 
 ---
 
+<a id="FB-10-CD-A-014"></a>
 ### FB-10-CD-A-014：手写一个 Webpack Plugin，在 emit 阶段生成 `stats.json`。
 
 **题型**：手写代码题
@@ -5969,6 +6054,7 @@ plugins: [new StatsJsonPlugin({ filename: 'build-stats.json' })]
 
 ---
 
+<a id="FB-10-PE-A-015"></a>
 ### FB-10-PE-A-015：如何分析并可视化前端打包体积？
 
 **题型**：性能优化题
@@ -6024,6 +6110,7 @@ plugins: [new StatsJsonPlugin({ filename: 'build-stats.json' })]
 
 ---
 
+<a id="FB-10-EN-A-016"></a>
 ### FB-10-EN-A-016：如何在前端构建流程中集成 Lint、Type Check 和 Test？
 
 **题型**：工程化题
@@ -6068,6 +6155,7 @@ plugins: [new StatsJsonPlugin({ filename: 'build-stats.json' })]
 > 本地开发阶段（pre-commit）： - 使用 lint-staged + husky 对暂存文件跑 ESLint 和 Prettier。 - 可选跑相关单测。 - 开发构建：可做类型检查，但不阻塞热更新，用 fork-ts-checker-webpack-plugin 在子进程并行检查。
 
 
+<a id="FB-10-CO-A-017"></a>
 ### FB-10-CO-A-017：从 Webpack 迁移到 Vite 需要考虑哪些因素和步骤？
 
 **题型**：场景设计题
@@ -6136,6 +6224,7 @@ plugins: [new StatsJsonPlugin({ filename: 'build-stats.json' })]
 迁移前先评估 Loader/Plugin 替代方案、代码 ESM 化、产物差异。做法是配好 Vite 后双轨运行，先让一部分人用 Vite 开发，再对比产物和回归测试，没问题再全量切换。要注意回滚预案。
 
 ---
+<a id="FB-10-CO-P-013"></a>
 ### FB-10-CO-P-013：Webpack 的持久化缓存（Persistent Cache）是如何工作的？
 
 **题型**：概念题
@@ -6200,6 +6289,7 @@ Webpack 5 的 filesystem cache 把模块解析、Loader 转换、代码生成结
 
 ---
 
+<a id="FB-10-CO-P-014"></a>
 ### FB-10-CO-P-014：Vite/Rollup 插件钩子与 Unplugin 的统一插件模型是怎样的？
 
 **题型**：概念题
@@ -6254,6 +6344,7 @@ Rollup 插件主要靠 resolveId、load、transform 这些钩子；Vite 兼容 R
 
 ---
 
+<a id="FB-10-CO-P-015"></a>
 ### FB-10-CO-P-015：SWC 与 esbuild 的异同和适用场景分别是什么？
 
 **题型**：概念题
@@ -6310,6 +6401,7 @@ esbuild 用 Go 写，是打包器加转换器，Vite 用它做预构建；SWC �
 
 ---
 
+<a id="FB-10-CD-P-016"></a>
 ### FB-10-CD-P-016：手写一个 Vite/Rollup 插件，支持直接导入 Markdown 文件为 HTML 字符串。
 
 **题型**：手写代码题
@@ -6387,6 +6479,7 @@ export default {
 
 ---
 
+<a id="FB-10-PE-P-017"></a>
 ### FB-10-PE-P-017：大型 Monorepo 的构建性能优化有哪些关键手段？
 
 **题型**：性能优化题
@@ -6449,6 +6542,7 @@ Nx vs Turborepo：
 
 ---
 
+<a id="FB-10-EN-P-018"></a>
 ### FB-10-EN-P-018：前端项目如何治理依赖版本、Lockfile 和 Changelog？
 
 **题型**：工程化题
@@ -6505,6 +6599,7 @@ Nx vs Turborepo：
 > 我会从版本、Lockfile、Changelog 三个维度来答。版本上严格 Semver，用 Dependabot 自动升级补丁版，主版本升级前做影响面评估；Monorepo 里统一依赖版本。Lockfile 必须进版本控制，CI 用 `--frozen-lockfile` 校验，冲突时由包管理器重新生成，禁止手改。Changelog 用 Conventional Commits 自动生成，每个版本写清楚 Breaking Change 和迁移方式。同时做依赖白名单、漏洞扫描和产物 diff，保证构建可复现和发布可控。
 
 
+<a id="FB-10-SC-P-019"></a>
 ### FB-10-SC-P-019：微前端多技术栈项目的构建隔离与共享依赖如何设计？
 
 **题型**：场景设计题
@@ -6567,6 +6662,7 @@ Nx vs Turborepo：
 
 ---
 
+<a id="FB-10-SD-R-007"></a>
 ### FB-10-SD-R-007：设计一个企业级 Monorepo 构建平台。
 
 **题型**：系统设计题
@@ -6637,6 +6733,7 @@ Nx vs Turborepo：
 
 ---
 
+<a id="FB-10-CO-R-008"></a>
 ### FB-10-CO-R-008：下一代构建工具 Rolldown、Farm、Turbopack 的架构有何异同？
 
 **题型**：概念题
@@ -6695,6 +6792,7 @@ Rolldown 是 Rollup 的 Rust 版，Vite 未来可能用它；Farm 兼容 Vite/We
 
 ---
 
+<a id="FB-10-EN-R-009"></a>
 ### FB-10-EN-R-009：如何构建前端产物安全与供应链安全体系？
 
 **题型**：工程化题
@@ -6764,6 +6862,7 @@ Rolldown 是 Rollup 的 Rust 版，Vite 未来可能用它；Farm 兼容 Vite/We
 
 ---
 
+<a id="FB-10-SC-R-010"></a>
 ### FB-10-SC-R-010：多仓库/多团队统一构建规范与治理机制如何设计？
 
 **题型**：场景设计题
@@ -6826,6 +6925,7 @@ Rolldown 是 Rollup 的 Rust 版，Vite 未来可能用它；Farm 兼容 Vite/We
 
 ---
 
+<a id="FB-10-CP-R-011"></a>
 ### FB-10-CP-R-011：如何建立前端构建工具选型的决策框架与 ROI 评估？
 
 **题型**：综合开放题
@@ -6914,6 +7014,7 @@ Rolldown 是 Rollup 的 Rust 版，Vite 未来可能用它；Farm 兼容 Vite/We
 
 
 
+<a id="FB-10-CO-B-018"></a>
 ### FB-10-CO-B-018：什么是构建工具的 dev server？Vite 和 Webpack dev server 有什么区别？
 
 **题型**：概念题
@@ -6958,6 +7059,7 @@ Vite 的 dev server 使用 `connect`/`koa` 中间件，浏览器直接请求裸�
 
 ---
 
+<a id="FB-10-EN-B-020"></a>
 ### FB-10-EN-B-020：如何配置 Webpack 的 devServer 实现代理和 HMR？
 
 **题型**：工程化题
@@ -7018,6 +7120,7 @@ HMR 完整配置还需在 `module.hot.accept` 中处理更新，React/Vue 项目
 
 ---
 
+<a id="FB-10-CA-B-019"></a>
 ### FB-10-CA-B-019：分析下面 Webpack 配置中 output.library 的作用
 
 **题型**：代码分析题
@@ -7084,6 +7187,7 @@ const MyLib = require('my-lib');
 
 ---
 
+<a id="FB-10-CD-B-021"></a>
 ### FB-10-CD-B-021：手写一个简单的 Webpack Loader
 
 **题型**：手写代码题
@@ -7147,6 +7251,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-CO-B-019"></a>
 ### FB-10-CO-B-019：什么是 Module Federation？它解决了什么问题？
 
 **题型**：概念题
@@ -7207,6 +7312,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-CO-A-018"></a>
 ### FB-10-CO-A-018：esbuild 为什么比传统构建工具快？
 
 **题型**：概念题
@@ -7257,6 +7363,7 @@ esbuild 是用 Go 语言编写的高性能 JavaScript 打包器和压缩器，�
 
 ---
 
+<a id="FB-10-EN-A-017"></a>
 ### FB-10-EN-A-017：如何通过 Vite 的 build.rollupOptions 控制高级打包行为？
 
 **题型**：工程化题
@@ -7333,6 +7440,7 @@ Vite 生产构建基于 Rollup，`build.rollupOptions` 允许直接透传 Rollup
 
 ---
 
+<a id="FB-10-PE-A-016"></a>
 ### FB-10-PE-A-016：如何分析和优化 Webpack 构建性能？
 
 **题型**：性能优化题
@@ -7392,6 +7500,7 @@ Vite 生产构建基于 Rollup，`build.rollupOptions` 允许直接透传 Rollup
 
 ---
 
+<a id="FB-10-SC-A-018"></a>
 ### FB-10-SC-A-018：如何设计一个多入口 Webpack 配置？
 
 **题型**：场景设计题
@@ -7472,6 +7581,7 @@ Vite 生产构建基于 Rollup，`build.rollupOptions` 允许直接透传 Rollup
 
 ---
 
+<a id="FB-10-CA-A-014"></a>
 ### FB-10-CA-A-014：分析下面 Rollup 配置中 external 和 globals 的作用
 
 **题型**：代码分析题
@@ -7532,6 +7642,7 @@ export default {
 
 ---
 
+<a id="FB-10-CO-P-016"></a>
 ### FB-10-CO-P-016：Webpack 的 Module Graph 和 Chunk Graph 有什么区别？
 
 **题型**：概念题
@@ -7587,6 +7698,7 @@ Webpack 5 的构建流程中，会生成两棵核心图：
 
 ---
 
+<a id="FB-10-EN-P-019"></a>
 ### FB-10-EN-P-019：如何编写一个支持 Tree Shaking 的 npm 库？
 
 **题型**：工程化题
@@ -7654,6 +7766,7 @@ Webpack 5 的构建流程中，会生成两棵核心图：
 
 ---
 
+<a id="FB-10-CD-P-017"></a>
 ### FB-10-CD-P-017：手写一个 Webpack Plugin，输出构建产物体积报告
 
 **题型**：手写代码题
@@ -7734,6 +7847,7 @@ module.exports = {
 
 ---
 
+<a id="FB-10-PE-P-018"></a>
 ### FB-10-PE-P-018：如何优化 Vite 生产构建速度？
 
 **题型**：性能优化题
@@ -7806,6 +7920,7 @@ Vite 生产构建使用 Rollup，瓶颈通常在：
 
 ---
 
+<a id="FB-10-SC-P-020"></a>
 ### FB-10-SC-P-020：如何为大型项目设计渐进式构建迁移方案？
 
 **题型**：场景设计题
@@ -7871,6 +7986,7 @@ Vite 生产构建使用 Rollup，瓶颈通常在：
 
 ---
 
+<a id="FB-10-CO-R-009"></a>
 ### FB-10-CO-R-009：未来前端构建工具的发展趋势是什么？
 
 **题型**：概念题
@@ -7927,6 +8043,7 @@ Vite 生产构建使用 Rollup，瓶颈通常在：
 
 ---
 
+<a id="FB-10-CP-R-012"></a>
 ### FB-10-CP-R-012：如何评估是否值得将 Webpack 迁移到 Rspack？
 
 **题型**：综合开放题
@@ -7985,6 +8102,7 @@ Vite 生产构建使用 Rollup，瓶颈通常在：
 
 ---
 
+<a id="FB-10-EN-R-010"></a>
 ### FB-10-EN-R-010：如何设计企业级前端构建平台的插件体系？
 
 **题型**：工程化题
@@ -8059,6 +8177,7 @@ interface PluginAPI {
 
 ---
 
+<a id="FB-10-SC-R-011"></a>
 ### FB-10-SC-R-011：如何设计支持微前端的构建方案？
 
 **题型**：场景设计题
@@ -8123,6 +8242,7 @@ interface PluginAPI {
 
 ---
 
+<a id="FB-10-SD-R-008"></a>
 ### FB-10-SD-R-008：设计一个前端构建产物分析平台
 
 **题型**：系统设计题

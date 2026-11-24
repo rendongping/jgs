@@ -1,12 +1,13 @@
-# 系统设计题
+# 按题型：系统设计题
 
-> 本文件按题型收录 **系统设计题** 相关前端面试题索引。
-> 共收录 **475** 道题（基础 4 / 进阶 26 / 深入 62 / 架构 383）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **SD（系统设计题）** 的题目。
+> 共收录 **470** 道题（基础 4 / 进阶 26 / 深入 61 / 架构 379），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（4 道）{#basic}
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SD-B-001 如何设计团队级 Prettier 与编辑器配置一致性方案](../by-domain/21-dx.md#FB-21-SD-B-001)
 
@@ -24,7 +25,7 @@
 
 ## 进阶题（26 道）{#advanced}
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-SD-A-001 如何设计一个可访问的模态对话框？](../by-domain/07-a11y.md#FB-07-SD-A-001)
 
@@ -41,7 +42,7 @@
 - [FB-19-SD-A-001 如何设计一个支持高并发的 BFF 服务？](../by-domain/19-node-bff.md#FB-19-SD-A-001)
 - [FB-19-SD-A-002 如何设计一个前后端共享类型的 Monorepo 方案？](../by-domain/19-node-bff.md#FB-19-SD-A-002)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SD-A-001 如何为内部组件库设计可观测性方案，以度量组件使用与性能](../by-domain/21-dx.md#FB-21-SD-A-001)
 
@@ -92,16 +93,16 @@
 
 - [FB-36-SD-A-001 如何设计一个科学的 AB 实验？](../by-domain/36-data-engineering.md#FB-36-SD-A-001)
 
-### 招聘（1 道）
+### 招聘与组织（1 道）
 
 - [FB-42-SD-A-001 如何设计一份好的代码作业？](../by-domain/42-hiring.md#FB-42-SD-A-001)
 
-### 低代码（2 道）
+### 低代码 / 搭建（2 道）
 
 - [FB-52-SD-A-001 低代码平台的组件库如何设计才能兼顾灵活性和一致性？](../by-domain/52-low-code.md#FB-52-SD-A-001)
 - [FB-52-SD-A-002 低代码平台如何做版本管理和回滚？](../by-domain/52-low-code.md#FB-52-SD-A-002)
 
-## 深入题（62 道）{#proficient}
+## 深入题（61 道）{#proficient}
 
 ### JavaScript（2 道）
 
@@ -112,7 +113,7 @@
 
 - [FB-02-SD-P-001 如何设计一个类型安全的前端 API 请求层？](../by-domain/02-typescript.md#FB-02-SD-P-001)
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-SD-P-001 如何设计一个高性能的虚拟列表（Virtual List）？](../by-domain/03-browser.md#FB-03-SD-P-001)
 
@@ -134,13 +135,9 @@
 - [FB-12-SD-P-023 如何为大型前端团队设计 CI/CD 自助平台？](../by-domain/12-ci-cd.md#FB-12-SD-P-023)
 - [FB-12-SD-P-025 如何设计跨云 CI/CD 架构？](../by-domain/12-ci-cd.md#FB-12-SD-P-025)
 
-### 设计系统与组件库（1 道）
+### 设计体系与组件库（1 道）
 
 - [FB-14-SD-P-001 如何从 0 到 1 设计一个企业级组件库？](../by-domain/14-design-system.md#FB-14-SD-P-001)
-
-### 跨端技术（1 道）
-
-- [FB-17-SD-P-052 如何设计一个跨端组件库？](../by-domain/17-cross-platform.md#FB-17-SD-P-052)
 
 ### AI 工程化（8 道）
 
@@ -157,7 +154,7 @@
 
 - [FB-19-SD-P-001 如何设计一个 Node.js 微服务或 BFF 的日志与链路追踪方案？](../by-domain/19-node-bff.md#FB-19-SD-P-001)
 
-### 开发者体验与工程效能（6 道）
+### 开发者体验（6 道）
 
 - [FB-21-SD-P-017 如何设计一个内部开发者门户（Internal Developer Portal）？核心模块和衡量指标是什么？](../by-domain/21-dx.md#FB-21-SD-P-017)
 - [FB-21-SD-P-048 如何设计一个前端工程化度量平台？](../by-domain/21-dx.md#FB-21-SD-P-048)
@@ -223,21 +220,21 @@
 - [FB-41-SD-P-002 设计一个前端技术项目的治理框架（Governance Framework）。](../by-domain/41-project-management.md#FB-41-SD-P-002)
 - [FB-41-SD-P-003 如何从 0 到 1 建立前端项目的风险管理体系？](../by-domain/41-project-management.md#FB-41-SD-P-003)
 
-### 招聘（2 道）
+### 招聘与组织（2 道）
 
 - [FB-42-SD-P-017 如何设计一套可扩展的面试官认证体系？](../by-domain/42-hiring.md#FB-42-SD-P-017)
 - [FB-42-SD-P-021 如何设计技术面试题库与分级体系？](../by-domain/42-hiring.md#FB-42-SD-P-021)
 
-### 技术品牌与布道（1 道）
+### 技术品牌（1 道）
 
 - [FB-43-SD-P-001 设计一个“前端团队技术影响力度量体系”。](../by-domain/43-tech-branding.md#FB-43-SD-P-001)
 
-### 技术治理与合规（2 道）
+### 技术治理（2 道）
 
 - [FB-44-SD-P-001 设计一个前端技术治理平台。](../by-domain/44-tech-governance.md#FB-44-SD-P-001)
 - [FB-44-SD-P-002 如何设计前端灾备与业务连续性方案？](../by-domain/44-tech-governance.md#FB-44-SD-P-002)
 
-### 低代码（2 道）
+### 低代码 / 搭建（2 道）
 
 - [FB-52-SD-P-002 如何设计一个低代码页面渲染引擎？](../by-domain/52-low-code.md#FB-52-SD-P-002)
 - [FB-52-SD-P-003 低代码平台的数据权限模型如何设计？](../by-domain/52-low-code.md#FB-52-SD-P-003)
@@ -246,7 +243,7 @@
 
 - [FB-56-SD-P-001 设计一个支持多行业的低代码平台前端架构](../by-domain/56-industry.md#FB-56-SD-P-001)
 
-## 架构题（383 道）{#architect}
+## 架构题（379 道）{#architect}
 
 ### JavaScript（3 道）
 
@@ -261,7 +258,7 @@
 - [FB-02-SD-R-003 如何在企业级应用中合理使用 Decorators？](../by-domain/02-typescript.md#FB-02-SD-R-003)
 - [FB-02-SD-R-004 TypeScript Compiler API 可以做什么？请设计一个应用场景。](../by-domain/02-typescript.md#FB-02-SD-R-004)
 
-### Browser（10 道）
+### 浏览器原理（10 道）
 
 - [FB-03-SD-R-001 设计一个大型 SPA 的首屏性能优化体系。](../by-domain/03-browser.md#FB-03-SD-R-001)
 - [FB-03-SD-R-002 如何设计浏览器端的安全架构以防御 XSS、CSRF、点击劫持和数据窃取？](../by-domain/03-browser.md#FB-03-SD-R-002)
@@ -286,12 +283,12 @@
 - [FB-05-SD-R-003 如何为大型站点设计和分阶段部署 CSP？](../by-domain/05-security.md#FB-05-SD-R-003)
 - [FB-05-SD-R-004 如何从前端视角设计一个安全的 API Gateway？](../by-domain/05-security.md#FB-05-SD-R-004)
 
-### HTML/CSS（2 道）
+### HTML / CSS（2 道）
 
 - [FB-06-SD-R-001 设计一个企业级组件库的 CSS 架构。](../by-domain/06-html-css.md#FB-06-SD-R-001)
 - [FB-06-SD-R-002 设计一个跨团队的 Design Token 体系。](../by-domain/06-html-css.md#FB-06-SD-R-002)
 
-### 可访问性（a11y）（3 道）
+### 可访问性（3 道）
 
 - [FB-07-SD-R-001 如何为大型企业级前端制定可访问性治理策略？](../by-domain/07-a11y.md#FB-07-SD-R-001)
 - [FB-07-SD-R-002 如何设计一个可访问的组件库 / 设计系统？](../by-domain/07-a11y.md#FB-07-SD-R-002)
@@ -378,7 +375,7 @@
 - [FB-13-SD-R-019 如何为前端低代码平台设计测试策略？](../by-domain/13-code-quality.md#FB-13-SD-R-019)
 - [FB-13-SD-R-032 设计一个前端质量保障平台](../by-domain/13-code-quality.md#FB-13-SD-R-032)
 
-### 设计系统与组件库（17 道）
+### 设计体系与组件库（17 道）
 
 - [FB-14-SD-R-001 如何设计一个跨框架（React/Vue/Svelte）的组件库？](../by-domain/14-design-system.md#FB-14-SD-R-001)
 - [FB-14-SD-R-002 如何设计一套 DesignOps 与设计系统平台？](../by-domain/14-design-system.md#FB-14-SD-R-002)
@@ -507,18 +504,16 @@
 - [FB-19-SD-R-069 Node.js 服务容器化与 CI/CD](../by-domain/19-node-bff.md#FB-19-SD-R-069)
 - [FB-19-SD-R-070 BFF 领域驱动设计](../by-domain/19-node-bff.md#FB-19-SD-R-070)
 
-### Git 工作流与变更管理（8 道）
+### Git 工作流（6 道）
 
 - [FB-20-SD-R-025 如何为千人规模的前端团队设计 Git 分支策略？](../by-domain/20-git-workflow.md#FB-20-SD-R-025)
 - [FB-20-SD-R-026 Monorepo 和 Polyrepo 如何选型？](../by-domain/20-git-workflow.md#FB-20-SD-R-026)
 - [FB-20-SD-R-028 如何治理大规模 Git 仓库的性能和可维护性？](../by-domain/20-git-workflow.md#FB-20-SD-R-028)
-- [FB-20-SD-R-058 如何为全球多地域团队设计 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-SD-R-058)
 - [FB-20-SD-R-060 多产品线的统一代码仓应该如何治理？](../by-domain/20-git-workflow.md#FB-20-SD-R-060)
 - [FB-20-SD-R-063 微前端仓库应该如何拆分或统一管理？](../by-domain/20-git-workflow.md#FB-20-SD-R-063)
 - [FB-20-SD-R-067 如何为全球多地域团队设计 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-SD-R-067)
-- [FB-20-SD-R-068 多产品线的统一代码仓应该如何治理？](../by-domain/20-git-workflow.md#FB-20-SD-R-068)
 
-### 开发者体验与工程效能（13 道）
+### 开发者体验（13 道）
 
 - [FB-21-SD-R-024 为百人前端团队设计一个平台工程（Platform Engineering）体系，关键能力、组织形式和度量指标是什么？](../by-domain/21-dx.md#FB-21-SD-R-024)
 - [FB-21-SD-R-025 如何设计一套可扩展的脚手架生态，支持多业务线、多技术栈？](../by-domain/21-dx.md#FB-21-SD-R-025)
@@ -544,14 +539,13 @@
 - [FB-22-SD-R-032 如何设计一个支持多区域部署的 SSG 前端系统，兼顾数据合规与访问延迟？](../by-domain/22-deployment-sre.md#FB-22-SD-R-032)
 - [FB-22-SD-R-033 如何设计支持多区域部署的 SSG 前端系统？](../by-domain/22-deployment-sre.md#FB-22-SD-R-033)
 
-### 包管理与供应链安全（7 道）
+### 包管理与供应链安全（6 道）
 
 - [FB-23-SD-R-024 如何设计企业级前端依赖治理体系？](../by-domain/23-package-supply-chain.md#FB-23-SD-R-024)
 - [FB-23-SD-R-025 如何设计前端供应链安全防御体系？](../by-domain/23-package-supply-chain.md#FB-23-SD-R-025)
 - [FB-23-SD-R-027 如何设计 lockfile 安全审计与自动化修复平台？](../by-domain/23-package-supply-chain.md#FB-23-SD-R-027)
 - [FB-23-SD-R-030 如何设计前端构建产物的 SBOM 与可追溯体系？](../by-domain/23-package-supply-chain.md#FB-23-SD-R-030)
 - [FB-23-SD-R-031 设计一个企业级前端依赖管理平台](../by-domain/23-package-supply-chain.md#FB-23-SD-R-031)
-- [FB-23-SD-R-032 设计一个企业级前端依赖管理平台](../by-domain/23-package-supply-chain.md#FB-23-SD-R-032)
 - [FB-23-SD-R-033 大型 Monorepo 中 install 性能优化](../by-domain/23-package-supply-chain.md#FB-23-SD-R-033)
 
 ### 前端运维与监控（4 道）
@@ -651,7 +645,7 @@
 - [FB-34-SD-R-028 游戏图形中的场景图、ECS、渲染循环、LOD 对前端可视化架构有何启发？](../by-domain/34-visualization-graphics.md#FB-34-SD-R-028)
 - [FB-34-SD-R-029 设计一个可视化搭建平台](../by-domain/34-visualization-graphics.md#FB-34-SD-R-029)
 
-### Serverless/Edge（5 道）
+### Serverless / Edge（5 道）
 
 - [FB-35-SD-R-001 如何设计一个 Serverless 前端架构？](../by-domain/35-serverless-edge.md#FB-35-SD-R-001)
 - [FB-35-SD-R-002 如何设计一个 Edge 网关？](../by-domain/35-serverless-edge.md#FB-35-SD-R-002)
@@ -659,14 +653,13 @@
 - [FB-35-SD-R-004 如何设计边缘与中心协同架构？](../by-domain/35-serverless-edge.md#FB-35-SD-R-004)
 - [FB-35-SD-R-006 设计一个 Serverless 前端部署架构](../by-domain/35-serverless-edge.md#FB-35-SD-R-006)
 
-### 前端数据工程（6 道）
+### 前端数据工程（5 道）
 
 - [FB-36-SD-R-001 如何设计一个前端数据平台？](../by-domain/36-data-engineering.md#FB-36-SD-R-001)
 - [FB-36-SD-R-002 如何设计一个埋点与采集系统？](../by-domain/36-data-engineering.md#FB-36-SD-R-002)
 - [FB-36-SD-R-003 如何设计一个用户行为分析系统？](../by-domain/36-data-engineering.md#FB-36-SD-R-003)
 - [FB-36-SD-R-004 如何设计一个 A/B 实验平台？](../by-domain/36-data-engineering.md#FB-36-SD-R-004)
 - [FB-36-SD-R-005 如何设计一个数据质量监控体系？](../by-domain/36-data-engineering.md#FB-36-SD-R-005)
-- [FB-36-SD-R-006 如何设计一个实时数据看板？](../by-domain/36-data-engineering.md#FB-36-SD-R-006)
 
 ### 业务洞察（4 道）
 
@@ -701,18 +694,18 @@
 - [FB-41-SD-R-001 如何设计一个支持多业务线的前端项目组合管理（Portfolio）体系？](../by-domain/41-project-management.md#FB-41-SD-R-001)
 - [FB-41-SD-R-003 设计一个大型前端项目的技术风险管理与灾备方案。](../by-domain/41-project-management.md#FB-41-SD-R-003)
 
-### 招聘（3 道）
+### 招聘与组织（3 道）
 
 - [FB-42-SD-R-025 如何设计一个企业级招聘中台？](../by-domain/42-hiring.md#FB-42-SD-R-025)
 - [FB-42-SD-R-027 如何设计全球化/远程团队的人才招聘体系？](../by-domain/42-hiring.md#FB-42-SD-R-027)
 - [FB-42-SD-R-029 如何设计 AI 辅助招聘系统？需要注意哪些伦理问题？](../by-domain/42-hiring.md#FB-42-SD-R-029)
 
-### 技术品牌与布道（2 道）
+### 技术品牌（2 道）
 
 - [FB-43-SD-R-001 设计一个公司级技术品牌中台：整合博客、公众号、开源、社区、内部分享。](../by-domain/43-tech-branding.md#FB-43-SD-R-001)
 - [FB-43-SD-R-003 设计一个“技术布道师团队”的编制、目标、考核与资源协作机制。](../by-domain/43-tech-branding.md#FB-43-SD-R-003)
 
-### 技术治理与合规（5 道）
+### 技术治理（5 道）
 
 - [FB-44-SD-R-001 设计一个企业级前端合规体系。](../by-domain/44-tech-governance.md#FB-44-SD-R-001)
 - [FB-44-SD-R-002 如何设计跨团队技术治理组织与运作机制？](../by-domain/44-tech-governance.md#FB-44-SD-R-002)
@@ -758,7 +751,7 @@
 - [FB-50-SD-R-024 如何设计一个基于 WebGPU 的轻量级渲染引擎？](../by-domain/50-webgpu-graphics.md#FB-50-SD-R-024)
 - [FB-50-SD-R-028 如何设计 Three.js 与自研 WebGPU 引擎的集成架构？](../by-domain/50-webgpu-graphics.md#FB-50-SD-R-028)
 
-### 多媒体（Multimedia）（5 道）
+### 音视频前端（5 道）
 
 - [FB-51-SD-R-025 设计一个支持 HLS/DASH/WebRTC 的多协议播放器架构](../by-domain/51-multimedia.md#FB-51-SD-R-025)
 - [FB-51-SD-R-026 设计一个低延迟直播系统的前端方案](../by-domain/51-multimedia.md#FB-51-SD-R-026)
@@ -766,7 +759,7 @@
 - [FB-51-SD-R-029 设计一个支持 DRM 的商业视频播放器安全架构](../by-domain/51-multimedia.md#FB-51-SD-R-029)
 - [FB-51-SD-R-030 如何评估和监控一个多媒体前端平台的质量？](../by-domain/51-multimedia.md#FB-51-SD-R-030)
 
-### 低代码（5 道）
+### 低代码 / 搭建（5 道）
 
 - [FB-52-SD-R-001 如何设计一个企业级低代码平台的整体架构？](../by-domain/52-low-code.md#FB-52-SD-R-001)
 - [FB-52-SD-R-002 低代码平台如何与企业现有业务系统集成？](../by-domain/52-low-code.md#FB-52-SD-R-002)
@@ -789,4 +782,3 @@
 - [FB-56-SD-R-001 设计一个全球化多行业适配的前端中台](../by-domain/56-industry.md#FB-56-SD-R-001)
 - [FB-56-SD-R-003 设计一个行业级组件库/设计系统](../by-domain/56-industry.md#FB-56-SD-R-003)
 - [FB-56-SD-R-006 设计一个跨行业数据可视化平台](../by-domain/56-industry.md#FB-56-SD-R-006)
-

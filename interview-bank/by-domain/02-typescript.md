@@ -1,6 +1,6 @@
 # TypeScript 面试题
 
-> 本题库共收录 **93** 道面试题（基础 26 / 进阶 31 / 深入 28 / 架构 8）。
+> 本题库共收录 **92** 道面试题（基础 26 / 进阶 31 / 深入 27 / 架构 8）。
 > 本文件收录 TypeScript 相关面试题，目标题量 200 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -16,6 +16,7 @@
 
 ## 基础题（19 道）{#basic}
 
+<a id="FB-02-CO-B-001"></a>
 ### FB-02-CO-B-001：TypeScript 与 JavaScript 的关系是什么？为什么要使用 TypeScript？
 
 **题型**：概念题
@@ -73,6 +74,7 @@ add(1, '2'); // Error: Argument of type 'string' is not assignable to parameter 
 
 ---
 
+<a id="FB-02-CO-B-002"></a>
 ### FB-02-CO-B-002：TypeScript 有哪些基础类型？
 
 **题型**：概念题
@@ -140,6 +142,7 @@ function throwError(): never {
 
 ---
 
+<a id="FB-02-CO-B-003"></a>
 ### FB-02-CO-B-003：什么是类型注解（Type Annotation）和类型推断（Type Inference）？
 
 **题型**：概念题
@@ -198,6 +201,7 @@ let greeting = greet('Tom'); // 推断为 string
 
 ---
 
+<a id="FB-02-CO-B-004"></a>
 ### FB-02-CO-B-004：Interface 的作用是什么？如何定义可选属性和只读属性？
 
 **题型**：概念题
@@ -259,6 +263,7 @@ user.name = 'Jerry';      // OK
 
 ---
 
+<a id="FB-02-CO-B-005"></a>
 ### FB-02-CO-B-005：Type Alias（类型别名）是什么？
 
 **题型**：概念题
@@ -322,6 +327,7 @@ const res: Response<User> = {
 
 ---
 
+<a id="FB-02-CO-B-006"></a>
 ### FB-02-CO-B-006：Interface 与 Type Alias 有什么区别？
 
 **题型**：概念题
@@ -388,6 +394,7 @@ type Response = { data: unknown } & { status: Status };
 
 ---
 
+<a id="FB-02-CO-B-007"></a>
 ### FB-02-CO-B-007：Union Types 和 Intersection Types 有什么区别？
 
 **题型**：概念题
@@ -459,6 +466,7 @@ type C = A & B; // { x: never }
 
 ---
 
+<a id="FB-02-CO-B-008"></a>
 ### FB-02-CO-B-008：Enum 枚举类型有什么特点？
 
 **题型**：概念题
@@ -529,6 +537,7 @@ const p = Permission.Read; // 编译为 const p = 1;
 
 ---
 
+<a id="FB-02-CA-B-001"></a>
 ### FB-02-CA-B-001：分析以下代码的类型行为
 
 **题型**：代码分析题
@@ -598,6 +607,7 @@ if (typeof b === 'string') {
 
 ---
 
+<a id="FB-02-CA-B-002"></a>
 ### FB-02-CA-B-002：分析可选属性与默认值的类型行为
 
 **题型**：代码分析题
@@ -661,6 +671,7 @@ createServer({ port: '8080' });
 
 ---
 
+<a id="FB-02-CO-B-009"></a>
 ### FB-02-CO-B-009：Tuple 元组类型是什么？与数组有什么区别？
 
 **题型**：概念题
@@ -717,6 +728,7 @@ const rest: [string, ...number[]] = ['Tom', 1, 2, 3];
 
 ---
 
+<a id="FB-02-CD-B-001"></a>
 ### FB-02-CD-B-001：手写一个类型安全的通用函数
 
 **题型**：手写代码题
@@ -779,6 +791,7 @@ const names = mapArray(users, (u) => u.name); // string[]
 
 ---
 
+<a id="FB-02-CO-B-010"></a>
 ### FB-02-CO-B-010：Type Assertion（类型断言）是什么？与类型转换有什么区别？
 
 **题型**：概念题
@@ -837,6 +850,7 @@ const num = Number('123'); // 运行时真的转换
 
 ---
 
+<a id="FB-02-CA-B-003"></a>
 ### FB-02-CA-B-003：分析联合类型的类型收窄行为
 
 **题型**：代码分析题
@@ -906,6 +920,7 @@ type Entity =
 
 ---
 
+<a id="FB-02-CD-B-002"></a>
 ### FB-02-CD-B-002：手写一个类型安全的 identity 函数
 
 **题型**：手写代码题
@@ -961,6 +976,7 @@ const arr = identity([1, 2, 3]); // number[]
 > - 使用泛型参数 T 捕获调用时传入的具体类型。 - 返回类型与参数类型相同，都是 T。 - 调用时通常可以省略类型参数，让编译器自动推断。
 
 ---
+<a id="FB-02-CO-B-013"></a>
 ### FB-02-CO-B-013：any、unknown、never 有什么区别？
 
 **题型**：概念题
@@ -995,6 +1011,7 @@ any 关闭类型检查，可任意赋值和调用。unknown 是更安全的 any�
 **口头回答版**：
 > any 关闭类型检查，unknown 需要收窄后才能使用，never 表示不可能存在的值。
 
+<a id="FB-02-CO-B-014"></a>
 ### FB-02-CO-B-014：interface 与 type 有什么异同？
 
 **题型**：概念题
@@ -1028,6 +1045,7 @@ interface 支持声明合并和 implements，适合对象类型定义；type 更
 **口头回答版**：
 > interface 支持声明合并和 implements，适合对象；type 更灵活，适合联合、交叉和映射类型。
 
+<a id="FB-02-CO-B-015"></a>
 ### FB-02-CO-B-015：可选属性 ? 与 undefined 在类型上有什么区别？
 
 **题型**：概念题
@@ -1063,6 +1081,7 @@ name?: string 表示属性可以不存在，读取时类型为 string | undefine
 **口头回答版**：
 > 可选属性表示可以不存在，undefined 类型表示必须存在但可为 undefined，二者在 exactOptionalPropertyTypes 下有差异。
 ---
+<a id="FB-02-CO-B-016"></a>
 ### FB-02-CO-B-016：TypeScript 中 enum 与 const enum 有什么区别？
 
 **题型**：概念题
@@ -1103,6 +1122,7 @@ name?: string 表示属性可以不存在，读取时类型为 string | undefine
 **口头回答版**：
 > - 使用泛型参数 T 捕获调用时传入的具体类型。 - 返回类型与参数类型相同，都是 T。 - 调用时通常可以省略类型参数，让编译器自动推断。
 
+<a id="FB-02-CO-A-001"></a>
 ### FB-02-CO-A-001：什么是泛型约束（Generic Constraints）？
 
 **题型**：概念题
@@ -1161,6 +1181,7 @@ logLength([1, 2, 3]); // OK，array 有 length
 
 ---
 
+<a id="FB-02-CD-A-001"></a>
 ### FB-02-CD-A-001：手写一个类型安全的 get 工具函数
 
 **题型**：手写代码题
@@ -1237,6 +1258,7 @@ const val = get(obj, 'a.b.c'); // number
 
 ---
 
+<a id="FB-02-CO-A-002"></a>
 ### FB-02-CO-A-002：TypeScript 中有哪些内置的类型保护（Type Guards）？
 
 **题型**：概念题
@@ -1300,6 +1322,7 @@ function area(shape: Shape) {
 
 ---
 
+<a id="FB-02-CD-A-002"></a>
 ### FB-02-CD-A-002：手写一个自定义类型保护函数
 
 **题型**：手写代码题
@@ -1380,6 +1403,7 @@ function greetUser(input: unknown) {
 
 ---
 
+<a id="FB-02-CO-A-003"></a>
 ### FB-02-CO-A-003：什么是 Mapped Types（映射类型）？
 
 **题型**：概念题
@@ -1450,6 +1474,7 @@ type Required<T> = {
 
 ---
 
+<a id="FB-02-CO-A-004"></a>
 ### FB-02-CO-A-004：什么是 Conditional Types（条件类型）？
 
 **题型**：概念题
@@ -1511,6 +1536,7 @@ type D = Extract<'a' | 'b' | 'c', 'a' | 'd'>; // 'a'
 
 ---
 
+<a id="FB-02-CO-A-005"></a>
 ### FB-02-CO-A-005：TypeScript 有哪些常用内置工具类型？
 
 **题型**：概念题
@@ -1576,6 +1602,7 @@ type UserMap = Record<number, User>;
 
 ---
 
+<a id="FB-02-CO-A-006"></a>
 ### FB-02-CO-A-006：Index Signatures（索引签名）是什么？
 
 **题型**：概念题
@@ -1644,6 +1671,7 @@ interface Mixed {
 
 ---
 
+<a id="FB-02-CO-A-007"></a>
 ### FB-02-CO-A-007：Function Overloads（函数重载）是什么？
 
 **题型**：概念题
@@ -1702,6 +1730,7 @@ const s = add('a', 'b');   // string
 
 ---
 
+<a id="FB-02-CA-A-001"></a>
 ### FB-02-CA-A-001：分析以下泛型代码的推断结果
 
 **题型**：代码分析题
@@ -1769,6 +1798,7 @@ type FetchUserReturn = Return<typeof fetchUser>;
 
 ---
 
+<a id="FB-02-CO-A-008"></a>
 ### FB-02-CO-A-008：`keyof` 和 `typeof` 操作符在类型上下文中有什么作用？
 
 **题型**：概念题
@@ -1838,6 +1868,7 @@ function getValue<T, K extends keyof T>(obj: T, key: K): T[K] {
 
 ---
 
+<a id="FB-02-CO-A-009"></a>
 ### FB-02-CO-A-009：TypeScript 类的访问修饰符有哪些？
 
 **题型**：概念题
@@ -1907,6 +1938,7 @@ class Dog extends Animal {
 
 ---
 
+<a id="FB-02-SC-A-001"></a>
 ### FB-02-SC-A-001：如何用 TypeScript 设计一个可辨识联合（Discriminated Union）处理业务状态？
 
 **题型**：场景设计题
@@ -1979,6 +2011,7 @@ function render<T>(state: AsyncState<T>) {
 
 ---
 
+<a id="FB-02-CD-A-003"></a>
 ### FB-02-CD-A-003：手写一个 DeepReadonly 类型
 
 **题型**：手写代码题
@@ -2048,6 +2081,7 @@ const user: ReadonlyUser = {
 
 ---
 
+<a id="FB-02-CO-A-010"></a>
 ### FB-02-CO-A-010：TypeScript 的模块解析策略有哪些？
 
 **题型**：概念题
@@ -2118,6 +2152,7 @@ const user: ReadonlyUser = {
 > 模块解析是指 TypeScript 编译器如何根据 import / export 语句找到对应的模块文件。 TS 提供两种解析策略： Classic（经典策略） - TS 1.6 之前的默认策略。
 
 ---
+<a id="FB-02-CO-A-014"></a>
 ### FB-02-CO-A-014：函数重载的使用场景和实现方式是什么？
 
 **题型**：概念题
@@ -2154,6 +2189,7 @@ const user: ReadonlyUser = {
 **口头回答版**：
 > 函数重载通过多个调用签名描述不同参数组合，实现签名必须兼容所有签名，适合参数类型决定返回类型的场景。
 
+<a id="FB-02-CO-A-015"></a>
 ### FB-02-CO-A-015：索引签名与 Record 类型有什么区别？
 
 **题型**：概念题
@@ -2188,6 +2224,7 @@ const user: ReadonlyUser = {
 **口头回答版**：
 > 索引签名描述任意动态属性；Record 更简洁，支持字面量联合键，适合固定键集合。
 
+<a id="FB-02-CO-A-016"></a>
 ### FB-02-CO-A-016：什么是模板字面量类型？举一个实际例子。
 
 **题型**：概念题
@@ -2221,6 +2258,7 @@ const user: ReadonlyUser = {
 **口头回答版**：
 > 模板字面量类型通过反引号组合字面量类型生成字符串联合，适合事件名、路由等场景。
 
+<a id="FB-02-CO-A-017"></a>
 ### FB-02-CO-A-017：什么是声明合并与模块增强？
 
 **题型**：概念题
@@ -2257,6 +2295,7 @@ const user: ReadonlyUser = {
 **口头回答版**：
 > 声明合并让同名声明自动合并；模块增强通过 declare module 为第三方库扩展类型。
 
+<a id="FB-02-CO-A-018"></a>
 ### FB-02-CO-A-018：枚举 Enum 有哪些缺陷？可以用什么替代？
 
 **题型**：概念题
@@ -2294,6 +2333,7 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 **口头回答版**：
 > enum 会增加运行时对象和体积，可用 as const 对象加联合类型替代，以获得更好推断和 tree-shaking。
 
+<a id="FB-02-CO-A-019"></a>
 ### FB-02-CO-A-019：字面量类型与联合类型如何结合使用？
 
 **题型**：概念题
@@ -2329,6 +2369,7 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 **口头回答版**：
 > 字面量联合类型用于状态和事件名，可在 switch 中实现穷尽检查，减少拼写错误。
 
+<a id="FB-02-CO-A-020"></a>
 ### FB-02-CO-A-020：TypeScript 中的类型保护（Type Guards）有哪些？
 
 **题型**：概念题
@@ -2363,6 +2404,7 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 **口头回答版**：
 > 类型保护通过 typeof、instanceof、in、自定义谓词函数收窄联合类型，避免使用 as 断言。
 
+<a id="FB-02-CO-A-021"></a>
 ### FB-02-CO-A-021：泛型默认值如何与条件类型结合使用？
 
 **题型**：概念题
@@ -2396,6 +2438,7 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 **口头回答版**：
 > 泛型默认值与条件类型结合，可在未传类型时回退默认值，并按条件推导输出类型。
 ---
+<a id="FB-02-CO-A-022"></a>
 ### FB-02-CO-A-022：TypeScript 中类型断言 `as` 与尖括号语法有什么区别？
 
 **题型**：概念题
@@ -2435,6 +2478,7 @@ as 语法：value as Type。尖括号语法：&lt;Type&gt;value。两者功能�
 **口头回答版**：
 > 模块解析是指 TypeScript 编译器如何根据 import / export 语句找到对应的模块文件。 TS 提供两种解析策略： Classic（经典策略） - TS 1.6 之前的默认策略。
 
+<a id="FB-02-CO-P-001"></a>
 ### FB-02-CO-P-001：`infer` 关键字的作用是什么？
 
 **题型**：概念题
@@ -2497,6 +2541,7 @@ type C = UnwrapPromise<Promise<string>>; // string
 
 ---
 
+<a id="FB-02-CO-P-002"></a>
 ### FB-02-CO-P-002：什么是 Template Literal Types（模板字面量类型）？
 
 **题型**：概念题
@@ -2566,6 +2611,7 @@ type HoverEvent = EventName<'hover'>; // 'onHover'
 
 ---
 
+<a id="FB-02-CD-P-001"></a>
 ### FB-02-CD-P-001：手写一个类型安全的 Promise.all
 
 **题型**：手写代码题
@@ -2629,6 +2675,7 @@ const names = await all(['a', 'b']); // string[]
 
 ---
 
+<a id="FB-02-CO-P-003"></a>
 ### FB-02-CO-P-003：什么是 Recursive Types（递归类型）？
 
 **题型**：概念题
@@ -2705,6 +2752,7 @@ const data: JSONValue = {
 
 ---
 
+<a id="FB-02-CO-P-004"></a>
 ### FB-02-CO-P-004：什么是 Branded Types（品牌类型）？
 
 **题型**：概念题
@@ -2770,6 +2818,7 @@ queryUser(userId); // OK
 
 ---
 
+<a id="FB-02-CO-P-005"></a>
 ### FB-02-CO-P-005：什么是 Declaration Merging（声明合并）？
 
 **题型**：概念题
@@ -2849,6 +2898,7 @@ namespace Album {
 
 ---
 
+<a id="FB-02-CO-P-006"></a>
 ### FB-02-CO-P-006：什么是 Module Augmentation（模块增强）？
 
 **题型**：概念题
@@ -2914,6 +2964,7 @@ transport.get('/api', { customHeader: 'xxx', retryCount: 3 });
 
 ---
 
+<a id="FB-02-CO-P-007"></a>
 ### FB-02-CO-P-007：什么是 Variance（型变）？请解释协变、逆变、双变和不变。
 
 **题型**：概念题
@@ -2980,6 +3031,7 @@ const feedDog: FeedDog = feedAnimal; // OK，参数逆变
 
 ---
 
+<a id="FB-02-CO-P-008"></a>
 ### FB-02-CO-P-008：TypeScript 的类型兼容性是基于名义类型还是结构类型？
 
 **题型**：概念题
@@ -3053,6 +3105,7 @@ const p2d: Point2D = p3d; // OK，Point3D 结构满足 Point2D
 
 ---
 
+<a id="FB-02-CO-P-009"></a>
 ### FB-02-CO-P-009：`tsconfig.json` 中的 `strict` 模式包含哪些选项？
 
 **题型**：概念题
@@ -3116,6 +3169,7 @@ const p2d: Point2D = p3d; // OK，Point3D 结构满足 Point2D
 
 ---
 
+<a id="FB-02-CD-P-002"></a>
 ### FB-02-CD-P-002：手写一个类型安全的事件总线（Event Bus）
 
 **题型**：手写代码题
@@ -3202,6 +3256,7 @@ bus.on('login', ({ userId, username }) => {
 
 ---
 
+<a id="FB-02-CO-P-010"></a>
 ### FB-02-CO-P-010：Declaration Files（.d.ts）的作用是什么？
 
 **题型**：概念题
@@ -3262,6 +3317,7 @@ declare const PI: number;
 > .d.ts 文件只包含类型声明，不包含运行时逻辑。 为没有类型的 JavaScript 库提供类型定义。 声明全局变量、函数、模块。 通过 declaration: true 为 TS 库生成发布用的类型声明。
 
 ---
+<a id="FB-02-CO-P-015"></a>
 ### FB-02-CO-P-015：TypeScript 的类型兼容性是基于结构类型还是名义类型？
 
 **题型**：概念题
@@ -3295,6 +3351,7 @@ TypeScript 主要基于结构类型：只要结构兼容即可赋值，不要求
 **口头回答版**：
 > TypeScript 基于结构类型，结构兼容即可赋值；需要名义类型效果可用 Branded Type。
 
+<a id="FB-02-CO-P-016"></a>
 ### FB-02-CO-P-016：TypeScript Compiler API 可以做什么？请举一个应用场景。
 
 **题型**：概念题
@@ -3329,6 +3386,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 **口头回答版**：
 > TypeScript Compiler API 提供 AST 和类型检查能力，常用于自定义工具、文档生成和代码迁移。
 
+<a id="FB-02-CO-P-017"></a>
 ### FB-02-CO-P-017：什么是递归类型？使用递归类型要注意什么？
 
 **题型**：概念题
@@ -3361,6 +3419,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 **口头回答版**：
 > 递归类型用于自引用结构如 JSON，需注意终止条件和递归深度限制。
 
+<a id="FB-02-CO-P-018"></a>
 ### FB-02-CO-P-018：制定一个从 JavaScript 迁移到 TypeScript 的方案
 
 **题型**：概念题
@@ -3393,6 +3452,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 **口头回答版**：
 > 迁移应渐进混编，优先核心模块，逐步开启 strict，并建立 CI 类型检查。
 
+<a id="FB-02-CO-P-019"></a>
 ### FB-02-CO-P-019：如何在类型安全与开发效率之间取得平衡？
 
 **题型**：概念题
@@ -3426,6 +3486,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 **口头回答版**：
 > 核心路径严格类型，边界用 unknown，允许临时 any 并标注修复，配合运行时校验工具平衡安全与效率。
 
+<a id="FB-02-CO-P-020"></a>
 ### FB-02-CO-P-020：TypeScript 装饰器有哪些类型？其原理是什么？
 
 **题型**：概念题
@@ -3462,6 +3523,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 **口头回答版**：
 > TypeScript 装饰器分为类、方法、属性、参数装饰器，旧版基于描述符，新版基于函数包装，执行顺序由近及远。
 
+<a id="FB-02-CO-P-021"></a>
 ### FB-02-CO-P-021：类型体操的度在哪里？如何保持可维护性？
 
 **题型**：概念题
@@ -3499,11 +3561,12 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 > 类型体操适合底层库，业务代码应简单；通过命名、注释、测试和限制复杂度保持可维护。
 ---
 
-## 架构题（31 道）{#architect}
+## 架构题（30 道）{#architect}
 
 **口头回答版**：
 > .d.ts 文件只包含类型声明，不包含运行时逻辑。 为没有类型的 JavaScript 库提供类型定义。 声明全局变量、函数、模块。 通过 declaration: true 为 TS 库生成发布用的类型声明。
 
+<a id="FB-02-PE-R-001"></a>
 ### FB-02-PE-R-001：如何优化大型 TypeScript 项目的编译性能？
 
 **题型**：性能优化题
@@ -3583,6 +3646,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 ---
 
+<a id="FB-02-SD-R-001"></a>
 ### FB-02-SD-R-001：如何为大型前端项目设计类型系统架构？
 
 **题型**：系统设计题
@@ -3657,6 +3721,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 ---
 
+<a id="FB-02-EN-R-001"></a>
 ### FB-02-EN-R-001：Monorepo 中 TypeScript 配置应该如何设计？
 
 **题型**：工程化题
@@ -3736,6 +3801,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 ---
 
+<a id="FB-02-SD-R-002"></a>
 ### FB-02-SD-R-002：如何设计类型安全的 API Client？
 
 **题型**：系统设计题
@@ -3825,6 +3891,7 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 ---
 
+<a id="FB-02-SD-R-003"></a>
 ### FB-02-SD-R-003：如何在企业级应用中合理使用 Decorators？
 
 **题型**：系统设计题
@@ -3901,6 +3968,7 @@ TypeScript Decorators 可以用于类、方法、属性、参数等。请结合�
 
 ---
 
+<a id="FB-02-SC-R-001"></a>
 ### FB-02-SC-R-001：如何制定一个从 JavaScript 迁移到 TypeScript 的方案？
 
 **题型**：场景设计题
@@ -3966,6 +4034,7 @@ TypeScript Decorators 可以用于类、方法、属性、参数等。请结合�
 
 ---
 
+<a id="FB-02-CP-R-001"></a>
 ### FB-02-CP-R-001：如何在类型安全与开发效率（DX）之间取得平衡？
 
 **题型**：综合开放题
@@ -4030,6 +4099,7 @@ TypeScript 能提供更强的类型安全，但过度严格的类型系统可能
 
 ---
 
+<a id="FB-02-SD-R-004"></a>
 ### FB-02-SD-R-004：TypeScript Compiler API 可以做什么？请设计一个应用场景。
 
 **题型**：系统设计题
@@ -4115,6 +4185,7 @@ generateTypes(sourceFile);
 > TypeScript Compiler API 允许直接调用 TypeScript 编译器的内部能力，主要包括： - ts.createSourceFile() 解析源码为 AST。 - 遍历节点进行代码分析或转换。 - ts.createProgram() 创建编译程序。
 
 ---
+<a id="FB-02-CO-B-011"></a>
 ### FB-02-CO-B-011：TypeScript 和 JavaScript 有什么关系？它的核心优势是什么？
 
 **题型**：概念题
@@ -4145,15 +4216,19 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 TypeScript 在运行时也会做类型检查，把类型错误当成运行时报错来描述。
+- 把 TypeScript 说成一门与 JavaScript 无关的独立语言，不知道 TS 是 JS 的超集且最终必须编译为 JS 才能运行。
+- 列举优势时只会说"有类型"，说不出 IDE 智能提示、编译期报错、安全重构这些具体收益。
+- 混淆 `tsc` 与 Babel 的分工：tsc 同时做类型检查和降级编译，Babel 只做语法转换不做类型检查。
+
 
 **口头回答版**：
 > - TypeScript 是 JavaScript 的超集，任何合法的 JS 都是合法的 TS，TS 最终会被编译为 JS。 - 核心优势：   - 静态类型检查，提前发现错误。 - 更好的 IDE 支持（智能提示、跳转、重构）。 - 增强代码可维护性，特别适合大型项目。
 
 ---
 
+<a id="FB-02-CP-B-001"></a>
 ### FB-02-CP-B-001：`interface` 和 `type` 有什么区别？
 
 **题型**：综合开放题
@@ -4169,9 +4244,19 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 
 **参考答案**：
 
-- `interface` 主要用于描述对象/类的形状，支持声明合并和 `extends` 继承。
-- `type` 可用于定义任意类型（联合、交叉、元组、映射、条件类型等），不支持声明合并，扩展用 `&`。
-- 实际开发中：对象结构优先用 `interface`，联合/工具类型用 `type`。
+- `interface` 主要用于描述对象/类的形状，支持**声明合并**（同名 interface 自动合并）和 `extends` 继承，class 可以直接 `implements`。
+- `type` 可以为任意类型起别名：联合、交叉、元组、函数、映射、条件类型等，不支持声明合并，扩展用 `&` 交叉。
+- 二者都能描述对象结构、支持泛型，且可以互相扩展（`interface A extends B`、`type C = A & B`）。
+- 实际开发中：对象结构优先用 `interface`（报错信息更清晰、利于声明合并扩展第三方类型）；联合类型、工具类型只能用 `type`。
+
+```ts
+interface User { name: string }
+interface User { age: number } // 声明合并：{ name: string; age: number }
+
+type Status = 'idle' | 'loading'; // 联合类型只能用 type
+type Admin = User & { role: 'admin' }; // 交叉扩展
+```
+
 
 
 **补充说明**：
@@ -4186,15 +4271,19 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `type` 也支持声明合并，用同名 type 别名去扩展第三方库类型，结果重复定义报错。
+- 所有类型一律用 `type`，等到需要 `implements` 或声明合并（如给 Vue 组件扩展自定义属性类型）时发现做不到。
+- 把"interface 编译性能优于 type"当成绝对结论，实际上只有复杂交叉类型的极端场景才有可感知差异。
+- 不知道 interface 与 type 可以互相扩展，误以为二者只能二选一、不能混用。
+
 
 **口头回答版**：
 > - interface 主要用于描述对象/类的形状，支持声明合并和 extends 继承。 - type 可用于定义任意类型（联合、交叉、元组、映射、条件类型等），不支持声明合并，扩展用 &。 - 实际开发中：对象结构优先用 interface，联合/工具类型用 type。
 
 ---
 
+<a id="FB-02-CP-B-002"></a>
 ### FB-02-CP-B-002：`any`、`unknown`、`never` 的区别？
 
 **题型**：综合开放题
@@ -4210,9 +4299,23 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 
 **参考答案**：
 
-- `any`：关闭类型检查，任何操作都允许，容易引入运行时错误，应尽量避免。
-- `unknown`：类型安全的 any，任何值都可赋给 unknown，但 unknown 不能赋给具体类型，也不能调用方法，必须先做类型收窄。
-- `never`：表示永远不会发生的类型，常用于抛出错误的函数、穷尽性检查。
+- `any`：关闭类型检查。任何值可赋给 `any`，`any` 也可赋给任何类型，可任意调用属性和方法——类型错误全部被推迟到运行时。
+- `unknown`：类型安全的顶层类型。任何值可赋给 `unknown`，但 `unknown` 只能赋给 `unknown`/`any`，使用前必须先通过 typeof、instanceof 或自定义守卫收窄。
+- `never`：底层类型，表示不可能存在的值。可赋给任何类型，但除 `never` 自身外没有任何类型可赋给它。常用于永远抛错的函数、可辨识联合的穷尽性检查、条件类型中过滤联合成员。
+
+```ts
+let a: any = 1;
+a.foo(); // 编译期不拦，运行时崩溃
+
+let u: unknown = 1;
+// u.toFixed(); // Error: Object is of type 'unknown'
+if (typeof u === 'number') u.toFixed(); // OK，收窄后可用
+
+function assertNever(x: never): never {
+  throw new Error('Unexpected value: ' + x);
+}
+```
+
 
 
 **补充说明**：
@@ -4226,15 +4329,19 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `unknown` 和 `any` 行为完全一样，直接对 `unknown` 值调用方法导致编译报错后改用 `as any` 绕过。
+- 把 `never` 当 `void` 用，给正常返回的函数标注 `never`，调用处类型推导连锁出错。
+- 不知道 `never` 是所有类型的子类型，在做穷尽性检查时不写 `never` 兜底，新增联合分支后编译器无法提醒遗漏。
+- 误以为 `unknown` 不能接收任何值，实际它是最宽的顶层类型，限制只在"取值使用"一侧。
+
 
 **口头回答版**：
 > - any：关闭类型检查，任何操作都允许，容易引入运行时错误，应尽量避免。 - unknown：类型安全的 any，任何值都可赋给 unknown，但 unknown 不能赋给具体类型，也不能调用方法，必须先做类型收窄。 - never：表示永远不会发生的类型，常用于抛出错误的函数、穷尽性检查。
 
 ---
 
+<a id="FB-02-CD-B-003"></a>
 ### FB-02-CD-B-003：什么是泛型？写一个实际应用的例子。
 
 **题型**：手写代码题
@@ -4276,15 +4383,19 @@ const userRes: ApiResponse<{ name: string }> = {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把泛型函数写成 `function identity(arg: any): any`，参数与返回值的类型关联完全丢失，泛型形同虚设。
+- 返回类型与泛型参数不一致，如 `function identity<T>(arg: T): string`，破坏了"进出同型"的契约。
+- 不知道调用时类型参数可由实参推断，每次都冗余地显式写 `identity<string>('x')`。
+- 混淆泛型声明位置：接口/类的泛型跟在名字后面（`ApiResponse<T>`），函数的泛型跟在函数名后面，写错位置导致语法报错。
+
 
 **口头回答版**：
 > 泛型是在定义函数、接口、类时不预先指定具体类型，而在使用时再指定，从而提高代码复用性。
 
 ---
 
+<a id="FB-02-CO-B-012"></a>
 ### FB-02-CO-B-012：TypeScript 中的类型推断是什么？什么情况下需要显式注解？
 
 **题型**：概念题
@@ -4316,15 +4427,19 @@ TypeScript 中的类型推断是什么？什么情况下需要显式注解。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为所有变量都必须显式注解，写出 `let a: number = 1` 这类冗余代码，忽略推断能力。
+- 不知道 `let x = null` 在关闭 strictNullChecks 时推断为 `any`、开启后推断为 `null`，迁移项目时行为变化难以理解。
+- 混淆类型推断与动态类型，以为推断出的 `number` 变量之后还能赋字符串。
+- 对库/公共函数的返回值依赖推断而不显式注解，重构实现后对外类型悄悄变化，下游大面积报错才发现。
+
 
 **口头回答版**：
 > - 类型推断是 TypeScript 根据上下文自动推导类型的能力。 - 常见推断场景：变量初始化、函数返回值、数组元素、泛型参数。 - 需要显式注解的场景：   - 函数参数没有足够上下文时。 - 需要更精确类型（如字面量类型）时。
 
 ---
 
+<a id="FB-02-CP-B-003"></a>
 ### FB-02-CP-B-003：`readonly` 和 `const` 有什么区别？
 
 **题型**：综合开放题
@@ -4340,10 +4455,21 @@ TypeScript 中的类型推断是什么？什么情况下需要显式注解。
 
 **参考答案**：
 
-- `const` 用于变量声明，表示变量标识符不能重新赋值。
-- `readonly` 用于属性，表示对象的该属性不能被重新赋值。
-- `const` 是运行时/语法层面的约束；`readonly` 是类型层面的约束，编译为 JS 后消失。
-- `readonly` 只对属性引用生效，如果属性是对象，对象内部仍可修改。
+- `const` 用于**变量声明**，表示变量绑定不能重新赋值；对引用类型，对象内部属性仍可修改。
+- `readonly` 用于 interface/class 的**属性**或数组/元组类型（`readonly T[]`），表示该属性不能被重新赋值。它是纯类型层面的约束，编译为 JS 后完全消失。
+- 作用对象不同：`const` 管变量绑定，`readonly` 管属性；`const` 有运行时语义，`readonly` 只在编译期生效。
+- `readonly` 是浅层只读：属性值是对象时，对象内部属性仍可修改，深只读需要递归的 `DeepReadonly` 类型。
+
+```ts
+const user = { name: 'Tom' };
+// user = {};        // Error: 不能给 const 变量重新赋值
+user.name = 'Jerry'; // OK：const 不限制对象内部
+
+interface Config { readonly host: string }
+const cfg: Config = { host: 'localhost' };
+// cfg.host = 'x';   // Error: 只读属性
+```
+
 
 
 **补充说明**：
@@ -4358,15 +4484,19 @@ TypeScript 中的类型推断是什么？什么情况下需要显式注解。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `const` 声明的对象完全不可变，不知道 `const user = {}` 之后仍可修改 `user.name`。
+- 认为 `readonly` 在运行时也提供保护，发现编译产物里毫无痕迹时误以为是配置问题。
+- 把 `readonly` 当成深只读，修改嵌套对象属性被放行时误判为 TypeScript 的 bug。
+- 试图用 `readonly` 修饰局部变量（语法不支持），变量不可重新赋值应该用 `const`。
+
 
 **口头回答版**：
 > - const 用于变量声明，表示变量标识符不能重新赋值。 - readonly 用于属性，表示对象的该属性不能被重新赋值。 - const 是运行时/语法层面的约束；readonly 是类型层面的约束，编译为 JS 后消失。 - readonly 只对属性引用生效，如果属性是对象，对象内部仍可修改。
 
 ---
 
+<a id="FB-02-CP-B-004"></a>
 ### FB-02-CP-B-004：如何实现可选属性？`?` 和 `undefined` 有什么区别？
 
 **题型**：综合开放题
@@ -4408,6 +4538,7 @@ TypeScript 中的类型推断是什么？什么情况下需要显式注解。
 
 ---
 
+<a id="FB-02-CD-A-004"></a>
 ### FB-02-CD-A-004：什么是泛型约束？写一个带约束的泛型函数。
 
 **题型**：手写代码题
@@ -4463,6 +4594,7 @@ function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
 
 ---
 
+<a id="FB-02-CO-A-011"></a>
 ### FB-02-CO-A-011：解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。
 
 **题型**：概念题
@@ -4515,6 +4647,7 @@ type Getters<T> = {
 
 ---
 
+<a id="FB-02-CD-A-005"></a>
 ### FB-02-CD-A-005：什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。
 
 **题型**：手写代码题
@@ -4566,6 +4699,7 @@ type MyPick<T, K extends keyof T> = {
 
 ---
 
+<a id="FB-02-CD-A-006"></a>
 ### FB-02-CD-A-006：解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。
 
 **题型**：手写代码题
@@ -4612,6 +4746,7 @@ type R = MyExtract<"a" | "b" | "c", "a" | "c">; // "a" | "c"
 
 ---
 
+<a id="FB-02-CD-A-007"></a>
 ### FB-02-CD-A-007：什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。
 
 **题型**：手写代码题
@@ -4654,6 +4789,7 @@ type MyParameters<T extends (...args: any[]) => any> =
 
 ---
 
+<a id="FB-02-CO-A-012"></a>
 ### FB-02-CO-A-012：解释 discriminated union（可辨识联合），并说明其优势。
 
 **题型**：概念题
@@ -4708,6 +4844,7 @@ function area(s: Shape) {
 
 ---
 
+<a id="FB-02-CO-A-013"></a>
 ### FB-02-CO-A-013：如何处理第三方库没有类型声明的问题？
 
 **题型**：概念题
@@ -4754,6 +4891,7 @@ declare module "my-lib" {
 
 ---
 
+<a id="FB-02-CO-P-011"></a>
 ### FB-02-CO-P-011：解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。
 
 **题型**：概念题
@@ -4791,6 +4929,7 @@ declare module "my-lib" {
 
 ---
 
+<a id="FB-02-CO-P-012"></a>
 ### FB-02-CO-P-012：什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。
 
 **题型**：概念题
@@ -4838,6 +4977,7 @@ type DeepReadonly<T> = {
 
 ---
 
+<a id="FB-02-SD-P-001"></a>
 ### FB-02-SD-P-001：如何设计一个类型安全的前端 API 请求层？
 
 **题型**：系统设计题
@@ -4899,6 +5039,7 @@ const user = await request<User>("/api/user/1");
 
 ---
 
+<a id="FB-02-SC-P-001"></a>
 ### FB-02-SC-P-001：解释 `declare`、`namespace`、`module` 的区别与使用场景。
 
 **题型**：场景设计题
@@ -4942,6 +5083,7 @@ const user = await request<User>("/api/user/1");
 
 ---
 
+<a id="FB-02-CO-P-013"></a>
 ### FB-02-CO-P-013：Vue3 和 React 中是如何利用 TypeScript 类型系统的？
 
 **题型**：概念题
@@ -4986,6 +5128,7 @@ React：
 
 ---
 
+<a id="FB-02-SC-P-002"></a>
 ### FB-02-SC-P-002：TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？
 
 **题型**：场景设计题
@@ -5033,6 +5176,7 @@ TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中�
 
 ---
 
+<a id="FB-02-CP-P-001"></a>
 ### FB-02-CP-P-001：`satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？
 
 **题型**：综合开放题
@@ -5088,6 +5232,7 @@ const c3 = { host: "localhost", port: 3000 } satisfies Config;
 
 ---
 
+<a id="FB-02-CO-P-014"></a>
 ### FB-02-CO-P-014：什么是 Branded Type？它解决了什么问题？
 
 **题型**：概念题
@@ -5137,43 +5282,6 @@ queryOrder(uid); // ❌ 编译报错
 
 ---
 
-### FB-02-PE-P-001：如何优化大型 TypeScript 项目的编译性能？
-
-**题型**：性能优化题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：02 TypeScript
-**标签**：类型安全、泛型、类型推断、类型收窄、tsconfig
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-如何优化大型 TypeScript 项目的编译性能。
-
-**参考答案**：
-
-配置层面：
-- 开启 `skipLibCheck: true` 跳过 `.d.ts` 类型检查。
-- 使用 `isolatedModules: true` 配合 swc/esbuild 转译。
-- 合理设置 `include` / `exclude`，避免扫描无关文件。
-- 使用 `moduleResolution: bundler`。
-
-工程层面：
-- Project References：把大项目拆分为多个子项目，独立编译。
-- 类型检查与转译分离：swc/esbuild 做转译，`tsc --noEmit` 做类型检查。
-- 用 `fork-ts-checker-webpack-plugin` 在 Webpack 中并行类型检查。
-
-代码层面：
-- 避免深层嵌套的条件类型和无限递归类型。
-- 控制联合类型大小，使用可辨识联合替代巨型联合。
-- 为复杂函数显式标注返回类型，减少推断负担。
-
-**评分维度**：
-- 能说出 3 个以上配置优化（30%）。
-- 能说明 Project References 或类型检查分离（30%）。
-- 能给出代码层面建议（40%）。
-
----
 ## 面试准备建议
 
 1. 手写工具类型：Partial、Readonly、Pick、Omit、ReturnType、Parameters、Exclude、Extract。

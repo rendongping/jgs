@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-16-CO-B-001"></a>
 ### FB-16-CO-B-001：Vue 2 和 Vue 3 有哪些核心区别？
 
 **题型**：概念题
@@ -76,6 +77,7 @@
 
 ---
 
+<a id="FB-16-CO-B-002"></a>
 ### FB-16-CO-B-002：Options API 和 Composition API 有什么区别？
 
 **题型**：概念题
@@ -159,6 +161,7 @@ const increment = () => count.value++;
 
 ---
 
+<a id="FB-16-CO-B-003"></a>
 ### FB-16-CO-B-003：v-model 的原理是什么？常见的修饰符有哪些？
 
 **题型**：概念题
@@ -242,6 +245,7 @@ Vue 3 支持多个 v-model：
 
 ---
 
+<a id="FB-16-CO-B-004"></a>
 ### FB-16-CO-B-004：v-if 和 v-show 有什么区别？
 
 **题型**：概念题
@@ -296,6 +300,7 @@ Vue 3 支持多个 v-model：
 
 ---
 
+<a id="FB-16-CO-B-005"></a>
 ### FB-16-CO-B-005：v-for 中的 key 有什么作用？为什么不推荐用 index？
 
 **题型**：概念题
@@ -363,6 +368,7 @@ Vue 3 支持多个 v-model：
 
 ---
 
+<a id="FB-16-CO-B-006"></a>
 ### FB-16-CO-B-006：computed、methods 和 watch 有什么区别？
 
 **题型**：概念题
@@ -441,6 +447,7 @@ watch(search, (newVal, oldVal) => {
 
 ---
 
+<a id="FB-16-CO-B-007"></a>
 ### FB-16-CO-B-007：Vue 组件间通信有哪些方式？
 
 **题型**：概念题
@@ -521,6 +528,7 @@ Vue 组件间通信方式：
 
 ---
 
+<a id="FB-16-CO-B-008"></a>
 ### FB-16-CO-B-008：Vue 中如何实现受控组件？
 
 **题型**：概念题 / 手写代码题
@@ -609,6 +617,7 @@ const text = ref('');
 
 ## 进阶题（9 道）{#advanced}
 
+<a id="FB-16-CO-A-009"></a>
 ### FB-16-CO-A-009：Vue 3 的响应式 API 有哪些？ref 和 reactive 有什么区别？
 
 **题型**：概念题
@@ -689,6 +698,7 @@ console.log(user.name); // Tom
 
 ---
 
+<a id="FB-16-CO-A-010"></a>
 ### FB-16-CO-A-010：watch 和 watchEffect 有什么区别？
 
 **题型**：概念题
@@ -770,6 +780,7 @@ watchEffect(() => {
 
 ---
 
+<a id="FB-16-CO-A-011"></a>
 ### FB-16-CO-A-011：provide 和 inject 是什么？有什么注意事项？
 
 **题型**：概念题
@@ -860,6 +871,7 @@ provide('increment', increment);
 
 ---
 
+<a id="FB-16-CO-A-012"></a>
 ### FB-16-CO-A-012：Vue 3 的生命周期钩子有哪些？Composition API 中如何使用？
 
 **题型**：概念题
@@ -946,6 +958,7 @@ onUnmounted(() => {
 
 ---
 
+<a id="FB-16-CO-A-013"></a>
 ### FB-16-CO-A-013：Vue 的 nextTick 是什么？什么时候需要使用？
 
 **题型**：概念题 / 代码分析题
@@ -1019,6 +1032,7 @@ async function update() {
 
 ---
 
+<a id="FB-16-CO-A-014"></a>
 ### FB-16-CO-A-014：Vue 中的 KeepAlive 是什么？如何使用？
 
 **题型**：概念题
@@ -1100,6 +1114,7 @@ async function update() {
 
 ---
 
+<a id="FB-16-CO-A-015"></a>
 ### FB-16-CO-A-015：Vue Router v4 有哪些核心变化？
 
 **题型**：概念题
@@ -1198,6 +1213,7 @@ router.beforeEach((to, from, next) => {
 
 ---
 
+<a id="FB-16-CO-A-016"></a>
 ### FB-16-CO-A-016：Vuex 和 Pinia 有什么区别？新项目该选哪个？
 
 **题型**：概念题
@@ -1289,6 +1305,7 @@ const store = createStore({
 
 ---
 
+<a id="FB-16-CO-A-017"></a>
 ### FB-16-CO-A-017：Vue 中的插槽（Slot）有哪些类型？如何使用作用域插槽？
 
 **题型**：概念题 / 手写代码题
@@ -1383,7 +1400,7 @@ const list = [{ id: 1, name: 'A' }, { id: 2, name: 'B' }];
 
 **相关题目**：
 - [FB-16-CO-B-008 受控组件](#FB-16-CO-B-008)
-- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-031)
+- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-027)
 
 **参考资源**：
 - [Vue 官方文档 - Slots](https://vuejs.org/guide/components/slots.html)
@@ -1396,6 +1413,7 @@ const list = [{ id: 1, name: 'A' }, { id: 2, name: 'B' }];
 
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-16-FS-P-018"></a>
 ### FB-16-FS-P-018：Vue 3 的响应式原理是什么？为什么用 Proxy 替代 Object.defineProperty？
 
 **题型**：框架原理题
@@ -1501,6 +1519,7 @@ function reactive(target) {
 
 ---
 
+<a id="FB-16-FS-P-019"></a>
 ### FB-16-FS-P-019：Vue 3 的编译器做了哪些优化？PatchFlag 和静态提升是什么？
 
 **题型**：框架原理题
@@ -1601,6 +1620,7 @@ export function render(_ctx, _cache) {
 
 ---
 
+<a id="FB-16-FS-P-020"></a>
 ### FB-16-FS-P-020：Vue 中常见的响应式“坑”有哪些？如何避免？
 
 **题型**：框架原理题 / 代码分析题
@@ -1698,6 +1718,7 @@ state.count++; // 0 变成 1，不需要 .value
 
 ---
 
+<a id="FB-16-FS-P-021"></a>
 ### FB-16-FS-P-021：Vue 的 Diff 算法是怎么工作的？
 
 **题型**：框架原理题
@@ -1777,6 +1798,7 @@ Vue 3 优化：
 
 ---
 
+<a id="FB-16-CO-P-022"></a>
 ### FB-16-CO-P-022：`script setup` 解决了什么问题？defineProps、defineEmits、defineExpose 怎么用？
 
 **题型**：概念题 / 手写代码题
@@ -1875,6 +1897,7 @@ defineExpose({ focus });
 
 ---
 
+<a id="FB-16-PE-P-023"></a>
 ### FB-16-PE-P-023：Vue 应用有哪些性能优化手段？
 
 **题型**：性能优化题
@@ -1961,7 +1984,7 @@ defineExpose({ focus });
 
 **相关题目**：
 - [FB-16-CO-B-004 v-if 与 v-show](#FB-16-CO-B-004)
-- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-031)
+- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-027)
 
 **参考资源**：
 - [Vue 官方文档 - Performance](https://vuejs.org/guide/best-practices/performance.html)
@@ -1972,6 +1995,7 @@ defineExpose({ focus });
 
 ---
 
+<a id="FB-16-FS-P-024"></a>
 ### FB-16-FS-P-024：Vue 3 的 Teleport、Suspense、Fragment 分别是什么？
 
 **题型**：概念题
@@ -2065,6 +2089,7 @@ defineExpose({ focus });
 
 ---
 
+<a id="FB-16-FS-P-025"></a>
 ### FB-16-FS-P-025：Vue SSR / Nuxt 3 中有哪些需要注意的问题？
 
 **题型**：框架原理题 / 场景设计题
@@ -2145,8 +2170,9 @@ Nuxt 3 是 Vue 3 的官方 SSR/SSG 框架，主要特性：
 
 ---
 
-## 架构题（14 道）{#architect}
+## 架构题（71 道）{#architect}
 
+<a id="FB-16-SD-R-026"></a>
 ### FB-16-SD-R-026：如何设计一个大型的 Vue 前端应用架构？
 
 **题型**：系统设计题
@@ -2245,6 +2271,7 @@ src/
 
 ---
 
+<a id="FB-16-SD-R-027"></a>
 ### FB-16-SD-R-027：如何设计一个高质量的 Vue 组件库？
 
 **题型**：系统设计题
@@ -2335,6 +2362,7 @@ src/
 
 ---
 
+<a id="FB-16-SD-R-028"></a>
 ### FB-16-SD-R-028：微前端架构下使用 Vue 有哪些关键考虑点？
 
 **题型**：系统设计题
@@ -2416,6 +2444,7 @@ qiankun vs Module Federation：
 
 ---
 
+<a id="FB-16-SD-R-029"></a>
 ### FB-16-SD-R-029：Vue 2 项目如何迁移到 Vue 3？
 
 **题型**：系统设计题
@@ -2503,6 +2532,7 @@ qiankun vs Module Federation：
 
 ---
 
+<a id="FB-16-SD-R-030"></a>
 ### FB-16-SD-R-030：Vue 配合 TypeScript 有哪些最佳实践和挑战？
 
 **题型**：系统设计题
@@ -2590,7 +2620,7 @@ const el = ref<HTMLInputElement | null>(null);
 
 **相关题目**：
 - [FB-16-CO-P-022 script setup](#FB-16-CO-P-022)
-- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-031)
+- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-027)
 
 **参考资源**：
 - [Vue 官方文档 - TypeScript](https://vuejs.org/guide/typescript/overview.html)
@@ -2601,6 +2631,7 @@ const el = ref<HTMLInputElement | null>(null);
 
 ---
 
+<a id="FB-16-SD-R-031"></a>
 ### FB-16-SD-R-031：如何基于 Vue 设计一个低代码表单引擎？
 
 **题型**：系统设计题
@@ -2696,7 +2727,7 @@ const el = ref<HTMLInputElement | null>(null);
 - 如何实现表单字段的异步数据源？
 
 **相关题目**：
-- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-031)
+- [FB-16-SD-R-027 Vue 组件库设计](#FB-16-SD-R-027)
 - [FB-16-CO-A-017 Vue 插槽](#FB-16-CO-A-017)
 
 **参考资源**：
@@ -2709,6 +2740,7 @@ const el = ref<HTMLInputElement | null>(null);
 
 ---
 
+<a id="FB-16-CO-B-009"></a>
 ### FB-16-CO-B-009：Vue 3 中常用的内置指令有哪些？
 
 **题型**：概念题
@@ -2773,6 +2805,7 @@ const el = ref<HTMLInputElement | null>(null);
 
 ---
 
+<a id="FB-16-CA-B-001"></a>
 ### FB-16-CA-B-001：分析以下代码的输出
 
 **题型**：代码分析题
@@ -2841,6 +2874,7 @@ function increment() {
 
 ---
 
+<a id="FB-16-CD-B-001"></a>
 ### FB-16-CD-B-001：手写一个支持删除的 TodoItem 组件
 
 **题型**：手写代码题
@@ -2937,6 +2971,7 @@ function onDelete(id) {
 
 ---
 
+<a id="FB-16-SC-B-001"></a>
 ### FB-16-SC-B-001：如何封装一个可复用的 Vue Button 组件？
 
 **题型**：场景设计题
@@ -3016,6 +3051,7 @@ function handleClick(e) {
 
 ---
 
+<a id="FB-16-EN-B-001"></a>
 ### FB-16-EN-B-001：Vue CLI 和 Vite 创建项目有什么区别？
 
 **题型**：工程化题
@@ -3073,6 +3109,7 @@ function handleClick(e) {
 
 ---
 
+<a id="FB-16-SE-B-001"></a>
 ### FB-16-SE-B-001：Vue 中常见的 XSS 风险有哪些？如何防范？
 
 **题型**：安全题
@@ -3134,6 +3171,7 @@ function handleClick(e) {
 
 ---
 
+<a id="FB-16-PE-B-001"></a>
 ### FB-16-PE-B-001：如何避免 Vue 组件不必要的重渲染？
 
 **题型**：性能优化题
@@ -3196,6 +3234,7 @@ function handleClick(e) {
 
 ---
 
+<a id="FB-16-CP-B-001"></a>
 ### FB-16-CP-B-001：Vue 开发与原生 HTML/JS 开发相比有哪些优缺点？
 
 **题型**：综合开放题
@@ -3266,6 +3305,7 @@ Vue 缺点：
 
 ## 进阶题（9 道）{#advanced-2}
 
+<a id="FB-16-CO-A-018"></a>
 ### FB-16-CO-A-018：Vue 3 中如何编写自定义指令？
 
 **题型**：概念题 / 手写代码题
@@ -3357,6 +3397,7 @@ app.mount('#app');
 
 ---
 
+<a id="FB-16-CA-A-001"></a>
 ### FB-16-CA-A-001：分析以下响应式代码的执行结果
 
 **题型**：代码分析题
@@ -3432,6 +3473,7 @@ function update() {
 
 ---
 
+<a id="FB-16-SC-A-001"></a>
 ### FB-16-SC-A-001：如何设计一个带搜索和筛选的商品列表组件？
 
 **题型**：场景设计题
@@ -3524,6 +3566,7 @@ const filteredProducts = computed(() => {
 
 ---
 
+<a id="FB-16-SD-A-001"></a>
 ### FB-16-SD-A-001：如何设计 Vue 项目的权限路由系统？
 
 **题型**：系统设计题
@@ -3606,6 +3649,7 @@ router.beforeEach((to, from, next) => {
 
 ---
 
+<a id="FB-16-FS-A-001"></a>
 ### FB-16-FS-A-001：Vue 3 的 Scheduler 调度器是如何工作的？
 
 **题型**：框架原理题
@@ -3666,6 +3710,7 @@ Scheduler 作用：
 
 ---
 
+<a id="FB-16-PE-A-001"></a>
 ### FB-16-PE-A-001：Vue 长列表性能优化有哪些方案？
 
 **题型**：性能优化题
@@ -3738,6 +3783,7 @@ Scheduler 作用：
 
 ---
 
+<a id="FB-16-EN-A-001"></a>
 ### FB-16-EN-A-001：Vue 项目中 ESLint、Prettier 和 Vitest 如何集成？
 
 **题型**：工程化题
@@ -3835,6 +3881,7 @@ export default defineConfig({
 
 ---
 
+<a id="FB-16-SE-A-001"></a>
 ### FB-16-SE-A-001：Vue 中如何安全地使用 v-html？
 
 **题型**：安全题
@@ -3908,6 +3955,7 @@ const safeHtml = computed(() => DOMPurify.sanitize(raw.value));
 
 ---
 
+<a id="FB-16-CP-A-001"></a>
 ### FB-16-CP-A-001：Vue 单页应用的 SEO 优化有哪些思路？
 
 **题型**：综合开放题
@@ -3979,6 +4027,7 @@ SEO 问题：
 
 ## 深入题（9 道）{#proficient-2}
 
+<a id="FB-16-FS-P-026"></a>
 ### FB-16-FS-P-026：Vue 3 的 effectScope 是什么？有什么作用？
 
 **题型**：框架原理题
@@ -4056,6 +4105,7 @@ scope.stop();
 
 ---
 
+<a id="FB-16-CO-P-023"></a>
 ### FB-16-CO-P-023：Vue 3 中 toRef、toRefs、isRef、unref 有什么区别？
 
 **题型**：概念题 / 代码分析题
@@ -4126,6 +4176,7 @@ const { name, age } = toRefs(user);
 
 ---
 
+<a id="FB-16-CA-P-001"></a>
 ### FB-16-CA-P-001：分析异步组件与 Suspense 的错误处理行为
 
 **题型**：代码分析题
@@ -4214,6 +4265,7 @@ onErrorCaptured((err) => {
 
 ---
 
+<a id="FB-16-CD-P-001"></a>
 ### FB-16-CD-P-001：手写一个 useEventListener Composable
 
 **题型**：手写代码题
@@ -4303,6 +4355,7 @@ useEventListener(window, 'resize', () => console.log('resized'));
 
 ---
 
+<a id="FB-16-SC-P-001"></a>
 ### FB-16-SC-P-001：如何设计一个可拖拽排序的 Vue 列表组件？
 
 **题型**：场景设计题
@@ -4388,6 +4441,7 @@ onMounted(() => {
 
 ---
 
+<a id="FB-16-PE-P-024"></a>
 ### FB-16-PE-P-024：Vue 应用首屏加载性能如何系统优化？
 
 **题型**：性能优化题
@@ -4474,6 +4528,7 @@ onMounted(() => {
 
 ---
 
+<a id="FB-16-SE-P-001"></a>
 ### FB-16-SE-P-001：Vue 应用中如何防御 CSRF 攻击？
 
 **题型**：安全题
@@ -4542,6 +4597,7 @@ Vue 中实践：
 
 ---
 
+<a id="FB-16-EN-P-001"></a>
 ### FB-16-EN-P-001：如何使用 Vite 构建一个支持 Tree Shaking 的 Vue 组件库？
 
 **题型**：工程化题
@@ -4640,6 +4696,7 @@ export { default as Input } from './Input.vue';
 
 ---
 
+<a id="FB-16-CP-P-001"></a>
 ### FB-16-CP-P-001：Vue 与 React 生态选型时应考虑哪些因素？
 
 **题型**：综合开放题
@@ -4712,6 +4769,7 @@ export { default as Input } from './Input.vue';
 
 ## 架构题（39 道）{#architect-2}
 
+<a id="FB-16-SD-R-032"></a>
 ### FB-16-SD-R-032：如何设计 Vue 中后台管理系统的模块架构？
 
 **题型**：系统设计题
@@ -4804,6 +4862,7 @@ src/
 
 ---
 
+<a id="FB-16-SD-R-033"></a>
 ### FB-16-SD-R-033：Vue 应用全球化（i18n）架构如何设计？
 
 **题型**：系统设计题
@@ -4893,6 +4952,7 @@ async function loadLocaleMessages(locale) {
 
 ---
 
+<a id="FB-16-SD-R-034"></a>
 ### FB-16-SD-R-034：Vue 前端监控与错误追踪体系如何建设？
 
 **题型**：系统设计题
@@ -4973,6 +5033,7 @@ monitor/
 
 ---
 
+<a id="FB-16-SD-R-035"></a>
 ### FB-16-SD-R-035：Vue 3 + TypeScript + Monorepo 企业级工程架构如何设计？
 
 **题型**：系统设计题
@@ -5060,6 +5121,7 @@ packages/
 
 ---
 
+<a id="FB-16-SD-R-036"></a>
 ### FB-16-SD-R-036：Vue 项目 CI/CD 与自动化发布流程如何设计？
 
 **题型**：系统设计题
@@ -5156,6 +5218,7 @@ jobs:
 
 ---
 
+<a id="FB-16-SD-R-037"></a>
 ### FB-16-SD-R-037：如何基于 Vue 设计一个可扩展的插件系统？
 
 **题型**：系统设计题
@@ -5257,6 +5320,7 @@ class PluginSystem {
 
 ---
 
+<a id="FB-16-SD-R-038"></a>
 ### FB-16-SD-R-038：Vue 服务端渲染（SSR）架构如何设计？
 
 **题型**：系统设计题
@@ -5332,6 +5396,7 @@ class PluginSystem {
 
 ---
 
+<a id="FB-16-SD-R-039"></a>
 ### FB-16-SD-R-039：Vue 中实现设计系统与主题定制的架构方案是什么？
 
 **题型**：系统设计题
@@ -5425,6 +5490,7 @@ design-system/
 
 ---
 
+<a id="FB-16-SD-R-040"></a>
 ### FB-16-SD-R-040：Vue 应用从 0 到 1 的技术选型与演进路线如何规划？
 
 **题型**：系统设计题
@@ -5497,6 +5563,7 @@ design-system/
 **口头回答版**：
 > 从 0 到 1 的 Vue 项目，MVP 阶段用 Vue 3 + Vite + TypeScript，状态简单用 Composable，复杂了上 Pinia。成长阶段加规范、拆分模块、E2E、监控。成熟阶段做 Monorepo、自研组件库、SSR/SSG、微前端。关键是按业务规模演进，别一开始就过度设计。
 
+<a id="FB-16-CO-B-010"></a>
 ### FB-16-CO-B-010：Vue 中 v-bind 和 v-on 的简写是什么？
 
 **题型**：概念题
@@ -5559,6 +5626,7 @@ design-system/
 
 ---
 
+<a id="FB-16-CO-B-011"></a>
 ### FB-16-CO-B-011：Vue 中的 computed setter 是什么？
 
 **题型**：概念题
@@ -5622,6 +5690,7 @@ const fullName = computed({
 
 ---
 
+<a id="FB-16-CO-B-012"></a>
 ### FB-16-CO-B-012：Vue 中的 watch 的 deep 和 immediate 选项作用？
 
 **题型**：概念题
@@ -5685,6 +5754,7 @@ watch(user, (newVal) => {
 
 ---
 
+<a id="FB-16-CO-B-013"></a>
 ### FB-16-CO-B-013：Vue 中的组件 name 有什么用？
 
 **题型**：概念题
@@ -5759,6 +5829,7 @@ export default { name: 'MyComponent' };
 
 ---
 
+<a id="FB-16-CO-B-014"></a>
 ### FB-16-CO-B-014：Vue 中 $emit 和 defineEmits 的区别？
 
 **题型**：概念题
@@ -5828,6 +5899,7 @@ function handleClick() {
 
 ---
 
+<a id="FB-16-CO-B-015"></a>
 ### FB-16-CO-B-015：Vue 3 中的 Suspense 是什么？
 
 **题型**：概念题
@@ -5895,6 +5967,7 @@ const data = await fetchData();
 
 ---
 
+<a id="FB-16-CO-B-016"></a>
 ### FB-16-CO-B-016：Vue 中的 mixin 有什么优缺点？
 
 **题型**：概念题
@@ -5961,6 +6034,7 @@ const data = await fetchData();
 
 ---
 
+<a id="FB-16-CO-A-019"></a>
 ### FB-16-CO-A-019：Vue 中如何正确使用 ref 和 reactive？
 
 **题型**：概念题
@@ -6039,6 +6113,7 @@ user.name = 'Jerry';
 
 ---
 
+<a id="FB-16-CO-A-020"></a>
 ### FB-16-CO-A-020：Vue 3 的 emits 选项有什么作用？
 
 **题型**：概念题
@@ -6118,6 +6193,7 @@ emits: {
 
 ---
 
+<a id="FB-16-CO-A-021"></a>
 ### FB-16-CO-A-021：Vue 中的 template refs 如何使用？
 
 **题型**：概念题
@@ -6211,6 +6287,7 @@ defineExpose({ someMethod });
 
 ---
 
+<a id="FB-16-CO-A-022"></a>
 ### FB-16-CO-A-022：Vue 中的 transition 和 transition-group 区别？
 
 **题型**：概念题
@@ -6284,6 +6361,7 @@ defineExpose({ someMethod });
 
 ---
 
+<a id="FB-16-CO-A-023"></a>
 ### FB-16-CO-A-023：Vue 中的 props 校验怎么做？
 
 **题型**：概念题
@@ -6371,6 +6449,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 ---
 
+<a id="FB-16-CO-A-024"></a>
 ### FB-16-CO-A-024：Vue 中如何处理组件卸载时的副作用？
 
 **题型**：概念题
@@ -6442,6 +6521,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 ---
 
+<a id="FB-16-CO-A-025"></a>
 ### FB-16-CO-A-025：Vue 中的 defineAsyncComponent 怎么用？
 
 **题型**：概念题
@@ -6522,6 +6602,7 @@ const AsyncComp = defineAsyncComponent({
 
 ---
 
+<a id="FB-16-FS-P-027"></a>
 ### FB-16-FS-P-027：Vue 3 的 Compiler 优化细节有哪些？
 
 **题型**：原理题
@@ -6600,6 +6681,7 @@ return (_openBlock(), _createElementBlock("div", null, [
 
 ---
 
+<a id="FB-16-FS-P-028"></a>
 ### FB-16-FS-P-028：Vue 的响应式系统如何处理数组和集合？
 
 **题型**：原理题
@@ -6664,6 +6746,7 @@ Vue 3 为 Set 和 Map 提供了响应式包装 `reactive(new Set())`、`reactive
 
 ---
 
+<a id="FB-16-FS-P-029"></a>
 ### FB-16-FS-P-029：Vue 3 的 scheduler 和 flush 模式是什么？
 
 **题型**：原理题
@@ -6728,6 +6811,7 @@ watchEffect(callback, { flush: 'post' });
 
 ---
 
+<a id="FB-16-PE-P-025"></a>
 ### FB-16-PE-P-025：Vue 长列表虚拟滚动实现
 
 **题型**：性能题
@@ -6816,6 +6900,7 @@ function onScroll(e) {
 
 ---
 
+<a id="FB-16-CO-P-024"></a>
 ### FB-16-CO-P-024：Vue 3 的 defineModel 是什么？
 
 **题型**：概念题
@@ -6900,6 +6985,7 @@ const model = defineModel({ default: 'hello', required: true });
 
 ---
 
+<a id="FB-16-CO-P-025"></a>
 ### FB-16-CO-P-025：Vue 中的 h 函数和 render 函数
 
 **题型**：概念题
@@ -6985,6 +7071,7 @@ export default {
 
 ---
 
+<a id="FB-16-PE-P-026"></a>
 ### FB-16-PE-P-026：Vue 应用构建产物优化
 
 **题型**：性能题
@@ -7050,6 +7137,7 @@ export default {
 
 ---
 
+<a id="FB-16-CO-P-026"></a>
 ### FB-16-CO-P-026：Vue 中的 Suspense 和 async setup
 
 **题型**：概念题
@@ -7126,6 +7214,7 @@ const data = await fetchData();
 
 ---
 
+<a id="FB-16-SD-R-041"></a>
 ### FB-16-SD-R-041：Vue 设计系统与组件库架构
 
 **题型**：系统设计题
@@ -7207,6 +7296,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-042"></a>
 ### FB-16-SD-R-042：Vue 应用性能监控体系
 
 **题型**：系统设计题
@@ -7277,6 +7367,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-043"></a>
 ### FB-16-SD-R-043：Vue 微前端改造方案
 
 **题型**：系统设计题
@@ -7344,6 +7435,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-044"></a>
 ### FB-16-SD-R-044：Vue SSR 缓存策略
 
 **题型**：系统设计题
@@ -7409,6 +7501,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-045"></a>
 ### FB-16-SD-R-045：Vue 应用安全架构
 
 **题型**：系统设计题
@@ -7479,6 +7572,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-046"></a>
 ### FB-16-SD-R-046：Vue 低代码平台设计
 
 **题型**：系统设计题
@@ -7558,6 +7652,7 @@ playground/        # 示例和调试
 
 ---
 
+<a id="FB-16-SD-R-047"></a>
 ### FB-16-SD-R-047：Vue 组件库跨框架支持
 
 **题型**：系统设计题
@@ -7631,6 +7726,7 @@ packages/
 
 ---
 
+<a id="FB-16-SD-R-048"></a>
 ### FB-16-SD-R-048：Vue 项目国际化架构
 
 **题型**：系统设计题

@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-52-CO-B-001"></a>
 ### FB-52-CO-B-001：低代码（Low-Code）和无代码（No-Code）有什么区别？
 
 **题型**：概念题
@@ -79,6 +80,7 @@
 
 ---
 
+<a id="FB-52-CO-B-002"></a>
 ### FB-52-CO-B-002：什么是搭建协议（Schema）？它在低代码平台中起什么作用？
 
 **题型**：概念题
@@ -166,6 +168,7 @@ Schema 设计的关键原则：
 
 ---
 
+<a id="FB-52-CO-B-003"></a>
 ### FB-52-CO-B-003：低代码平台的组件物料一般由哪些部分组成？
 
 **题型**：概念题
@@ -274,6 +277,7 @@ Schema 设计的关键原则：
 
 ---
 
+<a id="FB-52-CO-B-004"></a>
 ### FB-52-CO-B-004：属性面板（Setter）在低代码平台中的作用是什么？
 
 **题型**：概念题
@@ -359,6 +363,7 @@ Schema 设计的关键原则：
 
 ---
 
+<a id="FB-52-CO-B-005"></a>
 ### FB-52-CO-B-005：低代码平台中的数据绑定有哪些常见方式？
 
 **题型**：概念题
@@ -449,6 +454,7 @@ Schema 设计的关键原则：
 
 ---
 
+<a id="FB-52-CA-B-006"></a>
 ### FB-52-CA-B-006：下面 Schema 渲染后的结果是什么？
 
 **题型**：代码分析题
@@ -550,6 +556,7 @@ Schema 设计的关键原则：
 
 ---
 
+<a id="FB-52-CD-B-007"></a>
 ### FB-52-CD-B-007：请手写一个简单的 Schema 渲染器
 
 **题型**：手写代码题
@@ -705,6 +712,7 @@ export default Renderer;
 
 ---
 
+<a id="FB-52-SC-B-008"></a>
 ### FB-52-SC-B-008：如何设计一个低代码表单设计器？
 
 **题型**：场景设计题
@@ -816,6 +824,7 @@ export default Renderer;
 ---
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-52-CO-A-001"></a>
 ### FB-52-CO-A-001：低代码平台中的事件与动作编排机制是如何工作的？
 
 **题型**：概念题
@@ -937,6 +946,7 @@ async function executeActions(actions, context) {
 
 ---
 
+<a id="FB-52-CO-A-002"></a>
 ### FB-52-CO-A-002：低代码表单设计器中的关键技术点有哪些？
 
 **题型**：概念题
@@ -1032,6 +1042,7 @@ async function executeActions(actions, context) {
 
 ---
 
+<a id="FB-52-CO-A-003"></a>
 ### FB-52-CO-A-003：低代码表格设计器需要解决哪些核心问题？
 
 **题型**：概念题
@@ -1137,6 +1148,7 @@ async function executeActions(actions, context) {
 
 ---
 
+<a id="FB-52-CD-A-004"></a>
 ### FB-52-CD-A-004：请实现一个属性面板配置解析器
 
 **题型**：手写代码题
@@ -1302,6 +1314,7 @@ function PropsPanel({ propsConfig, values, onChange }) {
 
 ---
 
+<a id="FB-52-SC-A-005"></a>
 ### FB-52-SC-A-005：如何实现低代码表单中的字段联动？
 
 **题型**：场景设计题
@@ -1424,6 +1437,7 @@ class FormLinkageEngine {
 
 ---
 
+<a id="FB-52-PE-A-006"></a>
 ### FB-52-PE-A-006：低代码平台有哪些常见的性能优化手段？
 
 **题型**：性能优化题
@@ -1518,6 +1532,7 @@ class FormLinkageEngine {
 
 ---
 
+<a id="FB-52-EN-A-007"></a>
 ### FB-52-EN-A-007：低代码平台的组件物料如何做版本管理？
 
 **题型**：工程化题
@@ -1627,6 +1642,7 @@ function migrateV1ToV2(node) {
 
 ---
 
+<a id="FB-52-SE-A-008"></a>
 ### FB-52-SE-A-008：低代码平台需要考虑哪些安全问题？
 
 **题型**：安全题
@@ -1728,6 +1744,7 @@ function safeEvaluate(expr, context) {
 ---
 ## 深入题（8 道）{#proficient}
 
+<a id="FB-52-FS-P-001"></a>
 ### FB-52-FS-P-001：低代码渲染引擎的核心原理是什么？
 
 **题型**：框架原理题
@@ -1883,6 +1900,7 @@ function bindEvents(nodeProps, eventsConfig, context) {
 
 ---
 
+<a id="FB-52-SD-P-002"></a>
 ### FB-52-SD-P-002：如何设计一个低代码页面渲染引擎？
 
 **题型**：系统设计题
@@ -2018,6 +2036,7 @@ function bindEvents(nodeProps, eventsConfig, context) {
 
 ---
 
+<a id="FB-52-CO-P-003"></a>
 ### FB-52-CO-P-003：低代码平台的出码（Code Generation）和二次开发如何设计？
 
 **题型**：概念题
@@ -2161,6 +2180,7 @@ function customValidator(value) {
 
 ---
 
+<a id="FB-52-CD-P-004"></a>
 ### FB-52-CD-P-004：请实现一个 JSON Schema 到 React 组件的简易出码器
 
 **题型**：手写代码题
@@ -2335,6 +2355,7 @@ export default function Page() {
 
 ---
 
+<a id="FB-52-SC-P-005"></a>
 ### FB-52-SC-P-005：如何设计一个低代码流程设计器？
 
 **题型**：场景设计题
@@ -2461,6 +2482,7 @@ function hasCycle(nodes, edges) {
 
 ---
 
+<a id="FB-52-PE-P-006"></a>
 ### FB-52-PE-P-006：如何优化低代码平台中大数据量表格的性能？
 
 **题型**：性能优化题
@@ -2582,6 +2604,7 @@ function VirtualTable({ rows, rowHeight, height }) {
 
 ---
 
+<a id="FB-52-EN-P-007"></a>
 ### FB-52-EN-P-007：低代码平台的多人协作与实时同步如何实现？
 
 **题型**：工程化题
@@ -2684,6 +2707,7 @@ async function saveSchema(schema, baseVersion) {
 
 ---
 
+<a id="FB-52-CP-P-008"></a>
 ### FB-52-CP-P-008：低代码开发和传统 ProCode 开发的边界在哪里？
 
 **题型**：综合开放题
@@ -2800,6 +2824,7 @@ async function saveSchema(schema, baseVersion) {
 ---
 ## 架构题（33 道）{#architect}
 
+<a id="FB-52-SD-R-001"></a>
 ### FB-52-SD-R-001：如何设计一个企业级低代码平台的整体架构？
 
 **题型**：系统设计题
@@ -2932,6 +2957,7 @@ async function saveSchema(schema, baseVersion) {
 
 ---
 
+<a id="FB-52-SD-R-002"></a>
 ### FB-52-SD-R-002：低代码平台如何与企业现有业务系统集成？
 
 **题型**：系统设计题
@@ -3045,6 +3071,7 @@ async function saveSchema(schema, baseVersion) {
 
 ---
 
+<a id="FB-52-SD-R-003"></a>
 ### FB-52-SD-R-003：如何建立低代码平台的平台化治理体系？
 
 **题型**：系统设计题
@@ -3170,6 +3197,7 @@ async function saveSchema(schema, baseVersion) {
 
 ---
 
+<a id="FB-52-SS-R-004"></a>
 ### FB-52-SS-R-004：作为架构师，你如何推动业务团队使用低代码平台？
 
 **题型**：软技能题
@@ -3278,6 +3306,7 @@ async function saveSchema(schema, baseVersion) {
 
 ---
 
+<a id="FB-52-SD-R-005"></a>
 ### FB-52-SD-R-005：如何设计 AI 辅助搭建能力？
 
 **题型**：系统设计题
@@ -3404,6 +3433,7 @@ AI 输出 Schema：
 
 ---
 
+<a id="FB-52-CP-R-006"></a>
 ### FB-52-CP-R-006：企业应该自研低代码平台还是采购商业化产品？
 
 **题型**：综合开放题
@@ -3508,6 +3538,7 @@ AI 输出 Schema：
 
 ---
 
+<a id="FB-52-SD-R-007"></a>
 ### FB-52-SD-R-007：如何设计低代码平台的扩展性与插件化架构？
 
 **题型**：系统设计题
@@ -3646,6 +3677,7 @@ ctx.registerAction('sendMessage', async (args, context) => {
 
 ---
 
+<a id="FB-52-SE-R-008"></a>
 ### FB-52-SE-R-008：如何设计低代码平台的安全架构？
 
 **题型**：安全题
@@ -3761,6 +3793,7 @@ ctx.registerAction('sendMessage', async (args, context) => {
 
 
 
+<a id="FB-52-CO-A-004"></a>
 ### FB-52-CO-A-004：什么是低代码/无代码平台？它们的主要价值是什么？
 
 **题型**：概念题
@@ -3825,6 +3858,7 @@ ctx.registerAction('sendMessage', async (args, context) => {
 
 ---
 
+<a id="FB-52-CO-A-005"></a>
 ### FB-52-CO-A-005：低代码平台的核心架构通常包含哪些部分？
 
 **题型**：概念题
@@ -3892,6 +3926,7 @@ ctx.registerAction('sendMessage', async (args, context) => {
 
 ---
 
+<a id="FB-52-CO-A-006"></a>
 ### FB-52-CO-A-006：低代码平台的 Schema 协议应该包含哪些信息？
 
 **题型**：概念题
@@ -3967,6 +4002,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CO-A-007"></a>
 ### FB-52-CO-A-007：低代码平台的运行时如何渲染 Schema？
 
 **题型**：概念题
@@ -4032,6 +4068,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CO-A-008"></a>
 ### FB-52-CO-A-008：低代码平台如何支持自定义组件？
 
 **题型**：概念题
@@ -4105,6 +4142,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CO-B-006"></a>
 ### FB-52-CO-B-006：低代码平台如何处理数据绑定和表达式？
 
 **题型**：概念题
@@ -4170,6 +4208,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CO-B-007"></a>
 ### FB-52-CO-B-007：低代码平台如何设计权限系统？
 
 **题型**：概念题
@@ -4237,6 +4276,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CO-B-008"></a>
 ### FB-52-CO-B-008：低代码平台如何导出代码或集成到现有项目？
 
 **题型**：概念题
@@ -4303,6 +4343,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CP-P-009"></a>
 ### FB-52-CP-P-009：低代码平台如何支持逻辑编排？
 
 **题型**：综合开放题
@@ -4372,6 +4413,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CP-P-010"></a>
 ### FB-52-CP-P-010：低代码平台如何保证生成应用的性能？
 
 **题型**：综合开放题
@@ -4439,6 +4481,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CP-P-011"></a>
 ### FB-52-CP-P-011：低代码平台如何版本管理和回滚？
 
 **题型**：综合开放题
@@ -4512,6 +4555,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CP-P-012"></a>
 ### FB-52-CP-P-012：低代码平台如何与现有业务系统集成？
 
 **题型**：综合开放题
@@ -4582,6 +4626,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-SC-R-001"></a>
 ### FB-52-SC-R-001：低代码平台与 ProCode 开发的边界在哪里？
 
 **题型**：场景设计题
@@ -4643,6 +4688,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-SC-R-002"></a>
 ### FB-52-SC-R-002：设计一个可扩展的低代码组件库体系。
 
 **题型**：场景设计题
@@ -4714,6 +4760,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-SC-R-003"></a>
 ### FB-52-SC-R-003：低代码平台的常见陷阱有哪些？如何避免？
 
 **题型**：场景设计题
@@ -4781,6 +4828,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-SD-A-001"></a>
 ### FB-52-SD-A-001：低代码平台的组件库如何设计才能兼顾灵活性和一致性？
 
 **题型**：系统设计题
@@ -4844,6 +4892,7 @@ Schema 协议通常包含：
 
 ---
 
+<a id="FB-52-CP-A-001"></a>
 ### FB-52-CP-A-001：低代码平台的 undo/redo 如何实现？
 
 **题型**：综合开放题
@@ -4914,6 +4963,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SC-P-006"></a>
 ### FB-52-SC-P-006：如何保证低代码生成的代码质量和可维护性？
 
 **题型**：场景设计题
@@ -4981,6 +5031,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SD-A-002"></a>
 ### FB-52-SD-A-002：低代码平台如何做版本管理和回滚？
 
 **题型**：系统设计题
@@ -5044,6 +5095,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SC-P-007"></a>
 ### FB-52-SC-P-007：低代码平台如何支持多端渲染？
 
 **题型**：场景设计题
@@ -5110,6 +5162,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-CP-P-013"></a>
 ### FB-52-CP-P-013：低代码平台中的表达式引擎如何设计？
 
 **题型**：综合开放题
@@ -5175,6 +5228,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SC-A-006"></a>
 ### FB-52-SC-A-006：低代码平台如何与现有代码仓库集成？
 
 **题型**：场景设计题
@@ -5239,6 +5293,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SD-P-003"></a>
 ### FB-52-SD-P-003：低代码平台的数据权限模型如何设计？
 
 **题型**：系统设计题
@@ -5306,6 +5361,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-SC-A-007"></a>
 ### FB-52-SC-A-007：低代码平台如何应对复杂业务逻辑？
 
 **题型**：场景设计题
@@ -5373,6 +5429,7 @@ class MoveCommand {
 
 ---
 
+<a id="FB-52-PE-A-007"></a>
 ### FB-52-PE-A-007：低代码平台的性能瓶颈通常在哪里？如何优化？
 
 **题型**：性能优化题

@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-49-CO-B-001"></a>
 ### FB-49-CO-B-001：什么是 WebAssembly？它和 JavaScript 的关系是什么？
 
 **题型**：概念题
@@ -86,6 +87,7 @@ console.log(instance.exports.add(2, 3)); // 5
 
 ---
 
+<a id="FB-49-CO-B-002"></a>
 ### FB-49-CO-B-002：WebAssembly 有哪些核心特点？
 
 **题型**：概念题
@@ -145,6 +147,7 @@ console.log(instance.exports.add(2, 3)); // 5
 
 ---
 
+<a id="FB-49-CO-B-003"></a>
 ### FB-49-CO-B-003：WASM 的编译流程是怎样的？WAT 和 WASM 是什么关系？
 
 **题型**：概念题
@@ -232,6 +235,7 @@ C/C++/Rust/AssemblyScript 源码
 
 ---
 
+<a id="FB-49-CO-B-004"></a>
 ### FB-49-CO-B-004：如何在浏览器中加载和实例化一个 WASM 模块？
 
 **题型**：概念题
@@ -319,6 +323,7 @@ console.log(instance.exports.add(1, 2)); // 3
 
 ---
 
+<a id="FB-49-CO-B-005"></a>
 ### FB-49-CO-B-005：WASM 模块实例中的 exports 和 imports 是什么？
 
 **题型**：概念题
@@ -405,6 +410,7 @@ instance.exports.run();
 
 ---
 
+<a id="FB-49-CO-B-006"></a>
 ### FB-49-CO-B-006：WebAssembly 支持哪些基本数据类型？
 
 **题型**：概念题
@@ -481,6 +487,7 @@ console.log(message);
 
 ---
 
+<a id="FB-49-CA-B-007"></a>
 ### FB-49-CA-B-007：下面代码的输出是什么？为什么？
 
 **题型**：代码分析题
@@ -569,6 +576,7 @@ function safeAdd(a, b) {
 
 ---
 
+<a id="FB-49-PE-B-008"></a>
 ### FB-49-PE-B-008：WebAssembly 在哪些场景有性能优势？哪些场景不适合？
 
 **题型**：性能优化题
@@ -642,6 +650,7 @@ function safeAdd(a, b) {
 ---
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-49-CO-A-001"></a>
 ### FB-49-CO-A-001：WebAssembly 的线性内存（Linear Memory）是如何工作的？
 
 **题型**：概念题
@@ -719,6 +728,7 @@ view[1] = 105; // 'i'
 
 ---
 
+<a id="FB-49-CO-A-002"></a>
 ### FB-49-CO-A-002：WebAssembly 的 Table 是什么？有什么作用？
 
 **题型**：概念题
@@ -803,6 +813,7 @@ table.set(1, instance.exports.bar);
 
 ---
 
+<a id="FB-49-CD-A-003"></a>
 ### FB-49-CD-A-003：手写 JS 调用 WASM 导出函数并传递字符串的示例
 
 **题型**：手写代码题
@@ -900,6 +911,7 @@ WAT 侧读取示例：
 
 ---
 
+<a id="FB-49-CO-A-004"></a>
 ### FB-49-CO-A-004：WASM 中的全局变量（Global）是什么？如何与 JS 共享？
 
 **题型**：概念题
@@ -983,6 +995,7 @@ console.log(sharedCounter.value); // 读取 WASM 修改后的值
 
 ---
 
+<a id="FB-49-PE-A-005"></a>
 ### FB-49-PE-A-005：如何优化 WebAssembly 的启动时间和运行时性能？
 
 **题型**：性能优化题
@@ -1071,6 +1084,7 @@ self.onmessage = async (e) => {
 
 ---
 
+<a id="FB-49-EN-A-006"></a>
 ### FB-49-EN-A-006：Emscripten 是什么？它的胶水代码（glue code）做了什么？
 
 **题型**：工程化题
@@ -1150,6 +1164,7 @@ emcc main.c -O3 -s WASM=1 -o app.js
 
 ---
 
+<a id="FB-49-CO-A-007"></a>
 ### FB-49-CO-A-007：AssemblyScript 和 Rust 在 WASM 开发中的定位与差异
 
 **题型**：概念题
@@ -1230,6 +1245,7 @@ pub fn add(a: i32, b: i32) -> i32 {
 
 ---
 
+<a id="FB-49-CA-A-008"></a>
 ### FB-49-CA-A-008：下面 WASM 内存操作代码会发生什么？如何排查？
 
 **题型**：代码分析题
@@ -1329,6 +1345,7 @@ try {
 ---
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-49-FS-P-001"></a>
 ### FB-49-FS-P-001：WebAssembly 模块的二进制格式结构是怎样的？
 
 **题型**：框架原理题
@@ -1423,6 +1440,7 @@ console.log('version:', view[4], view[5], view[6], view[7]);
 
 ---
 
+<a id="FB-49-FS-P-002"></a>
 ### FB-49-FS-P-002：WebAssembly 的验证（Validation）和实例化（Instantiation）过程是怎样的？
 
 **题型**：框架原理题
@@ -1519,6 +1537,7 @@ try {
 
 ---
 
+<a id="FB-49-FS-P-003"></a>
 ### FB-49-FS-P-003：WebAssembly 如何实现动态链接和模块间调用？
 
 **题型**：框架原理题
@@ -1606,6 +1625,7 @@ main.exports.run();
 
 ---
 
+<a id="FB-49-SE-P-004"></a>
 ### FB-49-SE-P-004：WebAssembly 的安全模型与沙箱机制是怎样的？
 
 **题型**：安全题
@@ -1684,6 +1704,7 @@ main.exports.run();
 
 ---
 
+<a id="FB-49-FS-P-005"></a>
 ### FB-49-FS-P-005：WebAssembly 的内存管理与垃圾回收机制是怎样的？
 
 **题型**：框架原理题
@@ -1759,6 +1780,7 @@ main.exports.run();
 
 ---
 
+<a id="FB-49-EN-P-006"></a>
 ### FB-49-EN-P-006：如何调试 WebAssembly？有哪些工具和方法？
 
 **题型**：工程化题
@@ -1841,6 +1863,7 @@ emcc main.c -O0 -g -s WASM=1 -o app.js
 
 ---
 
+<a id="FB-49-CP-P-007"></a>
 ### FB-49-CP-P-007：WASI 是什么？它和 WebAssembly 有什么关系？
 
 **题型**：综合开放题
@@ -1931,6 +1954,7 @@ wasi.start(instance);
 ---
 ## 架构题（32 道）{#architect}
 
+<a id="FB-49-SC-R-001"></a>
 ### FB-49-SC-R-001：如何设计一个前端图像处理系统，引入 WebAssembly 进行计算加速？
 
 **题型**：场景设计题
@@ -2036,6 +2060,7 @@ self.onmessage = async (e) => {
 
 ---
 
+<a id="FB-49-SC-R-002"></a>
 ### FB-49-SC-R-002：设计一个浏览器端视频编解码方案，WebAssembly 扮演什么角色？
 
 **题型**：场景设计题
@@ -2118,6 +2143,7 @@ self.onmessage = async (e) => {
 
 ---
 
+<a id="FB-49-SC-R-003"></a>
 ### FB-49-SC-R-003：如何在大型前端项目中组织 WASM 模块的构建、加载与版本管理？
 
 **题型**：场景设计题
@@ -2206,6 +2232,7 @@ const result = await processor.applyFilter(imageData, 'grayscale');
 
 ---
 
+<a id="FB-49-SC-R-004"></a>
 ### FB-49-SC-R-004：WebAssembly 在游戏引擎/WebGL 渲染管线中如何落地？
 
 **题型**：场景设计题
@@ -2307,6 +2334,7 @@ function gameLoop(dt) {
 
 ---
 
+<a id="FB-49-SC-R-005"></a>
 ### FB-49-SC-R-005：AI/ML 模型前端推理方案中，WASM 与 WebGPU/WebGL 如何协作？
 
 **题型**：场景设计题
@@ -2393,6 +2421,7 @@ Backend Dispatcher
 
 ---
 
+<a id="FB-49-SD-R-006"></a>
 ### FB-49-SD-R-006：设计一个跨语言的“WASM 插件平台”，支持前端动态加载第三方扩展
 
 **题型**：系统设计题
@@ -2488,6 +2517,7 @@ interface plugin {
 
 ---
 
+<a id="FB-49-CP-R-007"></a>
 ### FB-49-CP-R-007：WebAssembly 在前端架构中的取舍：什么时候该用，什么时候不该用？
 
 **题型**：综合开放题
@@ -2578,6 +2608,7 @@ interface plugin {
 
 
 
+<a id="FB-49-CO-A-008"></a>
 ### FB-49-CO-A-008：什么是 WebAssembly？它与 JavaScript 有什么关系？
 
 **题型**：概念题
@@ -2636,6 +2667,7 @@ const result = wasm.instance.exports.add(1, 2);
 
 ---
 
+<a id="FB-49-CO-A-009"></a>
 ### FB-49-CO-A-009：WebAssembly 的核心模块结构是什么？
 
 **题型**：概念题
@@ -2701,6 +2733,7 @@ const wasm = await WebAssembly.instantiate(bytes, importObject);
 
 ---
 
+<a id="FB-49-CO-A-010"></a>
 ### FB-49-CO-A-010：WebAssembly 的 Memory 是什么？如何与 JavaScript 共享数据？
 
 **题型**：概念题
@@ -2764,6 +2797,7 @@ WebAssembly Memory：
 
 ---
 
+<a id="FB-49-CO-A-011"></a>
 ### FB-49-CO-A-011：WebAssembly 支持哪些数据类型？
 
 **题型**：概念题
@@ -2814,6 +2848,7 @@ WebAssembly 基本数据类型：
 
 ---
 
+<a id="FB-49-CO-A-012"></a>
 ### FB-49-CO-A-012：WebAssembly 的 instantiate 和 instantiateStreaming 有什么区别？
 
 **题型**：概念题
@@ -2871,6 +2906,7 @@ const wasm = await WebAssembly.instantiateStreaming(response, importObject);
 
 ---
 
+<a id="FB-49-CO-B-007"></a>
 ### FB-49-CO-B-007：WebAssembly 的编译工具链有哪些？
 
 **题型**：概念题
@@ -2936,6 +2972,7 @@ const wasm = await WebAssembly.instantiateStreaming(response, importObject);
 
 ---
 
+<a id="FB-49-CO-B-008"></a>
 ### FB-49-CO-B-008：WebAssembly 适合哪些场景？不适合哪些场景？
 
 **题型**：概念题
@@ -3001,6 +3038,7 @@ const wasm = await WebAssembly.instantiateStreaming(response, importObject);
 
 ---
 
+<a id="FB-49-CO-B-009"></a>
 ### FB-49-CO-B-009：WebAssembly 的执行性能为什么比 JavaScript 高？
 
 **题型**：概念题
@@ -3061,6 +3099,7 @@ Wasm 性能优势来源：
 
 ---
 
+<a id="FB-49-CO-B-010"></a>
 ### FB-49-CO-B-010：WebAssembly 如何调用 JavaScript 函数？
 
 **题型**：概念题
@@ -3126,6 +3165,7 @@ extern void consoleLog(int n);
 
 ---
 
+<a id="FB-49-CP-P-008"></a>
 ### FB-49-CP-P-008：WebAssembly 如何实现多线程？
 
 **题型**：综合开放题
@@ -3189,6 +3229,7 @@ const memory = new WebAssembly.Memory({
 
 ---
 
+<a id="FB-49-CP-P-009"></a>
 ### FB-49-CP-P-009：WebAssembly 如何实现异常处理？
 
 **题型**：综合开放题
@@ -3250,6 +3291,7 @@ Wasm 异常处理：
 
 ---
 
+<a id="FB-49-CP-P-010"></a>
 ### FB-49-CP-P-010：WebAssembly 的 SIMD 是什么？有什么应用？
 
 **题型**：综合开放题
@@ -3310,6 +3352,7 @@ WebAssembly SIMD：
 
 ---
 
+<a id="FB-49-CP-P-011"></a>
 ### FB-49-CP-P-011：WebAssembly 与 WASI 有什么关系？
 
 **题型**：综合开放题
@@ -3375,6 +3418,7 @@ wasmtime app.wasm
 
 ---
 
+<a id="FB-49-EN-A-007"></a>
 ### FB-49-EN-A-007：如何在 Web 项目中集成 Rust 编译的 WebAssembly？
 
 **题型**：工程化题
@@ -3455,6 +3499,7 @@ Rust + Wasm 集成流程：
 
 ---
 
+<a id="FB-49-EN-A-008"></a>
 ### FB-49-EN-A-008：Emscripten 编译 WebAssembly 时常用哪些编译选项？
 
 **题型**：工程化题
@@ -3521,6 +3566,7 @@ emcc add.c -o add.js -O3 -s MODULARIZE=1 -s EXPORTED_FUNCTIONS='["_add"]' -s EXP
 
 ---
 
+<a id="FB-49-EN-A-009"></a>
 ### FB-49-EN-A-009：WebAssembly 在前端工程化中如何加载和打包？
 
 **题型**：工程化题
@@ -3591,6 +3637,7 @@ console.log(wasm.exports.add(1, 2));
 
 ---
 
+<a id="FB-49-FS-P-006"></a>
 ### FB-49-FS-P-006：WebAssembly 的运行时生命周期是怎样的？
 
 **题型**：框架原理题
@@ -3653,6 +3700,7 @@ Wasm 运行时生命周期：
 
 ---
 
+<a id="FB-49-FS-P-007"></a>
 ### FB-49-FS-P-007：WebAssembly 的 GC 提案是什么？有什么意义？
 
 **题型**：框架原理题
@@ -3713,6 +3761,7 @@ Wasm GC 提案：
 
 ---
 
+<a id="FB-49-FS-P-008"></a>
 ### FB-49-FS-P-008：WebAssembly 的 Component Model 是什么？
 
 **题型**：框架原理题
@@ -3776,6 +3825,7 @@ WebAssembly Component Model：
 
 ---
 
+<a id="FB-49-FS-P-009"></a>
 ### FB-49-FS-P-009：WebAssembly 在边缘计算中的应用有哪些？
 
 **题型**：框架原理题
@@ -3839,6 +3889,7 @@ Wasm 在边缘计算中的应用：
 
 ---
 
+<a id="FB-49-PE-A-006"></a>
 ### FB-49-PE-A-006：WebAssembly 模块体积如何优化？
 
 **题型**：性能优化题
@@ -3908,6 +3959,7 @@ wasm-opt -Oz input.wasm -o output.wasm
 
 ---
 
+<a id="FB-49-PE-A-007"></a>
 ### FB-49-PE-A-007：WebAssembly 与 JavaScript 互操作的性能瓶颈是什么？
 
 **题型**：性能优化题
@@ -3976,6 +4028,7 @@ wasm-opt -Oz input.wasm -o output.wasm
 
 ---
 
+<a id="FB-49-PE-A-008"></a>
 ### FB-49-PE-A-008：WebAssembly 启动性能如何优化？
 
 **题型**：性能优化题
@@ -4040,6 +4093,7 @@ Wasm 启动性能优化：
 
 ---
 
+<a id="FB-49-SC-R-006"></a>
 ### FB-49-SC-R-006：设计一个基于 WebAssembly 的浏览器端图片编辑器架构。
 
 **题型**：场景设计题
@@ -4110,6 +4164,7 @@ Wasm 启动性能优化：
 
 ---
 
+<a id="FB-49-SC-R-007"></a>
 ### FB-49-SC-R-007：WebAssembly 未来可能如何改变前端开发？
 
 **题型**：场景设计题

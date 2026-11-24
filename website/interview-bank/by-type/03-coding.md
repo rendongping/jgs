@@ -1,15 +1,16 @@
-# 手写代码题
+# 按题型：手写代码题
 
-> 本文件按题型收录 **手写代码题** 相关前端面试题索引。
-> 共收录 **174** 道题（基础 32 / 进阶 90 / 深入 49 / 架构 3）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **CD（手写代码题）** 的题目。
+> 共收录 **174** 道题（基础 32 / 进阶 90 / 深入 49 / 架构 3），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（32 道）{#basic}
 
 ### JavaScript（4 道）
 
 - [FB-01-CD-B-001 手写一个数组去重函数。](../by-domain/01-javascript.md#FB-01-CD-B-001)
-- [FB-01-CD-B-002 用 ES6+ 实现对象/数组的浅拷贝与合并，并比较 Object.assign 与展开运算符的区别。](../by-domain/01-javascript.md#FB-01-CD-B-002)
+- [FB-01-CD-B-002 用 ES6+ 实现对象/数组的浅拷贝与合并，并比较 `Object.assign` 与展开运算符的区别。](../by-domain/01-javascript.md#FB-01-CD-B-002)
 - [FB-01-CD-B-003 手写 Array.prototype.flat 的实现](../by-domain/01-javascript.md#FB-01-CD-B-003)
 - [FB-01-CD-B-004 手写 JSON.stringify 的简化版](../by-domain/01-javascript.md#FB-01-CD-B-004)
 
@@ -19,7 +20,7 @@
 - [FB-02-CD-B-002 手写一个类型安全的 identity 函数](../by-domain/02-typescript.md#FB-02-CD-B-002)
 - [FB-02-CD-B-003 什么是泛型？写一个实际应用的例子。](../by-domain/02-typescript.md#FB-02-CD-B-003)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CD-B-001 如何实现一个三栏布局，中间自适应？](../by-domain/06-html-css.md#FB-06-CD-B-001)
 
@@ -40,7 +41,7 @@
 ### 构建工具（3 道）
 
 - [FB-10-CD-B-001 手写一个 Babel Plugin，将 console.log 替换为 console.info](../by-domain/10-build-tools.md#FB-10-CD-B-001)
-- [FB-10-CD-B-020 手写一个 Babel Plugin，删除代码中的所有 console.log。](../by-domain/10-build-tools.md#FB-10-CD-B-020)
+- [FB-10-CD-B-020 手写一个 Babel Plugin，删除代码中的所有 `console.log`。](../by-domain/10-build-tools.md#FB-10-CD-B-020)
 - [FB-10-CD-B-021 手写一个简单的 Webpack Loader](../by-domain/10-build-tools.md#FB-10-CD-B-021)
 
 ### Vue（1 道）
@@ -73,7 +74,7 @@
 
 - [FB-50-CD-B-007 手写一个最简单的 WGSL 顶点着色器和片元着色器。](../by-domain/50-webgpu-graphics.md#FB-50-CD-B-007)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CD-B-007 请手写一个简单的 Schema 渲染器](../by-domain/52-low-code.md#FB-52-CD-B-007)
 
@@ -81,13 +82,13 @@
 
 ### JavaScript（15 道）
 
-- [FB-01-CD-A-001 手写 call、apply、bind。](../by-domain/01-javascript.md#FB-01-CD-A-001)
+- [FB-01-CD-A-001 手写 `call`、`apply`、`bind`。](../by-domain/01-javascript.md#FB-01-CD-A-001)
 - [FB-01-CD-A-002 手写一个深拷贝函数。](../by-domain/01-javascript.md#FB-01-CD-A-002)
 - [FB-01-CD-A-003 手写 Promise.all。](../by-domain/01-javascript.md#FB-01-CD-A-003)
 - [FB-01-CD-A-004 手写一个防抖（debounce）函数。](../by-domain/01-javascript.md#FB-01-CD-A-004)
 - [FB-01-CD-A-005 手写一个异步任务并发控制器。](../by-domain/01-javascript.md#FB-01-CD-A-005)
 - [FB-01-CD-A-006 实现函数柯里化（curry）和函数组合（compose）。](../by-domain/01-javascript.md#FB-01-CD-A-006)
-- [FB-01-CD-A-007 手写一个 Promise.all，并说明其特点。](../by-domain/01-javascript.md#FB-01-CD-A-007)
+- [FB-01-CD-A-007 手写一个 `Promise.all`，并说明其特点。](../by-domain/01-javascript.md#FB-01-CD-A-007)
 - [FB-01-CD-A-008 什么是函数柯里化（Currying）？手写实现。](../by-domain/01-javascript.md#FB-01-CD-A-008)
 - [FB-01-CD-A-009 手写 Promise.race](../by-domain/01-javascript.md#FB-01-CD-A-009)
 - [FB-01-CD-A-010 手写 Promise.any](../by-domain/01-javascript.md#FB-01-CD-A-010)
@@ -103,19 +104,19 @@
 - [FB-02-CD-A-002 手写一个自定义类型保护函数](../by-domain/02-typescript.md#FB-02-CD-A-002)
 - [FB-02-CD-A-003 手写一个 DeepReadonly 类型](../by-domain/02-typescript.md#FB-02-CD-A-003)
 - [FB-02-CD-A-004 什么是泛型约束？写一个带约束的泛型函数。](../by-domain/02-typescript.md#FB-02-CD-A-004)
-- [FB-02-CD-A-005 什么是映射类型？手写 Partial&lt;T&gt;、Readonly&lt;T&gt;、Pick&lt;T, K&gt;。](../by-domain/02-typescript.md#FB-02-CD-A-005)
-- [FB-02-CD-A-006 解释条件类型，并手写 IsArray&lt;T&gt;、Extract&lt;T, U&gt;。](../by-domain/02-typescript.md#FB-02-CD-A-006)
-- [FB-02-CD-A-007 什么是 infer？用它实现 ReturnType&lt;T&gt; 和 Parameters&lt;T&gt;。](../by-domain/02-typescript.md#FB-02-CD-A-007)
+- [FB-02-CD-A-005 什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。](../by-domain/02-typescript.md#FB-02-CD-A-005)
+- [FB-02-CD-A-006 解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。](../by-domain/02-typescript.md#FB-02-CD-A-006)
+- [FB-02-CD-A-007 什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。](../by-domain/02-typescript.md#FB-02-CD-A-007)
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-CD-A-001 手写一个防抖（debounce）函数，并说明在浏览器输入场景中的应用。](../by-domain/03-browser.md#FB-03-CD-A-001)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CD-A-001 实现元素水平垂直居中的至少三种方案。](../by-domain/06-html-css.md#FB-06-CD-A-001)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-CD-A-001 手写一个可访问的自定义下拉菜单（Button Menu）。](../by-domain/07-a11y.md#FB-07-CD-A-001)
 
@@ -154,7 +155,7 @@
 
 - [FB-10-CD-A-001 手写一个最简单的 Webpack Loader，将文件内容转为大写。](../by-domain/10-build-tools.md#FB-10-CD-A-001)
 - [FB-10-CD-A-002 手写一个 Vite 插件，在构建结束时输出所有产物文件大小](../by-domain/10-build-tools.md#FB-10-CD-A-002)
-- [FB-10-CD-A-014 手写一个 Webpack Plugin，在 emit 阶段生成 stats.json。](../by-domain/10-build-tools.md#FB-10-CD-A-014)
+- [FB-10-CD-A-014 手写一个 Webpack Plugin，在 emit 阶段生成 `stats.json`。](../by-domain/10-build-tools.md#FB-10-CD-A-014)
 
 ### 代码质量与测试（4 道）
 
@@ -215,7 +216,7 @@
 
 - [FB-34-CD-A-014 用 D3.js 的 scale 和 selection 将一组数据绑定到一组矩形上，并实现 enter/update/exit 更新。](../by-domain/34-visualization-graphics.md#FB-34-CD-A-014)
 
-### Serverless/Edge（1 道）
+### Serverless / Edge（1 道）
 
 - [FB-35-CD-A-001 Edge 函数如何实现路由改写与 A/B 测试？](../by-domain/35-serverless-edge.md#FB-35-CD-A-001)
 
@@ -247,12 +248,12 @@
 
 - [FB-50-CD-A-010 请写出用 WebGPU 绘制一个三角形的完整流程。](../by-domain/50-webgpu-graphics.md#FB-50-CD-A-010)
 
-### 多媒体（Multimedia）（2 道）
+### 音视频前端（2 道）
 
 - [FB-51-CD-A-012 用 Canvas 实现视频截图功能](../by-domain/51-multimedia.md#FB-51-CD-A-012)
 - [FB-51-CD-A-013 前端如何生成视频缩略图（thumbnail）？](../by-domain/51-multimedia.md#FB-51-CD-A-013)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CD-A-004 请实现一个属性面板配置解析器](../by-domain/52-low-code.md#FB-52-CD-A-004)
 
@@ -262,7 +263,7 @@
 
 - [FB-01-CD-P-001 手写一个符合 Promise/A+ 规范的 Promise。](../by-domain/01-javascript.md#FB-01-CD-P-001)
 - [FB-01-CD-P-002 手写一个 LRU Cache。](../by-domain/01-javascript.md#FB-01-CD-P-002)
-- [FB-01-CD-P-003 手写一个 Generator 自动执行器，支持 yield Promise。](../by-domain/01-javascript.md#FB-01-CD-P-003)
+- [FB-01-CD-P-003 手写一个 Generator 自动执行器，支持 `yield Promise`。](../by-domain/01-javascript.md#FB-01-CD-P-003)
 - [FB-01-CD-P-004 如何实现一个响应式系统（类似 Vue3 的 reactive）？](../by-domain/01-javascript.md#FB-01-CD-P-004)
 - [FB-01-CD-P-005 手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？](../by-domain/01-javascript.md#FB-01-CD-P-005)
 - [FB-01-CD-P-006 手写一个带并发限制的异步任务调度器](../by-domain/01-javascript.md#FB-01-CD-P-006)
@@ -272,11 +273,11 @@
 - [FB-02-CD-P-001 手写一个类型安全的 Promise.all](../by-domain/02-typescript.md#FB-02-CD-P-001)
 - [FB-02-CD-P-002 手写一个类型安全的事件总线（Event Bus）](../by-domain/02-typescript.md#FB-02-CD-P-002)
 
-### HTML/CSS（1 道）
+### HTML / CSS（1 道）
 
 - [FB-06-CD-P-001 使用 CSS Grid 实现一个圣杯布局（Holy Grail Layout）。](../by-domain/06-html-css.md#FB-06-CD-P-001)
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-CD-P-001 实现一个可访问的模态对话框（Modal Dialog）。](../by-domain/07-a11y.md#FB-07-CD-P-001)
 
@@ -326,7 +327,7 @@
 - [FB-19-CD-P-018 请手写一个简版 Koa 洋葱圈中间件模型](../by-domain/19-node-bff.md#FB-19-CD-P-018)
 - [FB-19-CD-P-052 请手写一个基于 Redis 的分布式限流器](../by-domain/19-node-bff.md#FB-19-CD-P-052)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CD-P-001 请手写一个 pre-commit 钩子脚本，对变更文件运行受影响的最小测试集](../by-domain/21-dx.md#FB-21-CD-P-001)
 
@@ -344,7 +345,7 @@
 
 ### 性能工程（1 道）
 
-- [FB-27-CD-P-004 实现一个基于 requestIdleCallback 的任务调度器](../by-domain/27-performance.md#FB-27-CD-P-004)
+- [FB-27-CD-P-004 实现一个基于 `requestIdleCallback` 的任务调度器](../by-domain/27-performance.md#FB-27-CD-P-004)
 
 ### 数据与状态管理（1 道）
 
@@ -371,17 +372,17 @@
 - [FB-50-CD-P-018 请手写一个 WebGPU Compute Shader 实现矩阵乘法。](../by-domain/50-webgpu-graphics.md#FB-50-CD-P-018)
 - [FB-50-CD-P-023 如何用 WebGPU 实现后处理流程？](../by-domain/50-webgpu-graphics.md#FB-50-CD-P-023)
 
-### 多媒体（Multimedia）（1 道）
+### 音视频前端（1 道）
 
 - [FB-51-CD-P-020 如何用 requestVideoFrameCallback 实现精确的视频帧处理？](../by-domain/51-multimedia.md#FB-51-CD-P-020)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-CD-P-004 请实现一个 JSON Schema 到 React 组件的简易出码器](../by-domain/52-low-code.md#FB-52-CD-P-004)
 
 ## 架构题（3 道）{#architect}
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-CD-R-001 请手写一个将 Design Token JSON 转换为 CSS 自定义属性与 TypeScript 类型定义的 Node 工具函数](../by-domain/21-dx.md#FB-21-CD-R-001)
 
@@ -392,4 +393,3 @@
 ### 包管理与供应链安全（1 道）
 
 - [FB-23-CD-R-001 手写一个包管理器选型决策矩阵评分函数](../by-domain/23-package-supply-chain.md#FB-23-CD-R-001)
-

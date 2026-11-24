@@ -1,12 +1,13 @@
-# 软技能题
+# 按题型：软技能题
 
-> 本文件按题型收录 **软技能题** 相关前端面试题索引。
-> 共收录 **224** 道题（基础 49 / 进阶 73 / 深入 65 / 架构 37）。
-> 每道题都附带完整参考答案与评分维度，点击链接可查看原文。
+> **筛选逻辑**：仅收录题型代码为 **SS（软技能题）** 的题目。
+> 共收录 **223** 道题（基础 49 / 进阶 73 / 深入 65 / 架构 36），按难度分节、节内按面试知识域分组。
+> 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
+> 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
 ## 基础题（49 道）{#basic}
 
-### Browser（1 道）
+### 浏览器原理（1 道）
 
 - [FB-03-SS-B-001 从输入 URL 到页面显示，浏览器经历了哪些步骤？](../by-domain/03-browser.md#FB-03-SS-B-001)
 
@@ -46,12 +47,12 @@
 - [FB-40-SS-B-013 如何做一次有效的技术方案评审会议主持？](../by-domain/40-communication.md#FB-40-SS-B-013)
 - [FB-40-SS-B-014 如何在公开场合给予团队成员建设性反馈？](../by-domain/40-communication.md#FB-40-SS-B-014)
 
-### 招聘（2 道）
+### 招聘与组织（2 道）
 
 - [FB-42-SS-B-005 如何设计一道有效的前端行为面试题？](../by-domain/42-hiring.md#FB-42-SS-B-005)
 - [FB-42-SS-B-006 结构化面试有什么好处？](../by-domain/42-hiring.md#FB-42-SS-B-006)
 
-### 技术品牌与布道（2 道）
+### 技术品牌（2 道）
 
 - [FB-43-SS-B-001 技术品牌对团队有什么价值？](../by-domain/43-tech-branding.md#FB-43-SS-B-001)
 - [FB-43-SS-B-002 一个成功的开源项目需要哪些要素？](../by-domain/43-tech-branding.md#FB-43-SS-B-002)
@@ -84,15 +85,15 @@
 
 ## 进阶题（73 道）{#advanced}
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-SS-A-001 如何在团队中推广无障碍测试？](../by-domain/07-a11y.md#FB-07-SS-A-001)
 
-### Git 工作流与变更管理（1 道）
+### Git 工作流（1 道）
 
 - [FB-20-SS-A-001 如何处理代码冲突？](../by-domain/20-git-workflow.md#FB-20-SS-A-001)
 
-### 开发者体验与工程效能（1 道）
+### 开发者体验（1 道）
 
 - [FB-21-SS-A-001 请分享一次你推动 ESLint 规则升级与 CI 门禁落地的经历](../by-domain/21-dx.md#FB-21-SS-A-001)
 
@@ -145,7 +146,7 @@
 - [FB-41-SS-A-010 项目过程中需求频繁变更，你如何管理团队情绪和节奏？](../by-domain/41-project-management.md#FB-41-SS-A-010)
 - [FB-41-SS-A-011 你如何设定和管理项目里程碑？](../by-domain/41-project-management.md#FB-41-SS-A-011)
 
-### 招聘（6 道）
+### 招聘与组织（6 道）
 
 - [FB-42-SS-A-010 如何设计前端技术面的评分表？](../by-domain/42-hiring.md#FB-42-SS-A-010)
 - [FB-42-SS-A-013 行为面试中如何追问 STAR 故事？](../by-domain/42-hiring.md#FB-42-SS-A-013)
@@ -154,7 +155,7 @@
 - [FB-42-SS-A-019 如何在有限预算下吸引高质量前端候选人？](../by-domain/42-hiring.md#FB-42-SS-A-019)
 - [FB-42-SS-A-020 面试官自身能力不足时，如何保证面试质量？](../by-domain/42-hiring.md#FB-42-SS-A-020)
 
-### 技术品牌与布道（7 道）
+### 技术品牌（7 道）
 
 - [FB-43-SS-A-003 作为技术专家，如何平衡业务交付和技术品牌建设的时间冲突？](../by-domain/43-tech-branding.md#FB-43-SS-A-003)
 - [FB-43-SS-A-004 如何激励团队成员参与技术品牌输出？](../by-domain/43-tech-branding.md#FB-43-SS-A-004)
@@ -164,7 +165,7 @@
 - [FB-43-SS-A-008 如何评估技术布道活动对招聘的实际效果？](../by-domain/43-tech-branding.md#FB-43-SS-A-008)
 - [FB-43-SS-A-009 技术品牌建设过程中，如何避免团队变成“为了发声而发声”？](../by-domain/43-tech-branding.md#FB-43-SS-A-009)
 
-### 技术治理与合规（6 道）
+### 技术治理（6 道）
 
 - [FB-44-SS-A-001 技术治理委员会通常由哪些角色组成？职责是什么？](../by-domain/44-tech-governance.md#FB-44-SS-A-001)
 - [FB-44-SS-A-002 如何推动团队采用新的技术标准？](../by-domain/44-tech-governance.md#FB-44-SS-A-002)
@@ -207,11 +208,11 @@
 
 ## 深入题（65 道）{#proficient}
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-SS-P-001 无障碍合规审计流程与整改闭环如何建立？](../by-domain/07-a11y.md#FB-07-SS-P-001)
 
-### 开发者体验与工程效能（4 道）
+### 开发者体验（4 道）
 
 - [FB-21-SS-P-020 如何推动团队从“各自为政”的开发环境迁移到统一的 DX 平台？](../by-domain/21-dx.md#FB-21-SS-P-020)
 - [FB-21-SS-P-053 如何建立可持续的技术债治理流程？](../by-domain/21-dx.md#FB-21-SS-P-053)
@@ -274,7 +275,7 @@
 - [FB-41-SS-P-010 如何在项目中有效管理外部依赖（如第三方服务、其他团队）？](../by-domain/41-project-management.md#FB-41-SS-P-010)
 - [FB-41-SS-P-011 项目成功后，你会如何分配功劳？](../by-domain/41-project-management.md#FB-41-SS-P-011)
 
-### 招聘（6 道）
+### 招聘与组织（6 道）
 
 - [FB-42-SS-P-019 如何通过面试识别候选人的工程文化和价值观？](../by-domain/42-hiring.md#FB-42-SS-P-019)
 - [FB-42-SS-P-023 如何评估候选人的成长潜力而非只看当前技能？](../by-domain/42-hiring.md#FB-42-SS-P-023)
@@ -283,7 +284,7 @@
 - [FB-42-SS-P-026 如何设计面试中的“行为问题”以预测未来表现？](../by-domain/42-hiring.md#FB-42-SS-P-026)
 - [FB-42-SS-P-027 如何评估候选人对前端性能优化的真实经验？](../by-domain/42-hiring.md#FB-42-SS-P-027)
 
-### 技术品牌与布道（3 道）
+### 技术品牌（3 道）
 
 - [FB-43-SS-P-007 技术 Leader 如何帮助团队成员建立个人技术品牌，同时避免明星个人离开带来的品牌断层？](../by-domain/43-tech-branding.md#FB-43-SS-P-007)
 - [FB-43-SS-P-008 如何策划一场有影响力的技术发布会或产品技术日？](../by-domain/43-tech-branding.md#FB-43-SS-P-008)
@@ -317,20 +318,19 @@
 - [FB-55-SS-P-022 如何在面试中展现跨团队协作能力？](../by-domain/55-resume-interview.md#FB-55-SS-P-022)
 - [FB-55-SS-P-023 模拟面试与复盘的方法有哪些？](../by-domain/55-resume-interview.md#FB-55-SS-P-023)
 
-## 架构题（37 道）{#architect}
+## 架构题（36 道）{#architect}
 
-### 可访问性（a11y）（1 道）
+### 可访问性（1 道）
 
 - [FB-07-SS-R-001 如何推动团队建立无障碍文化并获得资源支持？](../by-domain/07-a11y.md#FB-07-SS-R-001)
 
-### Git 工作流与变更管理（4 道）
+### Git 工作流（3 道）
 
 - [FB-20-SS-R-029 如何在团队中建立健康的代码审查文化？](../by-domain/20-git-workflow.md#FB-20-SS-R-029)
-- [FB-20-SS-R-061 如何推动团队从旧工作流迁移到新 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-SS-R-061)
 - [FB-20-SS-R-066 如何在团队中构建 blameless 的提交与发布文化？](../by-domain/20-git-workflow.md#FB-20-SS-R-066)
 - [FB-20-SS-R-067 如何推动团队从旧工作流迁移到新 Git 工作流？](../by-domain/20-git-workflow.md#FB-20-SS-R-067)
 
-### 开发者体验与工程效能（4 道）
+### 开发者体验（4 道）
 
 - [FB-21-SS-R-030 作为前端架构师，如何向管理层证明 DX 投入的业务价值？](../by-domain/21-dx.md#FB-21-SS-R-030)
 - [FB-21-SS-R-062 如何推动组织层面的 DX 文化变革？](../by-domain/21-dx.md#FB-21-SS-R-062)
@@ -378,7 +378,7 @@
 - [FB-41-SS-R-007 前端负责人如何培养团队的自组织与持续改进文化？](../by-domain/41-project-management.md#FB-41-SS-R-007)
 - [FB-41-SS-R-008 作为项目总监，你如何同时管理多个前端项目组合？](../by-domain/41-project-management.md#FB-41-SS-R-008)
 
-### 招聘（1 道）
+### 招聘与组织（1 道）
 
 - [FB-42-SS-R-031 如何设计高管/架构师级别的面试评估框架？](../by-domain/42-hiring.md#FB-42-SS-R-031)
 
@@ -389,7 +389,7 @@
 - [FB-48-SS-R-009 Electron 应用的未来演进方向有哪些？](../by-domain/48-electron.md#FB-48-SS-R-009)
 - [FB-48-SS-R-010 设计一个 Electron 跨平台 IDE 的核心架构。](../by-domain/48-electron.md#FB-48-SS-R-010)
 
-### 低代码（1 道）
+### 低代码 / 搭建（1 道）
 
 - [FB-52-SS-R-004 作为架构师，你如何推动业务团队使用低代码平台？](../by-domain/52-low-code.md#FB-52-SS-R-004)
 
@@ -406,4 +406,3 @@
 ### 行业特化（1 道）
 
 - [FB-56-SS-R-005 技术领导者如何建立行业影响力？](../by-domain/56-industry.md#FB-56-SS-R-005)
-

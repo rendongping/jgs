@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-47-CO-B-001"></a>
 ### FB-47-CO-B-001：Dart 的 null safety 是什么？`?`、`!`、`late` 分别怎么用？
 
 **题型**：概念题
@@ -87,6 +88,7 @@ void init() {
 
 ---
 
+<a id="FB-47-CO-B-002"></a>
 ### FB-47-CO-B-002：StatelessWidget 和 StatefulWidget 有什么区别？
 
 **题型**：概念题
@@ -176,6 +178,7 @@ class _CounterState extends State<Counter> {
 
 ---
 
+<a id="FB-47-CO-B-003"></a>
 ### FB-47-CO-B-003：Flutter 中 `Key` 的作用是什么？什么时候需要用 `Key`？
 
 **题型**：概念题
@@ -253,6 +256,7 @@ ListView.builder(
 
 ---
 
+<a id="FB-47-CO-B-004"></a>
 ### FB-47-CO-B-004：Hot Reload 和 Hot Restart 有什么区别？
 
 **题型**：概念题
@@ -316,6 +320,7 @@ ListView.builder(
 
 ---
 
+<a id="FB-47-CO-B-005"></a>
 ### FB-47-CO-B-005：StatefulWidget 中 `setState` 做了什么？使用时有何注意？
 
 **题型**：概念题
@@ -385,7 +390,7 @@ class _CounterState extends State<Counter> {
 - 如何只重建 Widget 树的一部分？
 
 **相关题目**：
-- [FB-47-CA-B-006 下面代码点击后 count 是多少](#FB-47-CA-B-006)
+- [FB-47-CA-B-006 下面代码点击按钮后 count 的值是多少？为什么？（Flutter setState 异步更新）](#FB-47-CA-B-006)
 - [FB-47-FS-A-004 Provider 与 InheritedWidget](#FB-47-FS-A-004)
 
 **参考资源**：
@@ -397,7 +402,8 @@ class _CounterState extends State<Counter> {
 
 ---
 
-### FB-47-CA-B-006：下面代码点击按钮后 count 的值是多少？为什么？
+<a id="FB-47-CA-B-006"></a>
+### FB-47-CA-B-006：下面代码点击按钮后 count 的值是多少？为什么？（Flutter setState 异步更新）
 
 **题型**：代码分析题
 **难度**：🟢 基础
@@ -488,6 +494,7 @@ class _CounterState extends State<Counter> {
 
 ---
 
+<a id="FB-47-CO-B-007"></a>
 ### FB-47-CO-B-007：`pubspec.yaml` 在 Flutter 项目中的作用是什么？
 
 **题型**：概念题
@@ -583,6 +590,7 @@ flutter:
 
 ---
 
+<a id="FB-47-CO-B-008"></a>
 ### FB-47-CO-B-008：请简述 Flutter 的 Widget Tree、Element Tree 和 Render Tree 之间的关系。
 
 **题型**：概念题
@@ -655,6 +663,7 @@ RenderParagraph          // RenderObject，负责绘制文本
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-47-FS-A-001"></a>
 ### FB-47-FS-A-001：请详细描述 Flutter 的渲染流程：从 Widget 到屏幕像素经历了哪些阶段？
 
 **题型**：框架原理题
@@ -731,6 +740,7 @@ Scene → GPU Rasterization → Screen Pixels
 
 ---
 
+<a id="FB-47-FS-A-002"></a>
 ### FB-47-FS-A-002：Skia 和 Impeller 有什么区别？Impeller 解决了什么问题？
 
 **题型**：框架原理题
@@ -803,6 +813,7 @@ flutter run --enable-impeller
 
 ---
 
+<a id="FB-47-CO-A-003"></a>
 ### FB-47-CO-A-003：Navigator 1.0 和 Navigator 2.0 有什么区别？
 
 **题型**：概念题
@@ -881,6 +892,7 @@ MaterialApp.router(
 
 ---
 
+<a id="FB-47-FS-A-004"></a>
 ### FB-47-FS-A-004：Provider 是如何基于 InheritedWidget 工作的？
 
 **题型**：框架原理题
@@ -962,6 +974,7 @@ context.select<CounterModel, int>((m) => m.count); // 只监听部分字段
 
 ---
 
+<a id="FB-47-CO-A-005"></a>
 ### FB-47-CO-A-005：Riverpod 与 Provider 相比有哪些核心改进？
 
 **题型**：概念题
@@ -1043,6 +1056,7 @@ class MyWidget extends ConsumerWidget {
 
 ---
 
+<a id="FB-47-CD-A-006"></a>
 ### FB-47-CD-A-006：请手写一个基于 BLoC 的计数器，并说明其核心设计。
 
 **题型**：手写代码题
@@ -1158,6 +1172,7 @@ UI Event → Bloc.on<Event> → 业务逻辑 → emit(State) → UI rebuild
 
 ---
 
+<a id="FB-47-PE-A-007"></a>
 ### FB-47-PE-A-007：Flutter 性能优化有哪些常用手段？
 
 **题型**：性能优化题
@@ -1250,6 +1265,7 @@ class _CounterState extends State<Counter> {
 
 ---
 
+<a id="FB-47-CO-A-008"></a>
 ### FB-47-CO-A-008：Flutter 平台通道（Platform Channel）有哪几种？它们分别适合什么场景？
 
 **题型**：概念题
@@ -1339,6 +1355,7 @@ channel.setMethodCallHandler { call, result ->
 
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-47-FS-P-001"></a>
 ### FB-47-FS-P-001：Impeller 的渲染管线是怎样的？相比 Skia 在哪些环节做了优化？
 
 **题型**：框架原理题
@@ -1410,6 +1427,7 @@ Impeller 的渲染管线核心目标是“预编译、预分配、运行时只�
 
 ---
 
+<a id="FB-47-CP-P-002"></a>
 ### FB-47-CP-P-002：Flutter 状态管理方案众多，Provider、Riverpod、BLoC、GetX 各适合什么场景？如何选型？
 
 **题型**：综合开放题
@@ -1484,6 +1502,7 @@ Impeller 的渲染管线核心目标是“预编译、预分配、运行时只�
 
 ---
 
+<a id="FB-47-SC-P-003"></a>
 ### FB-47-SC-P-003：在现有原生 App 中嵌入 Flutter（Add-to-App）有哪些技术方案和挑战？
 
 **题型**：场景设计题
@@ -1561,6 +1580,7 @@ Native App
 
 ---
 
+<a id="FB-47-PE-P-004"></a>
 ### FB-47-PE-P-004：Flutter 性能调优实战：如何定位并解决卡顿、掉帧、内存泄漏？
 
 **题型**：性能优化题
@@ -1667,6 +1687,7 @@ class _MyPageState extends State<MyPage> {
 
 ---
 
+<a id="FB-47-FS-P-005"></a>
 ### FB-47-FS-P-005：Platform Channel 的编解码机制是怎样的？如何实现自定义 Codec？
 
 **题型**：框架原理题
@@ -1756,6 +1777,7 @@ class UserMessageCodec extends StandardMessageCodec {
 
 ---
 
+<a id="FB-47-FS-P-006"></a>
 ### FB-47-FS-P-006：StatefulWidget 的生命周期与 Element 的复用机制是怎样的？
 
 **题型**：框架原理题
@@ -1877,6 +1899,7 @@ class _MyWidgetState extends State<MyWidget> {
 
 ---
 
+<a id="FB-47-CO-P-007"></a>
 ### FB-47-CO-P-007：Flutter 的测试体系是怎样的？Unit、Widget、Integration 测试各负责什么？
 
 **题型**：概念题
@@ -1982,6 +2005,7 @@ Golden Test：
 
 ## 架构题（32 道）{#architect}
 
+<a id="FB-47-SD-R-001"></a>
 ### FB-47-SD-R-001：如何设计一个可维护、可扩展的 Flutter 大型应用架构？
 
 **题型**：系统设计题
@@ -2093,6 +2117,7 @@ core/                # 基础设施：网络、本地化、日志、DI、路由
 
 ---
 
+<a id="FB-47-PE-R-002"></a>
 ### FB-47-PE-R-002：Flutter 应用包体积优化有哪些系统性的做法？
 
 **题型**：性能优化题
@@ -2186,6 +2211,7 @@ flutter:
 
 ---
 
+<a id="FB-47-SD-R-003"></a>
 ### FB-47-SD-R-003：Flutter 国际化（i18n）和无障碍（a11y）应该如何架构？
 
 **题型**：系统设计题
@@ -2311,6 +2337,7 @@ Semantics(
 
 ---
 
+<a id="FB-47-SC-R-004"></a>
 ### FB-47-SC-R-004：Flutter Web 和桌面端（Windows/macOS/Linux）支持有哪些关键考虑？
 
 **题型**：场景设计题
@@ -2401,6 +2428,7 @@ flutter build linux
 
 ---
 
+<a id="FB-47-EN-R-005"></a>
 ### FB-47-EN-R-005：Flutter 项目的工程化与 CI/CD 应该如何设计？
 
 **题型**：工程化题
@@ -2493,6 +2521,7 @@ flutter run --flavor dev --dart-define=API_BASE=https://dev.example.com
 
 ---
 
+<a id="FB-47-SD-R-006"></a>
 ### FB-47-SD-R-006：Flutter 大规模应用中，状态管理应该如何分层与治理？
 
 **题型**：系统设计题
@@ -2599,6 +2628,7 @@ lib/
 
 ---
 
+<a id="FB-47-SD-R-007"></a>
 ### FB-47-SD-R-007：如何开发一个 Flutter 插件？Federated Plugin 和 PlatformView 分别解决什么问题？
 
 **题型**：系统设计题
@@ -2709,6 +2739,7 @@ PlatformView：原生 MapView 嵌入 Flutter 树
 
 
 
+<a id="FB-47-CO-A-009"></a>
 ### FB-47-CO-A-009：Flutter 的 Widget、Element、RenderObject 三棵树是什么关系？
 
 **题型**：概念题
@@ -2761,15 +2792,19 @@ Text('hello') // Widget
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 Widget 和 Element 的可变性说反：Widget 才是不可变的配置，Element 是可变实例并持有 State，说反说明没理解"Widget 是蓝图"的定位。
+- 声称三棵树严格一一对应：ComponentElement（如 StatelessWidget/StatefulWidget 的 Element）并不持有 RenderObject，只有 RenderObjectElement 才对应渲染节点。
+- 认为 setState 后整个 Element 树和 RenderObject 树都会销毁重建：同位置、同类型、同 Key 的 Element 会被复用，RenderObject 也只在属性变化时更新。
+- 认为 StatefulWidget 的状态保存在 Widget 或 RenderObject 上：状态实际挂在 Element 树中的 State 对象里，所以 Widget 重建后状态能保留。
+
 
 **口头回答版**：
 > Flutter 有 Widget、Element、RenderObject 三棵树。Widget 是不可变的 UI 描述，Element 是可变的实例管生命周期，RenderObject 负责布局绘制。Widget 重建，Element 复用，RenderObject 按需更新。
 
 ---
 
+<a id="FB-47-CO-A-010"></a>
 ### FB-47-CO-A-010：Flutter 中 StatefulWidget 和 StatelessWidget 有什么区别？
 
 **题型**：概念题
@@ -2830,15 +2865,19 @@ class _CounterState extends State<Counter> {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把可变字段直接声明在 StatefulWidget 类上：Widget 本身不可变且会被反复重建，状态必须放在 State 对象里，否则重建后数据丢失。
+- 认为 StatelessWidget "只会 build 一次"：父级重建或传入参数变化时它同样会重新 build，只是自己不持有触发重建的状态。
+- 说 StatefulWidget 的 build 方法在 Widget 类里：build 在 State 类上，Widget 只负责 createState，候选人分不清说明没写过完整生命周期。
+- 用"StatefulWidget 性能差"一概而论：重建开销取决于 setState 标记 dirty 的子树范围，与 Widget 类型本身无关。
+
 
 **口头回答版**：
 > StatelessWidget 无状态轻量，适合展示；StatefulWidget 有内部状态，有完整生命周期，适合交互和动态 UI。优先 Stateless，复杂状态用状态管理库。
 
 ---
 
+<a id="FB-47-CO-A-011"></a>
 ### FB-47-CO-A-011：Flutter 的 setState 有什么作用和注意事项？
 
 **题型**：概念题
@@ -2892,15 +2931,19 @@ setState(() {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在 build 方法里调用 setState：build 触发 setState 又会调度 build，形成死循环，框架直接抛 setState during build 异常。
+- 异步回调（await 请求返回后）不检查 mounted 就调 setState：页面已 pop 销毁时抛 "setState() called after dispose()"。
+- 认为 setState 会立即同步重建 UI：它只是把 Element 标记为 dirty，真正的 build 在下一帧 VSync 时才执行。
+- 高频动画每帧调 setState 重建整棵子树：应该用 AnimationController + AnimatedBuilder 把刷新范围限定在动画子树内。
+
 
 **口头回答版**：
 > setState 通知框架状态变化并重建 UI。要注意放在最小作用域，避免频繁调用，不在 build 中调用，setState 内只做状态变更，异步操作后检查 mounted。
 
 ---
 
+<a id="FB-47-CO-A-012"></a>
 ### FB-47-CO-A-012：Flutter 中的 BuildContext 是什么？有什么作用？
 
 **题型**：概念题
@@ -2948,15 +2991,19 @@ BuildContext 是 Widget 在 Element 树中的位置句柄。
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在 initState 里直接调 Theme.of(context) 等依赖订阅式 API：此时 Element 尚未完成挂载且不允许建立依赖，应在 didChangeDependencies 或 build 中使用。
+- 用 Scaffold 同层（之上）的 context 调 Scaffold.of(context) 开 Drawer：拿到的是 Scaffold 祖先位置的 context，找不到 Scaffold，正确做法是用 Builder 包一层拿子级 context。
+- 认为 context 是 Widget 对象本身的引用：context 实际是 Widget 在 Element 树中的位置句柄（接口由 Element 实现），Widget 重建后引用关系不变。
+- await 之后继续用旧 context 做 Navigator.push 或弹窗：中间页面可能已销毁，需先判 mounted（或 context.mounted），否则运行时崩溃。
+
 
 **口头回答版**：
 > BuildContext 是 Widget 在 Element 树中的位置句柄。用于定位 Widget 树、访问 InheritedWidget、导航、获取 RenderObject、查找祖先。异步操作后要检查 mounted，initState 中不能直接用 context。
 
 ---
 
+<a id="FB-47-CO-A-013"></a>
 ### FB-47-CO-A-013：Flutter 的 pubspec.yaml 文件主要配置哪些内容？
 
 **题型**：概念题
@@ -3022,15 +3069,19 @@ flutter:
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 改完 pubspec.yaml 没执行 flutter pub get 就运行：import 报 "Target of URI doesn't exist"，这是新人最高频的报错来源。
+- 把 flutter_lints、build_runner、freezed 等只在开发期用的工具写进 dependencies：会进入生产依赖树，污染下游包解析。
+- 依赖约束用 any 或不加上限的 >=：pub 会自动解析到含 breaking change 的大版本，某天重新 pub get 后项目编译不过。
+- assets/fonts 的 YAML 缩进层级写错（family 与 fonts 不对齐、目录漏写结尾 /）：pub get 报解析错或资源静默未打包，Image.asset 运行时才抛 Unable to load asset。
+
 
 **口头回答版**：
 > pubspec.yaml 配置项目名、版本、SDK 约束、依赖、开发依赖、Flutter 资源和字体等。修改后需要 flutter pub get。
 
 ---
 
+<a id="FB-47-CO-B-009"></a>
 ### FB-47-CO-B-009：Flutter 中的路由管理有哪些方式？
 
 **题型**：概念题
@@ -3100,6 +3151,7 @@ final _router = GoRouter(
 
 ---
 
+<a id="FB-47-CO-B-010"></a>
 ### FB-47-CO-B-010：Flutter 如何实现异步编程？Future 和 Stream 有什么区别？
 
 **题型**：概念题
@@ -3173,6 +3225,7 @@ Stream 类型：
 
 ---
 
+<a id="FB-47-CO-B-011"></a>
 ### FB-47-CO-B-011：Flutter 中如何处理网络请求？
 
 **题型**：概念题
@@ -3237,6 +3290,7 @@ final response = await dio.get('https://api.example.com/items');
 
 ---
 
+<a id="FB-47-CO-B-012"></a>
 ### FB-47-CO-B-012：Flutter 中如何加载本地资源图片？
 
 **题型**：概念题
@@ -3306,6 +3360,7 @@ flutter:
 
 ---
 
+<a id="FB-47-FS-P-007"></a>
 ### FB-47-FS-P-007：Flutter 的渲染原理是什么？为什么性能高？
 
 **题型**：框架原理题
@@ -3372,6 +3427,7 @@ Flutter 渲染原理：
 
 ---
 
+<a id="FB-47-FS-P-008"></a>
 ### FB-47-FS-P-008：Flutter 的 Key 有什么作用？什么时候需要使用 Key？
 
 **题型**：框架原理题
@@ -3440,6 +3496,7 @@ ListView.builder(
 
 ---
 
+<a id="FB-47-FS-P-009"></a>
 ### FB-47-FS-P-009：Flutter 中的 InheritedWidget 是什么？与 Provider 有什么关系？
 
 **题型**：框架原理题
@@ -3507,6 +3564,7 @@ Provider 适合：
 
 ---
 
+<a id="FB-47-FS-P-010"></a>
 ### FB-47-FS-P-010：Flutter 中如何与平台原生代码交互？
 
 **题型**：框架原理题
@@ -3567,6 +3625,7 @@ final result = await platform.invokeMethod('getBatteryLevel');
 
 ---
 
+<a id="FB-47-FS-P-011"></a>
 ### FB-47-FS-P-011：Flutter 的热重载（Hot Reload）和热重启（Hot Restart）有什么区别？
 
 **题型**：框架原理题
@@ -3623,6 +3682,7 @@ Hot Restart 原理：
 
 ---
 
+<a id="FB-47-PE-A-008"></a>
 ### FB-47-PE-A-008：Flutter 应用启动慢如何优化？
 
 **题型**：性能优化题
@@ -3691,6 +3751,7 @@ Flutter 启动优化方向：
 
 ---
 
+<a id="FB-47-PE-A-009"></a>
 ### FB-47-PE-A-009：Flutter 列表性能优化有哪些手段？
 
 **题型**：性能优化题
@@ -3757,6 +3818,7 @@ Flutter 长列表优化：
 
 ---
 
+<a id="FB-47-PE-A-010"></a>
 ### FB-47-PE-A-010：Flutter 如何减少 Widget 重建？
 
 **题型**：性能优化题
@@ -3824,6 +3886,7 @@ Flutter 长列表优化：
 
 ---
 
+<a id="FB-47-PE-A-011"></a>
 ### FB-47-PE-A-011：Flutter 包体积如何优化？
 
 **题型**：性能优化题
@@ -3894,6 +3957,7 @@ Flutter 包体积优化：
 
 ---
 
+<a id="FB-47-PE-A-012"></a>
 ### FB-47-PE-A-012：Flutter 中如何优化图片加载和内存？
 
 **题型**：性能优化题
@@ -3963,6 +4027,7 @@ Flutter 图片优化策略：
 
 ---
 
+<a id="FB-47-SC-R-005"></a>
 ### FB-47-SC-R-005：Flutter 大型项目如何组织代码架构？
 
 **题型**：场景设计题
@@ -4047,6 +4112,7 @@ Flutter 大型项目架构：
 
 ---
 
+<a id="FB-47-SC-R-006"></a>
 ### FB-47-SC-R-006：Flutter 跨平台开发中如何处理平台差异？
 
 **题型**：场景设计题
@@ -4115,6 +4181,7 @@ Flutter 大型项目架构：
 
 ---
 
+<a id="FB-47-SC-R-007"></a>
 ### FB-47-SC-R-007：Flutter 项目中如何做状态管理选型？
 
 **题型**：场景设计题
@@ -4173,6 +4240,7 @@ Flutter 常见状态管理方案：
 
 ---
 
+<a id="FB-47-SC-R-008"></a>
 ### FB-47-SC-R-008：Flutter 应用的测试策略如何设计？
 
 **题型**：场景设计题
@@ -4235,6 +4303,7 @@ CI 集成：
 
 ---
 
+<a id="FB-47-SD-R-008"></a>
 ### FB-47-SD-R-008：Flutter 混合开发（与原生项目集成）有哪些方案？
 
 **题型**：系统设计题
@@ -4301,6 +4370,7 @@ Flutter 混合开发方案：
 
 ---
 
+<a id="FB-47-SD-R-009"></a>
 ### FB-47-SD-R-009：Flutter Web 的性能优化和适配有哪些要点？
 
 **题型**：系统设计题

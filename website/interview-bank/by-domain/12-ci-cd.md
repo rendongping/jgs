@@ -1,6 +1,6 @@
 # CI/CD 面试题
 
-> 本题库共收录 **120** 道面试题（基础 29 / 进阶 31 / 深入 31 / 架构 29）。
+> 本题库共收录 **118** 道面试题（基础 29 / 进阶 30 / 深入 30 / 架构 29）。
 > 本文件收录 CI/CD 相关面试题，目标题量 65 道。
 > 题型覆盖：概念题、场景设计题、系统设计题、工程化题、综合开放题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -16,6 +16,7 @@
 
 ## 基础题（16 道）{#basic}
 
+<a id="FB-12-CO-B-001"></a>
 ### FB-12-CO-B-001：什么是 CI/CD？持续集成、持续交付和持续部署有什么区别？
 
 **题型**：概念题
@@ -66,6 +67,7 @@
 
 ---
 
+<a id="FB-12-EN-B-002"></a>
 ### FB-12-EN-B-002：什么是 Pipeline as Code？它有什么好处？
 
 **题型**：工程化题
@@ -139,6 +141,7 @@ jobs:
 
 ---
 
+<a id="FB-12-EN-B-003"></a>
 ### FB-12-EN-B-003：GitHub Actions 的核心概念有哪些？
 
 **题型**：工程化题
@@ -202,6 +205,7 @@ jobs:
 
 ---
 
+<a id="FB-12-EN-B-004"></a>
 ### FB-12-EN-B-004：GitLab CI 的核心概念有哪些？
 
 **题型**：工程化题
@@ -276,6 +280,7 @@ deploy-job:
 
 ---
 
+<a id="FB-12-EN-B-005"></a>
 ### FB-12-EN-B-005：Jenkins Pipeline 的核心概念有哪些？
 
 **题型**：工程化题
@@ -350,6 +355,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-CO-B-006"></a>
 ### FB-12-CO-B-006：自动化测试在 CI/CD 中的作用是什么？常见的测试分层有哪些？
 
 **题型**：概念题
@@ -406,6 +412,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-EN-B-007"></a>
 ### FB-12-EN-B-007：Docker 在前端 CI/CD 中通常扮演什么角色？
 
 **题型**：工程化题
@@ -471,6 +478,7 @@ EXPOSE 80
 
 ---
 
+<a id="FB-12-CO-B-008"></a>
 ### FB-12-CO-B-008：什么是构建产物（Artifact）管理？为什么重要？
 
 **题型**：概念题
@@ -523,6 +531,7 @@ EXPOSE 80
 
 ---
 
+<a id="FB-12-EN-B-009"></a>
 ### FB-12-EN-B-009：前端 CI/CD 中如何设计依赖与构建缓存策略？
 
 **题型**：工程化题
@@ -591,6 +600,7 @@ EXPOSE 80
 
 ---
 
+<a id="FB-12-CO-B-010"></a>
 ### FB-12-CO-B-010：什么是 Trunk-Based Development？它与 Git Flow 有什么区别？
 
 **题型**：概念题
@@ -648,6 +658,7 @@ EXPOSE 80
 
 ---
 
+<a id="FB-12-EN-B-011"></a>
 ### FB-12-EN-B-011：CI/CD 中的 Matrix Build 有什么作用？前端如何应用？
 
 **题型**：工程化题
@@ -718,6 +729,7 @@ steps:
 
 ---
 
+<a id="FB-12-CO-B-012"></a>
 ### FB-12-CO-B-012：什么是部署预览环境（Preview Environment）？它如何提升协作效率？
 
 **题型**：概念题
@@ -774,6 +786,7 @@ steps:
 
 ---
 
+<a id="FB-12-EN-B-013"></a>
 ### FB-12-EN-B-013：CI/CD 中 lockfile 的作用是什么？出现冲突时如何处理？
 
 **题型**：工程化题
@@ -836,6 +849,7 @@ steps:
 
 ---
 
+<a id="FB-12-EN-B-014"></a>
 ### FB-12-EN-B-014：前端项目在 CI/CD 中如何安全地注入环境变量？
 
 **题型**：工程化题
@@ -904,6 +918,7 @@ steps:
 
 ---
 
+<a id="FB-12-CO-B-015"></a>
 ### FB-12-CO-B-015：语义化版本（SemVer）在前端发布中如何应用？
 
 **题型**：概念题
@@ -969,6 +984,7 @@ steps:
 
 ---
 
+<a id="FB-12-EN-B-016"></a>
 ### FB-12-EN-B-016：如何在 CI/CD 中安全地实现自动化依赖更新？
 
 **题型**：工程化题
@@ -1033,6 +1049,7 @@ steps:
 
 ## 进阶题（17 道）{#advanced}
 
+<a id="FB-12-EN-A-001"></a>
 ### FB-12-EN-A-001：如何在 GitHub Actions 中为前端 Monorepo 设计一条合理的 CI/CD 流水线？
 
 **题型**：工程化题
@@ -1117,6 +1134,7 @@ jobs:
 
 ---
 
+<a id="FB-12-EN-A-002"></a>
 ### FB-12-EN-A-002：如何为前端项目设计一条完整的 GitLab CI 流水线？
 
 **题型**：工程化题
@@ -1238,6 +1256,7 @@ deploy-prod:
 
 ---
 
+<a id="FB-12-EN-A-003"></a>
 ### FB-12-EN-A-003：如何为前端项目配置 Jenkins 多分支流水线（Multibranch Pipeline）？
 
 **题型**：工程化题
@@ -1337,6 +1356,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-EN-A-004"></a>
 ### FB-12-EN-A-004：几种常见的部署策略有什么区别？
 
 **题型**：工程化题
@@ -1391,6 +1411,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-EN-A-005"></a>
 ### FB-12-EN-A-005：蓝绿部署的原理是什么？前端项目做蓝绿部署需要注意什么？
 
 **题型**：工程化题
@@ -1449,6 +1470,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-EN-A-006"></a>
 ### FB-12-EN-A-006：金丝雀发布（Canary Release）的原理是什么？如何实现和观测？
 
 **题型**：工程化题
@@ -1512,6 +1534,7 @@ pipeline {
 
 ---
 
+<a id="FB-12-EN-A-007"></a>
 ### FB-12-EN-A-007：特性开关（Feature Flags）如何与 CI/CD 结合？
 
 **题型**：工程化题
@@ -1584,6 +1607,7 @@ function Checkout() {
 
 ---
 
+<a id="FB-12-EN-A-008"></a>
 ### FB-12-EN-A-008：CI/CD 中的 Secrets 管理有哪些最佳实践？
 
 **题型**：工程化题
@@ -1650,6 +1674,7 @@ function Checkout() {
 
 ---
 
+<a id="FB-12-EN-A-009"></a>
 ### FB-12-EN-A-009：GitHub Actions 的 concurrency 与 cancel-in-progress 有什么作用？
 
 **题型**：工程化题
@@ -1714,6 +1739,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-010"></a>
 ### FB-12-EN-A-010：自托管 Runner 与云托管 Runner 各有什么优劣？如何选择？
 
 **题型**：工程化题
@@ -1772,6 +1798,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-011"></a>
 ### FB-12-EN-A-011：如何在 CI/CD 中并行化和分片运行 E2E 测试？
 
 **题型**：工程化题
@@ -1832,6 +1859,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-012"></a>
 ### FB-12-EN-A-012：如何在 CI/CD 中集成 Lighthouse CI 与性能预算？
 
 **题型**：工程化题
@@ -1908,6 +1936,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-013"></a>
 ### FB-12-EN-A-013：如何在 CI/CD 中监控和控制 Bundle Size？
 
 **题型**：工程化题
@@ -1978,6 +2007,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-014"></a>
 ### FB-12-EN-A-014：如何设计前端项目部署到 CDN/OSS 的 CI/CD 流水线？
 
 **题型**：工程化题
@@ -2042,6 +2072,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-015"></a>
 ### FB-12-EN-A-015：Merge Queue 在 CI/CD 中解决了什么问题？
 
 **题型**：工程化题
@@ -2098,6 +2129,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-016"></a>
 ### FB-12-EN-A-016：如何为每个 PR 自动创建和销毁预览环境？
 
 **题型**：工程化题
@@ -2165,6 +2197,7 @@ concurrency:
 
 ---
 
+<a id="FB-12-EN-A-017"></a>
 ### FB-12-EN-A-017：如何在 CI/CD 中集成可视化回归测试？
 
 **题型**：工程化题
@@ -2232,6 +2265,7 @@ concurrency:
 
 ## 深入题（17 道）{#proficient}
 
+<a id="FB-12-EN-P-001"></a>
 ### FB-12-EN-P-001：如何设计一套环境晋升（Environment Promotion）策略？
 
 **题型**：工程化题
@@ -2322,6 +2356,7 @@ deploy-production:
 
 ---
 
+<a id="FB-12-SD-P-002"></a>
 ### FB-12-SD-P-002：如何设计一个完整的前端 CI/CD 平台？
 
 **题型**：系统设计题
@@ -2391,6 +2426,7 @@ deploy-production:
 
 ---
 
+<a id="FB-12-EN-P-003"></a>
 ### FB-12-EN-P-003：如何优化前端 CI/CD 构建流水线的性能？
 
 **题型**：工程化题
@@ -2468,6 +2504,7 @@ deploy-production:
 
 ---
 
+<a id="FB-12-EN-P-004"></a>
 ### FB-12-EN-P-004：如何优化前端 Docker 构建与镜像体积？
 
 **题型**：工程化题
@@ -2538,6 +2575,7 @@ USER nginx
 
 ---
 
+<a id="FB-12-EN-P-005"></a>
 ### FB-12-EN-P-005：如何在 CI/CD 中设置有效的质量门禁（Quality Gates）？
 
 **题型**：工程化题
@@ -2616,6 +2654,7 @@ USER nginx
 
 ---
 
+<a id="FB-12-EN-P-006"></a>
 ### FB-12-EN-P-006：CI/CD 中的回滚策略有哪些？如何设计快速回滚？
 
 **题型**：工程化题
@@ -2676,6 +2715,7 @@ USER nginx
 
 ---
 
+<a id="FB-12-EN-P-007"></a>
 ### FB-12-EN-P-007：如何保障 CI/CD 软件供应链安全？
 
 **题型**：工程化题
@@ -2751,6 +2791,7 @@ USER nginx
 
 ---
 
+<a id="FB-12-EN-P-008"></a>
 ### FB-12-EN-P-008：GitHub Actions 的 Reusable Workflow 与 Composite Action 有什么区别？
 
 **题型**：工程化题
@@ -2840,6 +2881,7 @@ runs:
 
 ---
 
+<a id="FB-12-EN-P-009"></a>
 ### FB-12-EN-P-009：CI/CD 中如何识别和治理 Flaky Test？
 
 **题型**：工程化题
@@ -2908,6 +2950,7 @@ runs:
 
 ---
 
+<a id="FB-12-EN-P-010"></a>
 ### FB-12-EN-P-010：如何防止 Pipeline as Code 被恶意 PR 篡改或滥用？
 
 **题型**：工程化题
@@ -2979,6 +3022,7 @@ runs:
 
 ---
 
+<a id="FB-12-EN-P-011"></a>
 ### FB-12-EN-P-011：如何在 CI/CD 中实现动态测试环境（Ephemeral Environment）？
 
 **题型**：工程化题
@@ -3045,6 +3089,7 @@ runs:
 
 ---
 
+<a id="FB-12-EN-P-012"></a>
 ### FB-12-EN-P-012：如何在大型团队统一和治理 npm/yarn/pnpm 在 CI 中的使用？
 
 **题型**：工程化题
@@ -3114,6 +3159,7 @@ runs:
 
 ---
 
+<a id="FB-12-EN-P-013"></a>
 ### FB-12-EN-P-013：如何在 CI/CD 中安全管理和上传 Source Map？
 
 **题型**：工程化题
@@ -3184,6 +3230,7 @@ npx sentry-cli sourcemaps upload dist/ \
 
 ---
 
+<a id="FB-12-EN-P-014"></a>
 ### FB-12-EN-P-014：如何为 Monorepo 设计自动化版本发布和 Changelog 生成？
 
 **题型**：工程化题
@@ -3257,6 +3304,7 @@ npx sentry-cli sourcemaps upload dist/ \
 
 ---
 
+<a id="FB-12-EN-P-015"></a>
 ### FB-12-EN-P-015：如何在 CI/CD 中使用 OIDC 实现云厂商免密登录？
 
 **题型**：工程化题
@@ -3326,6 +3374,7 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
+<a id="FB-12-EN-P-016"></a>
 ### FB-12-EN-P-016：如何构建 CI/CD 流水线的可观测性体系？
 
 **题型**：工程化题
@@ -3394,6 +3443,7 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
+<a id="FB-12-EN-P-017"></a>
 ### FB-12-EN-P-017：SSR 或边缘渲染项目的 CI/CD 有哪些特殊考虑？
 
 **题型**：工程化题
@@ -3463,8 +3513,9 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
-## 架构题（23 道）{#architect}
+## 架构题（68 道）{#architect}
 
+<a id="FB-12-SD-R-001"></a>
 ### FB-12-SD-R-001：如何设计基于 GitOps 的前端持续交付系统？
 
 **题型**：系统设计题
@@ -3538,6 +3589,7 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
+<a id="FB-12-SD-R-002"></a>
 ### FB-12-SD-R-002：如何设计零停机全球前端部署方案？
 
 **题型**：系统设计题
@@ -3616,6 +3668,7 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
+<a id="FB-12-SD-R-003"></a>
 ### FB-12-SD-R-003：如何为微前端（Micro-Frontend）设计 CI/CD 流水线？
 
 **题型**：系统设计题
@@ -3699,6 +3752,7 @@ deploy:
 
 ---
 
+<a id="FB-12-CP-R-004"></a>
 ### FB-12-CP-R-004：如何在持续交付中平衡发布速度与稳定性？
 
 **题型**：综合开放题
@@ -3764,6 +3818,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-005"></a>
 ### FB-12-SD-R-005：如何设计企业级前端制品管理与发布火车？
 
 **题型**：系统设计题
@@ -3831,6 +3886,7 @@ deploy:
 
 ---
 
+<a id="FB-12-CP-R-006"></a>
 ### FB-12-CP-R-006：如何度量并提升 CI/CD 成熟度？
 
 **题型**：综合开放题
@@ -3904,6 +3960,7 @@ deploy:
 **口头回答版**：
 > DORA 四个核心指标： Deployment Frequency（部署频率）：单位时间内成功部署到生产的次数。 Lead Time for Changes（变更前置时间）：从代码提交到生产部署所需时间。 Mean Time To Recovery（MTTR，恢复时间）：生产故障后恢复到正常状态所需时间。
 
+<a id="FB-12-SD-R-007"></a>
 ### FB-12-SD-R-007：如何设计支持多租户、多区域的前端 CI/CD 平台？
 
 **题型**：系统设计题
@@ -3974,6 +4031,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-008"></a>
 ### FB-12-SD-R-008：如何在 CI/CD 中落地 DevSecOps？
 
 **题型**：系统设计题
@@ -4043,6 +4101,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-009"></a>
 ### FB-12-SD-R-009：如何设计发布编排系统，实现自动灰度、观测与回滚？
 
 **题型**：系统设计题
@@ -4109,6 +4168,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-010"></a>
 ### FB-12-SD-R-010：如何设计前端制品的不可变性与全链路可追溯架构？
 
 **题型**：系统设计题
@@ -4174,6 +4234,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-011"></a>
 ### FB-12-SD-R-011：如何进行企业级 CI/CD 治理，实现模板化与度量驱动？
 
 **题型**：系统设计题
@@ -4241,6 +4302,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-012"></a>
 ### FB-12-SD-R-012：如何设计面向 Serverless 与边缘计算的 CI/CD 架构？
 
 **题型**：系统设计题
@@ -4311,10 +4373,12 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-013"></a>
 ### FB-12-SD-R-013：大型 Monorepo 下如何协调 CI/CD、发布火车与版本兼容？
 
 **题型**：系统设计题
 **难度**：⚫ 架构
+**岗位层级**：架构师
 **面试知识域**：12 CI/CD
 **标签**：Monorepo、发布火车、版本兼容、CI/CD、Release Train
 **出现频率**：低频
@@ -4378,6 +4442,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SD-R-014"></a>
 ### FB-12-SD-R-014：如何设计 CI/CD 系统的灾难恢复与业务连续性方案？
 
 **题型**：系统设计题
@@ -4450,6 +4515,7 @@ deploy:
 
 ---
 
+<a id="FB-12-CP-R-015"></a>
 ### FB-12-CP-R-015：如何看待 AI 在 CI/CD 中的应用？设计智能化流水线需要考虑什么？
 
 **题型**：综合开放题
@@ -4511,6 +4577,7 @@ deploy:
 
 ---
 
+<a id="FB-12-CO-B-017"></a>
 ### FB-12-CO-B-017：CI/CD 中的 Stage 和 Job 有什么区别？
 
 **题型**：概念题
@@ -4559,6 +4626,7 @@ deploy:
 
 ---
 
+<a id="FB-12-EN-B-018"></a>
 ### FB-12-EN-B-018：Git Hooks 是什么？如何与 CI/CD 配合？
 
 **题型**：工程化题
@@ -4618,6 +4686,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-CO-B-019"></a>
 ### FB-12-CO-B-019：什么是蓝绿部署？前端应用需要注意什么？
 
 **题型**：概念题
@@ -4668,6 +4737,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-EN-B-020"></a>
 ### FB-12-EN-B-020：什么是 Self-Hosted Runner？什么时候应该使用？
 
 **题型**：工程化题
@@ -4725,6 +4795,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-CO-B-021"></a>
 ### FB-12-CO-B-021：CI/CD 中的回滚（Rollback）有哪些常见方式？
 
 **题型**：概念题
@@ -4787,6 +4858,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-EN-B-022"></a>
 ### FB-12-EN-B-022：CI/CD 中的并行（Parallelism）与并发（Concurrency）有什么区别？
 
 **题型**：工程化题
@@ -4840,6 +4912,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-CO-B-023"></a>
 ### FB-12-CO-B-023：什么是不可变基础设施（Immutable Infrastructure）？
 
 **题型**：概念题
@@ -4895,6 +4968,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-EN-B-024"></a>
 ### FB-12-EN-B-024：CI/CD 中的通知机制应该如何设计？
 
 **题型**：工程化题
@@ -4961,6 +5035,7 @@ npx lint-staged
 **口头回答版**：
 > 通知机制目标：在正确时间把正确信息推送给正确的人。
 
+<a id="FB-12-SC-A-018"></a>
 ### FB-12-SC-A-018：如何设计前端项目的多环境配置管理？
 
 **题型**：场景设计题
@@ -5031,6 +5106,7 @@ npx lint-staged
 
 ---
 
+<a id="FB-12-EN-A-019"></a>
 ### FB-12-EN-A-019：如何在 GitLab CI 中实现 DAG（有向无环图）编排？
 
 **题型**：工程化题
@@ -5107,6 +5183,7 @@ deploy:
 
 ---
 
+<a id="FB-12-SE-A-020"></a>
 ### FB-12-SE-A-020：如何防止 CI/CD 流水线泄露 Secrets？
 
 **题型**：安全题
@@ -5166,6 +5243,7 @@ deploy:
 
 ---
 
+<a id="FB-12-PE-A-021"></a>
 ### FB-12-PE-A-021：如何优化前端 CI 流水线的性能？
 
 **题型**：性能优化题
@@ -5232,62 +5310,7 @@ deploy:
 
 ---
 
-### FB-12-EN-A-022：GitHub Actions 的 Reusable Workflow 与 Composite Action 有什么区别？
-
-**题型**：工程化题
-**难度**：🟡 进阶
-**岗位层级**：高级
-**面试知识域**：12 CI/CD
-**标签**：GitHub Actions、Reusable Workflow、Composite Action、复用
-**出现频率**：中频
-**预计回答时长**：5-10 分钟
-
-**题目描述**：
-请比较 GitHub Actions 中 Reusable Workflow 与 Composite Action 的适用场景和限制。
-
-**参考答案**：
-
-| 维度 | Reusable Workflow | Composite Action |
-|------|-------------------|------------------|
-| 复用层级 | 整个 Workflow | 多个 Step 的组合 |
-| 调用方式 | `uses: owner/repo/.github/workflows/xxx.yml@ref` | `uses: owner/repo/action.yml@ref` 或本地路径 |
-| Job 数量 | 可包含多个 Job | 只能包含多个 Step，不能包含 Job |
-| Secrets 传递 | 通过 `secrets: inherit` 或显式传入 | 通过 inputs 传入 |
-| 使用场景 | 团队级标准流水线模板 | 重复 Step 的封装，如安装依赖 + 缓存 |
-
-**选型建议**：
-
-- 需要复用完整 CI/CD 流程（lint + test + build + deploy）→ Reusable Workflow。
-- 需要复用一组操作（如 setup-node + pnpm install + cache）→ Composite Action。
-- 两者可以组合使用：Reusable Workflow 中调用 Composite Action。
-
-**评分维度**：
-- 概念区分（40%）：能否说清两者复用层级差异
-- 场景匹配（35%）：能否根据场景选择合适方案
-- 组合能力（25%）：是否理解两者可以组合
-
-**常见错误**：
-- 用 Composite Action 做跨 Job 编排
-- Reusable Workflow 中嵌套过深导致调试困难
-- 忽略 Secrets 传递方式差异
-
-**延伸追问**：
-- Reusable Workflow 的版本管理应该注意什么？
-- 如何在 Monorepo 中统一管理 Reusable Workflow 和 Composite Action？
-
-**相关题目**：
-- [FB-12-EN-B-003 GitHub Actions 的核心概念有哪些](#FB-12-EN-B-003)
-- [FB-12-EN-P-008 GitHub Actions 的 Reusable Workflow 与 Composite Action](#FB-12-EN-P-008)
-
-**参考资源**：
-- [GitHub - Reusing workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows)
-- [GitHub - Composite actions](https://docs.github.com/en/actions/creating-actions/creating-a-composite-action)
-
-**口头回答版**：
-> | 维度 | Reusable Workflow | Composite Action | |------|-------------------|------------------| | 复用层级 | 整个 Workflow | 多个 Step 的组合 | | 调用方式 | uses: owner/repo/.github/workflows/xxx.yml@ref | uses: owner/repo/action.yml@ref 或本地路径 |
-
----
-
+<a id="FB-12-SC-A-023"></a>
 ### FB-12-SC-A-023：如何为前端组件库设计发布流水线？
 
 **题型**：场景设计题
@@ -5358,6 +5381,7 @@ deploy:
 
 ---
 
+<a id="FB-12-EN-A-024"></a>
 ### FB-12-EN-A-024：如何在 CI 中集成 Lighthouse CI？
 
 **题型**：工程化题
@@ -5437,6 +5461,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SE-A-025"></a>
 ### FB-12-SE-A-025：SAST、SCA、DAST 分别是什么？在前端 CI 中如何应用？
 
 **题型**：安全题
@@ -5498,6 +5523,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-EN-A-026"></a>
 ### FB-12-EN-A-026：如何在 CI 中实现前端依赖的安全审计？
 
 **题型**：工程化题
@@ -5550,7 +5576,6 @@ module.exports = {
 
 **相关题目**：
 - [FB-12-EN-B-016 如何在 CI/CD 中安全地实现自动化依赖更新](#FB-12-EN-B-016)
-- [FB-12-SE-P-021 如何保障 CI/CD 供应链安全](#FB-12-SE-P-021)
 
 **参考资源**：
 - [npm audit](https://docs.npmjs.com/cli/v10/commands/npm-audit)
@@ -5563,6 +5588,7 @@ module.exports = {
 **口头回答版**：
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
+<a id="FB-12-SD-P-018"></a>
 ### FB-12-SD-P-018：如何优化大型前端 Monorepo 的 CI/CD 效率？
 
 **题型**：系统设计题
@@ -5631,6 +5657,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-EN-P-019"></a>
 ### FB-12-EN-P-019：如何识别和治理 CI 中的 Flaky Test？
 
 **题型**：工程化题
@@ -5697,6 +5724,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-P-020"></a>
 ### FB-12-SD-P-020：如何设计前端私有 npm Registry 与 CI 集成方案？
 
 **题型**：系统设计题
@@ -5771,73 +5799,7 @@ module.exports = {
 
 ---
 
-### FB-12-SE-P-021：如何保障 CI/CD 软件供应链安全？
-
-**题型**：安全题
-**难度**：🔴 深入
-**岗位层级**：专家
-**面试知识域**：12 CI/CD
-**标签**：供应链安全、SLSA、SBOM、签名、依赖混淆
-**出现频率**：高频
-**预计回答时长**：10-15 分钟
-
-**题目描述**：
-请从依赖、构建、发布、部署四个阶段，说明如何保障前端 CI/CD 软件供应链安全。
-
-**参考答案**：
-
-**1. 依赖阶段**
-- 锁定 lockfile，使用私有 Registry 并配置白名单。
-- 定期扫描依赖漏洞，使用 SCA 工具。
-- 防止依赖混淆：内部包使用 scope，Registry 不代理内部包名。
-
-**2. 构建阶段**
-- 使用固定、可信的构建镜像，定期更新基础镜像。
-- 对 Dockerfile / 构建脚本做签名和审计。
-- 隔离 Runner，避免不同项目共享构建环境。
-
-**3. 发布阶段**
-- 生成 SBOM（SPDX/CycloneDX）。
-- 对 Artifact 和镜像签名（cosign、Notary）。
-- 使用不可变产物，禁止覆盖已发布版本。
-
-**4. 部署阶段**
-- 验证部署产物签名与 SBOM。
-- GitOps 模式下，配置仓库变更需审批和审计。
-- 部署环境使用最小权限原则。
-
-**框架参考**：
-
-- SLSA：软件供应链安全框架，定义 Build Provenance、签名、可审计等级别。
-
-**评分维度**：
-- 阶段覆盖（30%）：是否覆盖依赖、构建、发布、部署
-- 具体措施（30%）：能否列举可落地的工具和实践
-- 签名与 SBOM（20%）：是否理解产物签名和物料清单
-- 框架意识（20%）：是否提到 SLSA 等供应链安全框架
-
-**常见错误**：
-- 只关注依赖漏洞，忽略构建和发布阶段
-- 使用 latest 标签镜像，缺乏可追溯性
-- 不验证部署产物是否被篡改
-
-**延伸追问**：
-- 如果构建环境被攻破，如何保证产物仍可被识别？
-- 如何在 Monorepo 中管理供应链安全？
-
-**相关题目**：
-- [FB-12-EN-A-026 如何在 CI 中实现前端依赖的安全审计](#FB-12-EN-A-026)
-- [FB-12-SD-R-010 如何设计前端制品的不可变性与全链路可追溯架构](#FB-12-SD-R-010)
-
-**参考资源**：
-- [SLSA Framework](https://slsa.dev/)
-- [OWASP - Software Supply Chain Security](https://owasp.org/www-project-software-supply-chain-security/)
-
-**口头回答版**：
-> - 锁定 lockfile，使用私有 Registry 并配置白名单。 - 定期扫描依赖漏洞，使用 SCA 工具。 - 防止依赖混淆：内部包使用 scope，Registry 不代理内部包名。 - 使用固定、可信的构建镜像，定期更新基础镜像。
-
----
-
+<a id="FB-12-EN-P-022"></a>
 ### FB-12-EN-P-022：如何设计基于 Changesets 的自动化版本发布？
 
 **题型**：工程化题
@@ -5910,6 +5872,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-P-023"></a>
 ### FB-12-SD-P-023：如何为大型前端团队设计 CI/CD 自助平台？
 
 **题型**：系统设计题
@@ -5981,6 +5944,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-EN-P-024"></a>
 ### FB-12-EN-P-024：如何在 CI 中实现前端视觉回归测试？
 
 **题型**：工程化题
@@ -6050,6 +6014,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-P-025"></a>
 ### FB-12-SD-P-025：如何设计跨云 CI/CD 架构？
 
 **题型**：系统设计题
@@ -6120,6 +6085,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-EN-P-026"></a>
 ### FB-12-EN-P-026：如何在 CI/CD 中实现精细化权限与审批？
 
 **题型**：工程化题
@@ -6198,6 +6164,7 @@ module.exports = {
 **口头回答版**：
 > 可以结合自己的项目经验，分点说明核心概念、关键流程和注意事项。
 
+<a id="FB-12-SD-R-016"></a>
 ### FB-12-SD-R-016：如何设计面向 AIOps 的智能 CI/CD 平台？
 
 **题型**：系统设计题
@@ -6269,6 +6236,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-CP-R-017"></a>
 ### FB-12-CP-R-017：如何在组织中推动 CI/CD 文化转型？
 
 **题型**：综合开放题
@@ -6341,6 +6309,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-R-018"></a>
 ### FB-12-SD-R-018：如何设计前端制品的零信任安全架构？
 
 **题型**：系统设计题
@@ -6398,7 +6367,6 @@ module.exports = {
 
 **相关题目**：
 - [FB-12-SD-R-010 如何设计前端制品的不可变性与全链路可追溯架构](#FB-12-SD-R-010)
-- [FB-12-SE-P-021 如何保障 CI/CD 软件供应链安全](#FB-12-SE-P-021)
 
 **参考资源**：
 - [SLSA Framework](https://slsa.dev/)
@@ -6409,6 +6377,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-R-019"></a>
 ### FB-12-SD-R-019：如何构建企业级 CI/CD 平台度量体系？
 
 **题型**：系统设计题
@@ -6480,6 +6449,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-CP-R-020"></a>
 ### FB-12-CP-R-020：如何评估和选择 CI/CD 工具链？
 
 **题型**：综合开放题
@@ -6541,6 +6511,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-R-021"></a>
 ### FB-12-SD-R-021：如何设计 CI/CD 中的混沌工程实践？
 
 **题型**：系统设计题
@@ -6608,6 +6579,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-R-022"></a>
 ### FB-12-SD-R-022：如何设计前端全链路可观测与发布联动？
 
 **题型**：系统设计题
@@ -6683,6 +6655,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-CP-R-023"></a>
 ### FB-12-CP-R-023：如何在 CI/CD 中落地 FinOps 成本优化？
 
 **题型**：综合开放题
@@ -6750,6 +6723,7 @@ module.exports = {
 
 ---
 
+<a id="FB-12-SD-R-024"></a>
 ### FB-12-SD-R-024：如何设计下一代云原生前端交付平台？
 
 **题型**：系统设计题
@@ -6819,6 +6793,7 @@ module.exports = {
 > - 基于容器化构建环境，保证一致性和可移植性。 - 使用 Monorepo 工具精准构建 affected 包。 - 生成内容哈希的静态资源和函数包。 - 不可变 Artifact Registry，支持 npm、Docker、静态资源包。
 
 
+<a id="FB-12-CO-B-024"></a>
 ### FB-12-CO-B-024：什么是 CI/CD 中的 artifact？为什么需要它？
 
 **题型**：概念题
@@ -6876,6 +6851,7 @@ Artifact（构建产物）是 CI/CD 流水线中某个阶段生成的文件或�
 
 ---
 
+<a id="FB-12-EN-B-025"></a>
 ### FB-12-EN-B-025：GitHub Actions 中如何缓存依赖？
 
 **题型**：工程化题
@@ -6940,6 +6916,7 @@ Artifact（构建产物）是 CI/CD 流水线中某个阶段生成的文件或�
 
 ---
 
+<a id="FB-12-CO-B-025"></a>
 ### FB-12-CO-B-025：什么是 CI 中的 fail-fast 策略？
 
 **题型**：概念题
@@ -6991,6 +6968,7 @@ strategy:
 
 ---
 
+<a id="FB-12-EN-B-026"></a>
 ### FB-12-EN-B-026：如何在 CI 中并行执行测试？
 
 **题型**：工程化题
@@ -7055,6 +7033,7 @@ jobs:
 
 ---
 
+<a id="FB-12-CO-B-026"></a>
 ### FB-12-CO-B-026：什么是 deployment preview？
 
 **题型**：概念题
@@ -7104,6 +7083,7 @@ Deployment preview（部署预览）是指每次 PR 或提交自动构建并部�
 
 ---
 
+<a id="FB-12-EN-A-027"></a>
 ### FB-12-EN-A-027：如何设计 CI 中的 lint/typecheck/test 任务顺序？
 
 **题型**：工程化题
@@ -7165,6 +7145,7 @@ install → lint/typecheck（并行） → build → test → deploy
 
 ---
 
+<a id="FB-12-CO-A-022"></a>
 ### FB-12-CO-A-022：什么是 CI 中的 idempotency（幂等性）？
 
 **题型**：概念题
@@ -7215,6 +7196,7 @@ install → lint/typecheck（并行） → build → test → deploy
 
 ---
 
+<a id="FB-12-SE-A-026"></a>
 ### FB-12-SE-A-026：CI 中如何处理 secrets 和 credentials？
 
 **题型**：安全题
@@ -7269,6 +7251,7 @@ install → lint/typecheck（并行） → build → test → deploy
 
 ---
 
+<a id="FB-12-CP-A-021"></a>
 ### FB-12-CP-A-021：如何选择 self-hosted runner 和 cloud runner？
 
 **题型**：对比题
@@ -7326,6 +7309,7 @@ install → lint/typecheck（并行） → build → test → deploy
 
 ---
 
+<a id="FB-12-CO-A-023"></a>
 ### FB-12-CO-A-023：什么是 pipeline as code 的优势？
 
 **题型**：概念题
@@ -7390,6 +7374,7 @@ jobs:
 
 ---
 
+<a id="FB-12-EN-P-027"></a>
 ### FB-12-EN-P-027：如何优化 CI 的缓存命中率？
 
 **题型**：工程化题
@@ -7467,6 +7452,7 @@ jobs:
 
 ---
 
+<a id="FB-12-SE-P-022"></a>
 ### FB-12-SE-P-022：CI 中如何实现灰度发布？
 
 **题型**：安全/部署题
@@ -7533,6 +7519,7 @@ jobs:
 
 ---
 
+<a id="FB-12-CP-P-024"></a>
 ### FB-12-CP-P-024：如何设计蓝绿部署的 CI/CD 流水线？
 
 **题型**：综合开放题
@@ -7609,6 +7596,7 @@ Build → Deploy Green → Smoke Test Green → Switch Traffic → Monitor → K
 
 ---
 
+<a id="FB-12-EN-P-028"></a>
 ### FB-12-EN-P-028：如何设计多环境（dev/staging/prod）部署策略？
 
 **题型**：工程化题
@@ -7679,6 +7667,7 @@ Build → Deploy Green → Smoke Test Green → Switch Traffic → Monitor → K
 
 ---
 
+<a id="FB-12-CO-P-025"></a>
 ### FB-12-CO-P-025：什么是 CI/CD 中的 observability？
 
 **题型**：概念题
@@ -7737,6 +7726,7 @@ CI/CD 可观测性指通过日志、指标、追踪等手段，持续了解和�
 
 ---
 
+<a id="FB-12-SD-R-025"></a>
 ### FB-12-SD-R-025：设计一个多环境、多地域的部署平台
 
 **题型**：系统设计题
@@ -7818,6 +7808,7 @@ CI/CD 可观测性指通过日志、指标、追踪等手段，持续了解和�
 
 ---
 
+<a id="FB-12-CP-R-024"></a>
 ### FB-12-CP-R-024：如何实现 CI/CD 中的安全左移？
 
 **题型**：综合开放题
@@ -7890,6 +7881,7 @@ CI/CD 可观测性指通过日志、指标、追踪等手段，持续了解和�
 
 ---
 
+<a id="FB-12-EN-R-001"></a>
 ### FB-12-EN-R-001：如何设计 CI/CD 的成本优化方案？
 
 **题型**：工程化题
@@ -7962,6 +7954,7 @@ CI/CD 可观测性指通过日志、指标、追踪等手段，持续了解和�
 
 ---
 
+<a id="FB-12-CO-R-001"></a>
 ### FB-12-CO-R-001：CI/CD 的未来趋势是什么？
 
 **题型**：概念题
@@ -8020,6 +8013,7 @@ CI/CD 可观测性指通过日志、指标、追踪等手段，持续了解和�
 
 ---
 
+<a id="FB-12-SC-R-001"></a>
 ### FB-12-SC-R-001：如何设计 CI/CD 的灾难恢复方案？
 
 **题型**：场景设计题

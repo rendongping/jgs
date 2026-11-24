@@ -17,6 +17,7 @@
 
 ## 基础题（8 道）{#basic}
 
+<a id="FB-50-CO-B-001"></a>
 ### FB-50-CO-B-001：WebGPU 与 WebGL 的核心区别是什么？
 
 **题型**：概念题
@@ -81,6 +82,7 @@ WebGPU 是下一代 Web 图形与计算 API，设计上吸收了 Vulkan、Metal�
 
 ---
 
+<a id="FB-50-CO-B-002"></a>
 ### FB-50-CO-B-002：简述 WebGPU 的渲染管线主要阶段。
 
 **题型**：概念题
@@ -141,6 +143,7 @@ WebGPU 渲染管线分为**应用层准备**和**GPU 固定功能/可编程阶�
 
 ---
 
+<a id="FB-50-CO-B-003"></a>
 ### FB-50-CO-B-003：`GPUAdapter`、`GPUDevice` 和 `GPUQueue` 之间是什么关系？
 
 **题型**：概念题
@@ -216,6 +219,7 @@ const buffer = device.createBuffer({ size: 1024, usage: GPUBufferUsage.UNIFORM }
 
 ---
 
+<a id="FB-50-CO-B-004"></a>
 ### FB-50-CO-B-004：WebGPU 中 Buffer 有哪些主要用途和 Usage 标志？
 
 **题型**：概念题
@@ -290,6 +294,7 @@ vertexBuffer.unmap();
 
 ---
 
+<a id="FB-50-CO-B-005"></a>
 ### FB-50-CO-B-005：`GPUTexture` 与 `GPUSampler` 有什么区别？
 
 **题型**：概念题
@@ -360,6 +365,7 @@ fn fsMain(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
 
 ---
 
+<a id="FB-50-CO-B-006"></a>
 ### FB-50-CO-B-006：Bind Group 在 WebGPU 中起什么作用？
 
 **题型**：概念题
@@ -437,6 +443,7 @@ const bindGroup = device.createBindGroup({
 
 ---
 
+<a id="FB-50-CD-B-007"></a>
 ### FB-50-CD-B-007：手写一个最简单的 WGSL 顶点着色器和片元着色器。
 
 **题型**：手写代码题
@@ -540,6 +547,7 @@ const pipeline = device.createRenderPipeline({
 
 ---
 
+<a id="FB-50-CO-B-008"></a>
 ### FB-50-CO-B-008：Three.js / Babylon.js 与 WebGPU 是什么关系？
 
 **题型**：概念题
@@ -604,6 +612,7 @@ Three.js / Babylon.js 是**高层渲染引擎/框架**，WebGPU 是**底层图�
 
 ## 进阶题（8 道）{#advanced}
 
+<a id="FB-50-CO-A-009"></a>
 ### FB-50-CO-A-009：`GPUCommandEncoder` 与 `GPURenderPassEncoder` 的关系是什么？
 
 **题型**：概念题
@@ -690,6 +699,7 @@ device.queue.submit([commandBuffer]);
 
 ---
 
+<a id="FB-50-CD-A-010"></a>
 ### FB-50-CD-A-010：请写出用 WebGPU 绘制一个三角形的完整流程。
 
 **题型**：手写代码题
@@ -832,6 +842,7 @@ init();
 
 ---
 
+<a id="FB-50-CO-A-011"></a>
 ### FB-50-CO-A-011：Uniform Buffer 与 Storage Buffer 有什么区别？
 
 **题型**：概念题
@@ -903,6 +914,7 @@ var<storage, read_write> sCounter: atomic<u32>;
 
 ---
 
+<a id="FB-50-CO-A-012"></a>
 ### FB-50-CO-A-012：配置 `GPURenderPipeline` 时需要指定哪些关键状态？
 
 **题型**：概念题
@@ -1016,6 +1028,7 @@ const pipeline = device.createRenderPipeline({
 
 ---
 
+<a id="FB-50-CA-A-013"></a>
 ### FB-50-CA-A-013：分析下面 WGSL 代码的输出与潜在问题。
 
 **题型**：代码分析题
@@ -1112,6 +1125,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
 ---
 
+<a id="FB-50-CO-A-014"></a>
 ### FB-50-CO-A-014：3D 渲染中常用的坐标系和 MVP 变换是什么？
 
 **题型**：概念题
@@ -1187,6 +1201,7 @@ fn vs(@location(0) pos: vec3<f32>) -> @builtin(position) vec4<f32> {
 
 ---
 
+<a id="FB-50-PE-A-015"></a>
 ### FB-50-PE-A-015：WebGPU 应用有哪些常见性能优化手段？
 
 **题型**：性能优化题
@@ -1264,6 +1279,7 @@ WebGPU 性能优化应围绕“减少 CPU 开销、减少 GPU 等待、提高并
 
 ---
 
+<a id="FB-50-CO-A-016"></a>
 ### FB-50-CO-A-016：WebGPU 目前的浏览器支持情况如何？如何降级？
 
 **题型**：概念题
@@ -1341,6 +1357,7 @@ async function getGPUDevice() {
 
 ## 深入题（7 道）{#proficient}
 
+<a id="FB-50-CO-P-017"></a>
 ### FB-50-CO-P-017：Compute Shader 与渲染管线有什么关系和区别？
 
 **题型**：概念题
@@ -1409,6 +1426,7 @@ async function getGPUDevice() {
 
 ---
 
+<a id="FB-50-CD-P-018"></a>
 ### FB-50-CD-P-018：请手写一个 WebGPU Compute Shader 实现矩阵乘法。
 
 **题型**：手写代码题
@@ -1577,6 +1595,7 @@ async function matmul(A, B, M, K, N) {
 
 ---
 
+<a id="FB-50-CO-P-019"></a>
 ### FB-50-CO-P-019：Compute Shader 中的 Workgroup 与线程模型是怎样的？
 
 **题型**：概念题
@@ -1667,6 +1686,7 @@ fn main(
 
 ---
 
+<a id="FB-50-CO-P-020"></a>
 ### FB-50-CO-P-020：哪些任务适合用 GPU 计算，哪些仍应留在 CPU？
 
 **题型**：概念题
@@ -1735,6 +1755,7 @@ fn main(
 
 ---
 
+<a id="FB-50-PE-P-021"></a>
 ### FB-50-PE-P-021：如何用 WebGPU 设计一个高性能粒子系统？
 
 **题型**：性能优化题
@@ -1839,6 +1860,7 @@ fn vs(@builtin(instance_index) i: u32, @location(0) quad: vec2<f32>) -> VSOut {
 
 ---
 
+<a id="FB-50-CO-P-022"></a>
 ### FB-50-CO-P-022：3D 场景中常用的空间索引结构有哪些？如何在 GPU 中使用？
 
 **题型**：概念题
@@ -1929,6 +1951,7 @@ fn collide(@builtin(global_invocation_id) gid: vec3<u32>) {
 
 ---
 
+<a id="FB-50-CD-P-023"></a>
 ### FB-50-CD-P-023：如何用 WebGPU 实现后处理流程？
 
 **题型**：手写代码题
@@ -2050,6 +2073,7 @@ postPass.end();
 
 ## 架构题（32 道）{#architect}
 
+<a id="FB-50-SD-R-024"></a>
 ### FB-50-SD-R-024：如何设计一个基于 WebGPU 的轻量级渲染引擎？
 
 **题型**：系统设计题
@@ -2150,6 +2174,7 @@ Scene Update → Cull/Sort → RenderGraph Build → Resource Bind → Encode Pa
 
 ---
 
+<a id="FB-50-SC-R-025"></a>
 ### FB-50-SC-R-025：如何优化一个包含百万级对象的大型 3D 场景？
 
 **题型**：场景设计题
@@ -2236,6 +2261,7 @@ Scene Data → Spatial Index → CPU Frustum Cull → LOD Select
 
 ---
 
+<a id="FB-50-CP-R-026"></a>
 ### FB-50-CP-R-026：在新建一个 3D 项目时，如何选择 WebGPU、WebGL、Three.js、Babylon.js 或自研引擎？
 
 **题型**：综合开放题
@@ -2317,6 +2343,7 @@ Scene Data → Spatial Index → CPU Frustum Cull → LOD Select
 
 ---
 
+<a id="FB-50-PE-R-027"></a>
 ### FB-50-PE-R-027：如何对 WebGPU 应用进行 GPU 性能剖析与瓶颈定位？
 
 **题型**：性能优化题
@@ -2406,6 +2433,7 @@ Scene Data → Spatial Index → CPU Frustum Cull → LOD Select
 
 ---
 
+<a id="FB-50-SD-R-028"></a>
 ### FB-50-SD-R-028：如何设计 Three.js 与自研 WebGPU 引擎的集成架构？
 
 **题型**：系统设计题
@@ -2490,6 +2518,7 @@ Canvas
 
 ---
 
+<a id="FB-50-CP-R-029"></a>
 ### FB-50-CP-R-029：你怎么看 WebGPU 未来的发展趋势和主要挑战？
 
 **题型**：综合开放题
@@ -2569,6 +2598,7 @@ Canvas
 
 ---
 
+<a id="FB-50-SC-R-030"></a>
 ### FB-50-SC-R-030：如何为一个跨平台 3D 可视化产品选择 WebGPU 与 Native 图形方案？
 
 **题型**：场景设计题
@@ -2647,6 +2677,7 @@ Canvas
 
 
 
+<a id="FB-50-CO-A-017"></a>
 ### FB-50-CO-A-017：WebGPU 是什么？与 WebGL 有什么区别？
 
 **题型**：概念题
@@ -2699,6 +2730,7 @@ WebGPU 优势：
 
 ---
 
+<a id="FB-50-CO-A-018"></a>
 ### FB-50-CO-A-018：WebGPU 的核心对象有哪些？
 
 **题型**：概念题
@@ -2771,6 +2803,7 @@ GPU -> Adapter -> Device -> Queue/Encoder -> Pass -> Draw/Dispatch。
 
 ---
 
+<a id="FB-50-CO-A-019"></a>
 ### FB-50-CO-A-019：WebGPU 的渲染管线（Render Pipeline）包含哪些阶段？
 
 **题型**：概念题
@@ -2830,6 +2863,7 @@ WebGPU 渲染管线主要阶段：
 
 ---
 
+<a id="FB-50-CO-A-020"></a>
 ### FB-50-CO-A-020：WebGPU 中的 Buffer 和 Texture 有什么区别？
 
 **题型**：概念题
@@ -2877,6 +2911,7 @@ Buffer 与 Texture 区别：
 
 ---
 
+<a id="FB-50-CO-A-021"></a>
 ### FB-50-CO-A-021：WebGPU 的着色器语言是什么？与 GLSL 有什么区别？
 
 **题型**：概念题
@@ -2923,6 +2958,7 @@ WebGPU 着色器语言：
 
 ---
 
+<a id="FB-50-CO-B-009"></a>
 ### FB-50-CO-B-009：WebGPU 中如何实现一个基本的三角形渲染？
 
 **题型**：概念题
@@ -2967,6 +3003,7 @@ WebGPU 渲染三角形步骤：
 
 ---
 
+<a id="FB-50-CO-B-010"></a>
 ### FB-50-CO-B-010：WebGPU 的 BindGroup 是什么？有什么作用？
 
 **题型**：概念题
@@ -3012,6 +3049,7 @@ BindGroup：
 
 ---
 
+<a id="FB-50-CO-B-011"></a>
 ### FB-50-CO-B-011：WebGPU 如何实现通用计算（GPGPU）？
 
 **题型**：概念题
@@ -3053,6 +3091,7 @@ WebGPU GPGPU 流程：
 
 ---
 
+<a id="FB-50-CO-P-023"></a>
 ### FB-50-CO-P-023：WebGPU 的 Render Bundle 是什么？有什么优化作用？
 
 **题型**：概念题
@@ -3103,6 +3142,7 @@ Render Bundle：
 
 ---
 
+<a id="FB-50-CO-P-024"></a>
 ### FB-50-CO-P-024：WebGPU 中如何处理多采样抗锯齿（MSAA）？
 
 **题型**：概念题
@@ -3148,6 +3188,7 @@ WebGPU MSAA 实现：
 
 ---
 
+<a id="FB-50-CO-P-025"></a>
 ### FB-50-CO-P-025：WebGPU 的 Occlusion Query 和 Timestamp Query 有什么作用？
 
 **题型**：概念题
@@ -3193,6 +3234,7 @@ WebGPU MSAA 实现：
 
 ---
 
+<a id="FB-50-CO-P-026"></a>
 ### FB-50-CO-P-026：WebGPU 中如何实现阴影映射（Shadow Mapping）？
 
 **题型**：概念题
@@ -3246,6 +3288,7 @@ WebGPU Shadow Mapping 思路：
 
 ---
 
+<a id="FB-50-PE-A-016"></a>
 ### FB-50-PE-A-016：WebGPU 中如何减少 Draw Call 数量？
 
 **题型**：性能优化题
@@ -3294,6 +3337,7 @@ WebGPU Shadow Mapping 思路：
 
 ---
 
+<a id="FB-50-CP-R-030"></a>
 ### FB-50-CP-R-030：WebGPU 与 Three.js、Babylon.js 等引擎的关系是什么？
 
 **题型**：综合开放题
@@ -3338,6 +3382,7 @@ WebGPU Shadow Mapping 思路：
 
 ---
 
+<a id="FB-50-CP-R-031"></a>
 ### FB-50-CP-R-031：设计一个基于 WebGPU 的浏览器端粒子系统。
 
 **题型**：综合开放题
@@ -3395,6 +3440,7 @@ WebGPU 粒子系统设计：
 
 ---
 
+<a id="FB-50-CP-R-032"></a>
 ### FB-50-CP-R-032：WebGPU 在 AI/机器学习推理中的应用有哪些？
 
 **题型**：综合开放题
@@ -3458,6 +3504,7 @@ WebGPU 在 AI/ML 推理中的应用：
 
 ---
 
+<a id="FB-50-CP-R-033"></a>
 ### FB-50-CP-R-033：WebGPU 的安全性设计有哪些特点？
 
 **题型**：综合开放题
@@ -3518,6 +3565,7 @@ WebGPU 安全设计：
 
 ---
 
+<a id="FB-50-PE-A-017"></a>
 ### FB-50-PE-A-017：WebGPU 应用如何调试性能问题？
 
 **题型**：性能优化题
@@ -3576,6 +3624,7 @@ WebGPU 性能调试：
 
 ---
 
+<a id="FB-50-PE-A-018"></a>
 ### FB-50-PE-A-018：WebGPU 中如何高效管理 Uniform Buffer？
 
 **题型**：性能优化题
@@ -3621,6 +3670,7 @@ Uniform Buffer 管理策略：
 
 ---
 
+<a id="FB-50-SC-R-031"></a>
 ### FB-50-SC-R-031：设计一个基于 WebGPU 的浏览器端 3D 数据可视化引擎。
 
 **题型**：场景设计题
@@ -3685,6 +3735,7 @@ WebGPU 3D 数据可视化引擎架构：
 
 ---
 
+<a id="FB-50-SC-R-032"></a>
 ### FB-50-SC-R-032：WebGPU 的未来发展趋势是什么？
 
 **题型**：场景设计题
@@ -3748,6 +3799,7 @@ WebGPU 未来发展趋势：
 
 ---
 
+<a id="FB-50-CO-A-022"></a>
 ### FB-50-CO-A-022：WebGPU 中如何管理纹理内存和避免泄漏？
 
 **题型**：概念题
@@ -3802,6 +3854,7 @@ WebGPU 纹理内存管理：
 
 ---
 
+<a id="FB-50-CO-P-027"></a>
 ### FB-50-CO-P-027：什么是 PBR 渲染？前端如何实现简化版 PBR？
 
 **题型**：概念题
@@ -3860,6 +3913,7 @@ PBR 原理：
 
 ---
 
+<a id="FB-50-CP-A-001"></a>
 ### FB-50-CP-A-001：如何处理 3D 场景中的大量相同对象（Instancing）？
 
 **题型**：综合开放题
@@ -3921,6 +3975,7 @@ WebGPU 实现：
 
 ---
 
+<a id="FB-50-CO-A-023"></a>
 ### FB-50-CO-A-023：WebGL 与 WebGPU 在 shader 编写上有什么主要区别？
 
 **题型**：概念题
