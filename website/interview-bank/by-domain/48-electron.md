@@ -2682,6 +2682,7 @@ app.whenReady().then(() => {
 - 说不清 preload 脚本的角色，把 IPC 描述成"渲染进程直接 import 主进程模块"。
 
 
+
 **口头回答版**：
 > Electron 是用 Web 技术构建桌面应用的框架。有主进程管理应用和窗口，渲染进程负责页面，预加载脚本桥接两者，通过 IPC 通信。底层是 Chromium 加 Node.js。
 
@@ -2735,6 +2736,7 @@ app.whenReady().then(() => {
 - 混淆进程与线程，把渲染进程说成"主进程开的子线程"。
 - 认为单个渲染进程崩溃会导致整个应用退出（实际是主进程崩溃才退出，渲染进程崩溃只影响对应窗口）。
 - 认为两个进程可以直接共享 JS 对象，不了解跨进程数据必须经过 IPC 序列化传输。
+
 
 
 **口头回答版**：
@@ -2800,6 +2802,7 @@ const path = await window.electronAPI.openFile();
 - 认为 preload 运行在主进程里（实际运行在渲染进程的独立上下文中，只是能访问部分 Node/Electron API）。
 - 把 `ipcRenderer` 整个对象挂到 `window` 上暴露给页面，绕过最小权限原则，页面可调用任意频道。
 - 认为关掉 `contextIsolation` 也无妨，不了解页面脚本会污染 preload 的全局对象和原型链。
+
 
 
 **口头回答版**：
@@ -2869,6 +2872,7 @@ const win = new BrowserWindow({
 - 把 `webPreferences` 里的配置（`preload`、`contextIsolation`、`sandbox`）错写成窗口顶层配置项。
 - 不知道 `show: false` + `ready-to-show` 的配合，直接 `show: true` 导致启动白屏闪烁。
 - 图省事开 `nodeIntegration: true`，被追问安全后果时说不出 XSS 演变为 RCE 的链路。
+
 
 
 **口头回答版**：
@@ -2941,6 +2945,7 @@ Electron 自动更新方案：
 - 更新服务器走 HTTP 或客户端不校验更新包签名，存在中间人替换安装包的风险。
 
 
+
 **口头回答版**：
 > Electron 自动更新常用 electron-updater，支持多平台，流程是检查、下载、提示重启。需要更新服务器、签名，可灰度发布。
 
@@ -3011,6 +3016,7 @@ Electron 打包分发方式：
 - `files` 配置不设白名单，把 `node_modules` 连同 devDependencies 整个打进安装包，包体积成倍膨胀。
 - 认为 macOS 只签名不公证也能正常分发（未公证的 dmg 会被 Gatekeeper 拦截，用户无法打开）。
 - 在一台机器上交叉打包所有平台，原生模块按错误的 ABI/架构编译，目标机器上启动即报 `NODE_MODULE_VERSION` 不匹配。
+
 
 
 **口头回答版**：
@@ -3088,6 +3094,7 @@ Electron 调用原生能力：
 - 渲染进程需要触发原生能力时，不知道如何通过 preload + `ipcRenderer.invoke` 走受控通道。
 
 
+
 **口头回答版**：
 > Electron 用 dialog、Notification、shell、clipboard、Tray 等模块调用原生能力，配合 Node.js 的 fs、os。系统能力在主进程调用，通过 IPC 安全暴露给渲染进程。
 
@@ -3154,6 +3161,7 @@ Electron 安全最佳实践：
 - CSP 里放行 `unsafe-inline` / `unsafe-eval`，策略形同虚设。
 - 主进程 handler 不校验 IPC 入参，把渲染进程传来的路径直接拼进 `fs.readFile`，造成任意文件读取。
 - 忽略 `will-navigate` / `new-window` 拦截，页面可被跳转到钓鱼站点或弹出不受控窗口。
+
 
 
 **口头回答版**：
@@ -3230,6 +3238,7 @@ crashReporter.start({
 - 日志原样记录 token、用户文件路径等敏感信息，且不做日志轮转，本地文件无限增长。
 
 
+
 **口头回答版**：
 > Electron 崩溃收集用 crashReporter 或 Sentry，日志用 electron-log/winston，分主进程和渲染进程，日志分级，生产只记录 warn/error，注意脱敏和隐私。
 
@@ -3301,6 +3310,7 @@ win.once('ready-to-show', () => win.show());
 - 只会说"用 `ready-to-show`"，但窗口创建前主进程做同步重初始化（同步读大配置、同步编译）照样阻塞，白屏只是推迟出现。
 - 用 `loadURL` 加载远程页面却不做缓存、骨架屏和失败兜底，弱网下白屏时间不可控。
 - 把 splash 启动屏本身也做成加载整套前端资源的完整窗口，启动屏自己先白屏。
+
 
 
 **口头回答版**：
@@ -3383,6 +3393,7 @@ function getWindow(id) {
 - 窗口间用 `BroadcastChannel` / `localStorage` 直接通信，绕过主进程，多窗口状态不一致且无法审计。
 
 
+
 **口头回答版**：
 > Electron 多窗口在主进程创建，用 Map/数组管理引用，分配唯一 ID，单实例用 requestSingleInstanceLock，窗口间通信经主进程转发，保存状态，可创建父子模态窗口。
 
@@ -3452,6 +3463,7 @@ function getWindow(id) {
 - 最小化/关闭按钮区域没设 `no-drag`，点按钮变成拖动窗口。
 - 在渲染进程里直接调 `win.minimize()`（渲染进程拿不到 `win`），没有通过 IPC 通知主进程控制窗口。
 - macOS 上 `frame: false` 丢掉原生红绿灯按钮，不知道用 `titleBarStyle: 'hiddenInset'` 保留系统按钮区域。
+
 
 
 **口头回答版**：
@@ -3526,6 +3538,7 @@ Electron 托盘实现：
 - 退出应用只调 `app.quit()` 不 `tray.destroy()`，托盘图标残留。
 
 
+
 **口头回答版**：
 > Electron 用 Tray 创建托盘图标，Menu.buildFromTemplate 创建右键菜单，监听 click 显示/隐藏窗口。可实现最小化到托盘，注意平台差异和退出时销毁 tray。
 
@@ -3594,6 +3607,7 @@ db.exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)');
 - 数据库文件放进应用安装目录或 asar 包内（只读），运行即报错，应放 `app.getPath('userData')`。
 - 不知道 better-sqlite3 是原生模块，没做 `electron-rebuild`，启动报 `NODE_MODULE_VERSION` 不匹配。
 - 多窗口各自开数据库连接并发写，不在主进程统一串行化，出现锁冲突或数据损坏。
+
 
 
 **口头回答版**：
@@ -3666,6 +3680,7 @@ Electron 性能优化方向：
 - 只套用网页优化手段（懒加载、虚拟列表），完全没提主进程阻塞、IPC 序列化开销、多渲染进程内存叠加这些桌面端特有问题。
 - 把耗时计算（大文件解析、加解密、批量压缩）放主进程同步执行，所有窗口一起卡死。
 - 优化全凭感觉，不会用 `app.getAppMetrics()`、DevTools Performance/Memory 面板先定位瓶颈再动手。
+
 
 
 **口头回答版**：
@@ -3742,6 +3757,7 @@ ipcMain.on('set-state', (event, newState) => {
 - 新窗口创建后只订阅增量事件、不先拉一次全量快照，窗口打开时状态为空。
 
 
+
 **口头回答版**：
 > Electron 状态共享常用主进程作为单一数据源，IPC 读写并广播；或用本地存储、Redux、事件总线。要避免各窗口状态不一致，注意 IPC 性能。
 
@@ -3812,6 +3828,7 @@ videoElement.srcObject = stream;
 - 试图在主进程里做音视频采集（主进程没有 WebRTC 媒体 API），架构方向就错了。
 
 
+
 **口头回答版**：
 > Electron 支持 WebRTC，可用 desktopCapturer 做屏幕共享，也可集成 ffmpeg 或第三方音视频 SDK。要处理权限，macOS 需配置 plist，注意性能优化。
 
@@ -3876,6 +3893,7 @@ Electron 国际化方案：
 - 只国际化渲染进程页面，忘了主进程侧的应用菜单、托盘 tooltip、系统对话框文案也要多语言。
 - 切换语言后不重建 Menu 模板，菜单仍显示旧语言。
 - 语言包打进 asar 且主进程文案写死在代码里，用户反馈翻译错误只能发新版本修复。
+
 
 
 **口头回答版**：
@@ -3944,6 +3962,7 @@ Electron 国际化方案：
 - 加载远程内容的窗口和本地窗口共用一套 `webPreferences`，远程窗口没有单独收紧沙箱和权限。
 - 渲染进程用 `innerHTML` 渲染 IPC 传来的主进程数据而不转义，形成存储型 XSS。
 - 只配 CSP 却不关 `nodeIntegration`，攻击者绕过 CSP 后仍握有完整 Node 能力。
+
 
 
 **口头回答版**：
@@ -4020,6 +4039,7 @@ electron-builder 配置示例：
 - macOS 公证提交后不等待 `notarytool` 结果就发布，公证失败的包直接流到用户手里。
 
 
+
 **口头回答版**：
 > Windows 用代码签名证书配置 electron-builder 自动签名；macOS 用 Apple Developer ID 证书签名并公证；Linux 一般不需要。证书要安全保管，CI 中用环境变量。
 
@@ -4086,9 +4106,11 @@ const decrypted = safeStorage.decryptString(encrypted);
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 token、密码明文存进 `localStorage` 或 `userData` 目录下的 JSON 文件，任何能读该目录的进程都能拿到。
+- 用硬编码在代码里的密钥做 AES 加密，密钥随安装包分发，等于没加密。
+- 不知道 `safeStorage` 加密依赖系统钥匙串，换机器或换系统账户后密文解不开，没有设计重新登录的降级流程。
+
 
 **口头回答版**：
 > Electron 保护敏感数据用系统密钥链、加密存储、不长期保存、限制 preload API、日志脱敏、数据放 userData、安全删除。可用 safeStorage 模块。
@@ -4140,9 +4162,12 @@ Electron vs Tauri：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只会说"Tauri 包小所以选 Tauri"，不知道 Tauri 依赖系统 WebView（Windows 上要分发 WebView2 运行时、macOS 用 WKWebView），跨平台渲染一致性不如自带 Chromium 的 Electron。
+- 忽略 Node.js 生态锁定：项目重度依赖 node-pty、better-sqlite3 等原生模块时，迁 Tauri 等于用 Rust 重写一遍。
+- 认为 Tauri"没有 Node 就绝对安全"，忽略 WebView 自身漏洞和 Rust command 暴露面同样需要审计。
+- 选型只比技术参数，不提团队 Rust 人才储备、调试工具链成熟度和存量代码迁移成本。
+
 
 **口头回答版**：
 > Electron 用 Chromium+Node.js，包大、生态成熟；Tauri 用系统 WebView+Rust，包小、内存低、更安全，但需要 Rust。复杂项目选 Electron，追求轻量选 Tauri。
@@ -4206,9 +4231,11 @@ Electron 未来演进方向：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 空谈"性能会更好、会更安全"，举不出具体方向（如 `utilityProcess` 替代 remote、Fuses 运行时能力锁定、V8 沙箱跟进）。
+- 断言 Electron 会被 Tauri 取代，忽视 VS Code、Slack、Figma 等存量生态和 Chromium 的快速跟进能力。
+- 混淆 Electron 演进与 Web 平台演进，把 PWA、WebGPU 等浏览器特性说成 Electron 独有规划。
+
 
 **口头回答版**：
 > Electron 未来会聚焦性能优化、安全增强、跨平台一致性、Web 标准对齐，同时面临 Tauri 等竞争。企业级能力、开发体验、AI 集成也是方向。
@@ -4276,9 +4303,12 @@ Electron IDE 核心架构：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把语言服务（LSP）、文件监听、构建任务全塞进主进程，大项目下主进程阻塞，编辑器整体卡顿。
+- 插件直接跑在渲染进程主上下文且能 `require` 任意模块，恶意插件可读用户文件——正确做法是独立 extension host 进程加受限 API。
+- 终端用 `child_process` 而非 `node-pty`，没有伪终端导致 vim、top、ssh 等交互式程序无法正常工作。
+- 大文件全量读进 Monaco，不做分片加载或大文件降级策略，打开几百 MB 日志直接 OOM。
+
 
 **口头回答版**：
 > Electron IDE 架构分主进程管生命周期和系统能力，渲染进程做编辑器 UI，preload 桥接，工作区管项目文件，插件系统独立运行，终端用 node-pty，注意性能和安全。

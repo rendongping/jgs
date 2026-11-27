@@ -33,7 +33,7 @@ docs/
     ├── 02-capability-self-assessment.md
     └── 03-learning-routes.md
 quizzes/                   # 客观题题库（43 领域，585 题）
-interview-bank/            # 面试题库（56 个领域，4267 题）
+interview-bank/            # 面试题库（56 个领域，4652 题）
 │   ├── by-domain/         # 主库（按领域）
 │   ├── by-type/           # 按题型视图
 │   ├── by-level/          # 按岗位层级视图
@@ -297,7 +297,7 @@ level-04-leadership/       # 第四层：业务洞察 / 团队领导力 / 技术
 - **练习册**：43 份
 - **面试题文档**：43 份（随学习模块配套）
 - **客观题测验**：43 卷，共 585 题（quizzes/）
-- **面试题库**：56 个领域，共 4267 题（interview-bank/）
+- **面试题库**：56 个领域，共 4652 题（interview-bank/）
 - **总文件数**：129 份学习资料 + 2 份规划索引 + 9 份规范/资源/手册文档 + 5 份工具模板 + 5 个综合案例 + 3 份学习路径文档 + 4 个 GitHub 模板
 
 ---

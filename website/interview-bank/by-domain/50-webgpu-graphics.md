@@ -1880,27 +1880,27 @@ fn vs(@builtin(instance_index) i: u32, @location(0) quad: vec2<f32>) -> VSOut {
 
 | 结构 | 构建方式 | 查询方式 | 适用场景 |
 |------|---------|---------|---------|
-| Uniform Grid | 将空间划分为等大小格子 | O(1) 定位所在格子，遍历邻近格子 | 粒子、稀疏均匀分布 |
+| Uniform Grid | 将空间划分为等大小格子 | O(1) 定位所在格子，遍历邻近格子 | 粒子、分布均匀且密度已知的场景 |
 | Octree | 递归八叉划分 | 自顶向下遍历 | 静态场景、LOD、视锥剔除 |
-| BVH | 按轴包围盒层次划分 | 自顶向下遍历 | 光线追踪、碰撞检测 |
-| KD-Tree | 按轴交替划分 | 最近邻/光线遍历 | 光线追踪、最近邻查询 |
+| BVH | 按轴对齐包围盒层次划分 | 自顶向下求交遍历 | 光线追踪、碰撞检测 |
+| KD-Tree | 按轴交替二分划分 | 最近邻 / 光线遍历 | 光线追踪、最近邻查询 |
 
 在 WebGPU 中的应用：
 - **光线追踪（离线/实时）**：
-  - 将 BVH 节点数组化，存入 Storage Buffer。
-  - Compute Shader 中每个线程发射一条光线，遍历 BVH 求交。
+  - 将 BVH 节点展平为数组（包围盒 min/max + 左右子节点或图元索引），存入 Storage Buffer。
+  - Compute Shader 中每个线程发射一条光线，用显式栈或无线索（stackless）方式遍历 BVH 求交。
 - **粒子碰撞**：
   - 使用 Uniform Grid 或 Spatial Hash，将粒子位置哈希到格子。
-  - Compute Shader 中只检测同格或邻格粒子，避免 O(n²)。
+  - Compute Shader 中每个粒子只检测同格与邻格粒子，把 O(n²) 降到近似 O(n)。
 - **视锥剔除 / 遮挡剔除**：
-  - 用 BVH 或 Octree 组织场景对象，CPU 或 Compute Shader 快速剔除不可见节点。
+  - 用 BVH 或 Octree 组织场景对象，CPU 或 Compute Shader 快速剔除不可见节点，输出 indirect draw 参数。
 
 GPU 数据结构注意事项：
-- 树结构需要展平为数组（如左右子节点索引、包围盒 min/max）。
-- 避免指针，使用索引引用。
-- 注意分支发散对 GPU 并行效率的影响；可分组处理相近的光线或粒子。
+- 树结构必须展平为数组，用索引代替指针（GPU 地址空间不支持 CPU 指针）。
+- 注意分支发散：同一 workgroup 内线程遍历差异大的子树会串行化，可按光线方向/空间位置分组。
+- 动态场景每帧重建 BVH 开销大，常用 refit（包围盒自下而上更新）或两帧重建一次的折中。
 
-示例：Uniform Grid 碰撞检测伪代码：
+示例：Uniform Grid 碰撞检测的 Compute Shader 骨架：
 
 ```wgsl
 fn hashCell(pos: vec3<f32>) -> vec3<i32> {
@@ -1910,18 +1910,22 @@ fn hashCell(pos: vec3<f32>) -> vec3<i32> {
 @compute @workgroup_size(256)
 fn collide(@builtin(global_invocation_id) gid: vec3<u32>) {
   let i = gid.x;
+  if (i >= particleCount) {
+    return;
+  }
   let cell = hashCell(particles[i].position);
   // 遍历 27 邻域格子
-  for (var dx = -1; dx <= 1; dx++) {
-    for (var dy = -1; dy <= 1; dy++) {
-      for (var dz = -1; dz <= 1; dz++) {
+  for (var dx = -1; dx <= 1; dx = dx + 1) {
+    for (var dy = -1; dy <= 1; dy = dy + 1) {
+      for (var dz = -1; dz <= 1; dz = dz + 1) {
         let neighbor = cell + vec3<i32>(dx, dy, dz);
-        // 查询格子中的粒子列表并检测碰撞
+        // 查询 neighbor 格子中的粒子列表，与粒子 i 做碰撞检测
       }
     }
   }
 }
 ```
+
 
 **评分维度**：
 - 能对比 Uniform Grid、Octree、BVH 特点（35%）
@@ -2692,28 +2696,30 @@ Canvas
 请说明 WebGPU 的基本概念，以及它与 WebGL 的主要区别。
 
 **参考答案**：
-WebGPU（Wasm）是下一代 Web 图形和计算 API，旨在提供现代 GPU 的低级访问能力。
+
+WebGPU 是下一代 Web 图形与通用计算 API，设计上借鉴 Vulkan、Metal、Direct3D 12 的显式模型，取代基于 OpenGL ES 的 WebGL。它不依赖 WebAssembly，普通 JavaScript 通过 `navigator.gpu` 即可调用（Wasm 只是常见搭配，用于把 native 引擎移植到 Web）。
 
 与 WebGL 区别：
 
 | 特性 | WebGL | WebGPU |
 |------|-------|--------|
-| API 设计 | 基于 OpenGL ES | 基于 Vulkan/Metal/D3D12 |
-| 多线程 | 受限于主线程 | 支持 Worker 和异步操作 |
-| 计算能力 | 较弱，需借助 fragment shader | 原生支持 Compute Shader |
-| 资源管理 | 隐式，较简单 | 显式，更灵活 |
-| 性能 | 较好 | 更接近原生 GPU 性能 |
-| 错误处理 | 全局状态机，难调试 | 显式对象生命周期，易调试 |
-| 现代特性 | 受限 | 支持 bind groups、render bundles 等 |
+| API 设计 | 基于 OpenGL ES 状态机 | 基于 Vulkan/Metal/D3D12 的显式对象模型 |
+| 状态管理 | 全局隐式状态，频繁绑定 | Pipeline、Bind Group 显式创建，运行时切换开销小 |
+| 多线程 | 受限于主线程 | 可配合 Worker + OffscreenCanvas 在 Worker 中编码与提交 |
+| 计算能力 | 无原生 Compute Shader，需借 fragment shader 变通 | 原生 Compute Shader，支持共享内存与原子操作 |
+| 着色器语言 | GLSL ES | WGSL |
+| 错误处理 | gl.getError 轮询，难定位 | Error Scope + 异步错误回调，提交前校验 |
+| 现代特性 | 受限 | Bind Group、Render Bundle、Timestamp Query 等 |
 
 WebGPU 优势：
-- 更好的性能和可预测性。
-- 支持通用 GPU 计算（GPGPU）。
-- 更符合现代 GPU API 设计。
+- 驱动校验前置到对象创建期，每帧 CPU 开销更低、性能更可预测。
+- 原生 GPGPU 能力，可用于粒子模拟、AI 推理等。
+- 显式资源生命周期，更贴合现代 GPU 工作原理。
 
 浏览器支持：
-- Chrome、Edge、Firefox 等逐步支持。
-- 需要通过 `navigator.gpu` 检测可用性。
+- Chrome / Edge 已正式支持，Firefox 与 Safari 逐步跟进。
+- 需要通过 `navigator.gpu` 与 `requestAdapter()` 做特性检测，不可依赖 UA。
+
 
 **评分维度**：
 - 能准确理解问题并给出结构化回答（40%）
@@ -2721,9 +2727,12 @@ WebGPU 优势：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 WebGPU 说成"WebGL 的封装或语法升级"，没有指出它是基于 Vulkan/Metal/D3D12 的全新显式 API。
+- 声称 WebGPU 必须依赖 WebAssembly 才能使用——实际普通 JavaScript 即可调用，Wasm 只是移植 native 引擎时的常见搭配。
+- 笼统说"WebGPU 支持多线程"，说不清是 Worker + OffscreenCanvas 的编码并行，canvas 最终合成仍要回到主线程。
+- 只用"性能更好"一笔带过，说不出收益来源：校验前置、Bind Group 复用、Render Bundle、原生 Compute Shader。
+
 
 **口头回答版**：
 > WebGPU 是现代 Web GPU API，基于 Vulkan/Metal/D3D12。比 WebGL 支持多线程、原生 Compute Shader、显式资源管理、性能更高、更易调试。浏览器通过 navigator.gpu 检测。
@@ -2794,9 +2803,12 @@ GPU -> Adapter -> Device -> Queue/Encoder -> Pass -> Draw/Dispatch。
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在 GPUAdapter 上直接调用 createBuffer / createTexture——资源创建入口是 GPUDevice，Adapter 只负责能力查询和发放 Device。
+- 把 GPUCommandEncoder 当成"调用即执行"的对象，实际它只是录制命令，`queue.submit()` 之后 GPU 才异步执行。
+- 漏掉 GPUBindGroupLayout / GPUPipelineLayout，讲不清 BindGroup 与 Pipeline 之间的结构匹配校验发生在哪一层。
+- 混淆 GPUTexture 与 GPUTextureView：绑定到着色器和作为渲染附件用的是 TextureView，不是 Texture 本体。
+
 
 **口头回答版**：
 > WebGPU 核心对象有 GPU、Adapter、Device、Queue、CommandEncoder、RenderPassEncoder、ComputePassEncoder、Pipeline、Buffer、Texture、BindGroup、Sampler、ShaderModule。Device 是主要工作对象。
@@ -2854,9 +2866,12 @@ WebGPU 渲染管线主要阶段：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 Compute Pass 也算进渲染管线阶段，混淆 Render Pipeline 与 Compute Pipeline——后者没有光栅化等固定功能。
+- 只答"顶点着色 → 片元着色"两步，漏掉输入装配、图元装配、光栅化、输出合并（深度/模板测试与混合）这些固定功能阶段。
+- 认为光栅化、深度测试可以在 WGSL 里编程控制，实际它们只能在 `GPURenderPipelineDescriptor` 中声明式配置。
+- 把 tessellation、geometry shader 列为 WebGPU 管线阶段——WebGPU 当前只有 vertex 和 fragment 两个可编程阶段。
+
 
 **口头回答版**：
 > WebGPU 渲染管线包括顶点着色、图元装配、光栅化、片段着色、深度模板测试、颜色混合。通过 createRenderPipeline 配置各阶段。
@@ -2902,9 +2917,12 @@ Buffer 与 Texture 区别：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 Texture 理解成"二维 Buffer"，忽略纹理有像素格式、维度、mipmap 层级，且有专用采样硬件与寻址模式。
+- 试图把 Buffer 直接用作渲染附件——color/depth attachment 必须是 `GPUTextureView`。
+- 做 `copyBufferToTexture` 时忽略 `bytesPerRow` 必须是 256 的倍数，宽度不满足时直接报 validation error。
+- 在 Compute Shader 里对 storage texture 使用 `textureSample`——storage texture 只能用 `textureLoad` / `textureStore`，采样仅适用于 sampleable texture。
+
 
 **口头回答版**：
 > Buffer 是通用线性数据存储，用于顶点、索引、uniform、storage。Texture 是图像纹理数据，用于贴图、渲染目标、深度图。两者可互相拷贝。
@@ -2949,9 +2967,12 @@ WebGPU 着色器语言：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 GLSL 代码改名就用：`gl_Position`、`attribute`/`varying`、`texture2D()` 原样搬进 WGSL，编译直接失败。
+- 认为 WGSL 最终会被翻译成 GLSL 执行——实际 WGSL 由 Tint/naga 编译为各平台原生着色器（SPIR-V、MSL、DXIL），不经过 GLSL。
+- 沿用 GLSL 的隐式类型转换习惯，整数字面量与 `f32` 混算——WGSL 不做隐式转换，必须显式 `f32(x)`。
+- 漏掉 WGSL 没有 `gl_FragCoord` 这一内置变量，片元坐标需要通过 `@builtin(position)` 输入参数获取。
+
 
 **口头回答版**：
 > WebGPU 用 WGSL 着色器语言，语法像 Rust/TS，入口点用 @vertex/@fragment/@compute 标记，类型更严格。与 GLSL 在语法、入口点、变量修饰上有区别。
@@ -2994,9 +3015,12 @@ WebGPU 渲染三角形步骤：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 漏掉 `context.configure({ device, format })` 就直接 `getCurrentTexture()`，运行时报错。
+- `mappedAtCreation` 写入顶点数据后忘记 `unmap()`，提交绘制时 GPU 侧拿不到数据并报 validation error。
+- 复用上一帧已经 `finish()` 的 CommandEncoder——encoder 是一次性的，每帧必须重新创建。
+- Render Pass 未调用 `pass.end()` 就 `encoder.finish()`，validation 直接拒绝。
+
 
 **口头回答版**：
 > WebGPU 渲染三角形：请求 adapter/device，配置 canvas，创建 shader module 和 vertex buffer，创建 render pipeline，编码 render pass 设置 pipeline 和 buffer 并 draw，提交命令。
@@ -3040,9 +3064,12 @@ BindGroup：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 BindGroup 与 BindGroupLayout 混为一谈：Layout 是槽位结构描述，BindGroup 才是装入真实资源的实例。
+- 每帧为同一批资源重新 `createBindGroup`，没有缓存复用，白白增加 CPU 校验与分配开销。
+- 绑定资源类型与 Layout 声明不一致（如把 storage buffer 绑到声明为 uniform 的槽位），创建时触发 validation error。
+- `setBindGroup(index, ...)` 的 index 与 WGSL 里的 `@group(index)` 对不上，着色器读到错误资源。
+
 
 **口头回答版**：
 > BindGroup 是 GPU 资源集合，绑定 buffer/texture/sampler 到着色器。包含 BindGroupLayout 描述布局和 BindGroup 具体实例。着色器用 @group 和 @binding 访问。
@@ -3082,9 +3109,12 @@ WebGPU GPGPU 流程：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 用 `UNIFORM` usage 的 buffer 接收 Compute Shader 的输出——写入必须用 `STORAGE` usage 且 WGSL 中声明 `var<storage, read_write>`。
+- 结果 buffer 只声明 `STORAGE`，忘记还要 `COPY_SRC` 加一块 `MAP_READ` 的 staging buffer，导致结果无法回读 CPU。
+- 在 Compute Shader 中调用 `textureSample`——它依赖隐式导数，仅在 fragment 阶段可用，compute 中应使用 `textureLoad` / `textureStore`。
+- 把线程总数直接传给 `dispatchWorkgroups`——该接口接收的是 workgroup 个数，需用 `Math.ceil(total / workgroupSize)` 换算。
+
 
 **口头回答版**：
 > WebGPU GPGPU 写 compute shader，创建 compute pipeline，准备 storage buffer，绑定资源，dispatch workgroups，提交后读取结果。适合矩阵、图像、粒子、ML 推理。
@@ -3133,9 +3163,12 @@ Render Bundle：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 对每帧内容都变化的场景也录 Render Bundle——Bundle 复用前提是命令序列稳定，内容常变时录制本身反而成为开销。
+- 期待 Render Bundle 减少 GPU 执行时间——它节省的是每帧 CPU 编码与 JS ↔ GPU 进程通信开销，GPU 侧绘制的命令总量不变。
+- 试图把 render pass 的创建（loadOp、附件）也打进 Bundle——Bundle 只能录 pass 内部的绘制命令，每帧仍需 `beginRenderPass` 后 `executeBundles`。
+- 把 BindGroup 的创建也放进 Bundle 录制——Bundle 只能录 `setBindGroup` 等 pass 命令，资源对象仍需在 pass 外创建并保持存活。
+
 
 **口头回答版**：
 > Render Bundle 是预录制的渲染命令，可复用减少 CPU 编码和进程通信开销，适合静态几何体。变化频繁的内容不适合。
@@ -3179,9 +3212,12 @@ WebGPU MSAA 实现：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- Pipeline 的 `multisample.count` 与 MSAA 纹理的 `sampleCount` 不一致（如纹理 4x、管线默认 1），validation 报错。
+- 渲染到 4x 多重采样纹理后忘记在 colorAttachment 上配 `resolveTarget`，屏幕上的 canvas 纹理始终没有被解析写入。
+- MSAA 纹理每帧重建而不缓存——4x MSAA 会把颜色附件显存放大数倍，尺寸变化时才应重建。
+- 认为 MSAA 能消除所有锯齿——它只处理几何边缘走样，纹理缩小的闪烁和高光 aliasing 要靠 mipmap 与着色器抗锯齿（如 FXAA/TAA）。
+
 
 **口头回答版**：
 > WebGPU MSAA 需要创建 sampleCount 4 的纹理，pipeline 配置 multisample.count，render pass 中把 msaaTexture 作为 view，context 纹理作为 resolveTarget。
@@ -3225,9 +3261,12 @@ WebGPU MSAA 实现：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 未在 `requestDevice` 时声明 `timestamp-query` feature 就创建 timestamp 类型的 QuerySet，直接 validation 失败。
+- 忘记查询结果必须先 `resolveQuerySet` 到一块 buffer，再 `copyBufferToBuffer` 到 `MAP_READ` buffer 才能被 CPU 读取。
+- 当帧提交后立刻 `mapAsync` 同步等待查询结果来决定后续提交，人为制造 CPU-GPU 流水线气泡——遮挡剔除应使用上一帧的结果。
+- 用 Occlusion Query 统计"像素数"来推断物体大小做精确 LOD 选择，忽略它只统计通过深度测试的 sample 数，受 overdraw 和 MSAA 影响。
+
 
 **口头回答版**：
 > Occlusion Query 查询片段通过深度测试数量，用于遮挡剔除。Timestamp Query 测量 GPU 执行时间用于性能分析。通过 GPUQuerySet 创建，结果异步获取。
@@ -3279,9 +3318,12 @@ WebGPU Shadow Mapping 思路：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 用普通 `sampler` + `textureSample` 采样深度图再手动比较——应使用 `sampler_comparison` 配合 `textureSampleCompare`，让硬件一次完成比较并可顺带做 PCF。
+- 不加 depth bias（或在 pipeline 里把 `depthBias` 方向配反），出现大面积 shadow acne 或阴影悬浮（peter-panning）。
+- 深度 pass 的 pipeline 仍然配置了 color target，浪费颜色写出带宽——shadow pass 应只挂 depth attachment，`depthWriteEnabled: true`。
+- 把灯光空间的裁剪坐标直接当 UV 采样深度图，忘记先做透视除法并从 [-1, 1] 映射到 [0, 1]（WebGPU 纹理坐标原点在左上，还需处理 Y 方向）。
+
 
 **口头回答版**：
 > Shadow Mapping 先从光源视角渲染深度图，主渲染时比较片元在光源空间的深度与深度图，用 sampler_comparison 采样。要加 bias 和 PCF，可用 cascade 优化。
@@ -3303,34 +3345,50 @@ WebGPU Shadow Mapping 思路：
 请说明 WebGPU 中减少 Draw Call 的常用技术。
 
 **参考答案**：
-减少 Draw Call 技术：
 
-1. **合并网格（Mesh Batching）**
-2. **Instancing**
-3. **Texture Atlas**
-4. **Bindless 资源**
-5. **合并 Render Pass**
-6. **LOD**
-7. **遮挡剔除**
-8. **Render Bundle**
+减少 Draw Call 的核心思路是"让一次 draw 干更多事、让不可见的东西不进 draw"：
+
+1. **Instancing（实例化）**
+   - 同一份几何体 + per-instance 属性 buffer（stepMode: 'instance'），一次 `draw(n, instanceCount)` 渲染大量同类物体。
+
+2. **Mesh Batching（静态合批）**
+   - 把共享材质与变换静态的网格在离线或加载期合并成大 vertex/index buffer。
+   - 注意保留剔除粒度，可按空间分块合并而不是全场景一块。
+
+3. **Texture Atlas / Texture Array**
+   - 多张小纹理合并，使不同贴图的物体可以共用同一个 Bind Group 与 Pipeline，从而合批。
+
+4. **Indirect Draw（间接绘制）**
+   - `drawIndirect` / `drawIndexedIndirect` 把绘制参数放进 GPU buffer，配合 Compute Shader 做可见性筛选后批量提交，实现 GPU-driven rendering。
+
+5. **视锥剔除与遮挡剔除**
+   - CPU 侧空间索引做视锥剔除；进一步用 Hi-Z / Occlusion Query 在 GPU 侧剔除，减少实际 draw 数量。
+
+6. **Render Bundle**
+   - 静态内容的命令序列预录制，每帧 `executeBundles` 一次回放，减少 CPU 编码与 IPC 开销。
+
+7. **LOD**
+   - 远处物体换低模或 impostor，减少顶点压力；与剔除结合降低有效 draw 次数。
 
 注意：
-- 减少 draw call 要平衡 CPU 和 GPU 开销。
-- 过度合并可能导致 culling 效率下降。
+- Draw Call 不是唯一指标，`setPipeline` / `setBindGroup` 状态切换同样是 CPU 开销大头，应按状态排序渲染队列。
+- 过度合批会牺牲剔除粒度与内存（重复顶点），需实测平衡。
+- WebGPU 目前没有真正的 bindless 资源模型，"减少绑定切换"要靠 atlas、texture array、合并 uniform + dynamic offset 等变通手段。
 
 
-**补充说明**：
 
-在实际落地 WebGPU 中如何减少 Draw Call 数量 时，建议结合 WebGPU、Draw Call、批处理 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能准确理解问题并给出结构化回答（40%）
 - 能结合实际案例或数据说明（30%）
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为 Draw Call 越少越好，把不同材质的物体强行合并，反而引入巨型 shader 分支或超大纹理，GPU 侧更慢。
+- 全场景合成一个大 mesh 后失去视锥剔除粒度，每帧对整个城市级别的顶点做空渲染。
+- 把 bindless 当成 WebGPU 的现成能力——目前规范没有 bindless，需要 texture array / atlas 等变通，方案里直接写"用 bindless"暴露不了解现状。
+- 只统计 `draw` 次数，不看 `setPipeline` / `setBindGroup` 调用次数——状态切换才是 CPU 编码开销的大头。
+
 
 **口头回答版**：
 > 减少 Draw Call 用 mesh batching、instancing、texture atlas、bindless、合并 render pass、LOD、遮挡剔除、render bundle。要平衡 CPU GPU。
@@ -3373,9 +3431,12 @@ WebGPU Shadow Mapping 思路：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为把 Three.js 换成 WebGPURenderer 就自动获得全部 WebGPU 收益——自定义 ShaderMaterial（GLSL）需要迁移到 TSL/NodeMaterial 才能在 WebGPU 后端工作。
+- 把 WebGPU 当成 Three.js / Babylon 的竞品，给出"学了 WebGPU 就不需要引擎"的非此即彼结论，忽略引擎提供的场景图、加载器、剔除、动画等上层能力。
+- 声称引擎切换后端后可以不保留 WebGL 路径，忽视 WebGPURenderer 成熟度与不支持 WebGPU 的存量浏览器仍需 WebGL fallback。
+- 认为引擎封装后性能与裸写 WebGPU 完全一致，忽略抽象层带来的额外校验、状态冗余设置和内存占用。
+
 
 **口头回答版**：
 > WebGPU 是底层 API，Three.js/Babylon.js 是高层引擎，会封装 WebGL 和 WebGPU 后端。用户一般用引擎 API，需要极致控制或 GPGPU 时直接用 WebGPU。
@@ -3431,9 +3492,12 @@ WebGPU 粒子系统设计：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 每帧在 CPU 侧更新粒子数组再 `writeBuffer` 全量上传——10 万级粒子时 JS 循环与 PCIe 传输成为瓶颈，粒子的运动积分应放 Compute Shader。
+- 粒子间需要相互读取（如碰撞、聚集）时，同一帧内对单个 buffer 既读又写且不做同步设计，结果依赖线程调度顺序产生抖动——应用 ping-pong 双缓冲或分阶段 + barrier。
+- 透明粒子直接开 alpha blending 不做深度排序，近处粒子被远处粒子错误遮挡；要么 GPU 排序（bitonic/radix sort），要么改用 additive blending 规避顺序问题。
+- 用顶点着色器逐顶点 emit 粒子而不是 instancing + `@builtin(instance_index)` 驱动 billboard，多画了 4 倍顶点且实现更绕。
+
 
 **口头回答版**：
 > 粒子系统用 storage buffer 存属性，compute shader 更新，双缓冲避免冲突，render pipeline 绘制 billboard，透明粒子要排序，支持发射器和交互，用 instancing 和 culling 优化。
@@ -3495,9 +3559,12 @@ WebGPU 在 AI/ML 推理中的应用：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 试图把训练流程也搬进 WebGPU——当前生态（TF.js / ONNX Runtime Web 的 WebGPU 后端）面向推理，缺自动微分与完整训练算子支持。
+- 忽视 pipeline 编译开销：逐算子在首次执行时才创建 compute pipeline，模型首跑卡顿数秒——应预热编译并按算子签名缓存 pipeline。
+- 加载量化模型时用 f32 buffer 原样展开权重，失去 4-bit/8-bit 量化的显存与带宽收益，应在 shader 内融合 dequantize。
+- 断言"WebGPU 推理一定比 WASM 快"——小模型、batch=1、算子频繁回读的场景下 dispatch 与同步开销可能让 WASM SIMD 反超，需要按模型规模实测。
+
 
 **口头回答版**：
 > WebGPU 可用于浏览器端 AI 推理，TensorFlow.js、ONNX Runtime、Transformers.js 都支持 WebGPU 后端。适合做实时图像、隐私保护推理。挑战是内存和模型大小，需量化、算子融合、分块。
@@ -3556,9 +3623,12 @@ WebGPU 安全设计：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把"浏览器会做验证"当成自己不需要错误处理——上线后应保留 error scope / uncapturederror 监听，否则 validation error 表现为静默黑屏且无法定位。
+- 以为沙箱与验证能挡住所有攻击面，忽略 GPU 计时侧信道（fingerprinting）和超长 shader 造成的拒绝服务，需要浏览器限额与权限策略兜底，应用层也要有降级。
+- 在非安全上下文（HTTP 或 iframe 无权限策略）调试时发现 `navigator.gpu` 为 undefined，误判为代码 bug——WebGPU 仅在 secure context 可用。
+- 认为 WGSL 的越界访问会返回真实显存数据——规范要求 robustness 行为（越界读返回定义内值、写被丢弃），但也意味着越界 bug 不会报错，只会静默产生错误画面。
+
 
 **口头回答版**：
 > WebGPU 安全特点包括显式资源管理、类型安全、边界检查、验证层、沙箱隔离、无全局状态、内存初始化、安全上下文、限制无界循环。
@@ -3615,9 +3685,12 @@ WebGPU 性能调试：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只看 FPS 下降就下结论，不区分瓶颈在 CPU 编码、GPU 顶点/片元还是带宽——应先用 timestamp query 分层定位再优化。
+- 在正式环境常驻 timestamp query 与逐帧 `popErrorScope` 轮询，测量手段本身引入开销，扭曲了被测数据。
+- 在 render loop 里用 `console.log` 打点计时，JS 日志 I/O 与 GC 干扰帧时间分布，应改用 `performance.now()` 采样后离线分析。
+- 以为 Spector.js 能像抓 WebGL 一样完整抓 WebGPU 帧——其对 WebGPU 支持有限，WebGPU 帧分析主要依赖 Chrome DevTools 与 timestamp query。
+
 
 **口头回答版**：
 > WebGPU 调试用 Chrome DevTools、Timestamp Query、RenderDoc、Spector.js、popErrorScope。关注 draw call、资源上传、shader 复杂度，优化合并 draw call、减少传输、简化 shader、用 render bundle。
@@ -3661,9 +3734,12 @@ Uniform Buffer 管理策略：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 每个对象一个 uniform buffer 加一个 BindGroup——对象上千时 BindGroup 创建与切换成为瓶颈，应合并到一块大 buffer 用 dynamic offset 索引。
+- dynamic offset 没按 `minUniformBufferOffsetAlignment`（通常 256 字节）对齐，`setBindGroup` 时 validation 报错。
+- 按 GLSL/直觉排 WGSL 结构体字段，忽略 `vec3<f32>` 占 16 字节对齐的规则，JS 端 Float32Array 布局与 shader 结构体错位，矩阵读出来是乱的。
+- 对每帧不变的 uniform（投影矩阵、材质常量）也每帧 `writeBuffer` 全量重写，没有按更新频率拆成 per-frame / per-material / per-object 三层 buffer。
+
 
 **口头回答版**：
 > Uniform Buffer 管理要合并数据、对齐、用 dynamic offset 一个 buffer 存多个对象、buffer 池、只更新变化数据、大数据用 storage buffer、批量 draw。注意对齐和 offset 倍数。
@@ -3726,9 +3802,12 @@ WebGPU 3D 数据可视化引擎架构：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 百万级数据点每帧从 CPU 全量上传——应一次性进 storage buffer，过滤/聚合/缩放变换放 Compute Shader，CPU 只传参数。
+- 拾取（picking）用 CPU 回读全部点坐标做遍历——应渲染一次 ID picking pass 到离屏纹理，只回读鼠标位置那一个像素。
+- 所有缩放级别都绘制原始点云，视野拉远时 overdraw 爆炸——需要 LOD / 分层聚合（如按网格聚合、hexbin）按 zoom 切换数据粒度。
+- 引擎设计成单一巨型 pipeline，散点、热力、连线各自复制 buffer 管理与相机变换代码，缺少可复用的渲染图元层和插件机制。
+
 
 **口头回答版**：
 > 引擎分数据层、计算层用 compute shader 处理、渲染层用 instancing 和 LOD、交互层做相机和 picking、UI 层、性能优化用 storage buffer 和 culling、可扩展插件、调试工具。
@@ -3790,9 +3869,12 @@ WebGPU 未来发展趋势：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把"趋势"答成 WebGPU 功能列表复读，没有结合可观察信号：TF.js/ONNX Runtime 的 WebGPU 后端、Three.js WebGPURenderer、Chrome 的 WebNN 布局。
+- 断言 WebGPU 会在一两年内全面取代 WebGL，忽视 Safari/Firefox 支持进度和企业存量设备，WebGL 长尾会存在很多年。
+- 认为规范已经定稿不会再变——subgroups 等新特性仍在陆续落地，架构上需要 feature detection 与能力分层，而不是写死 API 表面。
+- 只谈技术趋势不谈落地约束：图形学人才稀缺、WGSL 工具链与调试基建不成熟，这些往往比 API 本身更制约团队采用节奏。
+
 
 **口头回答版**：
 > WebGPU 未来会全面普及，成为 Web 图形计算标准，推动浏览器 AI、游戏、3D、科学计算发展，工具链和引擎生态成熟，与 WebNN/WebAssembly 协同，移动端优化，引入更多高级图形特性。
@@ -3845,9 +3927,12 @@ WebGPU 纹理内存管理：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为 JS 侧的 GPUTexture 对象被 GC 后显存立即回收——GC 时机不可控，动态纹理必须显式 `texture.destroy()`，否则长时间运行显存缓慢上涨。
+- 每帧为后处理、shadow map 创建并销毁同尺寸纹理——应用纹理池按 size + format + usage 复用。
+- 对所有纹理无脑生成完整 mipmap 链——UI 纹理、只采样一次的纹理多占约 1/3 显存且浪费生成开销。
+- 未检测 `texture-compression-bc` / `texture-compression-astc` 等 feature 就硬编码加载 BC/ASTC 纹理，在不支持的设备上直接创建失败。
+
 
 **口头回答版**：
 > WebGPU 纹理要显式销毁，用引用计数和纹理池复用，选择合适格式和压缩，绑定生命周期，场景切换统一清理，还要监控显存预算。
@@ -3904,9 +3989,12 @@ PBR 原理：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 metallic 当成 0~1 随便调的艺术参数，不理解金属工作流下导体没有漫反射、F0 取自 albedo 的物理含义，调出的材质既不像金属也不像塑料。
+- BRDF 实现里漏掉除 π 或归一化项，能量不守恒，材质在强光下整体过曝。
+- 在 sRGB 贴图上直接做线性光照计算——albedo 等颜色纹理采样后要先转 linear，输出前再编码回 sRGB（或用 `rgba8unorm-srgb` 格式让硬件处理）。
+- 认为 PBR 必须上完整 IBL 才算 PBR——方向光 + Cook-Torrance 直接光已覆盖大量场景，IBL 是间接光部分的工程选择而非定义要件。
+
 
 **口头回答版**：
 > PBR 模拟真实光与材质交互，核心输入是反照率、金属度、粗糙度、法线、AO。前端可用 Cook-Torrance BRDF，直接光加 IBL 间接光，用 WGSL 实现，移动端可简化。
@@ -3966,9 +4054,12 @@ WebGPU 实现：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- instance 属性 buffer 的 `stepMode` 留成默认 `'vertex'`，所有实例读到同一份变换数据，全部叠在一起——必须设为 `'instance'`。
+- 静态实例（树木、建筑）也每帧 `writeBuffer` 重传整份 instance buffer，应只在变化时更新，或用 Compute Shader 在 GPU 侧派生。
+- instanceCount 不做剔除直接全量提交，视野外几万个实例照样过顶点阶段——应结合视锥/遮挡剔除或用 Compute 生成 indirect draw 参数。
+- 对只有两三个实例的对象也上 instancing，instance buffer 的管理与上传成本超过省下的 draw call。
+
 
 **口头回答版**：
 > Instancing 用同一份几何数据渲染大量相同对象，通过 per-instance 数据区分。WebGPU 里创建实例缓冲区，顶点着色器绑定 instance 属性，draw 时传 instanceCount。适合草地、树木、粒子等。
@@ -3990,19 +4081,22 @@ WebGPU 实现：
 请比较 WebGL 的 GLSL 和 WebGPU 的 WGSL 在 shader 编写上的差异。
 
 **参考答案**：
+
 主要区别：
 
-| 特性 | WebGL/GLSL | WebGPU/WGSL |
+| 特性 | WebGL / GLSL | WebGPU / WGSL |
 |------|-----------|-------------|
 | 语言 | GLSL ES | WGSL |
-| 语法 | C-like | Rust-like |
-| 入口点 | main() | @vertex/@fragment/@compute 函数 |
-| 变量修饰 | attribute/varying/uniform | @location、@binding、@group |
-| 坐标系 | Y 轴向上（NDC） | 同 WebGL，但纹理坐标原点左上/左下需留意 |
-| 纹理采样 | texture2D/sampler | textureSample(texture, sampler, uv) |
-| 矩阵 | 列主序 | 列主序 |
-| 计算着色器 | 不支持 | 支持 |
-| 错误处理 | 编译信息较简略 | 更详细的编译错误 |
+| 语法 | C 风格 | Rust 风格（`fn`、`let`/`var`、显式类型） |
+| 入口点 | 固定 `main()` | `@vertex` / `@fragment` / `@compute` 标注的函数 |
+| 变量修饰 | `attribute` / `varying` / `uniform` | `@location`、`@group` + `@binding`、地址空间（`var<uniform>` 等） |
+| 内置变量 | `gl_Position`、`gl_FragCoord` | `@builtin(position)`、`@builtin(frag_coord)` |
+| 纹理采样 | `texture2D(tex, uv)` | `textureSample(tex, sampler, uv)`，纹理与采样器是独立对象 |
+| NDC 深度范围 | z ∈ [-1, 1] | z ∈ [0, 1] |
+| 纹理坐标原点 | 左下 | 左上 |
+| 计算着色器 | 不支持 | 原生支持 `@compute` |
+| 类型转换 | 有隐式转换 | 无隐式转换，需显式 `f32(x)` |
+| 错误处理 | 编译信息较简略 | `getCompilationInfo()` 提供详细行列诊断 |
 
 WGSL 示例：
 ```wgsl
@@ -4018,9 +4112,10 @@ fn fsMain() -> @location(0) vec4<f32> {
 ```
 
 迁移注意：
-- 需要将 GLSL 的 attribute/varying/uniform 映射到 WGSL 的 location/binding。
-- Mipmap 生成和纹理格式需要显式指定。
-- 渲染管线的创建更显式。
+- GLSL 源码不能直接喂给 WebGPU，需在构建期用 glslang / Tint / naga 等工具转译为 WGSL 或重写。
+- `attribute` / `varying` / `uniform` 要重新映射为 `@location` 与 `@group/@binding`。
+- 深度范围与纹理坐标原点不同，投影矩阵与 UV 需要相应调整，否则深度精度异常或贴图上下颠倒。
+
 
 **评分维度**：
 - 能准确理解问题并给出结构化回答（40%）
@@ -4028,9 +4123,12 @@ fn fsMain() -> @location(0) vec4<f32> {
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 把 GLSL 源码字符串直接传给 `device.createShaderModule`——WebGPU 只接受 WGSL，GLSL 必须离线转译或重写。
+- 沿用 `gl_Position = ...`、`varying`、`texture2D()` 的写法，WGSL 编译直接报错。
+- 忽略坐标系差异：WebGPU 的 NDC z ∈ [0, 1]（OpenGL 是 [-1, 1]）、纹理坐标原点在左上，直接迁移后深度精度骤降或贴图上下颠倒。
+- 沿用 GLSL 的隐式类型转换（`float` 与 `int` 直接混算），WGSL 要求显式转换，编译失败。
+
 
 **口头回答版**：
 > WebGL 用 GLSL，WebGPU 用 WGSL。WGSL 语法像 Rust，入口点用 @vertex/@fragment，变量用 @location/@binding，支持计算着色器，纹理采样函数也不同。迁移时要重新映射变量修饰。

@@ -59,7 +59,7 @@
 - `flex: none` 展开是什么？
 
 **相关题目**：
-- [FB-06-CO-B-007 什么是 Flexbox？常用属性有哪些？](../../by-domain/06-html-css.md#FB-06-CO-B-007)
+- [FB-06-CO-B-007 什么是 Flexbox？常用属性有哪些？](#FB-06-CO-B-007)
 - [FB-06-CA-A-919 flex 子项文本溢出分析](#FB-06-CA-A-919)
 
 **参考资源**：
@@ -127,7 +127,7 @@
 - `minmax(200px, 1fr)` 中 fr 作为最大值时的计算时机是什么？
 
 **相关题目**：
-- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-008)
+- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](#FB-06-CO-B-008)
 - [FB-06-SC-B-914 设计响应式卡片列表](#FB-06-SC-B-914)
 
 **参考资源**：
@@ -199,8 +199,8 @@ IFC 是行内级盒子的布局环境。当块容器内只包含行内级内容�
 - BFC 和 IFC 的边界在哪里？一个 `inline-block` 元素内部是什么格式化上下文？（对内是 BFC/流式布局，对外是行内级盒）
 
 **相关题目**：
-- [FB-06-CO-B-011 什么是 BFC？如何创建 BFC？](../../by-domain/06-html-css.md#FB-06-CO-B-011)
-- [FB-06-CO-P-001 深入解析 CSS 视觉格式化模型](../../by-domain/06-html-css.md#FB-06-CO-P-001)
+- [FB-06-CO-B-011 什么是 BFC？如何创建 BFC？](#FB-06-CO-B-011)
+- [FB-06-CO-P-001 深入解析 CSS 视觉格式化模型](#FB-06-CO-P-001)
 
 **参考资源**：
 - [MDN - vertical-align](https://developer.mozilla.org/zh-CN/docs/Web/CSS/vertical-align)
@@ -284,7 +284,7 @@ input:focus-visible {        /* 伪类：仅键盘聚焦时显示焦点环 */
 - `::marker` 和 `::backdrop` 分别是什么场景用的？
 
 **相关题目**：
-- [FB-06-CO-B-003 CSS 选择器有哪些类型？优先级如何计算？](../../by-domain/06-html-css.md#FB-06-CO-B-003)
+- [FB-06-CO-B-003 CSS 选择器有哪些类型？优先级如何计算？](#FB-06-CO-B-003)
 - [FB-06-CO-B-908 :has() 伪类的基本用法](#FB-06-CO-B-908)
 
 **参考资源**：
@@ -360,7 +360,7 @@ input:focus-visible {        /* 伪类：仅键盘聚焦时显示焦点环 */
 - 如何用 `animation-play-state` 配合 IntersectionObserver 做进入视口才播放？
 
 **相关题目**：
-- [FB-06-CO-B-013 transition 和 animation 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-013)
+- [FB-06-CO-B-013 transition 和 animation 有什么区别？](#FB-06-CO-B-013)
 - [FB-06-SC-B-915 实现列表项交错入场动画](#FB-06-SC-B-915)
 
 **参考资源**：
@@ -434,7 +434,7 @@ h1 {
 - 如何用 clamp() 实现"卡片间距随容器宽度在 12px~24px 间平滑变化"？
 
 **相关题目**：
-- [FB-06-CP-B-001 CSS 中 em、rem、px、vw 有什么区别？](../../by-domain/06-html-css.md#FB-06-CP-B-001)
+- [FB-06-CP-B-001 CSS 中 em、rem、px、vw 有什么区别？](#FB-06-CP-B-001)
 - [FB-06-CO-B-907 移动端 100vh 问题与 dvh/svh/lvh](#FB-06-CO-B-907)
 
 **参考资源**：
@@ -508,7 +508,7 @@ h1 {
 - 如果不兼容新单位，还有哪两种传统方案？（`window.innerHeight` 写 CSS 变量；`height: 100%` 沿 html/body 链路传递）
 
 **相关题目**：
-- [FB-06-CO-B-019 meta viewport 有哪些常见属性及作用？](../../by-domain/06-html-css.md#FB-06-CO-B-019)
+- [FB-06-CO-B-019 meta viewport 有哪些常见属性及作用？](#FB-06-CO-B-019)
 - [FB-06-CO-B-906 clamp()、min()、max() 与流体排版](#FB-06-CO-B-906)
 
 **参考资源**：
@@ -601,7 +601,7 @@ li:has(+ li:hover) {
 - 如何用 `:has()` 实现"当列表为空（只剩一个占位元素）时显示空状态"？（`ul:not(:has(li))` 或 `ul:has(> :only-child.placeholder)`）
 
 **相关题目**：
-- [FB-06-CO-A-012 CSS 的 :is()、:where()、:has() 伪类有什么作用？](../../by-domain/06-html-css.md#FB-06-CO-A-012)
+- [FB-06-CO-A-012 CSS 的 :is()、:where()、:has() 伪类有什么作用？](#FB-06-CO-A-012)
 - [FB-06-SC-A-923 用 :has() 实现纯 CSS 表单校验反馈](#FB-06-SC-A-923)
 
 **参考资源**：
@@ -791,7 +791,7 @@ if (document.startViewTransition) {
 
 **相关题目**：
 - [FB-06-CO-B-901 flex: 1、flex: auto、flex: 0 0 auto 的区别](#FB-06-CO-B-901)
-- [FB-06-CO-B-007 什么是 Flexbox？常用属性有哪些？](../../by-domain/06-html-css.md#FB-06-CO-B-007)
+- [FB-06-CO-B-007 什么是 Flexbox？常用属性有哪些？](#FB-06-CO-B-007)
 
 **参考资源**：
 - [MDN - 控制弹性子元素在主轴上的比例](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_flexible_box_layout/Controlling_ratios_of_flex_items_along_the_main_axis)
@@ -862,8 +862,8 @@ if (document.startViewTransition) {
 - 为什么 UI 库的基础样式喜欢用 `:where()` 包裹？
 
 **相关题目**：
-- [FB-06-CA-A-002 分析下面选择器的优先级](../../by-domain/06-html-css.md#FB-06-CA-A-002)
-- [FB-06-CO-B-003 CSS 选择器有哪些类型？优先级如何计算？](../../by-domain/06-html-css.md#FB-06-CO-B-003)
+- [FB-06-CA-A-002 分析下面选择器的优先级](#FB-06-CA-A-002)
+- [FB-06-CO-B-003 CSS 选择器有哪些类型？优先级如何计算？](#FB-06-CO-B-003)
 
 **参考资源**：
 - [MDN - Specificity（伪类特异性规则）](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Specificity)
@@ -968,7 +968,7 @@ if (document.startViewTransition) {
 - `grid-template-rows: 0fr → 1fr` 方案为什么需要内层包一个 `min-height: 0` 的容器？
 
 **相关题目**：
-- [FB-06-CO-B-013 transition 和 animation 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-013)
+- [FB-06-CO-B-013 transition 和 animation 有什么区别？](#FB-06-CO-B-013)
 - [FB-06-CO-A-917 可动画属性与离散属性动画](#FB-06-CO-A-917)
 
 **参考资源**：
@@ -1066,7 +1066,7 @@ if (document.startViewTransition) {
 - 容器查询单位 `cqi` 和媒体查询下的 `vw` 有什么对应关系？
 
 **相关题目**：
-- [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景](../../by-domain/06-html-css.md#FB-06-SC-A-002)
+- [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景](#FB-06-SC-A-002)
 - [FB-06-SC-A-925 组件库卡片的容器查询自适应方案](#FB-06-SC-A-925)
 
 **参考资源**：
@@ -1157,7 +1157,7 @@ if (document.startViewTransition) {
 
 **相关题目**：
 - [FB-06-CO-B-902 Grid 中 auto-fill 和 auto-fit 的区别](#FB-06-CO-B-902)
-- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-008)
+- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](#FB-06-CO-B-008)
 
 **参考资源**：
 - [MDN - auto-fit 与 auto-fill](https://developer.mozilla.org/zh-CN/docs/Web/CSS/repeat)
@@ -1322,7 +1322,7 @@ if (document.startViewTransition) {
 - `dense` 和 `order` 属性在可访问性上的共同问题是什么？
 
 **相关题目**：
-- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-008)
+- [FB-06-CO-B-008 什么是 CSS Grid？和 Flexbox 有什么区别？](#FB-06-CO-B-008)
 - [FB-06-CO-B-902 Grid 中 auto-fill 和 auto-fit 的区别](#FB-06-CO-B-902)
 
 **参考资源**：
@@ -1409,7 +1409,7 @@ CSS 属性的动画行为分三类：
 
 **相关题目**：
 - [FB-06-CA-B-912 height auto 过渡为什么不生效](#FB-06-CA-B-912)
-- [FB-06-CO-B-013 transition 和 animation 有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-013)
+- [FB-06-CO-B-013 transition 和 animation 有什么区别？](#FB-06-CO-B-013)
 
 **参考资源**：
 - [MDN - transition-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-behavior)
@@ -1497,7 +1497,7 @@ reduceMotion.addEventListener('change', e => {
 
 **相关题目**：
 - [FB-06-SC-B-915 实现列表项交错入场动画](#FB-06-SC-B-915)
-- [FB-06-CO-B-009 什么是媒体查询？](../../by-domain/06-html-css.md#FB-06-CO-B-009)
+- [FB-06-CO-B-009 什么是媒体查询？](#FB-06-CO-B-009)
 
 **参考资源**：
 - [MDN - prefers-reduced-motion](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-reduced-motion)
@@ -1581,7 +1581,7 @@ reduceMotion.addEventListener('change', e => {
 
 **相关题目**：
 - [FB-06-CO-B-901 flex: 1、flex: auto、flex: 0 0 auto 的区别](#FB-06-CO-B-901)
-- [FB-06-CO-A-015 如何实现单行文本溢出省略与多行溢出省略？](../../by-domain/06-html-css.md#FB-06-CO-A-015)
+- [FB-06-CO-A-015 如何实现单行文本溢出省略与多行溢出省略？](#FB-06-CO-A-015)
 
 **参考资源**：
 - [MDN - flex 项目的 min-width](https://developer.mozilla.org/zh-CN/docs/Web/CSS/min-width#flex_项目)
@@ -1683,8 +1683,8 @@ reduceMotion.addEventListener('change', e => {
 - sticky 和 fixed 在打印样式、可访问性上有什么差异？
 
 **相关题目**：
-- [FB-06-CO-B-006 position 有哪些值？它们之间有什么区别？](../../by-domain/06-html-css.md#FB-06-CO-B-006)
-- [FB-06-CO-B-011 什么是 BFC？如何创建 BFC？](../../by-domain/06-html-css.md#FB-06-CO-B-011)
+- [FB-06-CO-B-006 position 有哪些值？它们之间有什么区别？](#FB-06-CO-B-006)
+- [FB-06-CO-B-011 什么是 BFC？如何创建 BFC？](#FB-06-CO-B-011)
 
 **参考资源**：
 - [MDN - position: sticky](https://developer.mozilla.org/zh-CN/docs/Web/CSS/position#粘性定位)
@@ -2187,7 +2187,7 @@ async function goDetail(photo, thumbEl) {
 
 **相关题目**：
 - [FB-06-CA-B-913 容器查询不生效分析](#FB-06-CA-B-913)
-- [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景](../../by-domain/06-html-css.md#FB-06-SC-A-002)
+- [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景](#FB-06-SC-A-002)
 
 **参考资源**：
 - [MDN - CSS container queries](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_containment/Container_queries)

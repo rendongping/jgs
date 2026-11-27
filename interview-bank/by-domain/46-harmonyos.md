@@ -3210,6 +3210,7 @@ FA 和 PA 的交互：
 - 背 UIAbility 生命周期时漏掉 `onWindowStageCreate`，或把它说成页面级（@Entry 组件）的回调。
 
 
+
 **口头回答版**：
 > HarmonyOS 的 Ability 是应用基本组成单元。FA 有 UI 类似 Activity，PA 无 UI 类似 Service。新 Stage 模型有 UIAbility 和 ExtensionAbility。UIAbility 生命周期包括 onCreate、onWindowStageCreate、onForeground、onBackground、onDestroy 等。
 
@@ -3282,6 +3283,7 @@ struct Index {
 - 把 ArkTS 说成“TypeScript 换了个名字”，不知道它强制静态类型、限制 `any` 和运行时动态增删属性。
 - 认为 ArkTS 代码可以直接跑在浏览器或 Node.js 上，忽略它依赖 ArkCompiler AOT 编译和鸿蒙运行时。
 - 举例代码写成普通 TS class 加手动 DOM 操作，完全没有 `@Component`、`@State`、`build()` 等 ArkTS 特有语法。
+
 
 
 **口头回答版**：
@@ -3358,6 +3360,7 @@ struct ChildLink {
 - 不知道 `@Prop` 是深拷贝，用它向子组件传大对象/长列表时没意识到拷贝开销，也不知道该换成 `@Link` 或 `@ObjectLink`。
 
 
+
 **口头回答版**：
 > @State 是组件内部状态，@Prop 是父到子单向只读，@Link 是父子双向同步。Prop 深拷贝单向，Link 引用双向。复杂状态用 @Provide/@Consume。
 
@@ -3409,6 +3412,7 @@ Stage 模型优势：
 - 声称 FA 模型和 Stage 模型的 Ability 可以在同一个应用里随意混用，不知道一个应用只能选定一种模型。
 - 把 FA 模型的 ServiceAbility 直接等同于 Stage 模型的 ServiceExtensionAbility，忽略二者生命周期和启动方式的差异。
 - 说不出 WindowStage 的作用，把 Stage 模型理解成“只是给 Ability 改了个名字”，讲不清窗口与 Ability 解耦带来的多窗口收益。
+
 
 
 **口头回答版**：
@@ -3478,6 +3482,7 @@ const params = router.getParams() as Record<string, string>;
 - 往 `want.parameters` 里直接塞复杂业务对象，忽略跨 Ability 传参走的是序列化通道，只能放可序列化数据且有大小限制。
 
 
+
 **口头回答版**：
 > 鸿蒙同 Ability 内用 @ohos.router 的 pushUrl/back，跨 Ability 用 UIAbilityContext.startAbility，可 startAbilityForResult 拿返回结果。注意页面栈管理和跨 Ability 参数序列化。
 
@@ -3538,6 +3543,7 @@ let result = testNapi.add(1, 2);
 - 把系统 Kit API（如 `@kit.NetworkKit`）和 NAPI 混为一谈，以为调个文件读写也要写 C++。
 - 在 ArkTS 里 `import 'libentry.so'` 之后忽略 so 库需要先在 CMake 和模块配置中注册编译，运行时找不到符号。
 - 为普通业务逻辑也上 NAPI，没意识到 ArkTS 与 Native 之间每次调用都有参数序列化和上下文切换开销，频繁小调用反而更慢。
+
 
 
 **口头回答版**：
@@ -3609,6 +3615,7 @@ struct Counter {
 - `count` 忘记加 `@State` 装饰器，点击按钮后数值变了但界面不刷新。
 - 把增减逻辑直接写进 `build()`（如在 build 中执行 `this.count++`），造成渲染循环甚至死循环。
 - `onClick` 写成 `onClick(this.count++)` 这种立即执行的形式，而不是包一层箭头函数，页面一渲染计数就自动自增。
+
 
 
 **口头回答版**：
@@ -3712,6 +3719,7 @@ struct TodoList {
 - `TextInput` 写成 `text: this.inputText` 而不是 `$$this.inputText`，输入框内容不会回写到状态，点添加时拿到的永远是旧值。
 
 
+
 **口头回答版**：
 > 用 @State 管理 todos 和 inputText，TextInput 双向绑定，点击添加 push 新项，列表用 ForEach 渲染并给唯一 key，删除时按 id splice。
 
@@ -3810,6 +3818,7 @@ struct HttpList {
 - 忘记在 `module.json5` 里声明 `ohos.permission.INTERNET`，真机上请求直接失败却以为是代码问题。
 - 请求结束后不调用 `httpRequest.destroy()`，长期运行造成连接资源泄漏。
 - 页面销毁（`aboutToDisappear`）后异步回调仍在更新 `@State`，没有 isActive 标志或取消机制，容易触发异常和无效刷新。
+
 
 
 **口头回答版**：
@@ -3921,6 +3930,7 @@ struct Page {
 - 确认回调里先跑业务逻辑再 `controller.close()`，业务代码抛异常时弹窗关不掉；应先 close 再走回调。
 
 
+
 **口头回答版**：
 > 用 @CustomDialog 定义弹窗组件，接收 title、message、onConfirm、onCancel，外部用 CustomDialogController 控制 open/close。
 
@@ -3987,6 +3997,7 @@ struct Page {
 - 全程用固定 px 写死尺寸，误以为“一次开发多端部署”意味着不需要做任何适配工作。
 - 只按屏幕宽度做断点，忽略折叠屏折痕遮挡、挖孔屏安全区（`expandSafeArea`）和横竖屏切换。
 - 车机、手表直接复用手机 UI，不考虑车机的远距离交互/语音输入、手表的极小屏信息密度，也不知道这些形态往往要拆独立 Ability。
+
 
 
 **口头回答版**：
@@ -4061,6 +4072,7 @@ struct Page {
 - 认为分布式数据库能自动解决一切同步问题，不了解它是最终一致性模型，写冲突需要业务侧定义合并策略。
 
 
+
 **口头回答版**：
 > 鸿蒙分布式能力包括软总线、数据管理、任务调度、设备虚拟化。前端用 @ohos.distributedDeviceManager 等 API，通过 startAbility 跨设备启动，分布式数据库自动同步。
 
@@ -4132,6 +4144,7 @@ struct Page {
 - 试图用常驻后台 Service“保活”来提升体验，不了解鸿蒙对后台管控严格，会被系统限制甚至影响上架。
 
 
+
 **口头回答版**：
 > 鸿蒙性能优化要减少状态更新、组件复用、避免深层嵌套、图片网络优化、启动延迟加载、内存管理、异步操作、用 DevEco Profiler、复杂计算用 NAPI。
 
@@ -4196,6 +4209,7 @@ struct Page {
 - 把方舟编译器说成 JIT 解释执行，不知道 ArkTS 走的是 AOT 静态编译生成机器码。
 - 认为 AOT 之后动态特性随便写都行，不了解 ArkTS 限制 `any`、动态属性访问正是为了保证可静态编译和确定性性能。
 - 混淆方舟编译器与 JVM/ART，答成“字节码跑在虚拟机上”，讲不清编译期优化发生在哪一层。
+
 
 
 **口头回答版**：
@@ -4271,6 +4285,7 @@ struct Page {
 - 跨设备续读靠“整本书传云端再下载”，而不是用分布式数据同步阅读进度、用 Continuation 迁移轻量状态。
 
 
+
 **口头回答版**：
 > 架构分 Ability、数据层、业务层、UI 层。Ability 有阅读、书架、搜索、同步服务。数据层用本地库加分布式对象加云端。UI 响应式适配折叠屏和平板。跨设备通过分布式数据库同步进度。
 
@@ -4334,6 +4349,7 @@ struct Page {
 - ohpm 依赖不锁版本、不做安全审计，升级三方包后 Breaking Change 直接带进线上版本。
 
 
+
 **口头回答版**：
 > 鸿蒙用 OHPM 管理依赖，类似 npm，支持 Har 静态包、Hsp 动态共享包、本地模块、C/C++ 库。纯 JS npm 包部分可用，涉及平台特性的需适配。
 
@@ -4391,6 +4407,7 @@ HSP：
 - 把 HAR 当成运行时共享：多个 HAP 各自引用同一 HAR 会重复打包，公共代码膨胀包体积，该场景应换 HSP。
 - 大业务模块全塞进 Entry HAP，不知道 Feature HAP 可以按需下载，导致首包过大、安装转化差。
 - 在 HSP 里反向依赖引用方 HAP 的代码，形成循环依赖，编译期直接报错或运行期行为异常。
+
 
 
 **口头回答版**：
@@ -4460,6 +4477,7 @@ button.setOnClickListener(v -> {
 - 笼统断言“声明式一定比命令式快/慢”，说不出框架按状态精准标记脏组件、diff 后最小化更新这一机制层面的差异。
 
 
+
 **口头回答版**：
 > 声明式 UI 描述 UI 应该是什么样，状态驱动自动刷新；命令式 UI 是逐步命令修改视图。ArkUI 是声明式，开发者只关心状态，框架负责更新，代码更简洁易维护。
 
@@ -4525,6 +4543,7 @@ button.setOnClickListener(v -> {
 - 在卡片 UI 里使用普通页面才支持的组件和复杂动画，不知道卡片有组件白名单和资源占用限制。
 - 把 `updateDuration` 设得很小、频繁刷新卡片，导致耗电被系统限频，反而更新不生效。
 - 想让卡片点击就地执行复杂业务，不知道卡片交互只能通过 router 事件跳转应用，或用 call 事件通知 FormExtensionAbility 处理。
+
 
 
 **口头回答版**：
@@ -4593,6 +4612,7 @@ button.setOnClickListener(v -> {
 - 不看 Profiler 直接猜原因，把“启动慢”笼统归结为“代码太多”，没有先定位是 onCreate、资源加载还是网络请求耗时。
 - 在 `onCreate` / `aboutToAppear` 里做同步存储读写、同步网络请求，这正是首屏慢的高发根因却不自知。
 - 优化后不对比前后耗时数据，凭体感宣称“变快了”，也没有在低端真机上回归验证。
+
 
 
 **口头回答版**：
@@ -4672,6 +4692,7 @@ List({ space: 10 }) {
 - 滑动过程中边滑边 push 新数据触发整列刷新，造成掉帧；正确做法是触底预取、滚动停止后再批量更新。
 
 
+
 **口头回答版**：
 > ArkUI 长列表用 LazyForEach 懒加载加 cachedCount，组件复用，减少 item 复杂度，图片优化，滑动中少更新，key 稳定，预加载数据，用 List 容器。
 
@@ -4741,6 +4762,7 @@ List({ space: 10 }) {
 - 定位内存问题靠肉眼 review 代码，不会用 DevEco Memory Profiler 抓堆快照对比泄漏对象。
 
 
+
 **口头回答版**：
 > 鸿蒙内存优化要避免泄漏，清理定时器和监听，图片按需加载，对象池复用，数据分页，减少全局状态，避免循环引用，用 Memory Profiler 分析，延迟加载大对象。
 
@@ -4805,6 +4827,7 @@ List({ space: 10 }) {
 - 以为在 `module.json5` 声明了权限就能直接用，不知道 user_grant 权限还必须运行时弹窗申请并处理拒绝分支。
 - token、密钥硬编码在 ArkTS 源码里，或把敏感数据明文存 Preferences，未使用 KeyStore/加密存储。
 - 对外暴露 Ability 时不配置 `exported` 和访问权限校验，被任意三方应用拉起造成越权调用。
+
 
 
 **口头回答版**：
@@ -4877,6 +4900,7 @@ List({ space: 10 }) {
 - 用到 ACL 受限权限却没提前走额外申请和审核流程，临上架才发现对应功能在正式签名下不可用。
 
 
+
 **口头回答版**：
 > 鸿蒙上架流程：开发自测、准备材料、应用签名、构建发布包、提交 AppGallery Connect 审核、发布上线、运营维护。注意隐私政策、权限匹配、内容合规、release 签名。
 
@@ -4944,6 +4968,7 @@ List({ space: 10 }) {
 - 把“学鸿蒙”等同于从零再学一门语言，忽略了 ArkTS 基于 TypeScript、ArkUI 声明式范式与 React/Vue 思路相通这一迁移成本最低的关键点。
 - 一味唱多或唱空，说不出第三方 SDK 缺口、多设备碎片化适配成本、后台管控严格等具体挑战。
 - 只谈个人要不要学，不谈团队层面如何评估投入产出、储备鸿蒙人才和搭建公共组件库。
+
 
 
 **口头回答版**：

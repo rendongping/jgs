@@ -1,22 +1,55 @@
 # 按岗位层级：Junior（初级）
 
 > **筛选逻辑**：仅收录难度代码为 **B（基础）** 的题目，对应 **初级** 岗位（0-3 年）。
-> 共收录 **987** 道题，按面试知识域分组。
+> 共收录 **1199** 道题，按面试知识域分组。
 > 其他难度请见：junior=基础(B) / senior=进阶(A) / expert=深入(P) / architect=架构(R)。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## JavaScript（28 道）
+## JavaScript（103 道）
 
 - [FB-01-CA-B-001 `==` 和 `===` 的区别？什么情况下推荐使用 `==`？](../by-domain/01-javascript.md#FB-01-CA-B-001)
 - [FB-01-CA-B-002 下面代码的输出是什么？（变量提升与函数声明覆盖）](../by-domain/01-javascript.md#FB-01-CA-B-002)
 - [FB-01-CA-B-003 下面代码的输出是什么？（`==` 隐式类型转换）](../by-domain/01-javascript.md#FB-01-CA-B-003)
 - [FB-01-CA-B-004 下面代码的输出是什么？（宏任务与微任务）](../by-domain/01-javascript.md#FB-01-CA-B-004)
 - [FB-01-CA-B-005 下面代码的输出是什么？如何正确输出 0、1、2？](../by-domain/01-javascript.md#FB-01-CA-B-005)
+- [FB-01-CA-B-006 下面代码的输出是什么？（typeof 与类型判断综合）](../by-domain/01-javascript.md#FB-01-CA-B-006)
+- [FB-01-CA-B-007 下面代码的输出是什么？（`+`、`-` 运算符的隐式转换）](../by-domain/01-javascript.md#FB-01-CA-B-007)
+- [FB-01-CA-B-008 下面代码的输出是什么？（作用域遮蔽与参数提升）](../by-domain/01-javascript.md#FB-01-CA-B-008)
+- [FB-01-CA-B-009 下面代码的输出是什么？（闭包是否共享同一个变量）](../by-domain/01-javascript.md#FB-01-CA-B-009)
+- [FB-01-CA-B-010 下面代码的输出是什么？（this 的隐式绑定与绑定丢失）](../by-domain/01-javascript.md#FB-01-CA-B-010)
+- [FB-01-CA-B-011 下面代码的输出是什么？（原型属性遮蔽与属性检查）](../by-domain/01-javascript.md#FB-01-CA-B-011)
+- [FB-01-CA-B-012 下面代码的输出是什么？（ToPrimitive 与 valueOf / toString）](../by-domain/01-javascript.md#FB-01-CA-B-012)
+- [FB-01-CA-B-013 下面代码的输出顺序是什么？（await 让出微任务）](../by-domain/01-javascript.md#FB-01-CA-B-013)
+- [FB-01-CA-B-014 下面代码的输出是什么？（Promise 链上 finally 的透传行为）](../by-domain/01-javascript.md#FB-01-CA-B-014)
+- [FB-01-CA-B-015 下面代码的输出是什么？（Promise 的 executor 是同步执行的）](../by-domain/01-javascript.md#FB-01-CA-B-015)
+- [FB-01-CA-B-016 下面代码的输出是什么？（then 链上的值传递与穿透）](../by-domain/01-javascript.md#FB-01-CA-B-016)
+- [FB-01-CA-B-017 下面的 `try/catch` 能捕获到错误吗？输出是什么？（异步错误的捕获边界）](../by-domain/01-javascript.md#FB-01-CA-B-017)
+- [FB-01-CA-B-018 下面代码的输出是什么？（`??` 与 `||` 的区别）](../by-domain/01-javascript.md#FB-01-CA-B-018)
+- [FB-01-CA-B-019 下面代码的输出是什么？（正则 `g` 标志与 `lastIndex` 副作用）](../by-domain/01-javascript.md#FB-01-CA-B-019)
+- [FB-01-CA-B-020 下面代码的输出是什么？（Proxy 的 get 拦截与默认值）](../by-domain/01-javascript.md#FB-01-CA-B-020)
+- [FB-01-CA-B-021 下面代码的输出是什么？（`Promise.allSettled` 与 `Promise.all`）](../by-domain/01-javascript.md#FB-01-CA-B-021)
+- [FB-01-CA-B-022 下面代码的输出是什么？（`Intl.NumberFormat` 货币与紧凑记数）](../by-domain/01-javascript.md#FB-01-CA-B-022)
+- [FB-01-CA-B-023 下面代码的输出是什么？为什么 `try/catch` 捕获不到这两个错误？](../by-domain/01-javascript.md#FB-01-CA-B-023)
+- [FB-01-CA-B-024 下面位运算代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-024)
+- [FB-01-CA-B-025 下面位运算应用代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-025)
+- [FB-01-CA-B-026 下面代码的输出顺序是什么？（Promise.then 链与多个 setTimeout）](../by-domain/01-javascript.md#FB-01-CA-B-026)
+- [FB-01-CA-B-027 下面代码的输出顺序是什么？（async 函数与 await 普通值）](../by-domain/01-javascript.md#FB-01-CA-B-027)
+- [FB-01-CA-B-028 下面代码的输出顺序是什么？（Promise executor 同步性与 finally）](../by-domain/01-javascript.md#FB-01-CA-B-028)
+- [FB-01-CA-B-029 下面代码的输出是什么？（方法赋值给变量后 this 丢失）](../by-domain/01-javascript.md#FB-01-CA-B-029)
+- [FB-01-CA-B-030 下面代码的输出是什么？（解构出来的两个函数共享同一个闭包）](../by-domain/01-javascript.md#FB-01-CA-B-030)
+- [FB-01-CA-B-031 下面代码的输出是什么？（对象字面量里的箭头函数方法）](../by-domain/01-javascript.md#FB-01-CA-B-031)
+- [FB-01-CA-B-032 下面代码的输出是什么？（`+` 运算符的字符串拼接陷阱）](../by-domain/01-javascript.md#FB-01-CA-B-032)
+- [FB-01-CA-B-033 下面代码的输出是什么？（`==` 的 falsy 值与引用比较陷阱）](../by-domain/01-javascript.md#FB-01-CA-B-033)
+- [FB-01-CA-B-034 下面代码的输出是什么？（typeof 判断系列）](../by-domain/01-javascript.md#FB-01-CA-B-034)
+- [FB-01-CA-B-035 下面代码的输出是什么？（var 提升遮蔽外层变量）](../by-domain/01-javascript.md#FB-01-CA-B-035)
+- [FB-01-CA-B-036 下面代码的输出是什么？（原型属性与自有属性的区分）](../by-domain/01-javascript.md#FB-01-CA-B-036)
+- [FB-01-CA-B-037 下面代码的输出是什么？（Object.create 与原型指向判断）](../by-domain/01-javascript.md#FB-01-CA-B-037)
 - [FB-01-CD-B-001 手写一个数组去重函数。](../by-domain/01-javascript.md#FB-01-CD-B-001)
 - [FB-01-CD-B-002 用 ES6+ 实现对象/数组的浅拷贝与合并，并比较 `Object.assign` 与展开运算符的区别。](../by-domain/01-javascript.md#FB-01-CD-B-002)
 - [FB-01-CD-B-003 手写 Array.prototype.flat 的实现](../by-domain/01-javascript.md#FB-01-CD-B-003)
 - [FB-01-CD-B-004 手写 JSON.stringify 的简化版](../by-domain/01-javascript.md#FB-01-CD-B-004)
+- [FB-01-CD-B-005 手写一个 promisify 函数，把回调风格（error-first）的函数转换成返回 Promise 的函数。](../by-domain/01-javascript.md#FB-01-CD-B-005)
 - [FB-01-CO-B-001 JavaScript 有哪些数据类型？如何区分原始类型和引用类型？](../by-domain/01-javascript.md#FB-01-CO-B-001)
 - [FB-01-CO-B-002 什么是变量提升？`let`、`const`、`var` 的区别？](../by-domain/01-javascript.md#FB-01-CO-B-002)
 - [FB-01-CO-B-003 解释一下闭包，并举一个实际应用场景。](../by-domain/01-javascript.md#FB-01-CO-B-003)
@@ -35,7 +68,49 @@
 - [FB-01-CO-B-016 严格模式下 `this` 的指向有哪些不同？](../by-domain/01-javascript.md#FB-01-CO-B-016)
 - [FB-01-CO-B-018 `Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？](../by-domain/01-javascript.md#FB-01-CO-B-018)
 - [FB-01-CO-B-019 Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？](../by-domain/01-javascript.md#FB-01-CO-B-019)
+- [FB-01-CO-B-020 `typeof` 和 `instanceof` 各自能判断什么？局限性是什么？](../by-domain/01-javascript.md#FB-01-CO-B-020)
+- [FB-01-CO-B-021 为什么 `0.1 + 0.2 !== 0.3`？如何处理浮点数精度问题？](../by-domain/01-javascript.md#FB-01-CO-B-021)
+- [FB-01-CO-B-022 字符串是不可变的意味着什么？`new String` 和字符串字面量有什么区别？](../by-domain/01-javascript.md#FB-01-CO-B-022)
+- [FB-01-CO-B-023 `Number()`、`String()`、`Boolean()` 的显式转换规则是什么？](../by-domain/01-javascript.md#FB-01-CO-B-023)
+- [FB-01-CO-B-024 什么是作用域和作用域链？JavaScript 有哪几种作用域？](../by-domain/01-javascript.md#FB-01-CO-B-024)
+- [FB-01-CO-B-025 函数声明和函数表达式有什么区别？](../by-domain/01-javascript.md#FB-01-CO-B-025)
+- [FB-01-CO-B-026 什么是 IIFE？它和闭包有什么关系？ES6 之后还需要它吗？](../by-domain/01-javascript.md#FB-01-CO-B-026)
+- [FB-01-CO-B-027 为什么把对象方法赋值给变量再调用，`this` 会丢失？](../by-domain/01-javascript.md#FB-01-CO-B-027)
+- [FB-01-CO-B-028 `call`、`apply`、`bind` 的区别和使用场景是什么？](../by-domain/01-javascript.md#FB-01-CO-B-028)
+- [FB-01-CO-B-029 宏任务和微任务分别有哪些常见成员？`queueMicrotask` 是做什么的？](../by-domain/01-javascript.md#FB-01-CO-B-029)
+- [FB-01-CO-B-030 为什么说 Promise 的状态是不可逆的？executor 中多次调用 resolve 会怎样？](../by-domain/01-javascript.md#FB-01-CO-B-030)
+- [FB-01-CO-B-031 async 函数的返回值是什么？`return` 一个普通值会发生什么？](../by-domain/01-javascript.md#FB-01-CO-B-031)
+- [FB-01-CO-B-032 `Promise.prototype.finally` 有什么作用？它的回调返回值会影响链式结果吗？](../by-domain/01-javascript.md#FB-01-CO-B-032)
+- [FB-01-CO-B-033 Generator 函数的基本用法是什么？`next()` 的返回值结构是什么？](../by-domain/01-javascript.md#FB-01-CO-B-033)
+- [FB-01-CO-B-034 `await` 后面可以跟非 Promise 值吗？会发生什么？](../by-domain/01-javascript.md#FB-01-CO-B-034)
+- [FB-01-CO-B-035 可选链 `?.` 和空值合并 `??` 是什么？和 `||` 有什么区别？](../by-domain/01-javascript.md#FB-01-CO-B-035)
+- [FB-01-CO-B-036 逻辑赋值运算符 `&&=`、`||=`、`??=` 是什么？有哪些实际用途？](../by-domain/01-javascript.md#FB-01-CO-B-036)
+- [FB-01-CO-B-037 `Array.prototype.at()` 和 `String.prototype.at()` 解决了什么问题？](../by-domain/01-javascript.md#FB-01-CO-B-037)
+- [FB-01-CO-B-038 BigInt 是什么？它和 Number 混用时有哪些坑？](../by-domain/01-javascript.md#FB-01-CO-B-038)
+- [FB-01-CO-B-039 `Intl.NumberFormat` 有哪些常用格式化能力？](../by-domain/01-javascript.md#FB-01-CO-B-039)
+- [FB-01-CO-B-040 `Intl.DateTimeFormat` 如何本地化格式化日期？`dateStyle`/`timeStyle` 怎么用？](../by-domain/01-javascript.md#FB-01-CO-B-040)
+- [FB-01-CO-B-041 正则的命名捕获组是什么？在 `match`/`replace` 中怎么用？](../by-domain/01-javascript.md#FB-01-CO-B-041)
+- [FB-01-CO-B-042 `String.prototype.matchAll` 和 `match` 有什么区别？](../by-domain/01-javascript.md#FB-01-CO-B-042)
+- [FB-01-CO-B-043 什么是纯函数？引用透明性是什么意思？](../by-domain/01-javascript.md#FB-01-CO-B-043)
+- [FB-01-CO-B-044 `throw` 可以抛出任意值吗？为什么应该抛 `Error` 对象而不是字符串？](../by-domain/01-javascript.md#FB-01-CO-B-044)
+- [FB-01-CO-B-045 JavaScript 中的栈内存和堆内存分别存什么？](../by-domain/01-javascript.md#FB-01-CO-B-045)
+- [FB-01-CO-B-046 `performance.now()` 和 `Date.now()` 有什么区别？测性能应该用哪个？](../by-domain/01-javascript.md#FB-01-CO-B-046)
+- [FB-01-CO-B-047 为什么 JavaScript 的位运算会先把操作数转换成 32 位有符号整数？](../by-domain/01-javascript.md#FB-01-CO-B-047)
+- [FB-01-CO-B-048 Web Worker 是什么？它和主线程之间有哪些通信方式？](../by-domain/01-javascript.md#FB-01-CO-B-048)
 - [FB-01-CP-B-004 简述事件循环，宏任务和微任务有什么区别？](../by-domain/01-javascript.md#FB-01-CP-B-004)
+- [FB-01-CP-B-005 宏任务里再注册宏任务和微任务，输出顺序是什么？](../by-domain/01-javascript.md#FB-01-CP-B-005)
+- [FB-01-CP-B-006 四种 this 绑定方式混用，逐行判断输出](../by-domain/01-javascript.md#FB-01-CP-B-006)
+- [FB-01-CP-B-007 默认参数里也有暂时性死区——找出这段代码里的两处错误并解释](../by-domain/01-javascript.md#FB-01-CP-B-007)
+- [FB-01-PE-B-001 为什么"测一次耗时"的结果不靠谱？正确的微基准测量姿势是什么？](../by-domain/01-javascript.md#FB-01-PE-B-001)
+- [FB-01-SC-B-001 商品列表点击任意按钮都提示最后一个商品，如何定位和修复？](../by-domain/01-javascript.md#FB-01-SC-B-001)
+- [FB-01-SC-B-002 类实例方法作为回调传入后 `this` 报 undefined，如何系统性修复？](../by-domain/01-javascript.md#FB-01-SC-B-002)
+- [FB-01-SC-B-003 配置对象被下游函数悄悄修改引发串数据，如何防御？](../by-domain/01-javascript.md#FB-01-SC-B-003)
+- [FB-01-SC-B-004 引入第三方脚本后 `for...in` 遍历数组莫名多出一项，如何排查和根治？](../by-domain/01-javascript.md#FB-01-SC-B-004)
+- [FB-01-SC-B-005 页面初始化需要调用三个接口：先登录拿 token，再用 token 查用户信息，最后按用户 ID 拉订单列表。你会怎么组织这段异步代码？](../by-domain/01-javascript.md#FB-01-SC-B-005)
+- [FB-01-SC-B-006 上传文件后后端异步转码，前端需要轮询任务状态直到完成。请设计这个轮询逻辑。](../by-domain/01-javascript.md#FB-01-SC-B-006)
+- [FB-01-SC-B-007 如何给任意一个接口请求加上 5 秒超时控制？](../by-domain/01-javascript.md#FB-01-SC-B-007)
+- [FB-01-SC-B-008 多语言电商页面：如何用 Intl API 统一处理价格、日期、数字的本地化展示？](../by-domain/01-javascript.md#FB-01-SC-B-008)
+- [FB-01-SC-B-009 如何用正则对日志中的手机号/身份证做脱敏？给出方案与注意事项。](../by-domain/01-javascript.md#FB-01-SC-B-009)
 
 ## TypeScript（26 道）
 
@@ -136,8 +211,15 @@
 - [FB-05-SE-B-003 为什么说“永远不信任用户输入”？前端应如何处理不可信数据？](../by-domain/05-security.md#FB-05-SE-B-003)
 - [FB-05-SE-B-004 什么是点击劫持（Clickjacking）？如何防御？](../by-domain/05-security.md#FB-05-SE-B-004)
 
-## HTML / CSS（21 道）
+## HTML / CSS（51 道）
 
+- [FB-06-CA-B-001 分析下面代码的可访问性问题。](../by-domain/06-html-css.md#FB-06-CA-B-001)
+- [FB-06-CA-B-002 分析下面表单代码的校验行为。](../by-domain/06-html-css.md#FB-06-CA-B-002)
+- [FB-06-CA-B-003 分析下面 head 中资源的加载与执行顺序。](../by-domain/06-html-css.md#FB-06-CA-B-003)
+- [FB-06-CA-B-004 计算下面 flex 布局中各项目的最终宽度。](../by-domain/06-html-css.md#FB-06-CA-B-004)
+- [FB-06-CA-B-005 计算下面选择器的优先级，并判断最终颜色。](../by-domain/06-html-css.md#FB-06-CA-B-005)
+- [FB-06-CA-B-006 分析下面手风琴展开动画为什么不生效，并给出修复方案。](../by-domain/06-html-css.md#FB-06-CA-B-006)
+- [FB-06-CA-B-007 分析下面容器查询为什么始终不生效。](../by-domain/06-html-css.md#FB-06-CA-B-007)
 - [FB-06-CD-B-001 如何实现一个三栏布局，中间自适应？](../by-domain/06-html-css.md#FB-06-CD-B-001)
 - [FB-06-CO-B-001 什么是语义化 HTML？为什么要使用语义化标签？](../by-domain/06-html-css.md#FB-06-CO-B-001)
 - [FB-06-CO-B-002 标准盒模型和 IE 盒模型有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-002)
@@ -158,7 +240,30 @@
 - [FB-06-CO-B-017 DOCTYPE 的作用是什么？省略它会发生什么？](../by-domain/06-html-css.md#FB-06-CO-B-017)
 - [FB-06-CO-B-018 HTML5 新增了哪些结构化标签？](../by-domain/06-html-css.md#FB-06-CO-B-018)
 - [FB-06-CO-B-019 meta viewport 有哪些常见属性及作用？](../by-domain/06-html-css.md#FB-06-CO-B-019)
+- [FB-06-CO-B-020 `<section>`、`<article>`、`<div>` 有什么区别？各自的使用场景是什么？](../by-domain/06-html-css.md#FB-06-CO-B-020)
+- [FB-06-CO-B-021 为什么应该用 `<button>` 而不是 `<div>` 模拟按钮？](../by-domain/06-html-css.md#FB-06-CO-B-021)
+- [FB-06-CO-B-022 `<label>` 与表单控件有哪几种关联方式？为什么必须关联？](../by-domain/06-html-css.md#FB-06-CO-B-022)
+- [FB-06-CO-B-023 HTML5 原生表单校验有哪些属性？浏览器何时触发校验？](../by-domain/06-html-css.md#FB-06-CO-B-023)
+- [FB-06-CO-B-024 `<video>` 和 `<audio>` 有哪些常用属性？autoplay 有什么限制？](../by-domain/06-html-css.md#FB-06-CO-B-024)
+- [FB-06-CO-B-025 `<img>` 的 alt 属性有什么作用？怎么写才规范？](../by-domain/06-html-css.md#FB-06-CO-B-025)
+- [FB-06-CO-B-026 `<title>` 和 `<meta name="description">` 对 SEO 有什么作用？](../by-domain/06-html-css.md#FB-06-CO-B-026)
+- [FB-06-CO-B-027 Open Graph 协议是什么？常用 og 标签有哪些？](../by-domain/06-html-css.md#FB-06-CO-B-027)
+- [FB-06-CO-B-028 aria-label、aria-labelledby、aria-describedby 有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-028)
+- [FB-06-CO-B-029 `<script>` 的 defer 和 async 有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-029)
+- [FB-06-CO-B-030 Flex 布局中 flex: 1、flex: auto、flex: 0 0 auto 有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-030)
+- [FB-06-CO-B-031 Grid 布局中 auto-fill 和 auto-fit 有什么区别？](../by-domain/06-html-css.md#FB-06-CO-B-031)
+- [FB-06-CO-B-032 什么是 IFC（行内格式化上下文）？为什么 vertical-align 经常"不生效"？](../by-domain/06-html-css.md#FB-06-CO-B-032)
+- [FB-06-CO-B-033 伪类和伪元素有什么区别？请各举三个例子。](../by-domain/06-html-css.md#FB-06-CO-B-033)
+- [FB-06-CO-B-034 animation 的常用子属性有哪些？animation-fill-mode 各取值分别解决什么问题？](../by-domain/06-html-css.md#FB-06-CO-B-034)
+- [FB-06-CO-B-035 clamp()、min()、max() 有什么作用？如何用 clamp() 实现流体排版？](../by-domain/06-html-css.md#FB-06-CO-B-035)
+- [FB-06-CO-B-036 移动端 100vh 有什么问题？dvh/svh/lvh 分别是什么？](../by-domain/06-html-css.md#FB-06-CO-B-036)
+- [FB-06-CO-B-037 :has() 伪类的基本用法和语法限制有哪些？](../by-domain/06-html-css.md#FB-06-CO-B-037)
+- [FB-06-CO-B-038 什么是视图过渡（View Transitions）？document.startViewTransition 的基本用法是什么？](../by-domain/06-html-css.md#FB-06-CO-B-038)
 - [FB-06-CP-B-001 CSS 中 `em`、`rem`、`px`、`vw` 有什么区别？如何选择？](../by-domain/06-html-css.md#FB-06-CP-B-001)
+- [FB-06-SC-B-001 设计一个可访问的登录表单，说明 HTML 结构与校验反馈方案。](../by-domain/06-html-css.md#FB-06-SC-B-001)
+- [FB-06-SC-B-002 活动落地页要被搜索引擎收录并能生成社交分享卡片，head 里应该配置什么？](../by-domain/06-html-css.md#FB-06-SC-B-002)
+- [FB-06-SC-B-003 设计一个响应式卡片列表：一行 1~4 列自适应，无需媒体查询。](../by-domain/06-html-css.md#FB-06-SC-B-003)
+- [FB-06-SC-B-004 实现一个列表项交错入场（stagger）动画。](../by-domain/06-html-css.md#FB-06-SC-B-004)
 
 ## 可访问性（17 道）
 
@@ -180,7 +285,7 @@
 - [FB-07-CO-B-015 什么是焦点顺序（focus order）？](../by-domain/07-a11y.md#FB-07-CO-B-015)
 - [FB-07-CO-B-016 可访问性对 SEO 和用户体验有什么双重价值？](../by-domain/07-a11y.md#FB-07-CO-B-016)
 
-## 数据结构与算法（21 道）
+## 数据结构与算法（58 道）
 
 - [FB-08-CD-B-001 用 JavaScript 实现数组求和、最大值、最小值函数。](../by-domain/08-algorithms.md#FB-08-CD-B-001)
 - [FB-08-CD-B-002 反转一个字符串或数组。](../by-domain/08-algorithms.md#FB-08-CD-B-002)
@@ -193,6 +298,34 @@
 - [FB-08-CD-B-009 手写快速排序并分析复杂度](../by-domain/08-algorithms.md#FB-08-CD-B-009)
 - [FB-08-CD-B-010 手写归并排序](../by-domain/08-algorithms.md#FB-08-CD-B-010)
 - [FB-08-CD-B-011 手写二分查找及其变体](../by-domain/08-algorithms.md#FB-08-CD-B-011)
+- [FB-08-CD-B-012 数组去重有哪些实现方式？](../by-domain/08-algorithms.md#FB-08-CD-B-012)
+- [FB-08-CD-B-013 实现数组扁平化 flatten。](../by-domain/08-algorithms.md#FB-08-CD-B-013)
+- [FB-08-CD-B-014 移动零（将数组中的 0 移到末尾）。](../by-domain/08-algorithms.md#FB-08-CD-B-014)
+- [FB-08-CD-B-015 原地移除数组中的指定元素。](../by-domain/08-algorithms.md#FB-08-CD-B-015)
+- [FB-08-CD-B-016 反转字符串中的单词顺序。](../by-domain/08-algorithms.md#FB-08-CD-B-016)
+- [FB-08-CD-B-017 判断两个字符串是否为字母异位词。](../by-domain/08-algorithms.md#FB-08-CD-B-017)
+- [FB-08-CD-B-018 判断数组中是否存在重复元素。](../by-domain/08-algorithms.md#FB-08-CD-B-018)
+- [FB-08-CD-B-019 找出数组中只出现一次的数字。](../by-domain/08-algorithms.md#FB-08-CD-B-019)
+- [FB-08-CD-B-020 求两个数组的交集。](../by-domain/08-algorithms.md#FB-08-CD-B-020)
+- [FB-08-CD-B-021 字符串中的第一个唯一字符。](../by-domain/08-algorithms.md#FB-08-CD-B-021)
+- [FB-08-CD-B-022 求字符串数组的最长公共前缀。](../by-domain/08-algorithms.md#FB-08-CD-B-022)
+- [FB-08-CD-B-023 实现 strStr（子串查找）。](../by-domain/08-algorithms.md#FB-08-CD-B-023)
+- [FB-08-CD-B-024 合并两个有序链表。](../by-domain/08-algorithms.md#FB-08-CD-B-024)
+- [FB-08-CD-B-025 删除链表中等于给定值的所有节点。](../by-domain/08-algorithms.md#FB-08-CD-B-025)
+- [FB-08-CD-B-026 用队列实现栈。](../by-domain/08-algorithms.md#FB-08-CD-B-026)
+- [FB-08-CD-B-027 设计一个支持 O(1) 获取最小值的栈（最小栈）。](../by-domain/08-algorithms.md#FB-08-CD-B-027)
+- [FB-08-CD-B-028 二叉树的最小深度。](../by-domain/08-algorithms.md#FB-08-CD-B-028)
+- [FB-08-CD-B-029 判断一棵二叉树是否轴对称（对称二叉树）。](../by-domain/08-algorithms.md#FB-08-CD-B-029)
+- [FB-08-CD-B-030 将有序数组转换为高度平衡的二叉搜索树。](../by-domain/08-algorithms.md#FB-08-CD-B-030)
+- [FB-08-CD-B-031 在二叉搜索树中查找指定值。](../by-domain/08-algorithms.md#FB-08-CD-B-031)
+- [FB-08-CD-B-032 链表的中间节点。](../by-domain/08-algorithms.md#FB-08-CD-B-032)
+- [FB-08-CD-B-033 实现计数排序，并说明它的适用条件和复杂度。](../by-domain/08-algorithms.md#FB-08-CD-B-033)
+- [FB-08-CD-B-034 用二分查找求 x 的整数平方根。](../by-domain/08-algorithms.md#FB-08-CD-B-034)
+- [FB-08-CD-B-035 最大子数组和（Kadane 算法）。](../by-domain/08-algorithms.md#FB-08-CD-B-035)
+- [FB-08-CD-B-036 打家劫舍——相邻房屋不能同时偷。](../by-domain/08-algorithms.md#FB-08-CD-B-036)
+- [FB-08-CD-B-037 不同路径——机器人从左上到右下的路径数。](../by-domain/08-algorithms.md#FB-08-CD-B-037)
+- [FB-08-CD-B-038 字母大小写全排列。](../by-domain/08-algorithms.md#FB-08-CD-B-038)
+- [FB-08-CD-B-039 判断图中两个节点之间是否存在路径。](../by-domain/08-algorithms.md#FB-08-CD-B-039)
 - [FB-08-CO-B-001 什么是时间复杂度和空间复杂度？请列出常见的 Big O 表示法。](../by-domain/08-algorithms.md#FB-08-CO-B-001)
 - [FB-08-CO-B-002 数组和链表有什么区别？各自适合什么场景？](../by-domain/08-algorithms.md#FB-08-CO-B-002)
 - [FB-08-CO-B-003 栈和队列有什么区别？JavaScript 中如何实现？](../by-domain/08-algorithms.md#FB-08-CO-B-003)
@@ -203,9 +336,20 @@
 - [FB-08-CO-B-008 什么是递归？如何防止栈溢出？](../by-domain/08-algorithms.md#FB-08-CO-B-008)
 - [FB-08-CO-B-009 分治法的基本思想与经典案例](../by-domain/08-algorithms.md#FB-08-CO-B-009)
 - [FB-08-CO-B-010 如何理解前缀和与差分数组？](../by-domain/08-algorithms.md#FB-08-CO-B-010)
+- [FB-08-CO-B-011 什么是双指针技巧？常见类型和适用场景有哪些？](../by-domain/08-algorithms.md#FB-08-CO-B-011)
+- [FB-08-CO-B-012 什么是滑动窗口？它适合解决哪类问题？](../by-domain/08-algorithms.md#FB-08-CO-B-012)
+- [FB-08-CO-B-013 在哈希场景下，JavaScript 的 Object、Map、Set 该如何选择？](../by-domain/08-algorithms.md#FB-08-CO-B-013)
+- [FB-08-CO-B-014 用 JavaScript 数组模拟栈和队列，性能上有什么差异？](../by-domain/08-algorithms.md#FB-08-CO-B-014)
+- [FB-08-CO-B-015 满二叉树、完全二叉树、平衡二叉树有什么区别？](../by-domain/08-algorithms.md#FB-08-CO-B-015)
+- [FB-08-CO-B-016 什么是堆？大顶堆和小顶堆有什么区别？](../by-domain/08-algorithms.md#FB-08-CO-B-016)
+- [FB-08-CO-B-017 什么是均摊时间复杂度？以动态数组的 push 为例说明。](../by-domain/08-algorithms.md#FB-08-CO-B-017)
+- [FB-08-CO-B-018 BFS 和 DFS 有什么区别？分别适合解决什么问题？](../by-domain/08-algorithms.md#FB-08-CO-B-018)
+- [FB-08-CO-B-019 什么是拓扑排序？它解决什么问题？前端有哪些应用场景？](../by-domain/08-algorithms.md#FB-08-CO-B-019)
 
-## 设计模式（14 道）
+## 设计模式（24 道）
 
+- [FB-09-CA-B-001 分析下面 Proxy 代码的输出结果。](../by-domain/09-design-patterns.md#FB-09-CA-B-001)
+- [FB-09-CA-B-002 指出下面代码的内存泄漏问题并修复。](../by-domain/09-design-patterns.md#FB-09-CA-B-002)
 - [FB-09-CO-B-001 什么是单例模式？请举一个前端应用场景。](../by-domain/09-design-patterns.md#FB-09-CO-B-001)
 - [FB-09-CO-B-002 工厂模式的作用是什么？与直接使用 new 创建对象有何区别？](../by-domain/09-design-patterns.md#FB-09-CO-B-002)
 - [FB-09-CO-B-003 观察者模式与发布订阅模式有什么区别？](../by-domain/09-design-patterns.md#FB-09-CO-B-003)
@@ -219,7 +363,15 @@
 - [FB-09-CO-B-011 单例模式在前端有哪些应用场景？](../by-domain/09-design-patterns.md#FB-09-CO-B-011)
 - [FB-09-CO-B-012 工厂模式解决了什么问题？](../by-domain/09-design-patterns.md#FB-09-CO-B-012)
 - [FB-09-CO-B-013 工厂方法模式与简单工厂有什么区别？](../by-domain/09-design-patterns.md#FB-09-CO-B-013)
+- [FB-09-CO-B-014 什么是原型模式？JavaScript 中如何实现"以对象为原型创建新对象"？](../by-domain/09-design-patterns.md#FB-09-CO-B-014)
+- [FB-09-CO-B-015 什么是外观模式？请举一个前端应用场景。](../by-domain/09-design-patterns.md#FB-09-CO-B-015)
+- [FB-09-CO-B-016 什么是中介者模式？它如何解决多对象之间的网状依赖？](../by-domain/09-design-patterns.md#FB-09-CO-B-016)
+- [FB-09-CO-B-017 MVVM 中 ViewModel 的职责是什么？双向绑定有什么利与弊？](../by-domain/09-design-patterns.md#FB-09-CO-B-017)
+- [FB-09-CO-B-018 React 高阶组件（HOC）体现了哪种设计模式？使用时有哪些坑？](../by-domain/09-design-patterns.md#FB-09-CO-B-018)
+- [FB-09-CO-B-019 什么是上帝对象/上帝组件反模式？如何拆分？](../by-domain/09-design-patterns.md#FB-09-CO-B-019)
 - [FB-09-CP-B-001 观察者模式和发布订阅模式有什么区别？](../by-domain/09-design-patterns.md#FB-09-CP-B-001)
+- [FB-09-SC-B-001 用建造者模式设计一个链式调用的 HTTP 请求构造器。](../by-domain/09-design-patterns.md#FB-09-SC-B-001)
+- [FB-09-SC-B-002 项目里全局事件总线（EventBus）被滥用，如何治理？](../by-domain/09-design-patterns.md#FB-09-SC-B-002)
 
 ## 构建工具（29 道）
 
@@ -377,7 +529,7 @@
 - [FB-14-CO-B-022 什么是 CSS 的 layer (@layer) ？](../by-domain/14-design-system.md#FB-14-CO-B-022)
 - [FB-14-CO-B-023 组件库中如何处理 focus 状态？](../by-domain/14-design-system.md#FB-14-CO-B-023)
 
-## React（23 道）
+## React（43 道）
 
 - [FB-15-CA-B-005 下面代码点击按钮后 count 的值是多少？为什么？（React setState 批量更新）](../by-domain/15-react.md#FB-15-CA-B-005)
 - [FB-15-CA-B-036 下面 useEffect 的代码输出什么？为什么？](../by-domain/15-react.md#FB-15-CA-B-036)
@@ -402,8 +554,28 @@
 - [FB-15-CO-B-043 React 中如何实现组件懒加载？](../by-domain/15-react.md#FB-15-CO-B-043)
 - [FB-15-CO-B-044 什么是 React 的 key prop 的最佳实践？](../by-domain/15-react.md#FB-15-CO-B-044)
 - [FB-15-CO-B-045 React 中 context 的 Provider 嵌套过多怎么办？](../by-domain/15-react.md#FB-15-CO-B-045)
+- [FB-15-FS-B-001 JSX 最终会被编译成什么？React.createElement 返回的是什么？](../by-domain/15-react.md#FB-15-FS-B-001)
+- [FB-15-FS-B-002 为什么老项目每个 JSX 文件都要 import React，React 17 之后却可以不写？](../by-domain/15-react.md#FB-15-FS-B-002)
+- [FB-15-FS-B-003 React 元素（Element）和组件（Component）有什么区别？为什么说元素是不可变的？](../by-domain/15-react.md#FB-15-FS-B-003)
+- [FB-15-FS-B-004 从一次状态变更到页面更新，React 大致经历了哪几个阶段？](../by-domain/15-react.md#FB-15-FS-B-004)
+- [FB-15-FS-B-005 函数组件重新渲染时到底发生了什么？为什么说"每次渲染都有自己的 props 和 state"？](../by-domain/15-react.md#FB-15-FS-B-005)
+- [FB-15-FS-B-006 为什么说 props 是只读的？子组件强行修改 props 会发生什么？](../by-domain/15-react.md#FB-15-FS-B-006)
+- [FB-15-FS-B-007 为什么 React 的 state 必须不可变更新？直接修改 state 对象的属性为什么不触发重新渲染？](../by-domain/15-react.md#FB-15-FS-B-007)
+- [FB-15-FS-B-008 调用 setState / setXxx 之后，React 是如何决定要不要重新渲染的？](../by-domain/15-react.md#FB-15-FS-B-008)
+- [FB-15-FS-B-009 `setCount(c => c + 1)` 这种函数式更新解决了什么问题？](../by-domain/15-react.md#FB-15-FS-B-009)
+- [FB-15-FS-B-010 类组件挂载阶段的生命周期执行顺序是什么？为什么网络请求推荐放在 componentDidMount？](../by-domain/15-react.md#FB-15-FS-B-010)
+- [FB-15-FS-B-011 为什么 React 要求 render（组件函数）必须是纯函数？在 render 里发请求会发生什么？](../by-domain/15-react.md#FB-15-FS-B-011)
+- [FB-15-FS-B-012 componentWillMount、componentWillReceiveProps 为什么被标记为 UNSAFE？](../by-domain/15-react.md#FB-15-FS-B-012)
+- [FB-15-FS-B-013 React 是如何判断 useEffect 的依赖"变了没有"的？为什么依赖里放对象总是导致 effect 重复执行？](../by-domain/15-react.md#FB-15-FS-B-013)
+- [FB-15-FS-B-014 useState 的初始值为什么只在首次渲染生效？"惰性初始化"是什么？](../by-domain/15-react.md#FB-15-FS-B-014)
+- [FB-15-FS-B-015 为什么修改一个组件的 key 可以重置它的内部状态？](../by-domain/15-react.md#FB-15-FS-B-015)
+- [FB-15-FS-B-016 为什么同一位置的元素 type 变了，React 会直接销毁整个子树而不是逐项对比？](../by-domain/15-react.md#FB-15-FS-B-016)
+- [FB-15-FS-B-017 Context 的工作流程是什么？Provider 的 value 变化时，哪些组件会重新渲染？](../by-domain/15-react.md#FB-15-FS-B-017)
+- [FB-15-FS-B-018 createContext 的默认值什么时候才会生效？](../by-domain/15-react.md#FB-15-FS-B-018)
+- [FB-15-FS-B-019 虚拟 DOM 到底是什么？它一定比直接操作真实 DOM 快吗？](../by-domain/15-react.md#FB-15-FS-B-019)
+- [FB-15-FS-B-020 React 18 为什么用 createRoot 替代了 ReactDOM.render？](../by-domain/15-react.md#FB-15-FS-B-020)
 
-## Vue（23 道）
+## Vue（43 道）
 
 - [FB-16-CA-B-001 分析以下代码的输出](../by-domain/16-vue.md#FB-16-CA-B-001)
 - [FB-16-CD-B-001 手写一个支持删除的 TodoItem 组件](../by-domain/16-vue.md#FB-16-CD-B-001)
@@ -425,6 +597,26 @@
 - [FB-16-CO-B-016 Vue 中的 mixin 有什么优缺点？](../by-domain/16-vue.md#FB-16-CO-B-016)
 - [FB-16-CP-B-001 Vue 开发与原生 HTML/JS 开发相比有哪些优缺点？](../by-domain/16-vue.md#FB-16-CP-B-001)
 - [FB-16-EN-B-001 Vue CLI 和 Vite 创建项目有什么区别？](../by-domain/16-vue.md#FB-16-EN-B-001)
+- [FB-16-FS-B-001 ref 的原理是什么？为什么 JS 里要写 .value，模板里却不用？](../by-domain/16-vue.md#FB-16-FS-B-001)
+- [FB-16-FS-B-002 reactive 为什么只能接收对象？解构 reactive 对象为什么会丢失响应性？](../by-domain/16-vue.md#FB-16-FS-B-002)
+- [FB-16-FS-B-003 数据变化后，Vue 是怎么知道该更新哪个组件的？请描述完整链路](../by-domain/16-vue.md#FB-16-FS-B-003)
+- [FB-16-FS-B-004 Vue 模板从字符串到渲染函数，编译器经历了哪几个阶段？](../by-domain/16-vue.md#FB-16-FS-B-004)
+- [FB-16-FS-B-005 运行时编译和预编译（SFC）有什么区别？为什么生产环境通常不包含编译器？](../by-domain/16-vue.md#FB-16-FS-B-005)
+- [FB-16-FS-B-006 模板中的 {{ }} 插值最终编译成了什么？文本是如何更新的？](../by-domain/16-vue.md#FB-16-FS-B-006)
+- [FB-16-FS-B-007 @click 这样的指令在编译后去了哪里？事件最终如何绑定到 DOM？](../by-domain/16-vue.md#FB-16-FS-B-007)
+- [FB-16-FS-B-008 v-bind 动态属性是如何工作的？class 和 style 绑定为什么可以传对象和数组？](../by-domain/16-vue.md#FB-16-FS-B-008)
+- [FB-16-FS-B-009 v-if / v-else 在编译后变成了什么？条件切换时 DOM 经历了什么？](../by-domain/16-vue.md#FB-16-FS-B-009)
+- [FB-16-FS-B-010 v-if 和 v-for 写在同一个元素上会发生什么？优先级如何？](../by-domain/16-vue.md#FB-16-FS-B-010)
+- [FB-16-FS-B-011 props 单向数据流在框架层面是如何保证的？子组件直接改 props 会发生什么？](../by-domain/16-vue.md#FB-16-FS-B-011)
+- [FB-16-FS-B-012 emit 自定义事件的底层实现是什么？和原生 DOM 事件有什么区别？](../by-domain/16-vue.md#FB-16-FS-B-012)
+- [FB-16-FS-B-013 生命周期钩子在框架内部是如何被注册和调用的？setup 为什么比 beforeCreate 还早？](../by-domain/16-vue.md#FB-16-FS-B-013)
+- [FB-16-FS-B-014 父子组件挂载、更新、卸载时，生命周期钩子的执行顺序是什么？为什么是这个顺序？](../by-domain/16-vue.md#FB-16-FS-B-014)
+- [FB-16-FS-B-015 computed 的缓存是怎么实现的？为什么依赖不变时不会重新计算？](../by-domain/16-vue.md#FB-16-FS-B-015)
+- [FB-16-FS-B-016 watch 的实现依赖什么？回调为什么能拿到新值和旧值？](../by-domain/16-vue.md#FB-16-FS-B-016)
+- [FB-16-FS-B-017 插槽在编译后是什么？为什么说插槽内容是在父组件作用域编译的？](../by-domain/16-vue.md#FB-16-FS-B-017)
+- [FB-16-FS-B-018 作用域插槽的数据是怎么从子组件"传回"父组件的？](../by-domain/16-vue.md#FB-16-FS-B-018)
+- [FB-16-FS-B-019 为什么连续修改多次响应式数据，组件只更新一次？DOM 为什么不是同步更新的？](../by-domain/16-vue.md#FB-16-FS-B-019)
+- [FB-16-FS-B-020 Vue 3 为什么支持组件多根节点？Fragment 在虚拟 DOM 层是如何实现的？](../by-domain/16-vue.md#FB-16-FS-B-020)
 - [FB-16-PE-B-001 如何避免 Vue 组件不必要的重渲染？](../by-domain/16-vue.md#FB-16-PE-B-001)
 - [FB-16-SC-B-001 如何封装一个可复用的 Vue Button 组件？](../by-domain/16-vue.md#FB-16-SC-B-001)
 - [FB-16-SE-B-001 Vue 中常见的 XSS 风险有哪些？如何防范？](../by-domain/16-vue.md#FB-16-SE-B-001)
@@ -578,7 +770,7 @@
 - [FB-21-SD-B-001 如何设计团队级 Prettier 与编辑器配置一致性方案](../by-domain/21-dx.md#FB-21-SD-B-001)
 - [FB-21-SE-B-001 Jest 测试运行中的安全风险与敏感信息防护要点](../by-domain/21-dx.md#FB-21-SE-B-001)
 
-## 部署与 SRE（23 道）
+## 部署与 SRE（25 道）
 
 - [FB-22-CA-B-001 下面一段 Nginx 缓存配置存在什么风险？请分析原因。](../by-domain/22-deployment-sre.md#FB-22-CA-B-001)
 - [FB-22-CO-B-001 什么是 CI/CD？前端 CI/CD 流水线通常包含哪些阶段？](../by-domain/22-deployment-sre.md#FB-22-CO-B-001)
@@ -602,9 +794,11 @@
 - [FB-22-PE-B-001 前端静态资源访问量翻倍时，如何排查并优化 CDN/边缘缓存扩容中的性能瓶颈？](../by-domain/22-deployment-sre.md#FB-22-PE-B-001)
 - [FB-22-SC-B-001 电商大促期间前端静态资源带宽突增，如何设计 CDN 带宽应急方案？](../by-domain/22-deployment-sre.md#FB-22-SC-B-001)
 - [FB-22-SD-B-001 如何设计前端应用的 CI/CD 镜像构建系统，兼顾构建速度与产物一致性？](../by-domain/22-deployment-sre.md#FB-22-SD-B-001)
+- [FB-22-SD-B-002 设计纯静态 SPA 的灰度发布与秒级回滚方案](../by-domain/22-deployment-sre.md#FB-22-SD-B-002)
+- [FB-22-SD-B-003 设计前端多环境（dev/test/staging/prod）配置与部署方案](../by-domain/22-deployment-sre.md#FB-22-SD-B-003)
 - [FB-22-SE-B-001 前端资源长期缓存可能带来哪些安全风险？如何防御缓存污染与 RPO 攻击？](../by-domain/22-deployment-sre.md#FB-22-SE-B-001)
 
-## 包管理与供应链安全（24 道）
+## 包管理与供应链安全（26 道）
 
 - [FB-23-CA-B-001 分析以下 workspace 引用代码的输出与原因](../by-domain/23-package-supply-chain.md#FB-23-CA-B-001)
 - [FB-23-CO-B-001 npm、yarn 与 pnpm 的核心区别是什么？](../by-domain/23-package-supply-chain.md#FB-23-CO-B-001)
@@ -629,6 +823,8 @@
 - [FB-23-PE-B-001 pnpm install 因版本冲突导致解析变慢，如何排查与优化？](../by-domain/23-package-supply-chain.md#FB-23-PE-B-001)
 - [FB-23-SC-B-001 如何为 pnpm 项目启用 npm provenance 并保证 lockfile 与构建来源可审计？](../by-domain/23-package-supply-chain.md#FB-23-SC-B-001)
 - [FB-23-SD-B-001 如何设计企业内部 npm 代理 Registry，实现跨项目依赖去重与统一缓存？](../by-domain/23-package-supply-chain.md#FB-23-SD-B-001)
+- [FB-23-SD-B-002 设计团队内部 npm 包的发布流程与版本策略](../by-domain/23-package-supply-chain.md#FB-23-SD-B-002)
+- [FB-23-SD-B-003 设计公司内部工具函数库的打包与发布方案](../by-domain/23-package-supply-chain.md#FB-23-SD-B-003)
 - [FB-23-SE-B-001 npm install 生命周期脚本（postinstall）有哪些供应链风险？企业应如何防御？](../by-domain/23-package-supply-chain.md#FB-23-SE-B-001)
 
 ## 前端运维与监控（8 道）
@@ -642,7 +838,7 @@
 - [FB-24-PE-B-006 页面性能监控通常需要采集哪些指标？](../by-domain/24-frontend-operations.md#FB-24-PE-B-006)
 - [FB-24-SS-B-008 什么是 on-call 机制？前端团队为什么也需要？](../by-domain/24-frontend-operations.md#FB-24-SS-B-008)
 
-## 系统架构设计（17 道）
+## 系统架构设计（21 道）
 
 - [FB-25-CO-B-001 MVC、MVVM、MVP、MVI 四种架构模式有什么区别？分别对应哪些前端框架？](../by-domain/25-system-architecture.md#FB-25-CO-B-001)
 - [FB-25-CO-B-002 什么是 BFF（Backend for Frontend）？它解决了什么问题？](../by-domain/25-system-architecture.md#FB-25-CO-B-002)
@@ -661,8 +857,12 @@
 - [FB-25-CO-B-017 什么是 BFF（Backend for Frontend）](../by-domain/25-system-architecture.md#FB-25-CO-B-017)
 - [FB-25-EN-B-003 Monorepo 是什么？与 Multirepo 相比有什么优劣？](../by-domain/25-system-architecture.md#FB-25-EN-B-003)
 - [FB-25-EN-B-015 如何分析前端构建产物并制定优化策略？](../by-domain/25-system-architecture.md#FB-25-EN-B-015)
+- [FB-25-SD-B-001 设计一个组件库文档站](../by-domain/25-system-architecture.md#FB-25-SD-B-001)
+- [FB-25-SD-B-002 设计一个 JSON 配置驱动的表单渲染引擎](../by-domain/25-system-architecture.md#FB-25-SD-B-002)
+- [FB-25-SD-B-003 设计一个前端接口数据缓存方案](../by-domain/25-system-architecture.md#FB-25-SD-B-003)
+- [FB-25-SD-B-004 设计一个多主题换肤方案](../by-domain/25-system-architecture.md#FB-25-SD-B-004)
 
-## 微前端（11 道）
+## 微前端（14 道）
 
 - [FB-26-CO-B-001 什么是微前端？它主要解决哪些问题？](../by-domain/26-micro-frontend.md#FB-26-CO-B-001)
 - [FB-26-CO-B-002 微前端和传统的巨石应用相比有哪些优劣？](../by-domain/26-micro-frontend.md#FB-26-CO-B-002)
@@ -675,8 +875,11 @@
 - [FB-26-CO-B-009 什么是微前端，它解决了什么问题](../by-domain/26-micro-frontend.md#FB-26-CO-B-009)
 - [FB-26-CO-B-010 single-spa 与 Qiankun 的关系](../by-domain/26-micro-frontend.md#FB-26-CO-B-010)
 - [FB-26-CO-B-011 微前端的四种基本集成方式](../by-domain/26-micro-frontend.md#FB-26-CO-B-011)
+- [FB-26-SD-B-001 设计一个微前端样式隔离的落地方案](../by-domain/26-micro-frontend.md#FB-26-SD-B-001)
+- [FB-26-SD-B-002 设计一个新子应用接入微前端平台的规范与流程](../by-domain/26-micro-frontend.md#FB-26-SD-B-002)
+- [FB-26-SD-B-003 设计微前端的公共依赖共享方案](../by-domain/26-micro-frontend.md#FB-26-SD-B-003)
 
-## 性能工程（11 道）
+## 性能工程（14 道）
 
 - [FB-27-CO-B-001 什么是 RAIL 模型？它如何指导前端性能优化？](../by-domain/27-performance.md#FB-27-CO-B-001)
 - [FB-27-CO-B-002 什么是 Core Web Vitals？LCP、INP、CLS 分别衡量什么？](../by-domain/27-performance.md#FB-27-CO-B-002)
@@ -689,6 +892,9 @@
 - [FB-27-CO-B-009 浏览器渲染管线的关键阶段](../by-domain/27-performance.md#FB-27-CO-B-009)
 - [FB-27-CO-B-010 什么是重排与重绘](../by-domain/27-performance.md#FB-27-CO-B-010)
 - [FB-27-CO-B-011 懒加载与预加载的区别](../by-domain/27-performance.md#FB-27-CO-B-011)
+- [FB-27-SD-B-001 设计一个图片密集型 feed 流的图片加载方案](../by-domain/27-performance.md#FB-27-SD-B-001)
+- [FB-27-SD-B-002 设计一个内容站点的静态资源缓存与更新方案](../by-domain/27-performance.md#FB-27-SD-B-002)
+- [FB-27-SD-B-003 设计一个中后台系统的代码分割与按需加载方案](../by-domain/27-performance.md#FB-27-SD-B-003)
 
 ## 质量保障（10 道）
 
@@ -703,7 +909,7 @@
 - [FB-28-CO-B-009 前端质量保障的核心维度](../by-domain/28-quality.md#FB-28-CO-B-009)
 - [FB-28-CO-B-010 前端代码评审中应关注的安全点](../by-domain/28-quality.md#FB-28-CO-B-010)
 
-## 数据与状态管理（16 道）
+## 数据与状态管理（19 道）
 
 - [FB-29-CO-B-001 什么是客户端状态和服务端状态？它们有什么区别？](../by-domain/29-data-state.md#FB-29-CO-B-001)
 - [FB-29-CO-B-002 全局状态和局部状态有什么区别？如何选择作用域？](../by-domain/29-data-state.md#FB-29-CO-B-002)
@@ -720,9 +926,12 @@
 - [FB-29-CO-B-013 什么是单向数据流](../by-domain/29-data-state.md#FB-29-CO-B-013)
 - [FB-29-CO-B-014 什么是状态提升（Lifting State Up）](../by-domain/29-data-state.md#FB-29-CO-B-014)
 - [FB-29-CP-B-001 React Query 的 staleTime 和 cacheTime 有什么区别？](../by-domain/29-data-state.md#FB-29-CP-B-001)
+- [FB-29-SD-B-001 设计中小型 React 应用的全局状态方案](../by-domain/29-data-state.md#FB-29-SD-B-001)
+- [FB-29-SD-B-002 设计 SPA 的登录态与用户信息状态管理方案](../by-domain/29-data-state.md#FB-29-SD-B-002)
+- [FB-29-SD-B-003 设计一个多步骤表单向导的状态管理方案](../by-domain/29-data-state.md#FB-29-SD-B-003)
 - [FB-29-SS-B-001 前端应用中有哪些类型的状态？分别应该怎么管理？](../by-domain/29-data-state.md#FB-29-SS-B-001)
 
-## 可观测性（15 道）
+## 可观测性（18 道）
 
 - [FB-30-CD-B-007 手写一个前端异常捕获与上报函数](../by-domain/30-observability.md#FB-30-CD-B-007)
 - [FB-30-CO-B-001 可观测性的三大支柱是什么？它们之间有什么关系？](../by-domain/30-observability.md#FB-30-CO-B-001)
@@ -739,6 +948,9 @@
 - [FB-30-CP-B-001 什么是可观测性？它和监控有什么区别？](../by-domain/30-observability.md#FB-30-CP-B-001)
 - [FB-30-PE-B-005 什么是 RUM？它通常采集哪些性能指标？](../by-domain/30-observability.md#FB-30-PE-B-005)
 - [FB-30-PE-B-006 Core Web Vitals 包含哪些指标？如何优化？](../by-domain/30-observability.md#FB-30-PE-B-006)
+- [FB-30-SD-B-001 设计一个前端埋点 SDK（PV、点击、曝光、停留时长）](../by-domain/30-observability.md#FB-30-SD-B-001)
+- [FB-30-SD-B-002 设计前端 PV/UV 统计方案](../by-domain/30-observability.md#FB-30-SD-B-002)
+- [FB-30-SD-B-003 设计前端接口耗时与慢请求监控方案](../by-domain/30-observability.md#FB-30-SD-B-003)
 
 ## 安全架构（16 道）
 

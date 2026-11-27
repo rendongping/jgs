@@ -1,9 +1,57 @@
 # 按题型：框架原理题
 
 > **筛选逻辑**：仅收录题型代码为 **FS（框架原理题）** 的题目。
-> 共收录 **103** 道题（基础 0 / 进阶 13 / 深入 87 / 架构 3），按难度分节、节内按面试知识域分组。
+> 共收录 **143** 道题（基础 40 / 进阶 13 / 深入 87 / 架构 3），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
+
+## 基础题（40 道）{#basic}
+
+### React（20 道）
+
+- [FB-15-FS-B-001 JSX 最终会被编译成什么？React.createElement 返回的是什么？](../by-domain/15-react.md#FB-15-FS-B-001)
+- [FB-15-FS-B-002 为什么老项目每个 JSX 文件都要 import React，React 17 之后却可以不写？](../by-domain/15-react.md#FB-15-FS-B-002)
+- [FB-15-FS-B-003 React 元素（Element）和组件（Component）有什么区别？为什么说元素是不可变的？](../by-domain/15-react.md#FB-15-FS-B-003)
+- [FB-15-FS-B-004 从一次状态变更到页面更新，React 大致经历了哪几个阶段？](../by-domain/15-react.md#FB-15-FS-B-004)
+- [FB-15-FS-B-005 函数组件重新渲染时到底发生了什么？为什么说"每次渲染都有自己的 props 和 state"？](../by-domain/15-react.md#FB-15-FS-B-005)
+- [FB-15-FS-B-006 为什么说 props 是只读的？子组件强行修改 props 会发生什么？](../by-domain/15-react.md#FB-15-FS-B-006)
+- [FB-15-FS-B-007 为什么 React 的 state 必须不可变更新？直接修改 state 对象的属性为什么不触发重新渲染？](../by-domain/15-react.md#FB-15-FS-B-007)
+- [FB-15-FS-B-008 调用 setState / setXxx 之后，React 是如何决定要不要重新渲染的？](../by-domain/15-react.md#FB-15-FS-B-008)
+- [FB-15-FS-B-009 `setCount(c => c + 1)` 这种函数式更新解决了什么问题？](../by-domain/15-react.md#FB-15-FS-B-009)
+- [FB-15-FS-B-010 类组件挂载阶段的生命周期执行顺序是什么？为什么网络请求推荐放在 componentDidMount？](../by-domain/15-react.md#FB-15-FS-B-010)
+- [FB-15-FS-B-011 为什么 React 要求 render（组件函数）必须是纯函数？在 render 里发请求会发生什么？](../by-domain/15-react.md#FB-15-FS-B-011)
+- [FB-15-FS-B-012 componentWillMount、componentWillReceiveProps 为什么被标记为 UNSAFE？](../by-domain/15-react.md#FB-15-FS-B-012)
+- [FB-15-FS-B-013 React 是如何判断 useEffect 的依赖"变了没有"的？为什么依赖里放对象总是导致 effect 重复执行？](../by-domain/15-react.md#FB-15-FS-B-013)
+- [FB-15-FS-B-014 useState 的初始值为什么只在首次渲染生效？"惰性初始化"是什么？](../by-domain/15-react.md#FB-15-FS-B-014)
+- [FB-15-FS-B-015 为什么修改一个组件的 key 可以重置它的内部状态？](../by-domain/15-react.md#FB-15-FS-B-015)
+- [FB-15-FS-B-016 为什么同一位置的元素 type 变了，React 会直接销毁整个子树而不是逐项对比？](../by-domain/15-react.md#FB-15-FS-B-016)
+- [FB-15-FS-B-017 Context 的工作流程是什么？Provider 的 value 变化时，哪些组件会重新渲染？](../by-domain/15-react.md#FB-15-FS-B-017)
+- [FB-15-FS-B-018 createContext 的默认值什么时候才会生效？](../by-domain/15-react.md#FB-15-FS-B-018)
+- [FB-15-FS-B-019 虚拟 DOM 到底是什么？它一定比直接操作真实 DOM 快吗？](../by-domain/15-react.md#FB-15-FS-B-019)
+- [FB-15-FS-B-020 React 18 为什么用 createRoot 替代了 ReactDOM.render？](../by-domain/15-react.md#FB-15-FS-B-020)
+
+### Vue（20 道）
+
+- [FB-16-FS-B-001 ref 的原理是什么？为什么 JS 里要写 .value，模板里却不用？](../by-domain/16-vue.md#FB-16-FS-B-001)
+- [FB-16-FS-B-002 reactive 为什么只能接收对象？解构 reactive 对象为什么会丢失响应性？](../by-domain/16-vue.md#FB-16-FS-B-002)
+- [FB-16-FS-B-003 数据变化后，Vue 是怎么知道该更新哪个组件的？请描述完整链路](../by-domain/16-vue.md#FB-16-FS-B-003)
+- [FB-16-FS-B-004 Vue 模板从字符串到渲染函数，编译器经历了哪几个阶段？](../by-domain/16-vue.md#FB-16-FS-B-004)
+- [FB-16-FS-B-005 运行时编译和预编译（SFC）有什么区别？为什么生产环境通常不包含编译器？](../by-domain/16-vue.md#FB-16-FS-B-005)
+- [FB-16-FS-B-006 模板中的 {{ }} 插值最终编译成了什么？文本是如何更新的？](../by-domain/16-vue.md#FB-16-FS-B-006)
+- [FB-16-FS-B-007 @click 这样的指令在编译后去了哪里？事件最终如何绑定到 DOM？](../by-domain/16-vue.md#FB-16-FS-B-007)
+- [FB-16-FS-B-008 v-bind 动态属性是如何工作的？class 和 style 绑定为什么可以传对象和数组？](../by-domain/16-vue.md#FB-16-FS-B-008)
+- [FB-16-FS-B-009 v-if / v-else 在编译后变成了什么？条件切换时 DOM 经历了什么？](../by-domain/16-vue.md#FB-16-FS-B-009)
+- [FB-16-FS-B-010 v-if 和 v-for 写在同一个元素上会发生什么？优先级如何？](../by-domain/16-vue.md#FB-16-FS-B-010)
+- [FB-16-FS-B-011 props 单向数据流在框架层面是如何保证的？子组件直接改 props 会发生什么？](../by-domain/16-vue.md#FB-16-FS-B-011)
+- [FB-16-FS-B-012 emit 自定义事件的底层实现是什么？和原生 DOM 事件有什么区别？](../by-domain/16-vue.md#FB-16-FS-B-012)
+- [FB-16-FS-B-013 生命周期钩子在框架内部是如何被注册和调用的？setup 为什么比 beforeCreate 还早？](../by-domain/16-vue.md#FB-16-FS-B-013)
+- [FB-16-FS-B-014 父子组件挂载、更新、卸载时，生命周期钩子的执行顺序是什么？为什么是这个顺序？](../by-domain/16-vue.md#FB-16-FS-B-014)
+- [FB-16-FS-B-015 computed 的缓存是怎么实现的？为什么依赖不变时不会重新计算？](../by-domain/16-vue.md#FB-16-FS-B-015)
+- [FB-16-FS-B-016 watch 的实现依赖什么？回调为什么能拿到新值和旧值？](../by-domain/16-vue.md#FB-16-FS-B-016)
+- [FB-16-FS-B-017 插槽在编译后是什么？为什么说插槽内容是在父组件作用域编译的？](../by-domain/16-vue.md#FB-16-FS-B-017)
+- [FB-16-FS-B-018 作用域插槽的数据是怎么从子组件"传回"父组件的？](../by-domain/16-vue.md#FB-16-FS-B-018)
+- [FB-16-FS-B-019 为什么连续修改多次响应式数据，组件只更新一次？DOM 为什么不是同步更新的？](../by-domain/16-vue.md#FB-16-FS-B-019)
+- [FB-16-FS-B-020 Vue 3 为什么支持组件多根节点？Fragment 在虚拟 DOM 层是如何实现的？](../by-domain/16-vue.md#FB-16-FS-B-020)
 
 ## 进阶题（13 道）{#advanced}
 

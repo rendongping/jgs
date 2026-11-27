@@ -1,6 +1,6 @@
 # 性能工程 面试题
 
-> 本题库共收录 **86** 道面试题（基础 11 / 进阶 33 / 深入 26 / 架构 16）。
+> 本题库共收录 **92** 道面试题（基础 14 / 进阶 36 / 深入 26 / 架构 16）。
 > 本文件收录前端性能工程相关面试题，目标题量 30 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题、系统设计题、性能优化题、综合开放题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -15,7 +15,7 @@
 
 ---
 
-## 基础题（8 道）{#basic}
+## 基础题（11 道）{#basic}
 
 <a id="FB-27-CO-B-001"></a>
 ### FB-27-CO-B-001：什么是 RAIL 模型？它如何指导前端性能优化？
@@ -637,7 +637,197 @@ HTTP 缓存分为强缓存和协商缓存两类：
 
 ---
 
-## 进阶题（8 道）{#advanced}
+<a id="FB-27-SD-B-001"></a>
+### FB-27-SD-B-001：设计一个图片密集型 feed 流的图片加载方案
+
+**题型**：系统设计题
+**难度**：🟢 基础
+**岗位层级**：初级 / 高级
+**面试知识域**：27 性能优化
+**标签**：性能优化、图片懒加载、IntersectionObserver、响应式图片、CDN
+**出现频率**：高频
+**预计回答时长**：10-15 分钟
+
+**题目描述**：
+一个内容社区 App 的信息流页面，一屏有十几张图，用户平均下滑 50 屏。现在页面加载慢、流量消耗大。请设计一套完整的图片加载方案，覆盖懒加载、占位、尺寸与格式优化。
+
+**参考答案**：
+
+1. **需求澄清**
+   - 图片尺寸是否已知（服务端能否下发宽高）？决定占位方案。
+   - 目标用户的网络与机型分布？决定降级策略。
+   - 首屏需要几张图立即可见？首屏图与懒加载图策略不同。
+
+2. **方案设计**
+   - **懒加载**：首屏外的图用 IntersectionObserver（或原生 `loading="lazy"`）进入视口前 1-2 屏（rootMargin 预取边距）再加载；不用 scroll 事件轮询。
+   - **占位防 CLS**：服务端下发图片宽高，前端用 `aspect-ratio` 或 padding-top 占位盒，图片未加载时布局已稳定；失败时占位盒降级为灰色底 + 重试按钮。
+   - **尺寸适配**：CDN 图片服务按容器逻辑尺寸 × devicePixelRatio 动态出图（如 `?w=360`），手机端绝不加载原图。
+   - **格式优化**：`<picture>` 或 CDN 自动协商（Accept 头）出 WebP/AVIF，JPEG 兜底。
+   - **加载优先级**：首屏前几张图用 `fetchpriority="high"` 或 preload；非首屏图低优先级。
+   - **渐进式体验**：先加载模糊小图（LQIP，~1KB）占位，高清图就绪后替换。
+
+3. **取舍**
+   - 原生 `loading="lazy"` 零成本但预取边距不可控、低端机滚动快时仍有白屏窗口；IntersectionObserver 可控但要维护观察器生命周期。
+   - LQIP 体验好但多一次小图请求；纯色/骨架占位零成本但视觉跳跃大。feed 流图片是主角，选 LQIP。
+
+4. **衡量指标**
+   - 首屏 LCP、单会话图片流量消耗、滚动中图片白屏率、CLS。
+
+**评分维度**：
+- 懒加载机制（30%）：IO 用法、预取边距、首屏与非首屏差异化
+- 占位与稳定性（25%）：宽高下发、防 CLS、失败兜底
+- 尺寸与格式优化（25%）：CDN 动态尺寸、WebP/AVIF 协商
+- 指标意识（20%）：LCP、流量、白屏率可度量
+
+**常见错误**：
+- 监听 scroll 事件里对每张图 `getBoundingClientRect` 且不节流，滚动时主线程被布局计算打满，越优化越卡。
+- 图片不写宽高也不占位，图片加载完成后把下方内容顶下去，CLS 爆表，用户点错位置。
+- 所有图统一 `loading="lazy"`，首屏主图也被延迟，LCP 反而变差。
+- 手机 2 倍屏直接加载服务端 2000px 原图，单图几 MB，流量消耗巨大。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：IntersectionObserver 观察几百个图元素时，元素滚出视口后你会做什么？（取消观察、释放资源）
+- 如果候选人答错了，可引导：图片还没加载时，浏览器怎么知道给它留多大的位置？
+
+**相关题目**：
+- [FB-27-CO-B-005 什么是懒加载（Lazy Loading）？图片懒加载有哪些实现方式？](#FB-27-CO-B-005)
+- [FB-27-PE-A-002 如何优化 CLS（Cumulative Layout Shift）？](#FB-27-PE-A-002)
+
+**参考资源**：
+- [Intersection Observer API — MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Intersection_Observer_API)
+- [web.dev — 图片优化](https://web.dev/fast/#optimize-your-images)
+
+**口头回答版**：
+> 分四块：懒加载用 IntersectionObserver 加一两屏的 rootMargin 预取，首屏图不用 lazy 反而要 fetchpriority high；占位靠服务端下发宽高加 aspect-ratio 占位盒防 CLS；尺寸用 CDN 按容器宽乘 DPR 动态出图，格式走 picture 或 Accept 协商 WebP/AVIF；体验上加 LQIP 模糊占位。取舍点是原生 lazy 和 IO 的可控性。指标看 LCP、单会话流量和滚动白屏率。
+---
+
+<a id="FB-27-SD-B-002"></a>
+### FB-27-SD-B-002：设计一个内容站点的静态资源缓存与更新方案
+
+**题型**：系统设计题
+**难度**：🟢 基础
+**岗位层级**：初级 / 高级
+**面试知识域**：27 性能优化、04 计算机网络
+**标签**：性能优化、HTTP 缓存、强缓存、协商缓存、缓存更新、CDN
+**出现频率**：高频
+**预计回答时长**：10-15 分钟
+
+**题目描述**：
+一个内容型网站（新闻/文档类），静态资源（JS/CSS/图片）部署在 CDN。目前每次发版后总有用户看到旧页面或样式错乱。请设计一套缓存策略，既要让静态资源最大化命中缓存，又要保证发版后用户能及时拿到新版本。
+
+**参考答案**：
+
+1. **需求澄清**
+   - 发版频率与容忍度：能否接受发版后几分钟内部分用户旧版？
+   - 资源是否带内容 hash？构建工具默认支持（webpack/Vite 都带）。
+   - 是否有灰度需求？灰度期新旧版本资源要共存。
+
+2. **方案设计（核心原则：HTML 协商缓存 + 静态资源强缓存）**
+   - **HTML**：`Cache-Control: no-cache`（每次都协商，配合 ETag）或 `max-age=0`。HTML 是入口，它拿到新版，引用的 hash 资源自然就是新版——这是"先更新入口，再更新资源"的关键。
+   - **带 hash 的静态资源**（app.a3f2.js）：`Cache-Control: max-age=31536000, immutable`，内容变 hash 变，天然永久缓存。
+   - **不带 hash 的资源**（如 favicon、第三方上传图）：短 max-age + ETag 协商缓存。
+   - **CDN 配置**：静态资源长缓存 + 发版时只刷新 HTML 的 CDN 缓存；图片等大资源用 CDN 回源缓存。
+   - **发版流程**：先传静态资源（新旧并存，互不覆盖），再切 HTML。顺序反了会出现"新 HTML 引用了还没上传的 hash 资源"的 404 窗口。
+
+3. **取舍**
+   - HTML 用 `no-cache` 每次都有协商请求（304 快但有 RTT）；强缓存 HTML 几秒（`max-age=60`）可减少请求但发版生效有延迟。高频发版选 no-cache。
+   - Service Worker 可做更强的离线/预缓存，但引入更新复杂度（SW 自身的更新陷阱），内容站非必须不上。
+
+4. **衡量指标**
+   - 静态资源缓存命中率、发版后版本一致性错误数（旧 HTML + 新资源的 404）、重复访问的 TTFB。
+
+**评分维度**：
+- 缓存策略正确性（40%）：HTML 协商 + hash 资源强缓存的核心组合
+- 发版流程（25%）：先资源后 HTML、新旧共存
+- 边界场景（20%）：无 hash 资源、CDN 刷新、灰度
+- 指标意识（15%）：命中率、版本一致性
+
+**常见错误**：
+- HTML 也配了长 max-age 强缓存，发版后用户迟迟拿到旧 HTML，引用旧 hash 资源，白屏且难以自愈。
+- 发版时先切 HTML 再传静态资源，新 HTML 引用的新 hash 文件 CDN 上还没有，用户打开 404。
+- 静态资源文件名不带 hash，发版靠改 CDN 缓存头，旧缓存不受控，样式错乱随机出现。
+- 对所有资源一刀切 `no-cache`，每次访问全量回源，缓存形同虚设，TTFB 居高不下。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：灰度发布时 10% 用户走新版本，CDN 层面怎么保证灰度用户的 HTML 和静态资源版本配对？
+- 如果候选人答错了，可引导：为什么静态资源可以缓存一年，而 HTML 不行？
+
+**相关题目**：
+- [FB-27-CO-B-007 HTTP 缓存策略有哪些？强缓存和协商缓存的区别是什么？](#FB-27-CO-B-007)
+- [FB-27-EN-P-006 Service Worker 有哪些缓存策略？如何选择？](#FB-27-EN-P-006)
+
+**参考资源**：
+- [MDN — HTTP 缓存](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Caching)
+- [web.dev — HTTP 缓存最佳实践](https://web.dev/http-cache/)
+
+**口头回答版**：
+> 核心组合是 HTML 协商缓存加 hash 资源强缓存：HTML 配 no-cache 每次协商保证拿到新入口；JS/CSS 带内容 hash 配一年强缓存加 immutable。发版顺序必须先传静态资源再切 HTML，否则新 HTML 引用未上传的资源会 404。不带 hash 的资源用短缓存加 ETag。CDN 上发版只刷 HTML。Service Worker 对内容站非必须，引入要当心 SW 自身的更新陷阱。指标看缓存命中率和发版版本一致性错误数。
+---
+
+<a id="FB-27-SD-B-003"></a>
+### FB-27-SD-B-003：设计一个中后台系统的代码分割与按需加载方案
+
+**题型**：系统设计题
+**难度**：🟢 基础
+**岗位层级**：初级 / 高级
+**面试知识域**：27 性能优化、10 构建工具
+**标签**：性能优化、代码分割、懒加载、路由分包、构建优化
+**出现频率**：高频
+**预计回答时长**：10-15 分钟
+
+**题目描述**：
+一个 200+ 页面的中后台 React 系统，首屏 bundle 已经到 4MB。请设计代码分割与按需加载方案，说明分包策略、懒加载边界、公共依赖处理。
+
+**参考答案**：
+
+1. **需求澄清**
+   - 用户角色分布：普通用户常用哪些菜单？决定首屏必须包含什么。
+   - 构建工具与版本：webpack4 的 SplitChunks 与 webpack5/Vite 的配置能力不同。
+   - 大依赖清单：echarts、moment、xlsx 这类"巨头"分别被哪些页面用？
+
+2. **方案设计**
+   - **路由级分包（第一刀，收益最大）**：每个一级菜单/路由一个 chunk，`React.lazy` + `Suspense` 动态引入，配 loading 骨架与加载失败重试（动态 import 失败自动刷新页面重取）。
+   - **公共依赖拆包**：框架运行时（react/react-dom/router）+ UI 库单独打 vendor chunk，长期缓存；echarts、xlsx 等"页面级大依赖"不全局引入，在用到的页面内动态 import。
+   - **组件级懒加载（第二刀）**：页面内的低频重组件（弹窗里的图表、高级筛选面板）延迟到交互时加载。
+   - **预取策略**：登录后按角色权限预取该角色最可能访问的 2-3 个路由 chunk（`webpackPrefetch` 或手动 link prefetch），空闲时加载。
+   - **分析与验证**：`webpack-bundle-analyzer` 出图，给每个 chunk 设体积预算，CI 超预算报警。
+
+3. **取舍**
+   - 分包越细缓存命中越高但请求数变多、小 chunk 开销（HTTP/2 下缓解）；按"路由 + 大依赖"粒度分是甜点。
+   - 路由懒加载会导致首次切页有 loading 延迟，用预取和骨架屏缓解——预取要按角色收敛，全员预取全部等于没分。
+
+4. **衡量指标**
+   - 首屏 JS 体积（目标降到 1MB 内）、首屏 LCP、路由切换加载耗时 P95、chunk 缓存命中率。
+
+**评分维度**：
+- 分包策略（35%）：路由分包 + vendor 拆分 + 大依赖按需的三层结构
+- 懒加载工程质量（25%）：loading、失败重试、预取收敛
+- 数据驱动（25%）：bundle 分析、体积预算、按角色预取
+- 取舍能力（15%）：分包粒度与请求数的权衡
+
+**常见错误**：
+- 只在路由层做了 lazy，但所有页面都 import 了 echarts/xlsx，它们被打进入口或公共 chunk，首屏体积几乎没降。
+- 动态 import 失败（发版后旧页面引用的 chunk 已不存在）没有兜底，用户点击菜单白屏。
+- 给所有路由都加 `webpackPrefetch`，浏览器空闲时把全站代码都拉下来，分包失去意义还浪费带宽。
+- 分包后不做 bundle 分析验证，自以为分了包，实际 vendor chunk 里混进了业务代码，缓存频繁失效。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：发版导致旧页面持有的 chunk hash 失效，除了刷新页面还有更优雅的方案吗？
+- 如果候选人答错了，可引导：用户登录后到他点击第一个菜单之间，浏览器在干什么？这段时间能利用吗？
+
+**相关题目**：
+- [FB-27-CO-B-006 什么是代码分割（Code Splitting）？前端有哪些实现方式？](#FB-27-CO-B-006)
+- [FB-27-PE-A-010 如何减少首屏 JavaScript 体积](#FB-27-PE-A-010)
+
+**参考资源**：
+- [webpack Code Splitting](https://webpack.js.org/guides/code-splitting/)
+- [React.lazy 文档](https://react.dev/reference/react/lazy)
+
+**口头回答版**：
+> 三层结构：第一刀路由级分包，React.lazy 加 Suspense，每个一级菜单一个 chunk；第二刀公共依赖拆分，框架和 UI 库打 vendor 长缓存，echarts、xlsx 这类页面级大依赖在用到的页面里动态 import；第三刀页面内低频重组件交互时再加载。配套按角色预取常用路由，动态 import 失败要兜底刷新，构建出 bundle 分析图并设体积预算进 CI。指标看首屏 JS 体积和路由切换 P95。
+---
+
+## 进阶题（11 道）{#advanced}
 
 <a id="FB-27-PE-A-001"></a>
 ### FB-27-PE-A-001：如何优化 LCP（Largest Contentful Paint）？
@@ -1438,6 +1628,197 @@ export async function getStaticProps() {
 **口头回答版**：
 > SSR 是每次请求都在服务端渲染，数据实时但服务器压力大；SSG 是构建时就生成静态 HTML，放到 CDN，首屏最快但数据更新要重新构建；ISR 是第一次访问时生成静态页并缓存，之后按设定的周期后台更新，结合了 SSG 的速度和一定的实时性。博客、文档适合 SSG；电商商品详情、新闻列表适合 ISR；强个性化、实时数据用 SSR。
 
+---
+
+<a id="FB-27-SD-A-001"></a>
+### FB-27-SD-A-001：设计一个 10 万行日志查看器的前端方案
+
+**题型**：系统设计题
+**难度**：🟡 进阶
+**岗位层级**：高级
+**面试知识域**：27 性能优化
+**标签**：性能优化、虚拟列表、分片加载、Web Worker、日志系统
+**出现频率**：中频
+**预计回答时长**：15-20 分钟
+
+**题目描述**：
+运维平台需要一个 Web 日志查看器，要求：单文件 10 万行日志流畅滚动、支持关键字搜索与高亮、支持"跟随最新日志"（tail -f）、支持按时间段加载历史。请设计前端方案。
+
+**参考答案**：
+
+1. **需求澄清**
+   - 日志行高是否固定（等宽字体纯文本基本固定）？有无长行折行需求？决定虚拟列表实现方式。
+   - 10 万行是一次性下发还是分页拉取？单条日志平均长度决定内存上限。
+   - 搜索是前端全量搜还是服务端搜？10 万行前端搜可行但要在 Worker 里。
+
+2. **方案设计**
+   - **渲染：虚拟列表**。等宽字体行高固定，用定高虚拟列表（自研或 react-window），只渲染可视区上下各 20 行缓冲；行内高亮用分段 `<span>`，避免 innerHTML。
+   - **数据：分片 + 滑动窗口**。按时间段分片拉取（每片 5000 行），内存只保留当前视窗前后各 2 片，远处的分片释放（LRU），滚动接近边界时按需加载/预取——10 万行不全驻内存。
+   - **搜索：Web Worker**。全量日志的纯文本放在 Worker 里建索引（行号数组），搜索在 Worker 执行返回匹配行号列表，主线程只负责跳转和高亮；搜索过程主线程不卡。
+   - **跟随模式（tail）**：滚动条在底部时新日志增量追加并自动滚到底；用户向上滚动立即退出跟随模式（显示"回到底部"悬浮按钮），新日志计数提示。
+   - **大文件传输**：行数据压缩（gzip/br），增量用 WebSocket/SSE 推送，历史用普通分页接口。
+
+3. **取舍**
+   - 定高虚拟列表实现简单可靠，但开启"自动折行"后行高不定，需切换为预估高度 + 动态测量修正（react-virtual 模式），滚动位置会有跳动——默认不折行，提供横向滚动。
+   - 数据全驻内存查找最快但 10 万行 × 平均 200B ≈ 20MB+ 渲染数据结构开销，低端机吃紧；滑动窗口省内存但快速跳转（如直接跳第 8 万行）要先拉分片，需 loading 态。
+
+4. **衡量指标**
+   - 滚动帧率（目标稳定 55fps+）、内存占用、搜索响应时间、跟随模式推送延迟。
+
+**评分维度**：
+- 渲染方案（25%）：虚拟列表定高/不定高的取舍与缓冲策略
+- 数据管理（30%）：分片、滑动窗口、LRU 释放、增量推送
+- 搜索设计（25%）：Worker 索引、匹配行号跳转、高亮实现
+- 交互完整性（20%）：跟随模式的进入/退出、大跳转 loading
+
+**常见错误**：
+- 10 万行一次性塞给前端并全部渲染或全部保留 DOM，内存爆炸、滚动卡死；以为虚拟列表就够了，忘了数据层也要滑动窗口。
+- 搜索在主线程对 10 万行做正则遍历，输入一个字符卡 2 秒，没有放 Web Worker。
+- 跟随模式下用户向上翻日志时被新日志强行拉回底部，没有"滚动即退出跟随"的状态机。
+- 行内关键字高亮用字符串拼接 innerHTML，日志内容含 HTML 字符时布局错乱甚至 XSS。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：用户要求支持正则搜索，Worker 里回溯灾难（ReDoS）怎么防？
+- 如果候选人答错了，可引导：用户直接拖动滚动条到 80% 位置，对应的分片还没加载，UI 应该呈现什么？
+
+**相关题目**：
+- [FB-27-CD-A-005 实现一个固定高度的虚拟列表（Virtual List）](#FB-27-CD-A-005)
+- [FB-27-PE-P-021 Web Worker 在性能优化中的应用](#FB-27-PE-P-021)
+
+**参考资源**：
+- [react-window](https://github.com/bvaughn/react-window)
+- [Web Workers API — MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API)
+
+**口头回答版**：
+> 渲染用定高虚拟列表，可视区上下各 20 行缓冲，默认不折行避免不定高跳动。数据层分片拉取加滑动窗口，内存只留视窗前后各两片，远处 LRU 释放，10 万行不全驻内存。搜索放 Web Worker 建行号索引，主线程只跳转和高亮，高亮用 span 分段不用 innerHTML。跟随模式是个状态机：滚条在底自动追新，用户上滚立即退出并显示回到底部按钮。指标看滚动帧率、内存和搜索响应。
+---
+
+<a id="FB-27-SD-A-002"></a>
+### FB-27-SD-A-002：设计弱网环境下移动端 H5 的性能保障方案
+
+**题型**：系统设计题
+**难度**：🟡 进阶
+**岗位层级**：高级
+**面试知识域**：27 性能优化、17 跨端技术
+**标签**：性能优化、弱网、移动端、离线缓存、降级策略
+**出现频率**：中频
+**预计回答时长**：15-20 分钟
+
+**题目描述**：
+一款面向下沉市场的电商 H5，大量用户处于弱网环境（2G/3G、高丢包）。请设计一套性能保障方案，覆盖网络检测、资源策略、请求策略和体验降级。
+
+**参考答案**：
+
+1. **需求澄清**
+   - 核心业务链路：浏览商品 → 下单支付，哪些环节弱网下必须可用？
+   - 有无离线诉求（如已购清单离线可看）？
+   - 数据：当前弱网用户的占比与转化漏斗损失点在哪？先量化再优化。
+
+2. **方案设计**
+   - **网络检测**：`navigator.connection.effectiveType` 作粗判 + 实测 RTT/下行速度（小资源测速）作校准，分"良好/一般/弱"三档，检测到弱网进入降级模式；`navigator.onLine` 与 `online/offline` 事件做断网感知。
+   - **资源策略**：
+     - 图片：弱网档切低清档位（CDN 动态质量/尺寸），非首屏图懒加载基础上再加"仅 Wi-Fi 预加载"；
+     - JS/CSS：关键链路页面做 SSR 或预渲染直出，减少白屏等待；非核心模块（推荐、评价）延迟或按需；
+     - 静态资源走长缓存 + Service Worker 缓存壳，二次访问近离线可用。
+   - **请求策略**：接口收敛合并（BFF 聚合减少往返）；超时设短（3-5s）+ 有限重试（指数退避、最多 2 次）；请求优先级——下单支付请求优先于埋点、推荐；失败请求本地队列，网络恢复后重放（仅幂等操作）。
+   - **体验降级**：弱网档关闭动画/轮播自动播放/视频自动播放；骨架屏保证感知性能；表单提交防重复（弱网下用户连点）；关键操作给明确的成功/失败反馈，失败给重试入口。
+
+3. **取舍**
+   - SSR 直出对弱网收益大但服务端成本上升，只对核心落地页做，内页仍 CSR。
+   - 短超时 + 重试提升感知速度，但弱网下重试会加剧拥塞——限制重试次数并退避。
+   - SW 缓存壳二次访问快，但有版本更新复杂度，配合版本号 + 更新提示。
+
+4. **衡量指标**
+   - 弱网档用户的 LCP、下单成功率、接口超时率、页面可交互时间（分网络档统计）。
+
+**评分维度**：
+- 网络检测（20%）：effectiveType + 实测校准的分档设计
+- 资源与请求策略（35%）：图片降档、接口聚合、超时重试、优先级
+- 体验降级（25%）：动画/自动播放降级、防重复提交、反馈闭环
+- 数据驱动（20%）：分档指标统计、漏斗定位
+
+**常见错误**：
+- 只用 `navigator.connection.effectiveType` 判断弱网，不知道它是网络类型粗估（用户满格 Wi-Fi 但实际拥塞时仍是 4g），不做实测校准。
+- 弱网下重试无上限且无退避，用户一个操作打出十几条请求，本来拥塞的网络更堵。
+- 降级只做"关动画"表面功夫，核心链路的图片原图、聚合接口一个没动，弱网 LCP 没变化。
+- 弱网下用户重复点击下单按钮不做防重，网络恢复后重放队列，产生重复订单。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：弱网检测的"实测"具体怎么设计，测速资源本身会不会浪费弱网带宽？
+- 如果候选人答错了，可引导：用户在弱网提交了订单但响应超时，页面该显示成功还是失败？
+
+**相关题目**：
+- [FB-27-EN-P-006 Service Worker 有哪些缓存策略？如何选择？](#FB-27-EN-P-006)
+- [FB-27-SC-A-009 如何优化首屏白屏时间](#FB-27-SC-A-009)
+
+**参考资源**：
+- [Network Information API — MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Network_Information_API)
+- [web.dev — 弱网优化](https://web.dev/performance-optimizing-content-efficiency-save-data/)
+
+**口头回答版**：
+> 先做检测分档：effectiveType 粗判加小资源实测 RTT 校准，分良好/一般/弱三档。弱网档下：图片切低清档、非 Wi-Fi 不预加载；核心落地页 SSR 直出；接口走 BFF 聚合减少往返，超时设短加指数退避重试，下单类请求优先；体验上关动画和自动播放，骨架屏保底，表单防重复提交，失败给明确重试。SW 缓存壳让二次访问近离线可用。所有指标按网络档分开统计，重点看弱网档下单成功率。
+---
+
+<a id="FB-27-SD-A-003"></a>
+### FB-27-SD-A-003：设计一个前端导出 50 万行 Excel 不卡页面的方案
+
+**题型**：系统设计题
+**难度**：🟡 进阶
+**岗位层级**：高级
+**面试知识域**：27 性能优化、03 浏览器原理
+**标签**：性能优化、Web Worker、流式处理、大数据量、文件导出
+**出现频率**：低频
+**预计回答时长**：15-20 分钟
+
+**题目描述**：
+数据平台要求支持前端导出最多 50 万行数据的 Excel 文件。目前直接前端组装 xlsx 的实现在 5 万行时页面就卡死。请设计方案，让导出过程页面保持可交互，并控制内存。
+
+**参考答案**：
+
+1. **需求澄清（第一个要问的：这个任务真该在前端做吗）**
+   - 50 万行 Excel 的实际使用场景？xlsx 单 sheet 上限约 104 万行，接近格式极限，且用户用 Excel 打开 50 万行同样卡——**优先方案是评估改为后端异步导出 + 下载中心**。这是架构层面最重要的判断。
+   - 若必须前端做（如数据已在本地、内网安全要求），再谈技术方案。
+
+2. **方案设计（前端实现路径）**
+   - **数据获取：分页/游标拉取**。不一次性拉 50 万行（接口超时 + 内存峰值），按游标分批拉，每批 5000-10000 行。
+   - **生成：放进 Web Worker**。xlsx 组装（如 SheetJS）在 Worker 中执行，主线程完全不被阻塞；Worker 与主线程间用 Transferable（ArrayBuffer 转移）避免结构化克隆大对象的开销。
+   - **内存控制：流式/分块写出**。SheetJS 全量 workbook 在内存仍是峰值，改用支持流式的方案（如 ExcelJS 的 `workbook.xlsx.writeBuffer` 仍是一次性，真正流式用 `exceljs` 的 stream writer 或直接生成 CSV——50 万行场景 CSV 是更现实的格式）；分批拉取 + 逐批写入 + 释放已写批次数据。
+   - **进度与取消**：Worker 定期 postMessage 进度百分比，UI 显示进度条 + 取消按钮（terminate Worker）。
+   - **落盘**：生成 Blob 后 `URL.createObjectURL` 触发下载；超大文件考虑 StreamSaver.js 直接写磁盘绕开内存 Blob。
+
+3. **取舍**
+   - CSV vs xlsx：CSV 可真正流式、体积小、生成快，但丢格式（多 sheet、样式、公式）；50 万行导出本质是数据交换，CSV 通常是正确选择，用格式协商（≤5 万行给 xlsx 带样式，更大给 CSV）。
+   - 前端 vs 后端：前端导出省了服务端资源，但受标签页内存（约 2-4GB）和用户机器限制，后端异步导出可靠性高一个量级——大导出任务应推动到后端，前端方案是中小数据量（10 万行内）的甜点。
+
+4. **衡量指标**
+   - 导出期间主线程长任务数（目标 0）、内存峰值、50 万行导出总耗时、取消响应时间。
+
+**评分维度**：
+- 方案边界判断（30%）：是否首先质疑"前端导出 50 万行"的合理性并给出后端异步替代
+- Worker 与流式（30%）：Worker 隔离、Transferable、分批流式写出
+- 内存控制（20%）：游标分批、批次释放、StreamSaver
+- 交互完整性（20%）：进度、取消、失败重试
+
+**常见错误**：
+- 一次性接口拉 50 万行 JSON（体积数百 MB），还没到生成阶段浏览器标签页就 OOM 崩溃。
+- SheetJS 组装放主线程，页面冻结几分钟，用户以为死机直接关页面，导出前功尽弃。
+- 全程把 50 万行的 workbook 对象留在内存，导出完成后不释放，同一会话连续导出几次内存翻倍。
+- 只考虑"生成成功"，没有进度反馈和取消能力，大导出时用户无法判断是卡住还是在跑。
+
+**延伸追问**：
+- 如果候选人答对了，可追问：如果改成后端异步导出，前端这个"下载中心"页面怎么设计（任务状态、轮询/推送、过期清理）？
+- 如果候选人答错了，可引导：Worker 和主线程之间传 50 万行数据，直接 postMessage 会发生什么？（结构化克隆复制一份，内存翻倍）
+
+**相关题目**：
+- [FB-27-PE-P-021 Web Worker 在性能优化中的应用](#FB-27-PE-P-021)
+- [FB-27-PE-P-002 如何优化 JavaScript 执行性能？](#FB-27-PE-P-002)
+
+**参考资源**：
+- [ExcelJS Streaming I/O](https://github.com/exceljs/exceljs#streaming-xlsx)
+- [StreamSaver.js](https://github.com/jimmywarting/StreamSaver.js)
+
+**口头回答版**：
+> 我第一反应是质疑需求本身：50 万行该优先评估后端异步导出加下载中心。如果必须前端做：数据按游标分批拉，每批五千到一万行；生成放 Web Worker，主线程零阻塞，传输用 Transferable 避免克隆；写出用流式 writer 逐批写逐批释放，50 万行场景更现实的格式是 CSV，可以按量级协商格式；Worker 报进度，UI 给进度条和取消；超大文件用 StreamSaver 直接写盘。指标看导出期间长任务数、内存峰值和总耗时。
 ---
 
 ## 深入题（7 道）{#proficient}
@@ -3132,11 +3513,22 @@ import SearchBox from '../components/SearchBox.jsx';
 
 **参考答案**：
 
-- FCP：首次内容绘制，浏览器首次渲染 DOM 内容的时间。
-- LCP：最大内容绘制，视口中最大可见元素渲染完成的时间。
-- CLS：累积布局偏移，衡量页面视觉稳定性。
-- INP：交互到下一次绘制，衡量页面交互响应性。
-- TTFB：首字节时间，从请求到收到服务器第一个字节的时间。
+五个指标覆盖加载与交互漏斗的不同阶段：
+
+| 指标 | 含义 | 良好阈值（p75） | 所处阶段 |
+|------|------|----------------|---------|
+| TTFB | 从发起请求到收到响应第一个字节的时间 | ≤ 800ms | 网络 + 服务端响应 |
+| FCP | 首次有文本、图片或 canvas 内容绘制到屏幕的时间 | ≤ 1.8s | 首次绘制 |
+| LCP | 视口内最大内容元素渲染完成的时间 | ≤ 2.5s | 主要内容可见 |
+| INP | 页面生命周期内交互到下一次绘制的延迟（近似最差交互） | ≤ 200ms | 交互响应 |
+| CLS | 页面生命周期内意外布局偏移的累计分数 | ≤ 0.1 | 视觉稳定性 |
+
+要点补充：
+
+- 只有 LCP、INP、CLS 属于 Core Web Vitals 三项核心指标；TTFB、FCP 是辅助诊断指标，用于定位问题发生在网络层还是渲染层。
+- INP 于 2024 年 3 月正式取代 FID：FID 只统计首次输入的延迟部分，INP 覆盖整个页面生命周期内所有交互的完整耗时（输入延迟 + 事件处理 + 渲染延迟）。
+- 所有指标按真实用户数据 75 分位判定：p75 达到"良好"线即视为通过。
+
 
 **评分维度**：
 - 五个指标含义准确（60%）
@@ -3146,15 +3538,31 @@ import SearchBox from '../components/SearchBox.jsx';
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把 FID 当作现行交互指标，不知道它已被 INP 取代：FID 只看首次输入延迟，INP 覆盖所有交互的完整耗时，两者不可混用。
+- 把 TTFB 说成 Core Web Vitals 之一：核心指标只有 LCP、INP、CLS，TTFB 和 FCP 是辅助诊断指标。
+- 阈值记混：把 LCP 的"差"线 4s 当成"良好"线，良好线实际是 2.5s。
+- 认为 CLS 反映加载快慢：它衡量视觉稳定性，与速度无关。
+
+
+**延伸追问**：
+
+- INP 取代 FID 之后，排查交互卡顿时的分析思路有什么变化？
+- 如何用 PerformanceObserver 采集 LCP，并拿到具体的 LCP 元素？
+
+**相关题目**：
+
+- [FB-27-CO-B-002 什么是 Core Web Vitals](#FB-27-CO-B-002)
+- [FB-27-CO-B-003 FCP、TTFB、LCP、TBT 的区别](#FB-27-CO-B-003)
+
+**参考资源**：
+
+- [web.dev - Web Vitals](https://web.dev/articles/vitals)
+- [web.dev - INP](https://web.dev/articles/inp)
 
 **口头回答版**：
-> - FCP：首次内容绘制，浏览器首次渲染 DOM 内容的时间。 - LCP：最大内容绘制，视口中最大可见元素渲染完成的时间。 - CLS：累积布局偏移，衡量页面视觉稳定性。 - INP：交互到下一次绘制，衡量页面交互响应性。
 
----
-
+> 这五个指标对应页面加载和交互的不同阶段。TTFB 是收到服务器第一个字节的时间，反映网络和服务端；FCP 是第一次有内容画出来；LCP 是首屏最大元素画完的时间，2.5 秒以内算好；INP 是用户交互到下一次绘制的延迟，200 毫秒以内算好，它已经取代了旧的 FID；CLS 是页面内容意外偏移的累计分数，0.1 以内算好。其中 LCP、INP、CLS 是 Core Web Vitals 三项核心指标，TTFB 和 FCP 是辅助定位问题用的。
 <a id="FB-27-CO-A-010"></a>
 ### FB-27-CO-A-010：什么是 Core Web Vitals？Google 为什么重视它们？
 
@@ -3171,12 +3579,25 @@ import SearchBox from '../components/SearchBox.jsx';
 
 **参考答案**：
 
-Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指标，包括 LCP（加载性能）、INP（交互响应）、CLS（视觉稳定性）。Google 将其作为搜索排名因素，因为这三项直接影响用户留存和转化率。
+Core Web Vitals 是 Google 提出的一组衡量真实用户体验的核心指标，共三项：
+
+- **LCP**（Largest Contentful Paint，最大内容绘制）：衡量**加载性能**，良好线为 ≤ 2.5s（p75）。
+- **INP**（Interaction to Next Paint，交互到下一次绘制）：衡量**交互响应性**，良好线为 ≤ 200ms。
+- **CLS**（Cumulative Layout Shift，累计布局偏移）：衡量**视觉稳定性**，良好线为 ≤ 0.1。
+
+Google 重视它的原因：
+
+1. **可量化的用户体验**：这三项分别对应用户最直接感知的"快、顺、稳"，Google 内部研究显示页面达到良好阈值可显著降低跳出率。
+2. **搜索排名信号**：自 2021 年 Page Experience 更新起，Core Web Vitals 被纳入 Google 搜索排名因素。它是弱信号——内容相关性仍占主导，但在内容质量相近时体验更好的页面有排名优势。
+3. **统一工程语言**：CrUX、Search Console、Lighthouse、PageSpeed Insights 全部围绕这组指标对齐，让 SEO、产品和前端团队有了共同的度量口径。
+
+实际落地时的注意点：
+
+- 指标基于真实用户数据（CrUX / RUM）的 75 分位评估，实验室分数好不代表线上通过。
+- 达标要按页面类型（模板）分组看，单页达标不代表整站达标。
 
 
-**补充说明**：
 
-在实际落地 Core Web VitalsGoogle 为什么重视它们 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能列出三个指标（40%）
 - 能解释各自代表的体验维度（40%）
@@ -3185,15 +3606,32 @@ Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指�
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 仍把 FID 列为三项之一：FID 已于 2024 年 3 月被 INP 取代。
+- 夸大其排名权重：Core Web Vitals 是弱排名信号，内容质量和相关性仍是主导因素，把它说成"决定排名的关键"是不准确的。
+- 只报指标名，说不出三项分别对应加载、交互、视觉稳定三个体验维度。
+- 以为 Lighthouse 实验室分数高就等于线上 Core Web Vitals 通过：评估依据是真实用户 p75 数据。
+
+
+**延伸追问**：
+
+- Core Web Vitals 与 Lighthouse Performance Score 是什么关系？为什么两者可能不一致？
+- 为什么 Google 选择 75 分位而不是平均值作为评估口径？
+
+**相关题目**：
+
+- [FB-27-CO-B-002 什么是 Core Web Vitals](#FB-27-CO-B-002)
+- [FB-27-PE-A-001 如何优化 LCP](#FB-27-PE-A-001)
+- [FB-27-PE-A-003 如何优化 INP](#FB-27-PE-A-003)
+
+**参考资源**：
+
+- [web.dev - Web Vitals](https://web.dev/articles/vitals)
+- [Google Search Central - Understanding page experience](https://developers.google.com/search/docs/appearance/page-experience)
 
 **口头回答版**：
-> Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指标，包括 LCP（加载性能）、INP（交互响应）、CLS（视觉稳定性）。 Google 将其作为搜索排名因素，因为这三项直接影响用户留存和转化率。
 
----
-
+> Core Web Vitals 是 Google 定的三个用户体验核心指标：LCP 看加载快不快，2.5 秒以内算好；INP 看交互顺不顺，200 毫秒以内算好；CLS 看页面稳不稳，0.1 以内算好。Google 重视它，一是这三项确实对应用户最直接的感受，数据证明达标能降低跳出；二是它从 2021 年起就是搜索排名信号之一，虽然权重不高，但内容质量相近时体验好的页面会占优。要注意它是按真实用户 75 分位评估的，实验室跑分高不代表线上就算通过。
 <a id="FB-27-CP-A-001"></a>
 ### FB-27-CP-A-001：重排和重绘有什么区别？如何减少重排？
 
@@ -3210,21 +3648,43 @@ Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指�
 
 **参考答案**：
 
-- 重排（Reflow）：元素几何属性变化导致重新计算布局，代价高。
-- 重绘（Repaint）：外观变化但布局不变，代价较低。
+**核心区别**：
 
-减少重排方法：
+- **重排（Reflow / Layout）**：元素的几何属性（尺寸、位置、盒模型）发生变化，浏览器必须重新计算布局。它可能影响后续兄弟元素乃至整棵渲染树，代价高。
+- **重绘（Repaint）**：元素外观属性（颜色、背景、阴影）变化但不影响几何信息，浏览器只需重新光栅化该元素，代价低于重排。
 
-- 批量修改样式（class 切换）。
-- 缓存会触发重排的属性值。
-- 使用 transform/opacity 做动画。
-- 离线操作 DOM（DocumentFragment）。
-- 避免在循环中读写 DOM 属性。
+触发重排的常见操作：
+
+```text
+修改 width/height/margin/padding/top/left/font-size/display
+读取 offsetWidth/offsetHeight/clientTop/scrollTop/getBoundingClientRect()（强制同步布局）
+窗口 resize、内容增删、字体加载完成
+```
+
+减少重排的手段：
+
+1. **批量读写分离**：先集中读取布局信息，再集中写入，避免强制同步布局：
+
+```javascript
+// 差：循环内读写交错，每次写入后读取都会触发同步重排
+for (const el of items) {
+  el.style.width = el.offsetWidth + 10 + 'px';
+}
+
+// 好：先读后写
+const widths = items.map(el => el.offsetWidth);
+items.forEach((el, i) => {
+  el.style.width = widths[i] + 10 + 'px';
+});
+```
+
+2. **动画只用 `transform` 和 `opacity`**：它们不经过 Layout/Paint，直接走合成（Composite）阶段。
+3. **离线批量修改 DOM**：用 `DocumentFragment`、克隆节点替换，或先 `display: none` 改完再恢复（两次重排代替 N 次）。
+4. **用 class 切换代替逐条写 style**：一次 class 变更合并多个样式修改。
+5. **缩小影响范围**：对独立模块使用 CSS `contain: layout paint`，或把动画元素提升为独立合成层。
 
 
-**补充说明**：
 
-在实际落地 重排和重绘有什么区别如何减少重排 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能区分重排重绘（40%）
 - 能给出至少 3 个优化方法（40%）
@@ -3233,15 +3693,31 @@ Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指�
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `visibility: hidden` 或颜色变化也会触发重排：它们只触发重绘，不影响布局。
+- 在循环中反复读取 `offsetHeight` 后立即写入，造成强制同步布局（layout thrashing），一帧内触发多次完整重排。
+- 认为 `display: none` 的元素也参与重排：它不在渲染树中，不计算布局。
+- 动画用 `top/left` 逐帧修改，每帧都触发重排，应改用 `transform: translate()`。
+
+
+**延伸追问**：
+
+- 什么是强制同步布局（Forced Synchronous Layout）？在 Chrome DevTools 里怎么发现它？
+- 为什么 `transform` 和 `opacity` 动画不触发重排？它们在渲染管线的哪个阶段处理？
+
+**相关题目**：
+
+- [FB-27-CO-B-004 重排和重绘的区别](#FB-27-CO-B-004)
+- [FB-27-PE-P-001 浏览器渲染管线与合成层优化](#FB-27-PE-P-001)
+
+**参考资源**：
+
+- [web.dev - Avoid large, complex layouts and layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+- [CSS Triggers](https://csstriggers.com/)
 
 **口头回答版**：
-> - 重排（Reflow）：元素几何属性变化导致重新计算布局，代价高。 - 重绘（Repaint）：外观变化但布局不变，代价较低。 减少重排方法： - 批量修改样式（class 切换）。 - 缓存会触发重排的属性值。
 
----
-
+> 重排是元素的几何信息变了，浏览器要重新算布局，比如改宽高、margin、位置；重绘只是外观变了，比如颜色、背景，布局不用重算，所以重排代价大得多。减少重排的关键：一是读写分离，不要在循环里读一次 offsetHeight 写一次样式，那会造成强制同步布局；二是动画只用 transform 和 opacity，它们直接走合成阶段不碰布局；三是批量改 DOM，用 DocumentFragment 或者 class 切换一次性改完；四是给独立模块加 contain，缩小重排影响面。
 <a id="FB-27-CO-A-011"></a>
 ### FB-27-CO-A-011：什么是虚拟列表？它的实现原理是什么？
 
@@ -3258,32 +3734,31 @@ Core Web Vitals 是 Google 提出的一组衡量网页用户体验的核心指�
 
 **参考答案**：
 
-虚拟列表只渲染视口内及少量缓冲区的列表项，而不是全部数据。实现原理：
+虚拟列表（Virtual List）是长列表性能优化的经典方案：**只渲染可视区及上下少量缓冲区的列表项**，DOM 节点数从 O(N) 降到 O(可视条数)，十万级数据也能流畅滚动。
 
-1. 计算可视区域高度 `viewportHeight` 和每项高度 `itemHeight`。
-2. 根据滚动位置 `scrollTop` 计算起始索引 `startIndex` 和结束索引 `endIndex`。
-3. 只渲染可见项及少量缓冲区 item。
-4. 用 `paddingTop` 或 `transform` 模拟总高度和滚动位置。
+固定高度场景的核心计算：
 
-示例（固定高度）：
+1. 总高度 `totalHeight = items.length * itemHeight`，用一个占位元素撑开，保证滚动条比例正确。
+2. 起始索引 `startIndex = Math.floor(scrollTop / itemHeight)`。
+3. 可视数量 `visibleCount = Math.ceil(viewportHeight / itemHeight)`。
+4. 结束索引 `endIndex = min(startIndex + visibleCount + overscan, length)`，`overscan` 是上下缓冲区（一般 3-5 条），防止快速滚动时白屏。
+5. 可见项用绝对定位 `top = index * itemHeight`，或用 `transform: translateY(startIndex * itemHeight)` 整体偏移（性能更好，少改 N 个 top）。
 
-```js
-function VirtualList({ items, itemHeight, height }) {
+```jsx
+function VirtualList({ items, itemHeight = 50, height = 400, overscan = 5 }) {
   const [scrollTop, setScrollTop] = useState(0);
-  const totalHeight = items.length * itemHeight;
-  const startIndex = Math.floor(scrollTop / itemHeight);
-  const visibleCount = Math.ceil(height / itemHeight);
-  const endIndex = Math.min(startIndex + visibleCount + 1, items.length);
-  const visibleItems = items.slice(startIndex, endIndex);
-
+  const start = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
+  const end = Math.min(
+    items.length,
+    Math.ceil((scrollTop + height) / itemHeight) + overscan
+  );
   return (
-    <div style={{ height, overflow: 'auto' }} onScroll={e => setScrollTop(e.target.scrollTop)}>
-      <div style={{ height: totalHeight, position: 'relative' }}>
-        {visibleItems.map((item, i) => (
-          <div
-            key={item.id}
-            style={{ position: 'absolute', top: (startIndex + i) * itemHeight, height: itemHeight }}
-          >
+    <div style={{ height, overflow: 'auto' }}
+         onScroll={e => setScrollTop(e.currentTarget.scrollTop)}>
+      <div style={{ height: items.length * itemHeight, position: 'relative' }}>
+        {items.slice(start, end).map((item, i) => (
+          <div key={item.id}
+               style={{ position: 'absolute', top: (start + i) * itemHeight, height: itemHeight }}>
             {item.content}
           </div>
         ))}
@@ -3293,7 +3768,13 @@ function VirtualList({ items, itemHeight, height }) {
 }
 ```
 
-这样可以显著减少 DOM 节点数量，提升渲染性能。动态高度场景需缓存已测量高度并预估未测量项。
+不定高场景的扩展思路：
+
+- 用已测量高度的缓存数组 + 未测量项的预估高度，渲染后回填真实高度并修正偏移（react-virtuoso、@tanstack/virtual 的做法）。
+- 滚动位置修正：插入/删除上方项时要调整 scrollTop，否则视觉跳动。
+
+其他注意点：key 必须用数据唯一 id 而不是数组 index；滚动回调可用 rAF 节流；超大 totalHeight 在部分浏览器有约 3350 万像素的元素高度上限，需要分段处理。
+
 
 **评分维度**：
 - 理解虚拟列表概念（25%）
@@ -3305,15 +3786,31 @@ function VirtualList({ items, itemHeight, height }) {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 用数组 index 作为列表项 key，滚动复用时输入框、勾选状态串行到别的行。
+- 忘记撑开总高度容器，滚动条长度和滚动位置完全失真。
+- overscan 设为 0，快速滚动时可视区边缘出现白屏闪烁。
+- 列表项实际高度不固定，却直接套固定高度公式，导致定位错乱、内容遮挡。
+
+
+**延伸追问**：
+
+- 列表项高度不固定时，虚拟列表如何定位和修正滚动位置？
+- 无限加载 + 虚拟列表结合时，向上翻页要处理哪些问题？
+
+**相关题目**：
+
+- [FB-27-CD-A-005 实现一个固定高度的虚拟列表](#FB-27-CD-A-005)
+- [FB-27-PE-P-015 如何优化大型列表渲染性能](#FB-27-PE-P-015)
+
+**参考资源**：
+
+- [react-window 源码](https://github.com/bvaughn/react-window)
+- [web.dev - Virtualize long lists](https://web.dev/articles/virtualize-long-lists)
 
 **口头回答版**：
-> 虚拟列表只渲染视口内及少量缓冲区的列表项，而不是全部数据。 实现原理： 1. 计算可视区域高度 viewportHeight 和每项高度 itemHeight。 2. 根据滚动位置 scrollTop 计算起始索引 startIndex 和结束索引 endIndex。 3. 只渲染可见项及少量缓冲区 item。
 
----
-
+> 虚拟列表就是无论数据有多少条，DOM 里只渲染可视区加上下缓冲区的十几条。核心计算：总高度等于条数乘单项高度，用来撑开滚动条；startIndex 用 scrollTop 除以单项高度；再算可视条数，加几条例缓冲防止快滚白屏；每一项用绝对定位放在 index 乘高度的位置。要注意三点：key 用数据 id 不要用数组下标，否则状态会串；高度不固定时要缓存已测高度、其余用预估值再回填修正；滚动回调最好做 rAF 节流。
 <a id="FB-27-SC-A-007"></a>
 ### FB-27-SC-A-007：节流和防抖有什么区别？分别适用什么场景？
 
@@ -3330,13 +3827,49 @@ function VirtualList({ items, itemHeight, height }) {
 
 **参考答案**：
 
-- 防抖：事件停止触发后一段时间才执行。适合搜索输入、表单校验。
-- 节流：一段时间内只执行一次。适合滚动、resize、mousemove。
+两者都是限制高频事件触发频率的手段，区别在于执行时机：
+
+- **防抖（Debounce）**：事件停止触发后等待 N 毫秒才执行一次。在等待期内再次触发则重新计时。适合"只关心最终结果"的场景：搜索联想输入、窗口 resize 后的重新布局、表单自动保存。
+- **节流（Throttle）**：固定时间窗口内最多执行一次，触发即执行（leading）或在窗口末尾执行（trailing）。适合"过程中也要持续响应"的场景：滚动监听、mousemove 拖拽、滚动加载更多。
+
+参考实现：
+
+```javascript
+function debounce(fn, wait = 300) {
+  let timer = null;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+
+function throttle(fn, wait = 200) {
+  let last = 0, timer = null;
+  return function (...args) {
+    const now = Date.now();
+    const remaining = wait - (now - last);
+    if (remaining <= 0) {
+      clearTimeout(timer); timer = null;
+      last = now;
+      fn.apply(this, args);            // leading：窗口开始即执行
+    } else if (!timer) {
+      timer = setTimeout(() => {       // trailing：保证最后一次也执行
+        last = Date.now(); timer = null;
+        fn.apply(this, args);
+      }, remaining);
+    }
+  };
+}
+```
+
+选型要点：
+
+- 搜索框联想用防抖（等用户停笔再请求，省请求且避免返回乱序）；但如果要求输入过程中也刷新结果，用节流 + 请求序号或 AbortController 丢弃过期响应。
+- 滚动、resize 用节流，且 DOM 读操作多的场景优先改用 `requestAnimationFrame` 节流（与渲染帧对齐，避免帧内多次执行）或 IntersectionObserver（能不用事件就不用）。
+- 拖拽场景一般用节流而不是防抖，否则拖动手松开后元素才跳过去，体感断裂。
 
 
-**补充说明**：
 
-在实际落地 节流和防抖有什么区别分别适用什么场景 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能准确区分两者（50%）
 - 能给出适用场景（30%）
@@ -3345,15 +3878,31 @@ function VirtualList({ items, itemHeight, height }) {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 给滚动事件加防抖：滚动过程中回调一直不触发，滚动加载、吸顶等逻辑"卡住不动"，直到用户停止滚动才执行。
+- 节流只有 leading 没有 trailing：最后一次输入/滚动结束时的状态被丢弃，例如拖拽终点位置丢失。
+- 两者概念说反：把"停止后才执行"说成节流。
+- 搜索联想用防抖但不处理响应乱序：先发后至的旧响应覆盖新结果，需要丢弃过期响应或取消旧请求。
+
+
+**延伸追问**：
+
+- 搜索联想场景下，防抖解决了请求数量问题，响应乱序问题怎么解决？
+- `requestAnimationFrame` 节流和 `setTimeout` 节流有什么本质区别？
+
+**相关题目**：
+
+- [FB-27-PE-A-003 如何优化 INP](#FB-27-PE-A-003)
+- [FB-27-CA-A-004 长任务与主线程阻塞分析](#FB-27-CA-A-004)
+
+**参考资源**：
+
+- [MDN - Debounce](https://developer.mozilla.org/en-US/docs/Glossary/Debounce)
+- [web.dev - Optimize INP](https://web.dev/articles/optimize-inp)
 
 **口头回答版**：
-> - 防抖：事件停止触发后一段时间才执行。 适合搜索输入、表单校验。 - 节流：一段时间内只执行一次。 适合滚动、resize、mousemove。
 
----
-
+> 防抖是事件停下来之后等一段时间才执行一次，期间再触发就重新计时，适合搜索联想、resize 完成后重算布局这种只看最终结果的场景；节流是固定时间窗口里最多执行一次，适合滚动、拖拽这种过程中也要持续响应的场景。实现上防抖就是 clearTimeout 加 setTimeout，节流要处理 leading 和 trailing 两端，trailing 漏了会丢最后一次状态。选型上，滚动别用防抖，不然过程中完全不触发；搜索用防抖但还要处理旧响应覆盖新结果的乱序问题。
 <a id="FB-27-CO-A-012"></a>
 ### FB-27-CO-A-012：代码分割是什么？React 中如何实现？
 
@@ -3370,17 +3919,42 @@ function VirtualList({ items, itemHeight, height }) {
 
 **参考答案**：
 
-代码分割是把大 bundle 拆分成多个小 chunk，按需加载。React 中通过 `React.lazy` 和 `Suspense` 实现：
+代码分割是把单个大的 JS bundle 拆成多个小 chunk，按需加载，解决的核心问题是：首屏下载和执行了太多当前页面根本用不到的代码，拖慢 LCP 和 INP。
 
-```javascript
+React 中的实现方式：
+
+1. **组件级分割：`React.lazy` + `Suspense`**：
+
+```jsx
+import { lazy, Suspense } from 'react';
+
+// 注意：lazy 只支持默认导出的组件
 const Dashboard = lazy(() => import('./Dashboard'));
 
-<Suspense fallback={<Loading />}>
-  <Dashboard />
-</Suspense>
+function App() {
+  return (
+    <ErrorBoundary fallback={<LoadFailed onRetry={() => location.reload()} />}>
+      <Suspense fallback={<Skeleton />}>
+        <Dashboard />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
 ```
 
-也可以按路由分割，配合 React Router 使用。
+2. **路由级分割（收益最大、最推荐）**：配合 React Router，把每个页面组件 lazy 化，首屏只下载当前路由的 chunk。
+
+3. **构建层配合**：
+   - Webpack/Vite 对动态 `import()` 自动产出独立 chunk；
+   - `webpackPrefetch` / `webpackPrefetch` 魔法注释控制预取时机：父 chunk 加载完成后空闲时预取子 chunk；
+   - `splitChunks` 把 react、lodash 等公共依赖单独打成 vendor chunk，提高长期缓存命中率。
+
+注意事项：
+
+- `React.lazy` 只支持默认导出，具名导出需要包装一层 `module.then(m => ({ default: m.X }))`。
+- 懒加载会引入异步边界：必须有 loading 兜底（避免布局跳动，影响 CLS）和错误兜底（chunk 加载失败常见于发版后旧页面引用已下线的 chunk，需要捕获后引导刷新重试）。
+- 不要过度拆分：几十个小 chunk 的请求调度开销和缓存碎片会抵消收益，一般按路由 + 重型组件（图表、编辑器、地图）两级拆分。
+
 
 **评分维度**：
 - 理解代码分割价值（30%）
@@ -3390,15 +3964,31 @@ const Dashboard = lazy(() => import('./Dashboard'));
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- `React.lazy` 组件外层忘记包 `Suspense`，运行时直接报错。
+- 对具名导出的组件直接 `lazy(() => import('./X'))`，拿到的 module 对象不是组件，渲染报错。
+- 每个小组件都 lazy，导致瀑布式串行请求，首屏反而更慢。
+- 异步 chunk 加载失败（发版后旧 HTML 引用不存在的 chunk）没有错误边界兜底，页面直接白屏。
+
+
+**延伸追问**：
+
+- 异步 chunk 加载失败时如何优雅降级？发版导致的 chunk 404 有什么通用解法？
+- `Suspense` 和 `React.lazy` 在 SSR 流式渲染下行为有什么不同？
+
+**相关题目**：
+
+- [FB-27-CO-B-006 什么是代码分割](#FB-27-CO-B-006)
+- [FB-27-PE-A-010 如何减少首屏 JavaScript 体积](#FB-27-PE-A-010)
+
+**参考资源**：
+
+- [React 官方文档 - lazy](https://react.dev/reference/react/lazy)
+- [web.dev - Reduce JavaScript payloads with code splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting)
 
 **口头回答版**：
-> 代码分割是把大 bundle 拆分成多个小 chunk，按需加载。 React 中通过 React.lazy 和 Suspense 实现： （代码示例） 也可以按路由分割，配合 React Router 使用。
 
----
-
+> 代码分割就是把大 bundle 拆成小 chunk 按需加载，解决首屏下载执行了太多用不到的代码的问题。React 里最常用 React.lazy 加 Suspense，lazy 包裹动态 import，Suspense 提供 loading 兜底；路由级分割收益最大，每个页面一个 chunk。构建上 Webpack 和 Vite 对动态 import 自动分包，公共依赖用 splitChunks 打成 vendor chunk 提高缓存命中。要注意 lazy 只支持默认导出，loading 和加载失败的兜底都要有，也别拆得太碎，不然请求太多反而慢。
 <a id="FB-27-CP-A-002"></a>
 ### FB-27-CP-A-002：preload 和 prefetch 有什么区别？
 
@@ -3415,26 +4005,30 @@ preload 和 prefetch 有什么区别。
 
 **参考答案**：
 
-- preload：预加载当前页面需要的资源，优先级高。
-- prefetch：在空闲时预加载未来可能用到的资源，优先级低。
+两者都是 Resource Hints，区别在于**加载时机和优先级**：
 
-preload 用于关键资源，prefetch 用于预测用户下一步访问。
-
-示例：
+| 指令 | 含义 | 优先级 | 适用资源 |
+|------|------|--------|---------|
+| `preload` | 提前加载**当前页面**必定用到的资源，浏览器以高优先级立即下载 | 高 | LCP 大图、关键字体、首屏必需的异步 chunk |
+| `prefetch` | 浏览器**空闲时**以低优先级下载**下一次导航**可能用到的资源，存入 HTTP 缓存 | 低 | 用户下一步大概率访问的页面/chunk |
 
 ```html
-<!-- 预加载当前页面关键字体 -->
+<!-- 当前页关键字体：必须带 crossorigin，否则与字体请求构成两次下载 -->
 <link rel="preload" href="/fonts/main.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- 预加载下一个可能访问的页面 -->
-<link rel="prefetch" href="/next-page">
-
-<!-- DNS 预解析和预连接 -->
-<link rel="dns-prefetch" href="//api.example.com">
-<link rel="preconnect" href="https://api.example.com">
+<!-- 用户大概率要去的下一页 -->
+<link rel="prefetch" href="/next-page.html">
 ```
 
-注意：滥用 preload 会占用带宽，建议只对首屏关键资源使用；prefetch 优先级低，不会阻塞当前页面。
+关键细节：
+
+- `preload` 必须写 `as` 属性（image/font/script/style/fetch…），浏览器据此确定优先级和请求头；不写或写错会导致重复下载或优先级错乱。
+- `prefetch` 不保证执行，只是缓存预热，且优先级最低，基本不影响首屏。
+- 配套的另外两个 hint：`dns-prefetch` 只提前解析 DNS；`preconnect` 提前完成 DNS + TCP + TLS 握手，适合当前页一定会连的第三方域名（CDN、API），但不要超过几个，握手本身有成本。
+- `img` 标签上的 `fetchpriority="high"` 是更细粒度的方案：不需要 preload 也能提升单张图的优先级。
+
+风险：preload 的资源会与首屏其他资源竞争带宽，只对"晚于 CSS/JS 触发但确实关键"的资源使用（典型是 CSS 引用的字体、background-image 大图），滥用反而拖慢 LCP。
+
 
 **评分维度**：
 - 能区分两者（40%）
@@ -3445,15 +4039,31 @@ preload 用于关键资源，prefetch 用于预测用户下一步访问。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- preload 不写 `as` 或写错类型：浏览器无法去重，同一资源被下载两次。
+- 用 prefetch 加载当前页关键资源：它优先级最低，起不到加速当前页的作用，关键资源应该用 preload 或 fetchpriority。
+- preload 字体时漏掉 `crossorigin`：字体请求始终带 CORS 模式，preload 与实际请求不匹配，重复下载。
+- 对所有路由 chunk 都 prefetch：占满带宽和磁盘缓存，用户根本没访问的页面也下载了。
+
+
+**延伸追问**：
+
+- `preload` 和 `<img fetchpriority="high">` 分别在什么情况下使用？
+- HTTP/2 Server Push 和 preload 都想解决"提前下发资源"，为什么 Server Push 被浏览器废弃了？
+
+**相关题目**：
+
+- [FB-27-SC-A-006 preload、prefetch、preconnect 的区别与使用](#FB-27-SC-A-006)
+- [FB-27-CO-P-006 Resource Hints 的使用场景](#FB-27-CO-P-006)
+
+**参考资源**：
+
+- [web.dev - Preload critical assets](https://web.dev/articles/preload-critical-assets)
+- [MDN - Link types: preload / prefetch](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel)
 
 **口头回答版**：
-> - preload：预加载当前页面需要的资源，优先级高。 - prefetch：在空闲时预加载未来可能用到的资源，优先级低。 preload 用于关键资源，prefetch 用于预测用户下一步访问。 示例： （代码示例） 注意：滥用 preload 会占用带宽，建议只对首屏关键资源使用；prefetch 优先级低，不会阻塞当前页面。
 
----
-
+> preload 是提前加载当前页面马上要用的关键资源，高优先级，比如 LCP 大图、关键字体；prefetch 是浏览器空闲时低优先级下载下一页可能用的资源，只是缓存预热。用 preload 必须写 as 属性，字体还要加 crossorigin，否则会重复下载。prefetch 优先级最低，不能指望它加速当前页。另外还有 dns-prefetch 和 preconnect，分别提前做 DNS 解析和建连。原则是 preload 要少而精，滥用会抢首屏带宽，反而拖慢 LCP。
 <a id="FB-27-PE-A-004"></a>
 ### FB-27-PE-A-004：HTTP 缓存中的强缓存和协商缓存有什么区别？
 
@@ -3470,33 +4080,66 @@ HTTP 缓存中的强缓存和协商缓存有什么区别。
 
 **参考答案**：
 
-- 强缓存：根据 Cache-Control/Expires 判断是否直接使用本地缓存，不发请求。
-- 协商缓存：强缓存过期后，带 ETag/Last-Modified 向服务器验证，返回 304 则使用缓存。
+两者是 HTTP 缓存的两个阶段，区别在于**是否发请求到服务器**：
 
-强缓存性能更好，协商缓存能保证资源最新。通常配合文件名哈希实现长期强缓存。
+| 类型 | 判断依据 | 命中表现 | 网络请求 |
+|------|---------|---------|---------|
+| 强缓存 | `Cache-Control: max-age=N`（优先）或 `Expires` | 200（from memory/disk cache） | 不发 |
+| 协商缓存 | 强缓存过期后，浏览器携带 `If-None-Match`（对应 ETag）或 `If-Modified-Since`（对应 Last-Modified）询问服务器 | 304 Not Modified（继续用本地副本）或 200 + 新资源 | 发，但 304 只传头部 |
+
+决策流程：
+
+```text
+请求资源 → 本地缓存存在且未过期？──是──▶ 直接用强缓存（不发请求）
+                │否
+                ▼
+        带 ETag/Last-Modified 发请求 → 服务器比对
+                ├── 未变 → 304，复用本地缓存（只花一次 RTT）
+                └── 已变 → 200，下载新资源并更新缓存
+```
+
+前端配合方式（工程实践）：
+
+- **带内容 hash 的静态资源**（`app.a1b2c3.js`）：`Cache-Control: public, max-age=31536000, immutable`，内容变 hash 变，天然失效，可以放心长缓存。
+- **HTML 入口**：`no-cache`（每次协商）或很短的 max-age，保证发版后用户能拿到新 HTML——它是所有 hash 资源的引用入口，HTML 拿不到新版，静态资源长缓存就白搭。
+- `no-cache` ≠ 不缓存，而是"每次都走协商"；`no-store` 才是完全不缓存，用于敏感数据。
+- ETag 基于内容（或弱 ETag 基于部分特征），比秒级精度的 Last-Modified 可靠；注意 CDN 开启 gzip 时会修改实体，强 ETag 可能被改写为弱 ETag。
 
 
-**补充说明**：
 
-在实际落地 HTTP 缓存中的强缓存和协商缓存有什么区别 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能区分两种缓存（50%）
 - 能说明触发条件和状态码（30%）
 - 能说明实际应用（20%）
 
 ---
-## 二、高级题
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把 `no-cache` 理解成"不缓存"：它实际是每次都要向服务器协商验证，协商后仍可能 304 复用缓存；真想禁用要用 `no-store`。
+- 静态资源文件名不带 hash 却设了一年 max-age：发版后用户继续用旧文件，且只能等缓存自然过期。
+- HTML 设置长 max-age：用户迟迟拿不到新入口，新静态资源无法被引用，出现"发了版但没生效"。
+- 认为协商缓存"没省流量"：304 节省了响应体传输，只是仍有一次 RTT，这是为新鲜度付出的必要成本。
+
+
+**延伸追问**：
+
+- `Cache-Control: immutable` 解决了什么问题？为什么配合 hash 文件名才有意义？
+- Service Worker 的 CacheStorage 和 HTTP 缓存同时存在时，命中顺序是怎样的？
+
+**相关题目**：
+
+- [FB-27-CO-B-007 HTTP 缓存策略与强缓存、协商缓存](#FB-27-CO-B-007)
+- [FB-27-EN-P-006 Service Worker 缓存策略](#FB-27-EN-P-006)
+
+**参考资源**：
+
+- [MDN - HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching)
+- [web.dev - HTTP caching](https://web.dev/articles/http-cache)
 
 **口头回答版**：
-> - 强缓存：根据 Cache-Control/Expires 判断是否直接使用本地缓存，不发请求。 - 协商缓存：强缓存过期后，带 ETag/Last-Modified 向服务器验证，返回 304 则使用缓存。 强缓存性能更好，协商缓存能保证资源最新。 通常配合文件名哈希实现长期强缓存。
 
----
-
+> 强缓存是浏览器看 Cache-Control 的 max-age，没过期就直接用本地缓存，完全不发请求，状态码是 200 from cache；协商缓存是过期之后带上 ETag 或 Last-Modified 去问服务器，没变就返回 304 继续用本地副本，变了就返回 200 和新资源。工程上的标准做法是：带 hash 的静态资源设一年强缓存加 immutable，HTML 用 no-cache 或短缓存保证发版及时。两个高频误区：no-cache 不是不缓存而是每次协商；没 hash 的资源千万别设长缓存，不然发版不生效。
 <a id="FB-27-PE-P-008"></a>
 ### FB-27-PE-P-008：你如何分析一个页面的性能瓶颈？
 
@@ -3513,19 +4156,23 @@ HTTP 缓存中的强缓存和协商缓存有什么区别。
 
 **参考答案**：
 
-步骤：
+**核心要点**：性能分析是"先建立度量，再形成假设，最后验证修复"的闭环，而不是打开 DevTools 随便看看。推荐按以下顺序进行：
 
-1. 使用 Lighthouse 获取综合评分和优化建议。
-2. 使用 Chrome DevTools Performance 面板分析主线程、重排重绘、长任务。
-3. 使用 Network 面板分析资源大小、请求数量、缓存命中。
-4. 使用 Web Vitals 采集真实用户数据。
-5. 关注 Long Tasks、Layout Shifts、渲染帧率。
-6. 结合业务场景，优先优化关键路径。
+1. **明确问题口径**：先确认是真实用户反馈慢（看 RUM 数据：LCP/INP/CLS 的 p75，按页面、设备、网络分组）还是实验室复现慢。RUM 差但 Lab 好，往往是用户设备/网络/缓存差异；Lab 也差则可以直接在本地深挖。
+2. **Lighthouse 跑一遍**：拿到 Performance Score 和 Opportunities 列表，快速定位"资源体积大、未压缩、渲染阻塞"这类确定性问题。
+3. **Performance 面板录制交互过程**，重点看：
+   - **Main 轨道**：超过 50ms 的 Long Task 及其调用栈（attribution 可定位到具体脚本）；
+   - **Experience 轨道**：Layout Shift 发生的时刻和偏移元素；
+   - **Frames**：掉帧点对应的任务；
+   - 网络瀑布与主线程的交叠：长任务是否在等关键资源。
+4. **Network 面板**：瀑布图看关键请求链是否过长（HTML → CSS → 字体 → 图片串行依赖）、体积、TTFB、缓存命中率。
+5. **Memory 面板**（如怀疑泄漏）：操作前后拍 Heap Snapshot 对比，看 Detached DOM 和持续增长的对象类型。
+6. **归因 → 实验 → 验证**：每次只改一个变量，保留优化前后的 trace 对比，用相同节流条件（Slow 4G + 4x CPU slowdown）复测；上线后看 RUM 同口径数据确认收益。
+
+常见瓶颈与工具的映射：TTFB 高看 Network/服务端日志；LCP 差看 LCP 元素的请求链；INP 差看 Long Task 和 Interactions 轨道；CLS 差看 Experience 轨道和 layout shift 归因。
 
 
-**补充说明**：
 
-在实际落地 你如何分析一个页面的性能瓶颈 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 工具使用全面（40%）
 - 能区分 Lab 和 RUM 数据（30%）
@@ -3534,15 +4181,32 @@ HTTP 缓存中的强缓存和协商缓存有什么区别。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 不做测量直接按经验"优化"（上 SSR、加懒加载），改完无法证明收益，甚至引入回归。
+- 只在自己高配 MacBook 上看性能，不开 CPU/网络节流，得出的结论对中低端机不成立。
+- 只盯 Network 面板看加载慢，忽略主线程长任务——INP 类卡顿在 Network 上完全看不出来。
+- 优化前后不保留 trace 和 RUM 对比数据，被质疑"优化有没有用"时拿不出证据。
+
+
+**延伸追问**：
+
+- TTFB 正常但 LCP 依然很差，你会按什么顺序排查 LCP 的请求链？
+- 用户反馈"滚动卡"，但本地复现不出来，你会怎么通过线上数据定位？
+
+**相关题目**：
+
+- [FB-27-SC-A-008 如何排查页面卡顿](#FB-27-SC-A-008)
+- [FB-27-CO-P-005 实验室数据与真实用户数据](#FB-27-CO-P-005)
+- [FB-27-EN-A-007 使用 Lighthouse 进行性能诊断](#FB-27-EN-A-007)
+
+**参考资源**：
+
+- [Chrome DevTools - Performance features reference](https://developer.chrome.com/docs/devtools/performance/reference)
+- [web.dev - Measure performance in the field](https://web.dev/articles/field-data)
 
 **口头回答版**：
-> 步骤： 1. 使用 Lighthouse 获取综合评分和优化建议。 2. 使用 Chrome DevTools Performance 面板分析主线程、重排重绘、长任务。 3. 使用 Network 面板分析资源大小、请求数量、缓存命中。 4. 使用 Web Vitals 采集真实用户数据。
 
----
-
+> 分析性能瓶颈我按"先度量、再假设、后验证"来做。第一步看真实用户数据，LCP、INP、CLS 按页面和设备分组，确认问题是线上普遍现象还是个例；第二步用 Lighthouse 快速扫一遍确定性问题；第三步用 Performance 面板录制，重点看长任务、Layout Shift 和掉帧点，Network 看关键请求链和 TTFB；怀疑内存问题再用 Memory 面板拍快照对比。定位后一次只改一个变量，用同样的节流条件复测，保留前后 trace 对比，上线后再看 RUM 确认收益。核心原则是不测量就不动手，优化必须能拿数据证明。
 <a id="FB-27-PE-P-009"></a>
 ### FB-27-PE-P-009：Service Worker 如何提升性能？有哪些注意事项？
 
@@ -3559,23 +4223,23 @@ Service Worker 如何提升性能？有哪些注意事项。
 
 **参考答案**：
 
-提升性能方式：
+Service Worker 是运行在独立线程、可拦截页面网络请求的浏览器代理，它对性能的提升主要来自三点：
 
-- 缓存静态资源，离线可用。
-- 实现 Stale While Revalidate，先用缓存再后台更新。
-- 减少网络请求，提升重复访问速度。
+1. **运行时缓存**：命中 CacheStorage 直接返回，不走网络，二次访问资源加载接近零延迟；配合 Stale-While-Revalidate，用户先拿到缓存内容，后台同时更新缓存。
+2. **预缓存（Precache）**：安装阶段把应用外壳（App Shell：HTML 骨架、关键 CSS/JS）写入缓存，弱网/离线也能秒开外壳。
+3. **离线兜底与容错**：网络失败时返回缓存副本或降级页面，避免白屏；还能做请求排队、后台同步。
 
-注意事项：
+**注意事项（这是面试真正的考察点）**：
 
-- Service Worker 有生命周期，更新机制需要谨慎处理。
-- 缓存策略选择要合理，避免用户长期用旧版本。
-- HTTPS 环境才能使用。
-- 不要缓存动态 API 数据过久。
+1. **生命周期与更新**：新 SW 安装后默认进入 waiting，要等旧页面全部关闭才激活，用户可能长期停留在旧版本。需要在 SW 里 `skipWaiting()` + 页面端提示用户刷新，或监听 `controllerchange` 自动 reload。
+2. **缓存什么**：静态资源用 Cache First；HTML 用 Network First 或 SWR，否则发版后用户拿不到新入口；**不要缓存带 Cookie/鉴权的个性化响应**，否则 A 用户的数据会发给 B 用户。
+3. **缓存治理**：activate 阶段删除旧版本缓存，给运行时缓存设上限（Workbox 的 ExpirationPlugin），否则存储无限膨胀触发 QuotaExceededError。
+4. **HTTPS 要求**：SW 只能在 HTTPS（或 localhost）下注册。
+5. **opque 响应**：跨域无 CORS 的响应（status 0）也能被缓存，但无法判断成败，容易把错误页缓存下来，需要显式过滤或配合 CacheableResponsePlugin。
+6. **首注册不生效**：SW 注册后首次加载不拦截请求（除非 `clients.claim()`），首次访问的性能收益为零，别用首访数据评估 SW 效果。
 
 
-**补充说明**：
 
-在实际落地 Service Worker 如何提升性能有哪些注意事项 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能说明性能提升方式（40%）
 - 能列出注意事项（40%）
@@ -3584,15 +4248,31 @@ Service Worker 如何提升性能？有哪些注意事项。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 注册了 SW 但不处理更新流程，新版本发布后用户长时间跑旧代码，线上 bug 修了但用户端不生效。
+- HTML 用 Cache First 策略，入口文件被长期缓存，发版失效。
+- 缓存携带鉴权信息的 API 响应，导致用户之间数据串号。
+- 从不清理旧缓存，存储持续增长，最终写入失败、缓存功能整体失效。
+
+
+**延伸追问**：
+
+- 新 SW 安装后，如何在"尽快生效"和"不打断用户"之间做更新策略设计？
+- SW 的 CacheStorage 和浏览器 HTTP 缓存同时命中时，响应顺序是怎样的？
+
+**相关题目**：
+
+- [FB-27-EN-P-006 Service Worker 缓存策略与选择](#FB-27-EN-P-006)
+- [FB-27-CO-B-007 HTTP 缓存策略](#FB-27-CO-B-007)
+
+**参考资源**：
+
+- [web.dev - Service workers and the Cache Storage API](https://web.dev/articles/service-workers-cache-storage)
+- [Workbox 文档](https://developer.chrome.com/docs/workbox)
 
 **口头回答版**：
-> 提升性能方式： - 缓存静态资源，离线可用。 - 实现 Stale While Revalidate，先用缓存再后台更新。 - 减少网络请求，提升重复访问速度。 注意事项： - Service Worker 有生命周期，更新机制需要谨慎处理。
 
----
-
+> Service Worker 提升性能主要靠三点：运行时缓存让二次访问接近零网络延迟；预缓存 App Shell 让弱网离线也能秒开；网络失败时缓存兜底防白屏。但坑也都在注意事项里：一是生命周期，新 SW 默认要等旧页面全关才激活，不处理用户会一直用旧版本，需要 skipWaiting 加刷新提示；二是缓存策略，静态资源 Cache First，HTML 要 Network First 或 SWR，不然发版不生效，带鉴权的响应绝对不能缓存，会串数据；三是缓存要设上限并清理旧版本，不然撑爆配额；最后它必须在 HTTPS 下用，而且首次注册当次访问是不拦截的。
 <a id="FB-27-PE-P-010"></a>
 ### FB-27-PE-P-010：什么是关键渲染路径？如何优化？
 
@@ -3609,26 +4289,32 @@ Service Worker 如何提升性能？有哪些注意事项。
 
 **参考答案**：
 
-关键渲染路径是浏览器从接收 HTML/CSS/JS 到渲染首屏内容所经过的步骤：
+关键渲染路径（Critical Rendering Path）是浏览器把 HTML/CSS/JS 变成首屏像素所必经的步骤：
 
+```text
+HTML ──▶ DOM
+                 ├──▶ Render Tree ──▶ Layout ──▶ Paint ──▶ Composite
+CSS  ──▶ CSSOM
 ```
-HTML → DOM
-CSS → CSSOM
-DOM + CSSOM → Render Tree → Layout → Paint → Composite
-```
 
-优化方法：
+两个关键阻塞特性：
 
-- 减少关键资源数量。
-- 压缩关键资源体积。
-- 内联关键 CSS。
-- 延迟加载非关键 JS（async/defer）。
-- 预加载关键资源。
+- **CSS 阻塞渲染**：CSSOM 构建完成前浏览器不渲染任何内容（避免 FOUC），所以外链 CSS 会卡住首屏；CSS 也会阻塞其后同步 JS 的执行。
+- **JS 阻塞解析**：同步 `<script>` 会暂停 HTML 解析（JS 可能 document.write），进而推迟 DOM/CSSOM 构建。
+
+优化手段（围绕"减少关键资源数量、减小关键资源体积、缩短关键路径长度"）：
+
+1. **关键 CSS 内联**：首屏所需样式直接写进 `<head>`，消除渲染阻塞请求；剩余 CSS 用 `media="print"` 交换或 JS 异步加载。
+2. **JS 延迟执行**：`defer`（按顺序、解析完执行，适合有依赖的业务脚本）或 `async`（下载完即执行，适合独立脚本如统计）；现代项目用 `type="module"` 天然 defer。
+3. **减少关键资源数量和体积**：压缩、Brotli、tree shaking、代码分割，首屏 JS 只留必需的。
+4. **预加载晚发现的关键资源**：CSS 引用的字体、background-image 大图用 `<link rel="preload">` 提前到关键路径上。
+5. **缩短服务端阶段**：CDN、边缘缓存 HTML、SSR/SSG 直接吐出可渲染 HTML。
+6. **预连接**：`preconnect` 关键第三方域名，把 DNS/TCP/TLS 移出关键路径。
+
+度量：用 Lighthouse 的 "Reduce render-blocking resources" 和 DevTools Coverage 验证关键资源是否真正精简。
 
 
-**补充说明**：
 
-在实际落地 关键渲染路径如何优化 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能解释渲染路径（40%）
 - 能给出优化方法（40%）
@@ -3637,15 +4323,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为"CSS 只阻塞 JS 不阻塞渲染"：CSSOM 未完成前浏览器一帧都不画，外链 CSS 是典型首屏阻塞源。
+- 所有脚本一律加 `async`：有执行顺序依赖的脚本会随机失败，有依赖关系要用 `defer`。
+- 内联整个 CSS 文件进 HTML：HTML 体积膨胀且无法被 CDN 有效缓存，内联应只含首屏关键样式。
+- 把 LCP 大图做成 CSS background-image：它要等 CSSOM 完成后才被发现，天然排在关键路径末端，改用 `<img>` + preload。
+
+
+**延伸追问**：
+
+- `defer`、`async`、`type="module"` 三者的下载和执行时机有什么差异？
+- 为什么字体也被视为关键资源？它对 FCP 和 CLS 分别有什么影响？
+
+**相关题目**：
+
+- [FB-27-CO-B-009 浏览器渲染管线的关键阶段](#FB-27-CO-B-009)
+- [FB-27-PE-A-012 关键 CSS 提取与内联策略](#FB-27-PE-A-012)
+
+**参考资源**：
+
+- [web.dev - Critical rendering path](https://web.dev/articles/critical-rendering-path)
+- [web.dev - Eliminate render-blocking resources](https://web.dev/articles/render-blocking-resources)
 
 **口头回答版**：
-> 关键渲染路径是浏览器从接收 HTML/CSS/JS 到渲染首屏内容所经过的步骤： （代码示例） 优化方法： - 减少关键资源数量。 - 压缩关键资源体积。 - 内联关键 CSS。 - 延迟加载非关键 JS（async/defer）。
 
----
-
+> 关键渲染路径是 HTML 解析成 DOM、CSS 解析成 CSSOM，合成渲染树，再布局、绘制、合成的过程。两个核心阻塞点：CSS 会阻塞渲染，CSSOM 没好之前一帧都不画；同步 JS 会阻塞 HTML 解析。优化就是三件事：减少关键资源数量、减小体积、缩短路径。具体做法：首屏关键 CSS 内联，其余异步；JS 用 defer 或 async，有依赖用 defer；代码分割让首屏只加载必需 JS；字体、首屏大图这些晚发现的资源用 preload 提前；服务端用 CDN 和 SSR/SSG 缩短首字节时间。
 <a id="FB-27-PE-P-011"></a>
 ### FB-27-PE-P-011：图片优化有哪些常用手段？
 
@@ -3662,19 +4364,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-1. 使用现代格式：WebP、AVIF。
-2. 响应式图片：srcset + sizes。
-3. 懒加载：loading="lazy"。
-4. 压缩：TinyPNG、Squoosh。
-5. 使用 CDN 和缓存。
-6. 占位图/模糊渐进加载。
-7.  SVG 替代简单图标。
-8. 图片 CDN 动态裁剪尺寸。
+图片通常占页面传输体积的一半以上，是 LCP 优化的主战场，手段按"格式、尺寸、时机、优先级、感知"五层展开：
+
+1. **现代格式**：AVIF 比 JPEG 平均小 50% 以上，WebP 小 25-35%；用 `<picture>` 做格式降级：
+
+```html
+<picture>
+  <source srcset="hero.avif" type="image/avif">
+  <source srcset="hero.webp" type="image/webp">
+  <img src="hero.jpg" width="1200" height="600" alt="首屏图" fetchpriority="high">
+</picture>
+```
+
+注意 AVIF 解码比 WebP/JPEG 更耗 CPU，低端机大量 AVIF 反而拖慢绘制，要实测。
+
+2. **响应式尺寸**：`srcset`（w 描述符）+ `sizes` 告诉浏览器各断点下的显示宽度，避免手机加载 2400px 桌面大图；艺术方向（移动端裁切不同构图）用 `<picture>` 的 media 条件。
+3. **懒加载**：非首屏图 `loading="lazy"` + `decoding="async"`；**首屏 LCP 图禁止懒加载**。
+4. **防 CLS**：所有 `<img>` 必须写 `width`/`height` 属性（浏览器据此算出 aspect-ratio 预留空间），或用 CSS `aspect-ratio`。
+5. **压缩与 CDN**：Squoosh/TinyPNG 构建期压缩；线上用 CDN 图片服务按请求参数动态裁剪、转格式（WebP/AVIF 自动协商）。
+6. **感知优化**：LQIP（低质量占位图）或纯色/模糊占位，先给视觉反馈再渐进清晰。
+7. **小图标**：用 SVG 或 icon font 替代雪碧图，矢量且可缓存。
+
+验证：DevTools Network 按 Img 过滤看体积瀑布，Lighthouse 的 "Serve images in next-gen formats" 和 "Properly size images" 两条审计直接列出浪费。
 
 
-**补充说明**：
 
-在实际落地 图片优化有哪些常用手段 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 手段全面（50%）
 - 能结合现代浏览器特性（30%）
@@ -3683,15 +4397,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 给 LCP 首屏大图加 `loading="lazy"`：延迟了最关键资源的发现，LCP 反而变差。
+- `srcset` 只给 w 列表但不写 `sizes`：浏览器默认按 100vw 选图，侧边栏小图也会下载超大版本。
+- 图片不写 width/height：加载完成后撑开布局，CLS 飙升。
+- 全站 AVIF 一刀切：低端设备解码开销大，大图列表滚动掉帧，需要按设备实测权衡。
+
+
+**延伸追问**：
+
+- `sizes` 属性的取值逻辑是什么？写错会导致什么后果？
+- 2x/3x 高分屏应该下发多大的图？为什么 w 描述符方案比 x 描述符更实用？
+
+**相关题目**：
+
+- [FB-27-CO-B-008 图片资源优化常用手段](#FB-27-CO-B-008)
+- [FB-27-PE-A-006 图片性能优化手段](#FB-27-PE-A-006)
+
+**参考资源**：
+
+- [web.dev - Serve responsive images](https://web.dev/articles/serve-responsive-images)
+- [web.dev - Choose the right image format](https://web.dev/articles/choose-the-right-image-format)
 
 **口头回答版**：
-> 1. 使用现代格式：WebP、AVIF。 2. 响应式图片：srcset + sizes。 3. 懒加载：loading="lazy"。 4. 压缩：TinyPNG、Squoosh。
 
----
-
+> 图片优化我一般分五层：格式上 AVIF 最优、WebP 兜底、picture 标签做降级，但 AVIF 解码耗 CPU，低端机要实测；尺寸上用 srcset 加 sizes 做响应式，别让手机下载桌面大图；时机上非首屏 lazy，首屏 LCP 图绝对不能懒加载，还要 fetchpriority="high"；稳定性上所有图片写死宽高或用 aspect-ratio，防止 CLS；感知上用 LQIP 占位渐进加载。工程上再配合 CDN 动态裁剪和构建期压缩，小图标直接用 SVG。最后用 Lighthouse 的两条图片审计验证有没有浪费。
 <a id="FB-27-PE-P-012"></a>
 ### FB-27-PE-P-012：如何优化首屏加载时间？
 
@@ -3708,19 +4438,24 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-1. 代码分割和懒加载，减少首屏 JS。
-2. 内联关键 CSS，异步加载非关键 CSS。
-3. 图片懒加载和格式优化。
-4. 使用 CDN 和 HTTP 缓存。
-5. 预加载关键资源。
-6. 服务端渲染（SSR）或静态生成（SSG）。
-7. 减少第三方脚本阻塞。
-8. 启用 Brotli/Gzip 压缩。
+首屏时间由"TTFB → 资源下载 → 解析执行 → 渲染"四段构成，优化要按段拆解、用数据驱动优先级，而不是把手段清单背一遍：
+
+1. **缩短 TTFB**：CDN 分发、边缘缓存 HTML、SSR/SSG 提前生成、接口聚合与缓存。TTFB 是后续一切的前提，TTFB 差则 LCP 必然差。
+2. **减少渲染阻塞**：
+   - 关键 CSS 内联，非关键 CSS 异步（`media="print"` 技巧或 JS 加载）；
+   - JS 全部 `defer`/`type="module"`，第三方脚本一律异步、能延后到交互后就延后；
+   - 代码分割 + 路由懒加载，首屏 JS gzip 后控制在 200KB 量级。
+3. **优化 LCP 资源**：
+   - LCP 大图：`<img>` 而非 background-image，`fetchpriority="high"`，必要时 preload；
+   - 图片用 WebP/AVIF + 响应式 srcset；
+   - 字体 `font-display: swap` + 关键字体 preload，避免 FOIT 阻塞文字渲染。
+4. **感知优化**：骨架屏/SSR 直出 HTML，让用户尽早看到内容框架；非首屏模块懒加载。
+5. **缓存与协议**：静态资源 hash + 一年强缓存，HTTP/2 或 HTTP/3，Brotli 压缩。
+
+验证闭环：Lab 用 Lighthouse（Slow 4G + 4x CPU 节流）看 FCP/LCP，Field 用 web-vitals 采集 RUM p75；优化项按"预期收益 × 实施成本"排序，优先做图片、渲染阻塞、缓存这三类高收益低成本项。
 
 
-**补充说明**：
 
-在实际落地 优化首屏加载时间 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 优化方向全面（50%）
 - 能区分关键与非关键资源（30%）
@@ -3729,15 +4464,32 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 盲目上 SSR 但不做任何缓存：每次请求都服务端实时渲染，TTFB 反而比 CSR 的静态 HTML 更差。
+- LCP 图用 CSS background-image：无法被 preload 和 fetchpriority 加速，天然晚于 CSSOM 完成才请求。
+- 所有第三方脚本（埋点、客服、AB 实验）同步放在 head：任何一个慢都直接卡住首屏。
+- 只优化加载不看执行：首屏 JS 体积降了但同步执行 1 秒，INP 和白屏后的可交互时间依然差。
+
+
+**延伸追问**：
+
+- 你的优化项是如何排序的？用什么数据证明某项优化值得先做？
+- 首屏优化到什么程度算"够"？如何防止后续迭代把成果吃回去？
+
+**相关题目**：
+
+- [FB-27-PE-A-005 首屏加载性能优化清单](#FB-27-PE-A-005)
+- [FB-27-SC-A-009 如何优化首屏白屏时间](#FB-27-SC-A-009)
+- [FB-27-CP-R-004 大型电商首页性能优化策略](#FB-27-CP-R-004)
+
+**参考资源**：
+
+- [web.dev - Fast load times](https://web.dev/articles/fast)
+- [web.dev - Optimize LCP](https://web.dev/articles/optimize-lcp)
 
 **口头回答版**：
-> 1. 代码分割和懒加载，减少首屏 JS。 2. 内联关键 CSS，异步加载非关键 CSS。 3. 图片懒加载和格式优化。 4. 使用 CDN 和 HTTP 缓存。
 
----
-
+> 我把首屏拆成四段来优化：TTFB 段用 CDN、边缘缓存和 SSR/SSG 缩短；下载段控制体积，首屏 JS 压到 200KB 以内、图片用 WebP/AVIF、开 Brotli；解析执行段消除渲染阻塞，关键 CSS 内联、JS 全 defer、第三方脚本一律异步；渲染段优化 LCP，首屏大图用 img 标签加 fetchpriority="high"，字体 swap 加 preload。感知上用骨架屏让用户早点看到东西。验证不能少：实验室用 Lighthouse 加节流复测，线上用 web-vitals 看 p75，优化项按收益和成本排序，先做图片、渲染阻塞、缓存这三个性价比最高的。
 <a id="FB-27-PE-P-013"></a>
 ### FB-27-PE-P-013：什么是长任务（Long Task）？如何优化？
 
@@ -3754,20 +4506,47 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-长任务是指执行时间超过 50ms 的主线程任务，会阻塞用户交互和渲染。
+长任务（Long Task）指**占用主线程超过 50ms 的 JS 执行任务**。50ms 来自 RAIL 模型：用户输入需要在 100ms 内响应，预留事件处理和渲染时间后，单个任务最多占 50ms。长任务直接推高 TBT（实验室指标）和 INP（真实用户指标），表现为点击没反应、滚动掉帧、输入卡顿。
 
-优化方法：
+识别方式：
 
-- 把大任务拆分成多个小任务（requestIdleCallback、setTimeout、scheduler）。
-- 使用 Web Worker 处理计算密集型任务。
-- 虚拟列表减少渲染量。
-- 避免在主线程做大量数据转换。
-- 使用 Time Slicing（React Concurrent Features）。
+- DevTools Performance 面板中红色三角标记的任务，attribution 可定位到具体脚本；
+- `PerformanceObserver` 线上监控：
+
+```javascript
+new PerformanceObserver(list => {
+  for (const entry of list.getEntries()) {
+    report({ duration: entry.duration, name: entry.name });
+  }
+}).observe({ entryTypes: ['longtask'] });
+```
+
+优化手段：
+
+1. **任务切片，主动让出主线程**：
+
+```javascript
+const yieldToMain = () =>
+  'scheduler' in window && scheduler.yield
+    ? scheduler.yield()
+    : new Promise(r => setTimeout(r, 0));
+
+async function processAll(items) {
+  for (let i = 0; i < items.length; i += 200) {
+    items.slice(i, i + 200).forEach(handle);
+    await yieldToMain(); // 每批之后让出，浏览器有机会响应输入和渲染
+  }
+}
+```
+
+注意：**Promise 微任务不会让出主线程**，`await Promise.resolve()` 之后仍在本轮任务内，必须用宏任务（setTimeout / scheduler.yield / postMessage）。
+
+2. **计算卸载到 Web Worker**：大数据处理、编解码、复杂序列化，用 Transferable 转移大数据避免拷贝。
+3. **按优先级调度**：用户输入优先，`scheduler.postTask` 或 React 的并发特性（startTransition）把非紧急更新标记为低优先级；`navigator.scheduling.isInputPending()` 可在循环中检测是否有输入等待，有就立即让出。
+4. **从源头减负**：虚拟列表减少 DOM 量、避免循环内强制同步布局、大数据结构转换前置到构建期或服务端。
 
 
-**补充说明**：
 
-在实际落地 长任务（Long Task）如何优化 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 理解长任务概念（30%）
 - 能给出优化方法（50%）
@@ -3776,15 +4555,32 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 以为 `await Promise.resolve()` 就能把长任务"切片"：微任务在当前宏任务结束后立即执行，期间浏览器仍无法渲染和响应输入，必须用宏任务让出。
+- 切片后不控制批次粒度：每批只做几条数据，让出开销反而超过收益，要按实测调整 chunk 大小（每批控制在 10-30ms）。
+- 切片中途不检查取消条件：页面已卸载或数据已过期，剩余批次还在执行，浪费主线程甚至写脏状态。
+- 把所有计算都塞 Web Worker：小任务通信成本（序列化 + 拷贝）超过收益，Worker 只用于真正的计算密集任务。
+
+
+**延伸追问**：
+
+- `scheduler.yield()` 和 `setTimeout(0)` 在任务调度顺序上有什么区别？
+- `isInputPending()` 适合解决什么问题？它有什么浏览器兼容限制？
+
+**相关题目**：
+
+- [FB-27-CA-A-004 长任务与主线程阻塞分析](#FB-27-CA-A-004)
+- [FB-27-PE-P-002 JavaScript 执行性能优化](#FB-27-PE-P-002)
+- [FB-27-CD-P-004 实现基于 requestIdleCallback 的任务调度器](#FB-27-CD-P-004)
+
+**参考资源**：
+
+- [web.dev - Optimize long tasks](https://web.dev/articles/optimize-long-tasks)
+- [web.dev - Scheduler API](https://web.dev/articles/scheduler)
 
 **口头回答版**：
-> 长任务是指执行时间超过 50ms 的主线程任务，会阻塞用户交互和渲染。 优化方法： - 把大任务拆分成多个小任务（requestIdleCallback、setTimeout、scheduler）。 - 使用 Web Worker 处理计算密集型任务。 - 虚拟列表减少渲染量。
 
----
-
+> 长任务就是占用主线程超过 50 毫秒的 JS 任务，50 毫秒来自 RAIL 模型——用户输入要在 100 毫秒内响应。它会直接推高 INP，表现为点击没反应、滚动卡。识别用 DevTools 的红三角或 PerformanceObserver 的 longtask。优化三板斧：一是任务切片，每执行一小批就用 scheduler.yield 或 setTimeout 让出主线程，注意微任务不算让出，必须是宏任务；二是计算密集任务放 Web Worker，大数据用 Transferable 转移；三是按优先级调度，输入优先，可以用 scheduler.postTask 或者循环里查 isInputPending。切片还要注意批次粒度和中途取消条件，别在页面卸载后还继续跑。
 <a id="FB-27-PE-P-014"></a>
 ### FB-27-PE-P-014：你如何制定性能预算（Performance Budget）？
 
@@ -3801,43 +4597,72 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-制定方法：
+性能预算是给关键指标和资源体积设定的**可执行上限**，目的是把性能从"靠自觉"变成"有门禁"。制定分四步：
 
-1. 采集当前性能基线。
-2. 根据业务目标设定可接受阈值。
-3. 把预算分解到具体指标：JS 大小、图片大小、请求数、LCP、INP 等。
-4. 在 CI 中集成检测，超预算时阻止合并。
-5. 定期复盘和调整预算。
+1. **采基线**：取线上稳定运行 2-4 周的 RUM 数据（p75）和 Lighthouse 实验室数据，得到当前水平。基线 ≠ 目标，是预算的起点。
+2. **定指标分层**：预算要覆盖四类，单一维度容易顾此失彼：
 
-示例：
+| 类型 | 示例 | 典型值 |
+|------|------|--------|
+| 时间类 | LCP、INP、FCP、TTFB | LCP ≤ 2.5s、INP ≤ 200ms |
+| 体积类 | 首屏 JS/CSS/图片 gzip 后体积 | 首屏 JS ≤ 200KB |
+| 数量类 | 请求数、第三方脚本数、字体数 | 首屏请求 ≤ 50 |
+| 分数类 | Lighthouse Performance | ≥ 90 |
 
-- 首屏 JS ≤ 200KB（gzip）
-- 图片总大小 ≤ 1MB
-- 第三方脚本 ≤ 3 个
-- LCP ≤ 2.5s
+预算 = 基线 + 容差（如 +10%），目标 = 行业推荐值（Core Web Vitals 良好线），两者分开管理：预算防回退，目标做规划。
+
+3. **落地 CI 门禁**：Lighthouse CI 跑时间指标，size-limit / bundlesize 卡体积，PR 超标即阻塞；配置示例：
+
+```json
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "total-byte-weight": ["warn", { "maxNumericValue": 500000 }]
+      }
+    }
+  }
+}
+```
+
+4. **治理机制**：硬门禁（核心指标阻塞合并）+ 软门禁（次要指标警告）+ 豁免流程（紧急业务可申请临时放宽，登记技术债限期恢复）；每季度随业务增长 review 调整，防止预算被无限放松或长期红灯被无视。
 
 
-**补充说明**：
 
-在实际落地 你如何制定性能预算（Performance Budget） 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能解释性能预算概念（30%）
 - 能说明制定步骤（40%）
 - 能给出具体指标（30%）
 
 ---
-## 三、架构级题
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 预算直接照抄 Google 推荐阈值，与现状差距太大，CI 长期红灯，团队索性忽略门禁，预算形同虚设——正确做法是从基线起步逐步收紧。
+- 只设 Lighthouse 分数预算：实验室分数受环境影响波动大，也容易被"针对性优化"刷高，必须配合体积和 RUM 指标。
+- 预算写进文档但 CI 不卡点，超标照样合并，半年后性能全面回退。
+- 从不 review 预算：业务增长、新设备占比变化后，旧预算要么过松要么过紧。
+
+
+**延伸追问**：
+
+- 性能预算超标，但业务方要求必须按期上线，你会怎么处理？
+- 如何防止团队在长期迭代中把预算一点点放松到失去约束力？
+
+**相关题目**：
+
+- [FB-27-SD-R-002 性能预算与 CI 门禁系统设计](#FB-27-SD-R-002)
+- [FB-27-SD-R-003 性能基线的建立与维护](#FB-27-SD-R-003)
+
+**参考资源**：
+
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
 
 **口头回答版**：
-> 制定方法： 1. 采集当前性能基线。 2. 根据业务目标设定可接受阈值。 3. 把预算分解到具体指标：JS 大小、图片大小、请求数、LCP、INP 等。 4. 在 CI 中集成检测，超预算时阻止合并。
 
----
-
+> 制定性能预算分四步：先采基线，取线上稳定期的 RUM p75 数据；再分层定指标，时间类像 LCP 2.5 秒、INP 200 毫秒，体积类像首屏 JS 200KB，还有请求数和 Lighthouse 分数，预算值取基线加容差；然后落地到 CI，Lighthouse CI 卡时间指标，size-limit 卡体积，PR 超标就阻塞；最后要有治理，核心指标硬门禁、次要指标软警告，紧急情况走豁免流程记技术债，每季度 review 一次。最容易踩的坑是一上来就照抄 Google 阈值，CI 天天红灯，最后没人理，预算就废了——要从基线起步逐步收紧。
 <a id="FB-27-SD-R-007"></a>
 ### FB-27-SD-R-007：设计一个面向百万级 DAU 的内容平台的性能优化体系。
 
@@ -3854,20 +4679,19 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-体系包括：
+**设计思路**：百万 DAU 内容平台的主要矛盾是"分发规模"和"内容时效性"的平衡，性能体系要覆盖接入、渲染、资源、缓存、监控、组织六层：
 
-1. **接入层**：CDN、边缘缓存、HTTP/3、Brotli。
-2. **渲染层**：SSR/SSG、流式渲染、骨架屏、关键 CSS 内联。
-3. **资源层**：代码分割、懒加载、图片优化、公共依赖共享。
-4. **网络层**：预加载、预连接、BFF 聚合、API 缓存。
-5. **缓存层**：HTTP 缓存、Service Worker、Memory Cache。
-6. **监控层**：RUM + Lab 数据、性能预算、告警。
-7. **组织层**：性能作为 Code Review 和迭代 KPI。
+1. **接入层**：全站 CDN，静态资源 hash + 一年强缓存 + immutable；HTML 按页面类型分级——首页/频道页 `s-maxage=60, stale-while-revalidate`，详情页 ISR；HTTP/3 + Brotli。
+2. **渲染层**：内容页 SSG/ISR 为主，配合流式 SSR 让首屏先到；骨架屏 + 关键 CSS 内联；个性化模块（推荐流、用户状态）客户端二次拉取或边缘注入，避免个性化内容穿透缓存打爆源站。
+3. **资源层**：路由级代码分割；图片走 CDN 图片服务（WebP/AVIF 自动协商、按容器宽度动态裁剪）；字体子集化 + swap；第三方脚本（广告、统计）统一容器管理、异步加载、超时下线。
+4. **缓存层**：浏览器 HTTP 缓存 → CDN 边缘缓存 → Service Worker 兜底 → 源站对象存储多级递进；热点内容预热推送；缓存 key 剔除无关 Cookie/参数，保证命中率。
+5. **突发与大促**：容量按峰值 × 安全系数评估 CDN 带宽和源站回源能力；降级预案——接口超时返回缓存旧数据、非核心楼层开关、图片降质；限流保护源站。
+6. **监控与治理**：RUM 采集 LCP/INP/CLS 按页面模板、地域、设备分组（采样率可控）；性能预算进 CI；告警用滑动窗口防毛刺；性能纳入迭代验收项。
+
+关键取舍：内容平台缓存命中率是生命线，一切个性化设计都要回答"这部分还能不能缓存"；监控全量采集成本不可接受，必须采样 + 核心页面全量。
 
 
-**补充说明**：
 
-在实际落地 设计一个面向百万级 DAU 的内容平台的性能优化体系。 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 覆盖多个层次（50%）
 - 能说明关键决策理由（30%）
@@ -3876,15 +4700,32 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 只谈前端手段（压缩、懒加载），不谈 CDN 和边缘缓存——百万 DAU 下主要瓶颈在分发，不在单个页面。
+- 个性化内容全量 SSR：每个请求都回源渲染，流量高峰直接打爆源站，个性化应下沉到客户端或边缘。
+- RUM 全量采集不做采样：带宽、存储、计算成本失控，且没有按页面模板分组，数据无法指导优化。
+- 没有降级预案：大促期间接口抖动直接导致全站白屏。
+
+
+**延伸追问**：
+
+- 推荐流这类强个性化区域，如何设计才能既实时又不牺牲整页缓存命中率？
+- 热点事件导致某篇内容流量瞬间放大 100 倍，体系里哪些环节会先承压，如何应对？
+
+**相关题目**：
+
+- [FB-27-SC-R-005 CDN 缓存与边缘计算架构设计](#FB-27-SC-R-005)
+- [FB-27-CP-R-004 大型电商首页性能优化策略](#FB-27-CP-R-004)
+- [FB-27-SD-R-001 前端性能监控与告警系统设计](#FB-27-SD-R-001)
+
+**参考资源**：
+
+- [web.dev - Content delivery networks](https://web.dev/articles/content-delivery-networks)
+- [web.dev - Rendering on the Web](https://web.dev/articles/rendering-on-the-web)
 
 **口头回答版**：
-> 体系包括： 1. 接入层：CDN、边缘缓存、HTTP/3、Brotli。 2. 渲染层：SSR/SSG、流式渲染、骨架屏、关键 CSS 内联。 3. 资源层：代码分割、懒加载、图片优化、公共依赖共享。 4. 网络层：预加载、预连接、BFF 聚合、API 缓存。
 
----
-
+> 百万 DAU 内容平台的性能体系，核心矛盾是分发规模和内容时效性的平衡，我分六层讲。接入层全 CDN，静态资源长缓存，HTML 按页面类型分级缓存；渲染层内容页用 SSG 和 ISR，个性化模块不下钻到 SSR，放客户端或边缘做，保护缓存命中率；资源层路由分包、图片走 CDN 动态处理、字体子集化、第三方脚本统一治理；缓存层浏览器、CDN、Service Worker、源站多级递进，热点预热；突发场景要有容量评估和降级预案，接口超时回旧数据、非核心楼层可开关；监控层 RUM 按页面模板分组采集、采样控成本，预算进 CI，告警防毛刺。所有设计里最关键的一条原则是：每加一个个性化功能，都要先回答它还能不能缓存。
 <a id="FB-27-PE-R-001"></a>
 ### FB-27-PE-R-001：性能优化中，Lab 数据和 RUM 数据有什么区别？应该如何结合使用？
 
@@ -3901,19 +4742,24 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-- **Lab 数据**：在受控环境（如 Lighthouse）下测试，可复现、便于调试，但不能代表真实用户。
-- **RUM 数据**：采集真实用户数据，反映实际体验，但变量多、难以复现。
+| 维度 | Lab 数据（实验室） | RUM 数据（真实用户监控） |
+|------|-------------------|------------------------|
+| 来源 | Lighthouse、WebPageTest，受控环境 | 真实用户浏览器（web-vitals、CrUX） |
+| 环境 | 固定网络/CPU 节流，可复现 | 真实设备、网络、缓存状态 |
+| 优势 | 可调试、可对比、适合 CI 门禁 | 反映真实分布，含长尾用户 |
+| 局限 | 覆盖不了用户环境差异 | 噪声大、需要样本量、不能精细调试 |
+| 典型指标 | LCP、TBT、CLS、Speed Index | LCP、INP、CLS、TTFB、自定义业务指标 |
 
-结合使用：
+架构层面的结合方式（不是简单的"都用"）：
 
-- 用 Lab 数据做 CI 门禁和本地优化验证。
-- 用 RUM 数据发现真实问题、设定优化优先级。
-- 两者相互补充，不要只看一个。
+1. **RUM 定方向和基线**：用 p75/p90 按页面、设备、网络分组，决定优化优先级和资源投入；优化目标也用 RUM 口径定义（如"LCP p75 从 3.2s 降到 2.5s"）。
+2. **Lab 做门禁和回归**：CI 里跑 Lighthouse，与基线对比防回退；调试时用 Lab 复现 RUM 发现的问题。
+3. **口径对齐**：Lab 的 TBT 是 RUM 的 INP 的代理指标，两者不能互换对比绝对值；Lab 环境（设备、网络、地理位置）要尽量贴近主流用户画像，否则门禁失去代表性。
+4. **异常闭环**：RUM 告警 → Lab 复现定位 → 修复 → CI 门禁防止复发 → RUM 验证收益。
+5. **注意采样与统计**：RUM 小样本不看高分位；AB 实验分桶时保证组间用户结构一致，否则把人群差异误读为性能变化。
 
 
-**补充说明**：
 
-在实际落地 性能优化中，Lab 数据和 RUM 数据有什么区别应该如何结合使用 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 能区分两种数据（40%）
 - 能说明各自优缺点（30%）
@@ -3922,15 +4768,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 用 Lighthouse 单次跑分（还是本地高配机）给优化验收盖章：Lab 分数波动大，且与线上用户环境无关。
+- RUM 样本量不足就分析 p99：极端值全是噪声，应先保证分桶样本量再谈分位数。
+- 把 TBT（Lab）和 INP（Field）当成同一指标直接对比：TBT 是静态加载期的阻塞总量，INP 是全生命周期真实交互延迟。
+- Lab 测试环境与主流用户画像脱节：用户主要是东南亚低端安卓 + 3G，测试却用美国桌面 + 光纤，优化方向完全跑偏。
+
+
+**延伸追问**：
+
+- RUM 显示 LCP 差，但 Lab 环境怎么都复现不出来，你会怎么排查？
+- 如何让 CI 里的 Lab 数据与 RUM 数据建立可追踪的映射关系？
+
+**相关题目**：
+
+- [FB-27-CO-P-005 实验室数据与真实用户数据的区别](#FB-27-CO-P-005)
+- [FB-27-SD-R-001 前端性能监控与告警系统设计](#FB-27-SD-R-001)
+
+**参考资源**：
+
+- [web.dev - Lab and field data](https://web.dev/articles/lab-and-field-data)
+- [web.dev - Measure performance in the field](https://web.dev/articles/field-data)
 
 **口头回答版**：
-> - Lab 数据：在受控环境（如 Lighthouse）下测试，可复现、便于调试，但不能代表真实用户。 - RUM 数据：采集真实用户数据，反映实际体验，但变量多、难以复现。 结合使用： - 用 Lab 数据做 CI 门禁和本地优化验证。 - 用 RUM 数据发现真实问题、设定优化优先级。
 
----
-
+> Lab 数据是在受控环境里测的，像 Lighthouse、WebPageTest，优点是可复现、可调试，适合 CI 门禁；RUM 是真实用户数据，反映真实分布和长尾，适合定基线、定优先级和验收。结合方式：用 RUM 的 p75、p90 定优化方向和目标；用 Lab 在 CI 里防回退、在本地复现问题；RUM 告警了用 Lab 定位修复，再用 RUM 验证收益。两个坑要注意：TBT 和 INP 不是一回事，不能拿 Lab 的绝对值和线上比；Lab 的测试环境要贴近真实用户画像，不然优化方向会跑偏。
 <a id="FB-27-PE-R-002"></a>
 ### FB-27-PE-R-002：你如何处理第三方脚本对性能的影响？
 
@@ -3947,20 +4809,23 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-处理方法：
+第三方脚本（统计、广告、AB 实验、客服、支付）是性能劣化和稳定性事故的高发源，治理分五步：
 
-1. 评估必要性：删除不必要的第三方脚本。
-2. 异步加载：使用 async/defer，避免阻塞解析。
-3. 延迟加载：非关键脚本延迟到交互后加载。
-4. 预连接：preconnect 第三方域名。
-5. 自托管：把关键第三方脚本放到自己 CDN。
-6. 监控：跟踪第三方脚本的加载时间和错误。
-7. 使用 Web Worker 加载部分脚本。
+1. **盘点与归因**：列出全部第三方脚本，用 DevTools Network 的第三方过滤、Performance 的 Long Task attribution、Lighthouse 的 "Reduce the impact of third-party code" 审计，量化每个脚本的下载体积、主线程耗时、Cookie/请求数。
+2. **收益评估与下线**：和业务确认每个脚本的实际用途与数据价值，停用无人认领的；营销期临时加的脚本建立到期自动下线机制。
+3. **加载策略**：
+   - 一律 `async`/`defer`，禁止同步阻塞 head；
+   - 非关键脚本延迟到 load 后或首次交互后加载；
+   - 非立即需要的用 Facade 模式：先渲染静态占位（如客服按钮图片），点击后才加载真实脚本；
+   - `preconnect` 其域名，把建连成本移出关键路径。
+4. **隔离与容错**：
+   - 对主线程消耗大的脚本用 Partytown 移入 Web Worker；
+   - 加载加超时和 try/catch 降级，第三方挂了不能拖垮首屏；
+   - iframe 沙箱隔离不可信脚本。
+5. **持续监控**：监控第三方域名的请求耗时和错误率，纳入性能预算（如"第三方脚本总计 ≤ 100KB、长任务 ≤ 200ms"），续约或新增脚本需过评审。
 
 
-**补充说明**：
 
-在实际落地 你如何处理第三方脚本对性能的影响 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 方法全面（50%）
 - 有删除不必要脚本的意识（20%）
@@ -3969,15 +4834,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 营销活动期临时加的追踪脚本，活动结束后无人下线，一年后页面上挂着十几个僵尸脚本。
+- 有执行顺序依赖的脚本也加 `async`：功能随机失败且难以复现，有依赖必须用 `defer` 或自编排加载顺序。
+- 第三方脚本无超时无降级：对方域名故障时自家页面白屏，把单点故障引入了自己的可用性模型。
+- 只看脚本的下载体积，不看它加载后动态拉取的二级资源和长任务：一个 10KB 的 loader 可能拖入 500KB 二级脚本。
+
+
+**延伸追问**：
+
+- 如何量化某个第三方脚本（如客服 widget）的业务收益，以判断它值不值得其性能成本？
+- GTM 这类标签容器让业务方可以绕过前端直接上线脚本，如何做治理？
+
+**相关题目**：
+
+- [FB-27-PE-A-008 如何优化第三方脚本性能](#FB-27-PE-A-008)
+- [FB-27-CP-R-004 大型电商首页性能优化策略](#FB-27-CP-R-004)
+
+**参考资源**：
+
+- [web.dev - Third-party JavaScript performance](https://web.dev/articles/third-party-javascript)
+- [Partytown](https://partytown.builder.io/)
 
 **口头回答版**：
-> 处理方法： 1. 评估必要性：删除不必要的第三方脚本。 2. 异步加载：使用 async/defer，避免阻塞解析。 3. 延迟加载：非关键脚本延迟到交互后加载。 4. 预连接：preconnect 第三方域名。
 
----
-
+> 第三方脚本治理我分五步。第一步盘点归因，用 Lighthouse 的第三方审计和 Performance 的 attribution，把每个脚本的体积和主线程耗时量化出来；第二步收益评估，没人认领的、营销残留的统一下线，临时脚本建到期机制；第三步加载策略，全部 async 或 defer，非关键的延迟到交互后，客服这类用 Facade 先渲染占位图、点击才加载真脚本；第四步隔离容错，重的用 Partytown 放 Web Worker，加载加超时降级，第三方挂了不能拖垮首屏；第五步持续监控，把第三方体积和耗时写进性能预算，新增要评审。最容易忽略的是 loader 型脚本，本体很小但会动态拉一堆二级资源。
 <a id="FB-27-PE-R-003"></a>
 ### FB-27-PE-R-003：在团队中如何推动性能优化落地？
 
@@ -3994,20 +4875,29 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-推动方法：
+性能优化的最大难点不是技术，而是**让优化成果可持续**。推动落地分四个层面：
 
-1. 建立性能指标和监控体系，用数据说话。
-2. 制定性能预算并集成到 CI。
-3. 把性能纳入 Code Review checklist。
-4. 定期组织性能优化专项。
-5. 分享性能优化案例和最佳实践。
-6. 与产品、设计协作，平衡视觉体验和性能。
-7. 设立性能优化目标和奖励机制。
+1. **数据化（让问题可见）**：
+   - 先建 RUM 监控和性能大盘，让 LCP/INP/CLS、包体积、请求数对全员可见；
+   - 把指标换算成业务语言：WPO Stats 类案例（加载每快 100ms 转化提升 X%），用"跳出率、转化率、人均浏览深度"向管理层证明 ROI，争取资源。
+
+2. **制度化（让回退有代价）**：
+   - 性能预算进 CI：Lighthouse CI + size-limit，PR 超标阻塞合并；
+   - Code Review checklist 加入性能项：新图片是否压缩和设宽高、新依赖是否评估体积、长列表是否虚拟化；
+   - 发布流程加入性能回归对比，劣化可回滚。
+
+3. **目标化（让优化排上日程）**：
+   - 性能目标进迭代 OKR，和业务收入指标挂钩，而不是"有空再优化"；
+   - 设立性能 owner（虚线角色）：负责预算维护、门禁豁免审批、季度 review；
+   - 每个迭代预留固定配额（如 10-20%）偿还性能技术债。
+
+4. **文化（让优秀实践复制）**：
+   - 把优化手段沉淀进脚手架和组件库（图片组件默认懒加载+宽高、字体策略内置），让"正确的路是最省事的路"；
+   - 定期分享优化案例和翻车复盘，让团队理解"为什么"而不只是"怎么做"；
+   - 对性能改善显著的团队公开认可，形成正反馈。
 
 
-**补充说明**：
 
-在实际落地 在团队中如何推动性能优化落地 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 有体系化推动思路（50%）
 - 强调数据和工具（30%）
@@ -4016,15 +4906,31 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 靠一两次"性能专项冲刺"优化，没有 CI 门禁，三个月后指标全面回退——性能是持续治理，不是一次性项目。
+- 只向管理层汇报"LCP 从 3.2s 降到 2.4s"，不换算成业务收益，拿不到后续资源。
+- 目标定成"Lighthouse 100 分"：团队为刷分做有损可维护性的 hack，指标达成了体验没改善。
+- 优化方案要求业务代码大规模改造，落地成本太高，最终束之高阁——优先沉淀到框架和组件层，让业务无感受益。
+
+
+**延伸追问**：
+
+- 性能预算超标时，谁有权批准豁免？豁免机制如何防止被滥用？
+- 如何把性能目标写进 OKR 又不导致团队刷指标？
+
+**相关题目**：
+
+- [FB-27-PE-R-009 前端性能优化的顶层方法论](#FB-27-PE-R-009)
+- [FB-27-SD-R-002 性能预算与 CI 门禁系统设计](#FB-27-SD-R-002)
+
+**参考资源**：
+
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+- [WPO Stats - 性能优化业务案例](https://wpostats.com/)
 
 **口头回答版**：
-> 推动方法： 1. 建立性能指标和监控体系，用数据说话。 2. 制定性能预算并集成到 CI。 3. 把性能纳入 Code Review checklist。 4. 定期组织性能优化专项。
 
----
-
+> 推动性能落地，技术只占一半，另一半是让成果可持续。我一般从四层做：数据化，先建监控大盘让问题可见，再把指标换算成业务语言跟管理层要资源；制度化，性能预算进 CI，PR 超标阻塞合并，Code Review 加性能检查项，发布前后做回归对比；目标化，性能进迭代 OKR 并设性能 owner，每个迭代留固定配额还技术债；文化上，把最佳实践沉淀进脚手架和组件库，比如图片组件默认懒加载加宽高，让业务同学无感受益，再配案例分享形成正反馈。最忌讳的是搞一次性性能冲刺，没有门禁兜底，三个月就回退。
 <a id="FB-27-PE-R-005"></a>
 ### FB-27-PE-R-005：现代前端框架（如 React 18）提供了哪些性能优化特性？
 
@@ -4041,15 +4947,27 @@ DOM + CSSOM → Render Tree → Layout → Paint → Composite
 
 **参考答案**：
 
-React 18 主要特性：
+React 18 的性能特性主线是**并发渲染（Concurrent Rendering）**：渲染变成可中断、可恢复的，高优先级更新（用户输入）可以打断低优先级渲染，直接改善交互响应。
 
-1. **Concurrent Rendering**：可中断渲染，提升交互响应。
-2. **Automatic Batching**：自动批量更新状态，减少重渲染。
-3. **Transitions**：区分紧急更新和非紧急更新。
-4. **Suspense 改进**：支持数据获取和流式 SSR。
-5. **startTransition**：把非紧急更新标记为 transition。
-6. **useDeferredValue**：延迟某些值的更新，避免阻塞关键渲染。
-7. **React Server Components**：减少客户端 JS 体积。
+1. **Automatic Batching**：18 之前只有 React 事件里的 setState 会批处理；18 起 setTimeout、Promise、原生事件里的多次 setState 也自动合并为一次渲染，减少无效重渲染。
+2. **Transitions**：用 `startTransition` / `useTransition` 把非紧急更新（搜索结果列表重渲染）标记为低优先级，输入框回显这类紧急更新保持即时：
+
+```jsx
+const [isPending, startTransition] = useTransition();
+function onChange(e) {
+  setQuery(e.target.value);            // 紧急：输入框立刻更新
+  startTransition(() => {
+    setFilteredList(heavyFilter(e.target.value)); // 非紧急：可被打断
+  });
+}
+```
+
+3. **useDeferredValue**：把某个值延迟到空闲时再更新，适合"输入驱动昂贵子树"但子树自己拿不到输入源的场景。
+4. **Suspense 增强与流式 SSR**：服务端按 Suspense 边界分块流式输出 HTML，客户端 **Selective Hydration**——已到达的块先 hydrate，用户点击某块时该块优先水合，显著改善大页面的 FCP 和 INP。
+5. **React Server Components**（后续落地）：组件在服务端执行，产物不发客户端 JS，直接减小 bundle 和 hydration 成本。
+
+注意点：并发不是多线程，仍是单线程调度；transition 滥用会让本该即时的反馈变迟钝；并发特性只在 `createRoot` 下生效。
+
 
 **评分维度**：
 - 能列举特性（50%）
@@ -4059,15 +4977,31 @@ React 18 主要特性：
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把 Concurrent Rendering 理解成多线程并行渲染：它仍是单线程，本质是"可中断、可优先排序"的调度。
+- 所有 setState 都包 `startTransition`：输入框回显等紧急更新也被降级，用户感觉打字卡顿，应只包裹真正昂贵的派生更新。
+- 在受控输入框本体上用 `useDeferredValue`，导致输入回显延迟，体感变差；它应用在被延迟值驱动的昂贵子树上。
+- 仍用 `ReactDOM.render` 挂载，并发特性全部不生效，误以为"升级了 React 18 就有并发能力"。
+
+
+**延伸追问**：
+
+- Selective Hydration 是如何改善 INP 的？它解决了传统 SSR hydrate 的什么问题？
+- `useDeferredValue` 和 `startTransition` 的适用场景如何区分？
+
+**相关题目**：
+
+- [FB-27-CD-A-006 React.memo、useMemo、useCallback 的使用边界](#FB-27-CD-A-006)
+- [FB-27-CO-A-015 SSR 与 CSR 的性能权衡](#FB-27-CO-A-015)
+
+**参考资源**：
+
+- [React 官方博客 - React 18](https://react.dev/blog/2022/03/29/react-v18)
+- [react.dev - useTransition](https://react.dev/reference/react/useTransition)
 
 **口头回答版**：
-> React 18 主要特性： 1. Concurrent Rendering：可中断渲染，提升交互响应。 2. Automatic Batching：自动批量更新状态，减少重渲染。 3. Transitions：区分紧急更新和非紧急更新。 4. Suspense 改进：支持数据获取和流式 SSR。
 
----
-
+> React 18 的性能主线是并发渲染：渲染可中断可恢复，紧急更新能插队。具体特性：一是自动批处理，setTimeout、Promise 里的多次 setState 也合并成一次渲染；二是 Transitions，用 startTransition 把列表筛选这种昂贵更新降级，输入框保持即时响应；三是 useDeferredValue，把驱动昂贵子树的值延迟更新；四是 Suspense 增强和流式 SSR，HTML 分块输出，客户端选择性水合，用户点哪块先水合哪块，对大页面 INP 改善明显；再往后是 Server Components，直接减少客户端 JS。要注意并发不是多线程，transition 别滥用，输入框回显必须保持紧急，而且这些特性只在 createRoot 下生效。
 <a id="FB-27-PE-R-006"></a>
 ### FB-27-PE-R-006：如何平衡性能优化和开发效率？
 
@@ -4084,19 +5018,29 @@ React 18 主要特性：
 
 **参考答案**：
 
-平衡策略：
+平衡的本质是：**性能是约束条件，不是无止境的追求目标**。方法论是"底线自动化 + 关键路径人工优化 + 拒绝过度设计"：
 
-1. 设定合理目标，不过度优化。
-2. 把性能优化工具化、自动化（如 CI 检测、构建优化）。
-3. 优先优化关键路径和高流量页面。
-4. 建立公共组件和最佳实践，减少重复投入。
-5. 用性能预算约束，而不是临时救火。
-6. 让性能优化成为日常开发习惯，而不是独立项目。
+1. **用预算代替追求完美**：
+   - 定好底线（如 LCP ≤ 2.5s、首屏 JS ≤ 200KB）并固化进 CI，达标即停手，把剩余精力还给业务交付；
+   - 不过度优化：为 Lighthouse 最后 5 分投入两周，ROI 几乎为零。
+
+2. **把优化工具化、默认化，降低业务方成本**：
+   - 构建层默认开启：Brotli、tree shaking、图片压缩、Critical CSS 提取；
+   - 组件层内置最佳实践：图片组件默认 lazy + 宽高 + WebP，虚拟列表作为长列表唯一推荐组件，字体策略脚手架内置；
+   - 业务同学"什么都不做就是对的"，这才是平衡的最高境界。
+
+3. **80/20 分配人工优化**：
+   - 只对高流量、高价值页面（首页、详情、结算）做深度优化（性能审计、定制方案）；
+   - 长尾页面靠工具链兜底，不投入人工。
+
+4. **技术债显性化**：
+   - 深度优化难免引入复杂度（如手写虚拟列表、SW 缓存层），登记技术债、写清适用边界和回退开关；
+   - 每个迭代预留固定配额（10-20%）偿还债务，避免债务累积到必须停工重构。
+
+5. **度量指导深度**：优化的深度由数据决定——INP 已经 150ms 的页面不再投入交互优化，转去修下一个不达标的页面。
 
 
-**补充说明**：
 
-在实际落地 平衡性能优化和开发效率 时，建议结合 performance-optimization、core-web-vitals、performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 不盲目追求极致（30%）
 - 工具化和自动化思路（40%）
@@ -4108,13 +5052,31 @@ React 18 主要特性：
 > **最后更新**：2026-06-18
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 立"性能专项"做一次性大扫除，不建门禁和工具链，半年后回退到原点，投入全部沉没。
+- 追求 Lighthouse 100 分，为最后几分做有损可维护性的 hack（内联一切、删除必要功能），开发效率反而受损。
+- 所有优化都要求业务代码改造（换写法、换组件），落地阻力大，最终不了了之——优先沉淀到框架和构建层。
+- 性能优化不计入排期也不占容量，全靠开发者"自觉加班"，长期不可持续且质量不稳。
+
+
+**延伸追问**：
+
+- 如何说服管理者在每个迭代中给性能预留固定容量？
+- 深度优化引入的复杂度（自定义缓存层、自研虚拟列表）如何管理，避免成为新的技术债？
+
+**相关题目**：
+
+- [FB-27-PE-R-003 在团队中如何推动性能优化落地](#FB-27-PE-R-003)
+- [FB-27-PE-R-009 前端性能优化的顶层方法论](#FB-27-PE-R-009)
+
+**参考资源**：
+
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+- [web.dev - The business case for web performance](https://web.dev/tags/business-case/)
 
 **口头回答版**：
-> 平衡策略： 1. 设定合理目标，不过度优化。 2. 把性能优化工具化、自动化（如 CI 检测、构建优化）。 3. 优先优化关键路径和高流量页面。 4. 建立公共组件和最佳实践，减少重复投入。
 
+> 平衡的关键是把性能当成约束条件而不是目标。我的做法是：先用性能预算定底线，固化到 CI，达标就停手不追求完美；然后把优化工具化默认化，Brotli、图片压缩、Critical CSS 在构建层默认开，图片组件、虚拟列表把最佳实践内置，让业务同学什么都不做就是对的；人工优化只投给首页、详情、结算这些高价值页面，长尾页面靠工具链兜底；深度优化引入的复杂度登记成技术债，每个迭代留一两成容量偿还；最后用数据决定优化深度，达标页面不再投入。核心一句话：正确的路要设计成最省事的路，性能才能和效率兼得。
 <a id="FB-27-CO-B-009"></a>
 ### FB-27-CO-B-009：浏览器渲染管线的关键阶段
 
@@ -4146,9 +5108,11 @@ React 18 主要特性：
 - 滥用 will-change 导致内存暴涨
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：DNS/TCP/TLS、请求 HTML、解析 DOM/CSSOM、执行 JS、构建渲染树、布局、绘制、合成、优化 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能按顺序说出 DNS/TCP/TLS → HTML 解析（DOM/CSSOM）→ 渲染树 → 布局 → 绘制 → 合成各阶段（40%）
+- 能说明两个阻塞特性：CSS 阻塞渲染、同步 JS 阻塞解析（30%）
+- 能给出 3 种以上关键路径优化手段（30%）
+
 
 **常见错误**：
 - 把重绘和重排混为一谈
@@ -4156,21 +5120,26 @@ React 18 主要特性：
 - 滥用 will-change 导致内存暴涨
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `defer`、`async`、`type="module"` 的下载和执行时机有什么差异？
+- 为什么说字体也是关键资源？它可能阻塞什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-010 什么是关键渲染路径及优化](#FB-27-PE-P-010)
+- [FB-27-PE-P-001 浏览器渲染管线与合成层](#FB-27-PE-P-001)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Critical rendering path](https://web.dev/articles/critical-rendering-path)
+- [web.dev - How browsers work](https://web.dev/articles/how-browsers-work)
+
 
 **口头回答版**：
-> DNS/TCP/TLS、请求 HTML、解析 DOM/CSSOM、执行 JS、构建渲染树、布局、绘制、合成；优化；避免阻塞渲染的 JS；CSS 放头部，JS 放底部或异步；减少重排重绘。同时要避免把重绘和重排混为一谈。
 
----
-
+> 从输入 URL 到页面显示，先经过 DNS 解析、TCP 和 TLS 握手拿到 HTML，然后解析 HTML 成 DOM、解析 CSS 成 CSSOM，合成渲染树，再布局、绘制、合成上屏。有两个关键阻塞点要记住：CSS 会阻塞渲染，CSSOM 没构建完一帧都不画；同步 JS 会阻塞 HTML 解析。优化就是围绕关键路径：减少关键资源数量和体积，关键 CSS 内联，JS 用 defer 或 async，重要资源用 preload 提前，服务端用 CDN 缩短首字节时间，动画属性用 transform 和 opacity 避免重排重绘。
 <a id="FB-27-CO-A-013"></a>
 ### FB-27-CO-A-013：Core Web Vitals 指标含义与优化
 
@@ -4203,9 +5172,11 @@ React 18 主要特性：
 - 忽略 INP 对交互体验的影响
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：LCP、INP 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 三项指标的含义、对应体验维度和阈值准确（40%）
+- 每项能给出至少两个具体优化手段（40%）
+- 知道 INP 已取代 FID、指标按真实用户 p75 评估（20%）
+
 
 **常见错误**：
 - 只看 FP/FCP 忽略 LCP
@@ -4213,21 +5184,27 @@ React 18 主要特性：
 - 忽略 INP 对交互体验的影响
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 为什么 INP 要取代 FID？两者统计口径差在哪？
+- 为什么 CLS 只统计"意外"偏移？用户主动操作引起的变化算吗？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-002 什么是 Core Web Vitals](#FB-27-CO-B-002)
+- [FB-27-PE-A-001 如何优化 LCP](#FB-27-PE-A-001)
+- [FB-27-PE-A-002 如何优化 CLS](#FB-27-PE-A-002)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Web Vitals](https://web.dev/articles/vitals)
+- [web.dev - Optimize LCP](https://web.dev/articles/optimize-lcp)
+
 
 **口头回答版**：
-> LCP；INP；CLS；LCP 优化；INP 优化；CLS 优化。同时要避免只看 FP/FCP 忽略 LCP。
 
----
-
+> Core Web Vitals 三项：LCP 看加载，首屏最大元素 2.5 秒内画完算好，优化靠 CDN、图片压缩和 preload；INP 看交互，200 毫秒以内算好，优化靠拆长任务、事件回调减重、必要时 Web Worker；CLS 看视觉稳定，0.1 以内算好，优化靠图片视频设宽高、字体留 fallback、广告位预留空间。注意 INP 已经在 2024 年取代了 FID，而且所有指标都是按真实用户 75 分位评估的，不是实验室跑分。
 <a id="FB-27-PE-A-005"></a>
 ### FB-27-PE-A-005：首屏加载性能优化清单
 
@@ -4260,9 +5237,11 @@ React 18 主要特性：
 - SSR 不做缓存反而拖慢
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：减少请求体积、代码分割 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能覆盖体积、渲染阻塞、渲染策略、缓存四类优化方向（40%）
+- 每类能说出代表性手段及适用边界（30%）
+- 能说明如何用 Lab + RUM 验证收益（30%）
+
 
 **常见错误**：
 - 只优化 JS 忽略字体和图片
@@ -4270,21 +5249,27 @@ React 18 主要特性：
 - SSR 不做缓存反而拖慢
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 这些手段中你会按什么顺序落地？依据是什么？
+- 为什么说 SSR 不一定让首屏更快？什么情况下反而更慢？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-012 如何优化首屏加载时间](#FB-27-PE-P-012)
+- [FB-27-SC-A-009 如何优化首屏白屏时间](#FB-27-SC-A-009)
+- [FB-27-PE-A-001 如何优化 LCP](#FB-27-PE-A-001)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Fast load times](https://web.dev/articles/fast)
+- [web.dev - Optimize LCP](https://web.dev/articles/optimize-lcp)
+
 
 **口头回答版**：
-> 减少请求体积；代码分割；SSR/SSG；资源优先级；缓存策略；服务端优化。同时要避免只优化 JS 忽略字体和图片。
 
----
-
+> 首屏优化我按四类讲：一是减体积，tree shaking、压缩、图片 WebP/AVIF、上 CDN；二是消阻塞，关键 CSS 内联、JS 用 defer、第三方脚本异步；三是渲染策略，路由级代码分割让首屏只加载必要代码，内容型页面用 SSR 或 SSG 直接出 HTML；四是缓存，静态资源长缓存，Service Worker 兜底离线。另外资源优先级要用好，关键资源 preload、下一页 prefetch。落地顺序按收益成本排，先做图片和渲染阻塞这种高收益低成本的，最后用 Lighthouse 加 RUM 验证。
 <a id="FB-27-PE-P-015"></a>
 ### FB-27-PE-P-015：如何优化大型列表渲染性能
 
@@ -4317,9 +5302,11 @@ React 18 主要特性：
 - 滚动事件中频繁 setState
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：瓶颈、虚拟滚动 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能说明 DOM 节点过多带来的布局、绘制、内存三重开销（30%）
+- 能讲清虚拟滚动的定位计算与 overscan 机制（40%）
+- 能覆盖不定高处理、滚动事件优化、contain/分页等扩展手段（30%）
+
 
 **常见错误**：
 - 一次性渲染全部数据
@@ -4327,21 +5314,26 @@ React 18 主要特性：
 - 滚动事件中频繁 setState
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 列表项高度不固定时虚拟滚动如何实现？滚动位置如何修正？
+- 什么场景下应该放弃 DOM 列表，改用 Canvas 渲染？代价是什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CD-A-005 实现一个固定高度的虚拟列表](#FB-27-CD-A-005)
+- [FB-27-CO-A-011 虚拟列表的实现原理](#FB-27-CO-A-011)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Virtualize long lists](https://web.dev/articles/virtualize-long-lists)
+- [react-window 源码](https://github.com/bvaughn/react-window)
+
 
 **口头回答版**：
-> 瓶颈；虚拟滚动；分页/无限滚动；避免在滚动时执行复杂计算和 setState；使用 CSS contain、will-change 优化渲染层；大数据量时考虑 Canvas/WebGL 渲染。同时要避免一次性渲染全部数据。
 
----
-
+> 长列表的瓶颈是 DOM 节点太多：布局计算量大、绘制慢、内存高。首选方案是虚拟滚动，只渲染可视区加缓冲区的项，用 scrollTop 算起始索引，总高度撑开滚动条，react-window 就是这个思路。辅助手段有：分页或无限滚动减少一次性数据量；滚动回调里不做复杂计算，setState 用 rAF 节流；列表容器加 CSS contain 限制重排范围；极端场景比如几十万点，就上 Canvas 或 WebGL。不定高是难点，要缓存已测高度、未测的用预估值，渲染后回填修正，否则滚动会跳。
 <a id="FB-27-CD-A-006"></a>
 ### FB-27-CD-A-006：React.memo/useMemo/useCallback 的使用边界
 
@@ -4373,9 +5365,11 @@ React 18 主要特性：
 - 把 useMemo 当万能缓存
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：React.memo、useMemo 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 三个 API 的作用与比较机制准确（memo 浅比较 props、useMemo 缓存值、useCallback 缓存函数引用）（40%）
+- 能说明各自的适用场景和依赖数组的正确写法（30%）
+- 能说出误用代价：比较成本、内存占用、依赖错误导致的 bug（30%）
+
 
 **常见错误**：
 - 所有组件都包 React.memo
@@ -4383,21 +5377,26 @@ React 18 主要特性：
 - 把 useMemo 当万能缓存
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 给 memo 组件传内联对象或箭头函数 props 会发生什么？怎么解决？
+- React Compiler（React Forget）落地后，手写这三个 API 的场景还剩哪些？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-R-005 React 18 的性能优化特性](#FB-27-PE-R-005)
+- [FB-27-PE-P-016 如何减少 JavaScript 执行时间](#FB-27-PE-P-016)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [react.dev - memo](https://react.dev/reference/react/memo)
+- [react.dev - useMemo](https://react.dev/reference/react/useMemo)
+
 
 **口头回答版**：
-> React.memo；useMemo；useCallback；适用；误用。同时要避免所有组件都包 React.memo。
 
----
-
+> 三个 API 分工不同：React.memo 缓存组件，props 浅比较没变就跳过重渲染；useMemo 缓存计算结果，适合昂贵的派生计算；useCallback 缓存函数引用，主要配合 memo 子组件防止函数每次都新建导致 memo 失效。适用边界是：计算确实昂贵、子树确实大才用，小组件包 memo 反而多了比较成本。最常见的误用是把它们当默认配置——所有组件都 memo、所有函数都 useCallback，收益为零还增加心智负担；依赖数组写错更危险，少了依赖拿到旧闭包数据。另外传 props 时注意别在父组件里写内联对象和箭头函数，那会让 memo 每次都失效。
 <a id="FB-27-PE-P-016"></a>
 ### FB-27-PE-P-016：如何减少 JavaScript 执行时间
 
@@ -4430,9 +5429,11 @@ React 18 主要特性：
 - 忽略第三方 SDK 的性能影响
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：代码分割与懒加载，减少首屏 JS 体积、长任务拆分为多个小任务，使用 setTimeout/requestIdleCallback/yieldToMain 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能从"少执行（减体积）—分段执行（拆长任务）—换地方执行（Worker）"三层展开（40%）
+- 能给出 scheduler.yield、requestIdleCallback、Transferable 等具体 API（30%）
+- 能覆盖渲染侧配合：rAF 对齐、避免循环内强制同步布局、第三方脚本治理（30%）
+
 
 **常见错误**：
 - 所有逻辑放主线程
@@ -4440,21 +5441,27 @@ React 18 主要特性：
 - 忽略第三方 SDK 的性能影响
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `await Promise.resolve()` 能让出主线程吗？为什么必须用宏任务？
+- Web Worker 的通信成本如何评估和控制？什么数据量才值得放进 Worker？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-002 JavaScript 执行性能优化](#FB-27-PE-P-002)
+- [FB-27-PE-P-021 Web Worker 在性能优化中的应用](#FB-27-PE-P-021)
+- [FB-27-CA-A-004 长任务与主线程阻塞分析](#FB-27-CA-A-004)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Optimize long tasks](https://web.dev/articles/optimize-long-tasks)
+- [web.dev - Use web workers](https://web.dev/articles/use-workers)
+
 
 **口头回答版**：
-> 代码分割与懒加载，减少首屏 JS 体积；长任务拆分为多个小任务，使用 setTimeout/requestIdleCallback/yieldToMain；Web Worker 处理计算密集型任务；避免在循环中触发重排；使用 requestAnimationFrame 做动画；减少第三方脚本和 polyfill。同时要避免所有逻辑放主线程。
 
----
-
+> 减少 JS 执行时间我从三层做：第一层少执行，代码分割加懒加载减少首屏要跑的 JS，第三方脚本和没用的 polyfill 砍掉；第二层分段执行，长任务拆成小批，每批之后用 scheduler.yield 或 setTimeout 让出主线程，注意微任务不算让出；第三层换地方执行，计算密集任务放 Web Worker，大数据用 Transferable 转移避免拷贝。渲染侧也要配合：DOM 更新合并到 requestAnimationFrame 里，循环里别读写交错触发强制同步布局。最后用 Performance 面板的长任务和 INP 数据验证效果。
 <a id="FB-27-PE-R-007"></a>
 ### FB-27-PE-R-007：设计一个前端性能治理体系
 
@@ -4471,28 +5478,23 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+性能治理体系要把"度量—门禁—流程—组织"串成闭环，四层缺一不可：
 
-1. 指标：Web Vitals、自定义业务指标、P75/P95 长尾
-2. 工具：Lighthouse、web-vitals、RUM、包体积分析
-3. 流程：MR 阶段性能门禁、发布前回归、线上监控告警
-4. 性能预算：JS/CSS 体积、请求数、LCP/INP 阈值
-5. 组织：性能负责人、定期 review、优秀案例分享
+1. **指标层**：核心用 Core Web Vitals（LCP/INP/CLS）+ 自定义业务指标（首屏可用时间、关键流程耗时），全部按 p75/p95 看长尾，不看均值；按页面模板、设备、网络、版本分维度。
+2. **工具层**：Lab 侧 Lighthouse CI + bundle 分析（size-limit、webpack-bundle-analyzer）；Field 侧 web-vitals 采集 RUM，存储聚合后出大盘。
+3. **流程层**：MR 阶段性能门禁（体积超标、指标劣化阻塞合并）；发布前后自动回归对比；线上告警（滑动窗口防毛刺）；劣化可回滚。
+4. **组织层**：设性能 owner 负责预算维护和豁免审批；预算 = 基线 + 容差，每季度 review；性能纳入 Code Review checklist 和迭代验收；定期案例分享，把手段沉淀进脚手架和组件库。
 
-需要避免的典型误区：
-
-- 只看平均值
-- 预算只在文档中，CI 不卡点
-- 没有业务指标只看技术数据
+关键原则：预算从现状基线起步逐步收紧，而不是一步到位抄 Google 阈值，否则门禁长期红灯被团队无视。
 
 
-**补充说明**：
 
-在实际落地 设计一个前端性能治理体系 时，建议结合 性能治理、性能预算、监控 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：指标、工具 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 四层结构完整且能讲清各层关键产物（40%）
+- 门禁、预算、豁免等流程机制可落地（30%）
+- 有 p75 长尾意识和业务指标关联（30%）
+
 
 **常见错误**：
 - 只看平均值
@@ -4500,21 +5502,27 @@ React 18 主要特性：
 - 没有业务指标只看技术数据
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 预算豁免机制如何设计，才能既不放任劣化又不阻塞紧急业务？
+- 如何防止团队为了过门禁而"刷指标"（如延迟上报、针对性优化测试页）？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SD-R-002 性能预算与 CI 门禁系统设计](#FB-27-SD-R-002)
+- [FB-27-SD-R-001 前端性能监控与告警系统设计](#FB-27-SD-R-001)
+- [FB-27-PE-R-003 在团队中如何推动性能优化落地](#FB-27-PE-R-003)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
+
 
 **口头回答版**：
-> 指标；工具；流程；性能预算；组织。同时要避免只看平均值。
 
----
-
+> 性能治理体系我分四层建。指标层，核心用 Core Web Vitals 加业务自定义指标，全部看 p75、p95 长尾，不看均值；工具层，实验室用 Lighthouse CI 和包体积分析，线上用 web-vitals 采 RUM 出大盘；流程层，MR 阶段设性能门禁，超标阻塞合并，发布前后自动回归，线上滑动窗口告警，劣化可回滚；组织层，设性能 owner 管预算和豁免，预算从现状基线起步逐步收紧，性能进 Code Review 和迭代验收，最佳实践沉淀到脚手架。整个体系的要害是闭环：度量发现问题，门禁防止回退，流程保证落地，组织保证持续。
 <a id="FB-27-CO-A-014"></a>
 ### FB-27-CO-A-014：HTTP 缓存策略在前端的使用
 
@@ -4546,9 +5554,11 @@ React 18 主要特性：
 - ETag 与 CDN 压缩冲突
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：强缓存、协商缓存 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 两类缓存的判断依据、头部字段、状态码准确（40%）
+- 能说明前端配合策略：hash 资源长缓存、HTML 短缓存或协商（40%）
+- 了解 no-cache/no-store、ETag 与 Last-Modified 的取舍（20%）
+
 
 **常见错误**：
 - HTML 强缓存导致发版不生效
@@ -4556,21 +5566,27 @@ React 18 主要特性：
 - ETag 与 CDN 压缩冲突
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `no-cache` 和 `no-store` 的区别是什么？各自适合什么资源？
+- 协商缓存仍有一次 RTT，为什么不用 Service Worker 完全替代它？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-007 HTTP 缓存策略与强缓存、协商缓存](#FB-27-CO-B-007)
+- [FB-27-PE-A-004 强缓存和协商缓存的区别](#FB-27-PE-A-004)
+- [FB-27-EN-P-006 Service Worker 缓存策略](#FB-27-EN-P-006)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [MDN - HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching)
+- [web.dev - HTTP caching](https://web.dev/articles/http-cache)
+
 
 **口头回答版**：
-> 强缓存；协商缓存；HTML 使用协商缓存或短缓存，带 hash 资源使用强缓存长期缓存；版本更新；CDN 与源站缓存策略一致。同时要避免HTML 强缓存导致发版不生效。
 
----
-
+> 强缓存看 Cache-Control 的 max-age，没过期直接用本地缓存不发请求；协商缓存是过期后带 ETag 或 Last-Modified 问服务器，没变返回 304 复用本地副本。前端的配合策略是：带 hash 的静态资源设一年强缓存加 immutable，内容变 hash 变自然失效；HTML 入口用 no-cache 或短缓存，保证发版后用户拿到新引用。细节上要分清 no-cache 是每次协商不是不缓存，no-store 才是彻底不缓存；ETag 比 Last-Modified 精确，优先级也更高。
 <a id="FB-27-PE-A-006"></a>
 ### FB-27-PE-A-006：图片性能优化手段
 
@@ -4603,9 +5619,11 @@ React 18 主要特性：
 - 懒加载首屏关键图片
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：格式选择、响应式图片 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能覆盖格式、响应式、懒加载、压缩、占位、CDN 六类手段中的至少五类（40%）
+- 能讲清 srcset/sizes 的配合逻辑和 picture 的格式降级（30%）
+- 能关联 LCP（首屏图不懒加载、fetchpriority）和 CLS（预留宽高）（30%）
+
 
 **常见错误**：
 - 所有图片用 PNG
@@ -4613,21 +5631,26 @@ React 18 主要特性：
 - 懒加载首屏关键图片
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- AVIF 体积更小，为什么不全站一刀切用 AVIF？
+- `sizes` 属性写错会导致什么后果？浏览器如何选择 srcset 候选？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-008 图片资源优化常用手段](#FB-27-CO-B-008)
+- [FB-27-PE-P-011 图片优化的进阶手段](#FB-27-PE-P-011)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Serve responsive images](https://web.dev/articles/serve-responsive-images)
+- [web.dev - Choose the right image format](https://web.dev/articles/choose-the-right-image-format)
+
 
 **口头回答版**：
-> 格式选择；响应式图片；懒加载；压缩；占位；CDN 图片处理。同时要避免所有图片用 PNG。
 
----
-
+> 图片优化六个手段：格式上 WebP、AVIF 替代 JPEG/PNG，用 picture 做降级；响应式用 srcset 加 sizes，让手机不下载桌面大图；非首屏图片 loading="lazy"，但首屏 LCP 图绝对不能懒加载，还要 fetchpriority="high"；压缩用 Squoosh 或构建期插件；占位用 LQIP 低质量图减少感知等待；最后上 CDN 图片服务，动态裁剪、按 UA 转格式。两个容易踩的坑：所有图片必须设宽高，不然加载完撑开布局 CLS 就炸了；srcset 给了宽度列表但 sizes 不写，浏览器会按整屏宽选图，白下大文件。
 <a id="FB-27-SC-A-008"></a>
 ### FB-27-SC-A-008：如何排查页面卡顿
 
@@ -4644,29 +5667,25 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+页面卡顿（交互延迟、滚动掉帧）的排查按"复现 → 录制 → 定位 → 验证"四步：
 
-1. 复现：稳定复现路径、设备、浏览器版本
-2. Performance 面板：定位长任务、重排、重绘、JS 执行
-3. 监控 INP/FID、帧率、主线程阻塞时长
-4. 检查事件处理函数、第三方脚本、大数据渲染
-5. 使用火焰图分析调用栈
-6. 验证修复后回归测试
-
-需要避免的典型误区：
-
-- 只看网络不看主线程
-- 没有复现就凭猜测优化
-- 只在高端设备测试
+1. **稳定复现**：确认操作路径、设备、浏览器版本、网络条件。低端机复现不了时，用 DevTools 的 CPU 4x 降速模拟。线上偶发的，先从 RUM 数据（INP 按页面/交互类型分组）圈定高发场景。
+2. **Performance 面板录制**，重点看：
+   - **Main 轨道**：长任务（>50ms 红三角）及其调用栈，定位是哪个函数、哪个脚本（含第三方 attribution）；
+   - **Interactions 轨道**：具体是哪次点击/输入延迟高，拆解输入延迟、事件处理、渲染延迟三段；
+   - **Frames/Experience**：掉帧点和 Layout Shift；
+   - 火焰图自下而上看耗时大头（Bottom-Up / Call Tree）。
+3. **按归因处理**：长任务拆分或移 Web Worker；循环内强制同步布局改批量读写；大数据渲染上虚拟列表；第三方脚本延迟或隔离；事件回调减重（防抖节流）。
+4. **验证**：相同节流条件复测对比 trace；上线后看同场景 INP 是否回落。
 
 
-**补充说明**：
 
-在实际落地 排查页面卡顿 时，建议结合 性能排查、卡顿、Performance 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：复现、Performance 面板 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 排查流程完整：复现、录制、定位、验证闭环（40%）
+- 工具与指标对应正确：长任务、Interactions、掉帧、INP（30%）
+- 有低端设备模拟和修复后回归意识（30%）
+
 
 **常见错误**：
 - 只看网络不看主线程
@@ -4674,21 +5693,26 @@ React 18 主要特性：
 - 只在高端设备测试
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 用户反馈卡顿只在低端安卓机上出现，本地复现不了，怎么办？
+- INP 高但 Performance 里找不到明显长任务，可能是什么原因？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-008 如何分析一个页面的性能瓶颈](#FB-27-PE-P-008)
+- [FB-27-PE-A-003 如何优化 INP](#FB-27-PE-A-003)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [Chrome DevTools - Performance reference](https://developer.chrome.com/docs/devtools/performance/reference)
+- [web.dev - Optimize INP](https://web.dev/articles/optimize-inp)
+
 
 **口头回答版**：
-> 用户反馈页面操作卡顿，复现；Performance 面板；监控 INP/FID、帧率、主线程阻塞时长；检查事件处理函数、第三方脚本、大数据渲染；使用火焰图分析调用栈；验证修复后回归测试。同时要避免只看网络不看主线程。
 
----
-
+> 排查卡顿我按四步走。第一步稳定复现，确认操作路径和设备，低端机问题用 DevTools 的 CPU 降速模拟，线上偶发的先看 RUM 的 INP 分组圈场景；第二步用 Performance 面板录制，重点看长任务的调用栈、Interactions 轨道里具体哪次交互慢、掉帧点在哪，火焰图从 Bottom-Up 找耗时大头；第三步按归因处理，长任务拆分或放 Worker，循环读写 DOM 改批量，大列表上虚拟滚动，第三方脚本延迟加载；第四步验证，同样的节流条件复测对比，上线后看 INP 有没有真的回落。最忌讳没复现就凭猜测改代码，改完也不知道有没有用。
 <a id="FB-27-PE-P-017"></a>
 ### FB-27-PE-P-017：CSS 性能优化与渲染层管理
 
@@ -4721,9 +5745,11 @@ React 18 主要特性：
 - 频繁读写 DOM 导致强制同步布局
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：重排属性、重绘属性 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能按重排、重绘、合成三类划分 CSS 属性并举例（30%）
+- 能讲清合成层机制、创建条件及层爆炸风险（40%）
+- 能给出 contain、will-change、批量读写、FLIP 等具体实践（30%）
+
 
 **常见错误**：
 - 动画使用 top/left 而非 transform
@@ -4731,21 +5757,26 @@ React 18 主要特性：
 - 频繁读写 DOM 导致强制同步布局
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 什么是隐式合成层（implicit compositing）？它为什么可能导致层爆炸？
+- CSS `contain` 的 layout/paint/size 三个值分别限制什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-001 浏览器渲染管线与合成层优化](#FB-27-PE-P-001)
+- [FB-27-CO-B-004 重排和重绘的区别](#FB-27-CO-B-004)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Stick to compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count)
+- [MDN - CSS contain](https://developer.mozilla.org/en-US/docs/Web/CSS/contain)
+
 
 **口头回答版**：
-> 重排属性；重绘属性；合成属性；避免布局抖动；contain 属性隔离渲染范围，减少影响面；谨慎使用 will-change，用完移除。同时要避免动画使用 top/left 而非 transform。
 
----
-
+> CSS 属性按渲染代价分三类：width、height、top、left 这类几何属性触发重排，最贵；color、background 触发重绘，中等；transform 和 opacity 只走 GPU 合成，最便宜，动画只用它们。渲染层管理上，频繁动画的元素可以用 will-change 提示提升合成层，但动画结束要移除，不然每个层都占 GPU 内存，移动端容易层爆炸；独立模块加 contain: layout paint，把重排重绘限制在局部；布局抖动用批量读写或 FLIP 技术消除——先算好最终状态做 transform 动画，再一次性应用真实布局。最后用 DevTools 的 Layers 面板检查层数量和原因。
 <a id="FB-27-PE-A-007"></a>
 ### FB-27-PE-A-007：字体加载优化策略
 
@@ -4762,29 +5793,28 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+Web 字体的性能问题有两个：**FOIT**（字体下载期间文字不可见）和 **FOUT**（先用 fallback 字体渲染、下载完成后切换，伴随布局跳动和 CLS）。优化从五条线展开：
 
-1. 问题：字体阻塞渲染导致 FOIT/FOUT/CLS
-2. font-display: swap 先显示fallback再替换
-3. preload 关键字体，减少下载时间
-4. 只加载必要字重和子集
-5. 使用系统字体栈兜底，提升感知速度
-6. 变量字体减少请求数
+1. **font-display 选型**：正文用 `swap`（立即显示 fallback，字体到了再换）；品牌 logo 类可用 `block`（短阻塞）；性能敏感场景用 `optional`（字体没及时到就一直用 fallback，不切换，CLS 为零）。
+2. **preload 关键字体**：字体通常被 CSSOM 完成后才发现，preload 把它提前到关键路径：
 
-需要避免的典型误区：
+```html
+<link rel="preload" href="/fonts/brand.woff2" as="font" type="font/woff2" crossorigin>
+```
 
-- 加载整个字体文件
-- 不设置 font-display 导致白屏
-- 自定义字体无 fallback 导致布局偏移
+注意 `crossorigin` 必须带，否则 preload 与字体请求不匹配导致双重下载。
+3. **减体积**：只用 WOFF2；按需加载字重（`font-weight` 描述符）；西文用 `unicode-range` 切分子集；中文字体用子集化工具（如 fontmin）或按页面动态分包。
+4. **减少切换跳动**：`size-adjust`、`ascent-override`、`descent-override`、`line-gap-override` 调整 fallback 字体度量，让它和自定义字体尺寸接近，切换时几乎无 CLS。
+5. **兜底策略**：系统字体栈兜底保证感知速度；用 Font Loading API（`document.fonts.ready` / `FontFace.load()`）在字体就绪后统一加 class，避免逐字渐变闪烁。
 
 
-**补充说明**：
 
-在实际落地 字体加载优化策略 时，建议结合 字体、FOIT、FOUT 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：问题、font-display: swap 先显示fallback再替换 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能区分 FOIT/FOUT 及 font-display 各取值的行为（30%）
+- 能给出 preload、子集化、字重裁剪等减体积手段（40%）
+- 能关联字体切换与 CLS，说出 fallback 度量调整（30%）
+
 
 **常见错误**：
 - 加载整个字体文件
@@ -4792,21 +5822,26 @@ React 18 主要特性：
 - 自定义字体无 fallback 导致布局偏移
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- preload 字体为什么必须带 `crossorigin`？不带会发生什么？
+- 中文字体动辄几 MB，工程上有哪些子集化方案？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-007 字体加载优化与 FOUT/FOIT/FOF](#FB-27-PE-P-007)
+- [FB-27-PE-A-002 如何优化 CLS](#FB-27-PE-A-002)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Optimize WebFont loading](https://web.dev/articles/optimize-webfont-loading)
+- [web.dev - Font fallback](https://web.dev/articles/font-fallbacks)
+
 
 **口头回答版**：
-> 问题；font-display；preload 关键字体，减少下载时间；只加载必要字重和子集；使用系统字体栈兜底，提升感知速度；变量字体减少请求数。同时要避免加载整个字体文件。
 
----
-
+> 字体问题主要是 FOIT 和 FOUT：FOIT 是字体没下载完文字看不见，FOUT 是先显示 fallback 再切换、伴随布局跳动。优化五条线：font-display 正文用 swap，性能敏感用 optional 干脆不切换；关键字体用 preload 提前下载，记住必须带 crossorigin 否则会重复请求；体积上只用 WOFF2、裁剪字重、unicode-range 或子集化，中文字体必须做子集；用 size-adjust 这些描述符把 fallback 字体度量调得和自定义字体接近，切换时 CLS 几乎为零；最后系统字体栈兜底，配合 Font Loading API 统一切换，避免逐字闪烁。
 <a id="FB-27-CO-P-006"></a>
 ### FB-27-CO-P-006：Resource Hints 的使用场景
 
@@ -4838,9 +5873,11 @@ React 18 主要特性：
 - preconnect 到未使用的域名
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：preload、prefetch 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 四个 hint 的语义、优先级、适用资源准确（40%）
+- 能给出具体使用时机：关键字体/大图 preload、下一页 prefetch、CDN 域名 preconnect（30%）
+- 能指出滥用风险：带宽竞争、重复下载、preconnect 过多（30%）
+
 
 **常见错误**：
 - 对所有资源都 preload
@@ -4848,21 +5885,27 @@ React 18 主要特性：
 - preconnect 到未使用的域名
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `preload` 和 `<img fetchpriority="high">` 分别在什么情况下使用？
+- preconnect 开多少个合适？为什么不是越多越好？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SC-A-006 preload、prefetch、preconnect 的区别与使用](#FB-27-SC-A-006)
+- [FB-27-CP-A-002 preload 和 prefetch 的区别](#FB-27-CP-A-002)
+- [FB-27-PE-A-013 如何优化前端资源加载优先级](#FB-27-PE-A-013)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Preload critical assets](https://web.dev/articles/preload-critical-assets)
+- [web.dev - Establish network connections early](https://web.dev/articles/preconnect-and-dns-prefetch)
+
 
 **口头回答版**：
-> preload；prefetch；preconnect；dns-prefetch；不要滥用 preload，避免带宽竞争。同时要避免对所有资源都 preload。
 
----
-
+> 四个 hint 的区别：preload 是提前下载当前页马上要用的高优先级资源，比如 CSS 里引用的字体、首屏大图，必须写 as 属性，字体还要加 crossorigin；prefetch 是空闲时低优先级下载下一页可能用的资源，只是缓存预热；preconnect 是提前完成 DNS、TCP、TLS 握手，给当前页一定会连的 CDN、API 域名用，但别开太多，握手本身有成本，两三个够了；dns-prefetch 只做 DNS 解析，成本最低，作为 preconnect 的降级。最大的坑是滥用 preload，它会和首屏关键资源抢带宽，只对晚发现但关键的资源用。
 <a id="FB-27-PE-R-008"></a>
 ### FB-27-PE-R-008：如何优化前端包体积
 
@@ -4895,9 +5938,11 @@ React 18 主要特性：
 - 忽略 Brotli 压缩
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：Tree Shaking、代码分割 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 先分析后治理：能用 bundle analyzer 定位大头并量化收益（25%）
+- 核心手段完整：代码分割、tree shaking、依赖治理、压缩（45%）
+- 能讲清 sideEffects、ESM/CJS、differential serving 等机制细节（30%）
+
 
 **常见错误**：
 - 引入全量组件库
@@ -4905,21 +5950,27 @@ React 18 主要特性：
 - 忽略 Brotli 压缩
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `sideEffects` 配置错误会导致什么问题？为什么 lodash 全量引入时 tree shaking 无效？
+- modern/legacy 双 bundle（differential serving）的原理是什么？现代浏览器能省多少体积？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-A-010 如何减少首屏 JavaScript 体积](#FB-27-PE-A-010)
+- [FB-27-CO-B-006 什么是代码分割](#FB-27-CO-B-006)
+- [FB-27-PE-A-011 如何优化 Webpack/Vite 构建速度](#FB-27-PE-A-011)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Reduce JavaScript payloads with code splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting)
+- [webpack - Tree Shaking](https://webpack.js.org/guides/tree-shaking/)
+
 
 **口头回答版**：
-> Tree Shaking；代码分割；依赖治理；压缩；图片/字体/多语言资源懒加载；构建分析。同时要避免引入全量组件库。
 
----
-
+> 包体积优化第一步永远是分析：用 bundle analyzer 或 rollup-plugin-visualizer 看大头是谁，别凭感觉砍。然后五板斧：代码分割按路由和重型组件拆，首屏只加载必需的；tree shaking 要生效必须用 ESM 并配好 sideEffects，lodash 要换 lodash-es 或按方法引入；依赖治理，定期审计，重复的大库只留一个，moment 换 dayjs，组件库按需加载；压缩上 Terser 加 Brotli，Brotli 比 gzip 再小 15% 左右；最后 differential serving，给现代浏览器发不带 polyfill 的 module 包，老浏览器发 legacy 包，主流用户能省几十 KB。整个过程要用 size-limit 进 CI 卡住，防止体积悄悄涨回去。
 <a id="FB-27-PE-P-018"></a>
 ### FB-27-PE-P-018：内存泄漏的常见原因与排查
 
@@ -4936,29 +5987,31 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+前端内存泄漏的典型场景可归为五类：
 
-1. 未清理的事件监听、定时器、WebSocket
-2. 闭包持有 DOM 引用
-3. 全局变量或缓存无限增长
-4. 组件卸载未取消异步请求
-5. 排查：Memory 面板 Heap Snapshot 对比、Allocation Timeline
-6. 定位：Detached DOM、Retainers 链路
+1. **监听器未移除**：`window`/`document` 上的事件监听、IntersectionObserver、MutationObserver、WebSocket，组件卸载后仍持有回调闭包。
+2. **定时器/异步未清理**：`setInterval`、未完成的 Promise 回调引用组件状态，卸载后仍执行并持有引用。
+3. **闭包持有大对象**：回调闭包意外捕获大数据（如整份列表数据），即使外部只用到其中一小部分。
+4. **DOM 引用残留**：JS 变量/缓存数组保存了已从文档移除的节点，形成 Detached DOM。
+5. **缓存无上限**：全局 Map、单例 store 无限增长。
 
-需要避免的典型误区：
+排查方法（Chrome DevTools）：
 
-- 只看 Performance 不看 Memory
-- 组件卸载后仍保留订阅
-- 缓存无淘汰策略
+- **Performance 面板**：录制期间多次强制 GC，JS Heap 只涨不回落即疑似泄漏；
+- **Memory 面板 Heap Snapshot**：执行泄漏操作前后各拍一张，用 **Comparison 视图**看增长最多的对象类型；
+- **Detached DOM**：快照中筛选 Detached，沿 **Retainers** 链路找到谁还引用它（某个数组、某个监听器）；
+- **Allocation instrumentation on timeline**：看内存分配的时间线，定位持续分配的函数。
+
+治理手段：组件卸载统一清理（React 的 effect cleanup、Vue 的 onUnmounted）；缓存用 LRU 限长或 WeakMap（key 为对象，对象回收后条目自动释放）；SPA 路由切换时检查上一个页面是否释放完全。
 
 
-**补充说明**：
 
-在实际落地 内存泄漏的常见原因与排查 时，建议结合 内存泄漏、Performance、DevTools 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：未清理的事件监听、定时器、WebSocket、闭包持有 DOM 引用 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能列举 4 类以上泄漏场景并说清持有链（30%）
+- 能完整描述快照对比、Detached DOM、Retainers 的排查流程（40%）
+- 能给出 cleanup、WeakMap、LRU 等防护手段（30%）
+
 
 **常见错误**：
 - 只看 Performance 不看 Memory
@@ -4966,21 +6019,26 @@ React 18 主要特性：
 - 缓存无淘汰策略
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- SPA 路由切换后 JS Heap 持续增长，但快照里看不到明显 Detached DOM，还可能是什么原因？
+- WeakMap 能防所有缓存泄漏吗？什么场景下它帮不上忙？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-003 如何排查和优化前端内存泄漏](#FB-27-PE-P-003)
+- [FB-27-PE-A-009 SPA 路由切换性能优化](#FB-27-PE-A-009)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [Chrome DevTools - Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems/)
+- [MDN - Memory management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management)
+
 
 **口头回答版**：
-> 未清理的事件监听、定时器、WebSocket；闭包持有 DOM 引用；全局变量或缓存无限增长；组件卸载未取消异步请求；排查；定位。同时要避免只看 Performance 不看 Memory。
 
----
-
+> 内存泄漏常见五类：事件监听和 observer 没移除；定时器和异步回调没清理；闭包意外持有大对象；DOM 节点删了但 JS 还引用着，形成 Detached DOM；全局缓存无限增长。排查流程：先用 Performance 面板强制 GC 几次，看 JS Heap 是不是只涨不回落；然后泄漏操作前后各拍一张 Heap Snapshot，用 Comparison 视图看哪类对象增长最多；Detached DOM 直接在快照里筛选，沿 Retainers 链找谁还引用它；分配时间线能定位是哪个函数在持续分配。防护上，组件卸载统一清理监听和定时器，缓存用 LRU 限长或 WeakMap，SPA 路由切换要检查上个页面释放干净没有。
 <a id="FB-27-SC-P-001"></a>
 ### FB-27-SC-P-001：如何优化大量 DOM 操作的动画
 
@@ -5013,9 +6071,11 @@ React 18 主要特性：
 - 动画中频繁读取 offsetWidth
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：优先使用 transform 和 opacity，触发 GPU 合成、使用 requestAnimationFrame，与渲染帧对齐 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能坚持 transform/opacity 合成属性原则并说明原因（30%）
+- 能用 rAF 对齐、FLIP、批量读写解决布局抖动（30%）
+- 能给出减少动画元素数量（虚拟化、分层、裁剪）和 Canvas/WebGL 的升级路径（40%）
+
 
 **常见错误**：
 - 使用 top/left 做动画
@@ -5023,21 +6083,26 @@ React 18 主要特性：
 - 动画中频繁读取 offsetWidth
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- FLIP 技术的四个步骤是什么？它为什么能把重排动画变成合成动画？
+- 什么时候应该放弃 DOM 动画改用 Canvas？会失去什么（可访问性、事件、文本渲染）？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-017 CSS 性能优化与渲染层管理](#FB-27-PE-P-017)
+- [FB-27-PE-P-001 浏览器渲染管线与合成层](#FB-27-PE-P-001)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Animations and performance](https://web.dev/articles/animations-guide)
+- [web.dev - FLIP your animations](https://web.dev/articles/flip-your-animations)
+
 
 **口头回答版**：
-> 页面需要同时驱动大量元素动画，优先使用 transform 和 opacity，触发 GPU 合成；使用 requestAnimationFrame，与渲染帧对齐；批量更新；复杂场景用 Canvas/WebGL 替代 DOM；减少同时动画元素数量，使用虚拟化或层级裁剪；避免在动画中读取布局属性。同时要避免使用 top/left 做动画。
 
----
-
+> 大量元素动画的优化分三层。第一层属性选择：只用 transform 和 opacity，它们走 GPU 合成不触发布局绘制；千万别用 top、left 或 setInterval 驱动。第二层更新方式：用 requestAnimationFrame 和渲染帧对齐，一帧内的 DOM 读写先批量读再批量写，复杂位移动画用 FLIP——先记录初始位置，直接应用最终状态，再反向 transform 回去播放动画，这样布局只算一次。第三层降数量：屏幕外的元素不渲染，分层或按区域裁剪，粒子、图表这类成千上万的元素直接上 Canvas 或 WebGL，DOM 撑不住这个量级。另外动画过程中不要读 offsetWidth 这类布局属性，会强制同步布局。
 <a id="FB-27-CO-A-015"></a>
 ### FB-27-CO-A-015：SSR 与 CSR 的性能权衡
 
@@ -5069,9 +6134,11 @@ React 18 主要特性：
 - hydration 失败导致页面无法交互
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：SSR、CSR 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能从首屏、TTFB、交互、SEO、服务器成本五个维度对比（40%）
+- 能说明 hydration 的成本：JS 下载执行阻塞、事件绑定延迟（30%）
+- 能给出混合方案选型：内容页 SSR/SSG、后台 CSR、Islands（30%）
+
 
 **常见错误**：
 - 所有页面 SSR 不考虑成本
@@ -5079,21 +6146,26 @@ React 18 主要特性：
 - hydration 失败导致页面无法交互
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- SSR 页面 hydrate 期间用户点击没反应，怎么量化并缓解这个问题？
+- 为什么 SSG + CDN 的首屏通常比 SSR 更快？什么场景下 SSG 不适用？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-A-008 SSR、SSG、ISR 的区别与选型](#FB-27-CO-A-008)
+- [FB-27-CP-R-007 SPA、MPA、Islands 架构的性能对比](#FB-27-CP-R-007)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Rendering on the Web](https://web.dev/articles/rendering-on-the-web)
+- [web.dev - Optimize INP](https://web.dev/articles/optimize-inp)
+
 
 **口头回答版**：
-> SSR；CSR；SSR 需要服务器资源，hydration 可能有额外开销；混合；选择。同时要避免所有页面 SSR 不考虑成本。
 
----
-
+> SSR 和 CSR 的核心差异：SSR 服务端直接吐 HTML，首屏快、SEO 好，但 TTFB 略高、服务器有成本，而且页面到达后还要 hydrate——下载执行 JS 绑定事件，这期间用户点了可能没反应，INP 会受影响；CSR 是 TTFB 低，但首屏要等 JS 下载执行完才渲染，弱网低端机白屏长。选型上：内容型、SEO 敏感的页面用 SSR 或更好的 SSG；强交互的后台系统用 CSR 就够；大型站点混合用，营销页 SSG、详情页 ISR、后台 CSR，更激进的可以用 Islands 架构，静态部分不发 JS。一个常见误区是觉得 SSR 一定快，不做缓存的 SSR 每次请求都实时渲染，TTFB 反而拖垮首屏。
 <a id="FB-27-PE-A-008"></a>
 ### FB-27-PE-A-008：如何优化第三方脚本性能
 
@@ -5110,29 +6182,24 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+第三方脚本（统计、广告、客服、AB 实验）的性能影响有四个方面：**阻塞解析**（同步脚本卡住 HTML 解析）、**主线程长任务**（脚本执行和持续监听拖高 INP）、**级联请求**（小 loader 动态拉取更大的二级资源）、**稳定性风险**（第三方故障拖垮自家页面）。
 
-1. 影响：阻塞解析、额外请求、执行长任务、隐私合规
-2. 优化：延迟加载到关键内容之后、使用 async/defer
-3. 非关键脚本用 Intersection Observer 触发加载
-4. 自托管关键脚本减少 DNS/TCP
-5. 定期审计第三方脚本，移除无用
-6. 使用 Partytown 将脚本移入 Web Worker
+优化方法：
 
-需要避免的典型误区：
-
-- 头部加载所有第三方脚本
-- 同步脚本阻塞首屏
-- 不监控第三方脚本错误
+1. **加载时机**：一律 `async`/`defer`；非关键脚本延迟到 `load` 事件后或首次交互后；客服、反馈组件用 **Facade 模式**——先渲染轻量占位 UI，用户点击时才加载真实脚本。
+2. **连接优化**：对必须的第三方域名用 `preconnect`，把 DNS/TCP/TLS 移出关键路径；高频使用的库可自托管到自己 CDN，减少一个源。
+3. **执行隔离**：主线程消耗大的脚本（大量计算、持续监听）用 Partytown 移入 Web Worker；不可信脚本放 iframe 沙箱。
+4. **容错**：加载加超时和降级路径，第三方挂了不影响首屏；错误上报区分第三方域名。
+5. **定期审计**：用 Lighthouse 的 "Reduce the impact of third-party code"、Performance 的 Long Task attribution 量化每个脚本成本，和业务确认收益后下线低价值脚本。
 
 
-**补充说明**：
 
-在实际落地 优化第三方脚本性能 时，建议结合 第三方脚本、性能、async 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：影响、优化 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能说出第三方脚本的四类影响（25%）
+- 加载策略完整：async/defer、延迟加载、Facade、preconnect（45%）
+- 有审计、监控、容错意识（30%）
+
 
 **常见错误**：
 - 头部加载所有第三方脚本
@@ -5140,21 +6207,26 @@ React 18 主要特性：
 - 不监控第三方脚本错误
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- Facade 模式适合哪些第三方组件？它牺牲了什么？
+- GTM 让运营可以绕过前端直接上线脚本，如何治理这种"影子 IT"？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-R-002 如何处理第三方脚本对性能的影响](#FB-27-PE-R-002)
+- [FB-27-CP-R-004 大型电商首页性能优化策略](#FB-27-CP-R-004)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Third-party JavaScript performance](https://web.dev/articles/third-party-javascript)
+- [web.dev - Lazy load third-party resources with facades](https://web.dev/articles/third-party-facades)
+
 
 **口头回答版**：
-> 影响；优化；非关键脚本用 Intersection Observer 触发加载；自托管关键脚本减少 DNS/TCP；定期审计第三方脚本，移除无用；使用 Partytown 将脚本移入 Web Worker。同时要避免头部加载所有第三方脚本。
 
----
-
+> 第三方脚本的危害有四种：同步加载阻塞解析、执行和长监听拖高 INP、小 loader 级联拉大资源、对方故障拖垮自家页面。优化手段：加载上全部 async 或 defer，非关键的延迟到 load 后甚至交互后，客服这类用 Facade 模式先渲染占位、点击才加载真脚本；连接上对必须用的域名 preconnect，高频库自托管；执行上重的脚本用 Partytown 放 Web Worker；容错上加超时降级，第三方挂了首屏不受影响；最后定期审计，用 Lighthouse 和长任务归因量化每个脚本的成本，跟业务确认后把低价值的砍掉。
 <a id="FB-27-PE-P-019"></a>
 ### FB-27-PE-P-019：前端性能监控指标体系设计
 
@@ -5187,13 +6259,12 @@ React 18 主要特性：
 - 没有与业务结果关联
 
 
-**补充说明**：
-
-在实际落地 前端性能监控指标体系设计 时，建议结合 性能监控、RUM、指标 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：加载类、交互类 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 指标分层合理：加载（LCP/FCP/TTFB）、交互（INP）、稳定（CLS/错误率）、业务（关键流程）（40%）
+- 分位数与归因维度设计正确：p75/p90，按页面/设备/网络/版本下钻（30%）
+- 有告警、基线、与业务结果关联的闭环设计（30%）
+
 
 **常见错误**：
 - 只看均值
@@ -5201,21 +6272,26 @@ React 18 主要特性：
 - 没有与业务结果关联
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 为什么性能指标必须看 p75 而不能看平均值？平均值会掩盖什么？
+- 如何设计一个"首屏可用时间"这类自定义业务指标，并保证埋点可信？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SD-R-001 前端性能监控与告警系统设计](#FB-27-SD-R-001)
+- [FB-27-CO-P-005 实验室数据与真实用户数据](#FB-27-CO-P-005)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Measure performance in the field](https://web.dev/articles/field-data)
+- [web-vitals 库](https://github.com/GoogleChrome/web-vitals)
+
 
 **口头回答版**：
-> 加载类；交互类；稳定性；业务；分位数；归因。同时要避免只看均值。
 
----
-
+> 性能监控指标体系我按四层设计：加载层是 LCP、FCP、TTFB；交互层是 INP 和关键操作的响应耗时；稳定层是 CLS、JS 错误率、资源加载失败率；业务层是白屏时间、首屏可用时间、下单等关键流程的耗时。分析口径三个原则：一看分位数，p75 起步、长尾看 p90，均值会把慢用户藏掉；二要能下钻，按页面、设备档次、网络类型、版本、地域拆，不然定位不到问题；三要有关联，把性能指标和转化率、跳出率放一起，才能说清优化的业务价值。采集用 web-vitals 加自定义 PerformanceObserver，上报用 sendBeacon 防丢失，核心页面全量、长尾采样。
 <a id="FB-27-SC-A-009"></a>
 ### FB-27-SC-A-009：如何优化首屏白屏时间
 
@@ -5232,29 +6308,25 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+白屏时间（从开始加载到首次绘制，即 FP/FCP）长，根因通常在三处：**TTFB 慢**、**渲染被阻塞**、**首屏依赖 JS 执行**。针对性手段：
 
-1. 骨架屏或 loading 占位，提升感知速度
-2. 内联关键 CSS，异步加载非关键 CSS
-3. 延迟非关键 JS，使用 defer/async
-4. 预渲染/SSR 直接输出首屏 HTML
-5. 减少关键渲染路径上的资源数量
-6. 字体使用 swap 避免 FOIT
-
-需要避免的典型误区：
-
-- 骨架屏时间过长
-- CSS 全部外链阻塞渲染
-- JS 执行阻塞首屏 paint
+1. **缩短 TTFB**：CDN + 边缘缓存 HTML；内容型页面 SSG/预渲染直接返回可渲染 HTML；SSR 必须配合缓存，否则 TTFB 反而更差。
+2. **消除渲染阻塞**：
+   - 首屏关键 CSS 内联，其余 CSS 异步加载（`media="print"` 交换或 loadCSS）；
+   - JS 全部 `defer`/`type="module"`，第三方脚本异步，杜绝 head 里的同步脚本；
+   - 字体 `font-display: swap`，避免 FOIT 造成"有内容但看不见"。
+3. **减少首屏对 JS 的依赖**：CSR 应用白屏本质是"等 JS 下载执行完才有内容"，骨架屏只是缓解感知，根治靠 SSR/SSG/预渲染，或至少让静态 HTML 里带首屏框架。
+4. **感知优化兜底**：骨架屏/启动图——它不改变真实 FCP，但把"白屏焦虑"变成"加载中"的确定感；注意骨架屏本身要内联轻量，别为骨架屏再发请求。
+5. **度量**：用 FCP 衡量真实白屏结束，Lighthouse + web-vitals 验证；若 FCP 好但 LCP 差，说明问题在最大内容元素而非白屏。
 
 
-**补充说明**：
 
-在实际落地 优化首屏白屏时间 时，建议结合 白屏、首屏、SSR 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：骨架屏或 loading 占位，提升感知速度、内联关键 CSS，异步加载非关键 CSS 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能正确定位白屏的三类根因（30%）
+- 手段与根因对应：阻塞资源、JS 依赖、感知兜底（40%）
+- 有 FCP/LCP 分层度量意识（30%）
+
 
 **常见错误**：
 - 骨架屏时间过长
@@ -5262,21 +6334,27 @@ React 18 主要特性：
 - JS 执行阻塞首屏 paint
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 骨架屏能缩短真实白屏时间吗？它的价值和局限是什么？
+- 已经是 SSR 了但白屏仍然长，最可能的原因是什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-012 如何优化首屏加载时间](#FB-27-PE-P-012)
+- [FB-27-PE-A-005 首屏加载性能优化清单](#FB-27-PE-A-005)
+- [FB-27-CO-A-015 SSR 与 CSR 的性能权衡](#FB-27-CO-A-015)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Eliminate render-blocking resources](https://web.dev/articles/render-blocking-resources)
+- [web.dev - FCP](https://web.dev/articles/fcp)
+
 
 **口头回答版**：
-> 骨架屏或 loading 占位，提升感知速度；内联关键 CSS，异步加载非关键 CSS；延迟非关键 JS，使用 defer/async；预渲染/SSR 直接输出首屏 HTML；减少关键渲染路径上的资源数量；字体使用 swap 避免 FOIT。同时要避免骨架屏时间过长。
 
----
-
+> 白屏时间长，根因一般是三个：TTFB 慢、渲染被 CSS/JS 阻塞、首屏内容完全依赖 JS 执行。对应手段：TTFB 用 CDN 加边缘缓存，内容页直接 SSG 或预渲染；阻塞方面，关键 CSS 内联、其余异步，JS 全 defer，head 里不放同步脚本，字体 swap 防 FOIT；最根本的是减少对 JS 的依赖，CSR 应用用 SSR 或预渲染让 HTML 自带首屏内容。骨架屏是兜底手段，它不缩短真实白屏，但能把焦虑变成确定感，注意骨架本身要内联轻量。度量上看 FCP 判断白屏，FCP 好但 LCP 差就是另一个问题了。
 <a id="FB-27-CO-B-010"></a>
 ### FB-27-CO-B-010：什么是重排与重绘
 
@@ -5308,9 +6386,11 @@ React 18 主要特性：
 - 在循环中逐个修改样式
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：重排、重绘 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能准确区分重排（几何变化、重算布局）与重绘（外观变化、只重画像素）（40%）
+- 能列举触发两类操作的典型属性（30%）
+- 能给出批量修改、transform/opacity、离线 DOM 等 3 种以上优化手段（30%）
+
 
 **常见错误**：
 - 认为重绘比重排更耗性能
@@ -5318,21 +6398,26 @@ React 18 主要特性：
 - 在循环中逐个修改样式
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 什么是强制同步布局？为什么在循环里读 `offsetWidth` 再写样式代价特别大？
+- 用 Chrome DevTools 怎么验证一次操作触发了重排还是重绘？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-004 重排和重绘的区别及减少方法](#FB-27-CO-B-004)
+- [FB-27-CP-A-001 重排重绘与减少重排的手段](#FB-27-CP-A-001)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Avoid layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+- [CSS Triggers](https://csstriggers.com/)
+
 
 **口头回答版**：
-> 重排；重绘；重排代价通常大于重绘；减少；用 Chrome DevTools 的 Rendering 面板可视化。同时要避免认为重绘比重排更耗性能。
 
----
-
+> 重排是元素的几何属性变了，宽高、位置、边距这类，浏览器要重新计算布局，可能牵连后面一串元素，代价大；重绘只是颜色、背景这类外观变了，布局不用重算，只重画像素，代价小。所以优化的核心是少触发重排：样式修改用 class 一次性切换，别逐条写 style；DOM 批量改，用 DocumentFragment 或者先 display none 改完再显示；动画只用 transform 和 opacity，它们走 GPU 合成不碰布局；循环里千万别读一次 offsetWidth 写一次样式，那是强制同步布局，一帧能触发好几次完整重排。
 <a id="FB-27-PE-A-009"></a>
 ### FB-27-PE-A-009：SPA 路由切换性能优化
 
@@ -5349,28 +6434,24 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+SPA 路由切换的耗时由三部分构成：**下载新页面 chunk → 执行初始化 → 渲染**。优化围绕这三段加"状态管理"：
 
-1. 路由级代码分割，按需加载页面组件
-2. 预加载下一页资源：hover/prefetch
-3. keep-alive 缓存常用页面状态
-4. 路由切换时保留骨架屏或过渡动画
-5. 减少全局状态更新导致的无关组件渲染
-
-需要避免的典型误区：
-
-- 首屏加载所有路由代码
-- keep-alive 过多导致内存增长
-- 路由切换动画阻塞交互
+1. **路由级代码分割**：每个页面一个 chunk，切换时只下载当前页面代码；重型子组件（图表、编辑器）再二级分割。
+2. **意图预取（intent-based prefetch）**：用户 hover/触摸开始某个链接时（比点击早 100-300ms）就 `import()` 预取下一页 chunk；列表页空闲时 prefetch 详情页。构建工具可用 `webpackPrefetch` 注释，路由库（React Router 的 `lazy` + prefetch、Vue Router 的滚动预取）也有支持。
+3. **状态与请求管理**：
+   - 离开页面时取消未完成的请求（AbortController）、清理定时器和监听，防止旧页面回调写新页面状态；
+   - 高频往返的页面缓存数据或组件状态（Vue 的 keep-alive、React 手动缓存），返回时秒开——但要控制缓存数量防止内存膨胀。
+4. **切换体验**：chunk 加载期间保留当前页面或显示骨架，不要闪白屏；切换动画用 transform，避免阻塞交互。
+5. **新页面渲染减负**：新页面的首屏数据请求与 chunk 下载并行（路由 loader 模式），避免"下载完 JS 才发请求"的瀑布。
 
 
-**补充说明**：
 
-在实际落地 SPA 路由切换性能优化 时，建议结合 SPA、路由、懒加载 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：路由级代码分割，按需加载页面组件、预加载下一页资源 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能拆解切换耗时并给出分割、预取两段方案（40%）
+- 能处理请求取消、副作用清理、状态缓存与内存的平衡（30%）
+- 能覆盖切换体验（骨架、动画、数据并行加载）（30%）
+
 
 **常见错误**：
 - 首屏加载所有路由代码
@@ -5378,21 +6459,26 @@ React 18 主要特性：
 - 路由切换动画阻塞交互
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 路由切换时上一个页面未完成的接口返回了，可能造成什么问题？如何处理？
+- hover 预取的命中率怎么做高？预取错误的代价是什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-A-012 代码分割及 React 实现](#FB-27-CO-A-012)
+- [FB-27-CP-R-007 SPA、MPA、Islands 架构的性能对比](#FB-27-CP-R-007)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Reduce JavaScript payloads with code splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting)
+- [web.dev - Instant navigation with prefetching](https://web.dev/articles/link-prefetch)
+
 
 **口头回答版**：
-> 路由级代码分割，按需加载页面组件；预加载下一页资源；keep-alive 缓存常用页面状态；路由切换时保留骨架屏或过渡动画；减少全局状态更新导致的无关组件渲染。同时要避免首屏加载所有路由代码。
 
----
-
+> SPA 路由切换慢主要是三段：下载新 chunk、执行初始化、渲染。优化：首先是路由级代码分割，每页一个 chunk；然后意图预取，用户 hover 链接时就开始下载下一页，点击时基本就绪，比点击早两三百毫秒；状态管理上要仔细，离开时取消未完成的请求、清定时器，常往返的页面缓存数据或组件实例，但缓存数量要限制防内存膨胀；体验上加载期间别闪白屏，保留当前页或给骨架；最后新页面的数据请求要和 chunk 下载并行发起，别等 JS 下载完才请求，那是瀑布。返回上页想秒开，就把上页的数据和滚动位置留住。
 <a id="FB-27-PE-P-020"></a>
 ### FB-27-PE-P-020：如何优化大量 marker 的地图性能
 
@@ -5409,29 +6495,29 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+上万 marker 的瓶颈在 **DOM 节点数量**：每个 marker 一个或多个 DOM 节点，布局、绘制、内存全线崩溃。方案按"减数量、换渲染、控数据"三层：
 
-1. 点聚合：按缩放级别聚合相邻 marker
-2. 视口裁剪：只渲染可视区 marker
-3. Canvas/WebGL 替代 DOM marker
-4. 分层渲染：重要 marker 优先，低级别简化样式
-5. 数据分页或瓦片加载
-6. 使用专门的地图库如 Mapbox GL/Deck.gl
+1. **点聚合（Cluster）**：
+   - 按缩放级别把相邻 marker 聚合成一个"数量气泡"，放大后再展开；
+   - 算法上用网格聚合或四叉树/R-tree 空间索引（supercluster 库，毫秒级处理十万点）；
+   - 聚合结果按当前视野计算，拖动缩放时增量更新。
+2. **视口裁剪与分层**：只渲染当前视野（bbox）内的点，视野外不创建；按优先级分层——重要 POI 全程显示，普通点只在高缩放级别显示。
+3. **换渲染技术**：DOM marker 上限大约几千个，超过就用 Canvas/WebGL 渲染（Mapbox GL、deck.gl 都是 WebGL 路线），一个图层绘制全部点，交互通过拾取（picking）实现。
+4. **数据侧**：
+   - 按视野 + 缩放级别从服务端分页/瓦片加载（vector tile），不要一次拉全量；
+   - 数据抽稀：低缩放级别服务端直接返回聚合后的统计点，减少传输。
+5. **交互优化**：拖拽缩放期间的聚合重算做节流；大数组处理放 Web Worker。
 
-需要避免的典型误区：
-
-- 上万 DOM marker 直接渲染
-- 不根据缩放级别聚合
-- 一次性加载全部数据
+工程选型：leaflet + supercluster 适合万级以内；十万级以上直接用 Mapbox GL / deck.gl，不要自研 DOM 方案。
 
 
-**补充说明**：
 
-在实际落地 优化大量 marker 的地图性能 时，建议结合 地图、Marker、Canvas 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：点聚合、视口裁剪 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能正确定位瓶颈：DOM 数量与布局绘制开销（25%）
+- 聚合、视口裁剪、渲染替换三大手段完整（45%）
+- 数据加载策略与工程选型合理（30%）
+
 
 **常见错误**：
 - 上万 DOM marker 直接渲染
@@ -5439,21 +6525,26 @@ React 18 主要特性：
 - 一次性加载全部数据
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- supercluster 这类空间索引的数据结构是什么？为什么能做到毫秒级聚合十万点？
+- 改用 WebGL 渲染后，marker 的点击交互如何实现？代价是什么？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SC-P-003 如何优化可交互大屏的渲染性能](#FB-27-SC-P-003)
+- [FB-27-PE-P-015 如何优化大型列表渲染性能](#FB-27-PE-P-015)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [supercluster](https://github.com/mapbox/supercluster)
+- [deck.gl](https://deck.gl/)
+
 
 **口头回答版**：
-> 地图需要展示上万 marker，点聚合；视口裁剪；Canvas/WebGL 替代 DOM marker；分层渲染；数据分页或瓦片加载；使用专门的地图库如 Mapbox GL/Deck.gl。同时要避免上万 DOM marker 直接渲染。
 
----
-
+> 上万 marker 的核心问题是 DOM 节点太多，布局绘制内存全崩。方案三层：第一减数量，做点聚合，按缩放级别把相邻点合成数量气泡，用 supercluster 这种四叉树索引，十万点也能毫秒级算完，再叠加视口裁剪，只渲染当前视野内的点；第二换渲染，DOM 上限几千个，超过就用 Canvas 或 WebGL，Mapbox GL、deck.gl 一个图层画全部点，点击交互靠拾取；第三控数据，按视野和缩放级别从服务端分页或瓦片加载，低缩放级别服务端直接给聚合统计，别一次拉全量。工程上，万级以内 leaflet 加 supercluster，十万级以上直接 Mapbox GL 或 deck.gl，别自研 DOM 方案。
 <a id="FB-27-CO-P-007"></a>
 ### FB-27-CO-P-007：浏览器合成器线程与主线程的关系
 
@@ -5485,9 +6576,11 @@ React 18 主要特性：
 - 合成层过多导致内存开销
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：主线程执行 JS、布局、绘制、合成器线程负责将图层合成并显示，可独立于主线程 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能准确划分主线程（JS、样式、布局、绘制）与合成器线程（光栅调度、合成上屏）的职责（35%）
+- 能说明 transform/opacity 动画和滚动为何可以不经过主线程（35%）
+- 能指出 scroll 监听同步到主线程、合成层过多耗内存等边界（30%）
+
 
 **常见错误**：
 - 认为所有动画都走 GPU
@@ -5495,21 +6588,26 @@ React 18 主要特性：
 - 合成层过多导致内存开销
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 给 scroll 事件加 `{ passive: true }` 有什么作用？它和页面滚动的线程模型有什么关系？
+- 既然合成器线程独立于主线程，为什么主线程长任务时滚动仍然会卡？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-001 浏览器渲染管线与合成层优化](#FB-27-PE-P-001)
+- [FB-27-CO-B-009 浏览器渲染管线的关键阶段](#FB-27-CO-B-009)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - How browsers work](https://web.dev/articles/how-browsers-work)
+- [Chrome for Developers - Accelerated Rendering in Chrome](https://www.chromium.org/developers/design-documents/gpu-accelerated-compositing-in-chrome/)
+
 
 **口头回答版**：
-> 主线程执行 JS、布局、绘制；合成器线程负责将图层合成并显示，可独立于主线程；合成属性动画可在合成器线程运行，不阻塞主线程；滚动通常由合成器线程处理，绑定滚动事件会同步到主线程；减少主线程长任务可提升 INP。同时要避免认为所有动画都走 GPU。
 
----
-
+> 浏览器渲染相关有两个关键线程：主线程跑 JS、样式计算、布局、绘制；合成器线程负责把光栅化的图层合成上屏。这个分工的性能意义在于：transform 和 opacity 动画只需要改合成参数，合成器线程自己就能完成，主线程被长任务占着动画也不卡——这就是为什么动画要用这两个属性。滚动一般也是合成器线程处理的，所以页面 JS 忙的时候滚动还能动；但如果你监听了 scroll 事件且没声明 passive，浏览器要等主线程的事件回调跑完确认没有 preventDefault，滚动就被拖回主线程节奏了。另外合成层不是免费的，每层占 GPU 内存，滥用 translateZ(0) 会层爆炸，移动端尤其明显。
 <a id="FB-27-SC-P-002"></a>
 ### FB-27-SC-P-002：如何设计性能回归测试
 
@@ -5526,28 +6624,42 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+性能回归测试的目标是"让性能劣化在合并前暴露"，方案分五部分：
 
-1. 确定基准：LCP/INP/CLS、包体积、请求数
-2. 使用 Lighthouse CI 在 MR 阶段跑性能测试
-3. 固定测试环境、网络、设备，减少波动
-4. 与基线对比，超过阈值阻断合并
-5. 监控线上 RUM，发现发布后性能回归
+1. **定基线指标**：时间类（LCP、FCP、TBT）、体积类（首屏 JS/CSS gzip 体积）、数量类（请求数）、分数类（Lighthouse Performance）。基线取主干分支的稳定值，测试与基线同环境对比。
+2. **CI 集成**：
+   - MR 流水线中构建产物后用 Lighthouse CI 跑核心页面（首页 + 1-2 个关键业务页），size-limit 卡体积；
+   - 结果与基线对比，超标即失败。
 
-需要避免的典型误区：
+```json
+{
+  "ci": {
+    "collect": { "url": ["http://localhost:3000/"], "numberOfRuns": 5 },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "total-byte-weight": ["error", { "maxNumericValue": 500000 }]
+      }
+    }
+  }
+}
+```
 
-- 测试环境不稳定导致结果波动大
-- 只测桌面端忽略移动端
-- 阈值过松无法发现问题
+3. **控制环境波动**（CI 性能测试最大的坑）：
+   - 固定节流参数（CPU 4x、Slow 4G），用 Lighthouse 的 `throttlingMethod: 'simulate'` 保证可复现；
+   - 每个页面跑 3-5 次取中位数，丢弃首次冷启动；
+   - CI 容器规格固定，避免邻居任务干扰。
+4. **门禁策略**：核心指标硬门禁（阻塞合并），次要指标软警告；紧急业务走豁免流程并登记技术债；基线随主干定期更新，防止"永远追不上的旧基线"。
+5. **发布后验证**：CI 是实验室防线，上线后 24-48 小时看 RUM 同页面指标，劣化则回滚——实验室测不到真实用户的缓存命中和长尾。
 
 
-**补充说明**：
 
-在实际落地 设计性能回归测试 时，建议结合 性能测试、Lighthouse、CI 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：确定基准、使用 Lighthouse CI 在 MR 阶段跑性能测试 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 方案完整：基线、CI 集成、环境控制、门禁、发布后验证（40%）
+- 能处理 CI 性能测试的波动问题：多次取中位、模拟节流、环境固定（30%）
+- 门禁分级与豁免机制合理（30%）
+
 
 **常见错误**：
 - 测试环境不稳定导致结果波动大
@@ -5555,21 +6667,26 @@ React 18 主要特性：
 - 阈值过松无法发现问题
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- CI 里 Lighthouse 结果波动大导致误报，有哪些工程手段可以收敛？
+- 性能回归测试要不要覆盖移动端？怎么覆盖？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SD-R-002 性能预算与 CI 门禁系统设计](#FB-27-SD-R-002)
+- [FB-27-EN-A-007 使用 Lighthouse 进行性能诊断](#FB-27-EN-A-007)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [Lighthouse CI 文档](https://github.com/GoogleChrome/lighthouse-ci)
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+
 
 **口头回答版**：
-> 确定基准；使用 Lighthouse CI 在 MR 阶段跑性能测试；固定测试环境、网络、设备，减少波动；与基线对比，超过阈值阻断合并；监控线上 RUM，发现发布后性能回归。同时要避免测试环境不稳定导致结果波动大。
 
----
-
+> 性能回归测试我按五部分设计：定基线，时间、体积、请求数、分数四类指标，以主干稳定值为准；CI 集成，MR 构建后用 Lighthouse CI 跑核心页面，size-limit 卡体积，和基线对比超标就失败；控制波动，这是最大的坑，要用模拟节流、每页跑三到五次取中位数、CI 容器规格固定，不然天天误报；门禁策略，核心指标硬阻塞、次要指标软警告，紧急情况走豁免记技术债；发布后验证，实验室测不到真实缓存和长尾，上线后还要看一两天 RUM 数据，劣化就回滚。整套的关键是让基线跟着主干走，别让团队追一个永远追不上的旧基线。
 <a id="FB-27-PE-A-010"></a>
 ### FB-27-PE-A-010：如何减少首屏 JavaScript 体积
 
@@ -5586,29 +6703,28 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+首屏 JS 体积优化遵循"先分析、再治理"：
 
-1. 代码分割：路由/组件懒加载
-2. Tree Shaking 与 sideEffects 配置
-3. 按需加载组件库和工具库
-4. 移除未使用的 polyfill，按浏览器版本下发
-5. 压缩与混淆，使用 Brotli
-6. 利用 import() 条件加载
+1. **分析定位**：用 webpack-bundle-analyzer / rollup-plugin-visualizer 看体积构成，找出大依赖（组件库、moment、lodash、重复打包的同一库的不同版本）。
+2. **代码分割**：路由级懒加载，首屏只加载当前页 chunk；重型组件（图表、编辑器）二次分割。
+3. **Tree Shaking 生效的前提**：
+   - 依赖必须是 ESM（lodash 要换 lodash-es，CJS 模块无法静态分析）；
+   - 包的 `sideEffects: false`（或精确声明有副作用的文件）配好，否则打包器不敢摇；
+   - 自己的库也别用桶文件（barrel file）全量 re-export，会显著降低摇树效率。
+4. **按需引入**：组件库用 babel-plugin-import 或选原生 ESM 的库；工具函数只 import 用到的方法。
+5. **Polyfill 瘦身**：用 browserslist 声明目标浏览器 + core-js 的 `useBuiltIns: 'usage'` 按实际用到的 API 注入；更进一步用 differential serving——`type="module"` 发现代包（几乎无 polyfill），`nomodule` 发 legacy 包。
+6. **传输压缩**：Terser 压缩混淆 + 服务端 Brotli（比 gzip 再小约 15%）；静态资源 hash + 长缓存，二次访问零下载。
 
-需要避免的典型误区：
-
-- 整个应用打包成一个 JS
-- 引入全量 lodash
-- polyfill 全部打包
+目标参考：首屏 JS gzip 后 ≤ 200KB；用 size-limit 进 CI 防回退。
 
 
-**补充说明**：
 
-在实际落地 减少首屏 JavaScript 体积 时，建议结合 JS 体积、Tree Shaking、代码分割 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：代码分割、Tree Shaking 与 sideEffects 配置 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能体现"先分析后治理"的方法论（25%）
+- 分割、摇树、按需引入三大手段完整且知道生效条件（45%）
+- 能覆盖 polyfill 策略、Brotli、缓存的配合（30%）
+
 
 **常见错误**：
 - 整个应用打包成一个 JS
@@ -5616,21 +6732,26 @@ React 18 主要特性：
 - polyfill 全部打包
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 为什么 CJS 模块无法被 tree shaking？`sideEffects: false` 配错会有什么后果？
+- differential serving 的原理是什么？`<script type="module">` 和 `nomodule` 如何配合？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-006 什么是代码分割](#FB-27-CO-B-006)
+- [FB-27-PE-R-008 如何优化前端包体积](#FB-27-PE-R-008)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Reduce JavaScript payloads with code splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting)
+- [web.dev - Publish modern JavaScript](https://web.dev/articles/publish-modern-javascript)
+
 
 **口头回答版**：
-> 代码分割；Tree Shaking 与 sideEffects 配置；按需加载组件库和工具库；移除未使用的 polyfill，按浏览器版本下发；压缩与混淆，使用 Brotli；利用 import() 条件加载。同时要避免整个应用打包成一个 JS。
 
----
-
+> 减首屏 JS 体积，第一步用 bundle analyzer 分析，看大头是哪个依赖。然后：路由级代码分割，首屏只加载当前页；tree shaking 要生效得满足三个条件——依赖是 ESM、sideEffects 配好、少用桶文件，lodash 记得换 lodash-es；组件库和工具库按需引入；polyfill 用 browserslist 加 core-js 的 usage 模式按需注入，或者做 differential serving，现代浏览器发不带 polyfill 的 module 包；最后 Terser 压缩加 Brotli，静态资源长缓存让二次访问零成本。目标一般定首屏 gzip 后 200KB 以内，用 size-limit 在 CI 里卡住。
 <a id="FB-27-CO-A-016"></a>
 ### FB-27-CO-A-016：什么是 Time to Interactive
 
@@ -5662,9 +6783,11 @@ React 18 主要特性：
 - 不监控主线程阻塞
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：TTI、TBT 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- TTI、TBT 的定义准确，能说明 TBT 统计区间（FCP 到 TTI 之间超 50ms 任务的超出部分累计）（40%）
+- 能说明 TBT 与 INP 的关系：Lab 代理指标 vs Field 指标（30%）
+- 能给出拆长任务、延迟非关键脚本、Web Worker 等优化手段（30%）
+
 
 **常见错误**：
 - 只看加载时间不看可交互时间
@@ -5672,21 +6795,26 @@ React 18 主要特性：
 - 不监控主线程阻塞
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- TTI 和 TBT 都不是 Core Web Vitals，为什么优化时仍要关注 TBT？
+- 如何用 Long Tasks API 在线上监控主线程阻塞？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-003 FCP、TTFB、LCP、TBT 的区别](#FB-27-CO-B-003)
+- [FB-27-PE-P-013 什么是长任务及优化方法](#FB-27-PE-P-013)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - TBT](https://web.dev/articles/tbt)
+- [web.dev - Optimize long tasks](https://web.dev/articles/optimize-long-tasks)
+
 
 **口头回答版**：
-> TTI；TBT；优化；TTI 与 INP 关联，长任务多则交互差；使用 Performance 长任务 API 监控。同时要避免只看加载时间不看可交互时间。
 
----
-
+> TTI 是页面达到稳定可交互的时间点，TBT 是从 FCP 到 TTI 之间，所有超过 50 毫秒的长任务超出部分的累计时间，它衡量的是"页面画出来了但还点不动"的那段阻塞。两个都不是 Core Web Vitals，但 TBT 很有价值：它是实验室指标，和线上 INP 高度相关，TBT 高的页面 INP 基本好不了，所以本地优化时可以用 TBT 快速验证。优化手段就围绕消灭长任务：首屏 JS 拆分减量、非关键脚本延迟、长任务切片让出主线程、重计算放 Web Worker。线上则可以用 PerformanceObserver 监听 longtask 做真实监控。
 <a id="FB-27-PE-R-009"></a>
 ### FB-27-PE-R-009：前端性能优化的顶层方法论
 
@@ -5703,29 +6831,23 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+系统化的性能优化方法论是六步闭环，每一步都有明确产出：
 
-1. 度量：建立 RUM + Lab 监控，定义北极星指标
-2. 目标：设定性能预算和 SLO
-3. 分析：识别瓶颈，关注 P75/P95 长尾
-4. 优化：按加载、渲染、交互、网络分层治理
-5. 验证：A/B 测试、回归测试、线上监控
-6. 文化：建立性能意识和责任制
-
-需要避免的典型误区：
-
-- 凭感觉优化
-- 只关注首屏忽略交互
-- 优化后不复盘
+1. **度量（Measure）**：建 RUM（web-vitals 采集 LCP/INP/CLS/自定义指标）+ Lab（Lighthouse CI）双轨数据，定北极星指标（如"核心页面 LCP p75"）和分层指标（页面级/资源级/交互级/业务级）。
+2. **目标（Target）**：从现状基线出发设 SLO 和性能预算（基线 + 容差），目标对齐行业良好线（LCP ≤2.5s、INP ≤200ms、CLS ≤0.1），拆成季度里程碑，而不是一步到位的口号。
+3. **分析（Analyze）**：按页面模板、设备、网络分组找最差的分位（p75/p95 长尾），用"指标异常 → 工具定位"映射：LCP 差看请求链、INP 差看长任务、CLS 差看布局偏移归因；按"预期收益 × 成本"排序优化项。
+4. **优化（Optimize）**：分层治理——网络（CDN、缓存、协议）、资源（图片、JS 体积、字体）、渲染（阻塞、长任务、合成层）、架构（SSR/Islands、代码分割）；高收益手段沉淀为组件和脚手架默认行为。
+5. **验证（Verify）**：优化前后同口径 Lab 对比，上线后 RUM 验证，必要时 AB 实验确认业务收益；CI 门禁防回退。
+6. **文化（Sustain）**：性能 owner 制、预算季度 review、案例分享、最佳实践组件化，让优化从"项目"变"日常"。
 
 
-**补充说明**：
 
-在实际落地 前端性能优化的顶层方法论 时，建议结合 性能优化、方法论、监控 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：度量、目标 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 六步闭环完整且每步有具体产出（40%）
+- 体现数据驱动：分位数、收益成本排序、同口径验证（30%）
+- 有可持续机制：门禁、预算、组织保障（30%）
+
 
 **常见错误**：
 - 凭感觉优化
@@ -5733,21 +6855,26 @@ React 18 主要特性：
 - 优化后不复盘
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 北极星指标怎么选？为什么不能选"Lighthouse 分数"？
+- 如何计算一次性能优化的 ROI，决定做到什么深度为止？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-R-003 在团队中如何推动性能优化落地](#FB-27-PE-R-003)
+- [FB-27-PE-R-007 前端性能治理体系设计](#FB-27-PE-R-007)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Performance budgets 101](https://web.dev/articles/performance-budgets-101)
+- [web.dev - Fast load times](https://web.dev/articles/fast)
+
 
 **口头回答版**：
-> 度量；目标；分析；优化；验证；文化。同时要避免凭感觉优化。
 
----
-
+> 我的性能方法论是六步闭环。第一步度量，RUM 和 Lab 双轨，定北极星指标和分层指标；第二步定目标，从现状基线出发设预算和 SLO，对齐 LCP 2.5 秒、INP 200 毫秒、CLS 0.1 的行业线，拆成季度里程碑；第三步分析，按页面、设备、网络分组找 p75、p95 的长尾问题，用指标到工具的映射定位，按收益成本排序；第四步优化，网络、资源、渲染、架构四层治理，高收益手段沉淀成组件默认行为；第五步验证，优化前后同口径对比，上线看 RUM，必要时 AB 确认业务收益，CI 门禁防回退；第六步文化，性能 owner、季度 review、案例分享，让性能变成日常而不是运动式冲刺。
 <a id="FB-27-SC-A-010"></a>
 ### FB-27-SC-A-010：如何优化电商大促活动页性能
 
@@ -5764,29 +6891,26 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+大促 H5 的特点是：流量洪峰、弱网占比高、交互复杂（倒计时、秒杀、楼层动效）、接口压力大。方案围绕"静态化、减体积、保可用"：
 
-1. 静态化：活动页预渲染为 HTML，CDN 强缓存
-2. 资源体积：图片压缩、WebP、精灵图/IconFont
-3. 懒加载：非首屏模块、楼层、图片按需加载
-4. 预加载：倒计时、主会场提前加载核心资源
-5. 降级：接口失败展示静态兜底，防止白屏
-6. 监控：实时采集 LCP/INP/错误率，快速回滚
-
-需要避免的典型误区：
-
-- 活动页完全 CSR
-- 所有楼层一次性加载
-- 接口失败无兜底
+1. **页面静态化**：活动页预渲染为静态 HTML，CDN 全站缓存 + 预热推送，大促期间源站零压力；个性化数据（库存、价格、用户态）由客户端异步拉取并局部更新。
+2. **资源治理**：图片压缩 + WebP，多张小图合并为雪碧图或 icon font；JS 按楼层分割，首屏只加载主会场逻辑；倒计时、规则弹层等非首屏模块懒加载。
+3. **预热与预加载**：活动开始前预热 CDN 边缘节点；倒计时阶段 preload 秒杀开始瞬间必需的接口和 chunk；预连接 API 域名。
+4. **降级与容错（大促生命线）**：
+   - 接口超时/失败返回本地或 CDN 缓存的上一次成功数据，绝不白屏；
+   - 非核心楼层配置化开关，出问题一键隐藏；
+   - 秒杀按钮做防连点和排队提示，保护后端也保护体验；
+   - 图片 CDN 支持降质兜底。
+5. **监控与预案**：RUM 实时采集 LCP/INP/错误率，大促作战室盯大盘；阈值告警 + 快速回滚通道；提前做全链路压测和混沌演练。
 
 
-**补充说明**：
 
-在实际落地 优化电商大促活动页性能 时，建议结合 大促、活动页、性能 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：静态化、资源体积 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 静态化与 CDN 缓存/预热策略完整（35%）
+- 降级容错设计：缓存兜底、楼层开关、防白屏（35%）
+- 监控告警与压测预案（30%）
+
 
 **常见错误**：
 - 活动页完全 CSR
@@ -5794,21 +6918,26 @@ React 18 主要特性：
 - 接口失败无兜底
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 秒杀开始的瞬间流量峰值最高，前端层面有哪些削峰手段？
+- 活动页的"静态化"和"实时价格库存"矛盾怎么解？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CP-R-004 大型电商首页性能优化策略](#FB-27-CP-R-004)
+- [FB-27-SD-R-007 百万级 DAU 内容平台性能体系](#FB-27-SD-R-007)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Fast load times](https://web.dev/articles/fast)
+- [web.dev - Content delivery networks](https://web.dev/articles/content-delivery-networks)
+
 
 **口头回答版**：
-> 电商大促 H5 活动页需要承载高并发和复杂交互，静态化；资源体积；懒加载；预加载；降级；监控。同时要避免活动页完全 CSR。
 
----
-
+> 大促 H5 的核心思路是把能静态的都静态、能缓存的都缓存、能降级的都留后路。页面预渲染成静态 HTML 推到 CDN 边缘并提前预热，个性化数据客户端异步拉；资源上图片压缩合并、JS 按楼层分割懒加载，秒杀瞬间要用的接口和 chunk 提前 preload；最关键是降级容错，接口挂了返回缓存的旧数据不白屏，非核心楼层有一键开关，秒杀按钮防连点；监控上 RUM 实时大盘加告警，提前全链路压测，留好回滚通道。大促不出事比快 100 毫秒重要，所有优化都要给稳定性让路。
 <a id="FB-27-PE-P-021"></a>
 ### FB-27-PE-P-021：Web Worker 在性能优化中的应用
 
@@ -5825,28 +6954,41 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+Web Worker 让 JS 可以在主线程之外真正并行执行，它解决的是"计算密集型任务阻塞主线程"的问题。
 
-1. 适合：计算密集型任务、大数据处理、复杂序列化
-2. 不适合：频繁 DOM 操作、需要同步返回的小任务
-3. 使用 Comlink 等库简化通信
-4. Transferable Objects 减少大数据拷贝
-5. 注意 Worker 生命周期和错误处理
+**适合放进 Worker 的任务**：
 
-需要避免的典型误区：
+- 大数据处理：百万级数据的排序、过滤、聚合；
+- 编解码与序列化：图片处理、加解密、大型 JSON 的 parse/stringify；
+- 持续计算：实时数据聚合、音视频帧处理、物理模拟。
 
-- 所有任务都放 Worker
-- 主 Worker 频繁通信
-- Worker 中操作 DOM
+**不适合的**：
+
+- 需要操作 DOM 或访问 window 的任务（Worker 里没有 DOM API）；
+- 小任务：Worker 通信要序列化 + 拷贝，几毫秒的任务通信成本就超过收益；
+- 高频双向通信的场景：每次 postMessage 都有开销，要攒批。
+
+**高效使用的关键点**：
+
+1. **Transferable Objects**：传 ArrayBuffer 时用转移而非拷贝，零成本移交所有权：
+
+```javascript
+const buffer = new ArrayBuffer(1024 * 1024 * 100);
+worker.postMessage({ buffer }, [buffer]); // 转移，主线程侧 buffer 随即 detach
+```
+
+2. **Comlink 封装**：把 postMessage 包装成 RPC 调用，像调普通异步函数一样调 Worker，降低使用门槛。
+3. **生命周期**：Worker 要复用（池化）而不是每任务新建——启动 Worker 有数毫秒成本；页面卸载时 `terminate()`。
+4. **错误与降级**：Worker 内错误要 `onerror` 捕获并降级到主线程执行，低端设备 Worker 数量也要控制（参考 `navigator.hardwareConcurrency`）。
 
 
-**补充说明**：
 
-在实际落地 Web Worker 在性能优化中的应用 时，建议结合 Web Worker、主线程、计算 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：适合、不适合 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能准确划出适用边界：计算密集适合、DOM/小任务不适合（40%）
+- 能给出 Transferable、Comlink、攒批通信等优化手段（30%）
+- 能覆盖池化、错误降级、设备核数等工程细节（30%）
+
 
 **常见错误**：
 - 所有任务都放 Worker
@@ -5854,21 +6996,26 @@ React 18 主要特性：
 - Worker 中操作 DOM
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- Transferable 和 structured clone 的性能差异有多大？传 SharedArrayBuffer 有什么不同？
+- Worker 里能发网络请求、用 IndexedDB 吗？哪些 API 在 Worker 里不可用？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-002 JavaScript 执行性能优化](#FB-27-PE-P-002)
+- [FB-27-CA-A-004 长任务与主线程阻塞分析](#FB-27-CA-A-004)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Use web workers](https://web.dev/articles/use-workers)
+- [MDN - Transferable objects](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects)
+
 
 **口头回答版**：
-> 适合；不适合；使用 Comlink 等库简化通信；Transferable Objects 减少大数据拷贝；注意 Worker 生命周期和错误处理。同时要避免所有任务都放 Worker。
 
----
-
+> Web Worker 的价值是把计算从主线程挪走，INP 和掉帧问题就不药而愈。适合放的是大数据处理、编解码、持续计算这类纯计算任务；不适合的是要碰 DOM 的任务和小任务，因为通信要序列化拷贝，小任务通信比计算还贵。高效使用四个要点：大数据用 Transferable 转移而不是拷贝，零成本；用 Comlink 把 postMessage 封装成 RPC，代码可读性好很多；Worker 要池化复用，别每个任务新建，启动有成本；错误要捕获并降级到主线程执行，Worker 数量参考设备核数。最后记住 Worker 里没有 DOM，结果要回传主线程渲染。
 <a id="FB-27-CO-B-011"></a>
 ### FB-27-CO-B-011：懒加载与预加载的区别
 
@@ -5900,9 +7047,11 @@ React 18 主要特性：
 - 忽略资源优先级
 
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：懒加载、预加载 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 概念区分准确：懒加载延迟非关键资源、预加载提前取后续资源（40%）
+- 场景匹配正确：非首屏图片/组件懒加载、下一步流程资源预加载（40%）
+- 风险意识：首屏图不懒加载、预加载不过量（20%）
+
 
 **常见错误**：
 - 对首屏关键资源懒加载
@@ -5910,21 +7059,26 @@ React 18 主要特性：
 - 忽略资源优先级
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 图片懒加载为什么可能对 LCP 产生负面影响？哪些图片绝对不该懒加载？
+- 空闲时预取资源除了 `<link rel="prefetch">`，还可以用什么 API（如 Speculation Rules）？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-CO-B-005 懒加载的实现方式](#FB-27-CO-B-005)
+- [FB-27-SC-A-006 preload、prefetch、preconnect 的区别](#FB-27-SC-A-006)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Lazy loading images](https://web.dev/articles/lazy-loading-images)
+- [web.dev - Prefetch resources](https://web.dev/articles/link-prefetch)
+
 
 **口头回答版**：
-> 懒加载；预加载；懒加载适合图片、非首屏组件、长列表；预加载适合下一页、下一步流程的关键资源；两者可结合。同时要避免对首屏关键资源懒加载。
 
----
-
+> 懒加载和预加载方向正好相反：懒加载是把非关键资源往后推，等快要用到再加载，减少首屏负担，典型场景是非首屏图片、折叠面板里的重组件、长列表；预加载是把后面要用的资源提前拿下来，提升下一步的速度，典型场景是用户大概率要点的下一页、结算流程的下一步。两者可以组合用：首屏懒加载非关键内容，浏览器空闲时再 prefetch 后续页面。两个坑：首屏的 LCP 大图千万别懒加载，会拖慢最重要的指标；预加载要克制，prefetch 太多会占带宽占缓存，用户没去的页面也白下载了。
 <a id="FB-27-PE-A-011"></a>
 ### FB-27-PE-A-011：如何优化 Webpack/Vite 构建速度
 
@@ -5941,29 +7095,31 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+构建速度优化先分清两个场景：**dev 启动/HMR 慢**和**生产构建慢**，手段不同。
 
-1. 缓存：persistent cache、远程缓存
-2. 并行：thread-loader、swc/esbuild 替换 babel
-3. 减少 loader/plugin：只处理必要文件
-4. 代码分割与 external 大库
-5. 升级构建工具：Vite/Rspack 利用原生 ESM
-6. 按需构建：只构建 affected 包
+**Dev 场景**：
 
-需要避免的典型误区：
+- 升级到基于原生 ESM 的工具（Vite）：dev 不打包，按需编译，启动基本与项目规模无关；HMR 只更新变更模块。
+- 老 Webpack 项目：开启 filesystem cache，懒编译（experiments.lazyCompilation），减少 dev 入口。
 
-- 没有任何缓存
-- 所有文件都过 babel
-- 构建工具版本过老
+**生产构建场景**：
+
+1. **缓存**：Webpack `cache: { type: 'filesystem' }`；CI 上保存 node_modules/.cache；Monorepo 用 Turborepo/Nx 的远程缓存，未变更的包直接复用上次产物。
+2. **换更快的编译器**：babel-loader 换 swc-loader 或 esbuild-loader（Rust/Go 实现，快 10-20 倍）；压缩用 esbuild minify 或 swc minify 替代 Terser。
+3. **缩小处理范围**：loader 精确配置 include/exclude（node_modules 绝大多数不需要过 loader）；关闭开发期不需要的 plugin；source-map 生产环境用 cheap 变体或独立上传。
+4. **并行**：thread-loader（注意 Worker 启动成本，只给最重的 loader 用）；Rspack/Turbopack 这类原生并行工具是更彻底的方案。
+5. **按需构建**：Monorepo 只构建 affected 的包（Nx affected / Turborepo 依赖图剪枝）。
+
+**度量先行**：用 speed-measure-webpack-plugin 或构建 profile 定位耗时在 loader、plugin 还是压缩阶段，再针对性优化。
 
 
-**补充说明**：
 
-在实际落地 优化 Webpack/Vite 构建速度 时，建议结合 构建速度、Webpack、Vite 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：缓存、并行 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能区分 dev 与生产构建的不同优化路径（30%）
+- 缓存、编译器替换、范围裁剪三大手段完整（45%）
+- 有 Monorepo 远程缓存/按需构建的体系化意识（25%）
+
 
 **常见错误**：
 - 没有任何缓存
@@ -5971,21 +7127,26 @@ React 18 主要特性：
 - 构建工具版本过老
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- Vite 的 dev 为什么快？它的生产构建（Rollup）还快吗？
+- thread-loader 为什么不建议给所有 loader 用？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-R-008 如何优化前端包体积](#FB-27-PE-R-008)
+- [FB-27-SD-R-002 性能预算与 CI 门禁系统设计](#FB-27-SD-R-002)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [webpack - Build Performance](https://webpack.js.org/guides/build-performance/)
+- [Vite - Why Vite](https://vite.dev/guide/why.html)
+
 
 **口头回答版**：
-> 缓存；并行；减少 loader/plugin；代码分割与 external 大库；升级构建工具；按需构建。同时要避免没有任何缓存。
 
----
-
+> 构建速度先分 dev 和生产两条线。Dev 慢就换 Vite，原生 ESM 不打包、按需编译，启动和项目规模基本无关；老 Webpack 就开文件缓存和懒编译。生产构建五招：开持久化缓存，CI 里保住缓存目录，Monorepo 上 Turborepo 远程缓存；babel 换 swc 或 esbuild，快一个数量级，压缩也换掉 Terser；loader 的 include/exclude 收紧，node_modules 别过 loader；并行用 thread-loader，但只给最重的环节，或者直接上 Rspack 这种原生并行工具；Monorepo 按需构建，只编译受影响的包。动手前先用 speed-measure-webpack-plugin 定位耗时在哪一段，别盲目优化。
 <a id="FB-27-SC-P-003"></a>
 ### FB-27-SC-P-003：如何优化可交互大屏的渲染性能
 
@@ -6002,29 +7163,29 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+可视化大屏的性能矛盾是"图表数量 × 数据量 × 刷新频率"三者叠加，方案分渲染、数据、实时流三层：
 
-1. 图表使用 Canvas/WebGL 渲染，减少 DOM
-2. 数据抽稀：按屏幕像素聚合大数据
-3. 动画使用 requestAnimationFrame
-4. 分页或虚拟化展示表格/列表
-5. WebSocket 数据做节流和批量更新
-6. 对不变化区域使用缓存位图
+1. **渲染层**：
+   - 图表用 Canvas/WebGL 渲染（ECharts 默认 Canvas，大数据系列开 `large: true` + `sampling` 抽样；更重的场景用 deck.gl），避免 SVG/DOM——SVG 每个数据点一个节点，上万点必然卡；
+   - 动画统一走 requestAnimationFrame，图表库自带的动画在数据量大时直接关掉或减帧；
+   - 不变区域用离屏 Canvas 缓存位图，重绘时直接 drawImage。
+2. **数据层**：
+   - **抽稀**：曲线图按屏幕像素做降采样（ECharts sampling、LTTB 算法），一万点抽成几百点视觉无损；
+   - 表格/列表虚拟化；地图点位聚合；
+   - 原始数据预处理放 Web Worker，大数组用 Transferable 传递。
+3. **实时流层**：
+   - WebSocket 推送做聚合节流：服务端或前端攒批（如 200ms 一批）再更新，别每条消息触发一次渲染；
+   - 多图表共享一份数据时统一调度刷新，避免各自 setInterval 错帧；
+   - 断线重连 + 全量/增量数据协议，长时间运行注意数据集增长导致的内存膨胀（滑动窗口只保留最近 N 点）。
 
-需要避免的典型误区：
-
-- 大量图表用 SVG/DOM
-- 每帧都全量重绘
-- 实时数据无节流
 
 
-**补充说明**：
-
-在实际落地 优化可交互大屏的渲染性能 时，建议结合 大屏、可视化、渲染 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：图表使用 Canvas/WebGL 渲染，减少 DOM、数据抽稀 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 渲染技术选型正确：Canvas/WebGL、离屏缓存、动画节流（35%）
+- 数据侧优化：抽稀、虚拟化、Worker 预处理（35%）
+- 实时数据治理：攒批节流、统一调度、内存控制（30%）
+
 
 **常见错误**：
 - 大量图表用 SVG/DOM
@@ -6032,21 +7193,26 @@ React 18 主要特性：
 - 实时数据无节流
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- ECharts 的 `large` 模式和 `sampling` 分别做了什么？开启后有什么功能损失？
+- WebSocket 高频推送下，如何设计"攒批更新"的缓冲策略，既不丢数据又不掉帧？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-020 如何优化大量 marker 的地图性能](#FB-27-PE-P-020)
+- [FB-27-SC-P-001 如何优化大量 DOM 操作的动画](#FB-27-SC-P-001)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [ECharts - 大数据量优化](https://echarts.apache.org/handbook/en/best-practices/aria/)(参见官方 FAQ 中 large/sampling 说明)
+- [deck.gl](https://deck.gl/)
+
 
 **口头回答版**：
-> 数据可视化大屏需要展示大量图表和实时数据，图表使用 Canvas/WebGL 渲染，减少 DOM；数据抽稀；动画使用 requestAnimationFrame；分页或虚拟化展示表格/列表；WebSocket 数据做节流和批量更新；对不变化区域使用缓存位图。同时要避免大量图表用 SVG/DOM。
 
----
-
+> 大屏的性能问题来自图表多、数据大、刷新快三件事叠加。渲染层：图表一律 Canvas 或 WebGL，ECharts 大数据系列开 large 加 sampling，上万点别用 SVG；动画走 rAF，数据量大时直接关动画；静态区域离屏 Canvas 缓存位图。数据层：曲线按屏幕像素抽稀，LTTB 或 ECharts sampling，一万点抽几百点视觉无损；表格虚拟化；预处理放 Web Worker。实时层：WebSocket 攒批更新，200 毫秒一批，别来一条渲一次；多图表统一调度刷新；数据集做滑动窗口防内存膨胀。核心思路一句话：让每帧只画必要的东西，让每次推送只触发一次渲染。
 <a id="FB-27-PE-A-012"></a>
 ### FB-27-PE-A-012：关键 CSS 提取与内联策略
 
@@ -6063,28 +7229,35 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+**为什么需要关键 CSS**：CSSOM 构建完成前浏览器不渲染任何内容，外链 CSS 是渲染阻塞资源。关键 CSS（Critical CSS）是把**首屏视口内渲染所需的样式**提取出来直接内联到 `<head>`，让首屏不用等 CSS 文件下载；其余 CSS 异步加载，消除阻塞。
 
-1. 关键 CSS：首屏渲染所需的样式
-2. 内联到 HTML head，避免额外请求阻塞
-3. 非关键 CSS 异步加载或延迟
-4. 使用 Critical 或 Penthouse 工具自动提取
-5. 注意内联体积不要过大
+**实现方式**：
 
-需要避免的典型误区：
+1. **自动提取**：用 Critical、Penthouse、critical-css 等工具，以目标视口尺寸跑无头浏览器，收集首屏实际命中的选择器，构建期产出 critical.css。
+2. **内联 + 异步加载剩余**：
 
-- 内联整个 CSS 文件
-- 关键 CSS 提取不准确缺样式
-- 忽略内联体积对 HTML 缓存的影响
+```html
+<head>
+  <style>/* 提取出的首屏关键样式 */</style>
+  <link rel="preload" href="/full.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/full.css"></noscript>
+</head>
+```
+
+3. **体积红线**：内联 CSS 控制在 ~14KB 以内（TCP 首个往返大约能传输 14KB，超了就要第二个 RTT）；这也是"只内联关键样式"的量化原因。
+4. **按页面模板维护**：多页面/多模板站点要按模板分别提取，不能全站共用一份；样式变更后重新生成，纳入构建流水线而非手工维护。
+5. **注意与缓存的折中**：内联部分随 HTML 走，无法被浏览器单独缓存，且会让 HTML 变大，所以只放真正影响首屏的样式；全量 CSS 文件仍然外链并长缓存。
+
+验证：Lighthouse 的 "Reduce render-blocking resources" 审计应不再报 CSS 阻塞；DevTools Coverage 可对比内联样式的命中率。
 
 
-**补充说明**：
 
-在实际落地 关键 CSS 提取与内联策略 时，建议结合 Critical CSS、内联、渲染阻塞 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：关键 CSS、内联到 HTML head，避免额外请求阻塞 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 能讲清 CSS 阻塞渲染的原理和关键 CSS 的定位（30%）
+- 提取工具、内联 + 异步加载的实现完整（40%）
+- 能把握 14KB 红线、按模板维护、与缓存折中的边界（30%）
+
 
 **常见错误**：
 - 内联整个 CSS 文件
@@ -6092,21 +7265,26 @@ React 18 主要特性：
 - 忽略内联体积对 HTML 缓存的影响
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- 为什么内联 CSS 通常建议控制在 14KB 左右？这个数字从哪来？
+- 用户访问的第二个页面没有首屏关键 CSS 内联（HTML 是缓存的模板），样式会闪吗？如何处理？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-PE-P-010 什么是关键渲染路径及优化](#FB-27-PE-P-010)
+- [FB-27-PE-A-005 首屏加载性能优化清单](#FB-27-PE-A-005)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Extract critical CSS](https://web.dev/articles/extract-critical-css)
+- [addyosmani/critical](https://github.com/addyosmani/critical)
+
 
 **口头回答版**：
-> 关键 CSS；内联到 HTML head，避免额外请求阻塞；非关键 CSS 异步加载或延迟；使用 Critical 或 Penthouse 工具自动提取；注意内联体积不要过大。同时要避免内联整个 CSS 文件。
 
----
-
+> 关键 CSS 的原理是：CSSOM 没构建完浏览器不渲染，外链 CSS 会阻塞首屏，所以把首屏视口需要的样式提取出来直接内联到 head，首屏就不用等 CSS 下载，剩余 CSS 用 preload 加 onload 切换的方式异步加载。提取用 Critical 或 Penthouse，跑无头浏览器按视口收集首屏命中的选择器，构建期自动生成。三个边界要记住：内联体积控制在 14KB 以内，这是 TCP 首个往返的传输量级，超了反而慢；多模板站点要按模板分别提取；内联样式随 HTML 走不能单独缓存，所以只放首屏必需的，全量 CSS 还是外链长缓存。
 <a id="FB-27-PE-A-013"></a>
 ### FB-27-PE-A-013：如何优化前端资源加载优先级
 
@@ -6123,28 +7301,29 @@ React 18 主要特性：
 
 **参考答案**：
 
-核心思路如下：
+浏览器本身有优先级调度（CSS/字体 > 脚本 > 图片 > 预取），但默认优先级常与实际重要性不符（比如 LCP 图在 CSS 完成后才被发现，默认只拿到 Low/Medium）。优化就是用资源提示**把关键资源提前、把非关键资源押后**：
 
-1. 用 preload 提升 LCP 图片和关键字体优先级
-2. 用 prefetch 预加载下一页资源
-3. 用 preconnect/dns-prefetch 减少连接耗时
-4. defer/async 调整脚本优先级
-5. 避免非关键资源阻塞首屏
+1. **提升关键资源**：
+   - `<link rel="preload" as="image|font|style|script">`：把晚发现的资源提前到高优先级队列；
+   - `<img fetchpriority="high">`：直接提升 LCP 图的优先级，比 preload 更轻量，适合首屏 hero 图；
+   - 关键字体 preload（带 crossorigin）。
+2. **压低非关键资源**：
+   - `<img fetchpriority="low">` 压低首屏内但不重要的图；
+   - 脚本 `defer`/`type="module"` 不阻塞解析，独立统计脚本 `async`；
+   - 非首屏图 `loading="lazy"`，下一页资源 `prefetch`（最低优先级）。
+3. **减少连接成本**：`preconnect` 当前页必连的 CDN/API 域名，`dns-prefetch` 作为降级。
+4. **验证**：DevTools Network 面板的 Priority 列看实际优先级（Initial 和 Current 可能不同，浏览器会动态调整），瀑布图确认关键资源是否排在前、是否并行而非串行。
 
-需要避免的典型误区：
-
-- 所有资源都 preload
-- preload 未使用的资源
-- 忽略 fetchpriority
+原则：优先级是稀缺资源，preload/fetchpriority="high" 只给真正影响 LCP/FCP 的少数资源，全都提升等于都没提升——带宽竞争会拖慢真正的关键路径。
 
 
-**补充说明**：
 
-在实际落地 优化前端资源加载优先级 时，建议结合 优先级、preload、预加载 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
-- 问题理解与分析（35%）：是否抓住核心矛盾
-- 方案设计（45%）：用 preload 提升 LCP 图片和关键字体优先级、用 prefetch 预加载下一页资源 等关键点
-- 落地与优化（20%）：是否考虑监控、回滚、演进
+
+- 理解浏览器默认优先级机制及其局限（30%）
+- 提升（preload/fetchpriority）与压低（defer/lazy/prefetch）手段选型正确（40%）
+- 有验证方法和"全提升等于没提升"的带宽竞争意识（30%）
+
 
 **常见错误**：
 - 所有资源都 preload
@@ -6152,18 +7331,27 @@ React 18 主要特性：
 - 忽略 fetchpriority
 
 **延伸追问**：
-- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？
-- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？
+
+- `fetchpriority` 与 preload 在机制上有什么不同？什么场景只能选其一？
+- 浏览器对 viewport 内外的图片会动态调整优先级，这对懒加载策略有什么影响？
+
 
 **相关题目**：
-- 暂无
+
+- [FB-27-SC-A-006 preload、prefetch、preconnect 的区别与使用](#FB-27-SC-A-006)
+- [FB-27-CP-A-002 preload 和 prefetch 的区别](#FB-27-CP-A-002)
+
 
 **参考资源**：
-- [web.dev/performance](https://web.dev/performance)
-- [MDN Performance](https://developer.mozilla.org/en-US/docs/Web/Performance)
+
+- [web.dev - Fetch Priority API](https://web.dev/articles/fetch-priority)
+- [web.dev - Preload critical assets](https://web.dev/articles/preload-critical-assets)
+
 
 **口头回答版**：
-> 用 preload 提升 LCP 图片和关键字体优先级；用 prefetch 预加载下一页资源；用 preconnect/dns-prefetch 减少连接耗时；defer/async 调整脚本优先级；避免非关键资源阻塞首屏。同时要避免所有资源都 preload。
+
+> 浏览器默认有自己的优先级，但经常和实际重要性对不上，比如 LCP 图藏在 CSS 里被发现得晚。优化就是两手动：一手提升关键的，LCP 图用 fetchpriority="high"，CSS 里引用的字体、大图用 preload；一手压低非关键的，脚本 defer，统计脚本 async，非首屏图 lazy，下一页 prefetch，不重要的首屏图甚至可以 fetchpriority="low"。再加上 preconnect 给 CDN 和 API 域名提前建连。验证看 DevTools Network 的 Priority 列和瀑布图，确认关键资源在前面且并行。最重要的原则是优先级是稀缺的，全都 preload 等于全都没提，反而抢带宽拖慢真正的关键资源。
+
 
 ---
 

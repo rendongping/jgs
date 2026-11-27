@@ -12,8 +12,9 @@
  *   <新文本>
  *
  * 行为：在对应域文件中找到该 ID 的题目块，只替换补丁中出现的字段
- *（`**参考答案**：` / `**常见错误**：` 到下一个 `**xxx**：` 字段之间的内容），
+ *（`**参考答案**：` / `**常见错误**：` 等，到下一个【已知题目字段】之间的内容），
  * 其余字段原样保留；题目块缺少该字段时按规范字段顺序插入。
+ * 字段终点只认 FIELD_ORDER 中的已知字段名，答案内部的加粗子标题（如 **核心要点**：）不截断。
  *
  * 防护：
  *   - 找不到 ID → 报错，跳过该补丁；
@@ -37,7 +38,20 @@ const {
 
 const PATCH_DIR = path.join(IB_DIR, 'data', 'patches');
 const DRY_RUN = process.argv.includes('--dry-run');
-const ALLOWED_SECTIONS = new Set(['参考答案', '常见错误']);
+// 允许补丁改写的段落（FIELD_ORDER 中的多行段落类字段）
+const ALLOWED_SECTIONS = new Set(['参考答案', '常见错误', '评分维度', '延伸追问', '相关题目', '参考资源', '口头回答版']);
+// 已知题目字段集合：判定字段内容终点时，只有遇到这些字段名才截断，
+// 避免答案内部的「**核心要点**：」「**最佳实践**：」等子标题被误当作字段边界。
+const KNOWN_FIELDS = new Set(FIELD_ORDER);
+
+/** 校验评分维度段落：必须含权重百分比且合计 = 100%，返回错误信息或 null。 */
+function validateScoringWeights(text) {
+  const weights = [...text.matchAll(/[（(]\s*(\d+(?:\.\d+)?)\s*%[）)]/g)].map((m) => parseFloat(m[1]));
+  if (!weights.length) return '评分维度段落不含任何权重百分比';
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (Math.abs(sum - 100) > 0.01) return `评分维度权重合计 ${sum}%，不等于 100%`;
+  return null;
+}
 
 function parsePatch(filePath) {
   const { lines } = readFileLines(filePath);
@@ -66,7 +80,7 @@ function parsePatch(filePath) {
       flush();
       cur = m[1];
       buf = [];
-      if (!ALLOWED_SECTIONS.has(cur)) errors.push(`补丁含未知段落「${cur}」（仅允许：参考答案 / 常见错误）`);
+      if (!ALLOWED_SECTIONS.has(cur)) errors.push(`补丁含未知段落「${cur}」（仅允许：${[...ALLOWED_SECTIONS].join(' / ')}）`);
     } else if (cur !== null) {
       buf.push(lines[i]);
     } else if (lines[i].trim() !== '') {
@@ -76,6 +90,10 @@ function parsePatch(filePath) {
   flush();
   for (const [name, text] of sections) {
     if (!text.trim()) errors.push(`段落「${name}」内容为空`);
+    if (name === '评分维度' && text.trim()) {
+      const wErr = validateScoringWeights(text);
+      if (wErr) errors.push(`段落「评分维度」校验未通过：${wErr}`);
+    }
   }
   return { id, sections, errors };
 }
@@ -102,11 +120,13 @@ function replaceField(lines, mask, q, name, content) {
   }
 
   if (markerIdx !== -1) {
-    // 字段结束：下一个字段标记行 / 块内容结束（含 --- 分隔线前的空行裁剪）
+    // 字段结束：下一个【已知题目字段】标记行 / 块内容结束（含 --- 分隔线前的空行裁剪）。
+    // 非已知字段名的加粗子标题（如 **核心要点**：）不算字段边界，避免内容被截断。
     let e = contentEnd;
     for (let j = markerIdx + 1; j < contentEnd; j++) {
       if (mask[j]) continue;
-      if (FIELD_RE.test(out[j])) { e = j; break; }
+      const m = out[j].match(FIELD_RE);
+      if (m && KNOWN_FIELDS.has(m[1].trim())) { e = j; break; }
     }
     while (e > markerIdx + 1 && out[e - 1].trim() === '') e--;
     const hasNext = e < contentEnd || contentEnd < q.end;

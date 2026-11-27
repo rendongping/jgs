@@ -1110,16 +1110,32 @@
       "collapsed": true,
       "items": [
         {
-          "text": "architect-system-design-120min",
-          "link": "/interview-bank/mock-papers/architect-system-design-120min"
+          "text": "architect-frontend-a-120min",
+          "link": "/interview-bank/mock-papers/architect-frontend-a-120min"
         },
         {
-          "text": "junior-frontend-60min",
-          "link": "/interview-bank/mock-papers/junior-frontend-60min"
+          "text": "architect-frontend-b-120min",
+          "link": "/interview-bank/mock-papers/architect-frontend-b-120min"
         },
         {
-          "text": "senior-frontend-90min",
-          "link": "/interview-bank/mock-papers/senior-frontend-90min"
+          "text": "junior-frontend-a-90min",
+          "link": "/interview-bank/mock-papers/junior-frontend-a-90min"
+        },
+        {
+          "text": "junior-frontend-b-90min",
+          "link": "/interview-bank/mock-papers/junior-frontend-b-90min"
+        },
+        {
+          "text": "README",
+          "link": "/interview-bank/mock-papers/README"
+        },
+        {
+          "text": "senior-frontend-a-120min",
+          "link": "/interview-bank/mock-papers/senior-frontend-a-120min"
+        },
+        {
+          "text": "senior-frontend-b-120min",
+          "link": "/interview-bank/mock-papers/senior-frontend-b-120min"
         }
       ]
     },

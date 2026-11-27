@@ -1,15 +1,18 @@
 # 按题型：综合开放题
 
 > **筛选逻辑**：仅收录题型代码为 **CP（综合开放题）** 的题目。
-> 共收录 **325** 道题（基础 22 / 进阶 46 / 深入 99 / 架构 158），按难度分节、节内按面试知识域分组。
+> 共收录 **335** 道题（基础 25 / 进阶 53 / 深入 99 / 架构 158），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（22 道）{#basic}
+## 基础题（25 道）{#basic}
 
-### JavaScript（1 道）
+### JavaScript（4 道）
 
 - [FB-01-CP-B-004 简述事件循环，宏任务和微任务有什么区别？](../by-domain/01-javascript.md#FB-01-CP-B-004)
+- [FB-01-CP-B-005 宏任务里再注册宏任务和微任务，输出顺序是什么？](../by-domain/01-javascript.md#FB-01-CP-B-005)
+- [FB-01-CP-B-006 四种 this 绑定方式混用，逐行判断输出](../by-domain/01-javascript.md#FB-01-CP-B-006)
+- [FB-01-CP-B-007 默认参数里也有暂时性死区——找出这段代码里的两处错误并解释](../by-domain/01-javascript.md#FB-01-CP-B-007)
 
 ### TypeScript（4 道）
 
@@ -80,11 +83,18 @@
 
 - [FB-34-CP-B-001 SVG 和 Canvas 的主要区别是什么？](../by-domain/34-visualization-graphics.md#FB-34-CP-B-001)
 
-## 进阶题（46 道）{#advanced}
+## 进阶题（53 道）{#advanced}
 
-### JavaScript（1 道）
+### JavaScript（8 道）
 
 - [FB-01-CP-A-001 ES6 模块与 CommonJS 模块有什么区别？](../by-domain/01-javascript.md#FB-01-CP-A-001)
+- [FB-01-CP-A-002 Promise.race 与 Promise.all 混合 setTimeout 时输出什么？为什么？](../by-domain/01-javascript.md#FB-01-CP-A-002)
+- [FB-01-CP-A-003 微任务里再注册微任务会怎样？这段代码输出什么、如果改成无限递归会发生什么？](../by-domain/01-javascript.md#FB-01-CP-A-003)
+- [FB-01-CP-A-004 链式调用为什么能连起来？链中途把方法摘出来调用会发生什么？](../by-domain/01-javascript.md#FB-01-CP-A-004)
+- [FB-01-CP-A-005 闭包变量与 this 无关——下面代码输出什么，偷走的方法为什么还能工作？](../by-domain/01-javascript.md#FB-01-CP-A-005)
+- [FB-01-CP-A-006 valueOf 和 toString 谁先被调用？追踪这段代码的每一次转换](../by-domain/01-javascript.md#FB-01-CP-A-006)
+- [FB-01-CP-A-007 改原型、加自有方法、再 delete——追踪五次 sayHi 调用的结果](../by-domain/01-javascript.md#FB-01-CP-A-007)
+- [FB-01-CP-A-008 构造函数 return 一个对象会发生什么？new 的返回值规则综合判断](../by-domain/01-javascript.md#FB-01-CP-A-008)
 
 ### 浏览器原理（1 道）
 

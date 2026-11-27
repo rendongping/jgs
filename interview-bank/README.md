@@ -85,16 +85,19 @@ interview-bank/
 │   ├── 04-system-design.md
 │   ├── 05-manager.md
 │   └── 06-hr.md
-├── mock-papers/                 # 模拟试卷
-│   ├── junior-frontend-60min.md
-│   ├── senior-react-90min.md
-│   ├── architect-system-design-120min.md
-│   └── ...
+├── mock-papers/                 # 模拟试卷（6 份，题目均为对 by-domain 主库的引用）
+│   ├── README.md                # 试卷索引与使用建议
+│   ├── junior-frontend-a-90min.md      # 初级 A 卷（React 方向，20 题）
+│   ├── junior-frontend-b-90min.md      # 初级 B 卷（Vue 方向，20 题）
+│   ├── senior-frontend-a-120min.md     # 高级 A 卷（React 方向，16 题）
+│   ├── senior-frontend-b-120min.md     # 高级 B 卷（Vue 方向，16 题）
+│   ├── architect-frontend-a-120min.md  # 架构师 A 卷（16 题）
+│   └── architect-frontend-b-120min.md  # 架构师 B 卷（16 题）
 ├── flashcards/                  # 快问快答（面试前速记）
 │   ├── js-core.md
 │   ├── react-core.md
 │   ├── browser-core.md
-│   └── ...
+│   └── performance-core.md
 └── data/                        # 结构化数据（供网站和工具使用）
     ├── questions.json           # 所有题目结构化汇总
     ├── tags.json                # 标签体系
@@ -246,10 +249,12 @@ interview-bank/
 | 指标 | 当前数量 | 目标数量 |
 |------|---------|---------|
 | 面试知识域 | 56 | 56 |
-| 题目总数 | 4267 | 3000-5000 |
+| 题目总数 | 4652 | 3000-5000 |
 | 标签总数 | 3915 | — |
-| 模拟试卷 | 3 | 30+ |
+| 模拟试卷 | 6 | 30+ |
 | 快问快答 | 4 | 12+ |
+| 公司视图（by-company） | 7 个（共 526 题） | 7 |
+| 轮次视图（by-round） | 6 个（共 450 题） | 6 |
 | 覆盖岗位层级 | 4 | 4 |
 
 ---

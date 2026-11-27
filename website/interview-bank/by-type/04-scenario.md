@@ -1,15 +1,39 @@
 # 按题型：场景设计题
 
 > **筛选逻辑**：仅收录题型代码为 **SC（场景设计题）** 的题目。
-> 共收录 **511** 道题（基础 17 / 进阶 230 / 深入 179 / 架构 85），按难度分节、节内按面试知识域分组。
+> 共收录 **549** 道题（基础 32 / 进阶 253 / 深入 179 / 架构 85），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（17 道）{#basic}
+## 基础题（32 道）{#basic}
+
+### JavaScript（9 道）
+
+- [FB-01-SC-B-001 商品列表点击任意按钮都提示最后一个商品，如何定位和修复？](../by-domain/01-javascript.md#FB-01-SC-B-001)
+- [FB-01-SC-B-002 类实例方法作为回调传入后 `this` 报 undefined，如何系统性修复？](../by-domain/01-javascript.md#FB-01-SC-B-002)
+- [FB-01-SC-B-003 配置对象被下游函数悄悄修改引发串数据，如何防御？](../by-domain/01-javascript.md#FB-01-SC-B-003)
+- [FB-01-SC-B-004 引入第三方脚本后 `for...in` 遍历数组莫名多出一项，如何排查和根治？](../by-domain/01-javascript.md#FB-01-SC-B-004)
+- [FB-01-SC-B-005 页面初始化需要调用三个接口：先登录拿 token，再用 token 查用户信息，最后按用户 ID 拉订单列表。你会怎么组织这段异步代码？](../by-domain/01-javascript.md#FB-01-SC-B-005)
+- [FB-01-SC-B-006 上传文件后后端异步转码，前端需要轮询任务状态直到完成。请设计这个轮询逻辑。](../by-domain/01-javascript.md#FB-01-SC-B-006)
+- [FB-01-SC-B-007 如何给任意一个接口请求加上 5 秒超时控制？](../by-domain/01-javascript.md#FB-01-SC-B-007)
+- [FB-01-SC-B-008 多语言电商页面：如何用 Intl API 统一处理价格、日期、数字的本地化展示？](../by-domain/01-javascript.md#FB-01-SC-B-008)
+- [FB-01-SC-B-009 如何用正则对日志中的手机号/身份证做脱敏？给出方案与注意事项。](../by-domain/01-javascript.md#FB-01-SC-B-009)
 
 ### 计算机网络（1 道）
 
 - [FB-04-SC-B-001 TCP 和 UDP 有什么区别？各适用于什么场景？](../by-domain/04-network.md#FB-04-SC-B-001)
+
+### HTML / CSS（4 道）
+
+- [FB-06-SC-B-001 设计一个可访问的登录表单，说明 HTML 结构与校验反馈方案。](../by-domain/06-html-css.md#FB-06-SC-B-001)
+- [FB-06-SC-B-002 活动落地页要被搜索引擎收录并能生成社交分享卡片，head 里应该配置什么？](../by-domain/06-html-css.md#FB-06-SC-B-002)
+- [FB-06-SC-B-003 设计一个响应式卡片列表：一行 1~4 列自适应，无需媒体查询。](../by-domain/06-html-css.md#FB-06-SC-B-003)
+- [FB-06-SC-B-004 实现一个列表项交错入场（stagger）动画。](../by-domain/06-html-css.md#FB-06-SC-B-004)
+
+### 设计模式（2 道）
+
+- [FB-09-SC-B-001 用建造者模式设计一个链式调用的 HTTP 请求构造器。](../by-domain/09-design-patterns.md#FB-09-SC-B-001)
+- [FB-09-SC-B-002 项目里全局事件总线（EventBus）被滥用，如何治理？](../by-domain/09-design-patterns.md#FB-09-SC-B-002)
 
 ### Vue（1 道）
 
@@ -63,7 +87,21 @@
 
 - [FB-52-SC-B-008 如何设计一个低代码表单设计器？](../by-domain/52-low-code.md#FB-52-SC-B-008)
 
-## 进阶题（230 道）{#advanced}
+## 进阶题（253 道）{#advanced}
+
+### JavaScript（11 道）
+
+- [FB-01-SC-A-001 设计一个带私有状态的购物车模块：闭包、`class #` 私有字段、WeakMap 三种方案如何取舍？](../by-domain/01-javascript.md#FB-01-SC-A-001)
+- [FB-01-SC-A-002 前端需要对 10 万条数据做批量计算（如格式化、校验）后再渲染，直接 for 循环会卡死页面。如何利用事件循环解决这个问题？](../by-domain/01-javascript.md#FB-01-SC-A-002)
+- [FB-01-SC-A-003 搜索联想框中用户快速输入，旧请求的响应比新请求晚返回，导致列表展示了过期结果。如何解决这个接口竞态问题？](../by-domain/01-javascript.md#FB-01-SC-A-003)
+- [FB-01-SC-A-004 用 Proxy 设计一个表单状态追踪与校验库，如何拦截嵌套对象的变更？](../by-domain/01-javascript.md#FB-01-SC-A-004)
+- [FB-01-SC-A-005 设计一个跨时区日程组件，Temporal 未普及时如何选型与降级？](../by-domain/01-javascript.md#FB-01-SC-A-005)
+- [FB-01-SC-A-006 用户可自定义正则的搜索功能，如何防止 ReDoS 回溯爆炸？](../by-domain/01-javascript.md#FB-01-SC-A-006)
+- [FB-01-SC-A-007 设计一个文件批量上传功能的错误处理与重试策略。](../by-domain/01-javascript.md#FB-01-SC-A-007)
+- [FB-01-SC-A-008 设计一个"对象被回收后缓存自动失效"的缩略图缓存。](../by-domain/01-javascript.md#FB-01-SC-A-008)
+- [FB-01-SC-A-009 如何采集"用户点击按钮到界面更新完成"的完整耗时并上报？](../by-domain/01-javascript.md#FB-01-SC-A-009)
+- [FB-01-SC-A-010 用位掩码设计一个权限系统，并分析它的扩展性边界。](../by-domain/01-javascript.md#FB-01-SC-A-010)
+- [FB-01-SC-A-011 主线程要把一个 200MB 的 ArrayBuffer 交给 Worker 处理，如何避免传输成为瓶颈？](../by-domain/01-javascript.md#FB-01-SC-A-011)
 
 ### TypeScript（1 道）
 
@@ -82,12 +120,18 @@
 
 - [FB-05-SC-A-001 如何安全地实现一个富文本编辑器？](../by-domain/05-security.md#FB-05-SC-A-001)
 
-### HTML / CSS（4 道）
+### HTML / CSS（10 道）
 
 - [FB-06-SC-A-001 设计一个响应式导航栏。](../by-domain/06-html-css.md#FB-06-SC-A-001)
 - [FB-06-SC-A-002 解释一下容器查询（Container Query）及其使用场景。](../by-domain/06-html-css.md#FB-06-SC-A-002)
 - [FB-06-SC-A-003 如何设计一个响应式图片组件？](../by-domain/06-html-css.md#FB-06-SC-A-003)
 - [FB-06-SC-A-004 实现一个可拖拽排序列表的 HTML/CSS 思路](../by-domain/06-html-css.md#FB-06-SC-A-004)
+- [FB-06-SC-A-005 设计一个自定义皮肤的视频播放器，需要哪些能力？](../by-domain/06-html-css.md#FB-06-SC-A-005)
+- [FB-06-SC-A-006 设计一个多步骤注册表单，含分步校验与错误汇总。](../by-domain/06-html-css.md#FB-06-SC-A-006)
+- [FB-06-SC-A-007 线上页面首屏白屏 3 秒，怀疑是 head 中资源阻塞，如何定位与优化？](../by-domain/06-html-css.md#FB-06-SC-A-007)
+- [FB-06-SC-A-008 用 :has() 实现一个零 JS 的表单校验反馈样式方案。](../by-domain/06-html-css.md#FB-06-SC-A-008)
+- [FB-06-SC-A-009 在 SPA 中实现"列表图 → 详情大图"的共享元素过渡。](../by-domain/06-html-css.md#FB-06-SC-A-009)
+- [FB-06-SC-A-010 为组件库设计一个"卡片组件"：同一组件在侧边栏窄列与主区域宽列中自动切换布局，使用容器查询实现。](../by-domain/06-html-css.md#FB-06-SC-A-010)
 
 ### 可访问性（3 道）
 
@@ -100,10 +144,16 @@
 - [FB-08-SC-A-001 设计一个前端请求合并/去重系统](../by-domain/08-algorithms.md#FB-08-SC-A-001)
 - [FB-08-SC-A-002 设计一个前端任务调度器](../by-domain/08-algorithms.md#FB-08-SC-A-002)
 
-### 设计模式（2 道）
+### 设计模式（8 道）
 
 - [FB-09-SC-A-001 用策略模式实现一个表单校验器](../by-domain/09-design-patterns.md#FB-09-SC-A-001)
 - [FB-09-SC-A-002 用职责链模式实现一个审批流](../by-domain/09-design-patterns.md#FB-09-SC-A-002)
+- [FB-09-SC-A-003 用对象池模式设计一个可复用的弹窗/播放器实例池。](../by-domain/09-design-patterns.md#FB-09-SC-A-003)
+- [FB-09-SC-A-004 用代理模式为项目接口层加一个请求缓存。](../by-domain/09-design-patterns.md#FB-09-SC-A-004)
+- [FB-09-SC-A-005 用状态模式管理视频播放器的状态流转。](../by-domain/09-design-patterns.md#FB-09-SC-A-005)
+- [FB-09-SC-A-006 在 React 项目中如何落地 Container/Presentational 分层？](../by-domain/09-design-patterns.md#FB-09-SC-A-006)
+- [FB-09-SC-A-007 用 Compound Components 模式设计一个 Tabs 组件。](../by-domain/09-design-patterns.md#FB-09-SC-A-007)
+- [FB-09-SC-A-008 React/Vue 逻辑复用方案如何演进与选型？](../by-domain/09-design-patterns.md#FB-09-SC-A-008)
 
 ### 构建工具（1 道）
 

@@ -1,29 +1,64 @@
 # 按题型：系统设计题
 
 > **筛选逻辑**：仅收录题型代码为 **SD（系统设计题）** 的题目。
-> 共收录 **470** 道题（基础 4 / 进阶 26 / 深入 61 / 架构 379），按难度分节、节内按面试知识域分组。
+> 共收录 **510** 道题（基础 24 / 进阶 46 / 深入 61 / 架构 379），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（4 道）{#basic}
+## 基础题（24 道）{#basic}
 
 ### 开发者体验（1 道）
 
 - [FB-21-SD-B-001 如何设计团队级 Prettier 与编辑器配置一致性方案](../by-domain/21-dx.md#FB-21-SD-B-001)
 
-### 部署与 SRE（1 道）
+### 部署与 SRE（3 道）
 
 - [FB-22-SD-B-001 如何设计前端应用的 CI/CD 镜像构建系统，兼顾构建速度与产物一致性？](../by-domain/22-deployment-sre.md#FB-22-SD-B-001)
+- [FB-22-SD-B-002 设计纯静态 SPA 的灰度发布与秒级回滚方案](../by-domain/22-deployment-sre.md#FB-22-SD-B-002)
+- [FB-22-SD-B-003 设计前端多环境（dev/test/staging/prod）配置与部署方案](../by-domain/22-deployment-sre.md#FB-22-SD-B-003)
 
-### 包管理与供应链安全（1 道）
+### 包管理与供应链安全（3 道）
 
 - [FB-23-SD-B-001 如何设计企业内部 npm 代理 Registry，实现跨项目依赖去重与统一缓存？](../by-domain/23-package-supply-chain.md#FB-23-SD-B-001)
+- [FB-23-SD-B-002 设计团队内部 npm 包的发布流程与版本策略](../by-domain/23-package-supply-chain.md#FB-23-SD-B-002)
+- [FB-23-SD-B-003 设计公司内部工具函数库的打包与发布方案](../by-domain/23-package-supply-chain.md#FB-23-SD-B-003)
+
+### 系统架构设计（4 道）
+
+- [FB-25-SD-B-001 设计一个组件库文档站](../by-domain/25-system-architecture.md#FB-25-SD-B-001)
+- [FB-25-SD-B-002 设计一个 JSON 配置驱动的表单渲染引擎](../by-domain/25-system-architecture.md#FB-25-SD-B-002)
+- [FB-25-SD-B-003 设计一个前端接口数据缓存方案](../by-domain/25-system-architecture.md#FB-25-SD-B-003)
+- [FB-25-SD-B-004 设计一个多主题换肤方案](../by-domain/25-system-architecture.md#FB-25-SD-B-004)
+
+### 微前端（3 道）
+
+- [FB-26-SD-B-001 设计一个微前端样式隔离的落地方案](../by-domain/26-micro-frontend.md#FB-26-SD-B-001)
+- [FB-26-SD-B-002 设计一个新子应用接入微前端平台的规范与流程](../by-domain/26-micro-frontend.md#FB-26-SD-B-002)
+- [FB-26-SD-B-003 设计微前端的公共依赖共享方案](../by-domain/26-micro-frontend.md#FB-26-SD-B-003)
+
+### 性能工程（3 道）
+
+- [FB-27-SD-B-001 设计一个图片密集型 feed 流的图片加载方案](../by-domain/27-performance.md#FB-27-SD-B-001)
+- [FB-27-SD-B-002 设计一个内容站点的静态资源缓存与更新方案](../by-domain/27-performance.md#FB-27-SD-B-002)
+- [FB-27-SD-B-003 设计一个中后台系统的代码分割与按需加载方案](../by-domain/27-performance.md#FB-27-SD-B-003)
+
+### 数据与状态管理（3 道）
+
+- [FB-29-SD-B-001 设计中小型 React 应用的全局状态方案](../by-domain/29-data-state.md#FB-29-SD-B-001)
+- [FB-29-SD-B-002 设计 SPA 的登录态与用户信息状态管理方案](../by-domain/29-data-state.md#FB-29-SD-B-002)
+- [FB-29-SD-B-003 设计一个多步骤表单向导的状态管理方案](../by-domain/29-data-state.md#FB-29-SD-B-003)
+
+### 可观测性（3 道）
+
+- [FB-30-SD-B-001 设计一个前端埋点 SDK（PV、点击、曝光、停留时长）](../by-domain/30-observability.md#FB-30-SD-B-001)
+- [FB-30-SD-B-002 设计前端 PV/UV 统计方案](../by-domain/30-observability.md#FB-30-SD-B-002)
+- [FB-30-SD-B-003 设计前端接口耗时与慢请求监控方案](../by-domain/30-observability.md#FB-30-SD-B-003)
 
 ### 实时与协同（1 道）
 
 - [FB-32-SD-B-001 如何设计 WebSocket 重连机制？](../by-domain/32-real-time.md#FB-32-SD-B-001)
 
-## 进阶题（26 道）{#advanced}
+## 进阶题（46 道）{#advanced}
 
 ### 可访问性（1 道）
 
@@ -46,35 +81,61 @@
 
 - [FB-21-SD-A-001 如何为内部组件库设计可观测性方案，以度量组件使用与性能](../by-domain/21-dx.md#FB-21-SD-A-001)
 
-### 部署与 SRE（2 道）
+### 部署与 SRE（5 道）
 
 - [FB-22-SD-A-001 如何设计支持 Docker 的前端构建加速系统，解决 node_modules 与构建缓存问题？](../by-domain/22-deployment-sre.md#FB-22-SD-A-001)
 - [FB-22-SD-A-002 如何设计前端错误监控体系？](../by-domain/22-deployment-sre.md#FB-22-SD-A-002)
+- [FB-22-SD-A-003 设计前端静态资源的缓存策略体系](../by-domain/22-deployment-sre.md#FB-22-SD-A-003)
+- [FB-22-SD-A-004 设计前端 Feature Flag（功能开关）系统的接入方案](../by-domain/22-deployment-sre.md#FB-22-SD-A-004)
+- [FB-22-SD-A-005 设计前端资源加载失败的检测与降级方案](../by-domain/22-deployment-sre.md#FB-22-SD-A-005)
 
-### 包管理与供应链安全（1 道）
+### 包管理与供应链安全（4 道）
 
 - [FB-23-SD-A-001 在组件库/插件平台中，如何设计 peerDependencies 机制以避免多版本 React/Vue 冲突？](../by-domain/23-package-supply-chain.md#FB-23-SD-A-001)
+- [FB-23-SD-A-002 设计 React 组件库的按需加载与产物方案](../by-domain/23-package-supply-chain.md#FB-23-SD-A-002)
+- [FB-23-SD-A-003 设计 pnpm Monorepo 多包的版本联动与发布编排方案](../by-domain/23-package-supply-chain.md#FB-23-SD-A-003)
+- [FB-23-SD-A-004 设计内部 npm 包的弃用与平滑迁移方案](../by-domain/23-package-supply-chain.md#FB-23-SD-A-004)
 
 ### 前端运维与监控（1 道）
 
 - [FB-24-SD-A-002 如何设计一个前端 RUM SDK？](../by-domain/24-frontend-operations.md#FB-24-SD-A-002)
 
-### 系统架构设计（4 道）
+### 系统架构设计（8 道）
 
 - [FB-25-SD-A-002 设计一个支持多终端接入的 BFF 层](../by-domain/25-system-architecture.md#FB-25-SD-A-002)
 - [FB-25-SD-A-012 设计一个前端实时协同编辑系统的架构](../by-domain/25-system-architecture.md#FB-25-SD-A-012)
 - [FB-25-SD-A-013 设计一个前端错误边界与降级渲染体系](../by-domain/25-system-architecture.md#FB-25-SD-A-013)
 - [FB-25-SD-A-014 设计一个前端日志与审计系统](../by-domain/25-system-architecture.md#FB-25-SD-A-014)
+- [FB-25-SD-A-015 设计一个统一的前端请求层](../by-domain/25-system-architecture.md#FB-25-SD-A-015)
+- [FB-25-SD-A-016 设计一个大文件分片上传方案](../by-domain/25-system-architecture.md#FB-25-SD-A-016)
+- [FB-25-SD-A-017 设计一个跨标签页状态同步方案](../by-domain/25-system-architecture.md#FB-25-SD-A-017)
+- [FB-25-SD-A-018 设计一个 H5 与原生 App 的 JSBridge 通信方案](../by-domain/25-system-architecture.md#FB-25-SD-A-018)
 
-### 数据与状态管理（2 道）
+### 微前端（3 道）
+
+- [FB-26-SD-A-001 设计跨技术栈共享业务组件的方案](../by-domain/26-micro-frontend.md#FB-26-SD-A-001)
+- [FB-26-SD-A-002 设计 iframe 嵌入式微前端的 postMessage 通信协议](../by-domain/26-micro-frontend.md#FB-26-SD-A-002)
+- [FB-26-SD-A-003 设计微前端下的统一埋点方案](../by-domain/26-micro-frontend.md#FB-26-SD-A-003)
+
+### 性能工程（3 道）
+
+- [FB-27-SD-A-001 设计一个 10 万行日志查看器的前端方案](../by-domain/27-performance.md#FB-27-SD-A-001)
+- [FB-27-SD-A-002 设计弱网环境下移动端 H5 的性能保障方案](../by-domain/27-performance.md#FB-27-SD-A-002)
+- [FB-27-SD-A-003 设计一个前端导出 50 万行 Excel 不卡页面的方案](../by-domain/27-performance.md#FB-27-SD-A-003)
+
+### 数据与状态管理（4 道）
 
 - [FB-29-SD-A-001 如何设计一个大型列表页的状态管理？](../by-domain/29-data-state.md#FB-29-SD-A-001)
 - [FB-29-SD-A-002 如何设计一个支持乐观更新的全局状态方案？](../by-domain/29-data-state.md#FB-29-SD-A-002)
+- [FB-29-SD-A-003 设计前端状态持久化层（刷新恢复、版本迁移、多标签页）](../by-domain/29-data-state.md#FB-29-SD-A-003)
+- [FB-29-SD-A-004 设计实时运维仪表盘的数据状态方案](../by-domain/29-data-state.md#FB-29-SD-A-004)
 
-### 可观测性（2 道）
+### 可观测性（4 道）
 
 - [FB-30-SD-A-001 设计一个前端监控体系。](../by-domain/30-observability.md#FB-30-SD-A-001)
 - [FB-30-SD-A-002 如何设计一个高可用的前端发布流程？](../by-domain/30-observability.md#FB-30-SD-A-002)
+- [FB-30-SD-A-003 设计前端用户行为轨迹（面包屑）回放方案](../by-domain/30-observability.md#FB-30-SD-A-003)
+- [FB-30-SD-A-004 设计电商转化漏斗的埋点与看板方案](../by-domain/30-observability.md#FB-30-SD-A-004)
 
 ### 安全架构（1 道）
 

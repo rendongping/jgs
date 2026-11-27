@@ -784,17 +784,42 @@ worker.onmessage = e => console.log(e.data);
 
 **参考答案**：
 
-Intersection Observer 异步监听目标元素与视口或祖先元素的交叉状态，避免在 scroll 事件中频繁读取布局属性导致重排。
+Intersection Observer 是浏览器提供的异步交叉检测 API：注册观察者后，当目标元素与视口（或指定 root 祖先元素）的交叉比例越过 threshold 时，浏览器在**非主线程的关键路径之外**回调通知，回调在渲染流程之外异步触发，不会像 scroll + getBoundingClientRect 那样强制同步布局。
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.src = e.target.dataset.src;
-          io.unobserve(e.target);
-        }
-      });
-    });
-    io.observe(img);
+与 scroll 监听方案的对比：
+
+| 维度 | scroll + getBoundingClientRect | IntersectionObserver |
+|------|-------------------------------|----------------------|
+| 触发方式 | 每次滚动同步执行，频率极高 | 交叉状态变化时异步批量回调 |
+| 布局开销 | 每帧多次读取几何属性，可能强制同步布局 | 浏览器在合成阶段已知位置，零额外布局 |
+| 代码复杂度 | 需自行节流、计算偏移 | 声明式配置 root/threshold/rootMargin |
+
+懒加载示例：
+
+```js
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const img = e.target;
+      img.src = img.dataset.src;
+      io.unobserve(img); // 加载后解除观察，避免重复回调
+    }
+  });
+}, { rootMargin: '200px' }); // 提前 200px 预加载，避免用户看到空白
+
+document.querySelectorAll('img[data-src]').forEach(img => io.observe(img));
+```
+
+关键参数：
+
+- `root`：交叉参照元素，默认视口；可实现容器内滚动懒加载。
+- `rootMargin`：扩大/收缩 root 边界，用于提前加载。
+- `threshold`：交叉比例阈值数组（如 `[0, 0.5, 1]`），用于曝光埋点（如广告可见 50% 计一次曝光）。
+
+典型场景：图片懒加载、无限滚动触底加载、广告/内容曝光统计、长列表中暂停视口外视频播放。
+
+注意：IE 不支持，需要 polyfill 或降级为 scroll 方案。
+
 
 **评分维度**：
 - 异步检测（40%）：不阻塞主线程
@@ -802,9 +827,11 @@ Intersection Observer 异步监听目标元素与视口或祖先元素的交叉�
 - 性能（20%）：避免强制同步布局
 
 **常见错误**：
-- 仍用 scroll + getBoundingClientRect 实现懒加载
-- 没有 unobserve 已加载元素，导致重复回调
-- 混淆 threshold 和 rootMargin 的作用
+
+- 用 `io.observe()` 观察后不调用 `unobserve`，图片加载完成后仍持续接收回调，长列表下观察者数量无限增长。
+- 混淆 `threshold` 与 `rootMargin`：想"提前 200px 加载"却设置 `threshold: 0.2`，结果变成"露出 20% 才加载"，快速滚动时图片白屏。
+- 忘记 IntersectionObserver 回调是异步且批量触发的，在回调里假设"每次只处理一个 entry"，漏掉 `entries` 数组遍历导致部分图片不加载。
+
 
 **口头回答版**：
 > Intersection Observer 异步检测元素进入视口，适合图片懒加载和无限滚动，避免 scroll 监听导致的强制同步布局。
@@ -825,9 +852,32 @@ Intersection Observer 异步监听目标元素与视口或祖先元素的交叉�
 
 **参考答案**：
 
-DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等待样式表、图片、子框架。load 在整个页面包括所有资源加载完成后触发。
+两个事件标记了页面加载生命周期的两个不同时间点：
 
-需要尽早执行 DOM 操作时监听 DOMContentLoaded；需要统计完整加载时间或操作图片尺寸时监听 load。
+- **DOMContentLoaded**：HTML 文档被完全解析、DOM 树构建完成时触发，**不等待**样式表、图片、子框架加载。触发于 `document` 上。
+- **load**（window.onload）：页面所有依赖资源（CSS、图片、iframe、字体等）全部加载完成后触发，触发于 `window` 上。
+
+与脚本的交互关系：
+
+- 同步 `<script>` 会阻塞 HTML 解析，因此会推迟 DOMContentLoaded。
+- `defer` 脚本在 DOM 解析完成后、DOMContentLoaded 触发**之前**按序执行。
+- `async` 脚本下载完立即执行，与 DOMContentLoaded 的先后**不确定**。
+- 阻塞渲染的样式表会推迟 DOMContentLoaded（因为脚本可能查询样式，浏览器需先构建 CSSOM）。
+
+使用场景：
+
+- 初始化交互绑定、读取 DOM 结构 → `DOMContentLoaded`（更早，提升可交互时间）。
+- 需要图片真实宽高、统计完整加载耗时、操作依赖全部资源的功能 → `load`。
+
+```js
+document.addEventListener('DOMContentLoaded', initUI);
+window.addEventListener('load', () => {
+  console.log('全部资源就绪，图片宽度：', img.naturalWidth);
+});
+```
+
+注意：如果注册监听时事件已触发（如脚本异步注入），回调不会执行，应检查 `document.readyState`（`interactive`/`complete`）做兜底。
+
 
 **评分维度**：
 - 触发时机（50%）：DOM 就绪 vs 全部资源加载
@@ -835,9 +885,11 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 - 阻塞因素（20%）：defer 脚本在 DOMContentLoaded 前执行
 
 **常见错误**：
-- 在 DOMContentLoaded 中读取图片宽高，结果可能为 0
-- 把所有初始化逻辑都放在 load 事件，延迟交互可用时间
-- 认为 async 脚本一定在 DOMContentLoaded 之前执行
+
+- 在 DOMContentLoaded 回调里读取 `img.width` / `naturalWidth`，此时图片未加载完成，拿到的可能是 0 或布局前的占位值。
+- 把所有初始化逻辑塞进 `window.onload`，等一张慢图加载完页面才可交互，白白拉长可交互时间。
+- 认为 `async` 脚本一定在 DOMContentLoaded 之前执行——async 脚本下载完成的时机不确定，两者顺序不可依赖。
+
 
 **口头回答版**：
 > DOMContentLoaded 在 DOM 解析完成后触发，适合初始化交互；load 在所有资源加载完成后触发，适合完整加载后的操作。
@@ -858,11 +910,30 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 
 **参考答案**：
 
-事件传播分捕获阶段、目标阶段、冒泡阶段。addEventListener 第三个参数 useCapture 控制监听阶段。事件委托把监听注册到父元素，通过 event.target 判断实际触发元素，减少监听器数量。
+**事件传播三阶段**（顺序固定）：
 
-    list.addEventListener('click', e => {
-      if (e.target.matches('li')) handle(e.target);
-    });
+1. **捕获阶段**：事件从 `window` → `document` → 逐级向下，直到目标元素的父级。
+2. **目标阶段**：事件到达真正触发的元素。目标元素上的监听器无论注册为捕获还是冒泡，都按**注册顺序**执行。
+3. **冒泡阶段**：事件从目标元素逐级向上回到 `window`。`addEventListener` 默认在冒泡阶段监听，第三个参数传 `true`（或 `{ capture: true }`）改为捕获阶段。
+
+**事件委托**：利用冒泡机制，把监听器绑定在共同祖先上，通过 `event.target` 判断实际触发元素：
+
+```js
+list.addEventListener('click', e => {
+  const li = e.target.closest('li'); // 用 closest 处理目标内部嵌套
+  if (li && list.contains(li)) handle(li);
+});
+```
+
+优点：监听器数量从 N 个降到 1 个，省内存；动态增删的子元素天然可响应，无需重新绑定。
+
+不适用委托的情况：
+
+- 不冒泡的事件：`focus`/`blur`（可用捕获或 `focusin`/`focusout` 替代）、`mouseenter`/`mouseleave`、`load`、`scroll`（元素级）。
+- 需要在传播中途精确拦截的场景，委托会放大影响面。
+
+相关 API 辨析：`event.target` 是实际触发元素；`event.currentTarget` 是当前执行监听器的元素；`stopPropagation()` 阻止继续传播，`stopImmediatePropagation()` 还会阻止同元素上后续监听器。
+
 
 **评分维度**：
 - 三阶段（40%）：捕获、目标、冒泡顺序
@@ -870,9 +941,11 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 - 优点（20%）：减少内存、动态元素支持
 
 **常见错误**：
-- 在捕获阶段处理事件但不了解默认是冒泡阶段
-- 事件委托没有过滤 target 导致所有子元素都触发
-- 在需要 event.stopPropagation 的场景滥用委托
+
+- 委托回调里直接用 `e.target.tagName === 'LI'` 判断，子元素内嵌套了 `<span>` 时 target 是 span，点击失效——应使用 `closest('li')`。
+- 对 `focus`/`blur` 做冒泡委托，事件根本不冒泡导致回调不触发，不知道应改用捕获阶段或 `focusin`/`focusout`。
+- 混淆 `e.target` 与 `e.currentTarget`，在委托场景把 `currentTarget`（父元素）当作被点击的子元素使用。
+
 
 **口头回答版**：
 > 事件传播分捕获、目标、冒泡三阶段。事件委托通过父元素代理子元素事件，减少监听器并支持动态元素。
@@ -893,9 +966,19 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 
 **参考答案**：
 
-同源策略要求协议、域名、端口完全一致，限制不同源文档间的 DOM 访问、Cookie/localStorage 读取和 AJAX 请求。常见方案：CORS、JSONP、代理服务器、postMessage、WebSocket、document.domain、window.name 等。
+**同源策略**：浏览器安全基石，协议、域名、端口三者完全一致才算同源。它限制的是**跨源读取**而非加载：跨源页面不能互读 DOM、Cookie、localStorage、IndexedDB，也不能读取跨源 AJAX 响应（请求本身会发出）。
 
-推荐方案：生产环境使用 CORS 或代理服务器，JSONP 仅用于历史兼容。
+常见跨域解决方案：
+
+1. **CORS（首选）**：服务端返回 `Access-Control-Allow-Origin` 等响应头，浏览器校验通过后放行响应。非简单请求先发 OPTIONS 预检。
+2. **反向代理**：开发环境用 webpack/vite devServer proxy，生产用 Nginx 把 `/api` 转发到后端，前端看到的是同源请求。前后端分离项目最常用的落地方式。
+3. **JSONP**：利用 `<script>` 不受同源限制，通过回调函数取数据。只支持 GET、无法处理错误、有 XSS 风险，仅限老系统兼容。
+4. **postMessage**：跨源窗口/iframe 间通信的标准方式，接收方必须校验 `event.origin`。
+5. **WebSocket**：协议层不受同源策略限制（但服务端应校验 Origin 头防 CSWSH）。
+6. **document.domain**：仅适用于同主域不同子域（如 a.x.com 与 b.x.com 都设为 x.com），且已被 Chrome 标记废弃，不建议新代码使用。
+
+选型建议：新项目一律 CORS（服务端可控、权限粒度细）；开发期接口不通用代理；iframe 嵌套用 postMessage；JSONP 只用于维护 legacy。
+
 
 **评分维度**：
 - 同源定义（30%）：协议/域名/端口
@@ -903,9 +986,11 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 - 方案（40%）：CORS、代理、JSONP、postMessage
 
 **常见错误**：
-- 认为同源策略只限制 AJAX
-- 用 JSONP 处理所有跨域请求忽略安全性
-- CORS 配置为 * 并允许 credentials 导致安全风险
+
+- 认为同源策略会"阻止跨域请求发送"——实际请求已发出、服务端也执行了，只是浏览器拦截了**响应的读取**，因此 CSRF 攻击依然成立，CORS 防不了 CSRF。
+- CORS 配置成 `Access-Control-Allow-Origin: *` 同时又允许携带 Cookie，浏览器直接报错：credentials 模式下 Allow-Origin 必须是具体源。
+- 用 JSONP 处理包含敏感数据的接口，忽视它只支持 GET、回调名可被劫持、无错误处理机制的缺陷。
+
 
 **口头回答版**：
 > 同源策略限制协议、域名、端口不一致的资源访问。跨域推荐 CORS 或代理，JSONP 用于兼容但安全性差。
@@ -926,9 +1011,16 @@ DOMContentLoaded 在 HTML 解析完成、DOM 树构建好后触发，无需等�
 
 **参考答案**：
 
-First Paint 是浏览器首次将像素渲染到屏幕的时间点；First Contentful Paint 是首次渲染文本、图片等 DOM 内容。Paint Holding 是 Chrome 为同站导航引入的机制，延迟绘制直到新页面内容准备好，减少白屏闪烁。
+三个概念的关系：
 
-FCP 是更贴近用户体验的指标。
+- **First Paint（FP，首次绘制）**：浏览器把第一个像素画到屏幕上的时间点，哪怕只是背景色变化也算。它标记"渲染管线开始产出"，但用户可能还没看到任何内容。
+- **First Contentful Paint（FCP，首次内容绘制）**：首次渲染出来自 DOM 的内容（文本、图片、非白色 canvas、SVG）的时间点。FCP ≥ FP，是更贴近用户感知的指标，属于 Web Vitals 体系，目标 ≤ 1.8s（良好）。
+- **Paint Holding（绘制保持）**：Chrome 针对**同站导航**的优化——用户点击站内链接跳转时，浏览器继续显示旧页面最后一帧，直到新页面完成了首次有意义的绘制再切换，避免中间闪白屏。它减少的是**视觉闪烁**，不改变真实加载耗时。
+
+三者关系：FP/FCP 是度量首次渲染的指标；Paint Holding 是导航切换时的呈现策略，会让"新页面的 FP/FCP 对应的真实内容准备时间"显得更长，但用户体验更好（白屏闪烁换为旧页保持）。
+
+排查建议：FCP 差先看 TTFB 和渲染阻塞资源；站内跳转白屏明显时，检查是否因页面使用了 `beforeunload` 等破坏了 Paint Holding / bfcache 的行为。
+
 
 **评分维度**：
 - FP（30%）：首次像素绘制
@@ -936,9 +1028,11 @@ FCP 是更贴近用户体验的指标。
 - Paint Holding（40%）：同站导航减少白屏
 
 **常见错误**：
-- 把 FP 和 FCP 混为一谈
-- 认为 Paint Holding 会延长真实加载时间
-- 忽略 FCP 作为核心 Web Vital 的重要性
+
+- 把 FP 当成"内容出现时间"向面试官汇报——FP 可能只是背景色上屏，真正衡量内容的是 FCP。
+- 认为 Paint Holding 拖慢了页面加载——它不增加网络或解析耗时，只是延迟了**画面切换**时机，用旧页面最后一帧盖住白屏间隙。
+- 在同站导航场景盲目优化"白屏时间"，却没意识到 Chrome 已有 Paint Holding，真正该查的是新页面 FCP 为何迟迟不能完成。
+
 
 **口头回答版**：
 > FP 是首次像素绘制，FCP 是首次内容绘制，Paint Holding 用于同站导航减少白屏。
@@ -1467,15 +1561,16 @@ Service Worker 的生命周期包括：
 
 **参考答案**：
 
-- **LCP（Largest Contentful Paint）**：衡量视口中最大内容元素（如首图、大段文本）的渲染时间，反映首屏加载体验。建议 ≤ 2.5s。
-- **FID（First Input Delay）**：衡量用户首次交互（点击、按键）到浏览器实际响应的时间，反映交互响应性。建议 ≤ 100ms。INP（Interaction to Next Paint）正逐步替代 FID。
-- **CLS（Cumulative Layout Shift）**：衡量页面加载过程中累计布局偏移量，反映视觉稳定性。建议 ≤ 0.1。
+- **LCP（Largest Contentful Paint）**：视口中最大内容元素（图片、视频封面、大块文本）完成渲染的时间点，反映首屏加载体验。良好阈值为 ≤ 2.5s（按页面加载的 75 分位统计）。注意 LCP 会持续上报直到用户首次交互（滚动、点击），以最后一次条目为准。
+- **FID（First Input Delay）**：用户首次交互到浏览器主线程开始处理该事件之间的延迟，只统计第一次交互。建议 ≤ 100ms。**自 2024 年 3 月起 INP（Interaction to Next Paint）已正式取代 FID 成为 Core Web Vitals 指标**，INP 统计页面整个生命周期内所有交互的响应延迟（取接近最差的 98 分位），良好阈值 ≤ 200ms。
+- **CLS（Cumulative Layout Shift）**：累计布局偏移分数，反映视觉稳定性。按"会话窗口"（间隔小于 1s、总长不超过 5s 的窗口）累计，取最大窗口分数，且用户输入后 500ms 内的偏移（`hadRecentInput`）不计入。良好阈值 ≤ 0.1。
 
 优化方向：
 
-- **LCP**：优化 TTFB、预加载 LCP 资源、压缩图片、内联关键 CSS、使用 CDN。
-- **FID/INP**：减少长任务、拆分 JS、使用 Web Worker、避免在主线程执行大量同步逻辑。
-- **CLS**：为图片/视频/广告预留尺寸、避免在已有内容上方插入内容、预加载字体避免闪烁。
+- **LCP**：拆分四个子阶段逐一优化——TTFB（CDN、缓存、SSR）、资源发现延迟（`<link rel="preload">` 预加载 LCP 图片、`fetchpriority="high"`，不要对 LCP 图用 `loading="lazy"`）、资源下载时长（压缩、WebP/AVIF、合理尺寸）、渲染延迟（内联关键 CSS、移除阻塞 JS）。
+- **FID/INP**：拆分长任务（>50ms）、减少主线程 JS 体积与执行量、把非关键计算移入 Web Worker、对输入处理做 `scheduler.yield()` 让出主线程、避免第三方脚本霸占主线程。
+- **CLS**：为图片/视频/iframe 显式设置 `width`/`height` 或 `aspect-ratio`、广告与嵌入内容预留固定占位、避免在现有内容上方动态插入内容、用 `font-display: swap` 并预加载字体配合 `size-adjust` 减少字体替换偏移、优先用 `transform` 动画代替改变布局属性的动画。
+
 
 **评分维度**：
 - 指标含义（40%）
@@ -1483,9 +1578,12 @@ Service Worker 的生命周期包括：
 - 优化手段（40%）
 
 **常见错误**：
-- 将 FCP 与 LCP 混淆
-- 认为 FID 等同于页面完全可交互时间
-- 忽略 INP 作为 FID 的替代指标
+
+- 把 FCP（首次内容绘制）当成 LCP：FCP 只表示"第一个"内容出现，LCP 是"最大"内容渲染完成，两者衡量的元素和时机都不同
+- 优化 CLS 时只给图片加 `width`/`height`，忽略字体替换（FOUT）和广告/嵌入位动态撑开导致的偏移
+- 给首屏 LCP 图片加 `loading="lazy"`，反而延迟了 LCP 元素的发现和加载
+- 只报实验室数据（Lighthouse）的指标，忽略 RUM 真实用户 75 分位数据才是 Google 评估 Core Web Vitals 的依据
+
 
 **延伸追问**：
 - 如何用 `PerformanceObserver` 采集 LCP？
@@ -1515,18 +1613,22 @@ Service Worker 的生命周期包括：
 
 **参考答案**：
 
-浏览器根据以下因素综合确定资源优先级：
+浏览器根据以下因素综合确定资源优先级（以 Chrome 为例，内部分为 Highest / High / Medium / Low / Lowest 五档）：
 
 1. **资源类型**：
-   - 高优先级：阻塞渲染的 CSS、`<head>` 中的同步 JS、字体。
-   - 中优先级：首屏图片。
-   - 低优先级：`async`/`defer` JS、非首屏图片、视频等。
-2. **文档顺序与位置**：`<head>` 中的资源通常优先级更高。
-3. **`async` / `defer` / `module` 属性**：异步脚本优先级降低。
+   - 高优先级：`<head>` 中阻塞渲染的 CSS、首屏同步脚本、字体（字体通常是异步高优先级，因为文本渲染依赖它）。
+   - 中优先级：视口内图片（Chrome 对首屏可见图片会提升优先级）。
+   - 低优先级：`async`/`defer` 脚本、视口外图片、`loading="lazy"` 的图片、预取（prefetch）资源。
+2. **文档位置**：`<head>` 中发现的资源早于 `<body>` 被发现，天然先进入加载队列；图片在进入视口附近时优先级会被提升。
+3. **加载属性**：`async`/`defer`/`type="module"` 的脚本以较低优先级下载；`loading="lazy"` 延后图片请求。
 4. **开发者提示**：
-   - `<link rel="preload" as="...">` 可提升关键资源优先级。
-   - `fetchpriority="high" / "low"` 可微调优先级。
-5. **预加载扫描器（Preload Scanner）**：浏览器在解析器被阻塞时，会预扫描后续标签提前发现资源。
+   - `<link rel="preload" as="...">` 强制提前以高优先级加载关键资源（必须指定 `as`，否则会二次请求）。
+   - `fetchpriority="high" | "low" | "auto"` 可在同类型资源间微调（如提升 LCP 图片）。
+   - `<link rel="prefetch">` 以最低优先级为下一次导航预取。
+5. **预加载扫描器（Preload Scanner）**：HTML 解析器被同步脚本阻塞时，第二个轻量解析器继续扫描后续标记，提前发出 CSS/JS/图片请求，是现代浏览器加载性能的关键机制。
+
+验证方式：Chrome DevTools Network 面板的 Priority 列可查看每个请求的实际优先级。
+
 
 **评分维度**：
 - 影响因素（50%）
@@ -1534,9 +1636,12 @@ Service Worker 的生命周期包括：
 - 优化手段（20%）
 
 **常见错误**：
-- 认为所有图片优先级相同
-- 滥用 `preload` 导致带宽争抢
-- 混淆 `preload` 与 `prefetch`
+
+- 使用 `preload` 时不写 `as` 属性或 `as` 与实际资源类型不符，导致浏览器发起两次请求（预加载一次、正常使用一次）
+- 对大量资源同时 `preload`：preload 会抢占带宽，把真正关键的 CSS/字体挤到后面，首屏反而更慢
+- 混淆 `preload`（当前页面立即需要，高优先级）与 `prefetch`（下次导航可能需要，空闲时低优先级预取）
+- 认为 `defer` 脚本不下载：defer 只是延迟执行到 DOM 解析完成后，下载仍在解析期间以低优先级并行进行
+
 
 **延伸追问**：
 - `async` 和 `defer` 对加载和执行顺序分别有什么影响？
@@ -1566,19 +1671,20 @@ Service Worker 的生命周期包括：
 
 **参考答案**：
 
-渲染进程主要线程：
+Chromium 渲染进程（Renderer）内的主要线程：
 
-1. **主线程（Main Thread）**：解析 HTML/CSS、构建 DOM/CSSOM、执行 JS、计算布局、生成绘制记录。
-2. **合成器线程（Compositor Thread）**：接收输入事件、管理图层树、决定哪些区域需要重绘、将绘制任务分发给光栅线程。
-3. **光栅线程（Raster Thread）**：将绘制记录转换为位图（栅格化），可运行在 GPU 进程或 Worker 线程中。
-4. **Worker 线程**：处理图片解码、网络请求回调等辅助任务。
+1. **主线程（Main Thread）**：运行 Blink 的核心逻辑——解析 HTML/CSS、构建 DOM/CSSOM、执行 JavaScript、样式计算（Style）、布局（Layout）、生成绘制记录（Paint Records）、构建图层树。事件循环也运行在主线程上。
+2. **合成器线程（Compositor Thread，又称 Impl 线程）**：接收主线程提交（commit）的图层树副本，处理输入事件的分发判断、将图层切分为图块（tile）、调度光栅任务、执行合成器动画（transform/opacity），最终生成合成帧（Compositor Frame）交给 GPU 进程显示。
+3. **光栅线程池（Raster Threads）**：通常有多个，把绘制记录转换为位图（栅格化），现代 Chrome 通过 GPU 进程中的 GPU 光栅化（GPU Raster）完成，光栅线程负责提交指令。
+4. **Worker/Worklet 线程**：Web Worker、Service Worker、AudioWorklet、AnimationWorklet 等运行在独立线程；此外还有图片解码、IndexedDB 等辅助任务线程。
 
-协作流程：
+一帧的协作流程：
 
-- 主线程完成布局与绘制后，将绘制指令和图层信息提交给合成器线程。
-- 合成器线程将图层切分为图块（tile），分配给光栅线程进行栅格化。
-- 栅格化完成后，合成器线程将图块合成最终帧，交给 GPU 进程显示。
-- 滚动等输入事件优先在合成器线程处理，无需等待主线程。
+1. 主线程执行 JS → Style → Layout → Paint，把图层树和绘制记录 commit 给合成器线程；此后主线程即可处理下一任务，与后续光栅化并行。
+2. 合成器线程将图层切成图块，按视口距离排序后分发给光栅线程池栅格化。
+3. 图块位图就绪后，合成器线程用 Draw Quad 组装成合成帧，经 Viz 进程（GPU 进程）上屏。
+4. 滚动、捏合缩放等输入事件先到合成器线程做命中测试：若命中区域没有非 passive 的事件监听器，合成器直接平移图层出帧，不等主线程——这就是被动监听器（`passive: true`）能让滚动流畅的原因。
+
 
 **评分维度**：
 - 线程职责完整（50%）
@@ -1586,9 +1692,12 @@ Service Worker 的生命周期包括：
 - 输入事件处理路径（20%）
 
 **常见错误**：
-- 认为所有渲染都在主线程完成
-- 把合成器线程与 GPU 进程混淆
-- 忽略光栅线程的存在
+
+- 认为"渲染 = 主线程一个线程从头做到尾"，忽略绘制记录 commit 后光栅化与合成是并行流水
+- 把合成器线程和 GPU 进程混为一谈：合成器线程在渲染进程内，GPU 进程是独立进程负责最终上屏
+- 以为加了 `will-change` 或合成层后主线程就不参与任何工作：图层内容的首次绘制和图层树构建仍在主线程完成
+- 不知道"非快速滚动区域"（non-fast scrollable region）：目标区域注册了非 passive 的 wheel/touch 监听器时，滚动仍要等主线程
+
 
 **延伸追问**：
 - 为什么滚动操作通常不会阻塞主线程？
@@ -1618,44 +1727,69 @@ Service Worker 的生命周期包括：
 
 **参考答案**：
 
+一个支持 `leading` / `trailing` / `cancel` 且避免单次触发执行两遍的 debounce 实现：
+
 ```js
 function debounce(fn, delay, options = {}) {
   const { leading = false, trailing = true } = options;
   let timer = null;
   let lastArgs = null;
+  let lastThis = null;
+  let leadingCalled = false; // 本次等待窗口内是否已执行过 leading 调用
 
-  return function (...args) {
-    const shouldCallNow = leading && !timer;
+  function invoke() {
+    const args = lastArgs;
+    const ctx = lastThis;
+    timer = null;
+    lastArgs = lastThis = null;
+    leadingCalled = false;
+    if (trailing && args) fn.apply(ctx, args);
+  }
+
+  function debounced(...args) {
     lastArgs = args;
+    lastThis = this;
 
-    if (timer) clearTimeout(timer);
-
-    timer = setTimeout(() => {
-      if (trailing && lastArgs) {
-        fn.apply(this, lastArgs);
-      }
-      timer = null;
-      lastArgs = null;
-    }, delay);
-
-    if (shouldCallNow) {
+    if (timer) {
+      clearTimeout(timer);
+    } else if (leading) {
+      leadingCalled = true;
       fn.apply(this, args);
+      lastArgs = lastThis = null; // leading 已用掉这批参数，trailing 不再重复
     }
+
+    timer = setTimeout(invoke, delay);
+  }
+
+  debounced.cancel = function () {
+    clearTimeout(timer);
+    timer = null;
+    lastArgs = lastThis = null;
+    leadingCalled = false;
   };
+
+  return debounced;
 }
 
-// 搜索框应用
+// 搜索框应用：停止输入 300ms 后才发请求
 const input = document.getElementById('search');
-input.addEventListener('input', debounce(e => {
-  fetch(`/api/search?q=${e.target.value}`)
-    .then(res => res.json())
-    .then(renderResults);
-}, 300));
+const onSearch = debounce(async (e) => {
+  const q = e.target.value.trim();
+  if (!q) return;
+  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+  renderResults(await res.json());
+}, 300, { trailing: true });
+
+input.addEventListener('input', onSearch);
+// 组件卸载时：input.removeEventListener('input', onSearch); onSearch.cancel();
 ```
 
-应用价值：
+应用价值与注意点：
 
-- 用户在搜索框连续输入时，只在停止输入 300ms 后发起请求，减少无效请求和服务器压力。
+- 连续输入只在停顿 300ms 后请求一次，显著减少无效请求与服务器压力；搜索建议场景常配合 `AbortController` 取消过期请求、按序渲染，避免旧响应覆盖新结果。
+- 与节流（throttle）的区别：debounce 是"停下来才执行"，适合搜索联想；throttle 是"固定频率执行"，适合滚动/resize。
+- 生产环境还应处理：卸载时 `cancel()` 防止对已卸载组件 setState；请求本身失败的重试与竞态。
+
 
 **评分维度**：
 - 实现正确性（50%）
@@ -1664,9 +1798,12 @@ input.addEventListener('input', debounce(e => {
 - 实际应用场景（10%）
 
 **常见错误**：
-- 与节流（throttle）混淆
-- 没有保留 `this` 和参数
-- 忽略返回值或取消功能
+
+- leading 调用后没有清空参数，导致单次输入同时触发 leading 和 trailing 两次请求（`leading: true, trailing: true` 且只输入一次时重复执行）
+- 在 `setTimeout` 回调里丢失 `this` 或事件对象：React 合成事件已被回收，直接闭包引用 `e` 会拿到 null，应提前取 `e.target.value`
+- 与 throttle 混淆：在滚动加载场景用 debounce，用户匀速滚动时回调永远不触发，页面看起来"卡死"
+- 组件卸载或路由跳转后未 `cancel()`，延迟回调在已销毁的上下文中执行
+
 
 **延伸追问**：
 - 手写一个 `throttle` 函数，并说明适用场景。
@@ -1697,41 +1834,47 @@ input.addEventListener('input', debounce(e => {
 **参考答案**：
 
 ```js
-function observeMetrics() {
-  // LCP
+function observeMetrics(report) {
+  // LCP：持续产生条目，直到用户首次交互，取最后一条
   new PerformanceObserver((list) => {
     const entries = list.getEntries();
-    const lastEntry = entries[entries.length - 1];
-    console.log('LCP:', lastEntry.startTime, lastEntry.element);
+    const last = entries[entries.length - 1];
+    report('LCP', last.startTime, last.element);
   }).observe({ type: 'largest-contentful-paint', buffered: true });
 
-  // FID
+  // FID：首个输入事件的延迟 = processingStart - startTime
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
-      const delay = entry.processingStart - entry.startTime;
-      console.log('FID:', delay);
+      report('FID', entry.processingStart - entry.startTime);
     }
   }).observe({ type: 'first-input', buffered: true });
 
-  // CLS
-  let clsValue = 0;
+  // CLS：过滤用户输入后 500ms 内的预期偏移
+  let cls = 0;
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
-      if (!entry.hadRecentInput) {
-        clsValue += entry.value;
-      }
+      if (!entry.hadRecentInput) cls += entry.value;
     }
-    console.log('CLS:', clsValue);
+    report('CLS', cls);
   }).observe({ type: 'layout-shift', buffered: true });
 }
 
-observeMetrics();
+observeMetrics((name, value) => {
+  console.log(name, value);
+});
 ```
 
 `buffered: true` 的作用：
 
-- 允许 Observer 注册时获取已经发生的、符合条件的性能条目，避免因为注册时机较晚而遗漏首屏数据。
-- 注意：`buffered` 需配合 `type` 单类型使用，不能与 `entryTypes` 数组一起使用。
+- 让 Observer 注册后立即收到**已经发生**的同类性能条目。性能条目从页面加载开始就写入缓冲区，脚本注册 Observer 往往晚于 LCP 等早期事件，不加 `buffered` 会丢掉首屏数据。
+- 限制：`buffered` 只能与 `type`（单类型）搭配，不能与 `entryTypes`（数组）同时使用。
+
+生产环境补充：
+
+- 上报时机应选 `visibilitychange`（页面切后台）或 `pagehide`，用 `navigator.sendBeacon` 发送，避免丢失；不要在回调里同步 `fetch` 上报。
+- INP 需要订阅 `event` 类型并设置 `durationThreshold: 16`，统计 `Event Timing` 条目。
+- 真实项目可直接用官方 `web-vitals` 库，它已处理好 LCP 取最后条目、CLS 会话窗口、页面隐藏时上报等边界。
+
 
 **评分维度**：
 - API 使用正确性（50%）
@@ -1739,9 +1882,12 @@ observeMetrics();
 - `buffered` 理解（20%）
 
 **常见错误**：
-- 认为 `observe()` 会同步返回历史数据
-- CLS 没有过滤 `hadRecentInput`
-- FID 计算方式错误
+
+- CLS 累加时不判断 `hadRecentInput`，把用户点击后正常的界面反馈（如展开面板）也算成布局偏移，指标虚高
+- LCP 回调里只打印第一条 entry：LCP 会持续上报（更大的元素可能后渲染），正确做法是取最后一条直到首次交互
+- 忘记 `buffered: true`，异步加载的监控脚本注册时 LCP/FID 早已发生，首屏指标整体丢失
+- 把 `buffered` 和 `entryTypes: [...]` 数组混用，浏览器直接抛 TypeError
+
 
 **延伸追问**：
 - 如何采集 Long Tasks？
@@ -1770,9 +1916,34 @@ observeMetrics();
 
 **参考答案**：
 
-bfcache 是浏览器为前进/后退保留的页面快照，可瞬间恢复页面状态，无需重新加载和解析。使用 unload 事件、打开持久连接、beforeunload 中同步操作等可能阻止页面进入 bfcache。
+bfcache（Back-Forward Cache，往返缓存）是浏览器为**前进/后退导航**准备的内存中页面快照：离开页面时不是销毁，而是把整个页面（JS 堆、DOM 状态、滚动位置）冻结保留；用户按返回键时瞬间恢复，不重新请求、不重新解析、不重跑脚本，体验接近 0ms 切换。
 
-最佳实践是用 pagehide/pageshow 的 persisted 属性判断缓存状态，避免在 unload 中执行清理逻辑。
+它与 HTTP 缓存的区别：HTTP 缓存缓存的是**资源响应**，页面仍需重新解析和执行 JS；bfcache 缓存的是**整个活页面**。
+
+常见阻止进入 bfcache 的行为：
+
+- 注册了 `unload` 监听器（Chrome/Firefox 中直接影响）。
+- 页面有未完成的 `fetch`/`XMLHttpRequest`，或持有 IndexedDB 事务/连接。
+- 使用 `Cache-Control: no-store` 的页面（部分浏览器）。
+- 打开中的 WebSocket（老版本浏览器影响，新版 Chrome 已放宽）。
+- 页面由带有 `X-Frame-Options` 等特殊情况的主框架加载。
+
+恢复时的正确处理：
+
+```js
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) {
+    // 从 bfcache 恢复：刷新时效性数据（如未读数、登录态），
+    // 重启被冻结时失效的定时器/连接
+  }
+});
+window.addEventListener('pagehide', (e) => {
+  // 替代 unload 做清理；e.persisted 为 true 表示页面进入了 bfcache
+});
+```
+
+工程建议：用 `pagehide` 替代 `unload` 做埋点收尾（配合 `sendBeacon`）；从 bfcache 恢复后注意数据时效性——页面上的倒计时、库存数可能是离开时的旧值。
+
 
 **评分维度**：
 - 概念解释（40%）：页面快照而非普通缓存
@@ -1780,9 +1951,11 @@ bfcache 是浏览器为前进/后退保留的页面快照，可瞬间恢复页�
 - 恢复处理（20%）：pageshow.persisted 判断
 
 **常见错误**：
-- 在 unload 中释放资源，导致页面无法被缓存
-- 把 bfcache 当成 HTTP 缓存管理
-- 没有处理从 bfcache 恢复后定时器和网络状态不一致的问题
+
+- 在 `unload` 里做清理和埋点上报，既阻止页面进入 bfcache，又可能因浏览器不等异步请求导致埋点丢失——应用 `pagehide` + `sendBeacon`。
+- 把 bfcache 当 HTTP 缓存来调优，去改 `Cache-Control` 试图"让后退更快"，方向完全错误。
+- 从 bfcache 恢复后未处理数据过期：页面显示离开时的旧库存、旧登录态，没利用 `pageshow` 的 `persisted` 属性做刷新。
+
 
 **口头回答版**：
 > bfcache 让浏览器快速恢复前进后退的页面快照。应避免 unload 事件和持久连接，改用 pagehide/pageshow 处理状态恢复。
@@ -1803,12 +1976,31 @@ bfcache 是浏览器为前进/后退保留的页面快照，可瞬间恢复页�
 
 **参考答案**：
 
-content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包括布局和绘制），直到它们接近视口。需要配合 contain-intrinsic-size 设置自然尺寸，防止滚动条跳动。
+`content-visibility` 让浏览器**跳过元素子树的渲染工作**（样式计算、布局、绘制），直到该元素接近或进入视口，是 CSS 层面的"渲染懒加载"。
 
-    .card {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 300px;
-    }
+三个取值：
+
+- `visible`：默认值，正常渲染。
+- `hidden`：完全跳过子树渲染且**不保留尺寸**（与 `display: none` 不同的是，其渲染状态被保留，恢复显示时代价低，且内容仍可被 `find-in-page` 搜索到）。
+- `auto`：视口外跳过渲染，进入视口附近时恢复；**元素仍占据布局空间**。
+
+`auto` 必须配合 `contain-intrinsic-size` 使用：
+
+```css
+.feed-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px; /* 视口外用 300px 占位 */
+}
+```
+
+原因：`auto` 隐含 `contain: layout style paint size`，size 隔离让视口外元素高度坍缩为 0，`contain-intrinsic-size` 提供一个预估自然尺寸，防止滚动条长度跳动。`auto 300px` 语法表示：渲染过后记住真实高度，未渲染时用 300px 估算。
+
+适用场景与收益：长 feed 流、评论区、长文档，Chrome 官方案例中页面渲染时间可下降数倍。注意点：
+
+- 对单个小组件逐个使用收益不大，还有 contain 开销，应以**较大的区块**为单位。
+- 元素频繁进出视口时会反复触发布局，快速滚动的列表需评估。
+- 不支持 Safari 老版本，但它是渐进增强：不支持的浏览器正常全量渲染，功能不受影响。
+
 
 **评分维度**：
 - 作用解释（40%）：跳过视口外元素的布局/绘制
@@ -1816,9 +2008,11 @@ content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包�
 - 适用场景（30%）：长列表/feed 流
 
 **常见错误**：
-- 不设置 contain-intrinsic-size，导致滚动条抖动
-- 对所有元素滥用 content-visibility，反而增加 contain 开销
-- 把它和 display:none 混为一谈，忽略元素仍占据空间
+
+- 用了 `content-visibility: auto` 却不设 `contain-intrinsic-size`，视口外元素高度坍缩为 0，滚动条总长随滚动不停跳变。
+- 与 `display: none` 混为一谈：`content-visibility: auto` 的元素仍占位、仍可被页内搜索命中，只是跳过渲染。
+- 给列表里几百个小项逐个加 `content-visibility`，contain 隔离本身的开销超过了省下的渲染成本，反而更慢。
+
 
 **口头回答版**：
 > content-visibility: auto 让浏览器延迟渲染视口外元素，适合长列表。需要配合 contain-intrinsic-size 预留空间，避免布局偏移。
@@ -1839,23 +2033,58 @@ content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包�
 
 **参考答案**：
 
-现代浏览器可用 <img loading="lazy">，旧浏览器用 Intersection Observer 监听图片进入视口后再设置 src。需要处理占位图、错误降级和无 JS 场景的 noscript 回退。
+分三层设计：原生优先、特性检测降级、边界兜底。
 
-    <img data-src="real.jpg" src="placeholder.jpg" loading="lazy" alt="描述" />
+**1. 触发机制（按能力降级）**：
+
+```html
+<!-- 现代浏览器：原生懒加载，零 JS -->
+<img src="real.jpg" loading="lazy" width="800" height="450" alt="文章配图" />
+```
+
+```js
+// 需要兼容或不支持 loading=lazy 时，用 IntersectionObserver
+if (!('loading' in HTMLImageElement.prototype)) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const img = e.target;
+      img.src = img.dataset.src;
+      img.srcset = img.dataset.srcset || '';
+      io.unobserve(img);
+    });
+  }, { rootMargin: '200px' }); // 提前 200px 触发，避免滚动到才加载
+  document.querySelectorAll('img[data-src]').forEach(i => io.observe(i));
+}
+```
+
+更老的浏览器（无 IntersectionObserver）兜底策略：直接加载全部图片，保证可用性优先。
+
+**2. 防布局偏移（CLS）**：
+
+- 始终写 `width`/`height` 属性或 CSS `aspect-ratio`，浏览器据此预留空间。
+- 可用纯色/LQIP（低质量占位图）做视觉过渡。
+
+**3. 边界与兜底**：
+
+- **无 JS 场景**：`<noscript>` 内放正常 `<img src>`；因此懒加载图片的真实地址放 `data-src` 而非直接留空 `src`，避免搜索引擎和无 JS 用户拿不到图。
+- **首屏图片不懒加载**：LCP 元素应 `loading="eager"` + `fetchpriority="high"`，懒加载首屏大图会直接拖垮 LCP。
+- **加载失败**：监听 `error` 替换默认失败图并记录上报。
+- **打印场景**：打印前把未加载图片的 `src` 补全（`beforeprint` 事件）。
 
 
-**补充说明**：
 
-在实际落地 在前端实现图片懒加载 时，建议结合 图片懒加载、Intersection Observer、loading 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 方案完整（40%）：loading=lazy、Intersection Observer、降级
 - 性能优化（30%）：占位图、避免布局偏移、unobserve
 - 边界处理（30%）：错误处理、SEO、noscript 回退
 
 **常见错误**：
-- 直接把所有图片 src 留空，导致 SEO 和无 JS 场景无法展示
-- 没有占位尺寸，图片加载后页面跳动严重
-- 在滚动事件中用 getBoundingClientRect 高频检测
+
+- 把所有 `<img>`（含首屏 LCP 大图）都加 `loading="lazy"`，最大内容元素的加载被人为推迟，LCP 指标显著变差。
+- 懒加载图不写 `width`/`height`，图片加载完成瞬间页面内容下移，CLS 超标。
+- 为省流量把 `src` 直接留空只放 `data-src`，无 JS 环境和部分爬虫完全拿不到图片，SEO 与可访问性受损。
+
 
 **口头回答版**：
 > 现代浏览器优先用 img loading="lazy"，旧浏览器用 Intersection Observer。要预留占位尺寸、处理加载失败和 SEO 回退。
@@ -1876,9 +2105,32 @@ content-visibility: auto 让浏览器跳过视口外元素的渲染工作（包�
 
 **参考答案**：
 
-requestAnimationFrame 与屏幕刷新同步，用于视觉相关的动画和绘制。requestIdleCallback 在浏览器空闲时执行低优先级任务，适合分片处理大数据、日志上报等非紧急工作。
+| 维度 | requestAnimationFrame (rAF) | requestIdleCallback (rIC) |
+|------|------------------------------|----------------------------|
+| 触发时机 | 每帧渲染前，与屏幕刷新率同步（通常 16.7ms 一次） | 浏览器帧与帧之间的空闲期，无空闲则**可能一直不执行** |
+| 保证性 | 页面可见时基本保证每帧触发 | 不保证触发；可传 `{ timeout: 2000 }` 强制兜底执行 |
+| 回调参数 | 高精度时间戳 | `IdleDeadline` 对象，`timeRemaining()` 告知本帧还剩多少空闲 |
+| 典型用途 | 视觉更新：动画、滚动驱动效果、canvas 绘制 | 低优先级任务：日志上报、数据预取、非紧急计算分片 |
+| 兼容性 | 全量支持 | Safari 长期不支持，需降级为 `setTimeout` |
 
-rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分浏览器缺失。
+rIC 的正确用法是**按剩余时间切片**：
+
+```js
+function workLoop(deadline) {
+  while (deadline.timeRemaining() > 0 && tasks.length) {
+    doUnitOfWork(tasks.shift());
+  }
+  if (tasks.length) requestIdleCallback(workLoop, { timeout: 1000 });
+}
+requestIdleCallback(workLoop);
+```
+
+关键认知：
+
+- rIC 回调里**不要做 DOM 写操作**：回调发生在帧提交之后，此时修改样式会触发额外的样式/布局计算，直接吃掉下一帧预算；DOM 修改应记录下来放到 rAF 里做。
+- rIC 空闲期通常很短（几毫秒到 50ms 上限），单位任务必须足够小。
+- 页面持续繁忙时 rIC 可能长期不触发，重要任务必须配 `timeout` 参数。
+
 
 **评分维度**：
 - 触发时机（40%）：刷新同步 vs 空闲时段
@@ -1886,9 +2138,11 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 - 兼容性（20%）：requestIdleCallback 缺失处理
 
 **常见错误**：
-- 在 requestIdleCallback 中做动画，导致掉帧
-- 在 rAF 中执行耗时计算，阻塞下一帧
-- 忽略 requestIdleCallback 任务可能因浏览器忙碌而长期不执行
+
+- 在 rIC 回调里直接写 DOM/改样式，回调位于帧提交之后，触发的布局计算会顺延到下一帧预算里，造成掉帧。
+- 把关键任务（如首屏数据上报）放进 rIC 且不设 `timeout`，页面繁忙时回调迟迟不执行，数据大量丢失。
+- 没做兼容性处理直接在 Safari 使用 rIC，代码静默不执行——需降级为 `setTimeout(fn, 1)` 形式的分片。
+
 
 **口头回答版**：
 > rAF 用于与刷新同步的动画；requestIdleCallback 用于浏览器空闲时的低优先级任务。不要把耗时任务放进 rAF。
@@ -1909,12 +2163,28 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 
 **参考答案**：
 
-常用方式包括：
+同源标签页通信的主流方案对比：
 
-1. BroadcastChannel：同源标签页间点对点广播，API 简洁但 IE 不支持。
-2. localStorage + storage 事件：兼容性最好，但只能传递字符串且频繁写入有性能开销。
-3. SharedWorker：多标签共享后台线程，但 Safari 历史支持不佳。
-4. Service Worker + MessageChannel：可实现更复杂的协调，但实现成本较高。
+| 方案 | 优点 | 缺点/限制 |
+|------|------|-----------|
+| **BroadcastChannel** | API 极简、双向实时、支持结构化克隆对象 | 仅限同源；IE 不支持；发消息的页面收不到自己的消息 |
+| **localStorage + storage 事件** | 兼容性最好，天然持久化 | 只能传字符串（需 JSON 序列化）；`storage` 事件**只在其他标签页触发**，本页修改不触发；高频写入有同步 IO 开销 |
+| **SharedWorker** | 多标签共享一个后台线程，可集中维护状态、做单例 WebSocket | Safari 支持反复（曾移除后恢复有限支持）；调试困难；需额外文件 |
+| **Service Worker 中转** | 可离线、可做更复杂协调（如 SW 内维护状态广播给所有 clients） | 需 HTTPS；生命周期复杂，实现成本最高 |
+| **postMessage + window.open 引用** | 跨源也能通信（需校验 origin） | 必须持有目标窗口引用，仅适合 opener/opened 关系 |
+
+选型经验：
+
+- 同源、现代浏览器、实时性要求高（登录态同步、主题切换、跨页通知）→ **BroadcastChannel**，配 storage 事件做旧浏览器降级。
+- 需要"多标签只保留一个 WebSocket 连接"这类资源单例 → SharedWorker 或基于 localStorage 的选主（leader election）。
+- 注意 BroadcastChannel/storage 都**只覆盖同源**，跨子域（a.x.com / b.x.com）不生效。
+
+```js
+const bc = new BroadcastChannel('app-sync');
+bc.postMessage({ type: 'logout' });
+bc.onmessage = (e) => { if (e.data.type === 'logout') doLogout(); };
+```
+
 
 **评分维度**：
 - 方案覆盖（40%）：至少 3 种通信方式
@@ -1922,9 +2192,11 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 - 场景选择（20%）：根据需求选择合适方案
 
 **常见错误**：
-- 用轮询 localStorage 做实时通信，造成性能浪费
-- 忽略 storage 事件只在其他标签页触发，当前页修改不触发
-- 跨域场景下使用 BroadcastChannel 而未处理同源限制
+
+- 以为 `localStorage` 的 `storage` 事件在写入的当前页面也会触发，把状态同步逻辑写成自发自收——该事件只在**其他**同源标签页触发。
+- 跨子域场景直接用 BroadcastChannel，发现不通后排查不到原因：它要求完全同源（协议+域名+端口），不共享主域。
+- 用 setInterval 轮询 localStorage 实现"实时"同步，引入秒级延迟和持续 IO，而 storage 事件本身就是推送式的。
+
 
 **口头回答版**：
 > 标签页通信可用 BroadcastChannel、localStorage storage 事件、SharedWorker 或 Service Worker。选择时需考虑兼容性、数据大小和实时性。
@@ -1945,23 +2217,36 @@ rAF 回调通常 16ms 一次；requestIdleCallback 不保证执行，且部分�
 
 **参考答案**：
 
-CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才能构建渲染树；JS 阻塞是因为默认会暂停 HTML 解析。
+**渲染阻塞资源**指浏览器在拿到它们之前无法完成首次渲染（构建渲染树）的资源，主要有两类：
 
-减少阻塞：CSS 用 media 查询分割、内联关键 CSS；JS 用 async/defer、底部加载或模块预加载；对非关键资源使用 preload/prefetch。
+1. **CSS（阻塞渲染）**：渲染树的构建同时依赖 DOM 和 CSSOM，CSSOM 没构建完就不能进入布局/绘制。`<link rel="stylesheet">` 默认阻塞渲染（不带条件的、media 匹配的都算）。
+2. **同步 JS（阻塞解析）**：HTML 解析器遇到普通 `<script>` 会暂停解析，先下载并执行脚本——因为脚本可能 `document.write` 或读取 DOM/CSSOM。它还**间接依赖 CSSOM**：脚本若在样式表之后，要等 CSS 加载完才能执行。
+
+另外字体虽不阻塞渲染流程，但默认阻塞**文本绘制**（FOIT），也算广义首屏阻塞。
+
+减少阻塞的手段：
+
+- **JS**：`defer`（保序、DOMContentLoaded 前执行）、`async`（不保序、下载完即执行）、ES Module（默认 defer 行为）、非关键脚本动态 `import()`。
+- **CSS**：内联首屏关键 CSS（Critical CSS，注意控制在 ~14KB 量级权衡缓存）、非关键 CSS 用 `media="print"` + onload 切换或 `rel="preload"` 异步化。
+- **字体**：`font-display: swap` + `preload` 关键字体子集。
+- **资源提示**：`<link rel="preconnect">` 提前建连，`preload` 提升关键资源优先级。
+- **服务端**：缩短 TTFB、HTTP/2 多路复用、尽早 flush 首屏 HTML。
+
+识别工具：Lighthouse 的 "Eliminate render-blocking resources" 审计、DevTools Performance 面板的渲染前长任务、Coverage 面板找未使用的 CSS/JS。
 
 
-**补充说明**：
 
-在实际落地 渲染阻塞资源如何减少阻塞 时，建议结合 渲染阻塞、关键渲染路径、CSS 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 阻塞原因（40%）：CSSOM 与 JS 解析阻塞
 - 优化手段（40%）：async/defer、关键 CSS、preload
 - 优先级判断（20%）：如何识别关键资源
 
 **常见错误**：
-- 把所有 CSS 都内联，导致 HTML 体积膨胀
-- 对所有脚本都加 async，导致依赖脚本执行顺序错乱
-- 忽略字体文件也会阻塞文本渲染
+
+- 只把 JS 当阻塞资源，不知道 CSS 同样阻塞渲染——CSSOM 不完工，渲染树无法构建，首屏一直白屏。
+- 给有依赖顺序的脚本都加 `async`，先下载完的先执行，依赖库还没加载业务代码就跑，直接报错；保序应用 `defer`。
+- 为了消除阻塞把整站 CSS 全部内联进 HTML，HTML 体积膨胀且 CSS 失去缓存能力，后续每次导航都重复下载。
+
 
 **口头回答版**：
 > CSS 和同步 JS 是常见的渲染阻塞资源。优化方式包括 defer/async、内联关键 CSS、按需加载非关键资源。
@@ -1982,9 +2267,30 @@ CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才�
 
 **参考答案**：
 
-&lt;link rel="dns-prefetch"&gt; 提前解析域名；&lt;link rel="preconnect"&gt; 提前建立 TCP/TLS 连接；&lt;link rel="prefetch"&gt; 低优先级预取后续页面资源；&lt;link rel="preload"&gt; 高优先级预加载当前页面关键资源。
+四种资源提示（Resource Hints）的区别：
 
-对首屏最有用的是 preconnect 和 preload，可减少 DNS/TLS 和关键资源的等待时间。
+| 提示 | 做的事 | 优先级 | 适用场景 |
+|------|--------|--------|----------|
+| `dns-prefetch` | 只做 DNS 预解析（省 20-120ms） | 最低 | 确定要用但不关键的第三方域名，成本极低可放多个 |
+| `preconnect` | DNS + TCP + TLS 全链路预建连（省 100-500ms，移动端更多） | 低 | 确定且**即将**使用的关键第三方源（CDN、字体、API 域） |
+| `preload` | **高优先级**下载当前页面马上需要的资源 | 高 | 晚发现的关键资源：CSS 引用的字体/背景图、异步 chunk、LCP 图 |
+| `prefetch` | **空闲时低优先级**预取下一导航可能要的资源 | 最低 | 预测用户下一步访问的页面/路由 chunk |
+
+```html
+<link rel="dns-prefetch" href="//analytics.example.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/main.woff2" crossorigin>
+<link rel="prefetch" href="/next-page.chunk.js">
+```
+
+首屏收益原理：把 DNS/TCP/TLS 这三个串行 RTT 从"资源被发现时"提前到"HTML 解析初期"，关键资源请求发出时连接已就绪，相当于砍掉连接建立的 1-3 个 RTT。
+
+注意事项：
+
+- `preconnect` 有真实成本（占用 socket、CPU 做 TLS），**只给 1-2 个确定会用的关键源**，闲置 10 秒左右浏览器会主动关闭，白忙一场。
+- `preload` 必须带 `as` 属性；字体 preload 必须带 `crossorigin`（字体请求总是 CORS 模式），否则重复下载。
+- `preload` 的是"浏览器自己发现太晚"的资源；`<head>` 里普通 script/css 再 preload 一遍属于浪费。
+
 
 **评分维度**：
 - 概念区分（50%）：四种 link rel 的触发时机和优先级
@@ -1992,9 +2298,11 @@ CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才�
 - 滥用风险（20%）：preconnect 过多占用连接池
 
 **常见错误**：
-- 对非关键资源使用 preload，浪费带宽
-- preconnect 了不使用的第三方域名
-- 混淆 prefetch 和 preload 的优先级
+
+- 对所有第三方域名都写 `preconnect`，连接池被占满、TLS 握手浪费 CPU，闲置后连接被浏览器关闭，纯负优化。
+- preload 字体时漏掉 `crossorigin` 属性，导致字体被下载两次（一次无 CORS 模式、一次 CORS 模式）。
+- 把 prefetch 和 preload 混用：给"下一页才可能用"的资源用 preload，高优先级抢占了当前页关键资源的带宽。
+
 
 **口头回答版**：
 > dns-prefetch 提前解析域名，preconnect 提前建立连接，preload 预加载当前关键资源，prefetch 预取后续资源。合理配置能显著降低首屏关键路径耗时。
@@ -2015,9 +2323,23 @@ CSS 和同步 JavaScript 会阻塞渲染：CSS 阻塞是因为需要 CSSOM 才�
 
 **参考答案**：
 
-Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身份凭证。localStorage：约 5-10MB，持久化，同源共享。sessionStorage：与会话生命周期一致，页面关闭清除。IndexedDB：键值对/结构化数据存储，容量大，适合离线应用。
+| 维度 | Cookie | localStorage | sessionStorage | IndexedDB |
+|------|--------|--------------|----------------|-----------|
+| 容量 | ~4KB | 5-10MB | 5-10MB | 数百 MB 级（受配额管理） |
+| 生命周期 | 可设 Expires/Max-Age，默认会话级 | 持久，手动清除才失效 | 标签页会话级，**关闭标签页即清**（恢复会话除外） | 持久 |
+| 作用域 | 按 domain+path，可共享给子域 | 同源共享 | 同源**且仅当前标签页**，复制的标签页会拷贝一份后各自独立 | 同源共享 |
+| 随请求发送 | 每次同源请求自动携带（受 SameSite 约束） | 否 | 否 | 否 |
+| 数据结构 | 字符串 | 字符串（需 JSON 序列化） | 字符串 | 结构化对象、Blob、索引、事务 |
+| API 特性 | 同步、需自行解析 | 同步、阻塞主线程 | 同步 | **异步**、支持事务与索引查询 |
+| 典型场景 | 身份凭证（配 HttpOnly）、跨子域共享小数据 | 用户偏好设置、草稿缓存 | 单标签页表单暂存、一次性流程状态 | 离线应用数据、大文件缓存、结构化查询 |
 
-敏感数据不建议存 localStorage，XSS 风险高。
+安全要点：
+
+- 敏感凭证放 **HttpOnly + Secure + SameSite** 的 Cookie，让 JS 读不到，XSS 打不穿。
+- **不要把 JWT/Token 放 localStorage**：任何同源脚本（含被注入的 XSS、恶意第三方 SDK）都能读取；若必须放，需评估 XSS 防线并配合 CSP、Trusted Types。
+- localStorage 是同步 API，大数据量读写阻塞主线程；超过几百 KB 的缓存应考虑 IndexedDB。
+- 隐私模式下各存储容量和可用性差异大（Safari 曾禁用），关键流程要写 try/catch 降级。
+
 
 **评分维度**：
 - 容量（25%）：各存储容量差异
@@ -2026,9 +2348,11 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 - 安全（25%）：服务端携带与 XSS 风险
 
 **常见错误**：
-- 把 JWT 存 localStorage  ignoring XSS 风险
-- Cookie 未设置 HttpOnly/Secure/SameSite
-- 用 localStorage 做跨域数据共享
+
+- 把登录 JWT 存进 localStorage 图省事，一次 XSS 注入即可窃取凭证并长期有效，而 HttpOnly Cookie 天然免疫 JS 读取。
+- 认为 sessionStorage "刷新就没了"或"同站标签页共享"——实际刷新保留、关闭标签页才清除，且其他标签页即使同源也读不到。
+- 在 localStorage 里存数百 KB 的列表缓存并在启动时同步读取，主线程被 JSON.parse 阻塞，首屏白屏时间反而变长——这种规模该用 IndexedDB。
+
 
 **口头回答版**：
 > Cookie 小且自动携带，localStorage 持久大容量，sessionStorage 会话级，IndexedDB 适合结构化大数据。敏感数据应避免 localStorage。
@@ -2049,23 +2373,36 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 
 **参考答案**：
 
-关键渲染路径包括：构建 DOM、CSSOM、合并为渲染树、布局、绘制、合成。阻塞资源会延迟首帧。
+**关键渲染路径（CRP）**是浏览器从收到 HTML 到把首个像素渲染上屏所必须经过的步骤序列：
 
-优化：减少关键资源数量/体积、内联关键 CSS、defer/async JS、预加载关键资源、使用 HTTP 缓存、服务端渲染。
+1. 解析 HTML → 构建 DOM
+2. 解析 CSS → 构建 CSSOM（CSS 是渲染阻塞资源）
+3. 遇到同步 JS → 暂停解析、下载执行（JS 是解析阻塞资源，且可能等待 CSSOM）
+4. DOM + CSSOM → 合成渲染树（不含 `display:none` 节点）
+5. 布局（Layout）→ 绘制（Paint）→ 合成（Composite）上屏
+
+CRP 的三个量化维度：**关键资源数量、关键资源总字节数、关键路径长度（往返次数）**，优化全部围绕这三者：
+
+- **减数量**：非关键 JS 加 `defer`/`async`；非首屏 CSS 用 media 查询或异步加载；删除未使用的 CSS/JS（Coverage 面板）。
+- **减体积**：minify、Gzip/Brotli、Tree Shaking、图片用 WebP/AVIF。
+- **减往返**：内联关键 CSS（权衡缓存，控制在首包 14KB 思路内）、`preload` 晚发现的关键资源、`preconnect` 提前建连、HTTP/2 多路复用、SSR/SSG 直出首屏 HTML 砍掉客户端二次请求。
+- **字体**：`font-display: swap` 防止 FOIT 拖住文本渲染。
+
+度量闭环：用 Lighthouse / WebPageTest 看关键请求链（Critical Request Chains），用 FCP/LCP 验证优化收益，而不是凭感觉堆技巧。
 
 
-**补充说明**：
 
-在实际落地 关键渲染路径（CRP）如何优化 时，建议结合 CRP、关键渲染路径、首屏优化 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 路径阶段（40%）：DOM/CSSOM/渲染树/布局/绘制/合成
 - 阻塞资源（30%）：CSS 和同步 JS
 - 优化手段（30%）：内联关键 CSS、defer、preload
 
 **常见错误**：
-- 把首屏所有资源都标记为 preload
-- CSS 全部外联且不内联关键样式
-- JS 阻塞在 head 中导致首次绘制延迟
+
+- 把首屏用到的所有资源都加 `preload`，优先级全被抬成高，带宽互相争抢，真正的关键资源反而更慢。
+- 不知道 JS 会等待 CSSOM——样式表后面的同步脚本必须等 CSS 下载完才能执行，CSS 加载慢会连带阻塞 JS 与整个解析。
+- 只说"JS 放底部、CSS 放头部"的口诀，遇到追问 `defer` 与底部放置的差异（下载时机更早、不阻塞解析）答不上来。
+
 
 **口头回答版**：
 > 关键渲染路径是浏览器生成首帧的步骤。优化重点是减少阻塞资源、内联关键 CSS、异步加载 JS 和预加载关键资源。
@@ -2086,9 +2423,27 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 
 **参考答案**：
 
-浏览器基于资源类型（CSS/JS/字体/图片）、HTML 中的位置（head 中 CSS 优先级高）、async/defer/module、preload/preconnect 提示以及图片的 loading 属性确定优先级。关键 CSS 和字体通常是 Highest，异步 JS 和懒加载图片较低。
+浏览器（以 Chrome 为例）按**资源类型 + 文档位置 + 属性提示**计算五级优先级（Highest / High / Medium / Low / Lowest）：
 
-可通过 DevTools Network 面板查看 Priority 字段。
+默认规则（典型值）：
+
+- **Highest**：`<head>` 中的 CSS、`<link rel="preload">`、首屏前的主体 HTML。
+- **High**：`<head>` 中的同步脚本、字体（font-display 触发时）、首屏视口内图片。
+- **Medium/Low**：`defer`/`async`/module 脚本（低优先级下载）、body 中后期的普通脚本。
+- **Low/Lowest**：视口外图片、`prefetch` 的资源、媒体文件。
+
+影响因素：
+
+1. **文档位置**：解析器越早发现的资源越早请求；预加载扫描器（preload scanner）会在主解析器被脚本阻塞时提前扫描后续标签发起请求。
+2. **脚本属性**：`defer`/`async`/`type="module"` 都会把脚本降到 Low。
+3. **开发者提示**：
+   - `<link rel="preload" as="...">`：把"晚发现"的关键资源提升到 Highest（典型：CSS 里引用的字体、背景图）。
+   - `fetchpriority="high|low|auto"`：直接微调 `<img>`/`<script>`/`<link>` 的优先级，例如给 LCP 图加 `fetchpriority="high"`，给首屏轮播的后续图加 `low`。
+   - `loading="lazy"`：视口外图片降为最低优先级并延迟请求。
+4. **验证方式**：DevTools Network 面板的 Priority 列（需右键表头开启），可看初始优先级与最终优先级。
+
+实践原则：优先级的核心是"**让关键资源先抢带宽**"——preload/fetchpriority 是稀缺手段，用多了等于没用。
+
 
 **评分维度**：
 - 类型（30%）：不同资源默认优先级
@@ -2096,9 +2451,11 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 - 优化提示（40%）：preload、preconnect、fetchpriority
 
 **常见错误**：
-- 对所有图片使用 loading=lazy，包括首屏 LCP 图片
-- 用 preload 加载非关键资源，浪费带宽
-- 忽略 fetchpriority 对图片和脚本优先级的微调能力
+
+- 给首屏 LCP 大图加 `loading="lazy"`，图片优先级降到最低且等布局后才请求，LCP 显著变差；应 `fetchpriority="high"` 且立即加载。
+- 以为 `preload` 多多益善，把七八个资源都 preload，全部抬成 Highest 后互相抢带宽，首屏 CSS 反而变慢。
+- 不知道 `fetchpriority` 的存在，需要提升图片优先级时只会 hack（如 preload 图片却不匹配 srcset），产生重复下载。
+
 
 **口头回答版**：
 > 浏览器根据资源类型、位置、async/defer、preload 等确定加载优先级。关键资源应优先加载，非关键资源延后。
@@ -2119,14 +2476,39 @@ Cookie：容量约 4KB，可设过期时间，随请求自动携带，适合身�
 
 **参考答案**：
 
-PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance Timeline。
+`PerformanceObserver` 以**推送**方式订阅性能条目，替代轮询 `performance.getEntries()`。注意：不存在 `type: 'web-vitals'` 这种写法，每种指标要用规范定义的 entry type 分别订阅。
 
-    const observer = new PerformanceObserver(list => {
-      for (const entry of list.getEntries()) {
-        console.log(entry.name, entry.startTime, entry.value || entry.duration);
-      }
-    });
-    observer.observe({ type: 'web-vitals' }); // 或分别 observe largest-contentful-paint 等
+```js
+// LCP：持续上报，取最后一条为准
+new PerformanceObserver((list) => {
+  const entries = list.getEntries();
+  const last = entries[entries.length - 1];
+  report('LCP', last.startTime);
+}).observe({ type: 'largest-contentful-paint', buffered: true });
+
+// CLS：累加非用户输入引起的布局偏移
+let cls = 0;
+new PerformanceObserver((list) => {
+  for (const e of list.getEntries()) {
+    if (!e.hadRecentInput) cls += e.value;
+  }
+  report('CLS', cls);
+}).observe({ type: 'layout-shift', buffered: true });
+
+// INP：event 类型条目，duration 即交互延迟
+new PerformanceObserver((list) => {
+  for (const e of list.getEntries()) {
+    report('INP-candidate', e.duration); // 取分位数近似 INP
+  }
+}).observe({ type: 'event', durationThreshold: 16, buffered: true });
+```
+
+要点：
+
+- `buffered: true`：注册时补发已经产生的历史条目。性能 SDK 往往异步加载，不加就丢首屏数据；`buffered` 只能配 `type`（单类型），不能与 `entryTypes` 数组混用。
+- LCP 在用户交互后停止更新，取最后一条；CLS 要过滤 `hadRecentInput`（用户主动操作引起的偏移不算）；INP 需设 `durationThreshold` 降低噪音，最终值通常取 P98。
+- 上报用 `navigator.sendBeacon` 并在 `visibilitychange`（hidden）时触发，避免页面关闭丢数据；生产环境直接用 `web-vitals` 库更稳。
+
 
 **评分维度**：
 - API 使用（40%）：PerformanceObserver 订阅 entry
@@ -2134,9 +2516,11 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 - RUM 上报（30%）：数据收集与发送
 
 **常见错误**：
-- 仍用 setInterval 轮询 performance.getEntries
-- 在页面加载完成前未注册 observer 导致丢失早期 entry
-- 对 buffer 中的历史 entry 没有使用 observe 的 buffered 选项
+
+- 写出 `observer.observe({ type: 'web-vitals' })`——没有这个 entry type，浏览器直接抛 TypeError；LCP/CLS/event 必须分别订阅。
+- 采集 CLS 时不过滤 `hadRecentInput`，用户点击展开折叠面板造成的正常位移也被计入，CLS 虚高误报。
+- SDK 异步加载却不加 `buffered: true`，注册时刻之前的 LCP/FCP 条目全部丢失，首屏数据系统性偏小。
+
 
 **口头回答版**：
 > PerformanceObserver 异步订阅性能条目，适合采集 LCP、CLS、INP 等 Web Vitals 指标。
@@ -2157,9 +2541,25 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 
 **参考答案**：
 
-主要进程：Browser 进程（UI、标签管理）、Renderer 进程（网页渲染与 JS 执行，沙箱中）、GPU 进程（图形合成）、Network 进程（网络请求）、Plugin 进程（插件）。渲染进程内：主线程、合成器线程、光栅线程、IO 线程等。
+**进程层（Chrome 多进程架构）**：
 
-多进程架构提升稳定性，一个标签页崩溃不影响其他标签。
+- **Browser 进程**：浏览器外壳——地址栏、标签管理、导航决策、权限授予、协调其他进程。
+- **Renderer 进程（渲染进程）**：跑页面——解析 HTML/CSS、执行 JS、布局、绘制记录。默认按标签页/站点分配，站点隔离（Site Isolation）下跨站 iframe 也会独立成进程；运行在沙箱中，无系统级权限。
+- **GPU 进程**：接收各进程的绘制指令做硬件加速合成、光栅化输出到屏幕，独立于渲染进程以隔离 GPU 崩溃。
+- **Network Service 进程**：网络栈独立成进程，负责请求收发、缓存、Cookie。
+- **Utility/Plugin/Storage 等进程**：音视频解码、扩展、数据服务等按需创建。
+
+**渲染进程内的线程**：
+
+- **主线程**：JS 执行、样式计算、布局、生成绘制记录——JS 与渲染互斥，长 JS 直接卡帧。
+- **合成器线程（Compositor）**：接主线程提交的图层树，切分 tile、调度光栅、合成帧；滚动/缩放等输入事件优先在这里处理。
+- **光栅线程（Raster workers）**：把绘制记录转成位图。
+- **Worker 线程**：Dedicated/Shared/Service Worker 各自独立线程。
+
+协作一帧：主线程产出图层树与绘制记录 → commit 给合成器线程 → 分 tile 光栅化 → 合成器生成 compositor frame → GPU 进程上屏。主线程卡顿时，纯滚动仍可流畅（合成器线程自理），但需要主线程产新内容时就会卡。
+
+收益与代价：崩溃隔离、安全沙箱、Spectre 类攻击缓解；代价是内存开销更大（每进程一份渲染基础设施）。
+
 
 **评分维度**：
 - 进程职责（50%）：Browser/Renderer/GPU/Network
@@ -2167,9 +2567,11 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 - 优势（20%）：稳定性与安全隔离
 
 **常见错误**：
-- 认为所有网页都在 Browser 进程运行
-- 把渲染进程和浏览器进程混为一谈
-- 忽略站点隔离对跨站点 iframe 的进程分配影响
+
+- 认为"一个标签页 = 一个渲染进程"：同站多标签可共享进程，而站点隔离下一个标签页内的跨站 iframe 反而是独立进程。
+- 把 GPU 进程说成"渲染进程的一部分"——它是独立进程，多个渲染进程共享同一个 GPU 进程。
+- 认为输入事件都先过主线程：滚动/缩放在合成器线程命中测试后直接处理，只有注册了非 passive 监听器的区域才必须等主线程。
+
 
 **口头回答版**：
 > Chrome 采用多进程架构：Browser 管理 UI，Renderer 渲染网页，GPU 合成图形，Network 处理请求。渲染进程内有主线程、合成器线程等。
@@ -2190,9 +2592,28 @@ PerformanceObserver 可异步订阅 performance entry，避免轮询 Performance
 
 **参考答案**：
 
-Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、SI（Speed Index）、LCP、TTI、TBT、CLS。权重随版本调整，目前 LCP 和 CLS 占比较高。
+Lighthouse 性能分（Performance Score）是若干**实验室指标按权重合成的加权平均**（官方表述为对数正态分布映射后加权，不是简单算术平均），各指标先映射为 0-100 子分再加权汇总。以 Lighthouse 10+ 为例：
 
-分数 90-100 为优秀，50-89 需改进，0-49 较差。应结合实际 RUM 数据而非仅看实验室分数。
+| 指标 | 权重 | 含义 |
+|------|------|------|
+| LCP | 25% | 最大内容绘制，加载体验 |
+| TBT | 30% | 总阻塞时间，交互性（实验室环境下代替 INP/FID） |
+| CLS | 25% | 累积布局偏移，视觉稳定性 |
+| FCP | 10% | 首次内容绘制 |
+| SI（Speed Index） | 10% | 可视内容填充速度 |
+
+权重随版本调整（早期 TTI 占比较高，后移除；INP 取代 FID 成为现场数据核心），**引用权重必须说明版本**。
+
+分数档位：90-100 绿（好）、50-89 橙（待改进）、0-49 红（差）。
+
+关键认知：
+
+- Lighthouse 是**实验室数据**：模拟节流（默认 4x CPU 降速 + Slow 4G），可复现、适合回归对比，但**不等于真实用户体验**。真实用户用 RUM（web-vitals 库上报的 p75 数据）衡量，Chrome UX Report (CrUX) 是 Google 搜索排名引用的口径。
+- 实验室里没有真实输入，所以交互性用 **TBT** 近似；INP 只能在现场数据中获得。
+- 单次跑分波动大，应跑多次取中位数，并保持环境一致。
+
+落地建议：CI 里接 Lighthouse CI 做性能预算（budgets）回归；线上用 RUM 看 p75；两者结合，不拿实验室分数直接对外承诺体验。
+
 
 **评分维度**：
 - 指标（40%）：FCP/SI/LCP/TTI/TBT/CLS
@@ -2200,9 +2621,11 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 - 应用（30%）：实验室数据与 RUM 结合
 
 **常见错误**：
-- 只看总分不分析具体指标
-- 忽视 Lighthouse 版本变化导致指标权重不同
-- 把实验室分数直接等同于真实用户体验
+
+- 只报一个总分"我们 Lighthouse 95 分"，说不出 LCP/TBT/CLS 各是多少，也不知道权重随版本变化。
+- 把实验室分数当真实用户体验：本地跑 Lighthouse 无节流满分，线上慢网用户 LCP 4 秒；CrUX/RUM 的 p75 才是体验真相。
+- 以为 Lighthouse 能测 INP——实验室环境没有用户交互，交互性只能由 TBT 近似，INP 必须从现场数据获得。
+
 
 **口头回答版**：
 > Lighthouse 通过加权几何平均计算性能分，核心指标包括 FCP、LCP、CLS 等，应结合 RUM 数据评估。
@@ -2231,22 +2654,31 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 **分层（Layerization）**：
 
-- 在绘制之前，浏览器会根据一定规则将渲染树拆分为多个独立的合成层（Compositing Layers）。
-- 每个图层可以独立绘制、独立更新，避免修改一个元素时重绘整个页面。
-- 分层依据包括：`transform`、`opacity`、`will-change`、`position: fixed`、`<video>`/`<canvas>`、层叠重叠等。
+绘制阶段之后，浏览器把渲染树按规则拆成多个**合成层（Compositing Layer）**，每层有自己的位图，可独立光栅化与变换。分层的目的：修改一个元素时只更新它所在的层，避免全页重排重绘。
+
+被提升为独立合成层的典型条件：
+
+- `transform`/`opacity`/`filter` 动画或过渡中；
+- `will-change: transform/opacity` 显式提示；
+- `position: fixed`（在滚动容器复杂时）；
+- `<video>`、`<canvas>`、WebGL 内容；
+- CSS `filter`、`backdrop-filter`、`mix-blend-mode`；
+- 与已合成层发生重叠且无法安全合并时（层压缩失败的连锁提升）。
 
 **光栅化（Rasterization）**：
 
-- 光栅化将绘制记录（Paint Records）转换为位图（Bitmap）。
-- 浏览器通常将每个图层切分成多个图块（Tiles），只光栅化可见区域及附近的图块。
-- 光栅化可以在 CPU（Skia）或 GPU（硬件加速）上完成，现代浏览器优先使用 GPU 以提升效率。
-- 光栅化后的位图存储在 GPU 内存中，合成阶段直接调用这些位图。
+把每个合成层的绘制记录（Display List / Paint Records）转换为位图的过程：
 
-两者关系：
+- 图层被切分为 **图块（Tile，通常 256×256）**，只光栅化可见区域及附近的图块，滚动时按需增量光栅化。
+- 现代 Chrome 的光栅化在 **GPU 进程**通过 GPU Raster 完成（Skia 提交绘制指令到 GPU），早期或受限环境退回 CPU 软件光栅（光栅线程池）。
+- 光栅完成的图块存入 GPU 内存的图块缓存，合成器线程拿图块组装 Draw Quad → 生成合成帧上屏。
 
-- 分层决定“哪些内容可以独立更新”。
-- 光栅化决定“最终像素长什么样”。
-- 分层越多，内存占用越大；光栅化粒度越细，滚动等场景越流畅。
+**两者的关系与代价**：
+
+- 分层决定"更新粒度"：层内任何像素变化都要整个层重新光栅化；分层决定"哪些变化只需合成"：合成器只重排已有位图，零光栅零绘制。
+- **层不是免费的**：每层有内存开销（位图 + GPU 纹理），滥用 `will-change` 或无条件 `translateZ(0)` 会造成"层爆炸"（Layer Explosion），移动端尤其致命。
+- 图块机制是滚动流畅的关键：合成器线程可先行合成已光栅化的图块，新进入视口的图块异步补齐（这就是快速滚动时偶现白块/棋盘格的原因）。
+
 
 **评分维度**：
 - 分层原因与规则（40%）
@@ -2255,9 +2687,12 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 - 两者关系（10%）
 
 **常见错误**：
-- 认为“绘制”就是“光栅化”
-- 认为图层越多越好
-- 忽略图块（Tile）机制
+
+- 认为"Paint 完就直接上屏"：Paint 只生成绘制记录（Display List），光栅化是独立阶段，位图由 GPU 进程产出后经合成器组装才显示
+- 认为图层越多越好：每层都占 GPU 纹理内存，几百个小层在低端机上直接爆显存，合成时间反而变长
+- 滥用 `will-change` 或给所有元素加 `translateZ(0)` 强制提升：动画结束后不释放，持续占用显存，还可能导致文字渲染模糊（位图缩放）
+- 不知道图块（Tile）机制：无法解释"快速滚动时出现白块再补上"的现象——那正是图块还没光栅化完成的可见证据
+
 
 **延伸追问**：
 - 什么是层爆炸（Layer Explosion）？如何避免？
@@ -2287,22 +2722,37 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 **参考答案**：
 
-输入事件从操作系统传递给浏览器进程，再转发给对应的渲染进程。合成器线程首先接收输入事件。
+输入事件的处理路径：
 
-处理流程：
+```
+OS → Browser 进程（统一接收） → 按命中坐标路由到对应 Renderer 进程 → 合成器线程
+```
 
-1. **命中测试（Hit Test）**：合成器线程根据图层树（Layer Tree）和可见区域，判断事件命中的目标元素。
-2. **判断是否可独立处理**：
-   - 如果事件只是滚动、缩放等合成器可独立完成的手势，直接在合成器线程处理，无需主线程参与。
-   - 如果目标元素注册了非被动事件监听器，或事件可能影响布局（如 `touchstart` 默认可能阻塞滚动），合成器线程需要将事件发送给主线程。
-3. **事件合并与分发**：
-   - 对于高频事件（如 `mousemove`、`scroll`），浏览器可能合并或跳过部分事件以节省性能。
-   - 主线程执行对应的事件监听器，可能触发 JS、样式计算、布局等。
+合成器线程拿到事件后的处理流程：
 
-优化提示：
+**1. 命中测试（Hit Test）**：
 
-- 对滚动相关监听器使用 `{ passive: true }`，让合成器线程无需等待主线程即可滚动。
-- 避免在滚动监听中做重排重绘，防止卡顿。
+- 合成器线程先用自己持有的图层树副本做快速命中测试，判断事件落在哪个区域——这一步**不需要主线程**。
+- 关键是判断命中区域属于哪类：
+  - **快速滚动区域（Fast Scrollable Region）**：该区域没有会 `preventDefault` 的非 passive 监听器，合成器线程直接平移图层出帧，滚动丝般顺滑。
+  - **非快速滚动区域（Non-fast Scrollable Region）**：注册了非 passive 的 `wheel`/`touchstart`/`touchmove` 监听器的区域，事件必须发给主线程执行 JS 后才能决定滚动。
+
+**2. 事件路由到主线程**：
+
+- 需要 JS 处理的事件（点击、输入、非 passive 触摸）进入主线程任务队列，等主线程空闲时执行。
+- 主线程做一次精确命中测试（考虑 CSS 变换、`pointer-events`、重叠层级），然后按捕获→目标→冒泡派发到 DOM。
+
+**3. 高频事件的合并（Event Coalescing）**：
+
+- `mousemove`/`pointermove`/`wheel` 等高频事件，浏览器会把多次位移合并成一个事件，在下一帧渲染前派发一次，避免一帧内跑多次监听器。
+- 需要逐点轨迹的场景（如画板）可用 `event.getCoalescedEvents()` 取回被合并的点。
+
+**优化启示**：
+
+- 滚动容器上的触摸/滚轮监听一律加 `{ passive: true }`（Chrome 对 `touchstart`/`touchmove` 在 window/document 上已默认 passive），让滚动留在合成器线程。
+- `passive: true` 的监听器里调用 `preventDefault()` 会被忽略并报警告。
+- 长任务阻塞主线程时，点击事件排队等待——这正是 INP 变差的机制：输入延迟 = 事件等待主线程的时间。
+
 
 **评分维度**：
 - 命中测试理解（30%）
@@ -2310,9 +2760,12 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 - 被动监听器与事件合并（30%）
 
 **常见错误**：
-- 认为所有输入事件都先经过主线程
-- 忽略 `passive: true` 对滚动性能的影响
-- 认为命中测试在主线程完成
+
+- 认为所有输入事件都先过主线程：滚动/缩放在快速滚动区域完全由合成器线程处理，主线程卡住时页面依然能滚
+- 在 `touchmove` 里 `preventDefault()` 想禁掉页面滚动，但监听是 passive 的（Chrome 对 window 级触摸监听默认 passive），调用被忽略，滚动照发
+- 不知道非快速滚动区域的存在：给一个全屏遮罩 `div` 绑了普通 `wheel` 监听，整个页面的滚动都被迫等主线程，滚动掉帧却找不到原因
+- 在 `mousemove` 里直接更新 UI 而不做节流/合并感知：一帧内浏览器本可合并成一次派发，自行用 `getCoalescedEvents()` 之外的方式取点还会丢轨迹精度
+
 
 **延伸追问**：
 - `passive: true` 对 `preventDefault()` 有什么影响？
@@ -2342,18 +2795,38 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 **参考答案**：
 
-`transform` 和 `opacity` 动画性能更高的核心原因是它们可以在**合成阶段由 GPU 直接处理**，跳过布局与绘制。
+核心原因：`transform`/`opacity` 是**合成器属性（Compositor-only）**，满足条件时动画的每一帧只在合成阶段更新，完全跳过布局（Layout）与绘制（Paint）。
 
-具体流程对比：
+逐帧对比两种动画在渲染流水线上的路径：
 
-- **`top`/`left` 动画**：每一帧都会改变元素几何位置，触发**重排（Reflow）**，随后触发**重绘（Repaint）**，最后合成。CPU 密集型，容易掉帧。
-- **`transform`/`opacity` 动画**：如果元素已提升为独立合成层，浏览器只需在每帧调整图层的变换矩阵或透明度，直接由 GPU 合成。不需要重新计算布局，也不需要重绘像素。
+**`top`/`left` 动画（每帧走全流水线）**：
 
-注意事项：
+```
+JS 改 top → Style → Layout（几何变了，重排）→ Paint（像素重绘）
+→ 光栅化 → Composite → 上屏
+```
 
-- 需要元素被提升为合成层；否则仍可能触发绘制。
-- 可通过 `will-change: transform` 提前提示浏览器创建合成层，但动画结束后应移除，避免显存浪费。
-- 只适用于不涉及布局变化的动画。
+- 每帧都在主线程做 Layout + Paint + 光栅化，CPU 密集；
+- 主线程一忙（有其他 JS），帧节奏就被拖垮，掉帧卡顿。
+
+**`transform`/`opacity` 动画（前提：元素已被提升为合成层）**：
+
+```
+JS/WAA 改 transform → 合成器线程调整该层的变换矩阵/透明度 → Composite → 上屏
+```
+
+- 布局和绘制在动画开始时只跑一次，之后每帧合成器线程只需对已光栅化的位图做矩阵运算（GPU 擅长的仿射变换/混合）；
+- 更进一步：`transform`/`opacity` 动画可声明为**合成器动画**（CSS transition/animation 或 WAAPI），完全跑在合成器线程，主线程被长任务占满时动画依然 60fps。
+
+关键前提与陷阱：
+
+- 元素必须先被提升为合成层（动画本身、`will-change: transform`、`translateZ(0)` 等可触发）；**若未提升，transform 动画同样每帧触发绘制**，只是跳过了布局，收益打折。
+- 层提升有代价：每层占 GPU 纹理内存，动画结束应及时移除 `will-change`，移动端尤其要防"层爆炸"。
+- 只适用于纯视觉变换：宽度、高度、位置布局语义变化（影响文档流）无法用 transform 替代——虽然可以用 `scale` 模拟缩放，但会导致内容模糊或交互区域错位。
+- 经验法则：**位移用 `translate`，缩放用 `scale`，淡入淡出用 `opacity`，几何布局类变化尽量在动画开始/结束时一次性完成**。
+
+验证方式：DevTools → Rendering → 勾选 "Frame Rendering Stats" 看掉帧，Layers 面板确认元素是否已提升，Performance 面板看动画帧是否还有紫色 Layout/绿色 Paint 块。
+
 
 **评分维度**：
 - 触发渲染阶段差异（60%）
@@ -2361,9 +2834,12 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 - 实践注意事项（20%）
 
 **常见错误**：
-- 认为 `transform` 绝对不会触发重绘
-- 忽略 `will-change` 的副作用
-- 认为所有 CSS 动画性能都一样
+
+- 认为 `transform` 动画"绝对"不触发绘制：元素未被提升为合成层时，每帧仍会 Paint；提升与否要用 Layers 面板实测，不能想当然
+- 给全列表几百个元素都加 `will-change: transform` 预备动画：每层都是一份 GPU 纹理，低端机显存爆掉，页面比不优化还卡
+- 用 `transform: scale()` 模拟宽度动画后忽略副作用：文字随位图缩放变模糊，子元素的 hover 热区与视觉不一致
+- 不知道合成器动画的存在：在主线程用 JS 逐帧改 transform（rAF 驱动），主线程一忙动画照样卡；应改用 CSS transition 或 WAAPI 让动画跑在合成器线程
+
 
 **延伸追问**：
 - 如何验证一个动画实际触发了哪些渲染阶段？
@@ -2393,25 +2869,43 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 **参考答案**：
 
-浏览器的主线程需要同时处理：
+**为什么 JS 会阻塞渲染与输入**：
 
-- JavaScript 执行
-- DOM/CSSOM 构建
-- 样式计算（Style）
+渲染进程的主线程是**单线程事件循环**，同一时刻只做一件事，它要串行处理：
+
+- JavaScript 执行（包括事件回调、Promise 微任务）
+- 样式计算（Style / Recalc）
 - 布局（Layout）
-- 绘制（Paint）
-- 输入事件处理
+- 绘制记录生成（Paint）
+- 输入事件派发、滚动帧更新（渲染帧也是主线程上的任务）
 
-由于 JavaScript 可以修改 DOM 和样式，浏览器通常需要等 JS 执行完才能进行样式计算和布局。因此长任务会阻塞后续渲染和输入响应，导致掉帧和输入延迟。
+由于 JS 可以读写 DOM 和样式，浏览器无法与 JS 并行做样式/布局——必须等当前 JS 任务执行完，才能进入渲染帧；同理，JS 执行期间到达的点击、键盘事件只能在任务队列里排队。**一个 500ms 的同步 JS 任务 = 500ms 内页面完全冻结：不渲染、不响应输入**（这就是 INP/FID 恶化的直接原因）。
 
-缓解方案：
+**缓解方案（按优先级）**：
 
-1. **拆分长任务**：将超过 50ms 的任务拆分为多个小任务，中间让出主线程。
-2. **使用 `requestAnimationFrame`**：把视觉更新集中在渲染帧内。
-3. **使用 `scheduler.yield()` / `setTimeout(fn, 0)`**：让出主线程给事件和渲染。
-4. **使用 Web Worker**：把计算密集型任务放到后台线程。
-5. **代码分割与懒加载**：减少首屏 JS 执行量。
-6. **避免强制同步布局**：不要在循环中交替读写布局属性。
+1. **拆分长任务**：超过 50ms 的任务切成小片，片间主动让出主线程：
+
+```js
+// scheduler.yield()（Chrome 129+）让出后保持任务优先级，优于 setTimeout(0)
+async function processAll(items) {
+  for (const item of items) {
+    doWork(item);
+    if (navigator.scheduling?.isInputPending?.() ) {
+      await scheduler.yield(); // 有输入等待时立刻让出
+    }
+  }
+}
+// 降级：await new Promise(r => setTimeout(r, 0));
+```
+
+2. **移出主线程**：计算密集型任务（解析、加解密、大数据处理）放 Web Worker，结果经 `postMessage` 回传。
+3. **视觉更新收拢到 rAF**：DOM 读写分离，避免在循环中交替读写布局属性（强制同步布局 / Layout Thrashing）。
+4. **减少首屏 JS 量**：代码分割、动态 `import()`、移除未用代码（Coverage 面板审计）、延迟第三方脚本。
+5. **调度优先级**：`scheduler.postTask(cb, { priority: 'user-blocking' | 'user-visible' | 'background' })` 显式声明任务优先级（Chrome 94+）。
+6. **输入响应优先**：交互回调里只做最小必要更新（如立刻给视觉反馈），重活 `setTimeout` 推后。
+
+**检测**：PerformanceObserver 订阅 `longtask`；DevTools Performance 面板找红色三角的长任务块；RUM 上报 INP。
+
 
 **评分维度**：
 - 主线程竞争模型（40%）
@@ -2419,9 +2913,12 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 - 缓解方案完整性（30%）
 
 **常见错误**：
-- 认为 JS 与渲染可以并行执行
-- 只谈 Web Worker 而忽略主线程调度
-- 认为 `requestAnimationFrame` 能解决所有阻塞问题
+
+- 认为 JS 和渲染是并行线程：两者同处主线程事件循环，JS 跑的时候渲染必然暂停，这是机制不是"优化没做好"
+- 只会背"放 Web Worker"：Worker 无法操作 DOM，且 `postMessage` 有序列化成本；DOM 密集的长任务（如一次性渲染十万行）要靠虚拟列表/分片渲染，不是 Worker
+- 以为把代码塞进 rAF 就"不阻塞了"：rAF 回调本身跑在主线程渲染帧内，回调超过帧预算照样掉帧；rAF 解决的是时机对齐，不是耗时
+- 拆分任务用递归 `setTimeout(0)` 却不判断是否有输入等待：该让出时没让出，输入响应依然慢；`isInputPending()` / `scheduler.yield()` 才是按需让出
+
 
 **延伸追问**：
 - 什么是 INP（Interaction to Next Paint）？
@@ -2451,23 +2948,39 @@ Lighthouse 6+ 使用加权几何平均计算性能分数。核心指标：FCP、
 
 **参考答案**：
 
-CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资源可以加载和执行，从而限制攻击者注入的恶意脚本运行。
+**防御原理**：CSP 通过响应头 `Content-Security-Policy` 声明一份白名单，浏览器据此**在执行层**拦截资源——即使攻击者成功把 `<script>` 注进 HTML，只要该脚本的来源（或内联脚本本身）不在白名单中，浏览器就拒绝执行。它把 XSS 从"注入即执行"变成"注入了也跑不起来"，是纵深防御的第二道闸门（第一道是输出转义）。
 
-常用指令：
+**常用指令**：
 
-- `default-src`：所有资源的默认策略。
-- `script-src`：允许加载 JS 的来源，可配合 `'nonce-xxx'` 或 `'sha256-xxx'` 允许特定内联脚本。
-- `style-src`：允许加载 CSS 的来源。
-- `img-src`：允许加载图片的来源。
-- `connect-src`：限制 `fetch`、`XHR`、`WebSocket` 等网络请求。
-- `frame-ancestors`：限制哪些页面可以嵌入当前页面，防止点击劫持。
-- `report-uri` / `report-to`：违规报告上报地址。
+```
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self' 'nonce-r4nd0m' 'strict-dynamic';
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: https:;
+  connect-src 'self' https://api.example.com;
+  frame-ancestors 'none';
+  base-uri 'self';
+  object-src 'none';
+  report-uri /csp-report
+```
 
-最佳实践：
+- `default-src`：未单独声明的资源类型的兜底策略。
+- `script-src`：JS 来源白名单；`'nonce-xxx'` 允许带匹配 nonce 的内联脚本，`'sha256-...'` 按哈希放行特定内联块。
+- `strict-dynamic`（CSP3）：信任由已授权脚本动态加载的脚本（如 webpack 的 chunk），同时**忽略主机白名单**——解决现代构建产物下维护白名单的难题。
+- `connect-src`：限制 `fetch`/`XHR`/`WebSocket`，堵住数据外发通道。
+- `frame-ancestors`：谁可以 iframe 嵌我（替代 `X-Frame-Options`，防点击劫持）。
+- `object-src 'none'`：禁掉 Flash 等插件；`base-uri 'self'` 防 `<base>` 劫持相对路径。
+- `report-uri` / `report-to`：违规上报地址，用于灰度与监控。
 
-- 先使用 `Content-Security-Policy-Report-Only` 收集违规报告，确认无影响后再强制启用。
-- 避免使用 `'unsafe-inline'` 和 `'unsafe-eval'`，它们会削弱 CSP 效果。
-- 对第三方脚本使用 SRI（Subresource Integrity）校验。
+**部署实践**：
+
+1. 先上 `Content-Security-Policy-Report-Only` 只上报不拦截，收集真实违规，调优后再切换为强制模式。
+2. **杜绝 `'unsafe-inline'` / `'unsafe-eval'`**：前者让注入的内联脚本直接可执行，CSP 形同虚设；必须内联的脚本用 nonce 或 hash 精确放行。
+3. nonce 必须每次响应随机生成、不可预测；硬编码 nonce 等于没设。
+4. 第三方 CDN 脚本配合 SRI（`integrity="sha384-..."`）校验内容完整性。
+5. CSP 不能替代输出转义、HttpOnly Cookie 等基础防护，也不防 SQL 注入（那是服务端问题）。
+
 
 **评分维度**：
 - CSP 防御原理（40%）
@@ -2475,9 +2988,12 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 - 部署实践（20%）
 
 **常见错误**：
-- 认为 CSP 可以防御 SQL 注入
-- 使用 `'unsafe-inline'` 后认为 CSP 仍然有效
-- 忽略 report-only 模式
+
+- 配了 `script-src 'unsafe-inline'` 就以为"开了 CSP 就安全了"：注入的 `<script>alert(1)</script>` 照样执行，这是最普遍的自欺欺人式配置
+- nonce 写死或在客户端生成：攻击者读出 nonce 后给自己的注入脚本也加上，白名单被穿透；nonce 必须服务端每次响应随机生成
+- 直接全量强制启用而不走 Report-Only 灰度：线上大量正常资源被拦，页面白屏、功能瘫痪
+- 以为 CSP 能防所有 XSS：它防不了 DOM 型 XSS 中"合法脚本读脏数据"的情况（如已白名单的 JS 库把用户输入 `innerHTML`），输出转义和数据消毒仍是第一道防线
+
 
 **延伸追问**：
 - `nonce` 和 `hash` 有什么区别？如何生成安全的 nonce？
@@ -2507,25 +3023,31 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 
 **参考答案**：
 
-浏览器中的 JS 主要由 V8 引擎执行，采用**分代垃圾回收**机制：
+**V8 内存管理机制（分代垃圾回收）**：
 
-- **新生代（New Space）**：存放生命周期短的对象，使用 Scavenge 算法（复制式回收）。
-- **老生代（Old Space）**：存放生命周期长的对象，使用 Mark-Sweep-Compact 算法。
-- 垃圾回收器会标记不可达对象并回收其内存，但回收不是实时的。
+- **新生代（New Space）**：存活时间短的对象，容量小（几 MB ~ 几十 MB），用 **Scavenge（半空间复制）** 算法：From/To 两空间对换复制存活对象，速度快、频率高。
+- **老生代（Old Space）**：新生代中熬过两次 GC 的对象晋升到这里，用 **Mark-Sweep（标记清除）+ Mark-Compact（标记整理）**：从 GC Roots（全局对象、当前调用栈）出发标记可达对象，清除不可达的，必要时整理碎片。
+- 现代 V8 采用**增量标记 + 惰性清理 + 并发/并行 GC**，把 GC 停顿切片，减少对主线程的卡顿影响。
+- 关键认知：GC 基于**可达性**而非"是否还在用"——只要存在从根出发的引用链，对象就永不回收。内存泄漏的本质就是"意外的长引用链"。
 
-常见内存泄漏场景：
+**前端常见泄漏场景**：
 
-1. **未移除的事件监听器**：DOM 被移除但监听器仍持有引用。
-2. **闭包持有 DOM 引用**：导致 DOM 节点无法被回收。
-3. **定时器未清除**：`setInterval` / `setTimeout` 持续引用外部变量。
-4. **全局变量累积**：未声明的变量挂载到 `window`，或全局缓存无上限增长。
-5. **分离的 DOM 节点（Detached DOM）**：被 JS 引用但已从文档树移除。
-6. **console 输出**：某些浏览器会保留被打印对象的引用。
+1. **分离的 DOM 节点（Detached DOM）**：JS 变量持有已从文档树移除的节点引用，整棵子树无法回收（常见于缓存了列表项元素的组件）。
+2. **未解绑的事件监听**：`addEventListener` 后未 `removeEventListener`，DOM 删了监听器还挂着闭包引用。
+3. **定时器未清除**：`setInterval` 回调闭包持有外部变量，路由切换后定时器还在跑。
+4. **闭包意外持有大对象**：函数返回的闭包引用了外层大对象（经典案例：`theThing` 循环引用数组）。
+5. **无界缓存**：`Map`/`{}` 当缓存用但不设淘汰策略，只增不减（应用 `WeakMap` 或 LRU）。
+6. **console.log 大对象**：DevTools 打开时会保留打印对象的引用供展开查看。
+7. **SPA 路由切换**：旧页面的全局订阅（EventBus、WebSocket、RxJS Subscription）未释放。
 
-排查工具：
+**排查方法**：
 
-- Chrome DevTools Memory 面板：Heap Snapshot、Allocation Timeline。
-- Performance 面板：观察 JS Heap 持续增长。
+- Chrome DevTools Memory 面板：拍 **Heap Snapshot**，对比操作前后两份快照，按 Retained Size 排序找 Detached DOM 和异常增长的对象；**Allocation Timeline** 看分配来源。
+- Performance 面板勾选 Memory：观察 JS Heap 曲线是否"只涨不降"（锯齿底部持续抬升 = 泄漏）。
+- 用 `WeakRef`/`FinalizationRegistry` 可观测对象是否被回收（调试场景）。
+
+**预防**：组件卸载统一清理（React `useEffect` 返回清理函数）；缓存用 `WeakMap`（键回收时值自动释放）；定时器/订阅/监听器纳入统一的生命周期管理。
+
 
 **评分维度**：
 - GC 基本原理（30%）
@@ -2533,9 +3055,12 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 - 排查工具与方法（30%）
 
 **常见错误**：
-- 认为 JS 没有内存泄漏
-- 认为 GC 会立即回收不再使用的对象
-- 混淆“内存占用高”与“内存泄漏”
+
+- 认为"JS 有 GC 就不会内存泄漏"：GC 只回收不可达对象，泄漏恰恰来自代码自己维持的可达引用（闭包、定时器、全局缓存），GC 帮不上忙
+- 把"内存占用高"等同于泄漏：堆高可能是正常的缓存或大列表；判定泄漏要看**操作-回收循环后内存是否阶梯式抬升且不回落**
+- 排查时只拍一份 Heap Snapshot 瞪眼看：正确姿势是"操作前快照 → 反复执行可疑操作 → 强制 GC → 再拍快照"做 diff，单份快照无法区分正常对象和泄漏对象
+- 用 `Map` 存以 DOM 节点为键的元数据：节点删除后 Map 仍持有键，永远泄漏；这个场景正是 `WeakMap` 的设计目的
+
 
 **延伸追问**：
 - `WeakMap` 和 `WeakSet` 为什么能帮助避免内存泄漏？
@@ -2565,26 +3090,44 @@ CSP 通过响应头 `Content-Security-Policy` 告诉浏览器哪些来源的资�
 
 **参考答案**：
 
-Service Worker 更新流程：
+**SW 更新流程**：
 
-1. 浏览器检测到 SW 脚本字节变化，开始下载新版 SW。
-2. 新版 SW 触发 `install` 事件，可预缓存新资源。
-3. `install` 成功后，新版 SW 进入 `waiting` 状态，等待旧版 SW 控制的所有页面关闭。
-4. 旧页面全部关闭后，新版 SW 进入 `activate` 事件，此时应清理旧缓存。
-5. 新版 SW 开始控制页面并拦截 `fetch`。
+1. 页面加载时浏览器每 24h 或导航时重新请求 SW 脚本（受 `updateViaCache` 控制），与现有 SW **逐字节对比**，有差异即判定为新版。
+2. 新版 SW 下载并触发 `install` 事件——通常在此预缓存新静态资源：
 
-“activate 陷阱”：
+```js
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open('v2').then(c => c.addAll(NEW_ASSETS)));
+});
+```
 
-- 如果用户长期不关闭标签页，新版 SW 可能一直无法激活，导致旧资源长期生效。
-- 用户在多个标签页打开同一站点时，旧 SW 可能持续存在。
+3. `install` 成功后新版进入 **waiting** 状态：默认要等**所有被旧 SW 控制的页面关闭**后才激活——这就是"activate 陷阱"的根源。
+4. `activate` 事件中清理旧缓存、迁移 IndexedDB：
 
-解决方案：
+```js
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== 'v2').map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+```
 
-1. **提示用户刷新**：监听到 `updatefound` 后提示用户手动刷新。
-2. **`skipWaiting()` + `clients.claim()`**：新版 SW 安装完成后立即激活并接管页面。
-   - 注意：这可能导致同一页面在生命周期中前后使用不同版本的资源，需确保资源兼容。
-3. **构建时资源文件名加 hash**：保证新旧版本资源不冲突。
-4. **约定缓存版本号**：`activate` 中删除非当前版本的缓存。
+**为什么 waiting 是陷阱**：
+
+- 用户长时间不关标签（桌面用户几天不关页很常见），新 SW 永远等不到激活，用户一直跑旧代码；
+- 多标签页场景下，只要还有一个旧标签开着，新 SW 就卡住；
+- 更隐蔽的坑：SW 脚本自身被 HTTP 强缓存缓存住，浏览器拿到的永远是旧脚本，连"发现新版"这步都发生不了——**SW 脚本必须 `Cache-Control: no-cache` 或配 `updateViaCache: 'none'`**。
+
+**解决方案**：
+
+1. **`skipWaiting()` + `clients.claim()`**：`install` 中调 `self.skipWaiting()` 跳过等待，`activate` 中 `clients.claim()` 立即接管所有页面。
+   - 代价：同一页面生命周期内，前半段资源来自旧 SW/旧缓存，后半段被新 SW 接管，**前后版本不一致可能拿到不配套的 HTML/JS/CSS**。
+2. **配合版本化资源消除不一致**：构建时静态资源文件名带内容 hash，新旧资源并存于 CDN，`activate` 只清旧 Cache Storage 中不再需要的条目——这是 skipWaiting 能安全使用的前提。
+3. **提示用户刷新（推荐的企业级方案）**：页面监听 `registration.onupdatefound` / `controllerchange`，发现新版就绪后弹"发现新版本，点击刷新"，用户确认后 `location.reload()`；可配合 `postMessage` 通知 waiting 中的 SW 执行 `skipWaiting()`。
+4. **多标签协调**：`controllerchange` 触发后自动 reload 第一个标签，其余标签监听 `storage`/BroadcastChannel 同步刷新。
+
 
 **评分维度**：
 - 更新流程完整性（40%）
@@ -2592,9 +3135,12 @@ Service Worker 更新流程：
 - 解决方案合理性（30%）
 
 **常见错误**：
-- 认为新 SW 安装后立即生效
-- 不清理旧缓存导致容量膨胀
-- 盲目使用 `skipWaiting` 导致资源不一致
+
+- 以为部署新 SW 后用户刷新就生效：不 `skipWaiting` 时，已打开页面的用户要**关掉所有标签再重开**才激活新版，"刷新两次才看到新功能"就是这个机制
+- SW 脚本文件被 CDN/Nginx 配了长缓存：浏览器永远拿到旧 SW 脚本，更新检测形同虚设；SW 脚本自身必须可频繁校验
+- 无脑 `skipWaiting()` 而资源不带 hash：页面 HTML 是旧的、新 SW 却给它注入了新版 chunk，版本错配直接白屏
+- `activate` 里不清旧缓存：Cache Storage 按版本越积越多，移动端撑满配额后新缓存写入失败，SW 反而成了故障源
+
 
 **延伸追问**：
 - 如何设计 SW 更新失败的回滚策略？
@@ -2624,21 +3170,42 @@ Service Worker 更新流程：
 
 **参考答案**：
 
-要在跨域请求中携带 Cookie，需要同时满足以下条件：
+跨域请求携带 Cookie 需要**前端、后端、Cookie 属性三方同时满足**，缺一即失败：
 
-1. **前端设置 credentials**：
-   - `fetch`：`fetch(url, { credentials: 'include' })`
-   - `XMLHttpRequest`：`xhr.withCredentials = true`
-2. **后端响应头**：
-   - `Access-Control-Allow-Credentials: true`
-   - `Access-Control-Allow-Origin` 必须设置为**具体的源**，不能是 `*`
-3. **Cookie 本身的属性**：
-   - 如果 Cookie 设置了 `SameSite=None`，则必须同时设置 `Secure`（HTTPS）。
-   - 若 Cookie 为 `SameSite=Strict` 或 `Lax`，跨域 AJAX 请求可能不会携带。
+**1. 前端显式声明携带凭证**：
 
-预检请求：
+```js
+// fetch（默认 credentials: 'same-origin'，跨域必须显式 'include'）
+fetch('https://api.example.com/user', { credentials: 'include' });
 
-- 对于非简单请求，浏览器会在 `OPTIONS` 预检中携带 `Access-Control-Request-Headers` 等，服务端需在响应中声明允许 credentials。
+// XHR
+const xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.open('GET', 'https://api.example.com/user');
+```
+
+`credentials` 三档：`'omit'`（从不携带）、`'same-origin'`（默认，仅同源）、`'include'`（跨域也携带）。
+
+**2. 后端响应头精确配合**：
+
+```
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: https://app.example.com   ← 必须是具体源，不能是 *
+```
+
+- 带凭证的请求中 `Access-Control-Allow-Origin: *` 会被浏览器**直接拒绝**（安全规范强制：通配符不允许与凭证共用）。
+- 同理，`Access-Control-Allow-Headers` / `Access-Control-Allow-Methods` 在带凭证时也不能用 `*`（旧规范），需显式列出。
+
+**3. Cookie 自身属性允许跨站发送**：
+
+- `SameSite=Lax`（现代浏览器默认）：只在顶级导航 GET 时携带，**跨域 AJAX 一律不带**；
+- `SameSite=Strict`：任何跨站场景都不带；
+- `SameSite=None`：允许跨站携带，但**必须同时设置 `Secure`**（仅 HTTPS），否则浏览器拒绝写入该 Cookie。
+
+**4. 预检请求（Preflight）**：带凭证的非简单请求（如自定义头、JSON POST）会先发 `OPTIONS` 预检；预检本身**不携带 Cookie**，但响应必须包含 `Access-Control-Allow-Credentials: true`，否则实际请求不会发出。
+
+安全视角：这套设计的目的是防止恶意站点借用户浏览器"借用"其登录态；配合 CSRF Token 才能完整防 CSRF——CORS 只挡跨域读响应，不挡表单类跨站写请求。
+
 
 **评分维度**：
 - credentials 模式（40%）
@@ -2646,9 +3213,12 @@ Service Worker 更新流程：
 - Cookie 属性影响（20%）
 
 **常见错误**：
-- 认为 `Access-Control-Allow-Origin: *` 可以携带 Cookie
-- 前端设置了 credentials 但后端没返回 `Access-Control-Allow-Credentials`
-- 忽略 `SameSite` 对 Cookie 携带的影响
+
+- 带凭证时后端图省事返回 `Access-Control-Allow-Origin: *`：浏览器直接报错拦截，这是规范硬性规定，不是浏览器 bug
+- 前端设了 `credentials: 'include'`，后端漏了 `Access-Control-Allow-Credentials: true`：Cookie 发出去了但响应被浏览器拦截，前端拿到的是网络错误而非业务数据
+- Cookie 设了 `SameSite=None` 却忘了 `Secure`：Chrome 直接拒绝存储该 Cookie，表现为"登录态莫名其妙写不进去"
+- 不知道 `SameSite=Lax` 默认值的影响：Chrome 80+ 未显式声明 SameSite 的 Cookie 按 Lax 处理，跨域 AJAX 不带 Cookie，升级浏览器后"登录态突然丢了"
+
 
 **延伸追问**：
 - `credentials: 'same-origin'` 和 `'include'` 有什么区别？
@@ -2678,42 +3248,52 @@ Service Worker 更新流程：
 
 **参考答案**：
 
-长任务（Long Task）是指占用主线程超过 **50ms** 的任务。由于主线程还需要处理用户输入、样式计算、布局和绘制，长任务会导致：
+**定义**：长任务（Long Task）是占用主线程**超过 50ms** 的连续任务。50ms 的依据：60fps 下帧预算 16.7ms，加上输入响应的感知阈值（RAIL 模型中响应要在 100ms 内），任务超过 50ms 就可能让用户察觉卡顿。
 
-- 输入响应延迟（FID/INP 变差）
-- 动画掉帧
-- 交互卡顿
+**影响**：长任务期间主线程无法处理渲染帧和输入事件——
 
-检测方式：
+- **输入延迟**：用户点击后要等长任务结束回调才执行，INP/FID 恶化；
+- **掉帧**：动画帧被挤掉，滚动、过渡卡顿；
+- **页面假死**：极端长任务（秒级）让页面完全无响应。
+
+**检测**：
 
 ```js
-const observer = new PerformanceObserver((list) => {
+new PerformanceObserver((list) => {
   for (const entry of list.getEntries()) {
-    console.log('Long Task:', entry.duration, entry.attribution);
+    // attribution 可定位到具体的脚本/容器（跨域 iframe 内任务归因有限）
+    console.warn('Long Task:', entry.duration.toFixed(1) + 'ms',
+      entry.attribution?.[0]?.containerSrc);
   }
-});
-observer.observe({ entryTypes: ['longtask'] });
+}).observe({ type: 'longtask', buffered: true });
 ```
 
-拆分方案：
+实验室环境用 DevTools Performance 面板：火焰图中标红三角的块就是长任务；TBT（Total Blocking Time）= 所有长任务超过 50ms 部分的总和。
 
-1. **任务切片**：将大循环拆分为多个小任务，每次处理固定数量后让出主线程。
-2. **`scheduler.yield()`**：将控制权交还浏览器，优先处理高优先级任务。
-3. **`requestIdleCallback`**：在浏览器空闲时执行低优先级任务（注意兼容性）。
-4. **Web Worker**：将计算移到后台线程。
-5. **虚拟化**：长列表只渲染可视区域。
+**拆分方案**：
+
+1. **任务切片 + 让出主线程**：
 
 ```js
-function processChunk(items, chunkSize, callback) {
-  let i = 0;
-  function step() {
-    const end = Math.min(i + chunkSize, items.length);
-    for (; i < end; i++) callback(items[i]);
-    if (i < items.length) setTimeout(step, 0); // 让出主线程
+async function processChunk(items, chunkFn) {
+  for (let i = 0; i < items.length; i++) {
+    chunkFn(items[i]);
+    // 有输入等待时优先让出；否则每处理一批也让出一次
+    if (navigator.scheduling?.isInputPending?.() || i % 50 === 0) {
+      await scheduler.yield(); // Chrome 129+，保持任务队列位置
+      // 降级：await new Promise(r => setTimeout(r, 0));
+    }
   }
-  step();
 }
 ```
+
+2. **Web Worker**：计算密集任务整体移出主线程（解析、加解密、图像处理）。
+3. **`scheduler.postTask()` 分级调度**：`priority: 'user-blocking' | 'user-visible' | 'background'`，让浏览器按优先级排队。
+4. **`requestIdleCallback`**：低优先级任务利用空闲时段，需 `timeout` 兜底 + Safari 兼容性处理。
+5. **源头减量**：虚拟列表减少一次性 DOM 量；代码分割减少首屏 JS 解析编译耗时（脚本解析编译本身就是长任务大户）。
+
+**注意**：`setTimeout(fn, 0)` 让出后任务进宏任务队列尾部，可能被其他任务插队；`scheduler.yield()` 让出后回到队首前部，连续性更好。
+
 
 **评分维度**：
 - 长任务定义与影响（40%）
@@ -2721,9 +3301,12 @@ function processChunk(items, chunkSize, callback) {
 - 拆分与优化方案（40%）
 
 **常见错误**：
-- 只看 CPU 占用而忽略 50ms 阈值
-- 拆分任务后没有真正让出主线程
-- 忽略 Web Worker 的适用场景
+
+- 拆任务只在循环末尾让出一次：一个 800ms 的循环只在最后 `setTimeout`，等于没拆；必须在循环内定期让出
+- 用 `Promise.resolve().then()` 当让出手段：微任务不会让出主线程，渲染和输入都要等整串微任务清空；让出必须用宏任务（setTimeout/yield）
+- 只看总 CPU 时间不看单次任务时长：10 个 40ms 任务对交互无害，1 个 400ms 任务直接卡死输入——长任务看的是**单段连续时长**是否破 50ms
+- 把长任务全甩给 Web Worker 后才发现要操作 DOM：Worker 无 DOM 访问权，DOM 密集的长任务（如十万行列表渲染）要靠虚拟列表/分片渲染解决
+
 
 **延伸追问**：
 - Total Blocking Time（TBT）与长任务有什么关系？
@@ -2753,22 +3336,26 @@ function processChunk(items, chunkSize, callback) {
 
 **参考答案**：
 
-建立连接过程：
+**建立连接的完整过程与耗时构成**：
 
-1. **DNS 解析**：将域名解析为 IP，可能经过本地缓存、HOSTS、递归 DNS 查询。
-2. **TCP 三次握手**：建立可靠连接。
-3. **TLS 握手**（HTTPS）：协商加密算法、交换密钥，TLS 1.2 通常需要 1-RTT，TLS 1.3 可降至 0-RTT（需配合早期数据）。
-4. **发送 HTTP 请求**。
+1. **DNS 解析**：浏览器缓存 → 系统缓存 → hosts → 递归 DNS 服务器，典型 20-120ms，跨地域更久。
+2. **TCP 三次握手**：SYN → SYN-ACK → ACK，耗时 = 1 个 RTT。
+3. **TLS 握手**（HTTPS）：
+   - **TLS 1.2 完整握手 = 2 个 RTT**（ClientHello/ServerHello+证书 一轮，密钥交换+Finished 一轮）；
+   - **TLS 1.3 完整握手 = 1 个 RTT**，会话复用时支持 **0-RTT**（用上次协商的密钥直接加密首包数据）。
+4. 之后才开始发 HTTP 请求。一个全新 HTTPS 连接在 TLS 1.2 下仅建连就要 **3 个 RTT**，跨国网络下轻松超过 300ms。
 
-前端优化手段：
+**前端可做的优化**：
 
-1. **DNS 预解析**：`<link rel="dns-prefetch" href="//cdn.example.com">`
-2. **预连接**：`<link rel="preconnect" href="https://cdn.example.com">`，提前完成 DNS + TCP + TLS。
-3. **连接复用**：启用 Keep-Alive，HTTP/2 多路复用。
-4. **TLS 1.3**：减少握手往返。
-5. **CDN**：缩短物理距离，降低 RTT。
-6. **减少重定向**：每次重定向都会增加 DNS/TCP/TLS 开销。
-7. **Early Hints（103）**：服务器先返回提示头，让浏览器提前加载关键资源。
+1. **`dns-prefetch`**：`<link rel="dns-prefetch" href="//cdn.example.com">`，廉价预热第三方域名。
+2. **`preconnect`**：`<link rel="preconnect" href="https://api.example.com">`，提前完成 DNS+TCP+TLS 全链路，把 3 个 RTT 移出关键路径；只对 2-3 个关键源使用（每个连接有 TLS 计算与连接池成本）。
+3. **连接复用**：HTTP/2 多路复用单连接并行多个请求，免除重复握手；开启 Keep-Alive 避免短连接。
+4. **升级 TLS 1.3**：减少 1 个 RTT；配合会话票证实现 0-RTT（注意 0-RTT 有重放攻击风险，仅用于幂等请求）。
+5. **HTTP/3（QUIC）**：基于 UDP，握手与加密合一（1-RTT，复用时 0-RTT），且解决 TCP 队头阻塞，弱网收益显著。
+6. **CDN 就近接入**：缩短物理 RTT，是建连优化中收益最大的一项。
+7. **减少重定向**：每次 301/302 跳转到新域名都要重走 DNS+TCP+TLS 全流程，链路审计时优先消除。
+8. **103 Early Hints**：服务器在主响应前先回提示头，浏览器利用等待时间预连接/预加载。
+
 
 **评分维度**：
 - 建立连接过程理解（40%）
@@ -2776,9 +3363,12 @@ function processChunk(items, chunkSize, callback) {
 - 权衡与副作用（20%）
 
 **常见错误**：
-- 认为 DNS 预解析会替代实际请求
-- 滥用 `preconnect` 导致不必要的连接开销
-- 忽略 TLS 版本对性能的影响
+
+- 认为 TLS 1.2 握手只需 1 个 RTT：完整握手是 2 个 RTT（TLS 1.3 才压到 1 个），算首屏预算时差出一个往返
+- 对一堆域名无脑 preconnect：连接池有上限（每源通常 6 条），闲置 10 秒左右就被浏览器关闭，纯属浪费 TLS 握手 CPU
+- 以为 dns-prefetch 能替代 preconnect：前者只解析 DNS，TCP+TLS 的 2-3 个 RTT 仍在关键路径上；确定要用的源应直接 preconnect
+- 忽略重定向的建连成本：短链/营销跳转链上每多一次跨域 302，就多付一次完整 DNS+TCP+TLS，移动端尤为致命
+
 
 **延伸追问**：
 - HTTP/3 如何进一步优化连接建立？
@@ -2808,29 +3398,42 @@ function processChunk(items, chunkSize, callback) {
 
 **参考答案**：
 
-Performance 面板分析步骤：
+**标准分析流程**：
 
-1. **录制性能数据**：在目标操作前点击 Record，执行操作后停止。
-2. **查看时间轴**：
-   - **FPS**：绿色条表示帧率，红色表示掉帧。
-   - **CPU**：颜色区域表示各阶段占用：黄色=JS，紫色=样式/布局，绿色=绘制，蓝色=加载。
-   - **NET**：网络请求瀑布流。
-3. **分析主线程**：
-   - 查看 Main 火焰图，定位长任务。
-   - 关注红色三角标记的“Forced Reflow”或“Long Task”。
-   - Bottom-up / Call Tree 查看耗时函数。
-4. **查看帧详情**：
-   - 查看每一帧的 Rendering 阶段，识别重排重绘热点。
-5. **结合其他面板**：
-   - Network 面板看资源加载。
-   - Layers 面板看合成层。
-   - Memory 面板看内存增长。
+**1. 录制**：
+- 打开无痕窗口（排除插件干扰），必要时开 CPU 4x slowdown 模拟中端机；
+- 先点 Record → 执行目标操作（如滚动、交互、页面加载）→ 停止。操作要单一聚焦，录制时间控制在几秒内。
 
-常见瓶颈识别：
+**2. 总览（Overview 时间轴）**：
+- **FPS 条**：红色长条 = 掉帧区间，双击定位；
+- **CPU 色块**：黄=Scripting、紫=Rendering（Style/Layout）、绿=Painting、灰=System/Other、蓝=Loading。哪种颜色占主导，瓶颈就在哪个阶段；
+- **NET**：网络瀑布与主线程的对齐关系。
 
-- 长 JS 任务 → 拆分或移入 Worker。
-- 强制同步布局 → 批量读写。
-- 大量绘制 → 减少重绘区域或使用合成层。
+**3. 主线程火焰图（Main）**：
+- 找**长任务**（右上角红色三角，>50ms）；
+- 展开调用栈，配合底部 **Bottom-up**（按自身耗时聚合函数）和 **Call Tree**（按调用路径）定位到具体函数；
+- 关注紫色块里的 **Forced Synchronous Layout（强制同步布局）警告**——典型是循环里"读布局属性→写样式→再读"；
+- 黄色长块若是 `Parse HTML`/`Evaluate Script`，说明 JS 体积或解析执行是瓶颈。
+
+**4. 帧分析**：点选单帧看该帧的 Rendering 耗时分解；Animations 面板逐帧检查动画。
+
+**5. 联动其他面板**：
+- Network：看是否有长 TTFB、瀑布串行、大体积资源；
+- Layers：检查层爆炸（层数/内存异常）；
+- Memory：JS Heap 锯齿底持续抬升 = 泄漏；
+- Coverage：统计首屏未执行的 JS/CSS 比例。
+
+**6. 验证优化效果**：改动后用**相同节流设置**重录对比，量化收益（优化前后长任务总时长、掉帧数）。
+
+**常见瓶颈 → 对策速查**：
+
+| 现象 | 对策 |
+|------|------|
+| 黄色 Scripting 长任务 | 拆分任务、Web Worker、代码分割 |
+| 紫色 Recalc/Layout 频繁 + Forced Reflow 警告 | 读写分离批量 DOM 操作 |
+| 绿色 Paint 大块 | 减少重绘区域、合成层隔离动画 |
+| 灰色 System 高 | 层过多、图片解码压力大 |
+
 
 **评分维度**：
 - 录制与面板操作（30%）
@@ -2838,9 +3441,12 @@ Performance 面板分析步骤：
 - 优化方向推导（30%）
 
 **常见错误**：
-- 只看 Summary 而不定位调用栈
-- 混淆 Layout 和 Paint 的颜色
-- 忽略 Network 与 Performance 的关联
+
+- 只盯 Summary 饼图"Rendering 占 60%"就下结论：聚合视图不告诉你是哪段代码导致的，必须下钻火焰图 + Bottom-up 定位到函数级
+- 在本机无节流下录制然后推广结论：开发机性能远超用户中端机，不开 CPU throttling 录出来的"流畅"在用户设备上根本不存在
+- 在普通窗口录制被浏览器插件污染数据：插件注入的脚本会出现在火焰图里，干扰归因；标准做法是无痕窗口
+- 看到 Forced Synchronous Layout 警告不知道是啥：那是"读-写-读"循环导致的布局抖动，每次读取都强制浏览器立即重算布局，是滚动卡顿的头号元凶之一
+
 
 **延伸追问**：
 - 如何用 DevTools 定位内存泄漏？
@@ -2940,14 +3546,35 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 **参考答案**：
 
-输入层：白名单校验、类型约束、不可信数据标记。输出层：HTML/JS/CSS 上下文转义、使用 textContent 而非 innerHTML。传输层：HTTPS、HSTS、Secure/HttpOnly/SameSite Cookie。运行时：CSP、Trusted Types、iframe sandbox、X-Frame-Options、输入事件审计。
+按纵深防御分四层设计，每层针对的攻击面不同：
 
-定期更新依赖、建立 SRI 校验和 CSP 报告收集。
+**1. 输入层**：
+
+- 富文本输入走白名单消毒库（DOMPurify），不允许的标签/属性一律剥离；纯文本输入做类型与长度校验。
+- 所有来自用户/URL 参数/第三方接口的数据一律标记为不可信，进入渲染前必须过转义函数。
+
+**2. 输出层（XSS 主战场）**：
+
+- HTML 上下文用 `textContent` 而非 `innerHTML`；必须插 HTML 时先 DOMPurify。
+- 属性上下文注意 `javascript:` 伪协议（href/src 做协议白名单）；JS 上下文不拼字符串进 `eval`/`new Function`。
+- 启用 **Trusted Types**，从浏览器层面禁止危险 sink（innerHTML 等）接收未消毒字符串。
+
+**3. 传输与会话层（CSRF、会话安全）**：
+
+- 全站 HTTPS + HSTS；敏感 Cookie 设 `HttpOnly; Secure; SameSite=Lax/Strict`。
+- 状态变更请求校验 CSRF Token（或双重 Cookie），并辅以 `Origin`/`Referer` 校验——SameSite 是补充不是替代。
+
+**4. 运行时层**：
+
+- **CSP**：`script-src` 用 nonce/hash 收敛到可信源，禁用 `unsafe-inline`/`unsafe-eval`；先 `Report-Only` 灰度收集违规再强制。
+- **点击劫持**：`frame-ancestors`（CSP）+ `X-Frame-Options` 双保险，嵌入需求用白名单域名而非放开。
+- 第三方脚本用 SRI 校验完整性，iframe 沙箱化（`sandbox` 属性按需授权）。
+- 依赖治理：SCA 扫描（npm audit/Snyk）+ lockfile 固化 + CSP report 告警闭环。
+
+度量：CSP 违规上报量、扫描高危漏洞数、XSS 工单数作为安全水位指标。
 
 
-**补充说明**：
 
-在实际落地 设计浏览器端的安全架构防御 XSS、CSRF、点击劫持 时，建议结合 安全架构、XSS、CSRF 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 输入输出（30%）：校验与转义
 - 传输（30%）：HTTPS、Cookie 属性
@@ -2955,9 +3582,11 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 - 治理（10%）：依赖安全与报告
 
 **常见错误**：
-- 只依赖前端过滤，忽略服务端校验
-- CSP 配置过宽，如 script-src *
-- 点击劫持仅依赖 JS 防御，未配置 X-Frame-Options/CSP frame-ancestors
+
+- 只在前端做输入过滤就宣布防住了 XSS——攻击者可绕过前端直接构造请求，服务端输出到页面时仍要转义，前端过滤只是体验层。
+- CSP 里留 `script-src 'unsafe-inline'` 图省事，XSS 注入的内联脚本照样执行，CSP 形同虚设。
+- 防点击劫持只靠 JS 的 `frame-busting` 脚本，攻击者用 `sandbox="allow-scripts"`（不带 allow-same-origin）即可禁用——必须由 `frame-ancestors`/`X-Frame-Options` 响应头兜底。
+
 
 **口头回答版**：
 > 浏览器端安全架构应分层：输入校验、输出转义、HTTPS/Cookie 安全、运行时 CSP/Trusted Types/iframe 防护，并治理依赖。
@@ -3632,16 +4261,18 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 **参考答案**：
 
-- 浏览器进程：负责用户界面、地址栏、书签、进程协调。
-- 渲染进程：负责解析 HTML/CSS/JS，渲染页面。
-- GPU 进程：负责图形渲染和合成。
-- 网络进程：负责网络请求和数据传输。
-- 插件进程：负责运行插件（如 Flash，已逐渐淘汰）。
+现代浏览器（以 Chrome 为代表）采用多进程架构，主要包括：
+
+1. **Browser 进程**：浏览器主进程，负责地址栏、书签、前进后退等 UI，管理标签页生命周期，协调其他进程，处理权限与本地存储。
+2. **Renderer 渲染进程**：负责页面解析与渲染——HTML/CSS 解析、JS 执行、布局、绘制。默认每个标签页一个渲染进程，站点隔离（Site Isolation）下同一标签页内的跨站 iframe 也会独立进程；运行在沙箱内。
+3. **GPU 进程**：统一处理所有进程的 GPU 调用——图层合成、光栅化加速、视频解码，独立成进程避免 GPU 崩溃拖垮页面。
+4. **Network 网络进程**：从主进程独立出来的网络栈，负责请求收发、HTTP 缓存、Cookie。
+5. **Utility / Plugin / Storage 等辅助进程**：音视频解码、PDF 渲染、扩展、数据存储等按需创建。
+
+多进程的收益：单标签页崩溃不影响整体；沙箱隔离限制攻击面（配合站点隔离缓解 Spectre 类侧信道攻击）；代价是内存占用更高。
 
 
-**补充说明**：
 
-在实际落地 浏览器有哪些主要进程各自负责什么 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 至少列出 4 个进程（50%）。
 - 每个进程职责说明清楚（50%）。
@@ -3649,9 +4280,11 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为"所有页面都跑在浏览器主进程里"，不知道渲染进程的存在，更答不出崩溃隔离的意义。
+- 认为一个标签页严格对应一个渲染进程——同站页面可共享进程，而站点隔离下跨站 iframe 会拆出独立进程。
+- 只列进程名称讲不出职责，被追问"GPU 进程和渲染进程里的合成器线程什么关系"时混淆：合成器线程在渲染进程内，GPU 进程是独立进程执行最终合成与上屏。
+
 
 **口头回答版**：
 > - 浏览器进程：负责用户界面、地址栏、书签、进程协调。 - 渲染进程：负责解析 HTML/CSS/JS，渲染页面。 - GPU 进程：负责图形渲染和合成。 - 网络进程：负责网络请求和数据传输。
@@ -3674,19 +4307,27 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 **参考答案**：
 
-1. 解析 URL 或搜索关键词。
-2. DNS 解析获取 IP。
-3. TCP 连接（HTTPS 还需 TLS 握手）。
-4. 发送 HTTP 请求。
-5. 接收响应并判断类型。
-6. 创建/复用渲染进程。
-7. 提交文档给渲染进程。
-8. 渲染进程解析、布局、绘制、合成页面。
+可分两大阶段描述——**导航与网络**（Browser 进程主导）和**渲染**（Renderer 进程主导）：
+
+**导航与网络阶段**：
+
+1. **输入处理**：地址栏判断输入是 URL 还是搜索关键词；查 HSTS 列表决定是否强制 HTTPS。
+2. **DNS 解析**：域名 → IP，依次查浏览器缓存、系统缓存、递归 DNS。
+3. **建立连接**：TCP 三次握手；HTTPS 再加 TLS 握手（TLS 1.3 可 1-RTT）。
+4. **发送请求、接收响应**：浏览器按响应头决定后续行为（下载、渲染、重定向）。
+5. **提交文档**：Browser 进程确认响应可渲染后，创建/复用渲染进程，把 HTML 数据流提交过去。
+
+**渲染阶段**：
+
+6. 解析 HTML 构建 DOM，同时预加载扫描器提前发现 CSS/JS/图片资源并发起请求。
+7. 解析 CSS 构建 CSSOM；同步 JS 会阻塞解析且需等待 CSSOM。
+8. DOM + CSSOM 合成渲染树 → 布局（Layout）→ 分层 → 绘制记录 → 合成器线程光栅化 → GPU 合成上屏。
+9. 首帧之后继续加载异步资源，直到所有资源完成触发 `load`。
+
+加分项：提到 preconnect/preload 可压缩 2-3 步的耗时；提到 Service Worker 命中缓存时可跳过网络阶段。
 
 
-**补充说明**：
 
-在实际落地 从输入 URL 到页面显示，浏览器经历了哪些步骤 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 流程完整（62%）。
 - 提到渲染进程创建（25%）。
@@ -3695,9 +4336,11 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 从"解析 HTML"直接开讲，完全没有 DNS/TCP/TLS/HTTP 网络阶段，说明只在背渲染流水线。
+- 把"渲染"说成一步到位，分不清布局、绘制、合成的顺序与分工，也答不出 CSS 阻塞渲染、JS 阻塞解析这两个关键阻塞点。
+- 不知道响应到达后还有"提交文档给渲染进程"这一步——以为 Browser 进程自己解析 HTML。
+
 
 **口头回答版**：
 > 1. 解析 URL 或搜索关键词。 2. DNS 解析获取 IP。 3. TCP 连接（HTTPS 还需 TLS 握手）。 4. 发送 HTTP 请求。
@@ -3720,14 +4363,19 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 **参考答案**：
 
-- 重排：元素几何属性变化，浏览器重新计算布局。
-- 重绘：元素外观变化但不影响几何位置，浏览器重新绘制。
-- 减少方法：
-  - 用 transform/opacity 做动画。
-  - 批量修改样式，避免读写交替。
-  - 使用 requestAnimationFrame。
-  - 使用 DocumentFragment 批量操作 DOM。
-  - 对复杂动画元素使用 will-change。
+- **重排（Reflow/Layout）**：元素几何属性（宽高、位置、边距）变化或 DOM 结构变化时，浏览器重新计算渲染树中各元素的几何信息。重排必然引发后续重绘与合成，开销大。
+- **重绘（Repaint）**：元素外观（颜色、背景、阴影）变化但几何不变时，重新绘制像素。不触发布局，开销小于重排。
+
+触发重排的常见操作：修改 `width/height/margin`、增删可见节点、`display:none` 切换、**读取** `offsetWidth/getBoundingClientRect()`（会强制同步布局）等。
+
+减少手段：
+
+1. **读写分离**：批量读完布局值再批量写样式，避免"读-写-读-写"交替造成布局抖动（Layout Thrashing）。
+2. **合成属性做动画**：位移缩放用 `transform`、透明度用 `opacity`，跳过布局与绘制直接走合成。
+3. **DOM 批处理**：用 `DocumentFragment` 或先 `display:none` 集中修改再恢复，把 N 次重排合并为 1 次。
+4. **离线/分层处理**：动画元素提升为合成层（`will-change`，用完移除）；复杂列表用虚拟滚动减少参与布局的节点数。
+5. **时序控制**：视觉更新放进 `requestAnimationFrame`，让浏览器在同一帧内合并处理。
+
 
 **评分维度**：
 - 概念区分清楚（50%）。
@@ -3736,9 +4384,11 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为"重绘必定触发重排"——因果关系反了：重排必带重绘，重绘不一定重排。
+- 不知道**读取** `offsetTop/offsetWidth` 也会触发强制同步布局，循环里"读一次改一次"直接造成布局抖动。
+- 把所有优化都归为"少操作 DOM"，答不出 transform/opacity 走合成阶段这一现代浏览器的关键路径。
+
 
 **口头回答版**：
 > - 重排：元素几何属性变化，浏览器重新计算布局。 - 重绘：元素外观变化但不影响几何位置，浏览器重新绘制。 - 减少方法：   - 用 transform/opacity 做动画。 - 批量修改样式，避免读写交替。
@@ -3761,15 +4411,31 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 
 **参考答案**：
 
-- 捕获阶段：事件从 window 向下传播到目标元素。
-- 目标阶段：事件到达目标元素。
-- 冒泡阶段：事件从目标元素向上传播到 window。
-- 事件委托：利用冒泡，把事件监听绑定到父元素，通过判断 e.target 处理子元素事件。
+**事件传播三阶段**：
+
+1. **捕获阶段**：事件从 `window` 沿 DOM 树向下传播到目标元素的父级。
+2. **目标阶段**：事件到达目标元素本身，其上捕获与冒泡监听器按注册顺序触发。
+3. **冒泡阶段**：事件从目标元素逐级向上回到 `window`。
+
+`addEventListener(fn, options)` 第三个参数传 `true`（或 `{ capture: true }`）在捕获阶段监听，默认 `false` 在冒泡阶段监听。
+
+**事件委托**：利用冒泡，把子元素的监听统一挂到共同祖先上，用 `event.target`（配合 `closest()`）识别实际触发者：
+
+```js
+ul.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li && ul.contains(li)) console.log(li.dataset.id);
+});
+```
+
+优点：监听器从 N 个降为 1 个，省内存；动态增删的子元素无需重新绑定。
+
+局限：`focus`/`blur`、`mouseenter`/`mouseleave` 等不冒泡的事件不能直接委托（可改用 `focusin`/`focusout` 或捕获阶段）；委托回调里要过滤目标，且深层嵌套时 `target` 未必是期望元素，需 `closest()` 向上找。
+
+相关辨析：`e.target` 是真实触发元素，`e.currentTarget` 是绑定监听器的元素；`stopPropagation()` 可中断后续传播。
 
 
-**补充说明**：
 
-在实际落地 解释事件捕获、冒泡和事件委托。 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 三阶段说明（37%）。
 - addEventListener 第三个参数作用（25%）。
@@ -3778,9 +4444,11 @@ document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img))
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为捕获与冒泡"互斥只能选一种"——同一事件两者都会完整走完，只是监听器注册在哪个阶段的问题。
+- 委托回调里直接拿 `e.target` 当列表项，子元素内部有嵌套标签时识别错误，不会用 `closest()` 向上定位。
+- 对 `focus` 事件做冒泡委托发现不触发，不知道它不冒泡，也不知道改用捕获或 `focusin`。
+
 
 **口头回答版**：
 > - 捕获阶段：事件从 window 向下传播到目标元素。 - 目标阶段：事件到达目标元素。 - 冒泡阶段：事件从目标元素向上传播到 window。 - 事件委托：利用冒泡，把事件监听绑定到父元素，通过判断 e.target 处理子元素事件。
@@ -3803,17 +4471,26 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 **参考答案**：
 
-| 特性 | cookie | localStorage | sessionStorage | IndexedDB |
+| 特性 | Cookie | localStorage | sessionStorage | IndexedDB |
 |------|--------|--------------|----------------|-----------|
-| 容量 | ~4KB | ~5-10MB | ~5-10MB | 较大 |
-| 生命周期 | 可设置 | 永久 | 会话级 | 永久 |
-| 请求携带 | 是 | 否 | 否 | 否 |
-| 数据类型 | 字符串 | 字符串 | 字符串 | 结构化 |
+| 容量 | ~4KB | 5-10MB | 5-10MB | 数百 MB，受配额管理 |
+| 生命周期 | 可设过期时间，默认会话级 | 持久，手动清除 | 标签页关闭即清除 | 持久 |
+| 作用域 | 按 domain+path，可共享子域 | 同源共享 | 同源且仅当前标签页 | 同源共享 |
+| 随请求携带 | 每次同源请求自动带（受 SameSite 约束） | 否 | 否 | 否 |
+| 数据类型 | 字符串 | 字符串 | 字符串 | 结构化对象/Blob，支持索引与事务 |
+| API | 同步 | 同步（阻塞主线程） | 同步 | 异步 |
+
+选型建议：
+
+- **身份凭证**：HttpOnly + Secure + SameSite 的 Cookie，让 XSS 读不到；不要把 Token 放 localStorage。
+- **小量持久偏好**（主题、语言）：localStorage。
+- **单标签页临时状态**（多步表单、防重复提交标记）：sessionStorage。
+- **离线数据、大体积结构化缓存、需要按字段查询**：IndexedDB（可配 Dexie 简化 API）。
+
+注意：三者在隐私模式下容量/可用性差异大，写入要 try/catch；localStorage 同步读写大对象会阻塞主线程。
 
 
-**补充说明**：
 
-在实际落地 cookie、localStorage、sessionStorage、IndexedDB 的区别 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 容量对比（25%）。
 - 生命周期对比（25%）。
@@ -3823,9 +4500,11 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 sessionStorage "刷新就清空"或"同源标签页共享"——实际是刷新保留、关标签页才清、标签页之间互不可见。
+- 把 JWT 存 localStorage 还认为比 Cookie 安全：localStorage 可被任意同源 JS（含 XSS 注入）读取，HttpOnly Cookie 反而免疫。
+- 用 Cookie 存几 KB 的业务数据，每次请求都白白携带上行，还挤占请求头体积。
+
 
 **口头回答版**：
 > | 特性 | cookie | localStorage | sessionStorage | IndexedDB | |------|--------|--------------|----------------|-----------| | 容量 | ~4KB | ~5-10MB | ~5-10MB | 较大 | | 生命周期 | 可设置 | 永久 | 会话级 | 永久 | | 请求携带 | 是 | 否 | 否 | 否 | | 数据类型 | 字符串 | 字符串 | 字符串 | 结构化 |
@@ -3848,13 +4527,24 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 **参考答案**：
 
-- 强缓存：浏览器直接使用本地缓存，不发请求。由 `Cache-Control`（max-age）、`Expires` 控制。
-- 协商缓存：缓存过期后向服务器确认是否可用。由 `Last-Modified`/`If-Modified-Since`、`ETag`/`If-None-Match` 控制。
+**强缓存**：资源未过期时浏览器直接使用本地缓存，**不发任何请求**。
+
+- 控制头：`Cache-Control: max-age=秒数`（HTTP/1.1，相对时间）和 `Expires`（HTTP/1.0，绝对时间）；两者并存时 `Cache-Control` 优先。
+- 命中时 DevTools 显示 `200 (from disk cache)` 或 `200 (from memory cache)`。
+
+**协商缓存**：强缓存过期后，浏览器带验证器向服务器确认，资源没变则返回 **304 Not Modified**（只传头不传体），变了返回 200 新资源。
+
+- `ETag` / `If-None-Match`：内容指纹，精确，优先级高。
+- `Last-Modified` / `If-Modified-Since`：秒级时间戳，文件内容没变但 mtime 变了会误判失效。
+
+完整决策链：请求发出前查强缓存 → 命中直接用 → 过期则带 `If-None-Match`/`If-Modified-Since` 发条件请求 → 304 复用缓存 / 200 更新缓存。
+
+易混指令：`no-cache` **不是不缓存**，而是每次都要向服务器验证（跳过强缓存、走协商）；`no-store` 才是完全不缓存。
+
+工程实践：带 hash 指纹的静态资源配 `max-age=31536000, immutable`；HTML 入口配 `no-cache`，保证发版后用户拿到新 HTML 再引新 hash 资源。
 
 
-**补充说明**：
 
-在实际落地 强缓存和协商缓存分别由哪些 HTTP 头控制 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 强缓存概念和头（37%）。
 - 协商缓存概念和头（38%）。
@@ -3863,9 +4553,11 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `no-cache` 是"禁止缓存"，实际它是"每次都协商"；真正禁止缓存的是 `no-store`。
+- 认为协商缓存命中就是"没发请求"——协商缓存依然有一次网络往返，只是响应体为空（304）。
+- 给 HTML 入口也配长 `max-age`，发版后用户仍读旧 HTML 引用已被覆盖的旧资源，造成版本错配白屏。
+
 
 **口头回答版**：
 > - 强缓存：浏览器直接使用本地缓存，不发请求。 由 Cache-Control（max-age）、Expires 控制。 - 协商缓存：缓存过期后向服务器确认是否可用。 由 Last-Modified/If-Modified-Since、ETag/If-None-Match 控制。
@@ -3888,15 +4580,28 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 **参考答案**：
 
-- 默认 script：阻塞 HTML 解析，下载并执行完才继续。
-- async：异步下载，下载完立即执行，不保证执行顺序，可能阻塞解析。
-- defer：异步下载，DOM 解析完成后按脚本出现顺序执行，不阻塞解析。
-- ES Module 默认行为类似 defer，可添加 async 改变。
+三种脚本加载方式的差异：
+
+| 方式 | 下载 | 执行时机 | 执行顺序 | 阻塞解析 |
+|------|------|----------|----------|----------|
+| 默认 `<script>` | 遇到即下载 | 下载完**立即执行** | 文档顺序 | 下载和执行都阻塞 |
+| `async` | 异步并行下载 | 下载完立即执行（可能插在解析中间） | **不保证**，先下载完先执行 | 执行时阻塞 |
+| `defer` | 异步并行下载 | HTML 解析完成后、`DOMContentLoaded` 之前 | **保证**按文档顺序 | 不阻塞 |
+
+补充：
+
+- `type="module"` 的脚本默认就是 defer 行为，也可加 `async` 改为异步执行。
+- `async`/`defer` 对内联脚本无效（只作用于外部脚本）。
+- 动态插入的脚本默认是 async 行为，可设 `script.async = false` 恢复按插入顺序执行。
+
+选型：
+
+- 有依赖关系的脚本（如先 SDK 后业务）→ `defer`。
+- 完全独立的第三方脚本（统计、广告）→ `async`。
+- 现代项目 `type="module"` 天然 defer，是最省心的默认。
 
 
-**补充说明**：
 
-在实际落地 `<script>` 标签的 `defer` 和 `async` 有什么区别 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - async 特点（37%）。
 - defer 特点（38%）。
@@ -3905,9 +4610,11 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 ---
 
 **常见错误**：
-- 只停留在概念层面，缺乏具体场景说明。
-- 忽略边界情况、异常处理或回退方案。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 async 脚本"按书写顺序执行"——实际是下载竞速，先下完先跑，依赖型脚本用 async 会随机报错。
+- 认为 defer 脚本在 DOMContentLoaded 之后执行——实际是之前，DOMContentLoaded 会等所有 defer 脚本跑完。
+- 给内联脚本写 `defer` 指望延迟执行——这两个属性对内联脚本无效，内联脚本永远同步阻塞执行。
+
 
 **口头回答版**：
 > - 默认 script：阻塞 HTML 解析，下载并执行完才继续。 - async：异步下载，下载完立即执行，不保证执行顺序，可能阻塞解析。 - defer：异步下载，DOM 解析完成后按脚本出现顺序执行，不阻塞解析。 - ES Module 默认行为类似 defer，可添加 async 改变。
@@ -3928,14 +4635,33 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 **参考答案**：
 
-错误：window.onerror、unhandledrejection、Error Boundary、SourceMap 还原。性能：Web Vitals、资源加载时间、Long Tasks、RUM 采样。业务：埋点、PV/UV、关键路径漏斗。日志：结构化日志、日志级别、本地缓存与批量上报。
+按"采集 → 传输 → 治理 → 应用"四层设计：
 
-上报策略：sendBeacon、采样、限流、脱敏、离线缓存。
+**1. 采集层**：
+
+- **错误监控**：`window.onerror`（同步错误）、`unhandledrejection`（Promise 异常）、`addEventListener('error', ..., true)`（资源加载失败）、框架层 Error Boundary / `app.config.errorHandler`；SourceMap 上传私有服务还原堆栈，**绝不放公网**。
+- **性能监控**：`PerformanceObserver` 采集 Web Vitals（LCP/INP/CLS）+ 导航/资源计时；RUM 按会话采样（如 10%），关键页面全量。
+- **业务埋点**：PV/UV、点击/曝光事件、关键漏斗（注册→下单→支付）转化；曝光用 IntersectionObserver 而非 scroll。
+- **日志**：分级（debug/info/warn/error）、带 traceId 关联前后端链路。
+
+**2. 传输层**：
+
+- 上报通道用 `navigator.sendBeacon`（页面关闭不丢），不支持时降级 `fetch keepalive` 或同步图片像素。
+- 批量聚合 + 空闲时（rIC）发送；`visibilitychange` 到 hidden 时强制 flush。
+
+**3. 治理层**：
+
+- 采样与限流：性能数据采样、错误去重聚合（同源错误指纹）、单会话上报条数上限。
+- 脱敏合规：URL 参数、表单值、请求体中的手机号/身份证/Token 一律打码，采集清单过隐私评审。
+- 防自伤：监控 SDK 本身异步加载、加 try/catch 熔断，上报失败不阻塞业务。
+
+**4. 应用层**：
+
+- 看板分维度下钻（页面/浏览器/版本/地域）；告警基于 p75/p95 与错误率阈值而非单次值。
+- 版本灰度期间对比新旧版本指标，支撑回滚决策。
 
 
-**补充说明**：
 
-在实际落地 设计浏览器端的前端监控与可观测性体系 时，建议结合 可观测性、监控、性能 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 错误监控（30%）：全局错误与 SourceMap
 - 性能监控（30%）：Web Vitals、RUM
@@ -3943,23 +4669,15 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 - 上报策略（20%）：采样、限流、脱敏
 
 **常见错误**：
-- 所有指标全量上报导致网络拥塞
-- 未做用户隐私和敏感数据脱敏
-- SourceMap 上传到公网导致源码泄露
+
+- SourceMap 文件直接部署在公网 CDN，等于把源码拱手让人；应上传私有符号服务，线上产物不配 `sourceMappingURL`。
+- 全量无采样上报所有性能条目，弱网用户的上报请求反而拖慢页面，服务端成本也失控——要采样 + 批量 + 空闲发送。
+- 用 `window.onerror` 采集后就以为覆盖了所有错误：跨域脚本错误只有 "Script error."（需 `crossorigin` + CORS 头），Promise 异常和资源加载失败它都捕获不到。
+
 
 **口头回答版**：
 > 浏览器端监控体系覆盖错误、性能、业务、日志四方面，通过采样、限流、脱敏和 sendBeacon 保证可靠与合规。
 ---
-
-## 二、进阶题
-
-**常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
-
-**口头回答版**：
-> - 默认 script：阻塞 HTML 解析，下载并执行完才继续。 - async：异步下载，下载完立即执行，不保证执行顺序，可能阻塞解析。 - defer：异步下载，DOM 解析完成后按脚本出现顺序执行，不阻塞解析。 - ES Module 默认行为类似 defer，可添加 async 改变。
 
 ---
 
@@ -3979,19 +4697,24 @@ cookie、localStorage、sessionStorage、IndexedDB 的区别。
 
 **参考答案**：
 
-1. 解析 HTML 生成 DOM。
-2. 解析 CSS 生成 CSSOM。
-3. DOM + CSSOM → 计算样式 → 布局树（Layout Tree）。
-4. 布局树分层 → 生成图层树（Layer Tree）。
-5. 为每个图层生成绘制指令并绘制。
-6. 合成图层，交给 GPU 显示。
+渲染主流程（像素管线）：
 
-DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及其计算样式。
+1. **解析 HTML → DOM**：字节流 → Token → 节点树；同步脚本会阻塞此过程。
+2. **解析 CSS → CSSOM**：外部样式表、`<style>`、内联样式合并成带继承关系的样式树；CSSOM 不完工不能进入下一步（渲染阻塞）。
+3. **DOM + CSSOM → 渲染树（Render Tree）**：只包含**可见**节点——`display:none` 不进入渲染树，`visibility:hidden` 进入（仍占布局空间）；每个节点带上最终计算样式。
+4. **布局（Layout/Reflow）**：自顶向下计算每个节点的几何位置与尺寸。
+5. **分层（Layerize）+ 绘制（Paint）**：按规则拆成合成层，为每层生成绘制指令（display list），再光栅化为位图。
+6. **合成（Composite）**：合成器线程把各图层位图按序合成最终帧，交 GPU 上屏。
+
+三者关系：DOM 是**结构**（文档内容），CSSOM 是**样式规则**（如何呈现），渲染树是两者的**交集产物**（可见内容 + 计算样式），是布局与绘制的直接输入。
+
+性能推论：
+
+- JS 在 CSSOM 之后执行时会等 CSSOM——所以 CSS 既阻塞渲染也间接阻塞 JS。
+- 改几何属性从布局重走（重排），改颜色从绘制重走（重绘），改 `transform`/`opacity` 可直接从合成阶段走——这是动画优化的理论依据。
 
 
-**补充说明**：
 
-在实际落地 浏览器渲染主流程是什么DOM、CSSOM、Render Tree 的关系 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 流程完整（50%）。
 - DOM/CSSOM/Render Tree 关系（37%）。
@@ -4000,9 +4723,11 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把渲染树等同于 DOM 树，不知道 `display:none` 的节点不进入渲染树，也不知道 `visibility:hidden` 的区别。
+- 不知道 CSS 阻塞渲染的原因：渲染树需要 CSSOM，且 CSSOM 之后出现的脚本必须等 CSSOM 构建完才能执行。
+- 流程中漏掉分层与合成阶段，把"绘制"当成终点——现代浏览器绘制产出的是绘制指令，像素上屏靠光栅化 + 合成。
+
 
 **口头回答版**：
 > 1. 解析 HTML 生成 DOM。 2. 解析 CSS 生成 CSSOM。 3. DOM + CSSOM → 计算样式 → 布局树（Layout Tree）。 4. 布局树分层 → 生成图层树（Layer Tree）。
@@ -4034,9 +4759,6 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 - 使用 preload/prefetch 预加载关键资源。
 
 
-**补充说明**：
-
-在实际落地 CRP（Critical Rendering Path）如何优化 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - CRP 概念（37%）。
 - 至少 3 个优化方向（63%）。
@@ -4077,9 +4799,6 @@ DOM 是页面结构，CSSOM 是样式规则，渲染树只包含可见节点及�
 - 使用 FastDOM 等库协调读写。
 
 
-**补充说明**：
-
-在实际落地 布局抖动（Layout Thrashing）如何避免 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 概念解释清楚（37%）。
 - 能写出触发场景示例（25%）。
@@ -4205,9 +4924,6 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 - 不能访问 window、document 等对象。
 
 
-**补充说明**：
-
-在实际落地 Web Worker它的作用和使用限制 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 作用（37%）。
 - 限制（38%）。
@@ -4246,16 +4962,12 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 - requestAnimationFrame 在页面不可见时自动暂停，性能更好。
 
 
-**补充说明**：
-
-在实际落地 解释 requestAnimationFrame 和 setTimeout/setInterval 做动画的区别。 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 与刷新率同步（37%）。
 - 自动节流/暂停（38%）。
 - setTimeout 的精度问题（25%）。
 
 ---
-## 三、高级题
 
 **常见错误**：
 - 回答停留在定义复述，缺少真实项目中的取舍与折中。
@@ -4288,9 +5000,6 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 - 同源策略、CSP、沙箱机制共同保障安全。
 
 
-**补充说明**：
-
-在实际落地 浏览器是如何保证渲染进程安全的什么是站点隔离（Site Isolation） 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 多进程隔离（37%）。
 - 站点隔离概念和目的（38%）。
@@ -4371,9 +5080,6 @@ Web Worker 允许在后台线程运行 JS，不阻塞主线程。
 - 减少主线程长任务，避免阻塞渲染。
 
 
-**补充说明**：
-
-在实际落地 分析并优化首屏加载时间（FCP/LCP） 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - FCP/LCP 概念（20%）。
 - 至少 5 个优化手段（60%）。
@@ -4458,9 +5164,6 @@ Service Worker 是运行在浏览器后台的独立线程脚本，可拦截网�
 - 使用 requestAnimationFrame 优化滚动更新。
 
 
-**补充说明**：
-
-在实际落地 设计一个高性能的虚拟列表（Virtual List） 时，建议结合 性能、主线程、Service Worker 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 核心思路（37%）。
 - 固定/动态高度处理（38%）。
@@ -4657,13 +5360,6 @@ RenderingNG 是 Chromium 的现代化渲染架构升级，包括 Viz 合成服�
 - 能阐述对前端开发的影响（40%）。
 
 ---
-## 面试准备建议
-
-1. 能画出浏览器进程架构图和渲染流程图。
-2. 准备自己项目中的性能优化案例，量化收益（如 LCP 从 3s 降到 1.2s）。
-3. 熟练使用 Chrome DevTools 的 Performance、Memory、Layers、Network 面板。
-4. 理解 Web Vitals 指标和优化策略。
-
 ---
 
 > **领域编号**：F03 浏览器  

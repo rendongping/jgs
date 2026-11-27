@@ -1,11 +1,15 @@
 # 按题型：性能优化题
 
 > **筛选逻辑**：仅收录题型代码为 **PE（性能优化题）** 的题目。
-> 共收录 **237** 道题（基础 13 / 进阶 115 / 深入 86 / 架构 23），按难度分节、节内按面试知识域分组。
+> 共收录 **242** 道题（基础 14 / 进阶 119 / 深入 86 / 架构 23），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（13 道）{#basic}
+## 基础题（14 道）{#basic}
+
+### JavaScript（1 道）
+
+- [FB-01-PE-B-001 为什么"测一次耗时"的结果不靠谱？正确的微基准测量姿势是什么？](../by-domain/01-javascript.md#FB-01-PE-B-001)
 
 ### 浏览器原理（1 道）
 
@@ -56,7 +60,14 @@
 
 - [FB-51-PE-B-006 video 标签的 preload 和 autoplay 属性有什么作用？](../by-domain/51-multimedia.md#FB-51-PE-B-006)
 
-## 进阶题（115 道）{#advanced}
+## 进阶题（119 道）{#advanced}
+
+### JavaScript（4 道）
+
+- [FB-01-PE-A-001 函数记忆化（Memoize）在什么场景能提升性能？什么场景反而更慢？](../by-domain/01-javascript.md#FB-01-PE-A-001)
+- [FB-01-PE-A-002 用 Chrome DevTools 定位内存泄漏的完整操作流程是什么？](../by-domain/01-javascript.md#FB-01-PE-A-002)
+- [FB-01-PE-A-003 `PerformanceObserver` 相比 `performance.getEntries()` 轮询有什么优势？如何用它采集长任务？](../by-domain/01-javascript.md#FB-01-PE-A-003)
+- [FB-01-PE-A-004 把 50 万条数据的排序聚合迁移到 Web Worker，如何评估收益与成本？](../by-domain/01-javascript.md#FB-01-PE-A-004)
 
 ### 浏览器原理（9 道）
 

@@ -992,11 +992,29 @@ const arr = identity([1, 2, 3]); // number[]
 
 **参考答案**：
 
-any 关闭类型检查，可任意赋值和调用。unknown 是更安全的 any，赋值给任何类型前必须先做类型收窄。never 表示不可能存在的值，常用于穷尽检查和函数永远抛错/不返回。
+三者都是特殊类型，但赋值方向与安全性完全不同：
 
-    let a: any = 1; a.foo();
-    let u: unknown = 1; (u as number).toFixed();
-    function fail(): never { throw new Error(); }
+- `any`：关闭类型检查。任何值可赋给 `any`，`any` 可赋给任何类型，可任意调用属性和方法——类型错误全部推迟到运行时。
+- `unknown`：类型安全的顶层类型。任何值可赋给 `unknown`，但 `unknown` 只能赋给 `unknown`/`any`，使用前必须通过 typeof/instanceof/自定义守卫收窄。
+- `never`：底层类型，表示不可能存在的值。可赋给任何类型，但除 `never` 自身外没有任何类型可赋给它。用于：永远抛错或死循环的函数返回类型、可辨识联合的穷尽性检查、条件类型中过滤联合成员。
+
+```ts
+let a: any = 1;
+a.foo(); // 编译期不拦，运行时炸
+
+let u: unknown = 1;
+// u.toFixed(2); // Error: Object is of type 'unknown'
+if (typeof u === 'number') u.toFixed(2); // OK
+
+function fail(msg: string): never {
+  throw new Error(msg);
+}
+
+type NonString<T> = T extends string ? never : T; // never 在联合中被自动丢弃
+```
+
+赋值方向记忆：`never → 所有类型 → unknown`，而 `any` 双向打通、破坏整条类型链。
+
 
 **评分维度**：
 - any（30%）：关闭检查的风险
@@ -1027,9 +1045,28 @@ any 关闭类型检查，可任意赋值和调用。unknown 是更安全的 any�
 
 **参考答案**：
 
-interface 支持声明合并和 implements，适合对象类型定义；type 更通用，可定义联合、交叉、元组、映射等，但不能声明合并。大多数对象类型优先用 interface，复杂类型用 type。
+相同点：都能描述对象结构、支持泛型、可互相扩展（`interface A extends B`、`type C = A & D`），多数场景可互换。
 
-同：都可描述对象结构、支持泛型、可互相扩展（interface extends type / type = interface & ...）。
+差异：
+
+| 维度 | interface | type |
+|------|-----------|------|
+| 声明合并 | 支持，同名自动合并 | 不支持，重复定义报错 |
+| 表达能力 | 对象/类/函数签名 | 任意类型：联合、交叉、元组、映射、条件类型 |
+| 扩展语法 | `extends` | `&` 交叉 |
+| class 实现 | `implements` 直接可用 | 对象形状的 type 也可被 implements，联合类型不行 |
+| 报错显示 | 显示接口名，更清晰 | 复杂交叉会展开成完整结构 |
+
+选择原则：描述对象/类的对外契约优先 `interface`（报错友好、支持声明合并扩展第三方类型）；联合类型、元组、工具类型只能用 `type`。
+
+```ts
+interface User { name: string }
+interface User { age: number } // 合并为 { name: string; age: number }
+
+type Status = 'idle' | 'loading' | 'done'; // interface 做不到
+type Point = [number, number];             // interface 做不到
+```
+
 
 **评分维度**：
 - 声明合并（30%）：interface 可多次声明合并
@@ -1061,12 +1098,25 @@ interface 支持声明合并和 implements，适合对象类型定义；type 更
 
 **参考答案**：
 
-name?: string 表示属性可以不存在，读取时类型为 string | undefined。name: string | undefined 表示属性必须存在，但值可以是 undefined。在 exactOptionalPropertyTypes 开启后，前者不能把 undefined 显式赋值给该属性。
+- `name?: string`：属性**可以不存在**，读取时类型为 `string | undefined`。
+- `name: string | undefined`：属性**必须存在**，值允许为 `undefined`——对象字面量里省略它会报错。
 
-    interface A { name?: string; }
-    interface B { name: string | undefined; }
-    const a: A = {}; // OK
-    const b: B = {}; // Error
+默认配置下二者差异主要体现在"属性缺失检查"；开启 `exactOptionalPropertyTypes`（TS 4.4+）后差异更严格：可选属性只能省略，不能显式赋 `undefined`。
+
+```ts
+interface A { name?: string }
+interface B { name: string | undefined }
+
+const a: A = {};                   // OK
+const b: B = {};                   // Error: 缺少属性 name
+const b2: B = { name: undefined }; // OK
+
+// exactOptionalPropertyTypes 开启后：
+const a2: A = { name: undefined }; // Error
+```
+
+实践建议：表示"字段可能没有"用 `?`；表示"字段一定在、值可能为空"用 `| undefined`。API 契约中字段缺失与字段为空是两种语义，类型定义应区分。
+
 
 **评分维度**：
 - 存在性（50%）：属性是否必须存在
@@ -1097,11 +1147,27 @@ name?: string 表示属性可以不存在，读取时类型为 string | undefine
 
 **参考答案**：
 
-普通 enum 会生成运行时对象和反向映射，占用打包体积。const enum 在编译阶段完全内联，不生成运行时对象，但跨模块编译且 isolatedModules 开启时会报错。
+- 普通 `enum`：编译生成真实的运行时对象，数字枚举还带反向映射（`Direction[0] === 'Up'`），打包产物中有对应代码，可在运行时遍历和反射。
+- `const enum`：编译期完全内联，引用处直接替换为字面量，不生成任何运行时代码，体积更小。
 
-    enum Status { Pending, Done }
-    const enum Role { Admin, User }
-    const r = Role.Admin; // 编译后替换为 0
+```ts
+enum Status { Pending, Done }
+// 编译后生成 var Status; (function (Status) {
+//   Status[Status["Pending"] = 0] = "Pending"; ...
+// })(Status || (Status = {}));
+
+const enum Role { Admin, User }
+const r = Role.Admin; // 编译后：const r = 0; 完全内联
+```
+
+风险与限制：
+
+1. `const enum` 在运行时无法访问枚举对象本身（`Object.keys(Role)` 不存在）。
+2. `isolatedModules` 开启时（esbuild/swc/Babel 单文件转译场景），跨文件使用 `const enum` 会因无法内联而报错——这是现代脚手架普遍建议避免 `const enum` 的原因。
+3. 不要从公共库导出 `const enum`，消费方在 isolatedModules 下会编译失败。
+
+替代方案：`as const` 对象 + 联合类型，兼顾运行时可用与 tree-shaking。
+
 
 **评分维度**：
 - enum 编译产物（40%）：运行时对象与反向映射
@@ -2168,13 +2234,27 @@ const user: ReadonlyUser = {
 
 **参考答案**：
 
-函数重载允许为同一函数提供多个调用签名，编译器根据参数数量和类型选择匹配的签名。实现签名的参数类型和返回类型必须兼容所有重载签名。
+函数重载为同一函数提供多个**调用签名**，编译器按调用处实参类型匹配签名并给出精确返回类型；最后跟一个**实现签名**（对外不可见），它必须兼容所有重载签名。
 
-    function add(a: number, b: number): number;
-    function add(a: string, b: string): string;
-    function add(a: any, b: any): any {
-      return a + b;
-    }
+```ts
+function add(a: number, b: number): number;
+function add(a: string, b: string): string;
+function add(a: number | string, b: number | string): number | string {
+  if (typeof a === 'number' && typeof b === 'number') return a + b;
+  return String(a) + String(b);
+}
+
+const n = add(1, 2);      // number
+const s = add('a', 'b');  // string
+// add(1, 'b');           // Error: 没有匹配的重载
+```
+
+规则与建议：
+
+1. 重载签名从上到下匹配，更具体的签名放前面。
+2. 实现签名不暴露给调用方，调用只能匹配重载签名。
+3. 适用场景是"参数类型决定返回类型"；若返回值与参数无关联，联合类型参数更简单；若返回类型跟随输入泛型，优先用泛型而不是堆叠重载。
+
 
 **评分维度**：
 - 签名设计（40%）：多个调用签名
@@ -2205,11 +2285,23 @@ const user: ReadonlyUser = {
 
 **参考答案**：
 
-索引签名允许对象拥有任意数量的某类型属性。Record&lt;string, T&gt; 是内置映射类型，表示键为 string、值为 T 的对象。Record 更简洁，但键类型可以是联合类型；索引签名只能使用 string、number 或 symbol。
+- 索引签名 `[key: string]: T`：在 interface/类型字面量中声明"任意动态键"，键类型只能是 `string`、`number`、`symbol` 或其子类型（如模板字面量类型）。
+- `Record<K, T>`：内置映射类型，等价于 `{ [P in K]: T }`。`K` 可以是字面量联合，能表达**固定键集合**的对象。
 
-    interface A { [key: string]: number; }
-    type B = Record&lt;string, number&gt;;
-    type C = Record<'a'|'b', number>;
+```ts
+interface Dict { [key: string]: number } // 任意字符串键
+type Dict2 = Record<string, number>;      // 与上面等价
+
+type Roles = Record<'admin' | 'user', number>; // 必须恰好包含 admin 和 user
+const r: Roles = { admin: 1, user: 2 };        // 缺键、错键、多键都报错
+```
+
+选择建议：
+
+- 键集合已知且有限（状态映射、权限表）：用 `Record<字面量联合, T>`，键拼错、漏键都能被检查出来。
+- 键完全动态（字典、缓存表）：用索引签名或 `Record<string, T>`。
+- 注意 `Record<string, T>` 会丢失具体键的信息（`Object.keys` 返回 `string[]`）；需要精确键时用字面量联合。
+
 
 **评分维度**：
 - 定义方式（30%）：接口索引签名 vs Record
@@ -2240,10 +2332,28 @@ const user: ReadonlyUser = {
 
 **参考答案**：
 
-模板字面量类型用反引号语法组合字符串字面量类型，可生成新的字符串联合类型。常用于事件名、CSS 变量名、路由路径等。
+模板字面量类型用反引号在**类型层面**拼接字符串字面量；占位符是联合类型时生成笛卡尔积。
 
-    type EventName&lt;T extends string&gt; = `on${Capitalize<T>}`;
-    type ClickEvent = EventName<'click'>; // "onClick"
+```ts
+type EventName<T extends string> = `on${Capitalize<T>}`;
+type ClickEvent = EventName<'click'>; // 'onClick'
+
+type Size = 'sm' | 'md';
+type Color = 'red' | 'blue';
+type Token = `${Size}-${Color}`; // 'sm-red' | 'sm-blue' | 'md-red' | 'md-blue'
+```
+
+配套内置字符串工具类型：`Capitalize`、`Uncapitalize`、`Uppercase`、`Lowercase`。
+
+典型场景：
+
+1. 事件名/回调名约束：`on${Capitalize<Event>}`。
+2. CSS 变量与设计 token：`--color-${ThemeKey}`。
+3. 映射类型键重映射自动生成 getter：`[K in keyof T as \`get${Capitalize<string & K>}\`]`。
+4. 配合 `infer` 反向解析字符串：`T extends \`on${infer E}\` ? E : never`。
+
+注意：联合成员过多时笛卡尔积会爆炸式增长（如 100×100 生成一万个成员），显著拖慢编译并可能触发类型实例化深度限制。
+
 
 **评分维度**：
 - 语法（40%）：反引号组合类型
@@ -2274,13 +2384,30 @@ const user: ReadonlyUser = {
 
 **参考答案**：
 
-声明合并指同名的 interface、namespace、enum 等会被合并为一个定义，常用于扩展全局类型。模块增强用于为第三方模块补充类型声明，如给 Vue 的 ComponentCustomProperties 增加属性。
+声明合并（Declaration Merging）：同名的 `interface`、`namespace`、`enum`（及其与函数/类的组合）会被编译器合并为一个定义；`type` 不支持。最常见的是同名 interface 的属性合并，同名属性类型冲突会报错。
 
-    declare module 'vue' {
-      interface ComponentCustomProperties {
-        $api: ApiClient;
-      }
-    }
+模块增强（Module Augmentation）：利用 interface 合并机制，通过 `declare module '包名'` 在不修改第三方库源码的情况下扩展其类型。
+
+```ts
+// types/vue.d.ts —— 给 Vue 组件实例挂载全局属性的类型
+import type { ApiClient } from './api';
+
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    $api: ApiClient;
+  }
+}
+
+export {}; // 关键：让文件成为模块，declare module 才是增强而非覆盖
+```
+
+要点与坑：
+
+1. 增强文件必须在 tsconfig 的 `include` 范围内，否则不生效。
+2. 文件本身是模块（有顶层 import/export）时，`declare module` 才是"增强"；否则会被当成整个模块的完整声明，覆盖原类型。
+3. 只能合并扩展（加属性），不能修改或删除已有声明。
+4. 全局类型扩展用 `declare global`，与模块增强是两个机制。
+
 
 **评分维度**：
 - 声明合并（40%）：同名 interface/namespace 合并
@@ -2311,13 +2438,29 @@ const user: ReadonlyUser = {
 
 **参考答案**：
 
-enum 会生成运行时对象和反向映射，增加打包体积；常量枚举 const enum 有内联限制和编译兼容性风险。替代方案：使用联合类型或 as const 对象，配合 satisfies 获得更好的类型推断和 tree-shaking。
+enum 的缺陷：
 
-    const Status = {
-      Pending: 'pending',
-      Done: 'done',
-    } as const;
-    type Status = typeof Status[keyof typeof Status];
+1. 编译产物臃肿：普通 enum 生成运行时对象，数字枚举还带反向映射，且无法 tree-shake。
+2. `const enum` 的兼容风险：编译期内联导致跨包消费方在 `isolatedModules`（esbuild/swc/Babel 单文件转译）下报错；内联值与源码解耦，枚举值变更后消费方必须重新编译。
+3. 类型行为不一致：数字枚举可与任意 `number` 互相赋值（类型不安全）；字符串枚举又要求显式成员，行为与联合类型不一致，容易混淆。
+4. 运行时对象与类型是两套概念，心智负担大。
+
+替代方案——`as const` 对象 + 联合类型：
+
+```ts
+const Status = {
+  Pending: 'pending',
+  Done: 'done',
+} as const;
+
+type Status = (typeof Status)[keyof typeof Status]; // 'pending' | 'done'
+
+function handle(s: Status) { /* switch 可穷尽检查 */ }
+handle(Status.Pending); // 运行时对象可用，类型是纯字面量联合
+```
+
+好处：运行时值可用、可 tree-shake、类型即字面量联合（与 switch 收窄、`satisfies` 配合更好）、无 isolatedModules 风险。不需要"名称即值"语义时可直接写字面量联合 `type Status = 'pending' | 'done'`。
+
 
 **评分维度**：
 - 编译产物（30%）：运行时对象和反向映射
@@ -2349,12 +2492,33 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 
 **参考答案**：
 
-字面量类型表示具体的字符串、数字或布尔值；联合类型将多个字面量组合。配合 switch 或 if 可实现穷尽检查，避免拼写错误。
+字面量类型把"具体的值"当作类型（`'idle'`、`200`、`true`）；联合类型把多个成员组合成"其中之一"。两者结合即字面量联合，是 TS 中替代 enum 的主流方式。
 
-    type Status = 'idle' | 'loading' | 'success' | 'error';
-    function handle(s: Status) {
-      switch (s) { case 'idle': ... }
-    }
+```ts
+type Status = 'idle' | 'loading' | 'success' | 'error';
+
+function handle(s: Status) {
+  switch (s) {
+    case 'idle': return '就绪';
+    case 'loading': return '加载中';
+    case 'success': return '成功';
+    case 'error': return '失败';
+    default:
+      const _exhaustive: never = s; // 穷尽检查：漏分支时这里报错
+      return _exhaustive;
+  }
+}
+```
+
+优势：
+
+1. 编译期防拼写错误：`'lodding'` 直接报错，IDE 自动补全列出全部成员。
+2. 控制流收窄：`if (s === 'loading')` 或 switch 中类型精确到单个字面量。
+3. 穷尽性检查：配合 `never` 兜底，新增成员时所有未处理的 switch 都会编译报错。
+4. 可扩展为可辨识联合（discriminated union），给每个状态携带不同的数据字段。
+
+注意：成员过多（几十上百）时类型提示与编译性能都会变差，此时应按域拆分联合或改用映射类型。
+
 
 **评分维度**：
 - 字面量类型（30%）：具体值作为类型
@@ -2385,11 +2549,34 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 
 **参考答案**：
 
-内置：typeof 收窄基本类型，instanceof 收窄类实例，in 检查属性，Array.isArray。自定义：函数返回 value is Type 谓词，配合控制流分析收窄。
+内置保护：
 
-    function isString(value: unknown): value is string {
-      return typeof value === 'string';
-    }
+- `typeof`：收窄基本类型（string/number/boolean/symbol/undefined/function/bigint）。注意 `typeof null === 'object'` 的历史陷阱。
+- `instanceof`：按原型链收窄类实例；对 interface 无效（接口编译后不存在）。
+- `in`：按属性存在性区分联合成员（`'bark' in animal`）。
+- `Array.isArray`：区分数组与普通对象（`typeof []` 也是 `'object'`）。
+- 字面量判等 + switch：可辨识联合的 tag 收窄。
+
+自定义保护：返回**类型谓词** `value is Type` 的函数，配合控制流分析收窄。
+
+```ts
+interface User { id: number; name: string }
+
+function isUser(v: unknown): v is User {
+  return (
+    typeof v === 'object' && v !== null &&
+    typeof (v as User).id === 'number' &&
+    typeof (v as User).name === 'string'
+  );
+}
+
+function greet(input: unknown) {
+  if (isUser(input)) console.log(input.name); // 收窄为 User
+}
+```
+
+注意：类型谓词是"开发者对编译器的承诺"，函数体检查逻辑必须与声明的类型一致，否则会把错误数据窄化进来。复杂场景建议用 Zod 等 schema 库，类型从 schema 推导，避免手写偏差。
+
 
 **评分维度**：
 - 内置保护（50%）：typeof/instanceof/in/Array.isArray
@@ -2420,10 +2607,26 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 
 **参考答案**：
 
-泛型默认值在调用方未传入类型时使用预设类型。与条件类型结合可创建根据输入类型推断输出类型的工具。
+泛型默认值 `T = X` 在调用方不提供类型参数时回退到预设类型；与条件类型结合可做出"输入决定输出、缺省有兜底"的工具类型。
 
-    type MaybeArray&lt;T = any&gt; = T extends any[] ? T : T[];
-    type A = MaybeArray&lt;string&gt;; // string[]
+```ts
+// 输入已是数组则原样返回，否则包装成数组
+type MaybeArray<T = unknown> = T extends any[] ? T : T[];
+
+type A = MaybeArray<string>;   // string[]
+type B = MaybeArray<number[]>; // number[]
+type C = MaybeArray;           // unknown[]（先用默认值 unknown 再推导）
+
+// 函数场景
+function wrap<T = string>(value?: T): T extends any[] ? T : T[] {
+  return (Array.isArray(value) ? value : [value]) as any;
+}
+```
+
+推导顺序：先看调用处是否显式提供或可由实参推断出 `T`；都不行才用默认值；然后条件类型按 `T extends ...` 求值。注意分配性：裸 `T` 传入联合类型时条件类型会逐成员分配。
+
+常见误区：默认值（`T = X`）与约束（`T extends X`）是两回事——约束限制"能传什么"，默认值决定"不传时是什么"，二者可同时存在：`T extends object = {}`。
+
 
 **评分维度**：
 - 默认值（40%）：未传类型时的回退
@@ -2454,10 +2657,20 @@ enum 会生成运行时对象和反向映射，增加打包体积；常量枚举
 
 **参考答案**：
 
-as 语法：value as Type。尖括号语法：&lt;Type&gt;value。两者功能相同，但在 TSX/JSX 中尖括号会与 JSX 标签冲突，因此必须使用 as。
+两种语法语义完全相同，都是编译期断言，不影响运行时值：
 
-    const len = (someValue as string).length;
-    const len2 = (&lt;string&gt;someValue).length; // 非 JSX 可用
+```ts
+const len1 = (someValue as string).length;
+const len2 = (<string>someValue).length; // 仅 .ts 文件可用
+```
+
+差异与建议：
+
+1. TSX/JSX 冲突：`.tsx` 文件中 `<string>value` 会被解析成 JSX 标签，语法层面直接冲突，因此 TSX 里只能用 `as`。
+2. 一致性：团队规范通常统一用 `as`，避免同一项目两种风格并存；`as` 的语序（值在前、类型在后）也更接近普通表达式，可读性更好。
+3. 二者都不做运行时转换：`as string` 不会让数字变成字符串。跨不兼容类型断言（如 `number as string`）会被编译器拦截，需要 `as unknown as string` 双重断言——这本身就是危险信号。
+4. 优先使用类型守卫、`satisfies` 等更安全的方式，断言应是最后手段并配注释说明依据。
+
 
 **评分维度**：
 - 语法差异（40%）：as vs 尖括号
@@ -3333,10 +3546,33 @@ declare const PI: number;
 
 **参考答案**：
 
-TypeScript 主要基于结构类型：只要结构兼容即可赋值，不要求显式继承或实现。这与 Java/C# 的名义类型不同。若需要名义类型效果，可用 Branded Type 或私有字段。
+TypeScript 采用结构类型（structural typing）：兼容性由"形状"决定，不看声明名。结构满足即可赋值，属性超集兼容子集。
 
-    type UserId = string & { __brand: 'UserId' };
-    type OrderId = string & { __brand: 'OrderId' };
+```ts
+interface Point2D { x: number; y: number }
+const p2d: Point2D = { x: 1, y: 2, z: 3 }; // OK：结构满足 Point2D
+```
+
+这与 Java/C# 的名义类型（必须显式声明继承/实现）不同，更贴合 JS 的鸭子类型传统，便于 mock、接口替换和渐进式采用。
+
+例外——带名义特征的场景：
+
+1. class 含 `private`/`protected` 成员时，只有两个类同源（继承同一声明）才兼容。
+2. enum 成员之间不按纯结构兼容。
+
+需要名义效果时用 Branded Type 或私有字段：
+
+```ts
+type UserId = string & { readonly __brand: 'UserId' };
+type OrderId = string & { readonly __brand: 'OrderId' };
+
+declare function queryUser(id: UserId): void;
+const orderId = 'o1' as OrderId;
+// queryUser(orderId); // Error：brand 不同，虽同为 string 也不兼容
+```
+
+注意 brand 只存在于编译期，序列化后消失，跨边界（JSON、postMessage）需要重新校验并打标。
+
 
 **评分维度**：
 - 结构类型（40%）：按结构而非名称兼容
@@ -3367,11 +3603,35 @@ TypeScript 主要基于结构类型：只要结构兼容即可赋值，不要求
 
 **参考答案**：
 
-Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、AST 遍历能力。可用于构建自定义 lint、自动生成 API 文档、类型检查 CI、代码迁移工具等。
+Compiler API（`typescript` 包导出）把编译器内部能力暴露给程序使用：
 
-    import ts from 'typescript';
-    const program = ts.createProgram(['src/index.ts'], {});
-    const checker = program.getTypeChecker();
+- `ts.createSourceFile`：把源码解析为 AST（只做语法解析，不带类型信息）。
+- `ts.createProgram` + `program.getTypeChecker()`：完整编译程序与类型检查器，可查询任意节点的类型、符号、诊断信息。
+- `ts.transform` / Transformer：遍历并改写 AST 后输出新代码，是自定义编译插件的核心。
+- Language Service API：驱动补全、跳转、重构等 IDE 能力，tsserver 插件即基于此。
+
+```ts
+import ts from 'typescript';
+
+const program = ts.createProgram(['src/index.ts'], { strict: true });
+const checker = program.getTypeChecker();
+
+for (const file of program.getSourceFiles()) {
+  if (file.isDeclarationFile) continue;
+  ts.forEachChild(file, function visit(node) {
+    if (ts.isFunctionDeclaration(node) && node.name) {
+      const type = checker.getTypeAtLocation(node.name);
+      console.log(node.name.text, checker.typeToString(type));
+    }
+    ts.forEachChild(node, visit);
+  });
+}
+```
+
+典型应用：自定义 lint 规则（typescript-eslint 即基于此）、API 文档/类型自动生成、codemod 批量迁移、编译期代码生成（路由表、i18n key 类型）、类型覆盖率统计。
+
+注意：Compiler API 无稳定 semver 承诺，AST 节点结构随 TS 版本变动，升级需回归测试；性能敏感场景要复用 `Program` 实例做增量编译。
+
 
 **评分维度**：
 - 能力（40%）：AST、类型检查、代码生成
@@ -3402,9 +3662,30 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 **参考答案**：
 
-递归类型指类型定义中引用自身，常用于树、JSON、链表等结构。TypeScript 支持接口自引用和条件类型递归，但过深递归会触发 TS2589 类型实例化过深。
+递归类型在定义中引用自身，表达自相似结构（树、JSON、链表）：
 
-    type JSONValue = string | number | boolean | null | JSONValue[] | { [key: string]: JSONValue };
+```ts
+type JSONValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JSONValue[]
+  | { [key: string]: JSONValue };
+
+interface TreeNode<T> {
+  value: T;
+  children: TreeNode<T>[];
+}
+```
+
+注意事项：
+
+1. 必须有终止分支：联合中的基本类型（string/number 等）就是递归出口；纯自引用（`type T = T[]` 这种没有出口的写法）会被编译器拒绝。
+2. 深度限制：递归条件类型嵌套过深会触发 TS2589 "Type instantiation is excessively deep"，尾递归与非尾递归的实例化深度上限不同。
+3. 写法差异：interface 的属性自引用天然支持（惰性求值）；type 别名的递归必须借助对象属性、数组或条件类型"包一层"，直接 `type T = string | T` 不合法。
+4. 性能：深层递归类型显著拖慢类型检查，库作者常用元组计数器递减深度参数，人为限制递归层数（如 `DeepPartial<T, Depth extends number = 5>`）。
+
 
 **评分维度**：
 - 自引用（40%）：类型定义引用自身
@@ -3435,9 +3716,18 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 **参考答案**：
 
-步骤：1) 搭建 TS 编译配置和类型声明；2) 允许 JS/TS 混编，逐步迁移核心模块；3) 优先迁移公共库和接口层；4) 开启 strict 选项逐项修复；5) 建立类型检查 CI 门禁。
+迁移步骤：
 
-风险控制：使用 allowJs、noImplicitAny 关闭初期，使用 @ts-check 和 JSDoc 过渡，避免一次性全量重写。
+1. 基础设施：安装 TypeScript 与 `@types/*`，配置 tsconfig，接入构建链路（Vite/webpack 已内置 TS 转译）；CI 加 `tsc --noEmit` 门禁（初期可 warn-only）。
+2. 混编过渡：`allowJs: true`、`checkJs: false` 起步，JS/TS 共存；存量 JS 文件可用 JSDoc + `// @ts-check` 逐步获得类型检查。
+3. 迁移顺序：先纯工具函数与公共库（无 UI 依赖、收益最大），再数据层/API 层（类型契约价值最高），最后业务组件。按目录推进，避免随机散点。
+4. 严格度爬坡：初期 `strict: false`，逐模块迁移时同步开启 `noImplicitAny` → `strictNullChecks` → 全量 `strict`；每开一项集中修一批同类错误，效率最高。
+5. 工具辅助：ts-migrate 批量生成初始类型并打 `@ts-expect-error` 标记；第三方无类型库手写 `.d.ts` 或 `declare module` 占位。
+
+风险控制：禁止一次性全量重写（业务停滞、回归风险高）；新增代码强制 TS 且禁止无注释 `any`；统计 `any` 与 `@ts-ignore` 数量作为迁移质量指标，要求持续下降。
+
+团队：编写团队 TS 风格指南（interface vs type、命名约定、strict 项取舍），做内训 + 评审配对，避免迁移期类型质量两极分化。
+
 
 **评分维度**：
 - 渐进策略（40%）：混编、按优先级迁移
@@ -3468,9 +3758,17 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 **参考答案**：
 
-平衡策略：1) 核心库和公共 API 强制严格类型；2) 边界场景使用 unknown 而非 any；3) 允许临时 any 但需标注 TODO 和渐进修复；4) 使用类型推导减少冗余注解；5) 建立类型覆盖率指标，但不要追求 100% 而牺牲进度。
+平衡策略：
 
-工具：zod 做运行时校验，ts-reset 改善内置类型。
+1. 分层严格度：核心领域模型、公共库、跨团队 API 契约强制严格类型；脚本、原型、一次性迁移代码可放宽。
+2. any 治理：外部边界优先 `unknown` + 类型守卫；遗留代码允许临时 `any` 但打 `// TODO(type):` 标记并纳入治理指标；ESLint 开启 `no-explicit-any`（warn 起步）。
+3. 让推断替你干活：局部变量、回调参数靠推断，只为公共 API、导出函数返回值、复杂对象显式注解——减少注解噪音。
+4. 度量而非教条：跟踪类型覆盖率（type-coverage）趋势与关键路径质量，不追求 100%；重点关注"新增代码覆盖率"而非历史存量。
+5. 运行时兜底：TS 管不了网络数据，关键边界用 Zod 校验并从 schema 推导类型（`z.infer`），一处定义两端生效，比手写双重定义成本低。
+6. 工具链提效：`skipLibCheck`、增量编译、项目引用，把类型检查成本降下来，团队才不会把 strict 当敌人。
+
+反面信号：类型体操泛滥导致报错信息成天书、为通过检查大面积 `as any` / `@ts-ignore`、类型评审占用 Code Review 一半时间——出现这些说明天平已经歪了。
+
 
 **评分维度**：
 - 核心严格（30%）：公共 API 和库
@@ -3502,14 +3800,31 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 **参考答案**：
 
-装饰器是特殊的函数，可在类、方法、访问器、属性、参数声明前使用。旧版实验性装饰器通过修改原型或属性描述符实现；TC39 新装饰器采用函数包装方式，不依赖 metadata。
+装饰器类型（按作用位置）：类装饰器、方法装饰器、访问器装饰器、属性装饰器、参数装饰器。
 
-执行顺序：参数 > 方法 > 访问器 > 属性 > 类，由近及远。
+原理（两套 API 并存）：
+
+1. 实验性装饰器（`experimentalDecorators`，TS 5.0 之前的形态）：装饰器在类定义时执行，接收 `target`（原型或构造函数）、`propertyKey`、`descriptor`，通过修改属性描述符或原型实现增强；配合 `reflect-metadata` 可读取设计时类型元数据（`design:type` 等），是 NestJS/TypeORM 依赖注入的基础。
+2. TC39 标准装饰器（TS 5.0+ 默认）：`(value, context) => newValue` 的纯函数包装模型，`context` 提供 kind/name/access/addInitializer 等能力，不再暴露 descriptor，也不依赖 metadata。
+
+```ts
+// 实验性方法装饰器
+function Log(target: any, key: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function (...args: any[]) {
+    console.log(`call ${key}`, args);
+    return original.apply(this, args);
+  };
+  return descriptor;
+}
+```
+
+执行顺序：同一类中，参数/方法/访问器/属性装饰器按声明顺序对每个成员执行，成员之间自上而下；类装饰器最后执行。多个装饰器叠加在同一成员上时，求值自上而下、调用自下而上（洋葱模型）。
+
+注意：两套 API 不兼容，混用会出现诡异行为；标准装饰器的属性装饰器不能直接改属性值（需配合 `access` 或 initializer），迁移老框架代码时差异最大。
 
 
-**补充说明**：
 
-在实际落地 TypeScript 装饰器有哪些类型其原理是什么 时，建议结合 装饰器、Decorator、元数据 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 装饰器类型（40%）：类/方法/属性/参数装饰器
 - 原理（30%）：描述符包装 vs 函数包装
@@ -3539,14 +3854,24 @@ Compiler API 允许程序访问 TypeScript 编译器的解析、类型检查、A
 
 **参考答案**：
 
-类型体操适合库和框架内部抽象，业务代码应优先简单类型。保持可维护性：1) 命名中间类型；2) 注释复杂推导的意图；3) 单元测试类型；4) 控制递归深度；5) 团队成员能理解是上限。
+定位：类型体操是库/框架内部的抽象成本，业务代码不应承担。判断"度"的经验标准：
 
-过度类型体操会导致编译变慢、错误信息难以阅读和新人上手困难。
+1. 看消费方：类型复杂度若能换来调用方零注解、精确推断（如 tRPC、Zod），值得做；如果只是推导出没人用到的类型，就是过度设计。
+2. 看错误信息：类型报错时调用方能否看懂并自行修复？报错变成几屏嵌套展开，说明复杂度超标。
+3. 看编译性能：深层递归、大联合笛卡尔积会显著拖慢 `tsc` 和 IDE 响应，大项目中要有意识地控制。
+
+可维护性实践：
+
+1. 命名中间类型：把多层嵌套拆成有语义的中间 `type`，错误信息中显示名字而非完整展开体。
+2. 注释意图：复杂推导写明"为什么这么写"，最好附输入/输出的类型示例。
+3. 类型级测试：用 `expectTypeOf`（vitest）或 `tsd` 固化关键工具类型的行为，防止重构破坏。
+4. 限制递归深度：用元组计数器显式截断（如 `DeepPartial<T, Depth extends number = 5>`）。
+5. 团队水位线：以"组内中级工程师能读懂并修改"为上限，超过就降级为简单类型加少量断言。
+
+一句话：类型系统的投入产出比由调用方体验决定，库内部可以深，业务边界必须浅。
 
 
-**补充说明**：
 
-在实际落地 类型体操的度在哪里如何保持可维护性 时，建议结合 类型体操、可维护性、类型系统 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 适用场景（40%）：库框架 vs 业务代码
 - 命名与注释（30%）：中间类型和意图
@@ -4223,6 +4548,7 @@ TypeScript 和 JavaScript 有什么关系？它的核心优势是什么。
 - 混淆 `tsc` 与 Babel 的分工：tsc 同时做类型检查和降级编译，Babel 只做语法转换不做类型检查。
 
 
+
 **口头回答版**：
 > - TypeScript 是 JavaScript 的超集，任何合法的 JS 都是合法的 TS，TS 最终会被编译为 JS。 - 核心优势：   - 静态类型检查，提前发现错误。 - 更好的 IDE 支持（智能提示、跳转、重构）。 - 增强代码可维护性，特别适合大型项目。
 
@@ -4259,9 +4585,7 @@ type Admin = User & { role: 'admin' }; // 交叉扩展
 
 
 
-**补充说明**：
 
-在实际落地 `interface` 和 `type` 有什么区别 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 说出声明合并差异（37%）。
 - 说出扩展方式差异（25%）。
@@ -4276,6 +4600,7 @@ type Admin = User & { role: 'admin' }; // 交叉扩展
 - 所有类型一律用 `type`，等到需要 `implements` 或声明合并（如给 Vue 组件扩展自定义属性类型）时发现做不到。
 - 把"interface 编译性能优于 type"当成绝对结论，实际上只有复杂交叉类型的极端场景才有可感知差异。
 - 不知道 interface 与 type 可以互相扩展，误以为二者只能二选一、不能混用。
+
 
 
 **口头回答版**：
@@ -4318,9 +4643,7 @@ function assertNever(x: never): never {
 
 
 
-**补充说明**：
 
-在实际落地 `any`、`unknown`、`never` 的区别 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 三者定义准确（50%）。
 - 能写出 unknown 收窄示例（25%）。
@@ -4334,6 +4657,7 @@ function assertNever(x: never): never {
 - 把 `never` 当 `void` 用，给正常返回的函数标注 `never`，调用处类型推导连锁出错。
 - 不知道 `never` 是所有类型的子类型，在做穷尽性检查时不写 `never` 兜底，新增联合分支后编译器无法提醒遗漏。
 - 误以为 `unknown` 不能接收任何值，实际它是最宽的顶层类型，限制只在"取值使用"一侧。
+
 
 
 **口头回答版**：
@@ -4390,6 +4714,7 @@ const userRes: ApiResponse<{ name: string }> = {
 - 混淆泛型声明位置：接口/类的泛型跟在名字后面（`ApiResponse<T>`），函数的泛型跟在函数名后面，写错位置导致语法报错。
 
 
+
 **口头回答版**：
 > 泛型是在定义函数、接口、类时不预先指定具体类型，而在使用时再指定，从而提高代码复用性。
 
@@ -4434,6 +4759,7 @@ TypeScript 中的类型推断是什么？什么情况下需要显式注解。
 - 对库/公共函数的返回值依赖推断而不显式注解，重构实现后对外类型悄悄变化，下游大面积报错才发现。
 
 
+
 **口头回答版**：
 > - 类型推断是 TypeScript 根据上下文自动推导类型的能力。 - 常见推断场景：变量初始化、函数返回值、数组元素、泛型参数。 - 需要显式注解的场景：   - 函数参数没有足够上下文时。 - 需要更精确类型（如字面量类型）时。
 
@@ -4472,9 +4798,7 @@ const cfg: Config = { host: 'localhost' };
 
 
 
-**补充说明**：
 
-在实际落地 `readonly` 和 `const` 有什么区别 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 作用对象不同（25%）。
 - 约束层面不同（25%）。
@@ -4489,6 +4813,7 @@ const cfg: Config = { host: 'localhost' };
 - 认为 `readonly` 在运行时也提供保护，发现编译产物里毫无痕迹时误以为是配置问题。
 - 把 `readonly` 当成深只读，修改嵌套对象属性被放行时误判为 TypeScript 的 bug。
 - 试图用 `readonly` 修饰局部变量（语法不支持），变量不可重新赋值应该用 `const`。
+
 
 
 **口头回答版**：
@@ -4512,26 +4837,41 @@ const cfg: Config = { host: 'localhost' };
 
 **参考答案**：
 
-- 可选属性用 `?` 标记：`age?: number` 表示属性可以不存在，类型为 `number | undefined`（开启 strictNullChecks）。
-- `age: undefined` 表示属性必须存在，但值为 undefined。
-- 可选属性可以用 `?` 访问，TypeScript 会做 undefined 检查。
+- `age?: number`：属性**可以不存在**，读取时类型为 `number | undefined`（开启 strictNullChecks）。
+- `age: number | undefined`：属性**必须存在**，只是值允许为 `undefined`——对象字面量里省略它会报错。
+- 开启 `exactOptionalPropertyTypes`（TS 4.4+）后差异更严格：可选属性只能省略，不能显式赋 `undefined`。
+- 访问可选属性通常配合可选链 `obj?.prop` 或默认值，TypeScript 会强制做 undefined 检查。
+
+```ts
+interface A { name?: string }
+interface B { name: string | undefined }
+
+const a: A = {};                   // OK
+const b: B = {};                   // Error: 缺少属性 name
+const b2: B = { name: undefined }; // OK
+
+// exactOptionalPropertyTypes 开启后：
+const a2: A = { name: undefined }; // Error: 可选属性不能显式赋 undefined
+```
+
+实践建议：表示"字段可能没有"用 `?`；表示"字段一定在、值可能为空"用 `| undefined`。API 响应中"字段缺失"与"字段为空"是两种语义，定义类型时应区分。
 
 
-**补充说明**：
 
-在实际落地 实现可选属性`` 和 `undefined` 有什么区别 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - 区分可选和显式 undefined（50%）。
 - 说明 strictNullChecks 影响（25%）。
 - 举例说明（25%）。
 
 ---
-## 二、进阶题
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `name?: string` 与 `name: string | undefined` 完全等价，不知道对象字面量省略后者会报错。
+- 解构可选属性不设默认值（`const { name } = a` 之后当 string 直接用），运行时为 undefined 才暴露问题。
+- 开启 `exactOptionalPropertyTypes` 后仍向可选属性显式赋 `undefined`，触发编译错误后不理解原因。
+- 把可选链 `?.` 当成 TypeScript 独有语法，实际它是 JS 运行时语法，TS 只是配套做了类型收窄。
+
 
 **口头回答版**：
 > - 可选属性用 ? 标记：age?: number 表示属性可以不存在，类型为 number | undefined（开启 strictNullChecks）。 - age: undefined 表示属性必须存在，但值为 undefined。 - 可选属性可以用 ? 访问，TypeScript 会做 undefined 检查。
@@ -4585,9 +4925,12 @@ function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 在函数体内访问未约束的属性（如 `arg.length` 但 `T` 没写 `extends { length: number }`），编译报错后用 `as any` 绕过而不是补约束。
+- `keyof` 约束写成 `K extends T` 而非 `K extends keyof T`，导致 key 参数退化为对象类型而非键名联合。
+- 约束写得过于宽泛（如 `T extends object`），函数体里依然访问不了任何属性，约束失去意义。
+- 以为 `T extends HasLength` 会让 `arg` 的类型变成 `HasLength`，实际上 `arg` 仍保持传入的具体类型（如 `string`），约束只限制"能传什么"。
+
 
 **口头回答版**：
 > 泛型约束是对泛型参数的限定，确保泛型满足某些条件。 （代码示例） 也可以用 keyof 约束键名： （代码示例）
@@ -4638,9 +4981,12 @@ type Getters<T> = {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 在值上下文中使用 `keyof`（它只能出现在类型位置），或把 JS 运行时的 `typeof` 运算符与 TS 类型上下文中的 `typeof` 混为一谈。
+- 把映射类型 `[K in keyof T]` 里的 `in` 当成 `for...in` 的运行时遍历，试图在编译产物里找循环代码。
+- 键重映射 `[K in keyof T as \`get${Capitalize<K>}\`]` 漏掉 `string & K` 收窄，键含 symbol/number 时 `Capitalize` 报错。
+- 看到 `as` 只会想到类型断言，不知道映射类型里 `as` 是键重映射语法，二者是不同位置的不同用途。
+
 
 **口头回答版**：
 > - keyof T：获取对象类型 T 的所有键的联合类型。 - typeof x：获取变量 x 的类型。 - in：在映射类型中遍历联合类型的每个成员。 - as：类型断言或映射类型中的键重映射。
@@ -4663,26 +5009,32 @@ type Getters<T> = {
 
 **参考答案**：
 
-映射类型是基于已有类型生成新类型的工具。
+映射类型通过 `[P in keyof T]` 遍历已有类型的键，批量生成新类型，是 TS 内置工具类型的实现基础。
 
 ```ts
 type MyPartial<T> = {
-  [P in keyof T]?: T[P];
+  [P in keyof T]?: T[P]; // 每个属性加可选修饰符
 };
 
 type MyReadonly<T> = {
-  readonly [P in keyof T]: T[P];
+  readonly [P in keyof T]: T[P]; // 每个属性加只读修饰符
 };
 
 type MyPick<T, K extends keyof T> = {
-  [P in K]: T[P];
+  [P in K]: T[P]; // 只遍历挑选出的键集合
 };
+
+// 验证
+interface User { id: number; name: string }
+type A = MyPartial<User>;    // { id?: number; name?: string }
+type B = MyReadonly<User>;   // { readonly id: number; readonly name: string }
+type C = MyPick<User, 'id'>; // { id: number }
 ```
 
+要点：`keyof T` 得到键的联合类型，`T[P]` 是索引访问类型取属性值类型；`MyPick` 的第二个参数必须 `extends keyof T` 约束，否则能"挑出" T 中不存在的键。反向操作（`Required`、`Mutable`）用 `-?` 和 `-readonly` 移除修饰符。
 
-**补充说明**：
 
-在实际落地 映射类型手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
+
 **评分维度**：
 - 解释映射类型（25%）。
 - 三个工具类型手写正确（75%）。
@@ -4690,9 +5042,12 @@ type MyPick<T, K extends keyof T> = {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- `MyPick` 写成 `[P in keyof T]` 遍历全部键，或 `K` 不加 `extends keyof T` 约束，丢失挑选语义。
+- 把索引访问 `T[P]` 写成 `T.P`，类型层面没有点语法，取属性类型必须用方括号。
+- 认为映射类型是运行时遍历对象，试图在编译产物里找到对应的循环代码。
+- 不会用 `-?` / `-readonly` 反向移除修饰符，手写 `Required` / `Mutable` 时卡住。
+
 
 **口头回答版**：
 > 映射类型是基于已有类型生成新类型的工具。 （代码示例）
@@ -4715,20 +5070,21 @@ type MyPick<T, K extends keyof T> = {
 
 **参考答案**：
 
-条件类型形如 `T extends U ? X : Y`，根据类型是否满足条件选择分支。
+条件类型形如 `T extends U ? X : Y`，在**类型层面**做分支：T 可赋值给 U 则结果为 X，否则为 Y。
 
 ```ts
 type IsArray<T> = T extends any[] ? true : false;
+type A = IsArray<number[]>; // true
+type B = IsArray<string>;   // false
 
 type MyExtract<T, U> = T extends U ? T : never;
-// 示例
-type R = MyExtract<"a" | "b" | "c", "a" | "c">; // "a" | "c"
+type R = MyExtract<'a' | 'b' | 'c', 'a' | 'c'>; // 'a' | 'c'
 ```
 
+关键机制是**分配条件类型**（distributive conditional types）：当 `T` 是裸泛型参数且实际传入联合类型时，条件类型会对联合的每个成员分别求值再合并。所以 `MyExtract<'a'|'b'|'c', 'a'|'c'>` 等价于逐成员判断后取联合，`never` 在联合中被自动丢弃，最终得到 `'a' | 'c'`。想关闭分配行为可给两侧加元组：`[T] extends [U] ? X : Y`。
 
-**补充说明**：
 
-在实际落地 解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
+
 **评分维度**：
 - 条件类型语法解释（37%）。
 - 手写 IsArray（25%）。
@@ -4737,9 +5093,12 @@ type R = MyExtract<"a" | "b" | "c", "a" | "c">; // "a" | "c"
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 不知道分配条件类型机制，以为 `MyExtract<'a'|'b', 'a'>` 是把整个联合和 `'a'` 整体比较一次。
+- 结果里出现 `never` 时以为推导出错，不理解 `never` 在联合类型中会被自动消去。
+- `IsArray<T>` 写成 `T extends Array` 漏掉泛型参数，或试图用运行时 `Array.isArray` 的思路理解类型分支。
+- 把条件类型当成运行时 if，试图在值的位置使用 `extends ? :` 语法。
+
 
 **口头回答版**：
 > 条件类型形如 T extends U ? X : Y，根据类型是否满足条件选择分支。
@@ -4780,9 +5139,12 @@ type MyParameters<T extends (...args: any[]) => any> =
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 把 `infer` 用在条件类型的 `extends` 子句之外（如普通类型别名里），直接语法报错。
+- `MyReturnType` 不给 `T` 加 `extends (...args: any[]) => any` 约束，传入非函数类型得到 `never` 却不知原因。
+- 混淆推断位置：返回类型的 `infer R` 在 `=>` 右侧，参数的 `infer P` 在括号里，写反后提取出错误的类型。
+- 不知道 `Parameters<T>` 推断出的是参数**元组**类型，当成单个参数类型使用导致后续索引访问出错。
+
 
 **口头回答版**：
 > infer 用于在条件类型中声明一个待推断的类型变量。 （代码示例）
@@ -4835,9 +5197,12 @@ function area(s: Shape) {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 可辨识字段不用字面量类型（如写成 `kind: string`），switch 时无法收窄到具体分支。
+- 各分支字段全部做成可选（`radius?: number`），访问时靠 `!` 非空断言，放弃编译器保护。
+- `default` 分支不写 `never` 穷尽检查，新增联合成员后遗漏的 case 没有任何报错提示。
+- 在收窄之前访问分支专属字段（如 switch 之前读 `s.radius`），编译报错后用 `as` 强转绕过。
+
 
 **口头回答版**：
 > 可辨识联合是指多个对象类型有一个共同的“可辨识字段”（tag），通过该字段可以缩小类型范围。 （代码示例） 优势： - 类型安全：编译器能自动收窄类型。 - 可维护性：新增类型时，穷尽检查会提醒补全分支。
@@ -4879,12 +5244,14 @@ declare module "my-lib" {
 - 提到 ts-ignore 的临时性和风险（29%）。
 
 ---
-## 三、高级题
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 直接用 `// @ts-ignore` 或写空的 `declare module 'x'`（默认导出 any）后长期不管，类型覆盖率被持续腐蚀。
+- 手写的 `.d.ts` 文件没被 tsconfig 的 `include`/`typeRoots` 覆盖，声明不生效后反复排查业务代码。
+- 在 `.d.ts` 里写函数体、初始值等实现代码，不理解声明文件只描述类型、不产生运行时代码。
+- 在增强文件中重新定义第三方库已有的导出（而非用 interface 合并），导致声明冲突报错。
+
 
 **口头回答版**：
 > 1. 先安装 @types/xxx 声明包。 2. 如果没有，可以手写 .d.ts 声明文件。 3. 使用 declare module 补充类型。 4. 临时用 // @ts-ignore 或 any，但不推荐滥用。
@@ -4907,10 +5274,27 @@ declare module "my-lib" {
 
 **参考答案**：
 
-- 协变（Covariance）：子类型可以赋值给父类型位置。`Cat[]` 是 `Animal[]` 的子类型。
-- 逆变（Contravariance）：父类型可以赋值给子类型位置。函数参数是逆变的：`(animal: Animal) => void` 可以赋值给 `(cat: Cat) => void`。
-- 不变（Invariance）：只能完全相同类型赋值。如泛型参数默认。
-- 双向协变：TypeScript 早期允许函数参数双向协变，`--strictFunctionTypes` 关闭时会出现，可能导致类型不安全。
+型变描述复合类型与子类型关系的传递方向。设 `Cat extends Animal`：
+
+- 协变（Covariance）：方向相同。返回值、数组元素、对象属性是协变的——`Cat[]` 可赋给 `Animal[]`，`() => Cat` 可赋给 `() => Animal`。
+- 逆变（Contravariance）：方向相反。函数参数在 `strictFunctionTypes` 下是逆变的——`(animal: Animal) => void` 可赋给 `(cat: Cat) => void`，反之不行。
+- 不变（Invariance）：只允许完全相同的类型。可读写的数据结构（如能写回的数组）若放开协变会有运行时风险，严格语义下应是不变的。
+- 双变（Bivariance）：协变逆变都允许。`strictFunctionTypes` 关闭时函数参数按双变检查；**方法简写声明**（`foo(x: Cat) {}`）即使严格模式下仍是双变，这是为兼容 DOM 事件等历史设计，代价是类型不安全。
+
+```ts
+interface Animal { name: string }
+interface Cat extends Animal { meow(): void }
+
+let cats: Cat[] = [];
+let animals: Animal[] = cats; // 协变 OK
+
+const handleAnimal = (a: Animal) => console.log(a.name);
+const handleCat: (c: Cat) => void = handleAnimal; // 参数逆变 OK
+// const h: (a: Animal) => void = (c: Cat) => c.meow(); // Error：方向反了
+```
+
+为什么参数必须逆变：调用方只会传 `Animal`，若允许参数收窄为 `Cat`，函数体内调 `meow()` 就会在运行时崩溃。
+
 
 **评分维度**：
 - 四个概念解释清楚（50%）。
@@ -4920,9 +5304,12 @@ declare module "my-lib" {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 记反协变/逆变方向，以为函数参数传"更具体"的类型才安全。
+- 不知道 `strictFunctionTypes` 关闭后参数变双变，迁移老代码时把双变行为当成正常。
+- 以为 `Cat[]` 赋给 `Animal[]` 后往里 push 一个 Dog 会被编译器拦截，实际数组协变本身不安全，TS 出于实用性选择放行。
+- 不知道对象方法简写（`foo(x: Cat)`）在严格模式下仍是双变，与函数类型属性写法（`foo: (x: Cat) => void`）行为不同。
+
 
 **口头回答版**：
 > - 协变（Covariance）：子类型可以赋值给父类型位置。 Cat[] 是 Animal[] 的子类型。 - 逆变（Contravariance）：父类型可以赋值给子类型位置。 函数参数是逆变的：(animal: Animal) => void 可以赋值给 (cat: Cat) => void。
@@ -4945,11 +5332,14 @@ declare module "my-lib" {
 
 **参考答案**：
 
-类型体操指利用 TS 类型系统解决复杂类型推导问题。
+类型体操指利用条件类型、映射类型、`infer`、模板字面量类型等组合，在类型层面做"编程"，解决复杂类型推导问题。
 
 ```ts
+// 元组转联合：索引访问类型 T[number] 取所有成员的联合
 type TupleToUnion<T extends any[]> = T[number];
+type U = TupleToUnion<['a', 'b', 'c']>; // 'a' | 'b' | 'c'
 
+// 深度只读：递归映射，函数类型保持原样
 type DeepReadonly<T> = {
   readonly [P in keyof T]: T[P] extends object
     ? T[P] extends Function
@@ -4957,7 +5347,18 @@ type DeepReadonly<T> = {
       : DeepReadonly<T[P]>
     : T[P];
 };
+
+interface Config {
+  db: { host: string; pool: { size: number } };
+  onError: (e: Error) => void;
+}
+type FrozenConfig = DeepReadonly<Config>;
+declare const frozen: FrozenConfig;
+// frozen.db.pool.size = 10; // Error：只读属性
 ```
+
+注意：类型体操的产出只存在于编译期；递归嵌套过深会触发 TS2589（类型实例化过深）。业务代码应优先简单类型，复杂体操适合库内部，并配套命名中间类型与类型级测试（如 `expectTypeOf`）。
+
 
 **评分维度**：
 - 解释类型体操（20%）。
@@ -4968,9 +5369,12 @@ type DeepReadonly<T> = {
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- `TupleToUnion` 试图用映射类型或 `keyof` 实现，不知道 `T[number]` 直接索引就能得到成员联合。
+- `DeepReadonly` 不处理函数分支，导致方法属性被递归映射成空的对象类型。
+- 数组/元组走进对象分支后，`length`、`push` 等被映射成只读属性集合，类型完全失真。
+- 在业务代码里堆叠多层匿名条件类型，报错信息变成天书后无人能维护。
+
 
 **口头回答版**：
 > 类型体操指利用 TS 类型系统解决复杂类型推导问题。 （代码示例）
@@ -4993,6 +5397,8 @@ type DeepReadonly<T> = {
 
 **参考答案**：
 
+核心结构：统一响应包装 + 泛型保留数据类型 + 集中错误处理 + 运行时校验兜底。
+
 ```ts
 interface ApiResponse<T> {
   code: number;
@@ -5000,26 +5406,32 @@ interface ApiResponse<T> {
   message?: string;
 }
 
-async function request<T>(
-  url: string,
-  options?: RequestInit
-): Promise<T> {
+class ApiError extends Error {
+  constructor(public code: number, message: string) {
+    super(message);
+  }
+}
+
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, options);
-  const json: ApiResponse<T> = await res.json();
-  if (json.code !== 0) throw new Error(json.message);
+  if (!res.ok) throw new ApiError(res.status, res.statusText);
+  const json = (await res.json()) as ApiResponse<T>;
+  if (json.code !== 0) throw new ApiError(json.code, json.message ?? 'Unknown error');
   return json.data;
 }
 
-// 使用
-interface User { id: number; name: string; }
-const user = await request<User>("/api/user/1");
+interface User { id: number; name: string }
+const user = await request<User>('/api/user/1'); // User
 ```
 
 设计要点：
-- 泛型保留返回数据类型。
-- 统一错误处理。
-- 可扩展请求/响应拦截器。
-- 使用 Zod/Yup 做运行时校验，弥补 TS 只在编译期有效的不足。
+
+1. 泛型保留返回类型：`request<User>` 让调用方拿到精确类型而不是 `any`。
+2. 统一响应契约与错误分流：业务错误（`code !== 0`）与网络错误（HTTP 状态码、超时、abort）分别建模，自定义错误类携带 code 便于上层处理。
+3. 拦截器扩展点：请求/响应拦截器中统一注入 token、刷新鉴权、打埋点。
+4. 运行时校验：TS 类型只在编译期有效，后端返回结构失控时编译期类型形同虚设，关键接口用 Zod/io-ts 做 schema 校验，类型从 schema 推导（`z.infer`）保证两端一致。
+5. 契约来源：理想情况下类型由 OpenAPI/tRPC 自动生成，避免手写漂移。
+
 
 **评分维度**：
 - 泛型请求函数设计（30%）。
@@ -5030,9 +5442,12 @@ const user = await request<User>("/api/user/1");
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 返回类型写 `Promise<any>`，或函数内 `return json.data as T` 之后就当类型安全已完成。
+- 只处理 `code !== 0` 的业务错误，漏掉网络层错误（HTTP 4xx/5xx、超时、请求取消）。
+- 完全信任后端响应结构不做运行时校验，后端改字段后前端运行时白屏才发现。
+- 每个调用处手写 try/catch 重复处理错误，没有把错误分流收敛到拦截器/统一入口。
+
 
 **口头回答版**：
 > （代码示例） 设计要点： - 泛型保留返回数据类型。 - 可扩展请求/响应拦截器。 - 使用 Zod/Yup 做运行时校验，弥补 TS 只在编译期有效的不足。
@@ -5055,16 +5470,28 @@ const user = await request<User>("/api/user/1");
 
 **参考答案**：
 
-- `declare`：告诉 TypeScript 某个变量/模块/类型在运行时已存在，不做实现。
-- `namespace`：用于组织代码，内部可包含类型、值、函数等。现代模块化开发中使用减少。
-- `module`：
-  - 在 `.d.ts` 中 `declare module "xxx"` 为无类型库补充类型。
-  - 早期 TS 中 `module` 与 `namespace` 类似，现在推荐使用 ES Module。
+- `declare`：告诉编译器"这个东西在运行时已经存在"，只提供类型、不产生代码。用于 `.d.ts` 中声明全局变量（`declare const gtag: ...`）、声明模块（`declare module 'xxx'`）、声明全局类型。
+- `namespace`：TS 早期的代码组织方式，内部可包含类型、值、函数，编译为 IIFE。现在主要用于：① 声明合并（给函数/类挂载静态属性的类型）；② 组织纯类型空间；③ 兼容老代码。新代码优先用 ES Module。
+- `module`：现代语境下就是 ES Module（`import`/`export`）——文件顶部有 import/export 即成为模块，顶层声明不再污染全局；`declare module 'xxx'` 用于给无类型的 JS 库补类型或做模块增强。
+
+```ts
+// global.d.ts
+declare const __VERSION__: string;
+
+declare module 'legacy-lib' {
+  export function init(options: { debug?: boolean }): void;
+}
+
+// 用命名空间组织纯类型
+namespace API {
+  export type User = { id: number; name: string };
+}
+```
+
+使用建议：业务代码用 ES Module；全局变量用 `declare`（模块内需 `declare global`）；第三方库补类型用 `declare module`；`namespace` 只保留给声明合并和类型分组场景。
 
 
-**补充说明**：
 
-在实际落地 解释 `declare`、`namespace`、`module` 的区别与使用场景。 时，建议结合 类型安全、泛型、类型推断 的真实场景做验证。重点关注可观测性埋点、异常降级路径和性能基线回归；同时通过灰度发布、指标看板和复盘机制持续迭代，确保方案从“能跑”演进为“可维护、可扩展”。
 **评分维度**：
 - declare 作用（25%）。
 - namespace 作用（25%）。
@@ -5074,9 +5501,12 @@ const user = await request<User>("/api/user/1");
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 在带 `import`/`export` 的模块文件里直接写 `declare const`，发现声明不生效——此时需要包在 `declare global` 里。
+- 把 `declare module 'xxx'` 随手写在 `.ts` 实现文件中，被编译器忽略或与真实模块产生歧义。
+- 在 `declare` 声明里写函数体或初始值，不理解 declare 只是类型承诺、不生成代码。
+- 新代码用 `namespace` 组织运行时逻辑，打包后出现多余 IIFE 且无法被 tree-shake。
+
 
 **口头回答版**：
 > - declare：告诉 TypeScript 某个变量/模块/类型在运行时已存在，不做实现。 - namespace：用于组织代码，内部可包含类型、值、函数等。 现代模块化开发中使用减少。 - module：   - 在 .d.ts 中 declare module "xxx" 为无类型库补充类型。
@@ -5100,16 +5530,21 @@ Vue3 和 React 中是如何利用 TypeScript 类型系统的。
 **参考答案**：
 
 Vue3：
-- 使用 `defineProps` 的泛型或运行时声明推导 props 类型。
-- `ref`、`reactive`、`computed` 都有完整泛型支持。
-- 组合式函数通过泛型实现类型安全的复用。
+
+- `defineProps<T>()` / `defineEmits<T>()` 泛型形式直接从类型推导 props/emits；运行时声明方式则用 `PropType` 标注复杂对象类型。
+- `ref<T>`、`reactive<T>`、`computed<T>` 靠泛型保留状态类型；`ref(null)` 类型为 `Ref<null>`，通常需显式 `ref<User | null>(null)`。
+- 组合式函数（composables）靠泛型实现类型安全的逻辑复用，返回值用元组或 `as const` 保持精确类型。
+- 通过模块增强 `ComponentCustomProperties` 为组件实例挂载全局属性的类型（如 `$api`）。
 
 React：
-- 函数组件用 `React.FC` 或直接注解 props 类型。
-- `useState`、`useRef`、`useReducer` 都支持泛型。
-- 事件处理类型：`React.MouseEvent`、`React.ChangeEvent` 等。
 
-共同点：都利用泛型保留状态类型，避免隐式 any。
+- 函数组件直接注解 props 类型（`function Foo(props: Props)`）；`React.FC` 曾隐式包含 `children`，React 18 起已移除。
+- `useState<User | null>(null)`、`useRef<HTMLInputElement>(null)`、`useReducer` 都依赖泛型；`useRef` 的只读 ref 与可变 ref 两个重载是常见考点。
+- 事件处理用精确的事件泛型：`React.MouseEvent<HTMLButtonElement>`、`React.ChangeEvent<HTMLInputElement>`。
+- 泛型组件（如 `Select<T>`）通过泛型函数组件实现，选项值与 onChange 回调共享同一个 `T`。
+
+共同点：都靠泛型把"状态/属性的具体类型"从定义处传递到使用处，避免隐式 any；内部大量使用条件类型与 `infer` 做 props/返回值推导。
+
 
 **评分维度**：
 - Vue3 类型使用（37%）。
@@ -5119,9 +5554,12 @@ React：
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- Vue3 中 `const user = ref(null)` 之后赋值对象报类型错误——没有写 `ref<User | null>(null)` 泛型参数。
+- React 中事件参数直接标 `(e: any)`，不知道用 `React.ChangeEvent<HTMLInputElement>` 这类精确类型。
+- Vue3 用运行时 `props: { ... }` 声明又不写 `PropType`，嵌套对象类型退化为宽泛的 `Object`。
+- 以为 `React.FC` 仍隐式提供 `children`，升级 React 18 类型后报错找不到原因。
+
 
 **口头回答版**：
 > Vue3： - 使用 defineProps 的泛型或运行时声明推导 props 类型。 - ref、reactive、computed 都有完整泛型支持。 - 组合式函数通过泛型实现类型安全的复用。 React： - 函数组件用 React.FC 或直接注解 props 类型。
@@ -5167,9 +5605,12 @@ TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中�
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 只会背"strict 开启一堆检查"，说不出 `strictNullChecks` 与 `noImplicitAny` 各自拦截什么类型的错误。
+- 老项目迁移第一天就打开 `strict: true`，面对上千个报错直接放弃整个迁移计划。
+- 混淆 `strictFunctionTypes`（函数参数逆变检查）与 `strictBindCallApply`（bind/call/apply 类型检查）的作用范围。
+- 以为 `strict` 包含 `noUncheckedIndexedAccess`，实际它是独立选项，需要单独开启才能拦住数组越界访问的 undefined。
+
 
 **口头回答版**：
 > strict: true 开启： - noImplicitAny - strictNullChecks - strictFunctionTypes - strictBindCallApply - strictPropertyInitialization - noImplicitThis - alwaysStrict 取舍建议： - 新项目强烈推荐直接开启 strict: true。 - 老项目迁移可逐步开启，先用 noImplicitAny: false 过渡。 - 不要因噎废食全部关闭，核心项目应保证 strictNullChecks 和 noImplicitAny 开启。
@@ -5223,9 +5664,12 @@ const c3 = { host: "localhost", port: 3000 } satisfies Config;
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 认为 `as Config` 和 `satisfies Config` 安全性相同，不知道 `as` 可以断言结构上根本不兼容的类型而编译器不拦。
+- 用类型注解 `: Config` 之后又抱怨字面量类型被拓宽成 `string`，不知道这正是注解的预期行为（该场景该用 `satisfies`）。
+- 以为 `satisfies` 会改变变量的推断类型，实际它只做结构校验、完整保留原有推断类型。
+- 在需要运行时校验的边界（接口返回、localStorage 读取）用 `satisfies` 兜底，忘记它只是编译期检查。
+
 
 **口头回答版**：
 > | 方式 | 约束结构 | 保留具体推断类型 | 安全性 | |------|---------|-----------------|--------| | 类型注解 :T | ✅ | ❌ 会被放宽到 T | 安全 | | as T | ❌ 可能断言错误类型 | ✅ | 不安全 | | satisfies T | ✅ | ✅ | 安全 | 示例： （代码示例） satisfies 适合需要既约束结构又保留字面量类型的场景，如配置对象、palette、路由表。
@@ -5273,44 +5717,19 @@ queryOrder(uid); // ❌ 编译报错
 ---
 
 **常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
+
+- 以为 `__brand` 属性在运行时真实存在，序列化或遍历对象时试图读取这个字段。
+- 到处用 `'u123' as UserId` 强转而不收敛到工厂/校验函数，brand 的防护形同虚设。
+- 把 brand 设计成复杂嵌套对象（如 `{ __brand: { type: 'UserId', version: 1 } }`），徒增类型复杂度而无实际收益。
+- 以为用了 Branded Type 就不需要运行时校验，外部数据（接口、URL 参数）进来直接 `as UserId`。
+
 
 **口头回答版**：
 > Branded Type 通过交叉类型给原始类型加一个不可见的编译期标签，使其在类型系统中可区分。 （代码示例） 解决的问题： - 防止把语义不同的同类型值混用（如用户 ID 和订单 ID 都是 string）。 - 零运行时开销，因为标签只在类型系统中存在。 适用场景：各种 ID、Email、URL、金额、日期字符串等。
 
 ---
 
-## 面试准备建议
-
-1. 手写工具类型：Partial、Readonly、Pick、Omit、ReturnType、Parameters、Exclude、Extract。
-2. 理解泛型约束、条件类型、infer、映射类型。
-3. 准备项目案例：说明 TS 如何帮助你发现 bug 或安全重构。
-4. 类型体操量力而行，面试中如果问到，先写简单版本，再逐步优化。
-
 ---
 
 > **领域编号**：F02 TypeScript  
 > **最后更新**：2026-06-24
-
-**常见错误**：
-- 回答停留在定义复述，缺少真实项目中的取舍与折中。
-- 只讲正常路径，不提超时、降级、兼容等边界情况。
-- 对关键指标和取舍缺乏量化意识。
-
-**口头回答版**：
-> 配置层面： - 开启 skipLibCheck: true 跳过 .d.ts 类型检查。 - 使用 isolatedModules: true 配合 swc/esbuild 转译。 - 合理设置 include / exclude，避免扫描无关文件。 - 使用 moduleResolution: bundler。
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,18 +1,19 @@
 # 按题型：手写代码题
 
 > **筛选逻辑**：仅收录题型代码为 **CD（手写代码题）** 的题目。
-> 共收录 **174** 道题（基础 32 / 进阶 90 / 深入 49 / 架构 3），按难度分节、节内按面试知识域分组。
+> 共收录 **237** 道题（基础 61 / 进阶 124 / 深入 49 / 架构 3），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（32 道）{#basic}
+## 基础题（61 道）{#basic}
 
-### JavaScript（4 道）
+### JavaScript（5 道）
 
 - [FB-01-CD-B-001 手写一个数组去重函数。](../by-domain/01-javascript.md#FB-01-CD-B-001)
 - [FB-01-CD-B-002 用 ES6+ 实现对象/数组的浅拷贝与合并，并比较 `Object.assign` 与展开运算符的区别。](../by-domain/01-javascript.md#FB-01-CD-B-002)
 - [FB-01-CD-B-003 手写 Array.prototype.flat 的实现](../by-domain/01-javascript.md#FB-01-CD-B-003)
 - [FB-01-CD-B-004 手写 JSON.stringify 的简化版](../by-domain/01-javascript.md#FB-01-CD-B-004)
+- [FB-01-CD-B-005 手写一个 promisify 函数，把回调风格（error-first）的函数转换成返回 Promise 的函数。](../by-domain/01-javascript.md#FB-01-CD-B-005)
 
 ### TypeScript（3 道）
 
@@ -24,7 +25,7 @@
 
 - [FB-06-CD-B-001 如何实现一个三栏布局，中间自适应？](../by-domain/06-html-css.md#FB-06-CD-B-001)
 
-### 数据结构与算法（11 道）
+### 数据结构与算法（39 道）
 
 - [FB-08-CD-B-001 用 JavaScript 实现数组求和、最大值、最小值函数。](../by-domain/08-algorithms.md#FB-08-CD-B-001)
 - [FB-08-CD-B-002 反转一个字符串或数组。](../by-domain/08-algorithms.md#FB-08-CD-B-002)
@@ -37,6 +38,34 @@
 - [FB-08-CD-B-009 手写快速排序并分析复杂度](../by-domain/08-algorithms.md#FB-08-CD-B-009)
 - [FB-08-CD-B-010 手写归并排序](../by-domain/08-algorithms.md#FB-08-CD-B-010)
 - [FB-08-CD-B-011 手写二分查找及其变体](../by-domain/08-algorithms.md#FB-08-CD-B-011)
+- [FB-08-CD-B-012 数组去重有哪些实现方式？](../by-domain/08-algorithms.md#FB-08-CD-B-012)
+- [FB-08-CD-B-013 实现数组扁平化 flatten。](../by-domain/08-algorithms.md#FB-08-CD-B-013)
+- [FB-08-CD-B-014 移动零（将数组中的 0 移到末尾）。](../by-domain/08-algorithms.md#FB-08-CD-B-014)
+- [FB-08-CD-B-015 原地移除数组中的指定元素。](../by-domain/08-algorithms.md#FB-08-CD-B-015)
+- [FB-08-CD-B-016 反转字符串中的单词顺序。](../by-domain/08-algorithms.md#FB-08-CD-B-016)
+- [FB-08-CD-B-017 判断两个字符串是否为字母异位词。](../by-domain/08-algorithms.md#FB-08-CD-B-017)
+- [FB-08-CD-B-018 判断数组中是否存在重复元素。](../by-domain/08-algorithms.md#FB-08-CD-B-018)
+- [FB-08-CD-B-019 找出数组中只出现一次的数字。](../by-domain/08-algorithms.md#FB-08-CD-B-019)
+- [FB-08-CD-B-020 求两个数组的交集。](../by-domain/08-algorithms.md#FB-08-CD-B-020)
+- [FB-08-CD-B-021 字符串中的第一个唯一字符。](../by-domain/08-algorithms.md#FB-08-CD-B-021)
+- [FB-08-CD-B-022 求字符串数组的最长公共前缀。](../by-domain/08-algorithms.md#FB-08-CD-B-022)
+- [FB-08-CD-B-023 实现 strStr（子串查找）。](../by-domain/08-algorithms.md#FB-08-CD-B-023)
+- [FB-08-CD-B-024 合并两个有序链表。](../by-domain/08-algorithms.md#FB-08-CD-B-024)
+- [FB-08-CD-B-025 删除链表中等于给定值的所有节点。](../by-domain/08-algorithms.md#FB-08-CD-B-025)
+- [FB-08-CD-B-026 用队列实现栈。](../by-domain/08-algorithms.md#FB-08-CD-B-026)
+- [FB-08-CD-B-027 设计一个支持 O(1) 获取最小值的栈（最小栈）。](../by-domain/08-algorithms.md#FB-08-CD-B-027)
+- [FB-08-CD-B-028 二叉树的最小深度。](../by-domain/08-algorithms.md#FB-08-CD-B-028)
+- [FB-08-CD-B-029 判断一棵二叉树是否轴对称（对称二叉树）。](../by-domain/08-algorithms.md#FB-08-CD-B-029)
+- [FB-08-CD-B-030 将有序数组转换为高度平衡的二叉搜索树。](../by-domain/08-algorithms.md#FB-08-CD-B-030)
+- [FB-08-CD-B-031 在二叉搜索树中查找指定值。](../by-domain/08-algorithms.md#FB-08-CD-B-031)
+- [FB-08-CD-B-032 链表的中间节点。](../by-domain/08-algorithms.md#FB-08-CD-B-032)
+- [FB-08-CD-B-033 实现计数排序，并说明它的适用条件和复杂度。](../by-domain/08-algorithms.md#FB-08-CD-B-033)
+- [FB-08-CD-B-034 用二分查找求 x 的整数平方根。](../by-domain/08-algorithms.md#FB-08-CD-B-034)
+- [FB-08-CD-B-035 最大子数组和（Kadane 算法）。](../by-domain/08-algorithms.md#FB-08-CD-B-035)
+- [FB-08-CD-B-036 打家劫舍——相邻房屋不能同时偷。](../by-domain/08-algorithms.md#FB-08-CD-B-036)
+- [FB-08-CD-B-037 不同路径——机器人从左上到右下的路径数。](../by-domain/08-algorithms.md#FB-08-CD-B-037)
+- [FB-08-CD-B-038 字母大小写全排列。](../by-domain/08-algorithms.md#FB-08-CD-B-038)
+- [FB-08-CD-B-039 判断图中两个节点之间是否存在路径。](../by-domain/08-algorithms.md#FB-08-CD-B-039)
 
 ### 构建工具（3 道）
 
@@ -78,9 +107,9 @@
 
 - [FB-52-CD-B-007 请手写一个简单的 Schema 渲染器](../by-domain/52-low-code.md#FB-52-CD-B-007)
 
-## 进阶题（90 道）{#advanced}
+## 进阶题（124 道）{#advanced}
 
-### JavaScript（15 道）
+### JavaScript（19 道）
 
 - [FB-01-CD-A-001 手写 `call`、`apply`、`bind`。](../by-domain/01-javascript.md#FB-01-CD-A-001)
 - [FB-01-CD-A-002 手写一个深拷贝函数。](../by-domain/01-javascript.md#FB-01-CD-A-002)
@@ -97,6 +126,10 @@
 - [FB-01-CD-A-013 手写一个 JSON.parse 的简化版](../by-domain/01-javascript.md#FB-01-CD-A-013)
 - [FB-01-CD-A-014 手写一个模板字符串解析器](../by-domain/01-javascript.md#FB-01-CD-A-014)
 - [FB-01-CD-A-015 手写一个 EventEmitter（发布订阅）](../by-domain/01-javascript.md#FB-01-CD-A-015)
+- [FB-01-CD-A-016 手写 `Promise.allSettled`，要求返回结果与原生行为一致。](../by-domain/01-javascript.md#FB-01-CD-A-016)
+- [FB-01-CD-A-017 手写一个带重试机制的异步函数 `retry`，支持重试次数、间隔和指数退避。](../by-domain/01-javascript.md#FB-01-CD-A-017)
+- [FB-01-CD-A-018 用 async/await 实现一个红绿灯循环：红灯亮 3 秒、绿灯亮 2 秒、黄灯亮 1 秒，无限循环切换。](../by-domain/01-javascript.md#FB-01-CD-A-018)
+- [FB-01-CD-A-019 用 Generator 实现惰性求值的 `range`、`map`、`filter`、`take`，并组合出"前 5 个偶数的平方"。](../by-domain/01-javascript.md#FB-01-CD-A-019)
 
 ### TypeScript（7 道）
 
@@ -120,7 +153,7 @@
 
 - [FB-07-CD-A-001 手写一个可访问的自定义下拉菜单（Button Menu）。](../by-domain/07-a11y.md#FB-07-CD-A-001)
 
-### 数据结构与算法（21 道）
+### 数据结构与算法（51 道）
 
 - [FB-08-CD-A-001 实现二分查找。](../by-domain/08-algorithms.md#FB-08-CD-A-001)
 - [FB-08-CD-A-002 实现冒泡排序、选择排序和插入排序。](../by-domain/08-algorithms.md#FB-08-CD-A-002)
@@ -143,6 +176,36 @@
 - [FB-08-CD-A-019 手写 Promise.allSettled](../by-domain/08-algorithms.md#FB-08-CD-A-019)
 - [FB-08-CD-A-020 实现数组乱序（Fisher-Yates）](../by-domain/08-algorithms.md#FB-08-CD-A-020)
 - [FB-08-CD-A-021 大数相加的实现思路](../by-domain/08-algorithms.md#FB-08-CD-A-021)
+- [FB-08-CD-A-022 三数之和。](../by-domain/08-algorithms.md#FB-08-CD-A-022)
+- [FB-08-CD-A-023 盛水最多的容器。](../by-domain/08-algorithms.md#FB-08-CD-A-023)
+- [FB-08-CD-A-024 长度最小的子数组（和 ≥ target）。](../by-domain/08-algorithms.md#FB-08-CD-A-024)
+- [FB-08-CD-A-025 找到字符串中所有字母异位词。](../by-domain/08-algorithms.md#FB-08-CD-A-025)
+- [FB-08-CD-A-026 最小覆盖子串。](../by-domain/08-algorithms.md#FB-08-CD-A-026)
+- [FB-08-CD-A-027 字母异位词分组。](../by-domain/08-algorithms.md#FB-08-CD-A-027)
+- [FB-08-CD-A-028 最长连续序列。](../by-domain/08-algorithms.md#FB-08-CD-A-028)
+- [FB-08-CD-A-029 轮转数组。](../by-domain/08-algorithms.md#FB-08-CD-A-029)
+- [FB-08-CD-A-030 回文链表。](../by-domain/08-algorithms.md#FB-08-CD-A-030)
+- [FB-08-CD-A-031 相交链表——找到两个链表的第一个公共节点。](../by-domain/08-algorithms.md#FB-08-CD-A-031)
+- [FB-08-CD-A-032 K 个一组翻转链表。](../by-domain/08-algorithms.md#FB-08-CD-A-032)
+- [FB-08-CD-A-033 每日温度（单调栈）。](../by-domain/08-algorithms.md#FB-08-CD-A-033)
+- [FB-08-CD-A-034 逆波兰表达式求值。](../by-domain/08-algorithms.md#FB-08-CD-A-034)
+- [FB-08-CD-A-035 二叉树的锯齿形层序遍历。](../by-domain/08-algorithms.md#FB-08-CD-A-035)
+- [FB-08-CD-A-036 从前序与中序遍历序列构造二叉树。](../by-domain/08-algorithms.md#FB-08-CD-A-036)
+- [FB-08-CD-A-037 二叉树的右视图。](../by-domain/08-algorithms.md#FB-08-CD-A-037)
+- [FB-08-CD-A-038 二叉树的最近公共祖先（LCA）。](../by-domain/08-algorithms.md#FB-08-CD-A-038)
+- [FB-08-CD-A-039 二叉搜索树中第 K 小的元素。](../by-domain/08-algorithms.md#FB-08-CD-A-039)
+- [FB-08-CD-A-040 前 K 个高频元素。](../by-domain/08-algorithms.md#FB-08-CD-A-040)
+- [FB-08-CD-A-041 零钱兑换——凑出总金额所需的最少硬币数。](../by-domain/08-algorithms.md#FB-08-CD-A-041)
+- [FB-08-CD-A-042 最长公共子序列（LCS）。](../by-domain/08-algorithms.md#FB-08-CD-A-042)
+- [FB-08-CD-A-043 组合总和——可重复选取的凑数方案。](../by-domain/08-algorithms.md#FB-08-CD-A-043)
+- [FB-08-CD-A-044 括号生成——生成所有有效的 n 对括号组合。](../by-domain/08-algorithms.md#FB-08-CD-A-044)
+- [FB-08-CD-A-045 腐烂的橘子——多源 BFS 求最短扩散时间。](../by-domain/08-algorithms.md#FB-08-CD-A-045)
+- [FB-08-CD-A-046 课程表——用拓扑排序判断能否完成所有课程。](../by-domain/08-algorithms.md#FB-08-CD-A-046)
+- [FB-08-CD-A-047 搜索旋转排序数组。](../by-domain/08-algorithms.md#FB-08-CD-A-047)
+- [FB-08-CD-A-048 颜色分类——荷兰国旗问题（三向划分）。](../by-domain/08-algorithms.md#FB-08-CD-A-048)
+- [FB-08-CD-A-049 最长回文子串。](../by-domain/08-algorithms.md#FB-08-CD-A-049)
+- [FB-08-CD-A-050 单词搜索——二维网格中的回溯。](../by-domain/08-algorithms.md#FB-08-CD-A-050)
+- [FB-08-CD-A-051 克隆图——带环图的深拷贝。](../by-domain/08-algorithms.md#FB-08-CD-A-051)
 
 ### 设计模式（4 道）
 

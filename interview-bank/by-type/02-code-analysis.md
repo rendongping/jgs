@@ -1,19 +1,51 @@
 # 按题型：代码分析题
 
 > **筛选逻辑**：仅收录题型代码为 **CA（代码分析题）** 的题目。
-> 共收录 **78** 道题（基础 27 / 进阶 34 / 深入 14 / 架构 3），按难度分节、节内按面试知识域分组。
+> 共收录 **156** 道题（基础 68 / 进阶 71 / 深入 14 / 架构 3），按难度分节、节内按面试知识域分组。
 > 本文件由 `scripts/build-ib-views.js` 从 by-domain/ 主库自动生成，请勿手工编辑。
 > 链接锚点依赖题目上方的 `<a id>` 标记（由 `scripts/ib-add-anchors.js` 维护，幂等，新增题目后重跑一次即可）。
 
-## 基础题（27 道）{#basic}
+## 基础题（68 道）{#basic}
 
-### JavaScript（5 道）
+### JavaScript（37 道）
 
 - [FB-01-CA-B-001 `==` 和 `===` 的区别？什么情况下推荐使用 `==`？](../by-domain/01-javascript.md#FB-01-CA-B-001)
 - [FB-01-CA-B-002 下面代码的输出是什么？（变量提升与函数声明覆盖）](../by-domain/01-javascript.md#FB-01-CA-B-002)
 - [FB-01-CA-B-003 下面代码的输出是什么？（`==` 隐式类型转换）](../by-domain/01-javascript.md#FB-01-CA-B-003)
 - [FB-01-CA-B-004 下面代码的输出是什么？（宏任务与微任务）](../by-domain/01-javascript.md#FB-01-CA-B-004)
 - [FB-01-CA-B-005 下面代码的输出是什么？如何正确输出 0、1、2？](../by-domain/01-javascript.md#FB-01-CA-B-005)
+- [FB-01-CA-B-006 下面代码的输出是什么？（typeof 与类型判断综合）](../by-domain/01-javascript.md#FB-01-CA-B-006)
+- [FB-01-CA-B-007 下面代码的输出是什么？（`+`、`-` 运算符的隐式转换）](../by-domain/01-javascript.md#FB-01-CA-B-007)
+- [FB-01-CA-B-008 下面代码的输出是什么？（作用域遮蔽与参数提升）](../by-domain/01-javascript.md#FB-01-CA-B-008)
+- [FB-01-CA-B-009 下面代码的输出是什么？（闭包是否共享同一个变量）](../by-domain/01-javascript.md#FB-01-CA-B-009)
+- [FB-01-CA-B-010 下面代码的输出是什么？（this 的隐式绑定与绑定丢失）](../by-domain/01-javascript.md#FB-01-CA-B-010)
+- [FB-01-CA-B-011 下面代码的输出是什么？（原型属性遮蔽与属性检查）](../by-domain/01-javascript.md#FB-01-CA-B-011)
+- [FB-01-CA-B-012 下面代码的输出是什么？（ToPrimitive 与 valueOf / toString）](../by-domain/01-javascript.md#FB-01-CA-B-012)
+- [FB-01-CA-B-013 下面代码的输出顺序是什么？（await 让出微任务）](../by-domain/01-javascript.md#FB-01-CA-B-013)
+- [FB-01-CA-B-014 下面代码的输出是什么？（Promise 链上 finally 的透传行为）](../by-domain/01-javascript.md#FB-01-CA-B-014)
+- [FB-01-CA-B-015 下面代码的输出是什么？（Promise 的 executor 是同步执行的）](../by-domain/01-javascript.md#FB-01-CA-B-015)
+- [FB-01-CA-B-016 下面代码的输出是什么？（then 链上的值传递与穿透）](../by-domain/01-javascript.md#FB-01-CA-B-016)
+- [FB-01-CA-B-017 下面的 `try/catch` 能捕获到错误吗？输出是什么？（异步错误的捕获边界）](../by-domain/01-javascript.md#FB-01-CA-B-017)
+- [FB-01-CA-B-018 下面代码的输出是什么？（`??` 与 `||` 的区别）](../by-domain/01-javascript.md#FB-01-CA-B-018)
+- [FB-01-CA-B-019 下面代码的输出是什么？（正则 `g` 标志与 `lastIndex` 副作用）](../by-domain/01-javascript.md#FB-01-CA-B-019)
+- [FB-01-CA-B-020 下面代码的输出是什么？（Proxy 的 get 拦截与默认值）](../by-domain/01-javascript.md#FB-01-CA-B-020)
+- [FB-01-CA-B-021 下面代码的输出是什么？（`Promise.allSettled` 与 `Promise.all`）](../by-domain/01-javascript.md#FB-01-CA-B-021)
+- [FB-01-CA-B-022 下面代码的输出是什么？（`Intl.NumberFormat` 货币与紧凑记数）](../by-domain/01-javascript.md#FB-01-CA-B-022)
+- [FB-01-CA-B-023 下面代码的输出是什么？为什么 `try/catch` 捕获不到这两个错误？](../by-domain/01-javascript.md#FB-01-CA-B-023)
+- [FB-01-CA-B-024 下面位运算代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-024)
+- [FB-01-CA-B-025 下面位运算应用代码的输出是什么？](../by-domain/01-javascript.md#FB-01-CA-B-025)
+- [FB-01-CA-B-026 下面代码的输出顺序是什么？（Promise.then 链与多个 setTimeout）](../by-domain/01-javascript.md#FB-01-CA-B-026)
+- [FB-01-CA-B-027 下面代码的输出顺序是什么？（async 函数与 await 普通值）](../by-domain/01-javascript.md#FB-01-CA-B-027)
+- [FB-01-CA-B-028 下面代码的输出顺序是什么？（Promise executor 同步性与 finally）](../by-domain/01-javascript.md#FB-01-CA-B-028)
+- [FB-01-CA-B-029 下面代码的输出是什么？（方法赋值给变量后 this 丢失）](../by-domain/01-javascript.md#FB-01-CA-B-029)
+- [FB-01-CA-B-030 下面代码的输出是什么？（解构出来的两个函数共享同一个闭包）](../by-domain/01-javascript.md#FB-01-CA-B-030)
+- [FB-01-CA-B-031 下面代码的输出是什么？（对象字面量里的箭头函数方法）](../by-domain/01-javascript.md#FB-01-CA-B-031)
+- [FB-01-CA-B-032 下面代码的输出是什么？（`+` 运算符的字符串拼接陷阱）](../by-domain/01-javascript.md#FB-01-CA-B-032)
+- [FB-01-CA-B-033 下面代码的输出是什么？（`==` 的 falsy 值与引用比较陷阱）](../by-domain/01-javascript.md#FB-01-CA-B-033)
+- [FB-01-CA-B-034 下面代码的输出是什么？（typeof 判断系列）](../by-domain/01-javascript.md#FB-01-CA-B-034)
+- [FB-01-CA-B-035 下面代码的输出是什么？（var 提升遮蔽外层变量）](../by-domain/01-javascript.md#FB-01-CA-B-035)
+- [FB-01-CA-B-036 下面代码的输出是什么？（原型属性与自有属性的区分）](../by-domain/01-javascript.md#FB-01-CA-B-036)
+- [FB-01-CA-B-037 下面代码的输出是什么？（Object.create 与原型指向判断）](../by-domain/01-javascript.md#FB-01-CA-B-037)
 
 ### TypeScript（3 道）
 
@@ -21,9 +53,24 @@
 - [FB-02-CA-B-002 分析可选属性与默认值的类型行为](../by-domain/02-typescript.md#FB-02-CA-B-002)
 - [FB-02-CA-B-003 分析联合类型的类型收窄行为](../by-domain/02-typescript.md#FB-02-CA-B-003)
 
+### HTML / CSS（7 道）
+
+- [FB-06-CA-B-001 分析下面代码的可访问性问题。](../by-domain/06-html-css.md#FB-06-CA-B-001)
+- [FB-06-CA-B-002 分析下面表单代码的校验行为。](../by-domain/06-html-css.md#FB-06-CA-B-002)
+- [FB-06-CA-B-003 分析下面 head 中资源的加载与执行顺序。](../by-domain/06-html-css.md#FB-06-CA-B-003)
+- [FB-06-CA-B-004 计算下面 flex 布局中各项目的最终宽度。](../by-domain/06-html-css.md#FB-06-CA-B-004)
+- [FB-06-CA-B-005 计算下面选择器的优先级，并判断最终颜色。](../by-domain/06-html-css.md#FB-06-CA-B-005)
+- [FB-06-CA-B-006 分析下面手风琴展开动画为什么不生效，并给出修复方案。](../by-domain/06-html-css.md#FB-06-CA-B-006)
+- [FB-06-CA-B-007 分析下面容器查询为什么始终不生效。](../by-domain/06-html-css.md#FB-06-CA-B-007)
+
 ### 可访问性（1 道）
 
 - [FB-07-CA-B-001 下面这段代码存在哪些可访问性问题？](../by-domain/07-a11y.md#FB-07-CA-B-001)
+
+### 设计模式（2 道）
+
+- [FB-09-CA-B-001 分析下面 Proxy 代码的输出结果。](../by-domain/09-design-patterns.md#FB-09-CA-B-001)
+- [FB-09-CA-B-002 指出下面代码的内存泄漏问题并修复。](../by-domain/09-design-patterns.md#FB-09-CA-B-002)
 
 ### 构建工具（3 道）
 
@@ -79,14 +126,42 @@
 
 - [FB-52-CA-B-006 下面 Schema 渲染后的结果是什么？](../by-domain/52-low-code.md#FB-52-CA-B-006)
 
-## 进阶题（34 道）{#advanced}
+## 进阶题（71 道）{#advanced}
 
-### JavaScript（4 道）
+### JavaScript（32 道）
 
 - [FB-01-CA-A-001 下面代码的输出是什么？（事件循环嵌套进阶）](../by-domain/01-javascript.md#FB-01-CA-A-001)
 - [FB-01-CA-A-002 `setTimeout` 一定准时执行吗？](../by-domain/01-javascript.md#FB-01-CA-A-002)
 - [FB-01-CA-A-003 下面代码的输出顺序是什么？](../by-domain/01-javascript.md#FB-01-CA-A-003)
 - [FB-01-CA-A-004 解释 `async/await` 的执行过程，下面代码输出什么？](../by-domain/01-javascript.md#FB-01-CA-A-004)
+- [FB-01-CA-A-005 下面代码的输出是什么？（this 四种绑定的优先级综合）](../by-domain/01-javascript.md#FB-01-CA-A-005)
+- [FB-01-CA-A-006 下面代码的输出是什么？（ES5 寄生组合继承与原型链查找）](../by-domain/01-javascript.md#FB-01-CA-A-006)
+- [FB-01-CA-A-007 下面代码的输出是什么？（提升 + 作用域链 + 闭包综合）](../by-domain/01-javascript.md#FB-01-CA-A-007)
+- [FB-01-CA-A-008 下面代码的输出是什么？（Generator 的 next 传参与执行顺序）](../by-domain/01-javascript.md#FB-01-CA-A-008)
+- [FB-01-CA-A-009 下面代码的输出顺序是什么？（async/await + Promise 链 + setTimeout 混合进阶）](../by-domain/01-javascript.md#FB-01-CA-A-009)
+- [FB-01-CA-A-010 下面代码的输出是什么？（Promise.all 中一个 reject 后，其余任务还会继续吗）](../by-domain/01-javascript.md#FB-01-CA-A-010)
+- [FB-01-CA-A-011 下面两个模块的输出顺序是什么？（ESM 的静态提升与求值顺序）](../by-domain/01-javascript.md#FB-01-CA-A-011)
+- [FB-01-CA-A-012 下面代码会发生什么？为什么 `timeout` 永远不输出？（微任务递归饥饿）](../by-domain/01-javascript.md#FB-01-CA-A-012)
+- [FB-01-CA-A-013 下面代码的输出是什么？（Proxy + Reflect 的 receiver 与 getter 中的 this）](../by-domain/01-javascript.md#FB-01-CA-A-013)
+- [FB-01-CA-A-014 下面代码的匹配结果是什么？（命名捕获组 + 后行断言）](../by-domain/01-javascript.md#FB-01-CA-A-014)
+- [FB-01-CA-A-015 下面代码的输出是什么？（Intl.RelativeTimeFormat 与 Intl.ListFormat）](../by-domain/01-javascript.md#FB-01-CA-A-015)
+- [FB-01-CA-A-016 下面代码会发生什么？（Proxy.revocable 撤销后的行为）](../by-domain/01-javascript.md#FB-01-CA-A-016)
+- [FB-01-CA-A-017 下面装饰器代码的输出顺序是什么？（TypeScript 实验装饰器求值顺序）](../by-domain/01-javascript.md#FB-01-CA-A-017)
+- [FB-01-CA-A-018 下面代码的输出是什么？这段代码在函数式编程视角下有什么问题？](../by-domain/01-javascript.md#FB-01-CA-A-018)
+- [FB-01-CA-A-019 下面 Promise 链的输出是什么？`catch` 的位置如何影响链的行为？](../by-domain/01-javascript.md#FB-01-CA-A-019)
+- [FB-01-CA-A-020 下面自定义错误类的代码输出是什么？`instanceof` 判断链如何工作？](../by-domain/01-javascript.md#FB-01-CA-A-020)
+- [FB-01-CA-A-021 找出下面代码中的内存泄漏点，并给出修复方案。](../by-domain/01-javascript.md#FB-01-CA-A-021)
+- [FB-01-CA-A-022 下面 `performance.mark` / `measure` 代码的输出是什么？各字段含义是什么？](../by-domain/01-javascript.md#FB-01-CA-A-022)
+- [FB-01-CA-A-023 下面 `structuredClone` 代码的输出或行为分别是什么？](../by-domain/01-javascript.md#FB-01-CA-A-023)
+- [FB-01-CA-A-024 ArrayBuffer 被 transfer（转移）之后，原侧的行为是什么？](../by-domain/01-javascript.md#FB-01-CA-A-024)
+- [FB-01-CA-A-025 下面代码的输出顺序是什么？（then 中返回 Promise 的微任务交错）](../by-domain/01-javascript.md#FB-01-CA-A-025)
+- [FB-01-CA-A-026 下面代码的输出顺序是什么？（async 函数多层嵌套 await）](../by-domain/01-javascript.md#FB-01-CA-A-026)
+- [FB-01-CA-A-027 下面代码的输出是什么？（setTimeout 回调里的三种 this 写法）](../by-domain/01-javascript.md#FB-01-CA-A-027)
+- [FB-01-CA-A-028 下面代码的输出是什么？（闭包内变量持久化且可变）](../by-domain/01-javascript.md#FB-01-CA-A-028)
+- [FB-01-CA-A-029 下面代码的输出是什么？（Number、parseInt、一元加号的差异）](../by-domain/01-javascript.md#FB-01-CA-A-029)
+- [FB-01-CA-A-030 下面代码的输出是什么？（算术运算符的隐式转换）](../by-domain/01-javascript.md#FB-01-CA-A-030)
+- [FB-01-CA-A-031 下面代码的输出是什么？（typeof 与暂时性死区）](../by-domain/01-javascript.md#FB-01-CA-A-031)
+- [FB-01-CA-A-032 下面代码的输出是什么？（函数声明与函数表达式的提升差异）](../by-domain/01-javascript.md#FB-01-CA-A-032)
 
 ### TypeScript（1 道）
 
@@ -104,15 +179,27 @@
 
 - [FB-05-CA-A-001 下面代码存在什么安全问题？如何修复？](../by-domain/05-security.md#FB-05-CA-A-001)
 
-### HTML / CSS（3 道）
+### HTML / CSS（9 道）
 
 - [FB-06-CA-A-001 分析下面代码中 z-index 为什么不生效？](../by-domain/06-html-css.md#FB-06-CA-A-001)
 - [FB-06-CA-A-002 分析下面选择器的优先级。](../by-domain/06-html-css.md#FB-06-CA-A-002)
 - [FB-06-CA-A-003 分析下面布局问题的原因。](../by-domain/06-html-css.md#FB-06-CA-A-003)
+- [FB-06-CA-A-004 分析下面 HTML 中各脚本的执行顺序。](../by-domain/06-html-css.md#FB-06-CA-A-004)
+- [FB-06-CA-A-005 分析下面代码中的 ARIA 误用。](../by-domain/06-html-css.md#FB-06-CA-A-005)
+- [FB-06-CA-A-006 分析下面 flex 子项为什么溢出容器，并给出修复方案。](../by-domain/06-html-css.md#FB-06-CA-A-006)
+- [FB-06-CA-A-007 分析下面 position: sticky 为什么不生效。](../by-domain/06-html-css.md#FB-06-CA-A-007)
+- [FB-06-CA-A-008 分析下面 View Transitions 代码为什么没有过渡效果。](../by-domain/06-html-css.md#FB-06-CA-A-008)
+- [FB-06-CA-A-009 分析下面 :has() 选择器的匹配结果。](../by-domain/06-html-css.md#FB-06-CA-A-009)
 
 ### 可访问性（1 道）
 
 - [FB-07-CA-A-001 分析下面自定义弹窗代码的可访问性问题。](../by-domain/07-a11y.md#FB-07-CA-A-001)
+
+### 设计模式（3 道）
+
+- [FB-09-CA-A-001 分析下面 TypeScript 装饰器代码的输出顺序。](../by-domain/09-design-patterns.md#FB-09-CA-A-001)
+- [FB-09-CA-A-002 分析下面生成器代码的输出，并解释迭代器协议的工作过程。](../by-domain/09-design-patterns.md#FB-09-CA-A-002)
+- [FB-09-CA-A-003 分析下面 HOC 代码的 props 合并结果与执行顺序。](../by-domain/09-design-patterns.md#FB-09-CA-A-003)
 
 ### 构建工具（4 道）
 

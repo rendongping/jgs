@@ -2799,6 +2799,7 @@ Text('hello') // Widget
 - 认为 StatefulWidget 的状态保存在 Widget 或 RenderObject 上：状态实际挂在 Element 树中的 State 对象里，所以 Widget 重建后状态能保留。
 
 
+
 **口头回答版**：
 > Flutter 有 Widget、Element、RenderObject 三棵树。Widget 是不可变的 UI 描述，Element 是可变的实例管生命周期，RenderObject 负责布局绘制。Widget 重建，Element 复用，RenderObject 按需更新。
 
@@ -2872,6 +2873,7 @@ class _CounterState extends State<Counter> {
 - 用"StatefulWidget 性能差"一概而论：重建开销取决于 setState 标记 dirty 的子树范围，与 Widget 类型本身无关。
 
 
+
 **口头回答版**：
 > StatelessWidget 无状态轻量，适合展示；StatefulWidget 有内部状态，有完整生命周期，适合交互和动态 UI。优先 Stateless，复杂状态用状态管理库。
 
@@ -2938,6 +2940,7 @@ setState(() {
 - 高频动画每帧调 setState 重建整棵子树：应该用 AnimationController + AnimatedBuilder 把刷新范围限定在动画子树内。
 
 
+
 **口头回答版**：
 > setState 通知框架状态变化并重建 UI。要注意放在最小作用域，避免频繁调用，不在 build 中调用，setState 内只做状态变更，异步操作后检查 mounted。
 
@@ -2996,6 +2999,7 @@ BuildContext 是 Widget 在 Element 树中的位置句柄。
 - 用 Scaffold 同层（之上）的 context 调 Scaffold.of(context) 开 Drawer：拿到的是 Scaffold 祖先位置的 context，找不到 Scaffold，正确做法是用 Builder 包一层拿子级 context。
 - 认为 context 是 Widget 对象本身的引用：context 实际是 Widget 在 Element 树中的位置句柄（接口由 Element 实现），Widget 重建后引用关系不变。
 - await 之后继续用旧 context 做 Navigator.push 或弹窗：中间页面可能已销毁，需先判 mounted（或 context.mounted），否则运行时崩溃。
+
 
 
 **口头回答版**：
@@ -3076,6 +3080,7 @@ flutter:
 - assets/fonts 的 YAML 缩进层级写错（family 与 fonts 不对齐、目录漏写结尾 /）：pub get 报解析错或资源静默未打包，Image.asset 运行时才抛 Unable to load asset。
 
 
+
 **口头回答版**：
 > pubspec.yaml 配置项目名、版本、SDK 约束、依赖、开发依赖、Flutter 资源和字体等。修改后需要 flutter pub get。
 
@@ -3142,9 +3147,12 @@ final _router = GoRouter(
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为命名路由传参很方便：pushNamed 的 arguments 只适合简单对象且无法在编译期校验类型，复杂对象应走构造器传参或路由库的路径/状态参数。
+- 同时配置 routes 表和 onGenerateRoute 却说不清优先级：onGenerateRoute 只在 routes 表未命中时才被调用，混用时兜底逻辑（onUnknownRoute）容易写错。
+- 在需要 Web 深层链接的场景仍纯用 push/pop 命令式导航：浏览器刷新或分享 URL 后路由栈完全丢失，应使用 Navigator 2.0 / go_router 声明式同步。
+- push 后用 await 接返回值却不处理 null：用户用系统返回键或手势返回时 result 就是 null，直接强转会崩。
+
 
 **口头回答版**：
 > Flutter 路由有匿名路由、命名路由、onGenerateRoute、第三方库如 go_router、Navigator 2.0 声明式路由。小项目用匿名/命名路由，中大型用 go_router。
@@ -3216,9 +3224,12 @@ Stream 类型：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 对单订阅 Stream（默认）调用两次 listen：直接抛 "Bad state: Stream has already been listened to"，需要 asBroadcastStream() 或每次重新创建。
+- 页面 dispose 时没有 cancel 掉 StreamSubscription：流持续回调已销毁的 State，内存泄漏外加 setState after dispose 崩溃。
+- 用 FutureBuilder 包 Stream，或用 StreamBuilder 包 Future：前者只收到一个事件后不再更新，后者语义混乱，说明分不清两者的事件模型。
+- 多个串行 Future 用 then 层层嵌套而不是 async/await：错误处理散落各层 catchError，可读性和可维护性都差。
+
 
 **口头回答版**：
 > Future 是单一异步结果，类似 Promise；Stream 是异步事件序列，可监听多个事件。Future 适合单次请求，Stream 适合实时数据。
@@ -3281,9 +3292,12 @@ final response = await dio.get('https://api.example.com/items');
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在 build 方法里直接发网络请求：Widget 每次重建都会重复请求，应放 initState 发起、或把 Future 缓存后交给 FutureBuilder。
+- 不设置超时和取消机制（dio 的 CancelToken）：弱网下请求挂死无反馈，页面退出后回调仍尝试更新 UI。
+- JSON 解析手写 fromJson 时不处理字段缺失和类型强转：后端字段一调整就运行时炸，应配合 json_serializable/freezed 生成并做容错。
+- 在 debug 模拟器上调通就完事：Android release 忘了声明 INTERNET 权限、iOS 未处理 ATS、Web 端没考虑 CORS，真机/线上才暴露。
+
 
 **口头回答版**：
 > Flutter 网络请求常用 http 包和 dio，dio 功能更强大支持拦截器等。复杂项目可用 retrofit 或 graphql。建议封装网络层，处理错误超时，JSON 序列化，检查 mounted。
@@ -3351,9 +3365,12 @@ flutter:
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- assets 目录声明漏写结尾的 /，或 YAML 缩进错位：资源没被纳入打包清单，运行时 Image.asset 抛 "Unable to load asset"。
+- 只提供 1x 图：在 3.0x 高分屏设备上图片发虚，应按 2.0x/3.0x 目录组织多倍图让框架按 devicePixelRatio 自动选。
+- 改了 assets 配置后只做 Hot Reload：资源清单在构建期生成，必须 flutter pub get 并重启应用才生效。
+- 用 rootBundle.loadString 读大 JSON 后在 UI 线程同步 jsonDecode：首帧卡顿，应把解析丢给 compute 放到后台 isolate。
+
 
 **口头回答版**：
 > Flutter 在 pubspec.yaml 的 flutter.assets 下配置资源路径，用 Image.asset 加载，支持 2.0x/3.0x 密度图，JSON 用 DefaultAssetBundle 加载，字体在 fonts 下配置。
@@ -3418,9 +3435,12 @@ Flutter 渲染原理：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 说 Flutter"把 Widget 编译成原生控件"：恰恰相反，Flutter 自绘 UI、不经过平台原生 View，这正是多端一致性的来源，说反属于根本性误解。
+- 把性能优势归因于"Dart 比 Java/Kotlin 快"：真正的来源是自绘渲染管线、约束-尺寸单趟布局、GPU 直渲，语言本身的快慢不是主因。
+- 拿 debug 模式的卡顿表现给 Flutter 性能下结论：debug 是 JIT 运行且带大量断言，性能评估必须在 profile/release（AOT）模式下做。
+- 声称 Flutter "天然 60/120fps 不会卡"：忽略 shader 编译 jank（Skia 时代）、build 过重、大图解码等真实卡顿来源，没有量化意识。
+
 
 **口头回答版**：
 > Flutter 自绘渲染，Widget 到 Element 到 RenderObject，再用 Skia/Impeller 绘制。性能高是因为直接控制渲染管线、减少平台通信、一次性布局、GPU 加速、Impeller 预编译 shader。
@@ -3487,9 +3507,12 @@ ListView.builder(
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 给列表 item 用 UniqueKey：每次重建都生成新 Key，框架认为全是新节点，item 的滚动位置和内部状态全部丢失，比不加 Key 更糟。
+- 用列表下标 index 做 ValueKey：在中间插入/删除项后 index 全变，StatefulWidget 的状态错位到别的 item 上（经典 bug：勾选状态跟着位置跑）。
+- 认为"加 Key 能提升性能"：Key 只参与 Element 复用决策，不减少重建；GlobalKey 还额外维护全局映射表，滥用反而有开销。
+- 同一父节点下出现重复 Key：Framework 直接抛 "Duplicate keys found" 断言异常，数据源的 id 没去重时很容易踩中。
+
 
 **口头回答版**：
 > Key 帮助框架在 Widget 树变化时按标识复用 Element。列表重排、动态表单、AnimatedSwitcher、跨状态保持时用 Key。有 ValueKey、ObjectKey、UniqueKey、GlobalKey。不要滥用。
@@ -3555,9 +3578,12 @@ Provider 适合：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在事件回调（onPressed 等 build 之外的位置）里用 context.watch：会抛异常，回调中只读数据应使用 context.read。
+- 在 build 里用 context.read 取数据，然后疑惑"数据变了 UI 不更新"：read 不建立依赖，这不是 Provider 的 bug，是 API 语义用错。
+- 手写 InheritedWidget 时 updateShouldNotify 直接返回常量：恒 true 导致无关子树全量重建，恒 false 则数据变了也没人收到通知。
+- 认为 InheritedWidget/Provider 可以向上传数据或在兄弟节点间共享：数据流只能沿树向下，兄弟共享必须把数据上提到共同祖先。
+
 
 **口头回答版**：
 > InheritedWidget 是 Flutter 向下共享数据的机制，子 Widget 依赖它，数据变化自动重建。Provider 基于 InheritedWidget 封装，简化状态管理。
@@ -3616,9 +3642,12 @@ final result = await platform.invokeMethod('getBatteryLevel');
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 认为 MethodChannel 是同步调用：Dart 侧拿到的是 Future，不 await 就用结果会得到 Future 对象本身而非真实值。
+- 原生端处理完忘记调 result.success/error/notImplemented：Dart 侧 Future 永远不完成，界面一直转圈且无报错，排查成本极高。
+- 在 Android 主线程直接执行耗时原生操作（批量 IO、图像编解码）：不切后台线程会 ANR；原生回调结果又必须切回主线程返回。
+- 大图、音视频等大数据反复走 Platform Channel 做序列化拷贝：应考虑 FFI、共享文件句柄或纹理，通道只适合小消息。
+
 
 **口头回答版**：
 > Flutter 与原生交互有 Platform Channel（MethodChannel、BasicMessageChannel、EventChannel）、PlatformView 嵌入原生 View、FFI 调用 C/C++、插件封装。MethodChannel 最常用。
@@ -3673,9 +3702,12 @@ Hot Restart 原理：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 改了 main() 或全局变量/枚举初始化后只按 Hot Reload：这些代码不会重新执行，现象不变就误以为是缓存或 IDE 问题，实际必须 Hot Restart。
+- 改了原生插件或 Android/iOS 侧代码后反复 Hot Reload：热重载只注入 Dart 代码，原生改动必须重新编译安装。
+- 以为 Hot Reload 会重置页面状态：它保留 State，调试登录态、计数器等场景时残留状态会导致"改了代码但现象没变"的误判。
+- 修改类结构（字段类型、继承关系、泛型签名）后仍指望 Hot Reload：Dart VM 对这类破坏性变更会拒绝热载，需要 Hot Restart 或完全重启。
+
 
 **口头回答版**：
 > Hot Reload 快且保留状态，适合 UI 和小逻辑调整。Hot Restart 慢且不保留状态，重新初始化，适合全局状态变化。原生代码改后需冷启动。
@@ -3742,9 +3774,12 @@ Flutter 启动优化方向：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在 main() 里串行 await 完所有初始化（SharedPreferences、数据库、推送 SDK、埋点）才 runApp：首帧被全部阻塞，正确做法是只初始化必要项，其余推迟到首帧后或按需懒加载。
+- 在 debug 模式下测启动耗时并据此优化：debug 是 JIT 且带大量调试开销，数据完全失真，必须用 profile/release 模式加 --trace-startup 采集。
+- 首屏十几个接口串行等待全部返回才渲染：应并行请求 + 缓存/骨架屏先出框架，数据回来再局部刷新。
+- 启动路径上同步解析大 JSON、解码大图：主 isolate 被占满，应用 compute 隔离或延后到首帧之后执行。
+
 
 **口头回答版**：
 > Flutter 启动优化要减小包体积、延迟初始化、优化首屏 Widget、用 Impeller 减少 shader 编译、网络请求并行和缓存、减少 isolate 初始化、优化原生层启动、用 DevTools 分析。
@@ -3809,9 +3844,12 @@ Flutter 长列表优化：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 用 ListView(children: [...]) 一次性塞入几百上千个 item：所有 Widget 和 RenderObject 全部创建，内存和首帧直接爆掉，必须用 ListView.builder 懒构建。
+- 固定高度 item 不设 itemExtent：每次滚动框架都要重新对 item 做布局测量，白白浪费 layout 时间。
+- item 内 Image.network 直接加载几 MB 的服务端原图：不压缩、不缩略、不缓存，滚动时解码压力和大图内存叠加导致明显掉帧。
+- 嵌套滚动时内层 ListView 开 shrinkWrap: true：懒加载机制失效，内层列表全量构建且每次滚动全量布局，应改用 CustomScrollView + Sliver 组合。
+
 
 **口头回答版**：
 > Flutter 长列表用 ListView.builder 懒加载，设置 itemExtent，item 用 const 和 Key，避免嵌套 ListView，图片优化，减少 rebuild 范围，分页加载，复杂 item 加 RepaintBoundary。
@@ -3877,9 +3915,12 @@ Flutter 长列表优化：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在页面顶层放一个巨大的 setState：输入框每敲一个字符整页 rebuild，而不把状态下放到子 Widget 或用 ValueListenableBuilder 只刷新局部。
+- 在 build 方法里 new ScrollController、TextEditingController：每次重建都新建实例，旧实例泄漏且滚动位置/输入内容被重置，应在 initState 创建、dispose 释放。
+- 给依赖动态参数的 Widget 强行套 const：要么编译不过，要么候选人以为"加了 const 就不重建"，不理解 const 只适用于编译期常量。
+- 用 Provider 时在 build 里 context.watch 整个大 Model：任一字段变化全子树重建，应该用 select/Selector 精准订阅变化的字段。
+
 
 **口头回答版**：
 > 减少 Widget 重建要 const 构造函数、细化状态作用域、Selector 监听部分数据、拆分 Widget、避免 build 中创建对象、ValueNotifier 局部刷新、用 DevTools 分析。
@@ -3948,9 +3989,12 @@ Flutter 包体积优化：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 拿 debug 包或 flutter build apk --debug 的产物评估体积：debug 包带 JIT 和调试符号，数字严重失真，应以 release 模式的 AAB/IPA 为准。
+- 三方插件只用一个小功能却整包引入：带进大量原生 so 和资源，没有评估轻量替代或自研几十行代码的成本。
+- flutter build apk 一把梭包含全部 ABI 的 so：没有 split-per-abi 或直接用 AAB 让商店按设备分发，x86 的库也塞进了面向真机的包。
+- 混淆时漏配 --split-debug-info，或符号文件没随版本归档：线上崩溃的 Dart 堆栈无法符号化还原，排查瘫痪。
+
 
 **口头回答版**：
 > Flutter 包体积优化要压缩图片、移除未用资源、代码混淆、移除未用依赖、延迟组件、分平台构建、字体优化、分析包体积、大资源 CDN 化。
@@ -4018,9 +4062,12 @@ Flutter 图片优化策略：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- Image.network 直接显示服务端原图（如 4000×3000）：图片内存按解码后像素计算（宽×高×4 字节），几张图就上百 MB，与文件体积无关。
+- 不知道 cacheWidth/cacheHeight 参数：解码尺寸远超显示尺寸，应该让解码器按展示区域下采样。
+- 长列表图片不控制 imageCache 上限也不复用：滚动到底部内存持续增长，低端机直接 OOM。
+- 把 Base64 编码的大图存进数据库或状态对象里反复解码：体积膨胀约 1/3 且每次解码占主线程，应走文件存储 + 图片缓存框架。
+
 
 **口头回答版**：
 > Flutter 图片优化要用合适尺寸、WebP、缓存网络图片、懒加载、释放不可见图片、合理 fit、占位图、内存监控、RepaintBoundary。
@@ -4103,9 +4150,12 @@ Flutter 大型项目架构：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 按技术类型建顶层目录（pages/、models/、utils/ 全堆一起）而不是按业务 feature 拆分：改一个需求要横跨十几个目录，模块边界形同虚设。
+- domain 层直接 import dio、hive 等具体实现：依赖方向反了，替换实现或写单测时全层牵连，Clean Architecture 只剩个壳。
+- 一个项目里 Provider、Bloc、GetX 三套状态管理并存：没有统一约定，新人每个页面都要重新猜，代码审查也无法落地。
+- 不分规模过度设计：五个页面的工具类 App 也上 DDD 全套分层和代码生成，样板代码比业务代码还多，迭代效率塌方。
+
 
 **口头回答版**：
 > Flutter 大型项目用分层架构（Presentation/Domain/Data），统一状态管理，go_router 路由，依赖注入，功能模块拆包，代码生成，分层测试，CI/CD，代码规范。
@@ -4172,9 +4222,12 @@ Flutter 大型项目架构：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 在业务代码里到处散落 if (Platform.isIOS) 分支：不做适配层收口，后续支持 Web/桌面端时分支全面失控且无法测试。
+- 在 Web 端使用 dart:io 的 Platform.isXXX 判断：编译直接失败，跨平台代码必须用 kIsWeb + defaultTargetPlatform 组合判断。
+- 一套 Material 组件打天下：iOS 上的日期选择器、返回手势、弹窗样式与平台习惯冲突也不做 Cupertino 适配，被用户一眼识破"不像原生"。
+- 把移动端竖屏布局原样搬上桌面/Web：窗口拉伸后 UI 变形，没有基于 LayoutBuilder/断点的响应式体系。
+
 
 **口头回答版**：
 > 处理平台差异用 Platform 判断、PlatformView 嵌入原生控件、插件抽象、Material/Cupertino UI、响应式布局、平台资源、功能降级、多平台测试、把差异封装在底层。
@@ -4231,9 +4284,12 @@ Flutter 常见状态管理方案：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 只按"社区热度"或博客推荐选型：不评估团队熟悉度、既有代码和招聘市场，迁移成本远超框架本身收益。
+- 认为一个 App 只能有一种状态管理：把局部 setState/ValueNotifier 也禁掉，简单开关状态也硬套 Bloc 的 Event/State 样板，代码量翻倍。
+- 选 GetX 图省事把路由、DI、状态全部耦合进一个库：后期想替换其中一环、或写脱离框架的单测时发现全部粘连。
+- 选型只比 API 写法，不比可测试性：Bloc/Riverpod 可以脱离 Widget 树直接单测状态转换，这点不提说明没做过严肃选型。
+
 
 **口头回答版**：
 > Flutter 状态管理有 setState、Provider、Riverpod、Bloc、GetX、MobX。小项目用 Provider，中大型用 Riverpod 或 Bloc，快速原型用 GetX。不要混用，状态管理分层。
@@ -4294,9 +4350,12 @@ CI 集成：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 用集成测试覆盖所有边界条件：真机跑一遍几十分钟，CI 被拖垮后团队干脆不跑，测试体系形同虚设；集成测试应只覆盖核心用户路径。
+- Widget 测试里 tap 之后不 pump() 就断言：重建还没执行；有动画的场景该用 pumpAndSettle() 却只 pump 一次，断言拿到中间态。
+- 业务逻辑写在 Widget 里：没法写纯单元测试，只能拿 Widget 测试硬测 UI，覆盖率上不去还极其脆弱。
+- 单元测试里真发网络请求、真读写本地存储：不做 mock/依赖注入，测试慢、不稳定、还互相污染。
+
 
 **口头回答版**：
 > Flutter 测试分单元测试、Widget 测试、集成测试。单元测纯逻辑，Widget 测单个组件渲染交互，集成测完整流程。金字塔结构，CI 自动跑，业务逻辑与 UI 解耦便于测试。
@@ -4361,9 +4420,12 @@ Flutter 混合开发方案：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 每打开一个 Flutter 页面就 new 一个 FlutterEngine：内存随页面数线性膨胀，应该预热的用 FlutterEngineGroup 共享 Dart VM 和资源。
+- 原生与 Flutter 各维护一套路由栈：返回键/手势返回时两侧栈不一致，出现"回不去"或黑屏，必须有统一的路由对齐方案。
+- 以为改了 Module 里的 Dart 代码原生工程会自动生效：每次都要重新 build aar/framework 并集成，CI 不打通时联调效率极低。
+- 登录态、用户信息在原生和 Flutter 双端各存一份且不同步：原生退出登录后 Flutter 侧仍拿旧 token 请求，出现灵异 401。
+
 
 **口头回答版**：
 > Flutter 混合开发主要用 Flutter Module 集成到原生项目，可复用 FlutterEngine。PlatformView 嵌入原生 View。集成要注意包体积、生命周期、状态共享、构建流程。
@@ -4430,9 +4492,12 @@ Flutter Web 优化要点：
 - 能体现业务思维与技术落地的结合（30%）
 
 **常见错误**：
-- 回答过于空泛，缺乏具体做法。
-- 只谈技术实现，忽略业务目标和约束。
-- 没有考虑风险和可执行性。
+
+- 沿用移动端思维不管首屏：main.dart.js 动辄几 MB，不做拆包、Gzip/Brotli、CDN，用户白屏十几秒才看到 loading。
+- 以为 Flutter Web 天然有 SEO：Canvas 渲染的内容搜索引擎几乎抓不到，内容型站点不做预渲染/静态落地页等于放弃搜索流量。
+- 把触摸交互直接搬到桌面浏览器：没有 hover 态、右键菜单、键盘快捷键和文本选择适配，桌面用户体验极差。
+- 不分场景选渲染器：内容型页面也强用 CanvasKit 下载大体积 wasm，或动画复杂的页面用 HTML 渲染器导致掉帧，应按场景权衡或自动切换。
+
 
 **口头回答版**：
 > Flutter Web 要选对渲染模式，压缩 JS，CDN 加速，做 SEO，浏览器兼容测试，响应式布局，适配桌面交互，资源优化，减少 rebuild，多浏览器测试。

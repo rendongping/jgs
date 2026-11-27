@@ -109,9 +109,12 @@
 
 ## 模拟试卷
 
-- [初级前端工程师模拟卷（60 分钟）](/interview-bank/mock-papers/junior-frontend-60min)
-- [高级前端工程师模拟卷（90 分钟）](/interview-bank/mock-papers/senior-frontend-90min)
-- [前端架构师系统设计卷（120 分钟）](/interview-bank/mock-papers/architect-system-design-120min)
+- [初级前端模拟卷 A（90 分钟 · React 方向）](/interview-bank/mock-papers/junior-frontend-a-90min)
+- [初级前端模拟卷 B（90 分钟 · Vue 方向）](/interview-bank/mock-papers/junior-frontend-b-90min)
+- [高级前端模拟卷 A（120 分钟 · React 方向）](/interview-bank/mock-papers/senior-frontend-a-120min)
+- [高级前端模拟卷 B（120 分钟 · Vue 方向）](/interview-bank/mock-papers/senior-frontend-b-120min)
+- [前端架构师模拟卷 A（120 分钟）](/interview-bank/mock-papers/architect-frontend-a-120min)
+- [前端架构师模拟卷 B（120 分钟）](/interview-bank/mock-papers/architect-frontend-b-120min)
 
 ---
 
