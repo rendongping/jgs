@@ -115,7 +115,7 @@ server {
 
 ### 1.6 .dockerignore 最佳实践
 
-```dockerignore
+```txt
 node_modules
 .git
 .gitignore

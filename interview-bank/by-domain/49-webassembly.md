@@ -203,7 +203,7 @@ C/C++/Rust/AssemblyScript 源码
 
 **代码示例（WAT）**：
 
-```wat
+```txt
 (module
   (func $add (param $a i32) (param $b i32) (result i32)
     local.get $a
@@ -870,7 +870,7 @@ async function callGreet(name) {
 
 3. **WASM 侧如何读**（以 WAT 示意，实际由编译器生成）：
 
-```wat
+```txt
 (func $greet (param $ptr i32) (param $len i32)
   ;; 用 i32.load8_u 逐字节从 [ptr, ptr+len) 读取
   ;; 注意：内存中的字节在调用返回前有效，需长期保存要自己拷贝
@@ -3047,7 +3047,7 @@ const { instance } = await WebAssembly.instantiateStreaming(fetch('app.wasm'), i
 
 WAT 侧对应声明：
 
-```wat
+```txt
 (import "env" "logI32" (func $log (param i32)))
 (import "env" "now" (func $now (result f64)))
 ```
@@ -3749,7 +3749,7 @@ const mk = (imports) => new WebAssembly.Instance(module, imports);      // 便�
 
 3. **WIT 示例**：
 
-```wit
+```txt
 package docs:calculator@0.1.0;
 
 interface ops {

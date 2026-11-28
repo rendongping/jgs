@@ -556,7 +556,7 @@ git reset --mixed HEAD~1
 
 常用规则：
 
-```gitignore
+```txt
 # 注释
 node_modules/
 
@@ -1470,7 +1470,7 @@ git lfs track "*.mp4"
 
 2. 这会生成或更新 `.gitattributes`：
 
-```gitattributes
+```txt
 *.psd filter=lfs diff=lfs merge=lfs -text
 ```
 

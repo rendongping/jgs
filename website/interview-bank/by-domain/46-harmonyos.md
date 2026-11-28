@@ -266,7 +266,7 @@ ArkUI 是 HarmonyOS 提供的声明式 UI 开发框架，开发者使用 ArkTS�
 
 ArkUI 基础示例：
 
-```ets
+```typescript
 @Entry
 @Component
 struct Index {
@@ -368,7 +368,7 @@ Stage 模型和 FA（Feature Ability）模型是 HarmonyOS 不同时期的应用
 
 代码示例：自定义 AbilityStage
 
-```ets
+```typescript
 import { AbilityStage, Want } from '@kit.AbilityKit';
 
 export default class EntryAbilityStage extends AbilityStage {
@@ -455,7 +455,7 @@ onDestroy
 
 示例代码：
 
-```ets
+```typescript
 import { UIAbility, Want, AbilityConstant } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 
@@ -666,7 +666,7 @@ HarmonyOS 权限按授权方式分为三类：
 
 运行时申请 `user_grant` 权限示例：
 
-```ets
+```typescript
 import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
 
 async function requestCameraPermission(): Promise<void> {
@@ -753,7 +753,7 @@ HarmonyOS 的分布式能力让多个运行鸿蒙系统的设备在逻辑上形�
 
 开发者使用方式：
 
-```ets
+```typescript
 import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 
 // 获取设备管理器实例
@@ -1013,7 +1013,7 @@ deviceList.forEach(device => {
 
 示例：
 
-```ets
+```typescript
 @Component
 struct Child {
   @Prop title: string;          // 父传子，只读
@@ -1094,7 +1094,7 @@ struct Parent {
 
 **题目描述**：
 
-```ets
+```typescript
 @Component
 struct ChildA {
   @Prop counter: number;
@@ -1150,13 +1150,13 @@ struct Parent {
 
 正确的双向同步写法：
 
-```ets
+```typescript
 ChildB({ counter: $counter });
 ```
 
 如果希望 ChildA 也能影响父组件，应改为 `@Link`：
 
-```ets
+```typescript
 @Component
 struct ChildA {
   @Link counter: number;
@@ -1214,7 +1214,7 @@ ChildA({ counter: $counter });
 
 **参考答案**：
 
-```ets
+```typescript
 // components/PrimaryButton.ets
 @Component
 export struct PrimaryButton {
@@ -1259,7 +1259,7 @@ export struct PrimaryButton {
 
 父组件使用：
 
-```ets
+```typescript
 import { PrimaryButton } from '../components/PrimaryButton';
 
 @Entry
@@ -1358,7 +1358,7 @@ ArkUI 常用列表组件：
 
 基础列表示例（适合短列表）：
 
-```ets
+```typescript
 List({ space: 12 }) {
   ForEach(this.items, (item: ItemModel) => {
     ListItem() {
@@ -1372,7 +1372,7 @@ List({ space: 12 }) {
 
 长列表优化：使用 `LazyForEach` + `List` 实现懒加载：
 
-```ets
+```typescript
 import { BasicDataSource } from '../data/BasicDataSource';
 
 @Entry
@@ -1693,7 +1693,7 @@ ArkUI 渲染流程：
 
 示例：TaskPool 执行耗时任务
 
-```ets
+```typescript
 import { taskpool } from '@kit.ArkTS';
 
 @Concurrent
@@ -1811,7 +1811,7 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule() {
 
 ArkTS 调用：
 
-```ets
+```typescript
 import testNapi from 'libentry.so';
 
 let result: number = testNapi.add(1, 2);
@@ -1897,7 +1897,7 @@ console.info(`add result: ${result}`);
 
 栅格示例：
 
-```ets
+```typescript
 @Entry
 @Component
 struct ResponsivePage {
@@ -2030,7 +2030,7 @@ HarmonyOS 安全架构核心机制：
 
 代码示例：检查并申请权限
 
-```ets
+```typescript
 import { abilityAccessCtrl, Permissions } from '@kit.AbilityKit';
 
 async function checkAndRequestPermission(permission: Permissions): Promise<boolean> {
@@ -2119,7 +2119,7 @@ async function checkAndRequestPermission(permission: Permissions): Promise<boole
 
 示例代码：
 
-```ets
+```typescript
 import { UIAbility, Want, AbilityConstant } from '@kit.AbilityKit';
 import { continuationManager } from '@kit.ContinuationManagerKit';
 
@@ -2200,7 +2200,7 @@ export default class EditorAbility extends UIAbility {
 
 **参考答案**：
 
-```ets
+```typescript
 // models/UserModel.ets
 export interface UserModel {
   id: number;
@@ -2234,7 +2234,7 @@ export class UserApi {
 }
 ```
 
-```ets
+```typescript
 // pages/UserListPage.ets
 import { UserApi } from '../api/UserApi';
 import { UserModel } from '../models/UserModel';

@@ -1176,7 +1176,7 @@ hygen generator new component
 
 Hygen 使用 EJS 模板引擎，通过 frontmatter 定义目标路径：
 
-```ejs
+```html
 ---
 to: src/components/<%= name %>/<%= name %>.tsx
 ---

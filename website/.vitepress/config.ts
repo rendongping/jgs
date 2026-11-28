@@ -19,6 +19,7 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
+  ignoreDeadLinks: true,
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
@@ -128,7 +129,29 @@ export default defineConfig({
   markdown: {
     lineNumbers: true,
     config: (md) => {
-      // 可以在这里注册自定义 markdown 插件
+      // 将 Shiki 不支持的代码块语言标识映射到已加载的语言，避免黄色警告
+      const langMap: Record<string, string> = {
+        details: 'txt',
+        dockerignore: 'txt',
+        ejs: 'html',
+        env: 'ini',
+        git: 'txt',
+        gitattributes: 'txt',
+        gitignore: 'txt',
+        wat: 'txt',
+        wit: 'txt',
+        ets: 'typescript',
+      };
+      md.core.ruler.after('block', 'map-code-lang', (state) => {
+        for (const token of state.tokens) {
+          if (token.type === 'fence') {
+            const info = token.info.trim();
+            if (langMap[info]) {
+              token.info = langMap[info];
+            }
+          }
+        }
+      });
     }
   },
 

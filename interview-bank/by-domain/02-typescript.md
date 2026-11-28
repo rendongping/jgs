@@ -2346,8 +2346,8 @@ type Token = `${Size}-${Color}`; // 'sm-red' | 'sm-blue' | 'md-red' | 'md-blue'
 
 1. 事件名/回调名约束：`on${Capitalize<Event>}`。
 2. CSS 变量与设计 token：`--color-${ThemeKey}`。
-3. 映射类型键重映射自动生成 getter：`[K in keyof T as \`get${Capitalize<string & K>}\`]`。
-4. 配合 `infer` 反向解析字符串：`T extends \`on${infer E}\` ? E : never`。
+3. 映射类型键重映射自动生成 getter：``[K in keyof T as `get${Capitalize<string & K>}`]``。
+4. 配合 `infer` 反向解析字符串：``T extends `on${infer E}` ? E : never``。
 
 注意：联合成员过多时笛卡尔积会爆炸式增长（如 100×100 生成一万个成员），显著拖慢编译并可能触发类型实例化深度限制。
 
@@ -4989,7 +4989,7 @@ type Getters<T> = {
 
 - 在值上下文中使用 `keyof`（它只能出现在类型位置），或把 JS 运行时的 `typeof` 运算符与 TS 类型上下文中的 `typeof` 混为一谈。
 - 把映射类型 `[K in keyof T]` 里的 `in` 当成 `for...in` 的运行时遍历，试图在编译产物里找循环代码。
-- 键重映射 `[K in keyof T as \`get${Capitalize<K>}\`]` 漏掉 `string & K` 收窄，键含 symbol/number 时 `Capitalize` 报错。
+- 键重映射 ``[K in keyof T as `get${Capitalize<K>}`]`` 漏掉 `string & K` 收窄，键含 symbol/number 时 `Capitalize` 报错。
 - 看到 `as` 只会想到类型断言，不知道映射类型里 `as` 是键重映射语法，二者是不同位置的不同用途。
 
 

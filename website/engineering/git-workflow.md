@@ -331,7 +331,7 @@ if (features.newCheckout) {
 
 ### 4.2 完整示例
 
-```git
+```txt
 feat(auth): 实现 OAuth 2.0 登录流程
 
 - 支持 GitHub 和 Google OAuth 登录
@@ -341,7 +341,7 @@ feat(auth): 实现 OAuth 2.0 登录流程
 Closes #123, #456
 ```
 
-```git
+```txt
 fix(api): 修复用户列表接口分页参数错误
 
 page 参数从 0 开始索引导致第一页数据被跳过
@@ -349,7 +349,7 @@ page 参数从 0 开始索引导致第一页数据被跳过
 Closes #789
 ```
 
-```git
+```txt
 feat(api)!: 重构用户认证返回格式
 
 BREAKING CHANGE: 登录接口返回格式从 `{ token }` 改为 `{ accessToken, refreshToken, expiresIn }`

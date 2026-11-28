@@ -736,7 +736,7 @@ Vite 使用 `dotenv` 加载环境文件，优先级从低到高依次为：
 - `mode` 由启动命令决定，如 `vite dev` 默认是 `development`，`vite build` 默认是 `production`。
 - 可以通过 `process.env.NODE_ENV` 类似的逻辑判断，但前端代码中应使用 `import.meta.env.DEV` / `PROD`。
 
-```env
+```ini
 # .env.development
 VITE_API_URL=https://api.dev.example.com
 ```

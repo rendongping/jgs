@@ -31,7 +31,7 @@
 - **Q**：常用内置工具类型有哪些？  
   **A**：`Partial<T>` 全可选、`Required<T>` 全必填、`Readonly<T>` 只读、`Pick<T,K>` 挑属性、`Omit<T,K>` 删属性、`Record<K,V>` 键值映射、`Exclude/Extract` 联合的差/交、`ReturnType<T>`/`Parameters<T>` 取函数返回/参数、`NonNullable<T>` 去 null/undefined、`Awaited<T>` 解 Promise。[详细解析](../by-domain/02-typescript.md#FB-02-CO-A-005)
 - **Q**：什么是映射类型（Mapped Types）？  
-  **A**：形如 `{ [K in keyof T]: T[K] }`——遍历旧类型的键生成新类型，是 Partial/Readonly 等工具类型的实现基础。可叠加修饰符：`-?` 去可选、`-readonly` 去只读；`as` 子句可重映射键名（如加前缀）。示例：`type Getters<T> = { [K in keyof T as \`get${Capitalize<string & K>}\`]: () => T[K] }`。[详细解析](../by-domain/02-typescript.md#FB-02-CO-A-003)
+  **A**：形如 `{ [K in keyof T]: T[K] }`——遍历旧类型的键生成新类型，是 Partial/Readonly 等工具类型的实现基础。可叠加修饰符：`-?` 去可选、`-readonly` 去只读；`as` 子句可重映射键名（如加前缀）。示例：``type Getters<T> = { [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K] }``。[详细解析](../by-domain/02-typescript.md#FB-02-CO-A-003)
 - **Q**：什么是条件类型（Conditional Types）？  
   **A**：`T extends U ? X : Y`：类型层面的三元表达式，按"能否赋值"分支。搭配 `infer` 可从类型中**提取局部**（如 `T extends (...args: any[]) => infer R ? R : never` 实现 ReturnType）。对联合类型会**分布式**展开（`T` 为裸泛型参数时逐个成员求值）。[详细解析](../by-domain/02-typescript.md#FB-02-CO-A-004)
 - **Q**：`keyof` 和 `typeof` 在类型上下文中各做什么？  

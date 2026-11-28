@@ -175,7 +175,7 @@ document.getElementById('price').innerText = message;
 
 ### 第 1 题
 
-```details
+```txt
 **答案：A**
 
 i18n = Internationalization（国际化），l10n = Localization（本地化）。
@@ -183,7 +183,7 @@ i18n = Internationalization（国际化），l10n = Localization（本地化）�
 
 ### 第 2 题
 
-```details
+```txt
 **答案：B**
 
 `margin-inline-start` 是逻辑属性，会根据文本方向自动适配 LTR/RTL。
@@ -191,7 +191,7 @@ i18n = Internationalization（国际化），l10n = Localization（本地化）�
 
 ### 第 3 题
 
-```details
+```txt
 **答案：B**
 
 ICU MessageFormat 用于处理插值、复数、选择等复杂翻译场景。
@@ -199,7 +199,7 @@ ICU MessageFormat 用于处理插值、复数、选择等复杂翻译场景。
 
 ### 第 4 题
 
-```details
+```txt
 **答案：B**
 
 `Intl.NumberFormat` 配合 `style: 'currency'` 可格式化货币。
@@ -207,7 +207,7 @@ ICU MessageFormat 用于处理插值、复数、选择等复杂翻译场景。
 
 ### 第 5 题
 
-```details
+```txt
 **答案：B**
 
 GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等。
@@ -215,7 +215,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 6 题
 
-```details
+```txt
 **答案：B**
 
 `select` 根据字符串值匹配（如 gender: male/female/other），`plural` 根据数字匹配复数规则（如 =0/one/other）。
@@ -237,7 +237,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 7 题
 
-```details
+```txt
 **答案：B**
 
 `text-align: start` 会根据文本方向自动对齐：LTR 下左对齐，RTL 下右对齐。
@@ -245,7 +245,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 8 题
 
-```details
+```txt
 **答案：C**
 
 用户显式设置的语言偏好优先级最高，其次是 URL/Cookie，再是 Accept-Language，最后是 IP 地理位置。
@@ -253,7 +253,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 9 题
 
-```details
+```txt
 **答案：B**
 
 `window.navigator.language` 是浏览器 API，在 SSR 服务端环境中不可用。服务端应根据请求头或 Cookie 确定 locale。
@@ -261,7 +261,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 10 题
 
-```details
+```txt
 **答案：B**
 
 俄语包含 `one`（1）、`few`（2-4）、`many`（5-20）、`other` 四个复数类别。
@@ -278,7 +278,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 11 题
 
-```details
+```txt
 **问题分析**：
 中文的复数规则只有 `other`（与英文不同），因此 `one` 规则在中文中永远不会匹配。
 
@@ -303,7 +303,7 @@ GDPR 主要影响个人数据的处理、用户同意、知情权、删除权等
 
 ### 第 12 题
 
-```details
+```txt
 **问题分析**：
 1. 硬编码货币符号 `$`，无法适应不同货币。
 2. 字符串拼接导致语序问题（不同语言数字位置不同）。
@@ -323,7 +323,7 @@ const formattedPrice = new Intl.NumberFormat('zh-CN', {
 
 ### 第 13 题
 
-```details
+```txt
 **问题分析**：
 `margin-left`、`text-align: left`、`border-left` 都是物理属性，在 RTL 下会导致布局错误。
 
@@ -339,7 +339,7 @@ const formattedPrice = new Intl.NumberFormat('zh-CN', {
 
 ### 第 14 题
 
-```details
+```txt
 **参考方案**：
 
 ```js
@@ -379,7 +379,7 @@ function isRTL(locale) {
 
 ### 第 15 题
 
-```details
+```txt
 **参考方案**：
 
 ```js
