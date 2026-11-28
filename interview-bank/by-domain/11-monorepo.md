@@ -4130,7 +4130,7 @@ turbo run dev --filter=@scope/web...
 **题型**：系统设计题
 **难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：11 Monorepo、A02 Micro Frontend
+**面试知识域**：11 Monorepo、26 微前端
 **标签**：微前端、Monorepo、聚合、qiankun、module federation
 **出现频率**：高频
 **预计回答时长**：15-25 分钟
@@ -8256,7 +8256,7 @@ import { helper } from '@scope/utils/dist/internal/helper';
 <a id="FB-11-CP-A-021"></a>
 ### FB-11-CP-A-021：比较 Turborepo、Nx、Rush 的适用场景
 
-**题型**：对比题
+**题型**：综合开放题
 **难度**：🟡 进阶
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
@@ -8438,7 +8438,7 @@ strict-peer-dependencies=false
 ### FB-11-SC-P-017：Monorepo 中如何设计子包的测试策略？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、测试策略、单元测试、集成测试、affected
@@ -8500,7 +8500,7 @@ strict-peer-dependencies=false
 ### FB-11-EN-P-022：如何优化 Monorepo 的 install 和 build 性能？
 
 **题型**：工程化题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、性能优化、缓存、并行、依赖
@@ -8563,7 +8563,7 @@ strict-peer-dependencies=false
 ### FB-11-SD-P-020：如何设计 Monorepo 的变更影响分析？
 
 **题型**：系统设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、影响分析、依赖图、CI、Turborepo
@@ -8628,7 +8628,7 @@ strict-peer-dependencies=false
 ### FB-11-CP-P-023：Monorepo 中如何处理 Breaking Change？
 
 **题型**：综合开放题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、Breaking Change、SemVer、Migration、兼容性
@@ -8690,7 +8690,7 @@ strict-peer-dependencies=false
 ### FB-11-CO-P-001：Monorepo 中的版本一致性策略有哪些？
 
 **题型**：概念题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、版本策略、fixed、independent、SemVer
@@ -8753,8 +8753,8 @@ strict-peer-dependencies=false
 ### FB-11-SD-R-021：设计一个企业级 Monorepo 治理方案
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、治理、架构、标准化、自动化
 **出现频率**：低频
@@ -8836,8 +8836,8 @@ root/
 ### FB-11-CP-R-019：大型 Monorepo 中的权限和代码所有权如何设计？
 
 **题型**：综合开放题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、权限、CODEOWNERS、代码所有权、治理
 **出现频率**：中频
@@ -8911,8 +8911,8 @@ root/
 ### FB-11-SC-R-001：如何设计 Monorepo 的文档和示例站点？
 
 **题型**：场景设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、文档、Storybook、Docusaurus、示例
 **出现频率**：低频
@@ -8973,8 +8973,8 @@ root/
 ### FB-11-CO-R-001：Monorepo 与 Polyrepo 在长期演进中的取舍
 
 **题型**：概念题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、Polyrepo、架构演进、取舍
 **出现频率**：中频
@@ -9046,8 +9046,8 @@ root/
 ### FB-11-EN-R-001：如何设计 Monorepo 的发布火车？
 
 **题型**：工程化题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：11 Monorepo
 **标签**：Monorepo、发布火车、CI/CD、版本管理
 **出现频率**：低频

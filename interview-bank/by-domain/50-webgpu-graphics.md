@@ -2687,7 +2687,7 @@ Canvas
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、WebGL、图形、GPU、区别
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2745,7 +2745,7 @@ WebGPU 优势：
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、对象、GPUDevice、GPURenderPipeline
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2821,7 +2821,7 @@ GPU -> Adapter -> Device -> Queue/Encoder -> Pass -> Draw/Dispatch。
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、渲染管线、Vertex、Fragment、Pipeline
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2884,7 +2884,7 @@ WebGPU 渲染管线主要阶段：
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Buffer、Texture、资源
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2935,7 +2935,7 @@ Buffer 与 Texture 区别：
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、WGSL、GLSL、着色器
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2985,7 +2985,7 @@ WebGPU 着色器语言：
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、三角形、渲染、入门
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3033,7 +3033,7 @@ WebGPU 渲染三角形步骤：
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、BindGroup、资源绑定、着色器
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3082,7 +3082,7 @@ BindGroup：
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、GPGPU、Compute Shader、计算
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3091,17 +3091,20 @@ BindGroup：
 请说明 WebGPU 中使用 Compute Shader 进行通用计算的基本流程。
 
 **参考答案**：
-WebGPU GPGPU 流程：
 
-1. **编写 Compute Shader**
-2. **创建 Compute Pipeline**
-3. **创建 Storage Buffer**
-4. **创建 BindGroup**
-5. **编码计算命令**
-6. **读取结果**
+WebGPU 用 Compute Shader（计算着色器）做 GPGPU，流程与渲染管线分离：
 
-应用场景：
-- 矩阵运算、图像处理、粒子模拟、机器学习推理。
+1. **编写 Compute Shader（WGSL）**：用 `@compute @workgroup_size(64)` 声明入口，`@builtin(global_invocation_id)` 获取线程全局索引，数据通过 storage buffer 读写；
+2. **创建 Compute Pipeline**：`device.createComputePipeline` 编译着色器模块并确定 bind group layout；
+3. **准备 Buffer**：输入/输出用 `GPUBufferUsage.STORAGE | COPY_SRC/COPY_DST` 的 storage buffer；结果读回还需一个 `MAP_READ` 的 staging buffer（storage buffer 不能直接 map）；
+4. **创建 BindGroup**：把 buffer 绑定到管线的绑定槽位；
+5. **编码并提交**：commandEncoder → `beginComputePass` → setPipeline/setBindGroup → `dispatchWorkgroups(Math.ceil(n / 64))` → end；输出 buffer copyBufferToBuffer 到 staging buffer；
+6. **读回结果**：`stagingBuffer.mapAsync()` 后 getMappedRange 拿到 ArrayBuffer，转 TypedArray 使用。
+
+典型场景：大规模矩阵运算、图像滤镜/后处理、粒子系统模拟、物理计算、端侧机器学习推理（WebNN 之外的通用路径）。
+
+对比 WebGL 时代的 GPGPU（借纹理 + fragment shader 编码计算）：WebGPU 有原生计算管线、显式内存模型和随机读写，不再需要"把数据画成颜色再读像素"的黑魔法。注意事项：数据在 CPU↔GPU 间往返是主要开销，计算量必须足够大才划算；workgroup 大小与数据布局（对齐、stride）直接影响吞吐；浏览器对 buffer 大小与 dispatch 数量有限制，需要分块与能力检测。
+
 
 **评分维度**：
 - 能准确理解问题并给出结构化回答（40%）
@@ -3127,7 +3130,7 @@ WebGPU GPGPU 流程：
 **题型**：概念题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Render Bundle、优化、性能
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3181,7 +3184,7 @@ Render Bundle：
 **题型**：概念题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、MSAA、抗锯齿、多重采样
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3230,7 +3233,7 @@ WebGPU MSAA 实现：
 **题型**：概念题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Occlusion Query、Timestamp Query、查询
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3279,7 +3282,7 @@ WebGPU MSAA 实现：
 **题型**：概念题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、阴影、Shadow Mapping、深度图
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3336,7 +3339,7 @@ WebGPU Shadow Mapping 思路：
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Draw Call、批处理、Instancing
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3399,9 +3402,9 @@ WebGPU Shadow Mapping 思路：
 ### FB-50-CP-R-030：WebGPU 与 Three.js、Babylon.js 等引擎的关系是什么？
 
 **题型**：综合开放题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Three.js、Babylon.js、渲染引擎
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3447,9 +3450,9 @@ WebGPU Shadow Mapping 思路：
 ### FB-50-CP-R-031：设计一个基于 WebGPU 的浏览器端粒子系统。
 
 **题型**：综合开放题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、粒子系统、Compute Shader、GPGPU
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3508,9 +3511,9 @@ WebGPU 粒子系统设计：
 ### FB-50-CP-R-032：WebGPU 在 AI/机器学习推理中的应用有哪些？
 
 **题型**：综合开放题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、AI、机器学习、推理、GPGPU
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3575,9 +3578,9 @@ WebGPU 在 AI/ML 推理中的应用：
 ### FB-50-CP-R-033：WebGPU 的安全性设计有哪些特点？
 
 **题型**：综合开放题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、安全、GPU、验证
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3641,7 +3644,7 @@ WebGPU 安全设计：
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、调试、性能、Profiler
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3703,7 +3706,7 @@ WebGPU 性能调试：
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、Uniform Buffer、性能、资源管理
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3750,9 +3753,9 @@ Uniform Buffer 管理策略：
 ### FB-50-SC-R-031：设计一个基于 WebGPU 的浏览器端 3D 数据可视化引擎。
 
 **题型**：场景设计题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、3D、数据可视化、引擎
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3818,9 +3821,9 @@ WebGPU 3D 数据可视化引擎架构：
 ### FB-50-SC-R-032：WebGPU 的未来发展趋势是什么？
 
 **题型**：场景设计题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、未来、趋势、Web 图形
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3887,7 +3890,7 @@ WebGPU 未来发展趋势：
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGPU、纹理、内存管理、泄漏
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3945,7 +3948,7 @@ WebGPU 纹理内存管理：
 **题型**：概念题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：PBR、渲染、WebGPU、材质
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -4007,7 +4010,7 @@ PBR 原理：
 **题型**：综合开放题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：Instancing、3D、WebGPU、性能
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -4072,7 +4075,7 @@ WebGPU 实现：
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebGPU/Graphics
+**面试知识域**：50 WebGPU / 图形学
 **标签**：WebGL、WebGPU、Shader、GLSL、WGSL
 **出现频率**：高频
 **预计回答时长**：5-8 分钟

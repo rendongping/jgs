@@ -1144,12 +1144,32 @@
       "collapsed": true,
       "items": [
         {
+          "text": "algorithms-core",
+          "link": "/interview-bank/flashcards/algorithms-core"
+        },
+        {
+          "text": "architecture-core",
+          "link": "/interview-bank/flashcards/architecture-core"
+        },
+        {
+          "text": "behavioral-core",
+          "link": "/interview-bank/flashcards/behavioral-core"
+        },
+        {
           "text": "browser-core",
           "link": "/interview-bank/flashcards/browser-core"
         },
         {
+          "text": "engineering-core",
+          "link": "/interview-bank/flashcards/engineering-core"
+        },
+        {
           "text": "js-core",
           "link": "/interview-bank/flashcards/js-core"
+        },
+        {
+          "text": "network-core",
+          "link": "/interview-bank/flashcards/network-core"
         },
         {
           "text": "performance-core",
@@ -1158,6 +1178,22 @@
         {
           "text": "react-core",
           "link": "/interview-bank/flashcards/react-core"
+        },
+        {
+          "text": "README",
+          "link": "/interview-bank/flashcards/README"
+        },
+        {
+          "text": "security-core",
+          "link": "/interview-bank/flashcards/security-core"
+        },
+        {
+          "text": "typescript-core",
+          "link": "/interview-bank/flashcards/typescript-core"
+        },
+        {
+          "text": "vue-core",
+          "link": "/interview-bank/flashcards/vue-core"
         }
       ]
     }

@@ -93,11 +93,20 @@ interview-bank/
 │   ├── senior-frontend-b-120min.md     # 高级 B 卷（Vue 方向，16 题）
 │   ├── architect-frontend-a-120min.md  # 架构师 A 卷（16 题）
 │   └── architect-frontend-b-120min.md  # 架构师 B 卷（16 题）
-├── flashcards/                  # 快问快答（面试前速记）
+├── flashcards/                  # 快问快答（面试前速记，12 套共 297 张卡片）
+│   ├── README.md                # 速记卡索引与使用建议
 │   ├── js-core.md
-│   ├── react-core.md
+│   ├── typescript-core.md
 │   ├── browser-core.md
-│   └── performance-core.md
+│   ├── network-core.md
+│   ├── security-core.md
+│   ├── react-core.md
+│   ├── vue-core.md
+│   ├── algorithms-core.md
+│   ├── engineering-core.md
+│   ├── architecture-core.md
+│   ├── performance-core.md
+│   └── behavioral-core.md
 └── data/                        # 结构化数据（供网站和工具使用）
     ├── questions.json           # 所有题目结构化汇总
     ├── tags.json                # 标签体系
@@ -252,7 +261,7 @@ interview-bank/
 | 题目总数 | 4652 | 3000-5000 |
 | 标签总数 | 3915 | — |
 | 模拟试卷 | 6 | 30+ |
-| 快问快答 | 4 | 12+ |
+| 快问快答 | 12 套（共 297 张卡片） | 12+ |
 | 公司视图（by-company） | 7 个（共 526 题） | 7 |
 | 轮次视图（by-round） | 6 个（共 450 题） | 6 |
 | 覆盖岗位层级 | 4 | 4 |

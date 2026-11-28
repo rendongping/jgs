@@ -14,7 +14,7 @@
 
 ---
 
-## 基础题（101 道）{#basic}
+## 基础题（103 道）{#basic}
 
 <a id="FB-01-CO-B-001"></a>
 ### FB-01-CO-B-001：JavaScript 有哪些数据类型？如何区分原始类型和引用类型？
@@ -81,7 +81,7 @@ console.log(obj1.x); // 2
 <a id="FB-01-CA-B-001"></a>
 ### FB-01-CA-B-001：`==` 和 `===` 的区别？什么情况下推荐使用 `==`？
 
-**题型**：概念题
+**题型**：代码分析题
 **难度**：🟢 基础
 **岗位层级**：初级
 **面试知识域**：01 JavaScript
@@ -602,16 +602,27 @@ arr.reduce((sum, x) => sum + x, 0); // 10
 
 **参考答案**：
 
-- `undefined`：表示"未定义"，变量声明未赋值、对象不存在的属性、函数无返回值时默认返回 `undefined`。
-- `null`：表示"空值"，需要显式赋值，表示此处应该有值但目前为空。
+语义定位不同：`undefined` 表示"还没有值"——变量声明未赋值、访问对象不存在的属性、函数没有 return 时，都由系统自动产生 `undefined`；`null` 表示"此处应该有值但为空"，需要程序员显式赋值，是有意的置空。
+
+关键差异与坑：
 
 ```js
-let a;
-console.log(a); // undefined
+typeof undefined; // "undefined"
+typeof null;      // "object"（历史 bug，改不了）
+null == undefined;  // true（仅此一对宽松相等）
+null === undefined; // false
 
-let b = null;
-console.log(b); // null
+// 默认参数与解构默认值只对 undefined 生效
+function f(a = 1) { return a; }
+f(undefined); // 1
+f(null);      // null
+
+// JSON 序列化差异
+JSON.stringify({ a: undefined, b: null }); // '{"b":null}' —— undefined 字段被丢弃
 ```
+
+工程实践：接口返回"无值"优先用 `null`（序列化可保留字段语义）；判断空值用 `x == null` 可同时覆盖两者（等价于 `x === null || x === undefined`），可选链 `?.` 对两者同样短路。用 `Map` 时注意 `get` 不存在键返回 `undefined`，与"值为 undefined"歧义，需用 `has` 区分。
+
 
 **评分维度**：
 - 说清语义差异（50%）
@@ -654,21 +665,21 @@ console.log('4');
 
 **参考答案**：
 
-```
-1
-4
-3
-2
-```
+输出顺序：`1 4 3 2`。
 
-解释：
+执行过程：
 
-1. `console.log('1')` 同步执行。
-2. `setTimeout` 进入宏任务队列。
-3. `Promise.then` 进入微任务队列。
-4. `console.log('4')` 同步执行。
-5. 同步代码执行完毕后，先清空微任务队列，输出 `3`。
-6. 再执行宏任务队列，输出 `2`。
+1. `console.log('1')` 同步执行，输出 1；
+2. `setTimeout` 的回调进入**宏任务队列**等待；
+3. `Promise.resolve().then` 的回调进入**微任务队列**等待；
+4. `console.log('4')` 同步执行，输出 4；
+5. 当前同步代码（第一个宏任务）执行完毕，事件循环**先清空整个微任务队列**，输出 3；
+6. 微任务清空后（如有渲染时机则先渲染），再取下一个宏任务执行，输出 2。
+
+背后的机制：事件循环每一轮处理"一个宏任务 → 清空所有微任务 →（可能）渲染"。微任务设计目的是让 Promise 回调在当前同步代码结束后、下一次渲染和下一个宏任务之前尽快执行，因此优先级高于 `setTimeout`。
+
+延伸边界：如果 `then` 回调里再注册微任务，它会在同一轮微任务清空中继续执行（连续微任务可以饿死宏任务）；`await x` 之后的代码等价于注册在 `x` 上的微任务；`setTimeout(fn, 0)` 不是"立即执行"，而是最快下一轮宏任务，实际还受浏览器最小延迟（嵌套超过 5 层后约 4ms）限制。
+
 
 **评分维度**：
 - 正确输出顺序（50%）
@@ -7429,16 +7440,132 @@ true
 
 ---
 
+<a id="FB-01-CP-B-004"></a>
+### FB-01-CP-B-004：简述事件循环，宏任务和微任务有什么区别？
+
+**题型**：综合开放题
+**难度**：🟢 基础
+**岗位层级**：初级 / 高级
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：3-5 分钟
+
+**题目描述**：
+简述事件循环，宏任务和微任务有什么区别。
+
+**参考答案**：
+
+核心结论：JavaScript 是单线程的，事件循环（Event Loop）负责调度异步任务——每轮循环先执行一个宏任务，然后清空当前所有微任务，必要时进行页面渲染，再取下一个宏任务。
+
+常见任务分类：
+
+1. **宏任务（Macrotask）**：`script` 整体执行、`setTimeout`、`setInterval`、`setImmediate`（Node.js）、I/O、UI 事件与渲染。
+2. **微任务（Microtask）**：`Promise.then/catch/finally`、`queueMicrotask`、`MutationObserver`，以及 `await` 之后的代码。
+
+关键规则：
+
+1. 微任务在每个宏任务结束后被**整体清空**，而不是只执行一个；微任务执行期间新注册的微任务也在同一轮继续执行。
+2. 因此微任务一定先于下一个宏任务，`setTimeout(fn, 0)` 也无法插队到已排队的微任务前面。
+3. 页面渲染通常发生在“宏任务结束 + 微任务清空”之后，所以在微任务里无限递归注册新微任务（如 `Promise.resolve().then(f)` 中再调 `f`）会饿死渲染和宏任务，页面直接卡死。
+
+```js
+console.log('1');
+setTimeout(() => console.log('2'), 0);
+Promise.resolve().then(() => console.log('3'));
+console.log('4');
+// 输出：1 → 4 → 3 → 2
+```
+
+边界与环境差异：Node.js 的事件循环分 timers / poll / check 等阶段，`process.nextTick` 的优先级高于 Promise 微任务，与浏览器表现不同；`requestAnimationFrame`（渲染前执行）与 `requestIdleCallback`（空闲时执行）有各自独立的调度时机，不要简单归入微任务或宏任务队列。
+
+
+**评分维度**：
+- 说明单线程与事件循环关系（25%）。
+- 正确区分宏任务/微任务（37%）。
+- 能解释执行顺序（38%）。
+
 ---
 
-## 进阶题（A）
+**常见错误**：
 
----
+- 认为 `setTimeout(fn, 0)` 会先于 `Promise.then` 执行——实际上当前宏任务结束后微任务队列会被整体清空，`then` 回调一定排在下一个宏任务之前。
+- 认为微任务每轮只执行一个，忽略“清空整个微任务队列”的规则，导致分析嵌套 `then` 的执行顺序时出错。
+- 把 `requestAnimationFrame`、`requestIdleCallback` 直接归入微任务或宏任务，说不清渲染在事件循环中的时机。
+- 只背浏览器的结论，被追问 Node.js 中 `process.nextTick` 与 `setImmediate` 的顺序时答不出来。
 
-## 进阶题（105 道）{#advanced}
 
 **口头回答版**：
-> 在严格模式下，this 不再被“装箱”为全局对象或包装对象： 全局作用域中的 this 为 undefined（非严格模式下是全局对象 window / globalThis）。 普通函数独立调用时，this 为 undefined，不再指向全局对象。 通过 call / apply 传入原始值时，不会自动装箱为包装对象。
+> - JavaScript 单线程，事件循环负责调度异步任务。 - 宏任务：script 整体、setTimeout/setInterval、I/O、UI 渲染。 - 微任务：Promise.then、MutationObserver、queueMicrotask。 - 流程：执行当前宏任务 → 清空所有微任务 → 渲染（如果需要）→ 取下一个宏任务。
+
+---
+
+<a id="FB-01-CO-B-018"></a>
+
+---
+
+<a id="FB-01-CO-B-018"></a>
+### FB-01-CO-B-018：`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？
+
+**题型**：概念题
+**难度**：🟢 基础
+**岗位层级**：初级 / 高级
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：3-5 分钟
+
+**题目描述**：
+`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用。
+
+**参考答案**：
+
+核心结论：Promise 有三种状态：`pending`（进行中）、`fulfilled`（已成功）、`rejected`（已失败）。状态只能从 `pending` 单向流转到 `fulfilled` 或 `rejected`，一旦落定（settled）就不可再变，之后重复调用 `resolve` / `reject` 会被静默忽略。
+
+链式调用原理：`.then(onFulfilled, onRejected)` 每次调用都返回一个**新的 Promise**，新 Promise 的状态由回调的执行结果决定：
+
+1. 回调返回普通值 → 新 Promise 以该值 `fulfilled`；
+2. 回调抛出异常 → 新 Promise 以该异常 `rejected`；
+3. 回调返回 Promise（或 thenable）→ 新 Promise 跟随它的状态。
+
+`.catch(fn)` 等价于 `.then(undefined, fn)`，只能捕获**它之前**链上的 rejection；错误沿链向下传递，直到遇到第一个能处理它的 `onRejected` 或 `.catch`，处理后链条恢复为 fulfilled 并继续向后执行。
+
+```js
+Promise.resolve(1)
+  .then(v => v + 1)                       // fulfilled: 2
+  .then(() => { throw new Error('x'); })  // rejected
+  .catch(e => { console.log(e.message); return 0; }) // 捕获后恢复 fulfilled: 0
+  .then(v => console.log(v));             // 输出 0
+```
+
+边界注意：`.then()` 不传回调（或传入非函数）时，值和错误会原样透传到下一级（值穿透）；`.finally` 不改变链上传递的值，只用于清理逻辑；对已 settled 的 Promise 再注册 `then` 回调，回调仍以微任务形式异步执行，不会同步触发。
+
+
+**评分维度**：
+- 状态说明正确（28%）。
+- 状态不可变（29%）。
+- 链式调用机制说明清楚（43%）。
+
+---
+
+**常见错误**：
+
+- 认为 Promise 状态可以反复切换，例如先 `resolve` 后又 `reject` 期待后者生效——一旦 settled，后续调用被静默忽略。
+- 认为 `.then` 返回的是同一个 Promise 实例，解释不了“回调返回新 Promise 会被展开”这一链式行为。
+- 认为 `.catch` 能捕获它**之后** `.then` 回调里抛出的错误——`.catch` 只能处理它之前链上的 rejection。
+- 说不出“`.catch` 捕获后链恢复为 fulfilled”这一点，误以为捕获后整条链就终止了。
+
+
+**口头回答版**：
+> - 三种状态：pending、fulfilled、rejected。 - 状态一旦改变就不可再次改变。 - .then 接收两个参数：onFulfilled 和 onRejected。 - .catch 等价于 .then(null, onRejected)。
+
+---
+
+<a id="FB-01-CD-A-007"></a>
+
+---
+
+## 进阶题（112 道）{#advanced}
 
 <a id="FB-01-CD-A-001"></a>
 ### FB-01-CD-A-001：手写 `call`、`apply`、`bind`。
@@ -15441,10 +15568,434 @@ true
 > 输出 undefined 2、1 undefined、false、true。new 的流程是：建对象、链原型、以它为 this 执行构造器、最后看返回值——返回对象就用返回的对象，返回原始值就忽略。Foo 返回了 {b:2}，所以 f 就是那个字面量，this.a 丢在被废弃的临时对象上，f 的原型也不是 Foo.prototype，instanceof 是 false；Bar 返回原始值 100 被忽略，b 是正常实例。这个特性能做防御性构造器和单例，但会让 instanceof 失效，工程规范里一般禁止这么写。
 ---
 
-## 深入题（15 道）{#proficient}
+<a id="FB-01-CD-A-007"></a>
+### FB-01-CD-A-007：手写一个 `Promise.all`，并说明其特点。
+
+**题型**：手写代码题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+手写一个 `Promise.all`，并说明其特点。。
+
+**参考答案**：
+
+```js
+function promiseAll(iterable) {
+  return new Promise((resolve, reject) => {
+    const arr = Array.from(iterable);
+    const result = new Array(arr.length);
+    let count = 0;
+    if (arr.length === 0) return resolve([]);
+
+    arr.forEach((item, index) => {
+      Promise.resolve(item).then(
+        value => {
+          result[index] = value;
+          count++;
+          if (count === arr.length) resolve(result);
+        },
+        reason => reject(reason)
+      );
+    });
+  });
+}
+```
+
+特点：
+- 输入可以是可迭代对象。
+- 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。
+- 任一 reject 就 reject。
+- 非 Promise 值会包装为 resolved Promise。
+
+**评分维度**：
+- 代码正确（50%）。
+- 处理空数组（12%）。
+- 说明结果顺序和失败短路特性（38%）。
+
+---
+
+**常见错误**：
+
+- 用 `results.push(value)` 收集结果，导致结果顺序等于完成顺序而非输入顺序——正确做法是按下标 `result[index] = value` 存放。
+- 忘记处理空数组/空可迭代对象，`count === arr.length` 永远不成立，返回的 Promise 永远 pending。
+- 不用 `Promise.resolve(item)` 包装元素，传入普通值（如数字、字符串）时直接调用 `.then` 抛 TypeError。
+- 不理解“首个 reject 立即短路”的语义，写成等所有任务都结束后才取第一个错误 reject；或重复调用 `resolve`/`reject` 却说不清为什么不会出错（Promise 已 settled 后再次调用被忽略）。
+
 
 **口头回答版**：
-> CommonJS 在运行时同步加载模块： - require 第一次执行时会完整执行模块代码并缓存 module.exports 对象。 - 循环依赖时，后执行的模块拿到的可能是尚未完成赋值的 exports 对象。 - 因为导出的是值的拷贝，后续再修改 exports，已经拿到引用的模块不会感知。
+> （代码示例） 特点： - 输入可以是可迭代对象。 - 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。 - 任一 reject 就 reject。 - 非 Promise 值会包装为 resolved Promise。
+
+---
+
+<a id="FB-01-CO-A-009"></a>
+
+---
+
+<a id="FB-01-CO-A-009"></a>
+### FB-01-CO-A-009：如何理解 `this` 的绑定规则？优先级是怎样的？
+
+**题型**：概念题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+如何理解 `this` 的绑定规则？优先级是怎样的。
+
+**参考答案**：
+
+核心结论：`this` 在函数**调用时**确定，而不是定义时。四种绑定规则的优先级从高到低：`new` 绑定 > 显式绑定（`call` / `apply` / `bind`）> 隐式绑定（对象方法调用）> 默认绑定（独立调用）。
+
+四种规则：
+
+1. **默认绑定**：`foo()` 独立调用，非严格模式下指向全局对象，严格模式下为 `undefined`。
+2. **隐式绑定**：`obj.foo()` 指向 `obj`；只看调用点**最后一层**对象——`a.b.foo()` 中 `this` 是 `b`；把方法赋值给变量再调用会丢失隐式绑定，退化为默认绑定。
+3. **显式绑定**：`foo.call(obj)` 强制指定；`bind` 产生硬绑定，绑定后的函数再被 `call` / `apply` 调用也无法改向。
+4. **`new` 绑定**：构造调用时 `this` 指向新创建的实例，优先级最高——即使是被 `bind` 过的函数，`new` 也会让 `this` 指向新实例（但 `bind` 预设的参数仍会传入）。
+
+验证优先级：
+
+```js
+function foo() { console.log(this.a); }
+const obj = { a: 2, foo };
+
+obj.foo();               // 2 —— 隐式绑定
+obj.foo.call({ a: 3 });  // 3 —— 显式绑定优先于隐式绑定
+
+const bound = foo.bind({ a: 4 });
+bound.call({ a: 5 });    // 4 —— bind 硬绑定不可再改向
+new bound();             // undefined —— new 绑定优先级最高，this 是新实例（实例上没有 a）
+```
+
+例外：箭头函数没有自己的 `this`，词法继承外层作用域，不纳入上述优先级；`setTimeout`、事件监听等回调中的 `this` 要看宿主以什么方式调用它。
+
+
+**评分维度**：
+- 四种规则说明清楚（50%）。
+- 优先级正确（37%）。
+- 提到箭头函数例外（13%）。
+
+---
+
+**常见错误**：
+
+- 说“this 指向函数自身”或“指向定义它的对象”，不理解 `this` 在调用时动态绑定。
+- 把隐式绑定看成整条属性链，认为 `a.b.c.foo()` 中 `this` 是 `a`——实际只取最后一个调用对象 `c`。
+- 认为 `bind` 后的函数还能被 `call` 改向，或认为 `bind` 优先级高于 `new`——硬绑定高于 `call`/`apply`，但 `new` 高于一切显式绑定。
+- 把箭头函数也套进四种绑定规则里分析，忽略它词法继承外层 `this`、不受调用方式影响的特例。
+
+
+**口头回答版**：
+> 四种绑定： 1. 默认绑定：独立调用，非严格模式指向全局，严格模式 undefined。 2. 隐式绑定：通过对象调用，指向该对象。 3. 显式绑定：call/apply/bind。 4. new 绑定：指向新创建的实例。
+
+---
+
+<a id="FB-01-CO-A-010"></a>
+
+---
+
+<a id="FB-01-CO-A-010"></a>
+### FB-01-CO-A-010：原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？
+
+**题型**：概念题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+原型链是什么？`__proto__`、`prototype`、`constructor` 的关系。
+
+**参考答案**：
+
+- 每个对象都有 `__proto__`（内部 `[[Prototype]]`），指向其原型对象。
+- 构造函数有 `prototype` 属性，指向原型对象；实例的 `__proto__` 指向构造函数的 `prototype`。
+- 原型对象有 `constructor` 属性，指回构造函数。
+- 查找属性时，先自身，再沿 `__proto__` 向上找，直到 `null`，形成原型链。
+
+```js
+function Foo() {}
+const f = new Foo();
+f.__proto__ === Foo.prototype;
+Foo.prototype.constructor === Foo;
+Foo.prototype.__proto__ === Object.prototype;
+Object.prototype.__proto__ === null;
+```
+
+**评分维度**：
+- 三个概念区分清楚（50%）。
+- 能画图或写关系式（25%）。
+- 解释属性查找机制（25%）。
+
+---
+
+**常见错误**：
+
+- 认为所有对象都有 `prototype` 属性——只有函数才有 `prototype`；普通对象（如 `{}`）只有内部 `[[Prototype]]`（通过 `__proto__` / `Object.getPrototypeOf` 访问）。
+- 把 `constructor` 当成实例自身属性——它实际定义在原型对象上；手动重写 `Foo.prototype = {...}` 后忘记补回 `constructor`，会导致 `instance.constructor` 错误地沿链指向 `Object`。
+- 认为原型链的终点是 `Object.prototype`——实际 `Object.prototype.__proto__ === null`，查找链在 `null` 处终止。
+- 分不清两个方向：`实例.__proto__ === 构造函数.prototype`，而 `构造函数.__proto__ === Function.prototype`（函数本身也是对象）。
+
+
+**口头回答版**：
+> - 每个对象都有 __proto__（内部 [[Prototype]]），指向其原型对象。 - 构造函数有 prototype 属性，指向原型对象；实例的 __proto__ 指向构造函数的 prototype。 - 原型对象有 constructor 属性，指回构造函数。 - 查找属性时，先自身，再沿 __proto__ 向上找，直到 null，形成原型链。
+
+---
+
+<a id="FB-01-CP-A-001"></a>
+
+---
+
+<a id="FB-01-CP-A-001"></a>
+### FB-01-CP-A-001：ES6 模块与 CommonJS 模块有什么区别？
+
+**题型**：综合开放题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+ES6 模块与 CommonJS 模块有什么区别。
+
+**参考答案**：
+
+- 语法：ESM 用 `import`/`export`；CommonJS 用 `require`/`module.exports`。
+- 加载时机：ESM 是静态的，编译时确定依赖，支持 Tree Shaking；CommonJS 是动态的，运行时确定。
+- 输出：CommonJS 输出的是值的拷贝，修改内部状态不会影响引用方；ESM 输出的是值的引用（只读）。
+- 顶层 this：ESM 模块顶层 `this` 是 `undefined`；CommonJS 是 `module.exports`。
+- 循环依赖：两者都能处理，但 ESM 的静态结构更易于分析和优化。
+
+**评分维度**：
+- 语法和加载时机差异（37%）。
+- 值引用 vs 拷贝（38%）。
+- Tree Shaking 相关（25%）。
+
+---
+
+**常见错误**：
+
+- 认为 CommonJS 的导出是“引用”——实际导入方拿到的是 `require` 时刻的值快照（对象则为该对象当时的引用），之后导出方修改基本类型导出不会同步到导入方。
+- 认为静态 `import` 可以写进 `if` 分支或函数体——它只能出现在模块顶层；条件加载必须用动态 `import()`，且它返回 Promise 而不是模块对象本身。
+- 认为可以对 `import` 进来的绑定重新赋值——ESM 的导入绑定是只读的，赋值会抛 TypeError。
+- 说不清 Tree Shaking 为什么依赖 ESM：ESM 依赖关系编译期静态可确定，而 CommonJS 的 `require(...)` 是运行时任意表达式，打包器无法静态分析。
+
+
+**口头回答版**：
+> - 语法：ESM 用 import/export；CommonJS 用 require/module.exports。 - 加载时机：ESM 是静态的，编译时确定依赖，支持 Tree Shaking；CommonJS 是动态的，运行时确定。 - 输出：CommonJS 输出的是值的拷贝，修改内部状态不会影响引用方；ESM 输出的是值的引用（只读）。 - 顶层 this：ESM 模块顶层 this 是 undefined；CommonJS 是 module.exports。
+
+---
+
+<a id="FB-01-CA-A-004"></a>
+
+---
+
+<a id="FB-01-CA-A-004"></a>
+### FB-01-CA-A-004：解释 `async/await` 的执行过程，下面代码输出什么？
+
+```js
+async function async1() {
+  console.log("async1 start");
+  await async2();
+  console.log("async1 end");
+}
+async function async2() { console.log("async2"); }
+console.log("script start");
+async1();
+console.log("script end");
+```
+
+**题型**：代码分析题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+解释 `async/await` 的执行过程，下面代码输出什么？
+
+```js
+async function async1() {
+  console.log("async1 start");
+  await async2();
+  console.log("async1 end");
+}
+async function async2() { console.log("async2"); }
+console.log("script start");
+async1();
+console.log("script end");
+```。
+
+**参考答案**：
+
+输出：
+
+```
+script start
+async1 start
+async2
+script end
+async1 end
+```
+
+解析：
+- `async1` 调用后立即执行同步部分，输出 `async1 start`。
+- `await async2()` 先执行 `async2()` 的同步部分，输出 `async2`。
+- `await` 后面的代码被放入微任务队列。
+- 同步代码继续输出 `script end`。
+- 清空微任务，输出 `async1 end`。
+
+**评分维度**：
+- 输出正确（37%）。
+- 解释 await 后代码入微任务（38%）。
+- 能区分同步与异步部分（25%）。
+
+---
+
+**常见错误**：
+
+- 认为 `await async2()` 整行都被推迟——实际 `await` 右边的表达式**同步求值**，`async2()` 立即执行输出 `async2`，只有 `await` 之后的代码才被包装进微任务。
+- 认为 `async1 end` 会在 `script end` 之前输出，不理解 `await` 等价于把后续代码放进 `Promise.then`，必须等当前同步执行栈清空后才轮到微任务。
+- 答对了输出顺序，但用“async 函数整个是同步执行的”来解释——正确说法是 async 函数从调用点同步执行到第一个 `await`，此后挂起并让出主线程。
+
+
+**口头回答版**：
+> 输出： （代码示例） 解析： - async1 调用后立即执行同步部分，输出 async1 start。 - await async2() 先执行 async2() 的同步部分，输出 async2。 - await 后面的代码被放入微任务队列。 - 同步代码继续输出 script end。
+
+---
+
+<a id="FB-01-CO-A-011"></a>
+
+---
+
+<a id="FB-01-CO-A-011"></a>
+### FB-01-CO-A-011：解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？
+
+**题型**：概念题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些。
+
+**参考答案**：
+
+- 主流引擎使用可达性分析（标记-清除）+ 分代回收。
+- 从根对象出发，能访问到的对象保留，访问不到的回收。
+- V8 分新生代（Scavenge 算法）和老生代（标记-清除/整理/增量标记）。
+
+常见内存泄漏：
+1. 意外创建全局变量。
+2. 闭包持有不再使用的大对象。
+3. 定时器/事件监听未清除。
+4. DOM 引用未释放。
+5. console.log 的对象被 DevTools 持有。
+
+**评分维度**：
+- 可达性分析说明（37%）。
+- 分代回收提及（25%）。
+- 至少列出 3 种内存泄漏（38%）。
+
+---
+
+**常见错误**：
+
+- 把 JavaScript 的 GC 讲成引用计数——主流引擎使用可达性分析（标记-清除）；引用计数无法处理循环引用（`a.b = b; b.a = a` 时双方计数都不为 0）。
+- 认为“不再使用的对象一定会被回收”——只要存在从 GC Roots（全局对象、当前调用栈、未清理的定时器回调等）出发的可达引用链，对象就存活；泄漏的本质是**意外持有了一条可达引用**。
+- 列泄漏场景只会说“闭包”，分不清“闭包持有大对象不释放”与“合理使用闭包”的区别，也列不出定时器未 `clearInterval`、事件监听未移除、缓存 Map 无限增长这些更常见的工程泄漏源。
+- 排查手段只会“看任务管理器内存”，不会用 Chrome DevTools 的 Heap Snapshot 对比快照、Allocation Timeline 定位分配点来确认泄漏对象。
+
+
+**口头回答版**：
+> - 主流引擎使用可达性分析（标记-清除）+ 分代回收。 - 从根对象出发，能访问到的对象保留，访问不到的回收。 - V8 分新生代（Scavenge 算法）和老生代（标记-清除/整理/增量标记）。 常见内存泄漏： 1. 意外创建全局变量。
+
+---
+
+<a id="FB-01-CD-A-008"></a>
+
+---
+
+<a id="FB-01-CD-A-008"></a>
+### FB-01-CD-A-008：什么是函数柯里化（Currying）？手写实现。
+
+**题型**：手写代码题
+**难度**：🟡 进阶
+**岗位层级**：高级 / 专家
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：5-8 分钟
+
+**题目描述**：
+什么是函数柯里化（Currying）？手写实现。。
+
+**参考答案**：
+
+柯里化是把接受多个参数的函数转换成一系列接受单一参数的函数。
+
+```js
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn.apply(this, args);
+    } else {
+      return function(...args2) {
+        return curried.apply(this, args.concat(args2));
+      };
+    }
+  };
+}
+
+function sum(a, b, c) { return a + b + c; }
+const curriedSum = curry(sum);
+console.log(curriedSum(1)(2)(3)); // 6
+console.log(curriedSum(1, 2)(3)); // 6
+```
+
+**评分维度**：
+- 概念解释清楚（25%）。
+- 实现支持分步传参（37%）。
+- 实现支持一次性传多个参数（25%）。
+- 能说明应用场景（13%）。
+
+---
+
+**常见错误**：
+
+- 只支持逐参调用 `curriedSum(1)(2)(3)`，混合传参 `curriedSum(1, 2)(3)` 时参数没有累积——正确做法是每级把新旧参数 `concat` 后递归调用 `curried`。
+- 用 `fn.length` 判断参数是否收齐，却不知道带默认参数或 rest 参数的函数 `length` 会偏小甚至为 0，导致柯里化提前触发执行。
+- 把柯里化和偏函数（partial application）混为一谈——偏函数是“预先固定前几个参数、一次收齐剩余参数”，不要求逐参单参调用。
+- 递归里丢失 `this`（直接 `curried(args)` 而非 `curried.apply(this, args)`），柯里化对象方法时 `this` 指向错误。
+
+
+**口头回答版**：
+> 柯里化是把接受多个参数的函数转换成一系列接受单一参数的函数。
+
+---
+
+<a id="FB-01-PE-P-001"></a>
+
+---
+
+## 深入题（24 道）{#proficient}
 
 <a id="FB-01-CO-P-001"></a>
 ### FB-01-CO-P-001：解释 V8 的垃圾回收机制。
@@ -16533,10 +17084,579 @@ function getPermissions() {
 > 路由拦截与权限校验系统应在全局守卫中根据角色/权限判断，支持异步拉取并做降级和缓存。
 ---
 
-## 架构题（5 道）{#architect}
+<a id="FB-01-PE-P-001"></a>
+### FB-01-PE-P-001：V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。
+
+**题型**：性能优化题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。。
+
+**参考答案**：
+
+- V8 执行流程：源代码 → 词法/语法分析生成 AST → Ignition 解释器生成字节码并执行 → TurboFan 对热点代码编译为优化机器码。
+- Ignition：解释执行字节码，节省内存。
+- TurboFan：基于类型反馈做推测优化，生成高性能机器码；若假设被打破则反优化。
+- 隐藏类（Hidden Class）：V8 为结构相同的对象创建共享的隐藏类，属性按偏移访问，加速查找。
+- 内联缓存（Inline Caching）：缓存属性访问的位置，避免重复查找。
+
+优化建议：
+- 对象初始化时声明完整属性，避免动态增删。
+- 函数参数类型保持稳定，避免反优化。
+
+**评分维度**：
+- 执行流程完整（30%）。
+- Ignition/TurboFan 作用（20%）。
+- 隐藏类和内联缓存解释（30%）。
+- 能给出性能优化建议（20%）。
+
+---
+
+**常见错误**：
+
+- 认为 V8 把 JS 源码直接编译成机器码执行，说不出“AST → Ignition 字节码 → TurboFan 优化机器码”的流水线，也不知道字节码的意义是兼顾启动速度与内存占用。
+- 认为隐藏类是开发者可见的类——它是 V8 内部为“形状相同”的对象共享的结构描述；动态增删属性（`delete obj.x`、不按声明顺序赋值）会打散隐藏类、退化为字典模式的慢属性。
+- 只讲优化不讲反优化（deopt）：TurboFan 基于类型反馈做推测编译，一旦函数收到的实参类型变了（如一会儿 number 一会儿 string），就会丢弃优化机器码回退到字节码。
+- 把内联缓存（IC）说成“缓存函数返回值”——IC 缓存的是**属性在对象中的偏移位置**（及方法查找结果），分单态/多态/超态，单态最快。
+
 
 **口头回答版**：
-> Proxy 用于定义对象基本操作的自定义行为（拦截），Reflect 则提供了一组与 Proxy trap 一一对应的默认操作方法。 保持默认行为：在 trap 中通过 Reflect 调用默认实现，避免手动实现带来的遗漏。 正确传递 receiver：尤其是 get / set trap 中，Reflect.get(target, key, receiver) 会把 this 绑定正确传递，避免访问原型链或 getter/setter 时 this 错误。 如果写 target[key]，this 会指向 target 而不是 child，导致结果错误。
+> - V8 执行流程：源代码 → 词法/语法分析生成 AST → Ignition 解释器生成字节码并执行 → TurboFan 对热点代码编译为优化机器码。 - Ignition：解释执行字节码，节省内存。 - TurboFan：基于类型反馈做推测优化，生成高性能机器码；若假设被打破则反优化。 - 隐藏类（Hidden Class）：V8 为结构相同的对象创建共享的隐藏类，属性按偏移访问，加速查找。
+
+---
+
+<a id="FB-01-SD-P-001"></a>
+
+---
+
+<a id="FB-01-SD-P-001"></a>
+### FB-01-SD-P-001：设计一个支持取消的 Promise，并解释实现原理。
+
+**题型**：系统设计题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+设计一个支持取消的 Promise，并解释实现原理。。
+
+**参考答案**：
+
+可以通过包装 Promise 并暴露 `abort` 方法实现。
+
+```js
+function makeCancelable(promise) {
+  let rejected = false;
+  const wrapped = new Promise((resolve, reject) => {
+    promise.then(
+      value => rejected ? reject({ canceled: true }) : resolve(value),
+      reason => rejected ? reject({ canceled: true }) : reject(reason)
+    );
+  });
+  return {
+    promise: wrapped,
+    cancel() { rejected = true; }
+  };
+}
+```
+
+更好的方式是使用 AbortController（现代浏览器/Node）。
+
+**评分维度**：
+- 提供可取消的封装思路（37%）。
+- 能处理异步结果到来后的取消（38%）。
+- 提到 AbortController 标准方案（25%）。
+
+---
+
+**常见错误**：
+
+- 认为取消后底层异步操作（fetch、定时器）也随之停止——包装方案只是让包装 Promise 以 `canceled` reject，原始 Promise 和网络/定时器副作用仍在运行；真正中断需要 `AbortController` 把 `signal` 传给 fetch 等底层 API。
+- 没处理“结果晚到”的竞态：`cancel()` 之后结果才到达时说不清谁先谁后——正确做法是在 settle 回调里统一检查 `canceled` 标志，而不是在 `cancel()` 里直接 reject。
+- 让取消后的 Promise 永远 pending（既不 resolve 也不 reject），导致调用方 `await` 挂起、`.finally` 不执行，清理逻辑和资源释放全部失效。
+- 试图给原生 Promise 实例“加”一个 cancel 方法——原生 Promise 一旦创建不可取消，只能返回 `{ promise, cancel }` 这样的新包装对象。
+
+
+**口头回答版**：
+> 可以通过包装 Promise 并暴露 abort 方法实现。 （代码示例） 更好的方式是使用 AbortController（现代浏览器/Node）。
+
+---
+
+<a id="FB-01-CD-P-004"></a>
+
+---
+
+<a id="FB-01-CD-P-004"></a>
+### FB-01-CD-P-004：如何实现一个响应式系统（类似 Vue3 的 reactive）？
+
+**题型**：手写代码题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+如何实现一个响应式系统（类似 Vue3 的 reactive）。
+
+**参考答案**：
+
+核心：使用 Proxy 拦截对象的 get/set，在 get 时收集依赖，在 set 时触发依赖。
+
+```js
+let activeEffect = null;
+function effect(fn) {
+  activeEffect = fn;
+  fn();
+  activeEffect = null;
+}
+
+function reactive(obj) {
+  return new Proxy(obj, {
+    get(target, key) {
+      track(target, key);
+      return target[key];
+    },
+    set(target, key, value) {
+      target[key] = value;
+      trigger(target, key);
+      return true;
+    }
+  });
+}
+
+const depsMap = new WeakMap();
+function track(target, key) {
+  if (!activeEffect) return;
+  let dep = depsMap.get(target);
+  if (!dep) { dep = new Map(); depsMap.set(target, dep); }
+  let effects = dep.get(key);
+  if (!effects) { effects = new Set(); dep.set(key, effects); }
+  effects.add(activeEffect);
+}
+function trigger(target, key) {
+  const dep = depsMap.get(target);
+  if (!dep) return;
+  const effects = dep.get(key);
+  effects && effects.forEach(fn => fn());
+}
+
+const state = reactive({ count: 0 });
+effect(() => console.log(state.count));
+state.count++; // 触发重新执行
+```
+
+**评分维度**：
+- 使用 Proxy 拦截（20%）。
+- 收集依赖与触发依赖逻辑正确（40%）。
+- 使用 WeakMap/Map/Set 组织依赖（20%）。
+- 提到嵌套对象、数组、computed 等可扩展点（20%）。
+
+---
+
+**常见错误**：
+
+- `set` trap 里先 `trigger` 再赋值（订阅者读到旧值），或漏掉 `return true`——严格模式下 Proxy 的 set 返回 falsy 会直接抛 TypeError。
+- `effect` 用单个全局变量存当前副作用，没处理嵌套 effect（effect 回调里再注册 effect），`activeEffect` 被覆盖后依赖收集错乱——正确做法是用栈保存和恢复。
+- `get` 时直接返回 `target[key]`，嵌套对象不是 reactive，修改 `state.a.b` 不会触发更新——需要在 get 中对对象值递归 `reactive`（或懒代理）。
+- 用普通 `Map` 存 target → deps 映射而不是 `WeakMap`，被代理对象永远无法被 GC，造成内存泄漏；trigger 时直接遍历正在增删的 Set 还可能死循环（Vue3 会复制一份再执行）。
+
+
+**口头回答版**：
+> 核心：使用 Proxy 拦截对象的 get/set，在 get 时收集依赖，在 set 时触发依赖。
+
+---
+
+<a id="FB-01-CO-P-007"></a>
+
+---
+
+<a id="FB-01-CO-P-007"></a>
+### FB-01-CO-P-007：解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？
+
+**题型**：概念题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的。
+
+**参考答案**：
+
+循环依赖：A 依赖 B，B 又依赖 A。
+
+CommonJS：
+- 加载时先执行部分 A，遇到 `require(B)` 转去执行 B；B 中又 `require(A)`，此时 A 的 `module.exports` 可能是不完整对象，B 拿到的是半成品；B 执行完回到 A。
+- 由于输出的是拷贝，B 对 A 的修改不会反映到 A 的后续执行。
+
+ESM：
+- 编译阶段先构建依赖图，再执行模块。
+- 循环依赖时，模块的导出绑定是活的引用，后执行的模块修改会影响先执行模块的引用。
+- 但仍需避免在模块顶层就使用对方未初始化的导出。
+
+**评分维度**：
+- 解释循环依赖现象（20%）。
+- CommonJS 执行过程和拷贝问题（30%）。
+- ESM 静态分析与活绑定（30%）。
+- 能给出避免循环依赖的建议（20%）。
+
+---
+
+**常见错误**：
+
+- 认为 ESM 循环依赖“没有坑”——活绑定只保证**最终**能拿到值；在模块顶层立即读取对方尚未执行的 `let`/`const` 导出，会触发 TDZ 抛 `ReferenceError`。
+- 认为 CommonJS 循环依赖时拿到的一定是 `undefined`——实际拿到的是**当时的 `module.exports` 半成品对象**：引用之后挂载的属性可见，但 `require` 时刻之后被整体替换的导出不会反映回来。
+- 建议“改用 ESM 就能根治循环依赖”，不提真正的治理手段：提取公共模块、依赖倒置（注入替代直接 import）、用 madge / dependency-cruiser 在 CI 中检测环。
+- 解释不清为什么把 `require` 挪进函数体（延迟到使用时再取）可以规避 CommonJS 的半成品问题——因为那时对方模块已执行完毕，缓存里是完整导出。
+
+
+**口头回答版**：
+> 循环依赖：A 依赖 B，B 又依赖 A。 CommonJS： - 加载时先执行部分 A，遇到 require(B) 转去执行 B；B 中又 require(A)，此时 A 的 module.exports 可能是不完整对象，B 拿到的是半成品；B 执行完回到 A。 - 由于输出的是拷贝，B 对 A 的修改不会反映到 A 的后续执行。 ESM： - 编译阶段先构建依赖图，再执行模块。
+
+---
+
+<a id="FB-01-CP-P-001"></a>
+
+---
+
+<a id="FB-01-CP-P-001"></a>
+### FB-01-CP-P-001：解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？
+
+**题型**：综合开放题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty。
+
+**参考答案**：
+
+- Proxy：代理对象，可拦截 13 种基本操作（get、set、has、deleteProperty、ownKeys 等）。
+- Reflect：提供与 Proxy 处理器对应的方法，规范对象操作，返回值便于判断成功/失败。
+
+Vue3 选择 Proxy 的原因：
+- `Object.defineProperty` 只能监听已有属性的 get/set，无法监听新增/删除属性、数组索引、Map/Set 等。
+- Proxy 可以监听更多操作，性能更好，API 更自然。
+- Proxy 监听的是整个对象，不需要递归遍历初始化所有属性。
+
+**评分维度**：
+- Proxy/Reflect 基本概念（37%）。
+- 列出 defineProperty 的局限（38%）。
+- 说明 Proxy 的优势（25%）。
+
+---
+
+**常见错误**：
+
+- 说 `Object.defineProperty` “完全监听不到数组”——它能监听已有索引的读写，监听不到的是**索引新增、`length` 修改和 `push` 等方法调用**，Vue2 因此重写了数组的 7 个变更方法。
+- 笼统地说 Proxy“性能更好”——Proxy 每次访问都有 trap 开销，真正优势是**惰性**：只在 get 到时才递归代理嵌套对象；而 defineProperty 初始化时就要递归遍历全部属性，大对象首屏成本高。
+- 在 `get`/`set` trap 里用 `target[key]` 直接读写而不把 `receiver` 传给 `Reflect.get/set`——经过原型链访问时 getter/setter 里的 `this` 会指错对象。
+- 认为 Proxy 可以透明代理一切对象——代理 `Map`/`Set`/`Date` 等有内部槽的对象时，调用其方法会因 `this` 缺少内部槽而抛错（如 `Map.prototype.get called on incompatible receiver`），Vue3 中需要特殊处理。
+
+
+**口头回答版**：
+> - Proxy：代理对象，可拦截 13 种基本操作（get、set、has、deleteProperty、ownKeys 等）。 - Reflect：提供与 Proxy 处理器对应的方法，规范对象操作，返回值便于判断成功/失败。 Vue3 选择 Proxy 的原因： - Object.defineProperty 只能监听已有属性的 get/set，无法监听新增/删除属性、数组索引、Map/Set 等。 - Proxy 可以监听更多操作，性能更好，API 更自然。
+
+---
+
+<a id="FB-01-SD-P-002"></a>
+
+---
+
+<a id="FB-01-SD-P-002"></a>
+### FB-01-SD-P-002：如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。
+
+**题型**：系统设计题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。。
+
+**参考答案**：
+
+错误监控：
+- `window.onerror` 捕获同步/运行时错误。
+- `window.addEventListener('error')` 捕获资源加载错误。
+- `window.addEventListener('unhandledrejection')` 捕获未处理 Promise 拒绝。
+- 使用 Error Boundary（React）等框架能力。
+
+性能采集：
+- Performance API：`performance.timing`、`PerformanceObserver`。
+- 采集 FCP、LCP、CLS、TTFB、FID 等 Web Vitals。
+
+数据上报：
+- 使用 `navigator.sendBeacon` 或图片 `src` 进行可靠上报。
+- 合并批量上报，失败重试，本地队列持久化（localStorage/IndexedDB）。
+- 采样率控制、敏感信息脱敏。
+
+SDK 设计：
+- 插件化架构，按需加载。
+- 兼容旧浏览器，错误自愈。
+- 不阻塞业务主线程。
+
+**评分维度**：
+- 错误监控手段完整（30%）。
+- 性能指标与 API 正确（30%）。
+- 上报机制考虑可靠性（30%）。
+- SDK 架构设计合理（10%）。
+
+---
+
+**常见错误**：
+
+- 只监听 `window.onerror`，漏掉资源加载错误（需 `addEventListener('error', ..., true)` 在捕获阶段监听）和未处理的 Promise rejection（`unhandledrejection`），线上大量错误采不到。
+- 每条埋点/错误都即时发请求，流量高峰时打爆服务端还拖慢页面——没有批量合并、`sendBeacon`（页面卸载时可靠发送）、失败重试加本地队列（localStorage/IndexedDB）的兜底设计。
+- 不做去重和采样：同一错误应按指纹（message + stack 前 N 行）聚合，PV 级埋点按比例采样，否则存储和告警成本失控。
+- 忽略数据合规与脱敏，把 URL 中的 token、表单里的手机号/身份证等敏感信息原样上报。
+
+
+**口头回答版**：
+> 错误监控： - window.onerror 捕获同步/运行时错误。 - window.addEventListener('error') 捕获资源加载错误。 - window.addEventListener('unhandledrejection') 捕获未处理 Promise 拒绝。 - 使用 Error Boundary（React）等框架能力。
+
+---
+
+<a id="FB-01-CD-P-005"></a>
+
+---
+
+<a id="FB-01-CD-P-005"></a>
+### FB-01-CD-P-005：手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？
+
+**题型**：手写代码题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些。
+
+**参考答案**：
+
+核心实现结构：
+
+```js
+class MyPromise {
+  constructor(executor) {
+    this.state = 'pending';
+    this.value = undefined;
+    this.reason = undefined;
+    this.onFulfilledCallbacks = [];
+    this.onRejectedCallbacks = [];
+
+    const resolve = (value) => {
+      if (this.state === 'pending') {
+        this.state = 'fulfilled';
+        this.value = value;
+        this.onFulfilledCallbacks.forEach((fn) => fn());
+      }
+    };
+
+    const reject = (reason) => {
+      if (this.state === 'pending') {
+        this.state = 'rejected';
+        this.reason = reason;
+        this.onRejectedCallbacks.forEach((fn) => fn());
+      }
+    };
+
+    try {
+      executor(resolve, reject);
+    } catch (err) {
+      reject(err);
+    }
+  }
+
+  then(onFulfilled, onRejected) {
+    // 返回新 Promise，用 queueMicrotask 异步执行回调
+    // 处理 thenable、循环引用、异常等情况
+  }
+}
+```
+
+关键点：
+1. 三种状态，状态只能从 pending 变为 fulfilled/rejected，且不可逆。
+2. `then` 必须返回新的 Promise，支持链式调用。
+3. `then` 回调必须异步执行（微任务）。
+4. 处理 thenable：如果回调返回值是对象/函数且有 `then` 方法，按 Promise 处理。
+5. 防止循环引用：`promise2 === x` 时抛出 TypeError。
+6. `catch` 是 `then(null, onRejected)` 的语法糖。
+
+**评分维度**：
+- 状态机设计正确（25%）。
+- then 返回新 Promise 并异步执行（25%）。
+- 处理 thenable 和循环引用（25%）。
+- 能说明微任务与链式调用原理（25%）。
+
+---
+
+**常见错误**：
+
+- `then` 的回调同步执行（直接 `onFulfilled(this.value)`），违反 Promise/A+ 2.2.4——回调必须异步（微任务）执行，否则 `p.then(fn); console.log(1)` 的输出顺序会反掉。
+- `then` 里直接 `resolve(this.value)` 而不返回新 Promise，链式调用断裂；或不实现 `[[Resolve]](promise2, x)` 过程，回调返回 thenable 时不展开。
+- thenable 解析忘记 `called` 防重入锁：恶意 thenable 连续调用 `resolve(1); reject(2)` 时必须只采纳第一次，否则状态被反复改写。
+- 不做 `x === promise2` 的循环引用检测，`let p2 = p1.then(() => p2)` 这种自引用会无限递归爆栈，而不是按规范抛 `TypeError: Chaining cycle detected`。
+
+
+**口头回答版**：
+> 核心实现结构： （代码示例） 关键点： 1. 三种状态，状态只能从 pending 变为 fulfilled/rejected，且不可逆。 2. then 必须返回新的 Promise，支持链式调用。 3. then 回调必须异步执行（微任务）。 4. 处理 thenable：如果回调返回值是对象/函数且有 then 方法，按 Promise 处理。
+
+---
+
+<a id="FB-01-CO-P-008"></a>
+
+---
+
+<a id="FB-01-CO-P-008"></a>
+### FB-01-CO-P-008：什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？
+
+**题型**：概念题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`。
+
+**参考答案**：
+
+Iterable Protocol：对象必须实现 `Symbol.iterator` 方法，返回一个 Iterator。
+
+Iterator Protocol：Iterator 必须实现 `next()` 方法，返回 `{ value, done }`。
+
+让对象支持 `for…of`：
+
+```js
+const obj = {
+  data: [1, 2, 3],
+  [Symbol.iterator]() {
+    let index = 0;
+    return {
+      next: () => ({
+        value: this.data[index],
+        done: index++ >= this.data.length
+      })
+    };
+  }
+};
+
+for (const x of obj) console.log(x); // 1 2 3
+```
+
+内置可迭代对象：`Array`、`String`、`Map`、`Set`、`TypedArray`、`arguments`、`NodeList` 等。`Object` 默认不可迭代。
+
+**评分维度**：
+- 解释 Iterable 与 Iterator 区别（30%）。
+- 能手写 Symbol.iterator 实现（40%）。
+- 能列举内置可迭代对象并说明 Object 默认不可迭代（30%）。
+
+---
+
+**常见错误**：
+
+- 手写的 `Symbol.iterator` 直接返回 `{ value, done }` 而不是带 `next()` 方法的迭代器对象，`for...of` 一迭代就抛 `TypeError: next is not a function`。
+- `next()` 返回值的 `done` 与 `value` 关系搞反——`done: true` 时 `value` 会被 `for...of` 丢弃，导致最后一个元素丢失。
+- 认为普通对象可以直接 `for...of`——`Object` 没有实现 `Symbol.iterator`，必须用 `Object.keys/values/entries` 转换，或自行实现迭代协议。
+- 混淆 `Symbol.iterator` 与 `Symbol.asyncIterator`，试图用 `for...of` 遍历异步数据源（应使用 `for await...of` 与异步迭代器）。
+
+
+**口头回答版**：
+> Iterable Protocol：对象必须实现 Symbol.iterator 方法，返回一个 Iterator。 Iterator Protocol：Iterator 必须实现 next() 方法，返回 { value, done }。 让对象支持 for…of： （代码示例） 内置可迭代对象：Array、String、Map、Set、TypedArray、arguments、NodeList 等。 Object 默认不可迭代。
+
+---
+
+<a id="FB-01-SC-P-001"></a>
+
+---
+
+<a id="FB-01-SC-P-001"></a>
+### FB-01-SC-P-001：什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？
+
+**题型**：场景设计题
+**难度**：🔴 深入
+**岗位层级**：专家 / 架构师
+**面试知识域**：01 JavaScript
+**标签**：es6、Promise、事件循环、异步、this
+**出现频率**：中频
+**预计回答时长**：7-10 分钟
+
+**题目描述**：
+什么是 Error Cause？在实际项目中如何构建分层的错误处理体系。
+
+**参考答案**：
+
+Error Cause 是 ES2022 引入的能力，允许在创建 Error 时通过 `cause` 选项保留原始错误：
+
+```js
+throw new Error('订单查询失败', { cause: originalError });
+```
+
+上层捕获后可通过 `err.cause` 追溯根因，避免错误信息被吞掉。
+
+分层错误处理体系：
+
+1. **业务层**：对可预期错误做友好提示、降级、重试。如表单校验失败、网络超时提示。
+2. **框架层**：React Error Boundary / Vue errorHandler 捕获渲染期错误，防止白屏。
+3. **全局层**：`window.onerror` / `unhandledrejection` 捕获未处理错误并上报 Sentry。
+
+建议：
+- 自定义错误类，按业务域携带 code、level 等元信息。
+- 用户提示与开发日志分离。
+- 关键路径（支付、下单）提供兜底和回滚。
+
+**评分维度**：
+- 解释 Error Cause 用法（30%）。
+- 能描述三层错误处理体系（40%）。
+- 提到自定义错误类和监控上报（30%）。
+
+---
+---
+
+> **领域编号**：F01 JavaScript  
+> **最后更新**：2026-06-24
+
+**常见错误**：
+
+- 层层 `catch` 后只 `throw new Error('操作失败')`，不通过 `cause` 保留原始错误，堆栈和根因被吞掉，线上排查时错误链断裂。
+- 所有错误都在全局 `window.onerror` / `unhandledrejection` 里一把抓，业务层对预期内错误（表单校验失败、接口 4xx）不做就地处理，用户看到的全是技术性报错。
+- `catch` 后只 `console.log` 吞掉异常，既不上报也不重抛，监控平台完全感知不到故障发生。
+- 自定义错误只带一个 `message` 字符串，不带 `code`、`level` 和业务上下文，无法按错误码做差异化处理（如 401 跳登录、500 触发告警）。
+
+
+**口头回答版**：
+> Error Cause 是 ES2022 引入的能力，允许在创建 Error 时通过 cause 选项保留原始错误： （代码示例） 上层捕获后可通过 err.cause 追溯根因，避免错误信息被吞掉。 分层错误处理体系： 1. 业务层：对可预期错误做友好提示、降级、重试。 如表单校验失败、网络超时提示。 2. 框架层：React Error Boundary / Vue errorHandler 捕获渲染期错误，防止白屏。
+
+---
+
+## 架构题（5 道）{#architect}
 
 <a id="FB-01-SD-R-001"></a>
 ### FB-01-SD-R-001：如何设计一个前端代码执行沙箱？
@@ -16922,1074 +18042,5 @@ class ScriptLoader {
 - [Sentry 官方文档](https://docs.sentry.io/platforms/javascript/)
 - [MDN - Reporting API](https://developer.mozilla.org/en-US/docs/Web/API/Reporting_API)
 
-
-## 统计
-
-> 当前文件题目数量：56 道
-> 目标题目数量：300 道
-> 完成度：18.7%
-
 **口头回答版**：
 > 一个完整的前端错误监控 SDK 可分为五层： 采集层（Capture） - window.onerror：捕获 JavaScript 运行时异常。 - window.addEventListener('error', ...)：捕获资源加载错误（图片、脚本、CSS）。
-<a id="FB-01-CP-B-004"></a>
-### FB-01-CP-B-004：简述事件循环，宏任务和微任务有什么区别？
-
-**题型**：综合开放题
-**难度**：🟢 基础
-**岗位层级**：初级 / 高级
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：3-5 分钟
-
-**题目描述**：
-简述事件循环，宏任务和微任务有什么区别。
-
-**参考答案**：
-
-核心结论：JavaScript 是单线程的，事件循环（Event Loop）负责调度异步任务——每轮循环先执行一个宏任务，然后清空当前所有微任务，必要时进行页面渲染，再取下一个宏任务。
-
-常见任务分类：
-
-1. **宏任务（Macrotask）**：`script` 整体执行、`setTimeout`、`setInterval`、`setImmediate`（Node.js）、I/O、UI 事件与渲染。
-2. **微任务（Microtask）**：`Promise.then/catch/finally`、`queueMicrotask`、`MutationObserver`，以及 `await` 之后的代码。
-
-关键规则：
-
-1. 微任务在每个宏任务结束后被**整体清空**，而不是只执行一个；微任务执行期间新注册的微任务也在同一轮继续执行。
-2. 因此微任务一定先于下一个宏任务，`setTimeout(fn, 0)` 也无法插队到已排队的微任务前面。
-3. 页面渲染通常发生在“宏任务结束 + 微任务清空”之后，所以在微任务里无限递归注册新微任务（如 `Promise.resolve().then(f)` 中再调 `f`）会饿死渲染和宏任务，页面直接卡死。
-
-```js
-console.log('1');
-setTimeout(() => console.log('2'), 0);
-Promise.resolve().then(() => console.log('3'));
-console.log('4');
-// 输出：1 → 4 → 3 → 2
-```
-
-边界与环境差异：Node.js 的事件循环分 timers / poll / check 等阶段，`process.nextTick` 的优先级高于 Promise 微任务，与浏览器表现不同；`requestAnimationFrame`（渲染前执行）与 `requestIdleCallback`（空闲时执行）有各自独立的调度时机，不要简单归入微任务或宏任务队列。
-
-
-**评分维度**：
-- 说明单线程与事件循环关系（25%）。
-- 正确区分宏任务/微任务（37%）。
-- 能解释执行顺序（38%）。
-
----
-
-**常见错误**：
-
-- 认为 `setTimeout(fn, 0)` 会先于 `Promise.then` 执行——实际上当前宏任务结束后微任务队列会被整体清空，`then` 回调一定排在下一个宏任务之前。
-- 认为微任务每轮只执行一个，忽略“清空整个微任务队列”的规则，导致分析嵌套 `then` 的执行顺序时出错。
-- 把 `requestAnimationFrame`、`requestIdleCallback` 直接归入微任务或宏任务，说不清渲染在事件循环中的时机。
-- 只背浏览器的结论，被追问 Node.js 中 `process.nextTick` 与 `setImmediate` 的顺序时答不出来。
-
-
-**口头回答版**：
-> - JavaScript 单线程，事件循环负责调度异步任务。 - 宏任务：script 整体、setTimeout/setInterval、I/O、UI 渲染。 - 微任务：Promise.then、MutationObserver、queueMicrotask。 - 流程：执行当前宏任务 → 清空所有微任务 → 渲染（如果需要）→ 取下一个宏任务。
-
----
-
-<a id="FB-01-CO-B-018"></a>
-### FB-01-CO-B-018：`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？
-
-**题型**：概念题
-**难度**：🟢 基础
-**岗位层级**：初级 / 高级
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：3-5 分钟
-
-**题目描述**：
-`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用。
-
-**参考答案**：
-
-核心结论：Promise 有三种状态：`pending`（进行中）、`fulfilled`（已成功）、`rejected`（已失败）。状态只能从 `pending` 单向流转到 `fulfilled` 或 `rejected`，一旦落定（settled）就不可再变，之后重复调用 `resolve` / `reject` 会被静默忽略。
-
-链式调用原理：`.then(onFulfilled, onRejected)` 每次调用都返回一个**新的 Promise**，新 Promise 的状态由回调的执行结果决定：
-
-1. 回调返回普通值 → 新 Promise 以该值 `fulfilled`；
-2. 回调抛出异常 → 新 Promise 以该异常 `rejected`；
-3. 回调返回 Promise（或 thenable）→ 新 Promise 跟随它的状态。
-
-`.catch(fn)` 等价于 `.then(undefined, fn)`，只能捕获**它之前**链上的 rejection；错误沿链向下传递，直到遇到第一个能处理它的 `onRejected` 或 `.catch`，处理后链条恢复为 fulfilled 并继续向后执行。
-
-```js
-Promise.resolve(1)
-  .then(v => v + 1)                       // fulfilled: 2
-  .then(() => { throw new Error('x'); })  // rejected
-  .catch(e => { console.log(e.message); return 0; }) // 捕获后恢复 fulfilled: 0
-  .then(v => console.log(v));             // 输出 0
-```
-
-边界注意：`.then()` 不传回调（或传入非函数）时，值和错误会原样透传到下一级（值穿透）；`.finally` 不改变链上传递的值，只用于清理逻辑；对已 settled 的 Promise 再注册 `then` 回调，回调仍以微任务形式异步执行，不会同步触发。
-
-
-**评分维度**：
-- 状态说明正确（28%）。
-- 状态不可变（29%）。
-- 链式调用机制说明清楚（43%）。
-
----
-
-**常见错误**：
-
-- 认为 Promise 状态可以反复切换，例如先 `resolve` 后又 `reject` 期待后者生效——一旦 settled，后续调用被静默忽略。
-- 认为 `.then` 返回的是同一个 Promise 实例，解释不了“回调返回新 Promise 会被展开”这一链式行为。
-- 认为 `.catch` 能捕获它**之后** `.then` 回调里抛出的错误——`.catch` 只能处理它之前链上的 rejection。
-- 说不出“`.catch` 捕获后链恢复为 fulfilled”这一点，误以为捕获后整条链就终止了。
-
-
-**口头回答版**：
-> - 三种状态：pending、fulfilled、rejected。 - 状态一旦改变就不可再次改变。 - .then 接收两个参数：onFulfilled 和 onRejected。 - .catch 等价于 .then(null, onRejected)。
-
----
-
-<a id="FB-01-CD-A-007"></a>
-### FB-01-CD-A-007：手写一个 `Promise.all`，并说明其特点。
-
-**题型**：手写代码题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-手写一个 `Promise.all`，并说明其特点。。
-
-**参考答案**：
-
-```js
-function promiseAll(iterable) {
-  return new Promise((resolve, reject) => {
-    const arr = Array.from(iterable);
-    const result = new Array(arr.length);
-    let count = 0;
-    if (arr.length === 0) return resolve([]);
-
-    arr.forEach((item, index) => {
-      Promise.resolve(item).then(
-        value => {
-          result[index] = value;
-          count++;
-          if (count === arr.length) resolve(result);
-        },
-        reason => reject(reason)
-      );
-    });
-  });
-}
-```
-
-特点：
-- 输入可以是可迭代对象。
-- 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。
-- 任一 reject 就 reject。
-- 非 Promise 值会包装为 resolved Promise。
-
-**评分维度**：
-- 代码正确（50%）。
-- 处理空数组（12%）。
-- 说明结果顺序和失败短路特性（38%）。
-
----
-
-**常见错误**：
-
-- 用 `results.push(value)` 收集结果，导致结果顺序等于完成顺序而非输入顺序——正确做法是按下标 `result[index] = value` 存放。
-- 忘记处理空数组/空可迭代对象，`count === arr.length` 永远不成立，返回的 Promise 永远 pending。
-- 不用 `Promise.resolve(item)` 包装元素，传入普通值（如数字、字符串）时直接调用 `.then` 抛 TypeError。
-- 不理解“首个 reject 立即短路”的语义，写成等所有任务都结束后才取第一个错误 reject；或重复调用 `resolve`/`reject` 却说不清为什么不会出错（Promise 已 settled 后再次调用被忽略）。
-
-
-**口头回答版**：
-> （代码示例） 特点： - 输入可以是可迭代对象。 - 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。 - 任一 reject 就 reject。 - 非 Promise 值会包装为 resolved Promise。
-
----
-
-<a id="FB-01-CO-A-009"></a>
-### FB-01-CO-A-009：如何理解 `this` 的绑定规则？优先级是怎样的？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-如何理解 `this` 的绑定规则？优先级是怎样的。
-
-**参考答案**：
-
-核心结论：`this` 在函数**调用时**确定，而不是定义时。四种绑定规则的优先级从高到低：`new` 绑定 > 显式绑定（`call` / `apply` / `bind`）> 隐式绑定（对象方法调用）> 默认绑定（独立调用）。
-
-四种规则：
-
-1. **默认绑定**：`foo()` 独立调用，非严格模式下指向全局对象，严格模式下为 `undefined`。
-2. **隐式绑定**：`obj.foo()` 指向 `obj`；只看调用点**最后一层**对象——`a.b.foo()` 中 `this` 是 `b`；把方法赋值给变量再调用会丢失隐式绑定，退化为默认绑定。
-3. **显式绑定**：`foo.call(obj)` 强制指定；`bind` 产生硬绑定，绑定后的函数再被 `call` / `apply` 调用也无法改向。
-4. **`new` 绑定**：构造调用时 `this` 指向新创建的实例，优先级最高——即使是被 `bind` 过的函数，`new` 也会让 `this` 指向新实例（但 `bind` 预设的参数仍会传入）。
-
-验证优先级：
-
-```js
-function foo() { console.log(this.a); }
-const obj = { a: 2, foo };
-
-obj.foo();               // 2 —— 隐式绑定
-obj.foo.call({ a: 3 });  // 3 —— 显式绑定优先于隐式绑定
-
-const bound = foo.bind({ a: 4 });
-bound.call({ a: 5 });    // 4 —— bind 硬绑定不可再改向
-new bound();             // undefined —— new 绑定优先级最高，this 是新实例（实例上没有 a）
-```
-
-例外：箭头函数没有自己的 `this`，词法继承外层作用域，不纳入上述优先级；`setTimeout`、事件监听等回调中的 `this` 要看宿主以什么方式调用它。
-
-
-**评分维度**：
-- 四种规则说明清楚（50%）。
-- 优先级正确（37%）。
-- 提到箭头函数例外（13%）。
-
----
-
-**常见错误**：
-
-- 说“this 指向函数自身”或“指向定义它的对象”，不理解 `this` 在调用时动态绑定。
-- 把隐式绑定看成整条属性链，认为 `a.b.c.foo()` 中 `this` 是 `a`——实际只取最后一个调用对象 `c`。
-- 认为 `bind` 后的函数还能被 `call` 改向，或认为 `bind` 优先级高于 `new`——硬绑定高于 `call`/`apply`，但 `new` 高于一切显式绑定。
-- 把箭头函数也套进四种绑定规则里分析，忽略它词法继承外层 `this`、不受调用方式影响的特例。
-
-
-**口头回答版**：
-> 四种绑定： 1. 默认绑定：独立调用，非严格模式指向全局，严格模式 undefined。 2. 隐式绑定：通过对象调用，指向该对象。 3. 显式绑定：call/apply/bind。 4. new 绑定：指向新创建的实例。
-
----
-
-<a id="FB-01-CO-A-010"></a>
-### FB-01-CO-A-010：原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-原型链是什么？`__proto__`、`prototype`、`constructor` 的关系。
-
-**参考答案**：
-
-- 每个对象都有 `__proto__`（内部 `[[Prototype]]`），指向其原型对象。
-- 构造函数有 `prototype` 属性，指向原型对象；实例的 `__proto__` 指向构造函数的 `prototype`。
-- 原型对象有 `constructor` 属性，指回构造函数。
-- 查找属性时，先自身，再沿 `__proto__` 向上找，直到 `null`，形成原型链。
-
-```js
-function Foo() {}
-const f = new Foo();
-f.__proto__ === Foo.prototype;
-Foo.prototype.constructor === Foo;
-Foo.prototype.__proto__ === Object.prototype;
-Object.prototype.__proto__ === null;
-```
-
-**评分维度**：
-- 三个概念区分清楚（50%）。
-- 能画图或写关系式（25%）。
-- 解释属性查找机制（25%）。
-
----
-
-**常见错误**：
-
-- 认为所有对象都有 `prototype` 属性——只有函数才有 `prototype`；普通对象（如 `{}`）只有内部 `[[Prototype]]`（通过 `__proto__` / `Object.getPrototypeOf` 访问）。
-- 把 `constructor` 当成实例自身属性——它实际定义在原型对象上；手动重写 `Foo.prototype = {...}` 后忘记补回 `constructor`，会导致 `instance.constructor` 错误地沿链指向 `Object`。
-- 认为原型链的终点是 `Object.prototype`——实际 `Object.prototype.__proto__ === null`，查找链在 `null` 处终止。
-- 分不清两个方向：`实例.__proto__ === 构造函数.prototype`，而 `构造函数.__proto__ === Function.prototype`（函数本身也是对象）。
-
-
-**口头回答版**：
-> - 每个对象都有 __proto__（内部 [[Prototype]]），指向其原型对象。 - 构造函数有 prototype 属性，指向原型对象；实例的 __proto__ 指向构造函数的 prototype。 - 原型对象有 constructor 属性，指回构造函数。 - 查找属性时，先自身，再沿 __proto__ 向上找，直到 null，形成原型链。
-
----
-
-<a id="FB-01-CP-A-001"></a>
-### FB-01-CP-A-001：ES6 模块与 CommonJS 模块有什么区别？
-
-**题型**：综合开放题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-ES6 模块与 CommonJS 模块有什么区别。
-
-**参考答案**：
-
-- 语法：ESM 用 `import`/`export`；CommonJS 用 `require`/`module.exports`。
-- 加载时机：ESM 是静态的，编译时确定依赖，支持 Tree Shaking；CommonJS 是动态的，运行时确定。
-- 输出：CommonJS 输出的是值的拷贝，修改内部状态不会影响引用方；ESM 输出的是值的引用（只读）。
-- 顶层 this：ESM 模块顶层 `this` 是 `undefined`；CommonJS 是 `module.exports`。
-- 循环依赖：两者都能处理，但 ESM 的静态结构更易于分析和优化。
-
-**评分维度**：
-- 语法和加载时机差异（37%）。
-- 值引用 vs 拷贝（38%）。
-- Tree Shaking 相关（25%）。
-
----
-
-**常见错误**：
-
-- 认为 CommonJS 的导出是“引用”——实际导入方拿到的是 `require` 时刻的值快照（对象则为该对象当时的引用），之后导出方修改基本类型导出不会同步到导入方。
-- 认为静态 `import` 可以写进 `if` 分支或函数体——它只能出现在模块顶层；条件加载必须用动态 `import()`，且它返回 Promise 而不是模块对象本身。
-- 认为可以对 `import` 进来的绑定重新赋值——ESM 的导入绑定是只读的，赋值会抛 TypeError。
-- 说不清 Tree Shaking 为什么依赖 ESM：ESM 依赖关系编译期静态可确定，而 CommonJS 的 `require(...)` 是运行时任意表达式，打包器无法静态分析。
-
-
-**口头回答版**：
-> - 语法：ESM 用 import/export；CommonJS 用 require/module.exports。 - 加载时机：ESM 是静态的，编译时确定依赖，支持 Tree Shaking；CommonJS 是动态的，运行时确定。 - 输出：CommonJS 输出的是值的拷贝，修改内部状态不会影响引用方；ESM 输出的是值的引用（只读）。 - 顶层 this：ESM 模块顶层 this 是 undefined；CommonJS 是 module.exports。
-
----
-
-<a id="FB-01-CA-A-004"></a>
-### FB-01-CA-A-004：解释 `async/await` 的执行过程，下面代码输出什么？
-
-```js
-async function async1() {
-  console.log("async1 start");
-  await async2();
-  console.log("async1 end");
-}
-async function async2() { console.log("async2"); }
-console.log("script start");
-async1();
-console.log("script end");
-```
-
-**题型**：代码分析题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-解释 `async/await` 的执行过程，下面代码输出什么？
-
-```js
-async function async1() {
-  console.log("async1 start");
-  await async2();
-  console.log("async1 end");
-}
-async function async2() { console.log("async2"); }
-console.log("script start");
-async1();
-console.log("script end");
-```。
-
-**参考答案**：
-
-输出：
-
-```
-script start
-async1 start
-async2
-script end
-async1 end
-```
-
-解析：
-- `async1` 调用后立即执行同步部分，输出 `async1 start`。
-- `await async2()` 先执行 `async2()` 的同步部分，输出 `async2`。
-- `await` 后面的代码被放入微任务队列。
-- 同步代码继续输出 `script end`。
-- 清空微任务，输出 `async1 end`。
-
-**评分维度**：
-- 输出正确（37%）。
-- 解释 await 后代码入微任务（38%）。
-- 能区分同步与异步部分（25%）。
-
----
-
-**常见错误**：
-
-- 认为 `await async2()` 整行都被推迟——实际 `await` 右边的表达式**同步求值**，`async2()` 立即执行输出 `async2`，只有 `await` 之后的代码才被包装进微任务。
-- 认为 `async1 end` 会在 `script end` 之前输出，不理解 `await` 等价于把后续代码放进 `Promise.then`，必须等当前同步执行栈清空后才轮到微任务。
-- 答对了输出顺序，但用“async 函数整个是同步执行的”来解释——正确说法是 async 函数从调用点同步执行到第一个 `await`，此后挂起并让出主线程。
-
-
-**口头回答版**：
-> 输出： （代码示例） 解析： - async1 调用后立即执行同步部分，输出 async1 start。 - await async2() 先执行 async2() 的同步部分，输出 async2。 - await 后面的代码被放入微任务队列。 - 同步代码继续输出 script end。
-
----
-
-<a id="FB-01-CO-A-011"></a>
-### FB-01-CO-A-011：解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？
-
-**题型**：概念题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些。
-
-**参考答案**：
-
-- 主流引擎使用可达性分析（标记-清除）+ 分代回收。
-- 从根对象出发，能访问到的对象保留，访问不到的回收。
-- V8 分新生代（Scavenge 算法）和老生代（标记-清除/整理/增量标记）。
-
-常见内存泄漏：
-1. 意外创建全局变量。
-2. 闭包持有不再使用的大对象。
-3. 定时器/事件监听未清除。
-4. DOM 引用未释放。
-5. console.log 的对象被 DevTools 持有。
-
-**评分维度**：
-- 可达性分析说明（37%）。
-- 分代回收提及（25%）。
-- 至少列出 3 种内存泄漏（38%）。
-
----
-
-**常见错误**：
-
-- 把 JavaScript 的 GC 讲成引用计数——主流引擎使用可达性分析（标记-清除）；引用计数无法处理循环引用（`a.b = b; b.a = a` 时双方计数都不为 0）。
-- 认为“不再使用的对象一定会被回收”——只要存在从 GC Roots（全局对象、当前调用栈、未清理的定时器回调等）出发的可达引用链，对象就存活；泄漏的本质是**意外持有了一条可达引用**。
-- 列泄漏场景只会说“闭包”，分不清“闭包持有大对象不释放”与“合理使用闭包”的区别，也列不出定时器未 `clearInterval`、事件监听未移除、缓存 Map 无限增长这些更常见的工程泄漏源。
-- 排查手段只会“看任务管理器内存”，不会用 Chrome DevTools 的 Heap Snapshot 对比快照、Allocation Timeline 定位分配点来确认泄漏对象。
-
-
-**口头回答版**：
-> - 主流引擎使用可达性分析（标记-清除）+ 分代回收。 - 从根对象出发，能访问到的对象保留，访问不到的回收。 - V8 分新生代（Scavenge 算法）和老生代（标记-清除/整理/增量标记）。 常见内存泄漏： 1. 意外创建全局变量。
-
----
-
-<a id="FB-01-CD-A-008"></a>
-### FB-01-CD-A-008：什么是函数柯里化（Currying）？手写实现。
-
-**题型**：手写代码题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 资深
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-什么是函数柯里化（Currying）？手写实现。。
-
-**参考答案**：
-
-柯里化是把接受多个参数的函数转换成一系列接受单一参数的函数。
-
-```js
-function curry(fn) {
-  return function curried(...args) {
-    if (args.length >= fn.length) {
-      return fn.apply(this, args);
-    } else {
-      return function(...args2) {
-        return curried.apply(this, args.concat(args2));
-      };
-    }
-  };
-}
-
-function sum(a, b, c) { return a + b + c; }
-const curriedSum = curry(sum);
-console.log(curriedSum(1)(2)(3)); // 6
-console.log(curriedSum(1, 2)(3)); // 6
-```
-
-**评分维度**：
-- 概念解释清楚（25%）。
-- 实现支持分步传参（37%）。
-- 实现支持一次性传多个参数（25%）。
-- 能说明应用场景（13%）。
-
----
-
-**常见错误**：
-
-- 只支持逐参调用 `curriedSum(1)(2)(3)`，混合传参 `curriedSum(1, 2)(3)` 时参数没有累积——正确做法是每级把新旧参数 `concat` 后递归调用 `curried`。
-- 用 `fn.length` 判断参数是否收齐，却不知道带默认参数或 rest 参数的函数 `length` 会偏小甚至为 0，导致柯里化提前触发执行。
-- 把柯里化和偏函数（partial application）混为一谈——偏函数是“预先固定前几个参数、一次收齐剩余参数”，不要求逐参单参调用。
-- 递归里丢失 `this`（直接 `curried(args)` 而非 `curried.apply(this, args)`），柯里化对象方法时 `this` 指向错误。
-
-
-**口头回答版**：
-> 柯里化是把接受多个参数的函数转换成一系列接受单一参数的函数。
-
----
-
-<a id="FB-01-PE-P-001"></a>
-### FB-01-PE-P-001：V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。
-
-**题型**：性能优化题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。。
-
-**参考答案**：
-
-- V8 执行流程：源代码 → 词法/语法分析生成 AST → Ignition 解释器生成字节码并执行 → TurboFan 对热点代码编译为优化机器码。
-- Ignition：解释执行字节码，节省内存。
-- TurboFan：基于类型反馈做推测优化，生成高性能机器码；若假设被打破则反优化。
-- 隐藏类（Hidden Class）：V8 为结构相同的对象创建共享的隐藏类，属性按偏移访问，加速查找。
-- 内联缓存（Inline Caching）：缓存属性访问的位置，避免重复查找。
-
-优化建议：
-- 对象初始化时声明完整属性，避免动态增删。
-- 函数参数类型保持稳定，避免反优化。
-
-**评分维度**：
-- 执行流程完整（30%）。
-- Ignition/TurboFan 作用（20%）。
-- 隐藏类和内联缓存解释（30%）。
-- 能给出性能优化建议（20%）。
-
----
-
-**常见错误**：
-
-- 认为 V8 把 JS 源码直接编译成机器码执行，说不出“AST → Ignition 字节码 → TurboFan 优化机器码”的流水线，也不知道字节码的意义是兼顾启动速度与内存占用。
-- 认为隐藏类是开发者可见的类——它是 V8 内部为“形状相同”的对象共享的结构描述；动态增删属性（`delete obj.x`、不按声明顺序赋值）会打散隐藏类、退化为字典模式的慢属性。
-- 只讲优化不讲反优化（deopt）：TurboFan 基于类型反馈做推测编译，一旦函数收到的实参类型变了（如一会儿 number 一会儿 string），就会丢弃优化机器码回退到字节码。
-- 把内联缓存（IC）说成“缓存函数返回值”——IC 缓存的是**属性在对象中的偏移位置**（及方法查找结果），分单态/多态/超态，单态最快。
-
-
-**口头回答版**：
-> - V8 执行流程：源代码 → 词法/语法分析生成 AST → Ignition 解释器生成字节码并执行 → TurboFan 对热点代码编译为优化机器码。 - Ignition：解释执行字节码，节省内存。 - TurboFan：基于类型反馈做推测优化，生成高性能机器码；若假设被打破则反优化。 - 隐藏类（Hidden Class）：V8 为结构相同的对象创建共享的隐藏类，属性按偏移访问，加速查找。
-
----
-
-<a id="FB-01-SD-P-001"></a>
-### FB-01-SD-P-001：设计一个支持取消的 Promise，并解释实现原理。
-
-**题型**：系统设计题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-设计一个支持取消的 Promise，并解释实现原理。。
-
-**参考答案**：
-
-可以通过包装 Promise 并暴露 `abort` 方法实现。
-
-```js
-function makeCancelable(promise) {
-  let rejected = false;
-  const wrapped = new Promise((resolve, reject) => {
-    promise.then(
-      value => rejected ? reject({ canceled: true }) : resolve(value),
-      reason => rejected ? reject({ canceled: true }) : reject(reason)
-    );
-  });
-  return {
-    promise: wrapped,
-    cancel() { rejected = true; }
-  };
-}
-```
-
-更好的方式是使用 AbortController（现代浏览器/Node）。
-
-**评分维度**：
-- 提供可取消的封装思路（37%）。
-- 能处理异步结果到来后的取消（38%）。
-- 提到 AbortController 标准方案（25%）。
-
----
-
-**常见错误**：
-
-- 认为取消后底层异步操作（fetch、定时器）也随之停止——包装方案只是让包装 Promise 以 `canceled` reject，原始 Promise 和网络/定时器副作用仍在运行；真正中断需要 `AbortController` 把 `signal` 传给 fetch 等底层 API。
-- 没处理“结果晚到”的竞态：`cancel()` 之后结果才到达时说不清谁先谁后——正确做法是在 settle 回调里统一检查 `canceled` 标志，而不是在 `cancel()` 里直接 reject。
-- 让取消后的 Promise 永远 pending（既不 resolve 也不 reject），导致调用方 `await` 挂起、`.finally` 不执行，清理逻辑和资源释放全部失效。
-- 试图给原生 Promise 实例“加”一个 cancel 方法——原生 Promise 一旦创建不可取消，只能返回 `{ promise, cancel }` 这样的新包装对象。
-
-
-**口头回答版**：
-> 可以通过包装 Promise 并暴露 abort 方法实现。 （代码示例） 更好的方式是使用 AbortController（现代浏览器/Node）。
-
----
-
-<a id="FB-01-CD-P-004"></a>
-### FB-01-CD-P-004：如何实现一个响应式系统（类似 Vue3 的 reactive）？
-
-**题型**：手写代码题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-如何实现一个响应式系统（类似 Vue3 的 reactive）。
-
-**参考答案**：
-
-核心：使用 Proxy 拦截对象的 get/set，在 get 时收集依赖，在 set 时触发依赖。
-
-```js
-let activeEffect = null;
-function effect(fn) {
-  activeEffect = fn;
-  fn();
-  activeEffect = null;
-}
-
-function reactive(obj) {
-  return new Proxy(obj, {
-    get(target, key) {
-      track(target, key);
-      return target[key];
-    },
-    set(target, key, value) {
-      target[key] = value;
-      trigger(target, key);
-      return true;
-    }
-  });
-}
-
-const depsMap = new WeakMap();
-function track(target, key) {
-  if (!activeEffect) return;
-  let dep = depsMap.get(target);
-  if (!dep) { dep = new Map(); depsMap.set(target, dep); }
-  let effects = dep.get(key);
-  if (!effects) { effects = new Set(); dep.set(key, effects); }
-  effects.add(activeEffect);
-}
-function trigger(target, key) {
-  const dep = depsMap.get(target);
-  if (!dep) return;
-  const effects = dep.get(key);
-  effects && effects.forEach(fn => fn());
-}
-
-const state = reactive({ count: 0 });
-effect(() => console.log(state.count));
-state.count++; // 触发重新执行
-```
-
-**评分维度**：
-- 使用 Proxy 拦截（20%）。
-- 收集依赖与触发依赖逻辑正确（40%）。
-- 使用 WeakMap/Map/Set 组织依赖（20%）。
-- 提到嵌套对象、数组、computed 等可扩展点（20%）。
-
----
-
-**常见错误**：
-
-- `set` trap 里先 `trigger` 再赋值（订阅者读到旧值），或漏掉 `return true`——严格模式下 Proxy 的 set 返回 falsy 会直接抛 TypeError。
-- `effect` 用单个全局变量存当前副作用，没处理嵌套 effect（effect 回调里再注册 effect），`activeEffect` 被覆盖后依赖收集错乱——正确做法是用栈保存和恢复。
-- `get` 时直接返回 `target[key]`，嵌套对象不是 reactive，修改 `state.a.b` 不会触发更新——需要在 get 中对对象值递归 `reactive`（或懒代理）。
-- 用普通 `Map` 存 target → deps 映射而不是 `WeakMap`，被代理对象永远无法被 GC，造成内存泄漏；trigger 时直接遍历正在增删的 Set 还可能死循环（Vue3 会复制一份再执行）。
-
-
-**口头回答版**：
-> 核心：使用 Proxy 拦截对象的 get/set，在 get 时收集依赖，在 set 时触发依赖。
-
----
-
-<a id="FB-01-CO-P-007"></a>
-### FB-01-CO-P-007：解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？
-
-**题型**：概念题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的。
-
-**参考答案**：
-
-循环依赖：A 依赖 B，B 又依赖 A。
-
-CommonJS：
-- 加载时先执行部分 A，遇到 `require(B)` 转去执行 B；B 中又 `require(A)`，此时 A 的 `module.exports` 可能是不完整对象，B 拿到的是半成品；B 执行完回到 A。
-- 由于输出的是拷贝，B 对 A 的修改不会反映到 A 的后续执行。
-
-ESM：
-- 编译阶段先构建依赖图，再执行模块。
-- 循环依赖时，模块的导出绑定是活的引用，后执行的模块修改会影响先执行模块的引用。
-- 但仍需避免在模块顶层就使用对方未初始化的导出。
-
-**评分维度**：
-- 解释循环依赖现象（20%）。
-- CommonJS 执行过程和拷贝问题（30%）。
-- ESM 静态分析与活绑定（30%）。
-- 能给出避免循环依赖的建议（20%）。
-
----
-
-**常见错误**：
-
-- 认为 ESM 循环依赖“没有坑”——活绑定只保证**最终**能拿到值；在模块顶层立即读取对方尚未执行的 `let`/`const` 导出，会触发 TDZ 抛 `ReferenceError`。
-- 认为 CommonJS 循环依赖时拿到的一定是 `undefined`——实际拿到的是**当时的 `module.exports` 半成品对象**：引用之后挂载的属性可见，但 `require` 时刻之后被整体替换的导出不会反映回来。
-- 建议“改用 ESM 就能根治循环依赖”，不提真正的治理手段：提取公共模块、依赖倒置（注入替代直接 import）、用 madge / dependency-cruiser 在 CI 中检测环。
-- 解释不清为什么把 `require` 挪进函数体（延迟到使用时再取）可以规避 CommonJS 的半成品问题——因为那时对方模块已执行完毕，缓存里是完整导出。
-
-
-**口头回答版**：
-> 循环依赖：A 依赖 B，B 又依赖 A。 CommonJS： - 加载时先执行部分 A，遇到 require(B) 转去执行 B；B 中又 require(A)，此时 A 的 module.exports 可能是不完整对象，B 拿到的是半成品；B 执行完回到 A。 - 由于输出的是拷贝，B 对 A 的修改不会反映到 A 的后续执行。 ESM： - 编译阶段先构建依赖图，再执行模块。
-
----
-
-<a id="FB-01-CP-P-001"></a>
-### FB-01-CP-P-001：解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？
-
-**题型**：综合开放题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty。
-
-**参考答案**：
-
-- Proxy：代理对象，可拦截 13 种基本操作（get、set、has、deleteProperty、ownKeys 等）。
-- Reflect：提供与 Proxy 处理器对应的方法，规范对象操作，返回值便于判断成功/失败。
-
-Vue3 选择 Proxy 的原因：
-- `Object.defineProperty` 只能监听已有属性的 get/set，无法监听新增/删除属性、数组索引、Map/Set 等。
-- Proxy 可以监听更多操作，性能更好，API 更自然。
-- Proxy 监听的是整个对象，不需要递归遍历初始化所有属性。
-
-**评分维度**：
-- Proxy/Reflect 基本概念（37%）。
-- 列出 defineProperty 的局限（38%）。
-- 说明 Proxy 的优势（25%）。
-
----
-
-**常见错误**：
-
-- 说 `Object.defineProperty` “完全监听不到数组”——它能监听已有索引的读写，监听不到的是**索引新增、`length` 修改和 `push` 等方法调用**，Vue2 因此重写了数组的 7 个变更方法。
-- 笼统地说 Proxy“性能更好”——Proxy 每次访问都有 trap 开销，真正优势是**惰性**：只在 get 到时才递归代理嵌套对象；而 defineProperty 初始化时就要递归遍历全部属性，大对象首屏成本高。
-- 在 `get`/`set` trap 里用 `target[key]` 直接读写而不把 `receiver` 传给 `Reflect.get/set`——经过原型链访问时 getter/setter 里的 `this` 会指错对象。
-- 认为 Proxy 可以透明代理一切对象——代理 `Map`/`Set`/`Date` 等有内部槽的对象时，调用其方法会因 `this` 缺少内部槽而抛错（如 `Map.prototype.get called on incompatible receiver`），Vue3 中需要特殊处理。
-
-
-**口头回答版**：
-> - Proxy：代理对象，可拦截 13 种基本操作（get、set、has、deleteProperty、ownKeys 等）。 - Reflect：提供与 Proxy 处理器对应的方法，规范对象操作，返回值便于判断成功/失败。 Vue3 选择 Proxy 的原因： - Object.defineProperty 只能监听已有属性的 get/set，无法监听新增/删除属性、数组索引、Map/Set 等。 - Proxy 可以监听更多操作，性能更好，API 更自然。
-
----
-
-<a id="FB-01-SD-P-002"></a>
-### FB-01-SD-P-002：如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。
-
-**题型**：系统设计题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。。
-
-**参考答案**：
-
-错误监控：
-- `window.onerror` 捕获同步/运行时错误。
-- `window.addEventListener('error')` 捕获资源加载错误。
-- `window.addEventListener('unhandledrejection')` 捕获未处理 Promise 拒绝。
-- 使用 Error Boundary（React）等框架能力。
-
-性能采集：
-- Performance API：`performance.timing`、`PerformanceObserver`。
-- 采集 FCP、LCP、CLS、TTFB、FID 等 Web Vitals。
-
-数据上报：
-- 使用 `navigator.sendBeacon` 或图片 `src` 进行可靠上报。
-- 合并批量上报，失败重试，本地队列持久化（localStorage/IndexedDB）。
-- 采样率控制、敏感信息脱敏。
-
-SDK 设计：
-- 插件化架构，按需加载。
-- 兼容旧浏览器，错误自愈。
-- 不阻塞业务主线程。
-
-**评分维度**：
-- 错误监控手段完整（30%）。
-- 性能指标与 API 正确（30%）。
-- 上报机制考虑可靠性（30%）。
-- SDK 架构设计合理（10%）。
-
----
-
-**常见错误**：
-
-- 只监听 `window.onerror`，漏掉资源加载错误（需 `addEventListener('error', ..., true)` 在捕获阶段监听）和未处理的 Promise rejection（`unhandledrejection`），线上大量错误采不到。
-- 每条埋点/错误都即时发请求，流量高峰时打爆服务端还拖慢页面——没有批量合并、`sendBeacon`（页面卸载时可靠发送）、失败重试加本地队列（localStorage/IndexedDB）的兜底设计。
-- 不做去重和采样：同一错误应按指纹（message + stack 前 N 行）聚合，PV 级埋点按比例采样，否则存储和告警成本失控。
-- 忽略数据合规与脱敏，把 URL 中的 token、表单里的手机号/身份证等敏感信息原样上报。
-
-
-**口头回答版**：
-> 错误监控： - window.onerror 捕获同步/运行时错误。 - window.addEventListener('error') 捕获资源加载错误。 - window.addEventListener('unhandledrejection') 捕获未处理 Promise 拒绝。 - 使用 Error Boundary（React）等框架能力。
-
----
-
-<a id="FB-01-CD-P-005"></a>
-### FB-01-CD-P-005：手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？
-
-**题型**：手写代码题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些。
-
-**参考答案**：
-
-核心实现结构：
-
-```js
-class MyPromise {
-  constructor(executor) {
-    this.state = 'pending';
-    this.value = undefined;
-    this.reason = undefined;
-    this.onFulfilledCallbacks = [];
-    this.onRejectedCallbacks = [];
-
-    const resolve = (value) => {
-      if (this.state === 'pending') {
-        this.state = 'fulfilled';
-        this.value = value;
-        this.onFulfilledCallbacks.forEach((fn) => fn());
-      }
-    };
-
-    const reject = (reason) => {
-      if (this.state === 'pending') {
-        this.state = 'rejected';
-        this.reason = reason;
-        this.onRejectedCallbacks.forEach((fn) => fn());
-      }
-    };
-
-    try {
-      executor(resolve, reject);
-    } catch (err) {
-      reject(err);
-    }
-  }
-
-  then(onFulfilled, onRejected) {
-    // 返回新 Promise，用 queueMicrotask 异步执行回调
-    // 处理 thenable、循环引用、异常等情况
-  }
-}
-```
-
-关键点：
-1. 三种状态，状态只能从 pending 变为 fulfilled/rejected，且不可逆。
-2. `then` 必须返回新的 Promise，支持链式调用。
-3. `then` 回调必须异步执行（微任务）。
-4. 处理 thenable：如果回调返回值是对象/函数且有 `then` 方法，按 Promise 处理。
-5. 防止循环引用：`promise2 === x` 时抛出 TypeError。
-6. `catch` 是 `then(null, onRejected)` 的语法糖。
-
-**评分维度**：
-- 状态机设计正确（25%）。
-- then 返回新 Promise 并异步执行（25%）。
-- 处理 thenable 和循环引用（25%）。
-- 能说明微任务与链式调用原理（25%）。
-
----
-
-**常见错误**：
-
-- `then` 的回调同步执行（直接 `onFulfilled(this.value)`），违反 Promise/A+ 2.2.4——回调必须异步（微任务）执行，否则 `p.then(fn); console.log(1)` 的输出顺序会反掉。
-- `then` 里直接 `resolve(this.value)` 而不返回新 Promise，链式调用断裂；或不实现 `[[Resolve]](promise2, x)` 过程，回调返回 thenable 时不展开。
-- thenable 解析忘记 `called` 防重入锁：恶意 thenable 连续调用 `resolve(1); reject(2)` 时必须只采纳第一次，否则状态被反复改写。
-- 不做 `x === promise2` 的循环引用检测，`let p2 = p1.then(() => p2)` 这种自引用会无限递归爆栈，而不是按规范抛 `TypeError: Chaining cycle detected`。
-
-
-**口头回答版**：
-> 核心实现结构： （代码示例） 关键点： 1. 三种状态，状态只能从 pending 变为 fulfilled/rejected，且不可逆。 2. then 必须返回新的 Promise，支持链式调用。 3. then 回调必须异步执行（微任务）。 4. 处理 thenable：如果回调返回值是对象/函数且有 then 方法，按 Promise 处理。
-
----
-
-<a id="FB-01-CO-P-008"></a>
-### FB-01-CO-P-008：什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？
-
-**题型**：概念题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`。
-
-**参考答案**：
-
-Iterable Protocol：对象必须实现 `Symbol.iterator` 方法，返回一个 Iterator。
-
-Iterator Protocol：Iterator 必须实现 `next()` 方法，返回 `{ value, done }`。
-
-让对象支持 `for…of`：
-
-```js
-const obj = {
-  data: [1, 2, 3],
-  [Symbol.iterator]() {
-    let index = 0;
-    return {
-      next: () => ({
-        value: this.data[index],
-        done: index++ >= this.data.length
-      })
-    };
-  }
-};
-
-for (const x of obj) console.log(x); // 1 2 3
-```
-
-内置可迭代对象：`Array`、`String`、`Map`、`Set`、`TypedArray`、`arguments`、`NodeList` 等。`Object` 默认不可迭代。
-
-**评分维度**：
-- 解释 Iterable 与 Iterator 区别（30%）。
-- 能手写 Symbol.iterator 实现（40%）。
-- 能列举内置可迭代对象并说明 Object 默认不可迭代（30%）。
-
----
-
-**常见错误**：
-
-- 手写的 `Symbol.iterator` 直接返回 `{ value, done }` 而不是带 `next()` 方法的迭代器对象，`for...of` 一迭代就抛 `TypeError: next is not a function`。
-- `next()` 返回值的 `done` 与 `value` 关系搞反——`done: true` 时 `value` 会被 `for...of` 丢弃，导致最后一个元素丢失。
-- 认为普通对象可以直接 `for...of`——`Object` 没有实现 `Symbol.iterator`，必须用 `Object.keys/values/entries` 转换，或自行实现迭代协议。
-- 混淆 `Symbol.iterator` 与 `Symbol.asyncIterator`，试图用 `for...of` 遍历异步数据源（应使用 `for await...of` 与异步迭代器）。
-
-
-**口头回答版**：
-> Iterable Protocol：对象必须实现 Symbol.iterator 方法，返回一个 Iterator。 Iterator Protocol：Iterator 必须实现 next() 方法，返回 { value, done }。 让对象支持 for…of： （代码示例） 内置可迭代对象：Array、String、Map、Set、TypedArray、arguments、NodeList 等。 Object 默认不可迭代。
-
----
-
-<a id="FB-01-SC-P-001"></a>
-### FB-01-SC-P-001：什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？
-
-**题型**：场景设计题
-**难度**：🟣 深入
-**岗位层级**：资深 / 架构
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：7-10 分钟
-
-**题目描述**：
-什么是 Error Cause？在实际项目中如何构建分层的错误处理体系。
-
-**参考答案**：
-
-Error Cause 是 ES2022 引入的能力，允许在创建 Error 时通过 `cause` 选项保留原始错误：
-
-```js
-throw new Error('订单查询失败', { cause: originalError });
-```
-
-上层捕获后可通过 `err.cause` 追溯根因，避免错误信息被吞掉。
-
-分层错误处理体系：
-
-1. **业务层**：对可预期错误做友好提示、降级、重试。如表单校验失败、网络超时提示。
-2. **框架层**：React Error Boundary / Vue errorHandler 捕获渲染期错误，防止白屏。
-3. **全局层**：`window.onerror` / `unhandledrejection` 捕获未处理错误并上报 Sentry。
-
-建议：
-- 自定义错误类，按业务域携带 code、level 等元信息。
-- 用户提示与开发日志分离。
-- 关键路径（支付、下单）提供兜底和回滚。
-
-**评分维度**：
-- 解释 Error Cause 用法（30%）。
-- 能描述三层错误处理体系（40%）。
-- 提到自定义错误类和监控上报（30%）。
-
----
----
-
-> **领域编号**：F01 JavaScript  
-> **最后更新**：2026-06-24
-
-**常见错误**：
-
-- 层层 `catch` 后只 `throw new Error('操作失败')`，不通过 `cause` 保留原始错误，堆栈和根因被吞掉，线上排查时错误链断裂。
-- 所有错误都在全局 `window.onerror` / `unhandledrejection` 里一把抓，业务层对预期内错误（表单校验失败、接口 4xx）不做就地处理，用户看到的全是技术性报错。
-- `catch` 后只 `console.log` 吞掉异常，既不上报也不重抛，监控平台完全感知不到故障发生。
-- 自定义错误只带一个 `message` 字符串，不带 `code`、`level` 和业务上下文，无法按错误码做差异化处理（如 401 跳登录、500 触发告警）。
-
-
-**口头回答版**：
-> Error Cause 是 ES2022 引入的能力，允许在创建 Error 时通过 cause 选项保留原始错误： （代码示例） 上层捕获后可通过 err.cause 追溯根因，避免错误信息被吞掉。 分层错误处理体系： 1. 业务层：对可预期错误做友好提示、降级、重试。 如表单校验失败、网络超时提示。 2. 框架层：React Error Boundary / Vue errorHandler 捕获渲染期错误，防止白屏。
-
-
-
-
-
-
-
-
-

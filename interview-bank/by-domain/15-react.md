@@ -192,7 +192,7 @@ React 组件是 UI 的独立、可复用单元，接收输入（props）并返�
 
 **相关题目**：
 - [FB-15-CO-B-004 React 单向数据流](#FB-15-CO-B-004)
-- [FB-15-CO-B-012 Context API](#FB-15-CO-B-012)
+- [FB-15-CO-A-012 Context API](#FB-15-CO-A-012)
 
 **参考资源**：
 - [React 官方文档 - Props](https://react.dev/learn/thinking-in-react#step-3-find-the-minimal-but-complete-representation-of-ui-state)
@@ -330,7 +330,7 @@ const handleClick = () => {
 
 **相关题目**：
 - [FB-15-CO-A-009 useState 批量更新](#FB-15-CO-A-009)
-- [FB-15-CO-P-019 setState 异步与批量更新](#FB-15-CO-P-019)
+- [FB-15-FS-P-019 setState 异步与批量更新](#FB-15-FS-P-019)
 
 **参考资源**：
 - [React 官方文档 - Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates)
@@ -400,8 +400,8 @@ const handleClick = () => {
 - 为什么 React 不推荐在 `componentWillUnmount` 之外做清理？
 
 **相关题目**：
-- [FB-15-CO-A-007 useEffect 依赖数组](#FB-15-CO-A-007)
-- [FB-15-CO-P-020 React 18 useInsertionEffect](#FB-15-CO-P-020)
+- [FB-15-CO-A-009 useEffect 依赖数组](#FB-15-CO-A-009)
+- [FB-15-CO-P-022 React 18 useInsertionEffect](#FB-15-CO-P-022)
 
 **参考资源**：
 - [React 官方文档 - 生命周期图谱](https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/)
@@ -465,7 +465,7 @@ const handleClick = () => {
 - 如果两个同级列表项 key 相同会发生什么？
 
 **相关题目**：
-- [FB-15-CO-P-020 React Diff 算法](#FB-15-CO-P-020)
+- [FB-15-FS-P-020 React Diff 算法](#FB-15-FS-P-020)
 - [FB-15-CO-A-010 useMemo 与 useCallback](#FB-15-CO-A-010)
 
 **参考资源**：
@@ -2119,7 +2119,7 @@ useEffect(() => {
 
 **相关题目**：
 - [FB-15-CO-B-006 React 生命周期](#FB-15-CO-B-006)
-- [FB-15-CO-P-021 Concurrent 特性与 Suspense](#FB-15-CO-P-021)
+- [FB-15-FS-P-021 Concurrent 特性与 Suspense](#FB-15-FS-P-021)
 
 **参考资源**：
 - [React 官方文档 - useEffect](https://react.dev/reference/react/useEffect)
@@ -2192,7 +2192,7 @@ const handleSubmit = useCallback((values) => {
 
 **相关题目**：
 - [FB-15-CO-A-011 React.memo](#FB-15-CO-A-011)
-- [FB-15-CO-R-028 React 性能优化策略](#FB-15-CO-R-028)
+- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
 
 **参考资源**：
 - [React 官方文档 - useMemo](https://react.dev/reference/react/useMemo)
@@ -2266,7 +2266,7 @@ React.memo(MyComponent, (prevProps, nextProps) => {
 
 **相关题目**：
 - [FB-15-CO-A-010 useMemo 和 useCallback](#FB-15-CO-A-010)
-- [FB-15-CO-R-028 React 性能优化策略](#FB-15-CO-R-028)
+- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
 
 **参考资源**：
 - [React 官方文档 - React.memo](https://react.dev/reference/react/memo)
@@ -2280,7 +2280,7 @@ React.memo(MyComponent, (prevProps, nextProps) => {
 <a id="FB-15-CO-A-012"></a>
 ### FB-15-CO-A-012：Context API 解决了什么问题？有什么性能陷阱？
 
-**题型**：概念题 / 场景设计题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -2353,7 +2353,7 @@ function Toolbar() {
 
 **相关题目**：
 - [FB-15-CO-B-004 React 单向数据流](#FB-15-CO-B-004)
-- [FB-15-CO-R-027 状态管理库选型](#FB-15-CO-R-027)
+- [FB-15-SD-R-027 状态管理库选型](#FB-15-SD-R-027)
 
 **参考资源**：
 - [React 官方文档 - Context](https://react.dev/learn/passing-data-deeply-with-context)
@@ -2367,7 +2367,7 @@ function Toolbar() {
 <a id="FB-15-CO-A-013"></a>
 ### FB-15-CO-A-013：Refs 在 React 中有什么作用？forwardRef 和 useImperativeHandle 怎么用？
 
-**题型**：概念题 / 手写代码题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -2643,7 +2643,7 @@ function LoginButton() {
 
 **相关题目**：
 - [FB-15-CO-P-024 Next.js 与 SSR](#FB-15-CO-P-024)
-- [FB-15-CO-R-029 微前端与 React](#FB-15-CO-R-029)
+- [FB-15-SD-R-029 微前端与 React](#FB-15-SD-R-029)
 
 **参考资源**：
 - [React Router v6 官方文档](https://reactrouter.com/en/main)
@@ -2657,7 +2657,7 @@ function LoginButton() {
 <a id="FB-15-CO-A-016"></a>
 ### FB-15-CO-A-016：React 中如何处理表单？React Hook Form 的优势是什么？
 
-**题型**：概念题 / 场景设计题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -2814,8 +2814,8 @@ class ErrorBoundary extends React.Component {
 - 如何设计全局错误边界和局部错误边界？
 
 **相关题目**：
-- [FB-15-CO-P-021 Concurrent 特性与 Suspense](#FB-15-CO-P-021)
-- [FB-15-CO-R-028 React 性能优化策略](#FB-15-CO-R-028)
+- [FB-15-FS-P-021 Concurrent 特性与 Suspense](#FB-15-FS-P-021)
+- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
 
 **参考资源**：
 - [React 官方文档 - Error Boundaries](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)
@@ -2886,8 +2886,8 @@ Reconciliation 两个阶段：
 - Scheduler 如何决定何时让出主线程？
 
 **相关题目**：
-- [FB-15-CO-P-019 setState 异步与批量更新](#FB-15-CO-P-019)
-- [FB-15-CO-P-020 React Diff 算法](#FB-15-CO-P-020)
+- [FB-15-FS-P-019 setState 异步与批量更新](#FB-15-FS-P-019)
+- [FB-15-FS-P-020 React Diff 算法](#FB-15-FS-P-020)
 
 **参考资源**：
 - [React 官方文档 - React Fiber Architecture](https://github.com/acdlite/react-fiber-architecture)
@@ -2901,7 +2901,7 @@ Reconciliation 两个阶段：
 <a id="FB-15-FS-P-019"></a>
 ### FB-15-FS-P-019：setState 是异步还是同步的？React 18 的自动批量更新有什么变化？
 
-**题型**：框架原理题 / 代码分析题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -2972,7 +2972,7 @@ flushSync(() => {
 
 **相关题目**：
 - [FB-15-CA-B-005 下面代码点击按钮后 count 的值是多少？为什么？（React setState 批量更新）](#FB-15-CA-B-005)
-- [FB-15-CO-P-021 Concurrent 特性与 Suspense](#FB-15-CO-P-021)
+- [FB-15-FS-P-021 Concurrent 特性与 Suspense](#FB-15-FS-P-021)
 
 **参考资源**：
 - [React 官方文档 - Automatic Batching](https://react.dev/blog/2022/03-29-react-v18#new-feature-automatic-batching)
@@ -2986,7 +2986,7 @@ flushSync(() => {
 <a id="FB-15-FS-P-020"></a>
 ### FB-15-FS-P-020：React 的 Diff 算法是如何工作的？key 在其中起什么作用？
 
-**题型**：框架原理题 / 代码分析题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -3062,7 +3062,7 @@ key 的作用：
 <a id="FB-15-FS-P-021"></a>
 ### FB-15-FS-P-021：React 18 的 Concurrent 特性有哪些？useTransition 和 useDeferredValue 怎么用？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -3250,7 +3250,7 @@ useInsertionEffect -> DOM 变更前 -> useLayoutEffect -> 浏览器绘制 -> use
 <a id="FB-15-FS-P-023"></a>
 ### FB-15-FS-P-023：什么是 React Server Components（RSC）？它和 Client Components 有什么区别？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家 / 架构师
 **面试知识域**：15 React
@@ -3325,7 +3325,7 @@ React Server Components 是一种只在服务端执行的组件，不会打包�
 <a id="FB-15-FS-P-024"></a>
 ### FB-15-FS-P-024：Suspense 是什么？如何与数据获取、Error Boundary 配合使用？
 
-**题型**：框架原理题 / 场景设计题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -3420,7 +3420,7 @@ function UserProfile() {
 <a id="FB-15-FS-P-025"></a>
 ### FB-15-FS-P-025：React 19 的 Server Actions 和 useOptimistic 解决了什么问题？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家 / 架构师
 **面试知识域**：15 React
@@ -3529,7 +3529,7 @@ function TodoList({ todos, addTodoAction }) {
 <a id="FB-15-FS-P-026"></a>
 ### FB-15-FS-P-026：什么是 Hydration？Hydration Mismatch 有哪些常见原因和解决办法？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -3612,7 +3612,7 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、状态管理、Redux、Zustand、Jotai、Context、选型
 **出现频率**：高频
@@ -3670,7 +3670,7 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 **相关题目**：
 - [FB-15-CO-A-012 Context API 性能陷阱](#FB-15-CO-A-012)
-- [FB-15-CO-R-028 React 性能优化策略](#FB-15-CO-R-028)
+- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
 
 **参考资源**：
 - [Redux Toolkit 官方文档](https://redux-toolkit.js.org/)
@@ -3685,9 +3685,9 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 <a id="FB-15-SD-R-028"></a>
 ### FB-15-SD-R-028：如何系统地对 React 应用做性能优化？
 
-**题型**：系统设计题 / 性能优化题
+**题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、性能优化、渲染优化、Memo、懒加载、Code Splitting
 **出现频率**：高频
@@ -3791,7 +3791,7 @@ Hydration Mismatch 是指服务端渲染出的 HTML 与客户端首次渲染出�
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、微前端、Module Federation、qiankun、子应用隔离
 **出现频率**：中频
@@ -3862,7 +3862,7 @@ qiankun vs Module Federation：
 
 **相关题目**：
 - [FB-15-SD-R-030 React 组件库设计](#FB-15-SD-R-030)
-- [FB-15-CO-R-028 React 性能优化策略](#FB-15-CO-R-028)
+- [FB-15-SD-R-028 React 性能优化策略](#FB-15-SD-R-028)
 
 **参考资源**：
 - [qiankun 官方文档](https://qiankun.umijs.org/)
@@ -3879,7 +3879,7 @@ qiankun vs Module Federation：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、组件库、设计系统、TypeScript、Storybook、Tree Shaking
 **出现频率**：中频
@@ -4088,7 +4088,18 @@ React 事件处理使用合成事件（SyntheticEvent），提供跨浏览器一
 
 **参考答案**：
 
-在 React 中渲染列表通常使用数组的 `map` 方法返回 JSX 元素数组。每个列表项需要有稳定的 `key` 属性，帮助 React 在 diff 时识别元素身份，复用 DOM 节点。key 应该在兄弟节点间唯一，但不必须是全局唯一。key 不能通过 props 在子组件中读取。应使用数据中的稳定唯一 ID 作为 key，避免使用数组 index。
+用 `map` 渲染列表时，每个元素必须带**稳定的 `key`**：
+
+```jsx
+{list.map(item => <Row key={item.id} item={item} />)}
+```
+
+**key 的作用**：React diff 同层列表时按 key 匹配新旧元素的身份。有 key 时 React 能识别"哪些项是移动、哪些是新增/删除"，从而复用 DOM 节点与组件 state；没有 key 时只能按下标逐一对比，列表变化会导致整列重建。
+
+**为什么不能用数组 index 作 key**：列表发生重排、插入、删除时，index 与数据项的对应关系改变，React 会把"第 2 项的组件实例"错误地复用给另一条数据——受控输入框内容串行、动画状态错乱、内部 state（如展开状态）挂错行，都是经典事故。静态且永不变动的列表用 index 才无害。
+
+注意点：key 只需在**兄弟节点间唯一**，不要求全局唯一；key 不会出现在 props 里（`props.key` 读不到）；给 Fragment 加 key 要用显式写法 `<React.Fragment key={id}>`，短语法 `<></>` 不支持 key。key 变化会强制卸载并重建组件，必要时也可利用这一点做"重置表单"之类的技巧。
+
 
 **评分维度**：
 - 能说明使用 map 渲染列表（30%）
@@ -4131,7 +4142,25 @@ React 事件处理使用合成事件（SyntheticEvent），提供跨浏览器一
 
 **参考答案**：
 
-React Fragment 允许组件返回多个元素而不需要额外包裹 DOM 节点。语法是 `<></>` 或 `<React.Fragment></React.Fragment>`。使用 Fragment 可以避免引入无意义的 DOM 层级，减少 DOM 节点数，避免破坏 CSS 布局或语义化结构。`React.Fragment` 还可以加 key 属性，短语法不能加 key。
+React 组件的 `render`/返回值必须是单个根节点。Fragment（`<React.Fragment>` 或短语法 `<></>`）允许返回多个并列元素而**不在 DOM 中引入额外包裹节点**：
+
+```jsx
+return (
+  <>
+    <td>名称</td>
+    <td>价格</td>
+  </>
+);
+```
+
+解决的具体问题：
+
+1. **不破坏 DOM 结构语义**：`<table>` 的 `<tr>` 下只能放 `<td>`、`<dl>` 下只能放 `<dt>/<dd>`，多套一层 div 会产生非法 HTML；
+2. **不破坏 CSS 布局**：flex/grid 的直接子元素参与布局，多包一层 div 会改变布局上下文，Fragment 不会；
+3. **减少 DOM 节点数**：深嵌套的"包裹 div"在大型列表中显著增加内存与样式计算开销。
+
+短语法 `<></>` 的局限：不能接收任何属性，**需要 key 的列表场景**（如 map 返回多元素）必须用 `<React.Fragment key={id}>`。注意 Fragment 只是编译期的分组标记，不会渲染成真实 DOM 节点，因此也不能挂 ref 或事件监听——事件要挂在内部真实元素上，事件委托依赖 DOM 层级时尤其不要把 Fragment 误当成节点。
+
 
 **评分维度**：
 - 能说明 Fragment 让组件返回多个元素（40%）
@@ -4241,7 +4270,18 @@ function Counter() {
 
 **参考答案**：
 
-点击按钮不会触发 `useEffect` 中的 `console.log`。因为 `useEffect` 依赖数组是空数组 `[]`，effect 只在组件挂载后执行一次，后续 count 变化不会触发它。依赖数组为空时，effect 内部的 count 是挂载时的闭包值。如果想在 count 变化时输出，应把 count 加入依赖数组 `[count]`。
+点击按钮后控制台**没有任何新输出**（只在组件首次挂载时输出过一次 `0`）。
+
+原因链：
+
+1. `useEffect` 的依赖数组是空数组 `[]`，语义是"只在挂载后执行一次，卸载时清理"——它不依赖任何响应式值，后续的 `count` 更新不会重新触发它；
+2. effect 回调形成闭包，捕获的是**挂载那次渲染**的 `count`（值为 0）。即使之后 count 变成 1、2、3，这个 effect 里的 `count` 永远是 0——这就是所谓的"过期闭包"（stale closure）现象；
+3. 点击触发 `setCount` 导致组件重渲染，但 React 对比依赖数组发现没有任何变化，跳过该 effect。
+
+如果想让 count 变化时输出，应把 `count` 加入依赖数组 `[count]`（eslint-plugin-react-hooks 的 exhaustive-deps 规则会提示）。若只想在回调里读到最新值而不重跑 effect，可以用函数式更新 `setCount(c => ...)` 的写法替代读取，或用 ref 持有最新值。
+
+另一个边界：React 18 开发模式开启 StrictMode 时，挂载阶段的 effect 会执行两次（mount → unmount → mount）用于暴露副作用问题，因此开发环境下会看到两次 `0`，这是预期行为而非 bug。
+
 
 **评分维度**：
 - 能正确判断不会重复输出（30%）
@@ -4284,7 +4324,20 @@ function Counter() {
 
 **参考答案**：
 
-Portal 提供了一种将子组件渲染到父组件之外的 DOM 节点中的能力，使用 `createPortal(children, domNode)`。常见场景：Modal、Tooltip、Toast、Dropdown 等需要脱离当前布局上下文、避免被父级 overflow / z-index 影响的 UI。Portal 中的事件仍然会冒泡到 React 组件树中的父组件。
+Portal 通过 `createPortal(children, domNode)` 把子组件渲染到**组件树之外的 DOM 节点**（通常是 `document.body` 下的容器），同时保持它在 React 组件树中的位置不变：
+
+```jsx
+import { createPortal } from 'react-dom';
+
+{visible && createPortal(<Modal />, document.body)}
+```
+
+解决的问题：Modal、Toast、Tooltip、下拉浮层这类 UI 需要"视觉脱离"当前上下文——父容器若有 `overflow: hidden`、`transform`（产生新的包含块/层叠上下文）、低 z-index，普通渲染的浮层会被裁剪或压盖；挂到 body 下可彻底避开。
+
+关键特性：**事件冒泡仍按 React 组件树走**而不是 DOM 树——Portal 内触发的 onClick 会冒泡到 React 树中的父组件，尽管 DOM 上它们是兄弟。这一特性让 context、事件委托在 Portal 场景下行为符合直觉。
+
+注意事项：Portal 挂载点需在渲染前存在（SSR 环境 `document` 不存在，要用 useEffect 里 setState 或 `<ClientOnly>` 延后）；可访问性不能丢——Modal 仍需焦点圈禁（focus trap）、Esc 关闭、aria-modal；清理责任在调用方，组件卸载时 createPortal 的内容会自动移除，但手动创建的容器节点要自己管理。
+
 
 **评分维度**：
 - 能说明 Portal 渲染到外部 DOM 节点（40%）
@@ -4327,7 +4380,24 @@ Portal 提供了一种将子组件渲染到父组件之外的 DOM 节点中的�
 
 **参考答案**：
 
-children 是 React 组件中特殊的 prop，表示组件标签体内部的内容。它可以是 JSX 元素、文本、数字、数组、函数或 null。通过 children 可以实现组件组合和布局复用，如 Layout、Card、List 等容器组件。还可以使用 `React.Children` API 或 `Children.map` 对 children 做遍历和增强。
+`children` 是组件标签体内容的约定 prop：
+
+```jsx
+<Card>
+  <h3>标题</h3>   {/* 这些内容作为 props.children 传给 Card */}
+</Card>
+```
+
+它可以是 JSX、字符串、数字、数组、函数甚至 null。React 对 children 不透明——Card 不需要知道里面是什么，直接 `{children}` 渲染即可，这就是**组合（composition）模型**，替代继承实现布局与容器复用（Layout、Card、List、Modal 壳等）。
+
+常见用法进阶：
+
+- **命名插槽**：一个插槽不够时，用多个 props（`header`、`footer`）传递具名内容；
+- **函数 children / render props**：父组件向 children 注入数据，如 `<List>{item => <Row item={item}/>}</List>`；
+- **`React.Children` 工具**：Children.map/count/only 可遍历、校验 children，但应避免依赖 children 的具体结构（脆弱耦合）。
+
+一个高价值性能知识点：**children 是父组件创建好的 element 对象**。当容器组件内部 state 变化重渲染时，若 children 来自上层（props 传入、本次未重新创建），React 发现 element 引用相同会**跳过其子树的重新渲染**——把"会变的 state"收到小组件里、把大子树以 children 传入，是零成本的渲染优化手法，也是"state 下移"原则的体现。
+
 
 **评分维度**：
 - 能说明 children 表示组件标签体内容（40%）
@@ -4369,7 +4439,19 @@ children 是 React 组件中特殊的 prop，表示组件标签体内部的内�
 
 **参考答案**：
 
-useState 适合简单、独立的状态逻辑。useReducer 适合状态逻辑复杂、包含多个子状态或状态转换规则明确的场景。useReducer 把状态更新逻辑集中到 reducer 函数中，便于测试和复用，天然适合处理 action 驱动的状态机。使用 useReducer 时，dispatch 的引用是稳定的，不会导致依赖它的 effect 或子组件重新渲染。
+两者都能管理组件状态，区别在于**更新逻辑的组织方式**：
+
+- `useState`：直接给新值或更新函数，适合**简单、独立**的状态——布尔开关、输入框、单个数值。逻辑散落在各事件处理函数中。
+- `useReducer`：把更新规则集中到纯函数 `(state, action) => newState`，组件只 `dispatch({ type: 'increment' })`。适合**状态转换规则复杂**的场景：多个子值联动更新、下一个状态依赖当前状态的复杂计算、状态机式的明确流转。
+
+`useReducer` 的额外优势：
+
+1. **可测试性**：reducer 是纯函数，不渲染组件即可单测全部状态转移；
+2. **dispatch 引用稳定**：useState 的 setter 同样稳定，但 reducer 模式下只需把 `dispatch` 传给深层子组件或放入 effect 依赖，不会引发额外重渲染，也避免传递多个 setter；
+3. **与 Context 组合**：`useReducer + Context` 是轻量全局状态方案， Redux 本质也是这一模式的强化版（加上中间件、DevTools、生态）。
+
+选型经验：状态只有一两个字段、无复杂联动用 useState；出现"一个动作要同时改多处 state"、"代码里 setState 连写三四行"或状态流转需要可审计（表单向导、购物车）时换 useReducer。反过来，给简单开关硬套 useReducer 是过度设计，样板代码反而掩盖意图。
+
 
 **评分维度**：
 - 能说明 useState 适合简单状态（30%）
@@ -4445,7 +4527,7 @@ HOC 可能导致 props 命名冲突、嵌套地狱；Render Props 可能导致�
 <a id="FB-15-CO-A-041"></a>
 ### FB-15-CO-A-041：如何用 React.lazy 和 Suspense 做代码分割？
 
-**题型**：概念题 / 手写代码题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -4626,7 +4708,7 @@ React 合成事件是对原生事件的跨浏览器封装，提供一致的 API�
 <a id="FB-15-CO-A-044"></a>
 ### FB-15-CO-A-044：dangerouslySetInnerHTML 有什么风险？如何安全使用？
 
-**题型**：概念题 / 场景设计题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -4742,7 +4824,7 @@ const debouncedQuery = useDebounce(query, 500);
 <a id="FB-15-CO-A-046"></a>
 ### FB-15-CO-A-046：如何用 useRef 保存上一次的 state 或 props？
 
-**题型**：概念题 / 手写代码题
+**题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
 **面试知识域**：15 React
@@ -4941,7 +5023,7 @@ Scheduler 是 React 内部的任务调度器，负责按优先级调度渲染任
 <a id="FB-15-FS-P-050"></a>
 ### FB-15-FS-P-050：为什么 Hooks 必须在顶层调用？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -4954,7 +5036,23 @@ Scheduler 是 React 内部的任务调度器，负责按优先级调度渲染任
 
 **参考答案**：
 
-React 通过调用顺序来关联 Hook 状态和 Fiber 节点。每个函数组件对应一个 Fiber，Hooks 以链表形式存储在 `Fiber.memoizedState` 中。每次渲染按相同顺序遍历链表，如果 Hook 调用顺序变化（如在条件或循环中调用），React 无法正确匹配状态，导致状态错位或报错。因此必须保证每次渲染 Hook 调用顺序一致。
+因为 React **靠调用顺序关联 Hook 与状态**，而不是靠名字或 key。
+
+实现机制：每个函数组件对应一个 Fiber 节点，Hooks 的状态以**链表**形式挂在 `Fiber.memoizedState` 上——第一个 `useState` 对应链表第一个节点，第二个对应第二个节点，以此类推。每次渲染时 React 从头开始按调用顺序依次消费这条链表：读到第 N 个 Hook 调用，就取链表第 N 个节点的状态返回。
+
+如果在条件或循环中调用 Hook，两次渲染的调用序列就会错位：
+
+```jsx
+if (cond) {           // 第一次渲染为 true，第二次为 false
+  const [a] = useState(1); // 链表节点 1
+}
+const [b] = useState(2);   // 第一次是节点 2，第二次变成节点 1 —— 状态错位
+```
+
+第二次渲染时 `b` 会拿到原来属于 `a` 的状态节点，结果不可预期，因此 React 直接以报错和 lint 规则（rules-of-hooks）禁止这种写法。循环同理——循环次数变化即调用次数变化。
+
+这是设计取舍：用"调用顺序"替代"显式 key"换来了 `useState(0)` 这样的极简 API，代价就是把"顺序一致"的责任交给开发者和 lint。所以自定义 Hook 同样受约束，"把 Hook 放进 if 里提前 return 之后"也是违规——正确做法是把条件逻辑放进 Hook 内部（如 effect 里判断条件再执行）。
+
 
 
 
@@ -5030,7 +5128,7 @@ React 使用双缓冲机制维护两棵 Fiber 树：current 树是当前屏幕�
 <a id="FB-15-FS-P-053"></a>
 ### FB-15-FS-P-053：React Compiler 是什么？它能解决什么问题？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -5043,7 +5141,14 @@ React 使用双缓冲机制维护两棵 Fiber 树：current 树是当前屏幕�
 
 **参考答案**：
 
-React Compiler 是 React 团队开发的编译时自动 memoization 工具，目标是在不手动使用 useMemo、useCallback、React.memo 的情况下自动优化组件重渲染。它通过静态分析组件和 Hook 的依赖关系，自动插入记忆化逻辑。注意它目前处于实验/逐步稳定阶段，需要 Babel 插件，且要求代码遵循 React 规则。不能替代良好的组件设计。
+React Compiler（原名 React Forget）是 React 团队的**编译期自动记忆化**工具：在构建时静态分析组件与 Hook 的依赖关系，自动生成等效于 `useMemo`/`useCallback`/`React.memo` 的缓存逻辑，目标是让"避免不必要的重渲染"不再依赖开发者手动标注。
+
+解决的问题：手动 memo 有三宗罪——心智负担重（每个回调、每个计算值都要想依赖数组）、容易写错（漏依赖导致过期闭包，多依赖导致缓存失效）、传染式标注（一个组件 memo 了，它接收的所有 props 都得稳定，memo 沿着组件树向上蔓延）。Compiler 把这件事变成构建期自动完成，且粒度比手写更细（可以到 JSX 片段级别）。
+
+工作原理简述：编译器把组件代码转成带缓存槽的形式，对每个计算值跟踪其响应式依赖，依赖未变则复用上次结果——类似于把 React 的渲染变成了细粒度响应式更新，但保持现有的编程模型不变。
+
+注意事项：代码必须遵守 React 规则（副作用在 effect 中、不突变 props/state、Hook 顺序稳定），违规代码会被编译器跳过优化并在 ESLint 中报出；通过 Babel/SWC 插件接入，建议新项目或渐进开启；它不替代良好的状态设计（无谓的全局 state、巨型组件依然是问题），也与 Server Components 正交。
+
 
 
 **评分维度**：
@@ -5075,7 +5180,7 @@ React Compiler 是 React 团队开发的编译时自动 memoization 工具，目
 <a id="FB-15-FS-P-054"></a>
 ### FB-15-FS-P-054：React 19 的 use 特性有什么作用？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -5120,7 +5225,7 @@ React 19 引入的 `use` 是一个新 API，用于在渲染时读取 Promise 或
 <a id="FB-15-PE-P-055"></a>
 ### FB-15-PE-P-055：如何优化 React 应用的首屏加载性能？
 
-**题型**：性能优化题 / 场景设计题
+**题型**：性能优化题
 **难度**：🔴 深入
 **岗位层级**：专家
 **面试知识域**：15 React
@@ -5169,7 +5274,7 @@ React 19 引入的 `use` 是一个新 API，用于在渲染时读取 Promise 或
 <a id="FB-15-FS-P-056"></a>
 ### FB-15-FS-P-056：React 19 还有哪些值得关注的新特性？
 
-**题型**：框架原理题 / 概念题
+**题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家 / 架构师
 **面试知识域**：15 React
@@ -5224,7 +5329,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、工程化、Monorepo、CI/CD、规范、架构
 **出现频率**：中频
@@ -5276,7 +5381,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、SSR、SSG、Next.js、Hydration、架构
 **出现频率**：高频
@@ -5325,7 +5430,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、微服务、BFF、API Gateway、数据层
 **出现频率**：中频
@@ -5376,7 +5481,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、路由设计、React Router、代码分割、权限
 **出现频率**：中频
@@ -5427,7 +5532,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、组件库、Monorepo、pnpm、Changesets、架构
 **出现频率**：中频
@@ -5479,7 +5584,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、TypeScript、架构规范、类型设计、代码质量
 **出现频率**：中频
@@ -5532,7 +5637,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、AI、SSE、流式输出、RAG、架构
 **出现频率**：低频
@@ -5584,7 +5689,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、跨平台、React Native、Taro、Electron、选型
 **出现频率**：中频
@@ -5636,7 +5741,7 @@ React 19 的重要特性包括：
 
 **题型**：系统设计题
 **难度**：⚫ 架构
-**岗位层级**：架构师 / 专家
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、可观测性、监控、埋点、错误上报、性能
 **出现频率**：中频
@@ -6609,7 +6714,7 @@ function UserProfile({ userId }) {
 <a id="FB-15-CD-A-046"></a>
 ### FB-15-CD-A-046：请手写一个 useThrottle Hook
 
-**题型**：代码实现题
+**题型**：手写代码题
 **难度**：🟡 进阶
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
@@ -6685,8 +6790,8 @@ function useThrottle<T>(value: T, delay: number): T {
 <a id="FB-15-FS-P-057"></a>
 ### FB-15-FS-P-057：React 18 的 automatic batching 原理是什么？
 
-**题型**：原理题
-**难度**：🟠 高级
+**题型**：框架原理题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React 18、automatic batching、Scheduler、性能
@@ -6757,8 +6862,8 @@ setTimeout(() => {
 <a id="FB-15-FS-P-058"></a>
 ### FB-15-FS-P-058：React 的 useDeferredValue 使用场景是什么？
 
-**题型**：原理题
-**难度**：🟠 高级
+**题型**：框架原理题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、useDeferredValue、Concurrent、性能
@@ -6823,8 +6928,8 @@ const deferredText = useDeferredValue(text);
 <a id="FB-15-PE-P-056"></a>
 ### FB-15-PE-P-056：React 中如何实现虚拟列表优化长列表？
 
-**题型**：性能题
-**难度**：🟠 高级
+**题型**：性能优化题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、虚拟列表、长列表、性能优化
@@ -6912,8 +7017,8 @@ function VirtualList({ items, itemHeight, height }) {
 <a id="FB-15-PE-P-057"></a>
 ### FB-15-PE-P-057：React 中如何避免 context 导致的性能问题？
 
-**题型**：性能题
-**难度**：🟠 高级
+**题型**：性能优化题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、Context、性能优化、re-render
@@ -6979,7 +7084,7 @@ function VirtualList({ items, itemHeight, height }) {
 ### FB-15-CO-P-023：什么是 React Server Actions？
 
 **题型**：概念题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、Server Actions、React 19、SSR
@@ -7051,7 +7156,7 @@ async function updateUser(formData: FormData) {
 ### FB-15-CO-P-024：React 19 的 use hook 有什么作用？
 
 **题型**：概念题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React 19、use、Suspense、数据获取
@@ -7122,8 +7227,8 @@ const theme = use(ThemeContext);
 <a id="FB-15-FS-P-059"></a>
 ### FB-15-FS-P-059：React 的 SuspenseList 是什么？
 
-**题型**：原理题
-**难度**：🟠 高级
+**题型**：框架原理题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、SuspenseList、Suspense、并发
@@ -7189,8 +7294,8 @@ const theme = use(ThemeContext);
 <a id="FB-15-PE-P-058"></a>
 ### FB-15-PE-P-058：React 中的代码分割策略有哪些？
 
-**题型**：性能题
-**难度**：🟠 高级
+**题型**：性能优化题
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：15 React
 **标签**：React、代码分割、懒加载、性能优化
@@ -7259,8 +7364,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-066：设计一个 React 状态管理方案
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、状态管理、Redux、Zustand、Jotai
 **出现频率**：中频
@@ -7335,8 +7440,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-067：如何设计 React 应用的性能监控体系？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、性能监控、Web Vitals、Profiler
 **出现频率**：中频
@@ -7411,8 +7516,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-068：设计一个 React 组件的低代码平台
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、低代码、组件平台、DSL、架构
 **出现频率**：低频
@@ -7503,8 +7608,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-069：React 项目如何进行微前端改造？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、微前端、Module Federation、qiankun
 **出现频率**：中频
@@ -7577,8 +7682,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-070：如何设计 React SSR 的缓存策略？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、SSR、缓存、Next.js、性能
 **出现频率**：中频
@@ -7651,8 +7756,8 @@ const theme = use(ThemeContext);
 ### FB-15-SD-R-071：React 组件库如何支持多框架？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、Vue、跨框架、组件库、Headless
 **出现频率**：低频
@@ -7727,8 +7832,8 @@ packages/
 ### FB-15-SD-R-072：如何设计 React 应用的安全体系？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、安全、XSS、CSRF、CSP
 **出现频率**：中频
@@ -7799,8 +7904,8 @@ packages/
 ### FB-15-SD-R-073：React 项目如何做国际化架构？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：15 React
 **标签**：React、国际化、i18n、SSR、架构
 **出现频率**：中频

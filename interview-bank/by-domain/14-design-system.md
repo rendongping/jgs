@@ -589,12 +589,12 @@ SemVer 格式 `MAJOR.MINOR.PATCH`：
 **参考资源**：
 - [SemVer 规范](https://semver.org/lang/zh-CN/)
 
+**口头回答版**：
+> SemVer 格式 MAJOR.MINOR.PATCH： - MAJOR：破坏性变更（Breaking Change），不兼容的 API 修改。 - MINOR：向后兼容的功能新增。 - PATCH：向后兼容的问题修复。
+
 ---
 
 ## 进阶题（10 道）{#advanced}
-
-**口头回答版**：
-> SemVer 格式 MAJOR.MINOR.PATCH： - MAJOR：破坏性变更（Breaking Change），不兼容的 API 修改。 - MINOR：向后兼容的功能新增。 - PATCH：向后兼容的问题修复。
 
 <a id="FB-14-SC-A-001"></a>
 ### FB-14-SC-A-001：如何基于 Design Token 实现多主题切换？
@@ -1192,12 +1192,12 @@ const breakpoints = {
 **相关题目**：
 - [FB-14-SC-R-001 设计一套 DesignOps 与设计系统平台](#FB-14-SC-R-001)
 
+**口头回答版**：
+> 单一事实来源：以组件库文档站点 + Storybook 作为设计实现的最终参考。 Design Token 双向同步： - 设计侧：Figma Variables 维护 Token。 - 研发侧：JSON/YAML 维护 Token，通过 Style Dictionary 生成代码。
+
 ---
 
 ## 深入题（10 道）{#proficient}
-
-**口头回答版**：
-> 单一事实来源：以组件库文档站点 + Storybook 作为设计实现的最终参考。 Design Token 双向同步： - 设计侧：Figma Variables 维护 Token。 - 研发侧：JSON/YAML 维护 Token，通过 Style Dictionary 生成代码。
 
 <a id="FB-14-SD-P-001"></a>
 ### FB-14-SD-P-001：如何从 0 到 1 设计一个企业级组件库？
@@ -1851,12 +1851,12 @@ ds/
 - 是按组件分包好，还是统一一个 components 包好？
 - 如何处理跨包的类型循环依赖？
 
+**口头回答版**：
+> - tokens：不依赖其他包，被所有包消费。 - theme：依赖 tokens，提供主题上下文与默认主题。 - shared：被 components、docs 等使用。 - icons：独立包，支持按需引入。
+
 ---
 
 ## 架构题（65 道）{#architect}
-
-**口头回答版**：
-> - tokens：不依赖其他包，被所有包消费。 - theme：依赖 tokens，提供主题上下文与默认主题。 - shared：被 components、docs 等使用。 - icons：独立包，支持按需引入。
 
 <a id="FB-14-SD-R-001"></a>
 ### FB-14-SD-R-001：如何设计一个跨框架（React/Vue/Svelte）的组件库？
@@ -5527,7 +5527,7 @@ interface StepItem {
 ### FB-14-SC-P-011：如何设计一个可拖拽的组件？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：14 设计系统与组件库
 **标签**：拖拽、Dnd、组件设计、可访问性
@@ -5608,7 +5608,7 @@ interface SortableListProps {
 ### FB-14-SC-P-012：如何设计组件库的国际化文案管理？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：14 设计系统与组件库
 **标签**：国际化、i18n、组件库、文案管理
@@ -5684,7 +5684,7 @@ import zhCN from '@scope/ui/locale/zh-CN';
 ### FB-14-SC-P-013：如何设计组件库的错误边界和降级策略？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：14 设计系统与组件库
 **标签**：错误边界、Error Boundary、降级、组件库
@@ -5754,7 +5754,7 @@ interface SafeComponentProps {
 ### FB-14-SC-P-014：组件库如何支持微前端下的样式隔离？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：14 设计系统与组件库
 **标签**：微前端、样式隔离、CSS Modules、Shadow DOM、组件库
@@ -5821,7 +5821,7 @@ interface SafeComponentProps {
 ### FB-14-SC-P-015：如何设计组件库的埋点与可观测性？
 
 **题型**：场景设计题
-**难度**：🟠 高级
+**难度**：🔴 深入
 **岗位层级**：高级 / 专家
 **面试知识域**：14 设计系统与组件库
 **标签**：组件库、埋点、可观测性、数据
@@ -5900,8 +5900,8 @@ interface TrackEvent {
 ### FB-14-SD-R-015：如何设计组件库的 CI/CD 与发布流水线？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：14 设计系统与组件库
 **标签**：组件库、CI/CD、发布、Monorepo、Storybook
 **出现频率**：中频
@@ -5974,8 +5974,8 @@ install → lint → typecheck → unit test → visual regression → build
 ### FB-14-SD-R-016：如何构建组件库的开发者体验（DX）？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：14 设计系统与组件库
 **标签**：组件库、DX、开发者体验、文档、工具链
 **出现频率**：低频
@@ -6042,8 +6042,8 @@ install → lint → typecheck → unit test → visual regression → build
 ### FB-14-SD-R-017：如何设计组件库的暗色/浅色主题自动切换？
 
 **题型**：系统设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：14 设计系统与组件库
 **标签**：主题、暗色模式、自动切换、Design Token
 **出现频率**：中频
@@ -6135,8 +6135,8 @@ install → lint → typecheck → unit test → visual regression → build
 ### FB-14-SC-R-005：如何从设计系统沉淀业务设计语言？
 
 **题型**：场景设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：14 设计系统与组件库
 **标签**：设计系统、业务设计语言、沉淀、组件库
 **出现频率**：低频
@@ -6203,8 +6203,8 @@ install → lint → typecheck → unit test → visual regression → build
 ### FB-14-SC-R-006：如何评估组件库的商业价值？
 
 **题型**：场景设计题
-**难度**：🔴 架构
-**岗位层级**：专家 / 架构
+**难度**：⚫ 架构
+**岗位层级**：专家 / 架构师
 **面试知识域**：14 设计系统与组件库
 **标签**：组件库、商业价值、ROI、设计系统
 **出现频率**：低频

@@ -1,0 +1,55 @@
+{
+  "FB-03-PE-A-006": {
+    "参考答案": "\n关键渲染路径（CRP）是浏览器把 HTML、CSS、JS 变成屏幕像素所经历的关键步骤：解析 HTML 构建 DOM、解析 CSS 构建 CSSOM、两者合成渲染树（Render Tree），再经布局（Layout）、绘制（Paint）、合成（Composite）输出到屏幕。其中 CSS 是渲染阻塞资源（CSSOM 不就绪渲染树无法构建），同步 JS 是解析阻塞资源（遇到 `<script>` 暂停 DOM 构建，且 JS 执行前必须等前面的 CSSOM 就绪），三者共同决定首屏时间。\n\n优化围绕三个方向：\n- 减少关键资源数量：非关键 JS 加 `defer`/`async`，非关键 CSS 用 media 属性或动态加载，能用 CSS 实现的效果就不引入 JS。\n- 减小关键资源体积：压缩、Tree Shaking、按需加载、图片用 WebP/AVIF。\n- 缩短关键路径长度：首屏关键 CSS 内联进 HTML，用 `<link rel=\"preload\">` 提前拉起 LCP 图、字体等晚发现资源，配合 CDN 与 HTTP/2 缩短传输。\n\n落地时应先用 Lighthouse、DevTools Performance 面板和 CrUX/RUM 真实用户数据定位瓶颈在哪一段（TTFB、资源、主线程长任务），再针对性优化，而不是盲目套用全部手段。\n",
+    "常见错误": "\n- 认为 CSS 不阻塞渲染——CSSOM 未就绪会卡住渲染树构建，也会阻塞后续同步 JS 的执行。\n- 混淆 `defer` 与 `async`：前者保持文档顺序、在 DOMContentLoaded 前执行，后者下载完立即执行且顺序不定，乱用会让有依赖关系的脚本报错。\n- 只会罗列优化清单，说不清当前页面的关键请求链（Critical Request Chains），也不会用 Lighthouse / CrUX 先定位瓶颈。\n- 把 LCP 元素（首屏大图）也加上懒加载，反而拖慢最大内容绘制时间。\n"
+  },
+  "FB-03-CO-A-007": {
+    "参考答案": "\n布局抖动（Layout Thrashing）指在 JS 中交替进行「会修改样式的写操作」和「需要读取布局信息的读操作」，迫使浏览器在一帧内反复执行强制同步布局（Forced Synchronous Layout）。正常情况下浏览器会把样式修改攒到帧末统一计算；但一旦读取 `offsetWidth`、`offsetHeight`、`getBoundingClientRect()`、`scrollTop` 等属性，就必须立刻拿到最新结果，浏览器只能马上 flush 样式和布局队列。若在循环里 `el.style.width = box.offsetWidth + 1 + 'px'` 这样写一次读一次，N 个元素就触发 N 次完整布局，帧耗时暴涨。\n\n避免方法：\n- 读写分离：先把所有需要的布局值一次性读完缓存起来，再统一做写操作。\n- 把写操作放进 `requestAnimationFrame` 回调，与浏览器渲染节奏对齐。\n- 批量 DOM 修改用 DocumentFragment，或先脱离文档流操作后再挂回。\n- 动画只改 `transform` / `opacity` 这类不触发布局的属性；复杂场景可用 FastDOM 等库自动调度读写。\n\n排查时在 DevTools Performance 面板能看到紫色的 Layout 条反复出现，并伴随「Forced reflow」警告。\n",
+    "常见错误": "\n- 在循环里交替「读 `offsetWidth` → 写 `style`」，每个元素都触发一次强制同步布局，N 个元素就是 N 次重排。\n- 以为所有样式修改都会立即重排，不知道浏览器本来会批量合并——是「读取布局值」强制 flush 了队列。\n- 用防抖/节流来「解决」布局抖动：只是降低频率，没有消除读写交替这个根因。\n- 不知道 `getBoundingClientRect()`、`scrollTop`、`clientHeight` 等读取同样会强制同步布局。\n"
+  },
+  "FB-03-CO-A-008": {
+    "参考答案": "\n合成层（Compositing Layer）是浏览器把页面中某些元素提升为独立图层（GraphicsLayer），各自单独栅格化后由合成器线程交给 GPU 合成为最终画面。有了独立图层，`transform`、`opacity` 这类动画可以只在合成阶段完成，跳过主线程的重排与重绘，因此才流畅。\n\n常见提升条件：3D 变换（`translateZ(0)`、`translate3d`）、`will-change: transform/opacity`、`<video>`/`<canvas>`、有合成层后代且发生重叠的元素（隐式合成）等。硬件加速指的就是把图层合成与变换计算 offload 到 GPU，让主线程解脱出来。\n\n但合成层不是免费的：每个层都要占一份位图内存（约 宽×高×4 字节），层过多会「层爆炸」，内存飙升、纹理上传 GPU 的开销反而拖慢低端设备；隐式合成还会让被覆盖的普通元素被意外提升，实际层数远超预期。实践原则：只给真正需要动画的元素提升，`will-change` 在动画结束后移除，并用 DevTools 的 Layers 面板观察层的数量和体积来验证效果。\n",
+    "常见错误": "\n- 给大量元素无差别加 `will-change` 或 `translateZ(0)` 造成层爆炸：每个合成层按「宽×高×4 字节」占内存，低端机直接内存告警。\n- 以为所有 CSS 动画都走 GPU 合成，不知道 `width`、`top`、`margin` 动画仍会触发重排重绘。\n- 忽略隐式合成：被合成层覆盖的普通元素也会被意外提升，实际层数远超预期。\n- 提升之后从不验证：不用 DevTools Layers 面板看层数与内存，优化效果全凭感觉。\n"
+  },
+  "FB-03-CO-A-009": {
+    "常见错误": "\n- 以为「跨域请求根本没发出去」——简单请求实际已到达服务器，是浏览器拦截了响应不让 JS 读取；预检（OPTIONS）失败的请求才是真正没发出。\n- 用 `postMessage` 时不校验 `event.origin`、目标写死 `'*'`，等于把跨窗口通信敞开给恶意页面。\n- 把 JSONP 当常规方案推荐，忽略它只支持 GET、回调注入有 XSS 风险，只应作为历史方案说明。\n- 说不清预检请求的触发条件：自定义请求头、GET/POST 以外的方法、`Content-Type: application/json` 等。\n"
+  },
+  "FB-03-CO-A-010": {
+    "参考答案": "\nWeb Worker 让 JS 代码跑在浏览器主线程之外的后台线程，适合把大数据计算、图像处理、编解码、解析大型文件等 CPU 密集型任务移出主线程，避免阻塞 UI 渲染与交互响应。\n\n要点：\n- 通过 `new Worker('worker.js')` 创建，主线程与 Worker 用 `postMessage` 发消息、`onmessage` 接收；数据默认走结构化克隆（拷贝），传大对象有序列化开销，可用 Transferable（如 `ArrayBuffer`）零拷贝转移所有权，或在开启跨源隔离（COOP/COEP）后用 `SharedArrayBuffer` 共享内存。\n- 限制：Worker 内没有 `window`、`document`，不能直接操作 DOM；访问不到主线程的变量和函数；加载受同源策略约束（跨域脚本需 CORS）。\n- 成本：每个 Worker 是独立线程，创建与驻留有内存开销，通信有序列化成本，毫秒级小任务搬过去反而更慢，应按任务粒度权衡。\n- 相关概念区分：`SharedWorker` 供多页面共享；`Service Worker` 是网络代理（拦截请求、离线缓存），不是拿来干计算的。打包器中常用 `new Worker(new URL('./w.ts', import.meta.url))` 的写法。\n",
+    "常见错误": "\n- 试图在 Worker 里操作 DOM 或访问 `window`/`document`，概念不清。\n- 以为 `postMessage` 传对象是共享引用——默认是结构化克隆的拷贝，传大对象开销大，该用 Transferable 或 SharedArrayBuffer。\n- 忽略 Worker 的创建与通信成本：毫秒级小任务搬进 Worker 反而更慢。\n- 把 Service Worker 和 Web Worker 混为一谈：前者是网络代理，后者才是通用计算线程。\n"
+  },
+  "FB-03-CP-A-001": {
+    "参考答案": "\n`requestAnimationFrame`（rAF）和 `setTimeout`/`setInterval` 做动画的核心区别在于是否与浏览器渲染节奏对齐：\n\n- rAF 由浏览器在每次重绘前调用，与屏幕刷新率同步（60Hz 屏幕约 16.7ms 一帧，120Hz 约 8.3ms），回调里做的 DOM/样式修改恰好赶上当前帧，不丢帧也不重复绘制。而 `setTimeout(fn, 16)` 只是「约 16ms 后入队」，精度受事件循环、主线程阻塞和嵌套钳制影响（HTML 规范规定定时器嵌套超过 5 层后最小间隔 4ms），回调可能落在帧中间导致掉帧。\n- 页面不可见（切后台 Tab）时 rAF 自动暂停，省电省 CPU；`setInterval` 在后台只会被节流（Chrome 中最小约 1s）而非暂停，回前台时动画位置跳变。\n- rAF 回调在一帧内批量执行，天然适合读写分离；定时器回调可能穿插在多帧之间，读写交替容易引发布局抖动。\n\n实践经验：视觉动画用 rAF，或直接用 CSS 动画 / Web Animations API；定时器留给轮询、倒计时等与渲染无关的定时任务。另外 rAF 不是银弹：回调里做重计算或读写交替照样掉帧，需要把耗时任务拆小或移入 Worker。\n",
+    "常见错误": "\n- 认为 `setTimeout(fn, 16)` 等价于 rAF，忽略定时器精度受事件循环和嵌套钳制（超过 5 层最小 4ms）影响，回调落点与帧边界无关。\n- 不知道切后台 Tab 时 rAF 自动暂停而 `setInterval` 只被节流到约 1s——动画跳变、后台空耗 CPU。\n- 用 rAF 做与渲染无关的定时逻辑（轮询、倒计时），页面一隐藏逻辑就停摆。\n- 以为用了 rAF 就不会掉帧：回调内做重计算、读写交替照样造成长帧。\n"
+  },
+  "FB-03-PE-P-003": {
+    "参考答案": "\n现代浏览器用多进程架构隔离风险：每个标签页（或其中的站点）运行在独立渲染进程，进程内是 Blink/V8，整体运行在沙箱（Sandbox）中，不能直接访问文件系统和其他进程内存，跨进程只能走 IPC。一个页面崩溃只影响自己的进程。\n\n站点隔离（Site Isolation）是 Chrome 在 Spectre/Meltdown 侧信道攻击后强化的策略：以「站点」（eTLD+1，如 a.example.com 与 b.example.com 算同站，example.com 与 other.com 算跨站）为单位分配进程，即使跨站 iframe 嵌在同一页面里，也会被拆到不同渲染进程（out-of-process iframe）。这样恶意站点无法利用 Spectre 这类基于 CPU 缓存时序的攻击读取同进程内其他站点的内存（密码、私密数据等）。\n\n配套机制还有跨源隔离（`Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy`，开启后才解锁 `SharedArrayBuffer`、高精度计时器）、CSP 与同源策略。代价是进程数变多、内存占用上升（Chrome 官方口径约增加一成），浏览器会按设备内存动态调整进程数量。\n",
+    "常见错误": "\n- 把「进程隔离」和「同源策略」混为一谈：前者是进程级内存隔离，后者是脚本访问规则，层次不同。\n- 以为同一标签页内的 iframe 都跑在同一渲染进程，不知道站点隔离会把跨站 iframe 拆成独立进程（OOPIF）。\n- 说不出站点隔离是 Spectre/Meltdown 侧信道攻击催生的，不理解它防的是「跨站读取同进程内存」。\n- 忽略代价与配套：进程变多内存上涨，且跨源隔离（COOP/COEP）才解锁 SharedArrayBuffer。\n"
+  },
+  "FB-03-CO-P-009": {
+    "参考答案": "\nChrome 渲染进程内，主线程负责解析 HTML/CSS、执行 JS、样式计算、布局（Layout）、分层并生成绘制记录（Paint / display list）；栅格化线程把图块栅格化成位图；合成器线程（Compositor Thread）把各图层的栅格结果按变换、裁剪、透明度合成为最终帧，经 Viz 进程交给 GPU 显示。\n\n两者关系的关键在于分工带来的流畅度红利：滚动、捏合缩放、`transform`/`opacity` 动画这类只影响合成的操作，合成器线程可以独立完成，完全不等主线程——这就是「主线程被长任务卡住时页面仍能滚动」的原因。但有两类例外：一是输入事件，如果元素注册了非 passive 的 `wheel`/`touchmove` 监听器，合成器必须先等主线程执行完回调才知道是否 `preventDefault`，这块区域称为非快速滚动区域（non-fast scrollable region）；二是动画修改了触发布局或绘制的属性（`width`、`top`、`background` 等），每帧都得回主线程跑完整渲染流水线，合成器帮不上忙。\n\n实践结论：动画只改 `transform`/`opacity`，滚动监听加 `{ passive: true }`，长任务拆小，才能把更多工作留在合成器线程，保证 60fps。\n",
+    "常见错误": "\n- 以为所有滚动都天然流畅——元素注册了非 passive 的 `wheel`/`touchmove` 监听时，合成器必须等主线程跑完回调，滚动照样卡。\n- 认为所有动画都能甩给合成器，不知道改 `width`/`top`/`left` 每帧都要回主线程走完整渲染流水线。\n- 分不清职责边界：主线程管 JS、样式、布局、绘制记录，合成器线程管栅格结果的合成与滚动缩放。\n- 不知道输入事件先到合成器线程做命中测试，能否快速响应滚动取决于非快速滚动区域的判定。\n"
+  },
+  "FB-03-PE-P-004": {
+    "常见错误": "\n- 不测量直接套优化清单——应先用 Lighthouse、DevTools Performance、CrUX/RUM 定位瓶颈在 TTFB、资源体积还是主线程长任务。\n- 给 LCP 元素（首屏大图）加 `loading=\"lazy\"` 或包一层懒加载组件，反而拖慢最大内容绘制。\n- 只盯前端资源忽略服务端 TTFB：SSR 慢、接口慢时前端再怎么优化也救不了 FCP。\n- 把 preload 当万能药：预加载过多资源会与关键请求抢带宽，真正关键的资源优先级反而被稀释。\n"
+  },
+  "FB-03-CO-P-010": {
+    "参考答案": "\nService Worker 是浏览器在后台独立线程运行的可编程网络代理：页面发出的请求会先经过它的 `fetch` 事件，因此可以拦截请求、读写 Cache Storage 实现离线缓存，还支持 Push 推送与后台同步（Background Sync）。它不能访问 DOM，必须 HTTPS（localhost 除外），作用域由注册路径决定。\n\n生命周期：\n1. 注册：`navigator.serviceWorker.register('/sw.js')`，浏览器下载脚本并与已注册版本做字节对比，有变化才进入安装。\n2. 安装（install）：在 `install` 事件里用 `event.waitUntil` 预缓存 App Shell 核心资源，任何一个资源失败则整个安装作废。\n3. 等待（waiting）：旧 SW 仍在控制页面时新 SW 默认等待，直到所有受控页面关闭；可用 `skipWaiting()` 跳过。\n4. 激活（activate）：适合清理旧版本缓存（遍历 `caches.keys()` 删除过期项），可配合 `clients.claim()` 立即接管页面。\n5. 空闲/终止：无事件时被浏览器回收，事件到来再唤醒，因此不能依赖内存中的全局状态。\n\n更新策略上要注意「用户开着页面时缓存被换掉」的版本一致性，常见做法是提示用户刷新，或监听 `controllerchange` 自动刷新页面。\n",
+    "常见错误": "\n- 生命周期顺序说错（注册→安装→（等待）→激活），不知道新 SW 默认要等旧 SW 控制的所有页面关闭才激活。\n- 不知道 `skipWaiting()` 与 `clients.claim()` 的作用，线上更新了 SW 却让用户看到旧缓存。\n- 在 SW 全局作用域存状态，忽略它空闲即被终止、事件到来才唤醒，内存状态不可靠。\n- 忘记 HTTPS 强制要求（localhost 除外），或把 Service Worker 当 Web Worker 拿去做 CPU 密集计算。\n"
+  },
+  "FB-03-SD-P-001": {
+    "常见错误": "\n- 不定高场景直接套「scrollTop ÷ 固定行高」公式，实际高度与预估值的偏差累积导致滚动条乱跳、定位错位；应先预估再实测修正。\n- 缓冲区（overscan）开太小，快速滚动白屏；开太大又失去虚拟化意义，不会按帧预算调优。\n- 忘记给容器撑出总高度（占位元素或 padding），导致没有滚动条或可滚动范围错误。\n- 只解决 DOM 数量问题不管数据本身：十万条数据一次性拉进前端内存，接口和内存先崩。\n"
+  },
+  "FB-03-SC-P-002": {
+    "常见错误": "\n- SPA 路由切换后忘记清理定时器、全局事件监听和 store/event bus 订阅，组件卸载了回调还在跑——这是业务里最常见的泄漏源。\n- 把「闭包」笼统当成泄漏：只有闭包意外持有了本该释放的大对象才构成泄漏。\n- 排查时只盯 Performance 面板的内存曲线，不会拍两份 Heap Snapshot 做对比、按 Retained Size 排序找支配者（Dominator）。\n- 忘记 detached DOM：节点已从文档移除但仍被 JS 变量或缓存引用，整棵子树无法回收。\n"
+  },
+  "FB-03-CO-P-011": {
+    "常见错误": "\n- 还把 FID 当核心交互指标——它已于 2024 年 3 月被 INP 取代，INP 覆盖页面整个生命周期的交互而非仅首次。\n- 混淆实验室数据（Lighthouse 本地跑分）与字段数据（CrUX/RUM 真实用户），优化决策应以 75 分位的字段数据为准。\n- 把 LCP 理解成「页面加载完成时间」——它是视口内最大内容元素的渲染时间，图片懒加载、纯客户端渲染都会拖累它。\n- 背不出目标阈值：LCP ≤ 2.5s、INP ≤ 200ms、CLS ≤ 0.1。\n"
+  },
+  "FB-03-CO-P-012": {
+    "常见错误": "\n- 以为私钥或生物特征会上传服务器——服务器只存公钥，私钥不出设备（或仅经端到端加密在云端同步）。\n- 认为换手机 Passkey 就丢：iCloud 钥匙串、Google 密码管理器等支持跨设备同步，也可用扫码跨设备认证。\n- 忽略账号恢复与降级链路：用户丢设备、平台不支持时必须有备用认证方式，不能一刀切砍掉密码。\n- 混淆 Passkeys 与浏览器「记住密码」自动填充：前者是公私钥挑战-应答、天然抗钓鱼，后者仍是共享密钥。\n"
+  },
+  "FB-03-CO-P-013": {
+    "常见错误": "\n- 把 RenderingNG 当成某个具体的新 API 或 CSS 属性，不知道它是 Chromium 渲染架构的整体重构（LayoutNG、CompositeAfterPaint、BlinkNG、Viz 等）。\n- 认为渲染引擎升级对开发者完全透明，忽略它解锁了 container queries、View Transitions 等新能力，并修复了大量历史布局 bug。\n- 说不出任何子模块或设计目标（模块化、并行化、可预测），只停留在「渲染更快了」的泛泛而谈。\n"
+  }
+}

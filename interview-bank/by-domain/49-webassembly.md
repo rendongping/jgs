@@ -2468,7 +2468,7 @@ async function loadPlugin(manifest, bytes) {
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、Wasm、JavaScript、浏览器
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2537,7 +2537,7 @@ console.log(instance.exports.fib(40));     // JS 调用 WASM 导出函数
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、模块、结构、Memory、Table
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2612,7 +2612,7 @@ const [w1, w2] = await Promise.all([
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、Memory、共享数据、JS
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2685,7 +2685,7 @@ const text = new TextDecoder().decode(new Uint8Array(memory.buffer, outPtr, outL
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、数据类型、i32、f64
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2757,7 +2757,7 @@ console.log(back === obj); // true，全程没有序列化
 **题型**：概念题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、instantiate、加载、编译
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2828,7 +2828,7 @@ async function loadWasm(url, imports) {
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、工具链、Emscripten、Rust、AssemblyScript
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2889,7 +2889,7 @@ async function loadWasm(url, imports) {
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、场景、适用、不适用
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -2959,7 +2959,7 @@ wasm.exports.adjustAll(ptr, pixels.length);
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、性能、AOT、JIT、JavaScript
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3018,7 +3018,7 @@ wasm.exports.adjustAll(ptr, pixels.length);
 **题型**：概念题
 **难度**：🟢 基础
 **岗位层级**：初级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、JS、互操作、import
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3097,7 +3097,7 @@ table.set(0, () => console.log('js callback'));
 **题型**：综合开放题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、多线程、SharedArrayBuffer、Worker
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3165,7 +3165,7 @@ for (let i = 0; i < 4; i++) {
 **题型**：综合开放题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、异常、Exception Handling、错误
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3228,7 +3228,7 @@ for (let i = 0; i < 4; i++) {
 **题型**：综合开放题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、SIMD、向量、性能
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3299,7 +3299,7 @@ float dot(const float* a, const float* b, size_t n) {
 **题型**：综合开放题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、WASI、系统接口、WebAssembly System Interface
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3365,7 +3365,7 @@ wasi.start(instance);
 **题型**：工程化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：Rust、WebAssembly、wasm-bindgen、集成
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3460,7 +3460,7 @@ grayscale(new Uint8Array(...));     // wasm-bindgen 自动处理 TypedArray 传�
 **题型**：工程化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：Emscripten、编译选项、WebAssembly、C++
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3533,7 +3533,7 @@ emcc core.c -O3 -o core.js \
 **题型**：工程化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、工程化、Webpack、Vite、加载
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3605,7 +3605,7 @@ import('./calc.wasm').then(m => m.add(1, 2));  // 模块即 exports
 **题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、生命周期、编译、实例化
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3668,7 +3668,7 @@ const mk = (imports) => new WebAssembly.Instance(module, imports);      // 便�
 **题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、GC、垃圾回收、提案
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3726,7 +3726,7 @@ const mk = (imports) => new WebAssembly.Instance(module, imports);      // 便�
 **题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、Component Model、组件、互操作
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3797,7 +3797,7 @@ Rust 用 `cargo component` + `wit-bindgen` 生成实现骨架；JS/TS 侧用 `jc
 **题型**：框架原理题
 **难度**：🔴 深入
 **岗位层级**：专家
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、边缘计算、Serverless、安全
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3860,7 +3860,7 @@ Rust 用 `cargo component` + `wit-bindgen` 生成实现骨架；JS/TS 侧用 `jc
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、体积优化、wasm-opt、压缩
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3922,7 +3922,7 @@ Rust 用 `cargo component` + `wit-bindgen` 生成实现骨架；JS/TS 侧用 `jc
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、JS、互操作、性能瓶颈
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -3993,7 +3993,7 @@ wasm.exports.processBatch(ptr, buf.length);  // 单次跨界
 **题型**：性能优化题
 **难度**：🟡 进阶
 **岗位层级**：高级
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、启动、性能、编译
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -4052,9 +4052,9 @@ wasm.exports.processBatch(ptr, buf.length);  // 单次跨界
 ### FB-49-SC-R-006：设计一个基于 WebAssembly 的浏览器端图片编辑器架构。
 
 **题型**：场景设计题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、图片编辑、架构、浏览器
 **出现频率**：高频
 **预计回答时长**：5-8 分钟
@@ -4119,9 +4119,9 @@ wasm.exports.processBatch(ptr, buf.length);  // 单次跨界
 ### FB-49-SC-R-007：WebAssembly 未来可能如何改变前端开发？
 
 **题型**：场景设计题
-**难度**：🔵 架构
+**难度**：⚫ 架构
 **岗位层级**：架构师
-**面试知识域**：WebAssembly
+**面试知识域**：49 WebAssembly
 **标签**：WebAssembly、未来、前端、趋势
 **出现频率**：高频
 **预计回答时长**：5-8 分钟

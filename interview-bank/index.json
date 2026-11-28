@@ -187,10 +187,19 @@
     "flashcards": {
       "path": "flashcards",
       "files": [
+        "README.md",
         "js-core.md",
-        "react-core.md",
+        "typescript-core.md",
         "browser-core.md",
-        "performance-core.md"
+        "network-core.md",
+        "security-core.md",
+        "react-core.md",
+        "vue-core.md",
+        "algorithms-core.md",
+        "engineering-core.md",
+        "architecture-core.md",
+        "performance-core.md",
+        "behavioral-core.md"
       ]
     }
   },
