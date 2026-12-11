@@ -1,0 +1,832 @@
+{
+  "id": "vue",
+  "name": "Vue",
+  "description": "同时掌握 Vue 3 的应用开发、响应式与渲染原理及核心生态。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/engineering/vue",
+    "exercises": "/engineering/vue-exercises",
+    "interview": "/engineering/vue-interview"
+  },
+  "groups": [
+    {
+      "id": "vue-1",
+      "name": "应用与组件",
+      "order": 1,
+      "description": "掌握应用、组件、模板和组件通信，能独立完成 Vue 页面。"
+    },
+    {
+      "id": "vue-2",
+      "name": "响应式系统",
+      "order": 2,
+      "description": "沿读取、依赖收集、修改、触发更新理解 Vue 3 响应式。"
+    },
+    {
+      "id": "vue-3",
+      "name": "组合与复用",
+      "order": 3,
+      "description": "用组合式 API 抽取逻辑，并掌握异步组件和底层 DOM 复用。"
+    },
+    {
+      "id": "vue-4",
+      "name": "渲染与编译",
+      "order": 4,
+      "description": "理解模板如何编译、VNode 如何更新，以及编译优化为何有效。"
+    },
+    {
+      "id": "vue-5",
+      "name": "生态与质量",
+      "order": 5,
+      "description": "覆盖路由、状态、请求、测试、SSR 和性能等完整应用能力。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "vue-1-1",
+      "group": "vue-1",
+      "name": "应用实例与挂载",
+      "summary": "通过 createApp、根组件和 mount 建立应用及全局配置。",
+      "objective": "能够在 Vue 3 项目中使用或解释应用实例与挂载，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过 createApp、根组件和 mount 建立应用及全局配置。"
+      ]
+    },
+    {
+      "id": "vue-1-2",
+      "group": "vue-1",
+      "name": "SFC 与 script setup",
+      "summary": "理解单文件组件三区结构及 script setup 的编译暴露规则。",
+      "objective": "能够在 Vue 3 项目中使用或解释SFC 与 script setup，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "理解单文件组件三区结构及 script setup 的编译暴露规则。"
+      ]
+    },
+    {
+      "id": "vue-1-3",
+      "group": "vue-1",
+      "name": "模板语法",
+      "summary": "使用文本插值、属性绑定和表达式描述声明式 UI。",
+      "objective": "能够在 Vue 3 项目中使用或解释模板语法，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "使用文本插值、属性绑定和表达式描述声明式 UI。"
+      ]
+    },
+    {
+      "id": "vue-1-4",
+      "group": "vue-1",
+      "name": "指令与事件",
+      "summary": "掌握 v-bind、v-on、v-if、v-for、v-model 和修饰符。",
+      "objective": "能够在 Vue 3 项目中使用或解释指令与事件，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "掌握 v-bind、v-on、v-if、v-for、v-model 和修饰符。"
+      ]
+    },
+    {
+      "id": "vue-1-5",
+      "group": "vue-1",
+      "name": "Props",
+      "summary": "定义、校验和传递父到子数据，保持单向数据流。",
+      "objective": "能够在 Vue 3 项目中使用或解释Props，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "定义、校验和传递父到子数据，保持单向数据流。"
+      ]
+    },
+    {
+      "id": "vue-1-6",
+      "group": "vue-1",
+      "name": "Emits",
+      "summary": "声明并触发自定义事件，理解参数和事件校验。",
+      "objective": "能够在 Vue 3 项目中使用或解释Emits，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "声明并触发自定义事件，理解参数和事件校验。"
+      ]
+    },
+    {
+      "id": "vue-1-7",
+      "group": "vue-1",
+      "name": "插槽",
+      "summary": "通过默认、具名和作用域插槽组合父级内容。",
+      "objective": "能够在 Vue 3 项目中使用或解释插槽，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过默认、具名和作用域插槽组合父级内容。"
+      ]
+    },
+    {
+      "id": "vue-1-8",
+      "group": "vue-1",
+      "name": "组件注册",
+      "summary": "比较全局和局部注册的便利性与按需打包影响。",
+      "objective": "能够在 Vue 3 项目中使用或解释组件注册，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "比较全局和局部注册的便利性与按需打包影响。"
+      ]
+    },
+    {
+      "id": "vue-1-9",
+      "group": "vue-1",
+      "name": "生命周期",
+      "summary": "在创建、挂载、更新、卸载阶段执行合适副作用。",
+      "objective": "能够在 Vue 3 项目中使用或解释生命周期，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "在创建、挂载、更新、卸载阶段执行合适副作用。"
+      ]
+    },
+    {
+      "id": "vue-1-10",
+      "group": "vue-1",
+      "name": "依赖注入",
+      "summary": "用 provide/inject 跨层共享依赖，避免无约束全局状态。",
+      "objective": "能够在 Vue 3 项目中使用或解释依赖注入，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "用 provide/inject 跨层共享依赖，避免无约束全局状态。"
+      ]
+    },
+    {
+      "id": "vue-2-1",
+      "group": "vue-2",
+      "name": "Proxy 响应式",
+      "summary": "通过 Proxy 拦截读取、写入等操作建立响应式对象。",
+      "objective": "能够在 Vue 3 项目中使用或解释Proxy 响应式，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过 Proxy 拦截读取、写入等操作建立响应式对象。"
+      ]
+    },
+    {
+      "id": "vue-2-2",
+      "group": "vue-2",
+      "name": "ref 与 reactive",
+      "summary": "比较值包装与对象代理、解包和整体替换行为。",
+      "objective": "能够在 Vue 3 项目中使用或解释ref 与 reactive，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "比较值包装与对象代理、解包和整体替换行为。"
+      ]
+    },
+    {
+      "id": "vue-2-3",
+      "group": "vue-2",
+      "name": "依赖收集 track",
+      "summary": "在响应式读取时记录当前 effect 与属性的依赖关系。",
+      "objective": "能够在 Vue 3 项目中使用或解释依赖收集 track，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "在响应式读取时记录当前 effect 与属性的依赖关系。"
+      ]
+    },
+    {
+      "id": "vue-2-4",
+      "group": "vue-2",
+      "name": "触发更新 trigger",
+      "summary": "在属性变化时查找并调度关联 effect。",
+      "objective": "能够在 Vue 3 项目中使用或解释触发更新 trigger，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "在属性变化时查找并调度关联 effect。"
+      ]
+    },
+    {
+      "id": "vue-2-5",
+      "group": "vue-2",
+      "name": "effect 与调度器",
+      "summary": "理解副作用执行、嵌套和组件更新队列。",
+      "objective": "能够在 Vue 3 项目中使用或解释effect 与调度器，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "理解副作用执行、嵌套和组件更新队列。"
+      ]
+    },
+    {
+      "id": "vue-2-6",
+      "group": "vue-2",
+      "name": "computed",
+      "summary": "基于依赖缓存计算结果，理解惰性求值和可写计算属性。",
+      "objective": "能够在 Vue 3 项目中使用或解释computed，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "基于依赖缓存计算结果，理解惰性求值和可写计算属性。"
+      ]
+    },
+    {
+      "id": "vue-2-7",
+      "group": "vue-2",
+      "name": "watch 与 watchEffect",
+      "summary": "显式监听数据源或自动收集依赖，处理清理和 flush。",
+      "objective": "能够在 Vue 3 项目中使用或解释watch 与 watchEffect，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "显式监听数据源或自动收集依赖，处理清理和 flush。"
+      ]
+    },
+    {
+      "id": "vue-2-8",
+      "group": "vue-2",
+      "name": "nextTick",
+      "summary": "等待 Vue 完成本轮 DOM 更新后读取结果。",
+      "objective": "能够在 Vue 3 项目中使用或解释nextTick，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "等待 Vue 完成本轮 DOM 更新后读取结果。"
+      ]
+    },
+    {
+      "id": "vue-2-9",
+      "group": "vue-2",
+      "name": "响应式边界与陷阱",
+      "summary": "处理解构丢失、数组替换、对象代理和原始值识别。",
+      "objective": "能够在 Vue 3 项目中使用或解释响应式边界与陷阱，并排查相关状态和渲染问题。",
+      "difficulty": "入门",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "处理解构丢失、数组替换、对象代理和原始值识别。"
+      ]
+    },
+    {
+      "id": "vue-3-1",
+      "group": "vue-3",
+      "name": "Composition API",
+      "summary": "按逻辑关注点组织状态、计算、监听和生命周期。",
+      "objective": "能够在 Vue 3 项目中使用或解释Composition API，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "按逻辑关注点组织状态、计算、监听和生命周期。"
+      ]
+    },
+    {
+      "id": "vue-3-2",
+      "group": "vue-3",
+      "name": "组合式函数",
+      "summary": "抽取带响应式状态的复用逻辑，约定输入输出和清理。",
+      "objective": "能够在 Vue 3 项目中使用或解释组合式函数，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "抽取带响应式状态的复用逻辑，约定输入输出和清理。"
+      ]
+    },
+    {
+      "id": "vue-3-3",
+      "group": "vue-3",
+      "name": "逻辑组织",
+      "summary": "在 setup 中按功能而非选项类型组织复杂组件。",
+      "objective": "能够在 Vue 3 项目中使用或解释逻辑组织，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "在 setup 中按功能而非选项类型组织复杂组件。"
+      ]
+    },
+    {
+      "id": "vue-3-4",
+      "group": "vue-3",
+      "name": "Teleport",
+      "summary": "把内容渲染到组件树外的 DOM，同时保留逻辑层级。",
+      "objective": "能够在 Vue 3 项目中使用或解释Teleport，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "把内容渲染到组件树外的 DOM，同时保留逻辑层级。"
+      ]
+    },
+    {
+      "id": "vue-3-5",
+      "group": "vue-3",
+      "name": "Suspense",
+      "summary": "协调异步依赖和加载、完成、错误状态。",
+      "objective": "能够在 Vue 3 项目中使用或解释Suspense，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "协调异步依赖和加载、完成、错误状态。"
+      ]
+    },
+    {
+      "id": "vue-3-6",
+      "group": "vue-3",
+      "name": "异步组件",
+      "summary": "通过 defineAsyncComponent 按需加载组件并处理状态。",
+      "objective": "能够在 Vue 3 项目中使用或解释异步组件，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过 defineAsyncComponent 按需加载组件并处理状态。"
+      ]
+    },
+    {
+      "id": "vue-3-7",
+      "group": "vue-3",
+      "name": "自定义指令",
+      "summary": "封装可复用的底层 DOM 行为和生命周期。",
+      "objective": "能够在 Vue 3 项目中使用或解释自定义指令，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "封装可复用的底层 DOM 行为和生命周期。"
+      ]
+    },
+    {
+      "id": "vue-3-8",
+      "group": "vue-3",
+      "name": "插件",
+      "summary": "通过 install 注册全局功能，控制全局能力边界。",
+      "objective": "能够在 Vue 3 项目中使用或解释插件，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过 install 注册全局功能，控制全局能力边界。"
+      ]
+    },
+    {
+      "id": "vue-4-1",
+      "group": "vue-4",
+      "name": "虚拟 DOM",
+      "summary": "用 JS 对象描述 UI，为声明式更新和跨平台渲染提供中间层。",
+      "objective": "能够在 Vue 3 项目中使用或解释虚拟 DOM，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "用 JS 对象描述 UI，为声明式更新和跨平台渲染提供中间层。"
+      ]
+    },
+    {
+      "id": "vue-4-2",
+      "group": "vue-4",
+      "name": "渲染函数与 h",
+      "summary": "直接创建 VNode，处理动态标签和复杂子树。",
+      "objective": "能够在 Vue 3 项目中使用或解释渲染函数与 h，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "直接创建 VNode，处理动态标签和复杂子树。"
+      ]
+    },
+    {
+      "id": "vue-4-3",
+      "group": "vue-4",
+      "name": "Diff 与 key",
+      "summary": "理解同层比较、节点复用及稳定 key 对状态的影响。",
+      "objective": "能够在 Vue 3 项目中使用或解释Diff 与 key，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "理解同层比较、节点复用及稳定 key 对状态的影响。"
+      ]
+    },
+    {
+      "id": "vue-4-4",
+      "group": "vue-4",
+      "name": "静态提升",
+      "summary": "把不变 VNode 提升复用，减少每次渲染创建成本。",
+      "objective": "能够在 Vue 3 项目中使用或解释静态提升，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "把不变 VNode 提升复用，减少每次渲染创建成本。"
+      ]
+    },
+    {
+      "id": "vue-4-5",
+      "group": "vue-4",
+      "name": "Patch Flag",
+      "summary": "记录节点动态部分，使更新只检查可能发生的变化。",
+      "objective": "能够在 Vue 3 项目中使用或解释Patch Flag，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "记录节点动态部分，使更新只检查可能发生的变化。"
+      ]
+    },
+    {
+      "id": "vue-4-6",
+      "group": "vue-4",
+      "name": "Block Tree",
+      "summary": "按动态节点收集块结构，跳过大量静态子树比较。",
+      "objective": "能够在 Vue 3 项目中使用或解释Block Tree，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "按动态节点收集块结构，跳过大量静态子树比较。"
+      ]
+    },
+    {
+      "id": "vue-4-7",
+      "group": "vue-4",
+      "name": "事件缓存",
+      "summary": "复用不变事件处理函数，避免被误认为动态 props。",
+      "objective": "能够在 Vue 3 项目中使用或解释事件缓存，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "复用不变事件处理函数，避免被误认为动态 props。"
+      ]
+    },
+    {
+      "id": "vue-4-8",
+      "group": "vue-4",
+      "name": "编译时优化",
+      "summary": "理解模板编译生成代码和运行时优化的配合。",
+      "objective": "能够在 Vue 3 项目中使用或解释编译时优化，并排查相关状态和渲染问题。",
+      "difficulty": "进阶",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "理解模板编译生成代码和运行时优化的配合。"
+      ]
+    },
+    {
+      "id": "vue-5-1",
+      "group": "vue-5",
+      "name": "Vue Router",
+      "summary": "配置路由记录、组件映射和不同 history 模式。",
+      "objective": "能够在 Vue 3 项目中使用或解释Vue Router，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "配置路由记录、组件映射和不同 history 模式。"
+      ]
+    },
+    {
+      "id": "vue-5-2",
+      "group": "vue-5",
+      "name": "动态路由与导航守卫",
+      "summary": "使用参数、嵌套路由和守卫处理权限及数据加载。",
+      "objective": "能够在 Vue 3 项目中使用或解释动态路由与导航守卫，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "使用参数、嵌套路由和守卫处理权限及数据加载。"
+      ]
+    },
+    {
+      "id": "vue-5-3",
+      "group": "vue-5",
+      "name": "Pinia 状态管理",
+      "summary": "定义 state、getters、actions，按 store 组织共享状态。",
+      "objective": "能够在 Vue 3 项目中使用或解释Pinia 状态管理，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "定义 state、getters、actions，按 store 组织共享状态。"
+      ]
+    },
+    {
+      "id": "vue-5-4",
+      "group": "vue-5",
+      "name": "服务端数据请求",
+      "summary": "处理缓存、竞态、错误和加载状态，避免重复请求。",
+      "objective": "能够在 Vue 3 项目中使用或解释服务端数据请求，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "处理缓存、竞态、错误和加载状态，避免重复请求。"
+      ]
+    },
+    {
+      "id": "vue-5-5",
+      "group": "vue-5",
+      "name": "表单方案",
+      "summary": "结合 v-model、校验库和组件封装处理复杂表单。",
+      "objective": "能够在 Vue 3 项目中使用或解释表单方案，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "结合 v-model、校验库和组件封装处理复杂表单。"
+      ]
+    },
+    {
+      "id": "vue-5-6",
+      "group": "vue-5",
+      "name": "组件测试",
+      "summary": "测试 Props、事件、插槽、异步更新和用户交互。",
+      "objective": "能够在 Vue 3 项目中使用或解释组件测试，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "测试 Props、事件、插槽、异步更新和用户交互。"
+      ]
+    },
+    {
+      "id": "vue-5-7",
+      "group": "vue-5",
+      "name": "E2E",
+      "summary": "覆盖路由、状态集成和关键用户流程。",
+      "objective": "能够在 Vue 3 项目中使用或解释E2E，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "覆盖路由、状态集成和关键用户流程。"
+      ]
+    },
+    {
+      "id": "vue-5-8",
+      "group": "vue-5",
+      "name": "SSR/Nuxt",
+      "summary": "理解服务端渲染、水合、数据预取和同构代码约束。",
+      "objective": "能够在 Vue 3 项目中使用或解释SSR/Nuxt，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "理解服务端渲染、水合、数据预取和同构代码约束。"
+      ]
+    },
+    {
+      "id": "vue-5-9",
+      "group": "vue-5",
+      "name": "性能优化",
+      "summary": "通过按需加载、稳定 key、响应式裁剪和虚拟列表降低成本。",
+      "objective": "能够在 Vue 3 项目中使用或解释性能优化，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "通过按需加载、稳定 key、响应式裁剪和虚拟列表降低成本。"
+      ]
+    },
+    {
+      "id": "vue-5-10",
+      "group": "vue-5",
+      "name": "TypeScript 集成",
+      "summary": "为 Props、Emits、ref、模板和 store 提供类型支持。",
+      "objective": "能够在 Vue 3 项目中使用或解释TypeScript 集成，并排查相关状态和渲染问题。",
+      "difficulty": "高级",
+      "link": "/engineering/vue",
+      "keyPoints": [
+        "为 Props、Emits、ref、模板和 store 提供类型支持。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "vue-1-1",
+      "target": "vue-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-2",
+      "target": "vue-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-3",
+      "target": "vue-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-4",
+      "target": "vue-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-5",
+      "target": "vue-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-6",
+      "target": "vue-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-7",
+      "target": "vue-1-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-8",
+      "target": "vue-1-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-9",
+      "target": "vue-1-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-1",
+      "target": "vue-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-2",
+      "target": "vue-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-3",
+      "target": "vue-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-4",
+      "target": "vue-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-5",
+      "target": "vue-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-6",
+      "target": "vue-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-7",
+      "target": "vue-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-8",
+      "target": "vue-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-1-1",
+      "target": "vue-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-1",
+      "target": "vue-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-2",
+      "target": "vue-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-3",
+      "target": "vue-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-4",
+      "target": "vue-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-5",
+      "target": "vue-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-6",
+      "target": "vue-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-7",
+      "target": "vue-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-1",
+      "target": "vue-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-1",
+      "target": "vue-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-2",
+      "target": "vue-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-3",
+      "target": "vue-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-4",
+      "target": "vue-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-5",
+      "target": "vue-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-6",
+      "target": "vue-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-7",
+      "target": "vue-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-3-1",
+      "target": "vue-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-1",
+      "target": "vue-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-2",
+      "target": "vue-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-3",
+      "target": "vue-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-4",
+      "target": "vue-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-5",
+      "target": "vue-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-6",
+      "target": "vue-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-7",
+      "target": "vue-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-8",
+      "target": "vue-5-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-5-9",
+      "target": "vue-5-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-1",
+      "target": "vue-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-1",
+      "target": "vue-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-5",
+      "target": "vue-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-2-2",
+      "target": "vue-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-3",
+      "target": "vue-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "vue-4-1",
+      "target": "vue-4-5",
+      "type": "prerequisite"
+    }
+  ]
+}

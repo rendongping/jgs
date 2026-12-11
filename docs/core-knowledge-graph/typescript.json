@@ -1,0 +1,910 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "description": "从类型基础到高级类型编程与工程配置，建立类型安全能力。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/typescript",
+    "exercises": "/foundation/typescript-exercises",
+    "interview": "/foundation/typescript-interview"
+  },
+  "groups": [
+    {
+      "id": "typescript-1",
+      "name": "类型基础",
+      "order": 1,
+      "description": "掌握值如何被标注和推断，理解基础类型与特殊类型。"
+    },
+    {
+      "id": "typescript-2",
+      "name": "组合与收窄",
+      "order": 2,
+      "description": "组合类型并利用控制流安全处理不同分支。"
+    },
+    {
+      "id": "typescript-3",
+      "name": "泛型与高级类型",
+      "order": 3,
+      "description": "用泛型和类型运算表达可复用、精确的类型关系。"
+    },
+    {
+      "id": "typescript-4",
+      "name": "函数类与模块",
+      "order": 4,
+      "description": "覆盖函数、类、模块和声明组织等工程代码结构。"
+    },
+    {
+      "id": "typescript-5",
+      "name": "工具与工程",
+      "order": 5,
+      "description": "利用工具类型和编译配置建立可持续的类型安全体系。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "typescript-1-1",
+      "group": "typescript-1",
+      "name": "类型注解与推断",
+      "summary": "理解显式注解和基于初始化、上下文、返回值的类型推断。",
+      "objective": "能够为涉及类型注解与推断的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解显式注解和基于初始化、上下文、返回值的类型推断。"
+      ]
+    },
+    {
+      "id": "typescript-1-2",
+      "group": "typescript-1",
+      "name": "原始类型",
+      "summary": "使用 string、number、boolean、bigint、symbol 标注基础值。",
+      "objective": "能够为涉及原始类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "使用 string、number、boolean、bigint、symbol 标注基础值。"
+      ]
+    },
+    {
+      "id": "typescript-1-3",
+      "group": "typescript-1",
+      "name": "字面量类型",
+      "summary": "把类型限定为特定字符串、数字或布尔值，构建精确状态。",
+      "objective": "能够为涉及字面量类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "把类型限定为特定字符串、数字或布尔值，构建精确状态。"
+      ]
+    },
+    {
+      "id": "typescript-1-4",
+      "group": "typescript-1",
+      "name": "数组与元组",
+      "summary": "区分同类型数组和固定长度、固定位置类型的元组。",
+      "objective": "能够为涉及数组与元组的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "区分同类型数组和固定长度、固定位置类型的元组。"
+      ]
+    },
+    {
+      "id": "typescript-1-5",
+      "group": "typescript-1",
+      "name": "对象类型",
+      "summary": "描述属性、方法、可选和只读约束。",
+      "objective": "能够为涉及对象类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "描述属性、方法、可选和只读约束。"
+      ]
+    },
+    {
+      "id": "typescript-1-6",
+      "group": "typescript-1",
+      "name": "函数类型",
+      "summary": "标注参数、返回值、可选参数、默认值和剩余参数。",
+      "objective": "能够为涉及函数类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "标注参数、返回值、可选参数、默认值和剩余参数。"
+      ]
+    },
+    {
+      "id": "typescript-1-7",
+      "group": "typescript-1",
+      "name": "any/unknown/never",
+      "summary": "理解关闭检查、未知值安全收窄和不可能到达类型。",
+      "objective": "能够为涉及any/unknown/never的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解关闭检查、未知值安全收窄和不可能到达类型。"
+      ]
+    },
+    {
+      "id": "typescript-1-8",
+      "group": "typescript-1",
+      "name": "void/undefined/null",
+      "summary": "区分无有效返回、未定义和空值的类型语义。",
+      "objective": "能够为涉及void/undefined/null的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "区分无有效返回、未定义和空值的类型语义。"
+      ]
+    },
+    {
+      "id": "typescript-1-9",
+      "group": "typescript-1",
+      "name": "类型别名",
+      "summary": "为复杂类型建立可复用名称，理解其与接口的适用差异。",
+      "objective": "能够为涉及类型别名的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "为复杂类型建立可复用名称，理解其与接口的适用差异。"
+      ]
+    },
+    {
+      "id": "typescript-1-10",
+      "group": "typescript-1",
+      "name": "接口",
+      "summary": "描述对象契约，通过 extends 和声明合并扩展结构。",
+      "objective": "能够为涉及接口的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "描述对象契约，通过 extends 和声明合并扩展结构。"
+      ]
+    },
+    {
+      "id": "typescript-2-1",
+      "group": "typescript-2",
+      "name": "联合类型",
+      "summary": "允许值属于多个类型之一，并通过分支安全使用。",
+      "objective": "能够为涉及联合类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "允许值属于多个类型之一，并通过分支安全使用。"
+      ]
+    },
+    {
+      "id": "typescript-2-2",
+      "group": "typescript-2",
+      "name": "交叉类型",
+      "summary": "组合多个类型要求，注意冲突属性得到 never 的情况。",
+      "objective": "能够为涉及交叉类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "组合多个类型要求，注意冲突属性得到 never 的情况。"
+      ]
+    },
+    {
+      "id": "typescript-2-3",
+      "group": "typescript-2",
+      "name": "类型守卫",
+      "summary": "用 typeof、instanceof、in 和自定义谓词收窄类型。",
+      "objective": "能够为涉及类型守卫的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用 typeof、instanceof、in 和自定义谓词收窄类型。"
+      ]
+    },
+    {
+      "id": "typescript-2-4",
+      "group": "typescript-2",
+      "name": "控制流分析",
+      "summary": "理解赋值、条件、return、throw 如何改变当前类型。",
+      "objective": "能够为涉及控制流分析的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解赋值、条件、return、throw 如何改变当前类型。"
+      ]
+    },
+    {
+      "id": "typescript-2-5",
+      "group": "typescript-2",
+      "name": "判别联合",
+      "summary": "用共同字面量字段区分分支，实现穷尽检查。",
+      "objective": "能够为涉及判别联合的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用共同字面量字段区分分支，实现穷尽检查。"
+      ]
+    },
+    {
+      "id": "typescript-2-6",
+      "group": "typescript-2",
+      "name": "断言与其边界",
+      "summary": "用 as 绕过部分推断，理解双重断言和运行时风险。",
+      "objective": "能够为涉及断言与其边界的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用 as 绕过部分推断，理解双重断言和运行时风险。"
+      ]
+    },
+    {
+      "id": "typescript-2-7",
+      "group": "typescript-2",
+      "name": "可选与只读",
+      "summary": "使用 ?、readonly 表达缺失属性和禁止写入。",
+      "objective": "能够为涉及可选与只读的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "使用 ?、readonly 表达缺失属性和禁止写入。"
+      ]
+    },
+    {
+      "id": "typescript-2-8",
+      "group": "typescript-2",
+      "name": "索引签名",
+      "summary": "描述动态键集合，同时兼顾固定属性类型兼容。",
+      "objective": "能够为涉及索引签名的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "描述动态键集合，同时兼顾固定属性类型兼容。"
+      ]
+    },
+    {
+      "id": "typescript-2-9",
+      "group": "typescript-2",
+      "name": "结构化类型系统",
+      "summary": "按结构而非声明名称判断兼容，理解鸭子类型。",
+      "objective": "能够为涉及结构化类型系统的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "入门",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "按结构而非声明名称判断兼容，理解鸭子类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-1",
+      "group": "typescript-3",
+      "name": "泛型函数",
+      "summary": "把类型参数与输入输出关联，避免丢失具体类型。",
+      "objective": "能够为涉及泛型函数的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "把类型参数与输入输出关联，避免丢失具体类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-2",
+      "group": "typescript-3",
+      "name": "泛型约束",
+      "summary": "用 extends 限定类型参数必须具备的结构。",
+      "objective": "能够为涉及泛型约束的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用 extends 限定类型参数必须具备的结构。"
+      ]
+    },
+    {
+      "id": "typescript-3-3",
+      "group": "typescript-3",
+      "name": "泛型接口与类",
+      "summary": "在对象契约和实例中复用类型参数。",
+      "objective": "能够为涉及泛型接口与类的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "在对象契约和实例中复用类型参数。"
+      ]
+    },
+    {
+      "id": "typescript-3-4",
+      "group": "typescript-3",
+      "name": "条件类型",
+      "summary": "根据 extends 判断在类型层选择分支。",
+      "objective": "能够为涉及条件类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "根据 extends 判断在类型层选择分支。"
+      ]
+    },
+    {
+      "id": "typescript-3-5",
+      "group": "typescript-3",
+      "name": "infer",
+      "summary": "在条件类型中推断并捕获部分类型。",
+      "objective": "能够为涉及infer的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "在条件类型中推断并捕获部分类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-6",
+      "group": "typescript-3",
+      "name": "映射类型",
+      "summary": "遍历键并转换修饰符和值类型，生成新对象类型。",
+      "objective": "能够为涉及映射类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "遍历键并转换修饰符和值类型，生成新对象类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-7",
+      "group": "typescript-3",
+      "name": "keyof 与索引访问",
+      "summary": "取得对象键联合，再通过键读取对应值类型。",
+      "objective": "能够为涉及keyof 与索引访问的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "取得对象键联合，再通过键读取对应值类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-8",
+      "group": "typescript-3",
+      "name": "模板字面量类型",
+      "summary": "组合字符串模式和联合，生成精确字符串类型。",
+      "objective": "能够为涉及模板字面量类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "组合字符串模式和联合，生成精确字符串类型。"
+      ]
+    },
+    {
+      "id": "typescript-3-9",
+      "group": "typescript-3",
+      "name": "协变与逆变",
+      "summary": "理解输出、输入位置的子类型兼容方向及函数参数规则。",
+      "objective": "能够为涉及协变与逆变的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解输出、输入位置的子类型兼容方向及函数参数规则。"
+      ]
+    },
+    {
+      "id": "typescript-3-10",
+      "group": "typescript-3",
+      "name": "类型递归",
+      "summary": "用递归条件或引用描述嵌套结构和深度转换。",
+      "objective": "能够为涉及类型递归的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用递归条件或引用描述嵌套结构和深度转换。"
+      ]
+    },
+    {
+      "id": "typescript-4-1",
+      "group": "typescript-4",
+      "name": "函数重载",
+      "summary": "为不同参数组合声明多个调用签名和统一实现。",
+      "objective": "能够为涉及函数重载的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "为不同参数组合声明多个调用签名和统一实现。"
+      ]
+    },
+    {
+      "id": "typescript-4-2",
+      "group": "typescript-4",
+      "name": "this 类型",
+      "summary": "标注方法调用者，支持链式 API 和动态 this。",
+      "objective": "能够为涉及this 类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "标注方法调用者，支持链式 API 和动态 this。"
+      ]
+    },
+    {
+      "id": "typescript-4-3",
+      "group": "typescript-4",
+      "name": "类与修饰符",
+      "summary": "掌握 public、private、protected、readonly 和参数属性。",
+      "objective": "能够为涉及类与修饰符的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "掌握 public、private、protected、readonly 和参数属性。"
+      ]
+    },
+    {
+      "id": "typescript-4-4",
+      "group": "typescript-4",
+      "name": "抽象类",
+      "summary": "定义不可直接实例化的基类和抽象成员契约。",
+      "objective": "能够为涉及抽象类的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "定义不可直接实例化的基类和抽象成员契约。"
+      ]
+    },
+    {
+      "id": "typescript-4-5",
+      "group": "typescript-4",
+      "name": "implements",
+      "summary": "检查类是否满足接口结构，理解不继承接口实现。",
+      "objective": "能够为涉及implements的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "检查类是否满足接口结构，理解不继承接口实现。"
+      ]
+    },
+    {
+      "id": "typescript-4-6",
+      "group": "typescript-4",
+      "name": "模块导入导出类型",
+      "summary": "使用 import type、export type 区分纯类型依赖。",
+      "objective": "能够为涉及模块导入导出类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "使用 import type、export type 区分纯类型依赖。"
+      ]
+    },
+    {
+      "id": "typescript-4-7",
+      "group": "typescript-4",
+      "name": "namespace 的适用边界",
+      "summary": "了解命名空间组织方式及现代模块优先的原则。",
+      "objective": "能够为涉及namespace 的适用边界的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "了解命名空间组织方式及现代模块优先的原则。"
+      ]
+    },
+    {
+      "id": "typescript-4-8",
+      "group": "typescript-4",
+      "name": "声明合并",
+      "summary": "理解同名接口、命名空间等声明如何合并。",
+      "objective": "能够为涉及声明合并的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "进阶",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解同名接口、命名空间等声明如何合并。"
+      ]
+    },
+    {
+      "id": "typescript-5-1",
+      "group": "typescript-5",
+      "name": "内置工具类型",
+      "summary": "使用 Partial、Pick、Omit、Record、ReturnType 等转换类型。",
+      "objective": "能够为涉及内置工具类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "使用 Partial、Pick、Omit、Record、ReturnType 等转换类型。"
+      ]
+    },
+    {
+      "id": "typescript-5-2",
+      "group": "typescript-5",
+      "name": "类型谓词",
+      "summary": "通过 value is Type 让校验函数帮助控制流收窄。",
+      "objective": "能够为涉及类型谓词的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "通过 value is Type 让校验函数帮助控制流收窄。"
+      ]
+    },
+    {
+      "id": "typescript-5-3",
+      "group": "typescript-5",
+      "name": "satisfies",
+      "summary": "验证值符合类型，同时保留更具体的推断结果。",
+      "objective": "能够为涉及satisfies的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "验证值符合类型，同时保留更具体的推断结果。"
+      ]
+    },
+    {
+      "id": "typescript-5-4",
+      "group": "typescript-5",
+      "name": "const 断言",
+      "summary": "保留字面量和只读结构，避免不必要的类型 widening。",
+      "objective": "能够为涉及const 断言的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "保留字面量和只读结构，避免不必要的类型 widening。"
+      ]
+    },
+    {
+      "id": "typescript-5-5",
+      "group": "typescript-5",
+      "name": "声明文件 d.ts",
+      "summary": "为无类型 JS、全局变量和模块提供类型描述。",
+      "objective": "能够为涉及声明文件 d.ts的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "为无类型 JS、全局变量和模块提供类型描述。"
+      ]
+    },
+    {
+      "id": "typescript-5-6",
+      "group": "typescript-5",
+      "name": "第三方类型",
+      "summary": "理解包内类型、DefinitelyTyped 和缺失声明的处理。",
+      "objective": "能够为涉及第三方类型的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解包内类型、DefinitelyTyped 和缺失声明的处理。"
+      ]
+    },
+    {
+      "id": "typescript-5-7",
+      "group": "typescript-5",
+      "name": "tsconfig",
+      "summary": "配置 target、module、lib、jsx、路径和包含范围。",
+      "objective": "能够为涉及tsconfig的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "配置 target、module、lib、jsx、路径和包含范围。"
+      ]
+    },
+    {
+      "id": "typescript-5-8",
+      "group": "typescript-5",
+      "name": "strict 与检查项",
+      "summary": "理解 strictNullChecks、noImplicitAny 等严格检查。",
+      "objective": "能够为涉及strict 与检查项的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "理解 strictNullChecks、noImplicitAny 等严格检查。"
+      ]
+    },
+    {
+      "id": "typescript-5-9",
+      "group": "typescript-5",
+      "name": "项目引用",
+      "summary": "拆分 TS 项目并通过 composite 和引用支持增量构建。",
+      "objective": "能够为涉及项目引用的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "拆分 TS 项目并通过 composite 和引用支持增量构建。"
+      ]
+    },
+    {
+      "id": "typescript-5-10",
+      "group": "typescript-5",
+      "name": "构建工具集成",
+      "summary": "区分类型检查和 Babel、SWC、esbuild 的擦除转译。",
+      "objective": "能够为涉及构建工具集成的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "区分类型检查和 Babel、SWC、esbuild 的擦除转译。"
+      ]
+    },
+    {
+      "id": "typescript-5-11",
+      "group": "typescript-5",
+      "name": "API 类型安全",
+      "summary": "从接口定义或 schema 生成请求、响应和错误类型。",
+      "objective": "能够为涉及API 类型安全的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "从接口定义或 schema 生成请求、响应和错误类型。"
+      ]
+    },
+    {
+      "id": "typescript-5-12",
+      "group": "typescript-5",
+      "name": "类型测试与渐进迁移",
+      "summary": "用 expectTypeOf 等验证类型，分阶段启用严格检查。",
+      "objective": "能够为涉及类型测试与渐进迁移的代码编写准确类型，并解释编译器的推断或报错。",
+      "difficulty": "高级",
+      "link": "/foundation/typescript",
+      "keyPoints": [
+        "用 expectTypeOf 等验证类型，分阶段启用严格检查。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "typescript-1-1",
+      "target": "typescript-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-2",
+      "target": "typescript-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-3",
+      "target": "typescript-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-4",
+      "target": "typescript-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-5",
+      "target": "typescript-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-6",
+      "target": "typescript-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-7",
+      "target": "typescript-1-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-8",
+      "target": "typescript-1-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-9",
+      "target": "typescript-1-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-1",
+      "target": "typescript-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-2",
+      "target": "typescript-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-3",
+      "target": "typescript-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-4",
+      "target": "typescript-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-5",
+      "target": "typescript-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-6",
+      "target": "typescript-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-7",
+      "target": "typescript-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-8",
+      "target": "typescript-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-1",
+      "target": "typescript-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-1",
+      "target": "typescript-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-2",
+      "target": "typescript-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-3",
+      "target": "typescript-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-4",
+      "target": "typescript-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-5",
+      "target": "typescript-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-6",
+      "target": "typescript-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-7",
+      "target": "typescript-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-8",
+      "target": "typescript-3-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-9",
+      "target": "typescript-3-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-1",
+      "target": "typescript-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-1",
+      "target": "typescript-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-2",
+      "target": "typescript-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-3",
+      "target": "typescript-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-4",
+      "target": "typescript-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-5",
+      "target": "typescript-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-6",
+      "target": "typescript-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-7",
+      "target": "typescript-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-1",
+      "target": "typescript-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-1",
+      "target": "typescript-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-2",
+      "target": "typescript-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-3",
+      "target": "typescript-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-4",
+      "target": "typescript-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-5",
+      "target": "typescript-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-6",
+      "target": "typescript-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-7",
+      "target": "typescript-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-8",
+      "target": "typescript-5-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-9",
+      "target": "typescript-5-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-10",
+      "target": "typescript-5-11",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-11",
+      "target": "typescript-5-12",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-4-1",
+      "target": "typescript-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-1",
+      "target": "typescript-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-2-3",
+      "target": "typescript-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-7",
+      "target": "typescript-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-3-2",
+      "target": "typescript-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-10",
+      "target": "typescript-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-1-1",
+      "target": "typescript-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "typescript-5-8",
+      "target": "typescript-5-12",
+      "type": "prerequisite"
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 > 本文件用 Mermaid 图表展示 43 个知识领域之间的前置依赖关系，帮助学习者规划学习顺序。
 
 <KnowledgeGraph />
+>
+> 想查看 HTML、CSS、JavaScript 等领域内部的知识点与关系，请访问[核心知识图谱](/knowledge-graph/)。
 
 ---
 

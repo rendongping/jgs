@@ -238,12 +238,17 @@ function renderChart() {
       {
         type: 'graph',
         layout: 'none',
-        symbolSize: 50,
+        symbolSize: 16,
         roam: true,
         label: {
           show: true,
-          fontSize: 11,
-          position: 'bottom'
+          fontSize: 12,
+          position: 'right',
+          distance: 7,
+          color: '#374151',
+          backgroundColor: 'rgba(255, 255, 255, 0.82)',
+          padding: [2, 3],
+          borderRadius: 3
         },
         edgeSymbol: ['none', 'arrow'],
         edgeSymbolSize: [0, 8],
@@ -253,7 +258,11 @@ function renderChart() {
           x: n.x,
           y: n.y,
           itemStyle: {
-            color: levels.find(l => l.value === n.level)?.color
+            color: levels.find(l => l.value === n.level)?.color,
+            borderColor: '#fff',
+            borderWidth: 2,
+            shadowBlur: 4,
+            shadowColor: 'rgba(15, 23, 42, 0.18)'
           }
         })),
         links: filteredEdges.map(e => ({
@@ -266,7 +275,7 @@ function renderChart() {
           }
         })),
         lineStyle: {
-          opacity: 0.6,
+          opacity: 0.28,
           curveness: 0.1
         },
         emphasis: {

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "domains": [
+    {
+      "id": "html",
+      "name": "HTML",
+      "description": "从文档结构、语义和交互出发，建立现代 HTML 的完整知识框架。",
+      "path": "/knowledge-graph/html",
+      "data": "/core-knowledge-graph/html.json",
+      "groups": 5,
+      "topics": 35
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "description": "从层叠与布局原理到现代响应式和样式工程，系统理解 CSS。",
+      "path": "/knowledge-graph/css",
+      "data": "/core-knowledge-graph/css.json",
+      "groups": 6,
+      "topics": 46
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "description": "围绕语言机制、浏览器 API 与异步模型建立扎实的 JS 知识体系。",
+      "path": "/knowledge-graph/javascript",
+      "data": "/core-knowledge-graph/javascript.json",
+      "groups": 6,
+      "topics": 55
+    },
+    {
+      "id": "browser",
+      "name": "浏览器原理",
+      "description": "沿着导航、解析、执行、渲染和合成的链路理解浏览器。",
+      "path": "/knowledge-graph/browser",
+      "data": "/core-knowledge-graph/browser.json",
+      "groups": 5,
+      "topics": 38
+    },
+    {
+      "id": "engineering",
+      "name": "工程化",
+      "description": "覆盖代码从开发、构建、测试到部署和治理的完整交付链路。",
+      "path": "/knowledge-graph/engineering",
+      "data": "/core-knowledge-graph/engineering.json",
+      "groups": 5,
+      "topics": 40
+    },
+    {
+      "id": "network",
+      "name": "网络",
+      "description": "从网络分层到 HTTP、缓存、安全和实时通信，理解 Web 数据传输。",
+      "path": "/knowledge-graph/network",
+      "data": "/core-knowledge-graph/network.json",
+      "groups": 6,
+      "topics": 46
+    },
+    {
+      "id": "performance",
+      "name": "性能优化",
+      "description": "以用户指标为起点，通过测量、定位、优化和监控持续改善体验。",
+      "path": "/knowledge-graph/performance",
+      "data": "/core-knowledge-graph/performance.json",
+      "groups": 5,
+      "topics": 43
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "description": "同时掌握 Vue 3 的应用开发、响应式与渲染原理及核心生态。",
+      "path": "/knowledge-graph/vue",
+      "data": "/core-knowledge-graph/vue.json",
+      "groups": 5,
+      "topics": 45
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "description": "同时掌握 React 的组件模型、Hooks、渲染调度及核心生态。",
+      "path": "/knowledge-graph/react",
+      "data": "/core-knowledge-graph/react.json",
+      "groups": 5,
+      "topics": 46
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "description": "从类型基础到高级类型编程与工程配置，建立类型安全能力。",
+      "path": "/knowledge-graph/typescript",
+      "data": "/core-knowledge-graph/typescript.json",
+      "groups": 5,
+      "topics": 49
+    }
+  ]
+}

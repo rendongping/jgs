@@ -1,0 +1,708 @@
+{
+  "id": "browser",
+  "name": "浏览器原理",
+  "description": "沿着导航、解析、执行、渲染和合成的链路理解浏览器。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/browser",
+    "exercises": "/foundation/browser-exercises",
+    "interview": "/foundation/browser-interview"
+  },
+  "groups": [
+    {
+      "id": "browser-1",
+      "name": "架构与导航",
+      "order": 1,
+      "description": "理解浏览器进程协作和一次导航的完整链路。"
+    },
+    {
+      "id": "browser-2",
+      "name": "解析与渲染",
+      "order": 2,
+      "description": "沿 DOM、CSSOM、布局、绘制、合成逐阶段理解页面显示。"
+    },
+    {
+      "id": "browser-3",
+      "name": "执行与调度",
+      "order": 3,
+      "description": "掌握 JS 与浏览器任务调度，解释异步顺序和卡顿。"
+    },
+    {
+      "id": "browser-4",
+      "name": "存储与安全",
+      "order": 4,
+      "description": "理解缓存存储、同源、安全上下文与脚本防护。"
+    },
+    {
+      "id": "browser-5",
+      "name": "并发与诊断",
+      "order": 5,
+      "description": "利用 Worker 和 DevTools 处理并发、性能与内存问题。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "browser-1-1",
+      "group": "browser-1",
+      "name": "浏览器多进程架构",
+      "summary": "理解浏览器、渲染、GPU、网络进程的职责及进程间通信。",
+      "objective": "能够把浏览器多进程架构放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解浏览器、渲染、GPU、网络进程的职责及进程间通信。"
+      ]
+    },
+    {
+      "id": "browser-1-2",
+      "group": "browser-1",
+      "name": "站点隔离",
+      "summary": "理解不同站点进入独立进程如何降低跨站数据泄露风险。",
+      "objective": "能够把站点隔离放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解不同站点进入独立进程如何降低跨站数据泄露风险。"
+      ]
+    },
+    {
+      "id": "browser-1-3",
+      "group": "browser-1",
+      "name": "输入 URL 到导航",
+      "summary": "串联 URL 解析、网络请求、响应检查和渲染进程提交过程。",
+      "objective": "能够把输入 URL 到导航放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "串联 URL 解析、网络请求、响应检查和渲染进程提交过程。"
+      ]
+    },
+    {
+      "id": "browser-1-4",
+      "group": "browser-1",
+      "name": "DNS/连接与浏览器请求",
+      "summary": "理解浏览器复用连接、发起请求及 DNS/TCP/TLS 对导航耗时的影响。",
+      "objective": "能够把DNS/连接与浏览器请求放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解浏览器复用连接、发起请求及 DNS/TCP/TLS 对导航耗时的影响。"
+      ]
+    },
+    {
+      "id": "browser-1-5",
+      "group": "browser-1",
+      "name": "重定向与响应处理",
+      "summary": "跟踪 301/302/307/308、Content-Type 和下载响应的导航分支。",
+      "objective": "能够把重定向与响应处理放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "跟踪 301/302/307/308、Content-Type 和下载响应的导航分支。"
+      ]
+    },
+    {
+      "id": "browser-1-6",
+      "group": "browser-1",
+      "name": "页面生命周期",
+      "summary": "区分 load、DOMContentLoaded、beforeunload、visibilitychange 的触发时机。",
+      "objective": "能够把页面生命周期放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "区分 load、DOMContentLoaded、beforeunload、visibilitychange 的触发时机。"
+      ]
+    },
+    {
+      "id": "browser-2-1",
+      "group": "browser-2",
+      "name": "HTML 解析与 DOM",
+      "summary": "理解标记化、树构建、纠错和增量解析生成 DOM 的过程。",
+      "objective": "能够把HTML 解析与 DOM放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解标记化、树构建、纠错和增量解析生成 DOM 的过程。"
+      ]
+    },
+    {
+      "id": "browser-2-2",
+      "group": "browser-2",
+      "name": "CSS 解析与 CSSOM",
+      "summary": "理解样式规则解析、层叠及 CSSOM 的渲染阻塞特性。",
+      "objective": "能够把CSS 解析与 CSSOM放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解样式规则解析、层叠及 CSSOM 的渲染阻塞特性。"
+      ]
+    },
+    {
+      "id": "browser-2-3",
+      "group": "browser-2",
+      "name": "脚本阻塞与预加载扫描",
+      "summary": "掌握经典脚本对解析的阻塞及预加载扫描器提前发现资源的机制。",
+      "objective": "能够把脚本阻塞与预加载扫描放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "掌握经典脚本对解析的阻塞及预加载扫描器提前发现资源的机制。"
+      ]
+    },
+    {
+      "id": "browser-2-4",
+      "group": "browser-2",
+      "name": "Render Tree",
+      "summary": "理解 DOM 与 CSSOM 合并后哪些节点进入渲染树。",
+      "objective": "能够把Render Tree放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解 DOM 与 CSSOM 合并后哪些节点进入渲染树。"
+      ]
+    },
+    {
+      "id": "browser-2-5",
+      "group": "browser-2",
+      "name": "Style 计算",
+      "summary": "为每个节点计算选择器匹配、层叠、继承后的最终样式。",
+      "objective": "能够把Style 计算放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "为每个节点计算选择器匹配、层叠、继承后的最终样式。"
+      ]
+    },
+    {
+      "id": "browser-2-6",
+      "group": "browser-2",
+      "name": "Layout 布局",
+      "summary": "根据盒模型和布局规则计算节点几何位置与尺寸。",
+      "objective": "能够把Layout 布局放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "根据盒模型和布局规则计算节点几何位置与尺寸。"
+      ]
+    },
+    {
+      "id": "browser-2-7",
+      "group": "browser-2",
+      "name": "Paint 绘制",
+      "summary": "把文字、颜色、边框、阴影等转换为绘制记录和位图。",
+      "objective": "能够把Paint 绘制放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "把文字、颜色、边框、阴影等转换为绘制记录和位图。"
+      ]
+    },
+    {
+      "id": "browser-2-8",
+      "group": "browser-2",
+      "name": "Layer 分层",
+      "summary": "理解合成层创建条件、提升收益及层数量过多的内存成本。",
+      "objective": "能够把Layer 分层放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解合成层创建条件、提升收益及层数量过多的内存成本。"
+      ]
+    },
+    {
+      "id": "browser-2-9",
+      "group": "browser-2",
+      "name": "Composite 合成",
+      "summary": "由合成线程将各层按变换和透明度组合到屏幕。",
+      "objective": "能够把Composite 合成放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "由合成线程将各层按变换和透明度组合到屏幕。"
+      ]
+    },
+    {
+      "id": "browser-2-10",
+      "group": "browser-2",
+      "name": "重排重绘与合成",
+      "summary": "判断样式变化触发 Layout、Paint 还是仅 Composite。",
+      "objective": "能够把重排重绘与合成放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "入门",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "判断样式变化触发 Layout、Paint 还是仅 Composite。"
+      ]
+    },
+    {
+      "id": "browser-3-1",
+      "group": "browser-3",
+      "name": "V8 解析与 JIT",
+      "summary": "理解解析、解释执行、内联缓存和热点代码优化去优化。",
+      "objective": "能够把V8 解析与 JIT放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解解析、解释执行、内联缓存和热点代码优化去优化。"
+      ]
+    },
+    {
+      "id": "browser-3-2",
+      "group": "browser-3",
+      "name": "事件循环",
+      "summary": "协调 JS 执行、任务队列和渲染步骤，避免主线程长期阻塞。",
+      "objective": "能够把事件循环放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "协调 JS 执行、任务队列和渲染步骤，避免主线程长期阻塞。"
+      ]
+    },
+    {
+      "id": "browser-3-3",
+      "group": "browser-3",
+      "name": "宏任务与微任务",
+      "summary": "预测定时器、事件、Promise、MutationObserver 的执行顺序。",
+      "objective": "能够把宏任务与微任务放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "预测定时器、事件、Promise、MutationObserver 的执行顺序。"
+      ]
+    },
+    {
+      "id": "browser-3-4",
+      "group": "browser-3",
+      "name": "requestAnimationFrame",
+      "summary": "把视觉更新对齐下一帧，理解后台标签页暂停和帧率。",
+      "objective": "能够把requestAnimationFrame放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "把视觉更新对齐下一帧，理解后台标签页暂停和帧率。"
+      ]
+    },
+    {
+      "id": "browser-3-5",
+      "group": "browser-3",
+      "name": "requestIdleCallback",
+      "summary": "在浏览器空闲期执行低优先任务，避免关键交互受影响。",
+      "objective": "能够把requestIdleCallback放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "在浏览器空闲期执行低优先任务，避免关键交互受影响。"
+      ]
+    },
+    {
+      "id": "browser-3-6",
+      "group": "browser-3",
+      "name": "输入事件处理",
+      "summary": "跟踪输入从合成线程到主线程事件监听的调度。",
+      "objective": "能够把输入事件处理放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "跟踪输入从合成线程到主线程事件监听的调度。"
+      ]
+    },
+    {
+      "id": "browser-3-7",
+      "group": "browser-3",
+      "name": "被动事件监听器",
+      "summary": "使用 passive 告知浏览器不调用 preventDefault，改善滚动响应。",
+      "objective": "能够把被动事件监听器放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "使用 passive 告知浏览器不调用 preventDefault，改善滚动响应。"
+      ]
+    },
+    {
+      "id": "browser-4-1",
+      "group": "browser-4",
+      "name": "HTTP 缓存的浏览器角色",
+      "summary": "理解浏览器如何读取缓存指令并决定复用或重新验证。",
+      "objective": "能够把HTTP 缓存的浏览器角色放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解浏览器如何读取缓存指令并决定复用或重新验证。"
+      ]
+    },
+    {
+      "id": "browser-4-2",
+      "group": "browser-4",
+      "name": "Cache Storage",
+      "summary": "以 Request/Response 为键精细管理缓存，为离线方案提供存储。",
+      "objective": "能够把Cache Storage放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "以 Request/Response 为键精细管理缓存，为离线方案提供存储。"
+      ]
+    },
+    {
+      "id": "browser-4-3",
+      "group": "browser-4",
+      "name": "Cookie 与 Web Storage",
+      "summary": "比较自动携带、生命周期、容量和线程访问方式。",
+      "objective": "能够把Cookie 与 Web Storage放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "比较自动携带、生命周期、容量和线程访问方式。"
+      ]
+    },
+    {
+      "id": "browser-4-4",
+      "group": "browser-4",
+      "name": "IndexedDB",
+      "summary": "理解浏览器内事务数据库、版本升级和异步访问模型。",
+      "objective": "能够把IndexedDB放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解浏览器内事务数据库、版本升级和异步访问模型。"
+      ]
+    },
+    {
+      "id": "browser-4-5",
+      "group": "browser-4",
+      "name": "同源策略",
+      "summary": "按协议、主机、端口限制文档和资源交互，理解常见跨源例外。",
+      "objective": "能够把同源策略放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "按协议、主机、端口限制文档和资源交互，理解常见跨源例外。"
+      ]
+    },
+    {
+      "id": "browser-4-6",
+      "group": "browser-4",
+      "name": "CSP 与 XSS 防护",
+      "summary": "用脚本来源、nonce、hash 等策略减少不可信脚本执行。",
+      "objective": "能够把CSP 与 XSS 防护放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "用脚本来源、nonce、hash 等策略减少不可信脚本执行。"
+      ]
+    },
+    {
+      "id": "browser-4-7",
+      "group": "browser-4",
+      "name": "HTTPS 与混合内容",
+      "summary": "理解加密传输及 HTTPS 页面加载不安全资源的阻断。",
+      "objective": "能够把HTTPS 与混合内容放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解加密传输及 HTTPS 页面加载不安全资源的阻断。"
+      ]
+    },
+    {
+      "id": "browser-4-8",
+      "group": "browser-4",
+      "name": "权限与安全上下文",
+      "summary": "理解安全上下文对剪贴板、定位、摄像头等能力的限制。",
+      "objective": "能够把权限与安全上下文放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "进阶",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解安全上下文对剪贴板、定位、摄像头等能力的限制。"
+      ]
+    },
+    {
+      "id": "browser-5-1",
+      "group": "browser-5",
+      "name": "Web Worker",
+      "summary": "在独立线程运行 JS，通过消息传递处理 CPU 密集任务。",
+      "objective": "能够把Web Worker放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "在独立线程运行 JS，通过消息传递处理 CPU 密集任务。"
+      ]
+    },
+    {
+      "id": "browser-5-2",
+      "group": "browser-5",
+      "name": "Service Worker",
+      "summary": "理解注册、安装、激活和 fetch 拦截，管理离线及更新生命周期。",
+      "objective": "能够把Service Worker放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解注册、安装、激活和 fetch 拦截，管理离线及更新生命周期。"
+      ]
+    },
+    {
+      "id": "browser-5-3",
+      "group": "browser-5",
+      "name": "Worklet",
+      "summary": "了解在渲染管线独立工作区运行 Paint、Audio 等底层扩展。",
+      "objective": "能够把Worklet放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "了解在渲染管线独立工作区运行 Paint、Audio 等底层扩展。"
+      ]
+    },
+    {
+      "id": "browser-5-4",
+      "group": "browser-5",
+      "name": "Performance 面板",
+      "summary": "阅读帧、主线程、网络和长任务轨迹，定位卡顿阶段。",
+      "objective": "能够把Performance 面板放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "阅读帧、主线程、网络和长任务轨迹，定位卡顿阶段。"
+      ]
+    },
+    {
+      "id": "browser-5-5",
+      "group": "browser-5",
+      "name": "Memory 面板",
+      "summary": "通过堆快照、分配时间线和支配树定位对象保留与泄漏。",
+      "objective": "能够把Memory 面板放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "通过堆快照、分配时间线和支配树定位对象保留与泄漏。"
+      ]
+    },
+    {
+      "id": "browser-5-6",
+      "group": "browser-5",
+      "name": "Rendering 工具",
+      "summary": "使用绘制闪烁、层边框、帧率等工具观察渲染成本。",
+      "objective": "能够把Rendering 工具放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "使用绘制闪烁、层边框、帧率等工具观察渲染成本。"
+      ]
+    },
+    {
+      "id": "browser-5-7",
+      "group": "browser-5",
+      "name": "Lighthouse 与性能分析",
+      "summary": "理解实验室审计指标、节流环境和优化建议的适用边界。",
+      "objective": "能够把Lighthouse 与性能分析放入浏览器运行链路中解释，并用工具或实验验证。",
+      "difficulty": "高级",
+      "link": "/foundation/browser",
+      "keyPoints": [
+        "理解实验室审计指标、节流环境和优化建议的适用边界。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "browser-1-1",
+      "target": "browser-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-1-2",
+      "target": "browser-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-1-3",
+      "target": "browser-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-1-4",
+      "target": "browser-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-1-5",
+      "target": "browser-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-1",
+      "target": "browser-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-2",
+      "target": "browser-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-3",
+      "target": "browser-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-4",
+      "target": "browser-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-5",
+      "target": "browser-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-6",
+      "target": "browser-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-7",
+      "target": "browser-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-8",
+      "target": "browser-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-9",
+      "target": "browser-2-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-1-1",
+      "target": "browser-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-1",
+      "target": "browser-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-2",
+      "target": "browser-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-3",
+      "target": "browser-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-4",
+      "target": "browser-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-5",
+      "target": "browser-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-6",
+      "target": "browser-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-1",
+      "target": "browser-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-1",
+      "target": "browser-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-2",
+      "target": "browser-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-3",
+      "target": "browser-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-4",
+      "target": "browser-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-5",
+      "target": "browser-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-6",
+      "target": "browser-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-7",
+      "target": "browser-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-1",
+      "target": "browser-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-1",
+      "target": "browser-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-2",
+      "target": "browser-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-3",
+      "target": "browser-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-4",
+      "target": "browser-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-5",
+      "target": "browser-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-6",
+      "target": "browser-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-4-1",
+      "target": "browser-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-1",
+      "target": "browser-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-2-2",
+      "target": "browser-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-3-2",
+      "target": "browser-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "browser-5-2",
+      "target": "browser-4-2",
+      "type": "prerequisite"
+    }
+  ]
+}

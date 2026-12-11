@@ -591,6 +591,61 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/browser</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/css</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/engineering</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/javascript</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/network</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/performance</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/react</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/typescript</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/knowledge-graph/vue</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jgs.rendongping.com/leadership/business</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

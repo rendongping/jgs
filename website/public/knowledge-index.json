@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T01:19:36.623Z",
+  "generatedAt": "2026-12-11T10:15:14.439Z",
   "totalChunks": 7022,
   "chunks": [
     {
@@ -1302,7 +1302,7 @@
       "id": 230,
       "title": "前端架构师知识依赖图",
       "heading": "",
-      "text": "# 前端架构师知识依赖图\n\n> 本文件用 Mermaid 图表展示 43 个知识领域之间的前置依赖关系，帮助学习者规划学习顺序。\n\n---\n\n",
+      "text": "# 前端架构师知识依赖图\n\n> 本文件用 Mermaid 图表展示 43 个知识领域之间的前置依赖关系，帮助学习者规划学习顺序。\n>\n> 想查看 HTML、CSS、JavaScript 等领域内部的知识点与关系，请访问[核心知识图谱](/knowledge-graph/)。\n\n---\n\n",
       "url": "/guide/knowledge-map"
     },
     {
@@ -20454,7 +20454,7 @@
       "id": 3447,
       "title": "",
       "heading": "4.2 完整示例",
-      "text": "### 4.2 完整示例\n\n```git\nfeat(auth): 实现 OAuth 2.0 登录流程\n\n- 支持 GitHub 和 Google OAuth 登录\n- 添加登录状态持久化（localStorage + cookie 双重保障）\n- 实现 token 刷新机制，过期自动刷新\n\nCloses #123, #456\n```\n\n```git\nfix(api): 修复用户列表接口分页参数错误\n\npage 参数从 0 开始索引导致第一页数据被跳过\n\nCloses #789\n```\n\n```git\nfeat(api)!: 重构用户认证返回格式\n\nBREAKING CHANGE: 登录接口返回格式从 `{ token }` 改为 `{ accessToken, refreshToken, expiresIn }`\n\n旧的集成代码需要更新为新的字段名\n```\n\n**注意**：`!` 在 type 后面表示 breaking change，等价于 footer 中的 `BREAKING CHANGE`。两者都会触发 MAJOR 版本更新。\n\n",
+      "text": "### 4.2 完整示例\n\n```txt\nfeat(auth): 实现 OAuth 2.0 登录流程\n\n- 支持 GitHub 和 Google OAuth 登录\n- 添加登录状态持久化（localStorage + cookie 双重保障）\n- 实现 token 刷新机制，过期自动刷新\n\nCloses #123, #456\n```\n\n```txt\nfix(api): 修复用户列表接口分页参数错误\n\npage 参数从 0 开始索引导致第一页数据被跳过\n\nCloses #789\n```\n\n```txt\nfeat(api)!: 重构用户认证返回格式\n\nBREAKING CHANGE: 登录接口返回格式从 `{ token }` 改为 `{ accessToken, refreshToken, expiresIn }`\n\n旧的集成代码需要更新为新的字段名\n```\n\n**注意**：`!` 在 type 后面表示 breaking change，等价于 footer 中的 `BREAKING CHANGE`。两者都会触发 MAJOR 版本更新。\n\n",
       "url": "/engineering/git-workflow"
     },
     {
@@ -22190,7 +22190,7 @@
       "id": 3737,
       "title": "创建新的生成器模板",
       "heading": "",
-      "text": "# 创建新的生成器模板\nhygen generator new component\n```\n\nHygen 使用 EJS 模板引擎，通过 frontmatter 定义目标路径：\n\n```ejs\n---\nto: src/components/<%= name %>/<%= name %>.tsx\n---\nimport type { FC } from 'react';\n\nexport interface <%= name %>Props {\n  children?: React.ReactNode;\n}\n\nexport const <%= name %>: FC<<%= name %>Props> = (props) => {\n  const { children } = props;\n  return <div>{children}</div>;\n};\n```\n\n使用 Hygen 生成代码：\n\n```bash\nhygen component new MyButton\n```\n\n",
+      "text": "# 创建新的生成器模板\nhygen generator new component\n```\n\nHygen 使用 EJS 模板引擎，通过 frontmatter 定义目标路径：\n\n```html\n---\nto: src/components/<%= name %>/<%= name %>.tsx\n---\nimport type { FC } from 'react';\n\nexport interface <%= name %>Props {\n  children?: React.ReactNode;\n}\n\nexport const <%= name %>: FC<<%= name %>Props> = (props) => {\n  const { children } = props;\n  return <div>{children}</div>;\n};\n```\n\n使用 Hygen 生成代码：\n\n```bash\nhygen component new MyButton\n```\n\n",
       "url": "/engineering/developer-experience"
     },
     {
@@ -22764,7 +22764,7 @@
       "id": 3833,
       "title": "",
       "heading": "1.6 .dockerignore 最佳实践",
-      "text": "### 1.6 .dockerignore 最佳实践\n\n```dockerignore\nnode_modules\n.git\n.gitignore\n*.md\nsrc/\n.env\n.env.local\n.editorconfig\n.eslintrc*\n.prettierrc*\ntsconfig.json\ntests/\ne2e/\n__tests__/\ncoverage/\n```\n\n",
+      "text": "### 1.6 .dockerignore 最佳实践\n\n```txt\nnode_modules\n.git\n.gitignore\n*.md\nsrc/\n.env\n.env.local\n.editorconfig\n.eslintrc*\n.prettierrc*\ntsconfig.json\ntests/\ne2e/\n__tests__/\ncoverage/\n```\n\n",
       "url": "/engineering/deployment-sre"
     },
     {
@@ -31647,119 +31647,119 @@
       "id": 5303,
       "title": "",
       "heading": "第 1 题",
-      "text": "### 第 1 题\n\n```details\n**答案：A**\n\ni18n = Internationalization（国际化），l10n = Localization（本地化）。\n```\n\n",
+      "text": "### 第 1 题\n\n```txt\n**答案：A**\n\ni18n = Internationalization（国际化），l10n = Localization（本地化）。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5304,
       "title": "",
       "heading": "第 2 题",
-      "text": "### 第 2 题\n\n```details\n**答案：B**\n\n`margin-inline-start` 是逻辑属性，会根据文本方向自动适配 LTR/RTL。\n```\n\n",
+      "text": "### 第 2 题\n\n```txt\n**答案：B**\n\n`margin-inline-start` 是逻辑属性，会根据文本方向自动适配 LTR/RTL。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5305,
       "title": "",
       "heading": "第 3 题",
-      "text": "### 第 3 题\n\n```details\n**答案：B**\n\nICU MessageFormat 用于处理插值、复数、选择等复杂翻译场景。\n```\n\n",
+      "text": "### 第 3 题\n\n```txt\n**答案：B**\n\nICU MessageFormat 用于处理插值、复数、选择等复杂翻译场景。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5306,
       "title": "",
       "heading": "第 4 题",
-      "text": "### 第 4 题\n\n```details\n**答案：B**\n\n`Intl.NumberFormat` 配合 `style: 'currency'` 可格式化货币。\n```\n\n",
+      "text": "### 第 4 题\n\n```txt\n**答案：B**\n\n`Intl.NumberFormat` 配合 `style: 'currency'` 可格式化货币。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5307,
       "title": "",
       "heading": "第 5 题",
-      "text": "### 第 5 题\n\n```details\n**答案：B**\n\nGDPR 主要影响个人数据的处理、用户同意、知情权、删除权等。\n```\n\n",
+      "text": "### 第 5 题\n\n```txt\n**答案：B**\n\nGDPR 主要影响个人数据的处理、用户同意、知情权、删除权等。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5308,
       "title": "",
       "heading": "第 6 题",
-      "text": "### 第 6 题\n\n```details\n**答案：B**\n\n`select` 根据字符串值匹配（如 gender: male/female/other），`plural` 根据数字匹配复数规则（如 =0/one/other）。\n\n```\n{gender, select,\n  male {他}\n  female {她}\n  other {他们}\n}\n\n{count, plural,\n  =0 {无}\n  one {1 个}\n  other {# 个}\n}\n```\n```\n\n",
+      "text": "### 第 6 题\n\n```txt\n**答案：B**\n\n`select` 根据字符串值匹配（如 gender: male/female/other），`plural` 根据数字匹配复数规则（如 =0/one/other）。\n\n```\n{gender, select,\n  male {他}\n  female {她}\n  other {他们}\n}\n\n{count, plural,\n  =0 {无}\n  one {1 个}\n  other {# 个}\n}\n```\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5309,
       "title": "",
       "heading": "第 7 题",
-      "text": "### 第 7 题\n\n```details\n**答案：B**\n\n`text-align: start` 会根据文本方向自动对齐：LTR 下左对齐，RTL 下右对齐。\n```\n\n",
+      "text": "### 第 7 题\n\n```txt\n**答案：B**\n\n`text-align: start` 会根据文本方向自动对齐：LTR 下左对齐，RTL 下右对齐。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5310,
       "title": "",
       "heading": "第 8 题",
-      "text": "### 第 8 题\n\n```details\n**答案：C**\n\n用户显式设置的语言偏好优先级最高，其次是 URL/Cookie，再是 Accept-Language，最后是 IP 地理位置。\n```\n\n",
+      "text": "### 第 8 题\n\n```txt\n**答案：C**\n\n用户显式设置的语言偏好优先级最高，其次是 URL/Cookie，再是 Accept-Language，最后是 IP 地理位置。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5311,
       "title": "",
       "heading": "第 9 题",
-      "text": "### 第 9 题\n\n```details\n**答案：B**\n\n`window.navigator.language` 是浏览器 API，在 SSR 服务端环境中不可用。服务端应根据请求头或 Cookie 确定 locale。\n```\n\n",
+      "text": "### 第 9 题\n\n```txt\n**答案：B**\n\n`window.navigator.language` 是浏览器 API，在 SSR 服务端环境中不可用。服务端应根据请求头或 Cookie 确定 locale。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5312,
       "title": "",
       "heading": "第 10 题",
-      "text": "### 第 10 题\n\n```details\n**答案：B**\n\n俄语包含 `one`（1）、`few`（2-4）、`many`（5-20）、`other` 四个复数类别。\n\n```\n{count, plural,\n  one {# файл}\n  few {# файла}\n  many {# файлов}\n  other {# файла}\n}\n```\n```\n\n",
+      "text": "### 第 10 题\n\n```txt\n**答案：B**\n\n俄语包含 `one`（1）、`few`（2-4）、`many`（5-20）、`other` 四个复数类别。\n\n```\n{count, plural,\n  one {# файл}\n  few {# файла}\n  many {# файлов}\n  other {# файла}\n}\n```\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5313,
       "title": "",
       "heading": "第 11 题",
-      "text": "### 第 11 题\n\n```details\n**问题分析**：\n中文的复数规则只有 `other`（与英文不同），因此 `one` 规则在中文中永远不会匹配。\n\n**改进方案**：\n```\n{count, plural,\n  =0 {无结果}\n  other {# 个结果}\n}\n```\n\n更通用的写法（跨语言兼容）：\n```\n{count, plural,\n  =0 {无结果}\n  one {# 个结果}\n  other {# 个结果}\n}\n```\n对于中文，ICUMessageFormat 会忽略 one 规则直接匹配 other。\n```\n\n",
+      "text": "### 第 11 题\n\n```txt\n**问题分析**：\n中文的复数规则只有 `other`（与英文不同），因此 `one` 规则在中文中永远不会匹配。\n\n**改进方案**：\n```\n{count, plural,\n  =0 {无结果}\n  other {# 个结果}\n}\n```\n\n更通用的写法（跨语言兼容）：\n```\n{count, plural,\n  =0 {无结果}\n  one {# 个结果}\n  other {# 个结果}\n}\n```\n对于中文，ICUMessageFormat 会忽略 one 规则直接匹配 other。\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5314,
       "title": "",
       "heading": "第 12 题",
-      "text": "### 第 12 题\n\n```details\n**问题分析**：\n1. 硬编码货币符号 `$`，无法适应不同货币。\n2. 字符串拼接导致语序问题（不同语言数字位置不同）。\n3. 没有使用 Intl.NumberFormat 格式化数字（千位分隔符、小数位）。\n\n**改进方案**：\n```js\nconst price = 19.99;\nconst formattedPrice = new Intl.NumberFormat('zh-CN', {\n  style: 'currency',\n  currency: 'USD'\n}).format(price);\n// $19.99\n// 或通过 i18n 框架：{t('price', { price })}\n```\n```\n\n",
+      "text": "### 第 12 题\n\n```txt\n**问题分析**：\n1. 硬编码货币符号 `$`，无法适应不同货币。\n2. 字符串拼接导致语序问题（不同语言数字位置不同）。\n3. 没有使用 Intl.NumberFormat 格式化数字（千位分隔符、小数位）。\n\n**改进方案**：\n```js\nconst price = 19.99;\nconst formattedPrice = new Intl.NumberFormat('zh-CN', {\n  style: 'currency',\n  currency: 'USD'\n}).format(price);\n// $19.99\n// 或通过 i18n 框架：{t('price', { price })}\n```\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5315,
       "title": "",
       "heading": "第 13 题",
-      "text": "### 第 13 题\n\n```details\n**问题分析**：\n`margin-left`、`text-align: left`、`border-left` 都是物理属性，在 RTL 下会导致布局错误。\n\n**改进方案**：\n```css\n.card {\n  margin-inline-start: 1rem;\n  text-align: start;\n  border-inline-start: 1px solid #ccc;\n}\n```\n```\n\n",
+      "text": "### 第 13 题\n\n```txt\n**问题分析**：\n`margin-left`、`text-align: left`、`border-left` 都是物理属性，在 RTL 下会导致布局错误。\n\n**改进方案**：\n```css\n.card {\n  margin-inline-start: 1rem;\n  text-align: start;\n  border-inline-start: 1px solid #ccc;\n}\n```\n```\n\n",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5316,
       "title": "",
       "heading": "第 14 题",
-      "text": "### 第 14 题\n\n```details\n**参考方案**：\n\n```js\n// 1. 检测优先级\nfunction detectLocale() {\n  // 1) URL 路径\n  const urlLocale = window.location.pathname.split('/')[1];\n  if (supportedLocales.includes(urlLocale)) return urlLocale;\n\n  // 2) Cookie/localStorage\n  const saved = localStorage.getItem('locale');\n  if (saved) return saved;\n\n  // 3) 浏览器语言\n  const browserLang = navigator.language.slice(0, 2);\n  if (supportedLocales.includes(browserLang)) return browserLang;\n\n  // 4) 默认\n  return 'en';\n}\n\n// 2. 切换语言\nfunction switchLocale(locale) {\n  localStorage.setItem('locale', locale);\n  document.documentElement.lang = locale;\n  document.documentElement.dir = isRTL(locale) ? 'rtl' : 'ltr';\n  window.location.href = `/${locale}${window.location.pathname.slice(3)}`;\n}\n\n// 3. RTL 检测\nconst RTL_LANGUAGES = ['ar', 'he',",
+      "text": "### 第 14 题\n\n```txt\n**参考方案**：\n\n```js\n// 1. 检测优先级\nfunction detectLocale() {\n  // 1) URL 路径\n  const urlLocale = window.location.pathname.split('/')[1];\n  if (supportedLocales.includes(urlLocale)) return urlLocale;\n\n  // 2) Cookie/localStorage\n  const saved = localStorage.getItem('locale');\n  if (saved) return saved;\n\n  // 3) 浏览器语言\n  const browserLang = navigator.language.slice(0, 2);\n  if (supportedLocales.includes(browserLang)) return browserLang;\n\n  // 4) 默认\n  return 'en';\n}\n\n// 2. 切换语言\nfunction switchLocale(locale) {\n  localStorage.setItem('locale', locale);\n  document.documentElement.lang = locale;\n  document.documentElement.dir = isRTL(locale) ? 'rtl' : 'ltr';\n  window.location.href = `/${locale}${window.location.pathname.slice(3)}`;\n}\n\n// 3. RTL 检测\nconst RTL_LANGUAGES = ['ar', 'he', 'fa",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5317,
       "title": "",
       "heading": "第 14 题",
-      "text": " 'fa', 'ur'];\nfunction isRTL(locale) {\n  return RTL_LANGUAGES.includes(locale);\n}\n```\n```",
+      "text": "', 'ur'];\nfunction isRTL(locale) {\n  return RTL_LANGUAGES.includes(locale);\n}\n```\n```",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5318,
       "title": "",
       "heading": "第 15 题",
-      "text": "### 第 15 题\n\n```details\n**参考方案**：\n\n```js\n// 动态加载语言包\nconst localeCache = new Map();\n\nasync function loadMessages(locale) {\n  if (localeCache.has(locale)) {\n    return localeCache.get(locale);\n  }\n\n  try {\n    const messages = await import(`./locales/${locale}.json`);\n    localeCache.set(locale, messages);\n    return messages;\n  } catch (e) {\n    console.warn(`Failed to load ${locale}, falling back to en`);\n    return await import(`./locales/en.json`);\n  }\n}\n\n// 预加载常见语言\nconst preloadLocales = ['zh-CN', 'ja-JP', 'ar-SA'];\npreloadLocales.forEach(locale => {\n  const link = document.createElement('link');\n  link.rel = 'preload';\n  link.as = 'fetch';\n  link.href = `/locales/${locale}.json`;\n  document.head.appendChild(link);\n});\n\n// 翻译缺失时显示 key 并记录\nconst MISSING_TRANSLATIONS = new Set();\nfunction ",
+      "text": "### 第 15 题\n\n```txt\n**参考方案**：\n\n```js\n// 动态加载语言包\nconst localeCache = new Map();\n\nasync function loadMessages(locale) {\n  if (localeCache.has(locale)) {\n    return localeCache.get(locale);\n  }\n\n  try {\n    const messages = await import(`./locales/${locale}.json`);\n    localeCache.set(locale, messages);\n    return messages;\n  } catch (e) {\n    console.warn(`Failed to load ${locale}, falling back to en`);\n    return await import(`./locales/en.json`);\n  }\n}\n\n// 预加载常见语言\nconst preloadLocales = ['zh-CN', 'ja-JP', 'ar-SA'];\npreloadLocales.forEach(locale => {\n  const link = document.createElement('link');\n  link.rel = 'preload';\n  link.as = 'fetch';\n  link.href = `/locales/${locale}.json`;\n  document.head.appendChild(link);\n});\n\n// 翻译缺失时显示 key 并记录\nconst MISSING_TRANSLATIONS = new Set();\nfunction t(ke",
       "url": "/architecture/internationalization-exercises"
     },
     {
       "id": 5319,
       "title": "",
       "heading": "第 15 题",
-      "text": "t(key, params) {\n  const msg = messages[key];\n  if (!msg) {\n    MISSING_TRANSLATIONS.add(key);\n    return key; // 显示 key 作为兜底\n  }\n  return interpolate(msg, params);\n}\n```\n```\n\n---\n\n**标签**：`#i18n` `#l10n` `#rtl` `#internationalization` `#localization`\n\n> **最后更新**：2026-07-06",
+      "text": "y, params) {\n  const msg = messages[key];\n  if (!msg) {\n    MISSING_TRANSLATIONS.add(key);\n    return key; // 显示 key 作为兜底\n  }\n  return interpolate(msg, params);\n}\n```\n```\n\n---\n\n**标签**：`#i18n` `#l10n` `#rtl` `#internationalization` `#localization`\n\n> **最后更新**：2026-07-06",
       "url": "/architecture/internationalization-exercises"
     },
     {

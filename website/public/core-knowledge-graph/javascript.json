@@ -1,0 +1,998 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "description": "围绕语言机制、浏览器 API 与异步模型建立扎实的 JS 知识体系。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/javascript",
+    "exercises": "/foundation/javascript-exercises",
+    "interview": "/foundation/javascript-interview"
+  },
+  "groups": [
+    {
+      "id": "javascript-1",
+      "name": "类型与语法",
+      "order": 1,
+      "description": "理解值、类型、作用域和语法求值，建立可预测的代码阅读基础。"
+    },
+    {
+      "id": "javascript-2",
+      "name": "函数与执行",
+      "order": 2,
+      "description": "跟踪函数执行、this 和闭包，掌握函数式抽象与代码组织。"
+    },
+    {
+      "id": "javascript-3",
+      "name": "对象与数据结构",
+      "order": 3,
+      "description": "围绕对象协议、集合和迭代器处理复杂数据。"
+    },
+    {
+      "id": "javascript-4",
+      "name": "异步与模块",
+      "order": 4,
+      "description": "掌握事件循环、Promise 和模块，正确组织异步与按需加载。"
+    },
+    {
+      "id": "javascript-5",
+      "name": "错误与语言进阶",
+      "order": 5,
+      "description": "处理异常、元编程和内存，形成更可靠的语言进阶能力。"
+    },
+    {
+      "id": "javascript-6",
+      "name": "浏览器 JavaScript",
+      "order": 6,
+      "description": "使用浏览器提供的 DOM、事件、存储和观察器 API 完成真实交互。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "javascript-1-1",
+      "group": "javascript-1",
+      "name": "原始类型与对象",
+      "summary": "区分七种原始值与对象的存储、比较和可变行为。",
+      "objective": "能够预测涉及原始类型与对象的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "区分七种原始值与对象的存储、比较和可变行为。"
+      ]
+    },
+    {
+      "id": "javascript-1-2",
+      "group": "javascript-1",
+      "name": "动态类型与类型转换",
+      "summary": "理解隐式转换、ToPrimitive、字符串和数值布尔转换的常见结果。",
+      "objective": "能够预测涉及动态类型与类型转换的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解隐式转换、ToPrimitive、字符串和数值布尔转换的常见结果。"
+      ]
+    },
+    {
+      "id": "javascript-1-3",
+      "group": "javascript-1",
+      "name": "相等与比较",
+      "summary": "区分 ==、===、Object.is 及关系比较中的转换规则。",
+      "objective": "能够预测涉及相等与比较的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "区分 ==、===、Object.is 及关系比较中的转换规则。"
+      ]
+    },
+    {
+      "id": "javascript-1-4",
+      "group": "javascript-1",
+      "name": "变量声明",
+      "summary": "比较 var、let、const 的作用域、提升、重复声明和重新赋值。",
+      "objective": "能够预测涉及变量声明的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "比较 var、let、const 的作用域、提升、重复声明和重新赋值。"
+      ]
+    },
+    {
+      "id": "javascript-1-5",
+      "group": "javascript-1",
+      "name": "作用域与暂时性死区",
+      "summary": "理解词法作用域链及 let、const 声明前访问报错的原因。",
+      "objective": "能够预测涉及作用域与暂时性死区的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解词法作用域链及 let、const 声明前访问报错的原因。"
+      ]
+    },
+    {
+      "id": "javascript-1-6",
+      "group": "javascript-1",
+      "name": "运算符与表达式",
+      "summary": "掌握短路、空值合并、可选链、优先级和表达式求值顺序。",
+      "objective": "能够预测涉及运算符与表达式的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "掌握短路、空值合并、可选链、优先级和表达式求值顺序。"
+      ]
+    },
+    {
+      "id": "javascript-1-7",
+      "group": "javascript-1",
+      "name": "字符串与模板",
+      "summary": "使用 Unicode、常用字符串方法和模板插值处理文本。",
+      "objective": "能够预测涉及字符串与模板的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用 Unicode、常用字符串方法和模板插值处理文本。"
+      ]
+    },
+    {
+      "id": "javascript-1-8",
+      "group": "javascript-1",
+      "name": "数字与 BigInt",
+      "summary": "理解 IEEE 754 精度、NaN、安全整数及大整数运算边界。",
+      "objective": "能够预测涉及数字与 BigInt的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解 IEEE 754 精度、NaN、安全整数及大整数运算边界。"
+      ]
+    },
+    {
+      "id": "javascript-1-9",
+      "group": "javascript-1",
+      "name": "Symbol",
+      "summary": "创建唯一标识，理解知名 Symbol 对对象协议和内置行为的扩展。",
+      "objective": "能够预测涉及Symbol的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "创建唯一标识，理解知名 Symbol 对对象协议和内置行为的扩展。"
+      ]
+    },
+    {
+      "id": "javascript-2-1",
+      "group": "javascript-2",
+      "name": "函数声明与表达式",
+      "summary": "区分提升、匿名函数、函数名称和创建时机。",
+      "objective": "能够预测涉及函数声明与表达式的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "区分提升、匿名函数、函数名称和创建时机。"
+      ]
+    },
+    {
+      "id": "javascript-2-2",
+      "group": "javascript-2",
+      "name": "参数与剩余参数",
+      "summary": "掌握默认参数、剩余参数、实参求值和参数解构。",
+      "objective": "能够预测涉及参数与剩余参数的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "掌握默认参数、剩余参数、实参求值和参数解构。"
+      ]
+    },
+    {
+      "id": "javascript-2-3",
+      "group": "javascript-2",
+      "name": "箭头函数",
+      "summary": "理解词法 this、无 arguments、不可构造及简洁返回规则。",
+      "objective": "能够预测涉及箭头函数的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解词法 this、无 arguments、不可构造及简洁返回规则。"
+      ]
+    },
+    {
+      "id": "javascript-2-4",
+      "group": "javascript-2",
+      "name": "调用栈与执行上下文",
+      "summary": "跟踪函数调用、变量环境和返回时的栈帧变化。",
+      "objective": "能够预测涉及调用栈与执行上下文的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "跟踪函数调用、变量环境和返回时的栈帧变化。"
+      ]
+    },
+    {
+      "id": "javascript-2-5",
+      "group": "javascript-2",
+      "name": "this 绑定",
+      "summary": "按默认、隐式、显式、new 和箭头函数规则判断 this。",
+      "objective": "能够预测涉及this 绑定的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "按默认、隐式、显式、new 和箭头函数规则判断 this。"
+      ]
+    },
+    {
+      "id": "javascript-2-6",
+      "group": "javascript-2",
+      "name": "闭包",
+      "summary": "理解函数保留词法环境引用的机制，以及私有状态和内存影响。",
+      "objective": "能够预测涉及闭包的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解函数保留词法环境引用的机制，以及私有状态和内存影响。"
+      ]
+    },
+    {
+      "id": "javascript-2-7",
+      "group": "javascript-2",
+      "name": "高阶函数",
+      "summary": "通过接收或返回函数组合 map、filter、reduce 等抽象。",
+      "objective": "能够预测涉及高阶函数的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "通过接收或返回函数组合 map、filter、reduce 等抽象。"
+      ]
+    },
+    {
+      "id": "javascript-2-8",
+      "group": "javascript-2",
+      "name": "柯里化与偏函数",
+      "summary": "分步固定参数，比较柯里化和偏应用的参数处理方式。",
+      "objective": "能够预测涉及柯里化与偏函数的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "分步固定参数，比较柯里化和偏应用的参数处理方式。"
+      ]
+    },
+    {
+      "id": "javascript-2-9",
+      "group": "javascript-2",
+      "name": "递归",
+      "summary": "明确基线条件、递推过程和调用栈深度限制。",
+      "objective": "能够预测涉及递归的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "入门",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "明确基线条件、递推过程和调用栈深度限制。"
+      ]
+    },
+    {
+      "id": "javascript-3-1",
+      "group": "javascript-3",
+      "name": "对象属性与描述符",
+      "summary": "使用 writable、enumerable、configurable、get/set 控制属性行为。",
+      "objective": "能够预测涉及对象属性与描述符的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用 writable、enumerable、configurable、get/set 控制属性行为。"
+      ]
+    },
+    {
+      "id": "javascript-3-2",
+      "group": "javascript-3",
+      "name": "原型与原型链",
+      "summary": "理解属性查找、constructor、instanceof 和原型继承。",
+      "objective": "能够预测涉及原型与原型链的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解属性查找、constructor、instanceof 和原型继承。"
+      ]
+    },
+    {
+      "id": "javascript-3-3",
+      "group": "javascript-3",
+      "name": "class 与继承",
+      "summary": "掌握 extends、super、静态成员、私有字段及底层原型关系。",
+      "objective": "能够预测涉及class 与继承的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "掌握 extends、super、静态成员、私有字段及底层原型关系。"
+      ]
+    },
+    {
+      "id": "javascript-3-4",
+      "group": "javascript-3",
+      "name": "数组及常用方法",
+      "summary": "熟练使用遍历、转换、查找、排序和归并方法，区分变异操作。",
+      "objective": "能够预测涉及数组及常用方法的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "熟练使用遍历、转换、查找、排序和归并方法，区分变异操作。"
+      ]
+    },
+    {
+      "id": "javascript-3-5",
+      "group": "javascript-3",
+      "name": "Map 与 Set",
+      "summary": "使用任意键 Map 和唯一值 Set，理解与对象、数组的转换。",
+      "objective": "能够预测涉及Map 与 Set的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用任意键 Map 和唯一值 Set，理解与对象、数组的转换。"
+      ]
+    },
+    {
+      "id": "javascript-3-6",
+      "group": "javascript-3",
+      "name": "弱引用集合",
+      "summary": "理解 WeakMap、WeakSet 不阻止垃圾回收及不可枚举的特点。",
+      "objective": "能够预测涉及弱引用集合的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解 WeakMap、WeakSet 不阻止垃圾回收及不可枚举的特点。"
+      ]
+    },
+    {
+      "id": "javascript-3-7",
+      "group": "javascript-3",
+      "name": "解构与展开",
+      "summary": "从数组对象提取值，处理默认值、剩余元素和浅拷贝。",
+      "objective": "能够预测涉及解构与展开的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "从数组对象提取值，处理默认值、剩余元素和浅拷贝。"
+      ]
+    },
+    {
+      "id": "javascript-3-8",
+      "group": "javascript-3",
+      "name": "可迭代协议",
+      "summary": "实现 Symbol.iterator，让对象可用于 for-of、展开和解构。",
+      "objective": "能够预测涉及可迭代协议的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "实现 Symbol.iterator，让对象可用于 for-of、展开和解构。"
+      ]
+    },
+    {
+      "id": "javascript-3-9",
+      "group": "javascript-3",
+      "name": "迭代器与生成器",
+      "summary": "通过 next、yield、return 控制按需序列的生产与暂停恢复。",
+      "objective": "能够预测涉及迭代器与生成器的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "通过 next、yield、return 控制按需序列的生产与暂停恢复。"
+      ]
+    },
+    {
+      "id": "javascript-3-10",
+      "group": "javascript-3",
+      "name": "JSON 与序列化",
+      "summary": "处理 JSON 格式限制、循环引用、日期和 BigInt 的序列化。",
+      "objective": "能够预测涉及JSON 与序列化的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "处理 JSON 格式限制、循环引用、日期和 BigInt 的序列化。"
+      ]
+    },
+    {
+      "id": "javascript-4-1",
+      "group": "javascript-4",
+      "name": "任务队列与事件循环",
+      "summary": "理解宏任务、微任务和渲染机会的执行顺序。",
+      "objective": "能够预测涉及任务队列与事件循环的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解宏任务、微任务和渲染机会的执行顺序。"
+      ]
+    },
+    {
+      "id": "javascript-4-2",
+      "group": "javascript-4",
+      "name": "Promise 状态机",
+      "summary": "掌握 pending、fulfilled、rejected 的不可逆转换及链式 then。",
+      "objective": "能够预测涉及Promise 状态机的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "掌握 pending、fulfilled、rejected 的不可逆转换及链式 then。"
+      ]
+    },
+    {
+      "id": "javascript-4-3",
+      "group": "javascript-4",
+      "name": "Promise 组合方法",
+      "summary": "按全部成功、首个成功、任一完成或全部落定选择组合 API。",
+      "objective": "能够预测涉及Promise 组合方法的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "按全部成功、首个成功、任一完成或全部落定选择组合 API。"
+      ]
+    },
+    {
+      "id": "javascript-4-4",
+      "group": "javascript-4",
+      "name": "async/await",
+      "summary": "用同步写法组织 Promise，理解 await 暂停及并发启动差异。",
+      "objective": "能够预测涉及async/await的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "用同步写法组织 Promise，理解 await 暂停及并发启动差异。"
+      ]
+    },
+    {
+      "id": "javascript-4-5",
+      "group": "javascript-4",
+      "name": "定时器",
+      "summary": "理解 setTimeout、setInterval 的最小延迟、漂移和清理。",
+      "objective": "能够预测涉及定时器的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解 setTimeout、setInterval 的最小延迟、漂移和清理。"
+      ]
+    },
+    {
+      "id": "javascript-4-6",
+      "group": "javascript-4",
+      "name": "AbortController",
+      "summary": "通过 signal 中止 fetch 等异步操作，避免无效结果和泄漏。",
+      "objective": "能够预测涉及AbortController的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "通过 signal 中止 fetch 等异步操作，避免无效结果和泄漏。"
+      ]
+    },
+    {
+      "id": "javascript-4-7",
+      "group": "javascript-4",
+      "name": "ES Module",
+      "summary": "理解静态导入导出、绑定关系和模块单例执行。",
+      "objective": "能够预测涉及ES Module的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解静态导入导出、绑定关系和模块单例执行。"
+      ]
+    },
+    {
+      "id": "javascript-4-8",
+      "group": "javascript-4",
+      "name": "动态 import",
+      "summary": "按需加载模块并处理返回的 Promise 和模块命名空间。",
+      "objective": "能够预测涉及动态 import的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "按需加载模块并处理返回的 Promise 和模块命名空间。"
+      ]
+    },
+    {
+      "id": "javascript-4-9",
+      "group": "javascript-4",
+      "name": "模块循环依赖",
+      "summary": "理解循环引用的初始化顺序和暂时性死区风险。",
+      "objective": "能够预测涉及模块循环依赖的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "进阶",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解循环引用的初始化顺序和暂时性死区风险。"
+      ]
+    },
+    {
+      "id": "javascript-5-1",
+      "group": "javascript-5",
+      "name": "异常与错误类型",
+      "summary": "使用 throw、try/catch/finally 和内置错误类型表达失败。",
+      "objective": "能够预测涉及异常与错误类型的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用 throw、try/catch/finally 和内置错误类型表达失败。"
+      ]
+    },
+    {
+      "id": "javascript-5-2",
+      "group": "javascript-5",
+      "name": "错误传播与兜底",
+      "summary": "区分同步异常和 Promise 拒绝，设计边界、重试与降级。",
+      "objective": "能够预测涉及错误传播与兜底的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "区分同步异常和 Promise 拒绝，设计边界、重试与降级。"
+      ]
+    },
+    {
+      "id": "javascript-5-3",
+      "group": "javascript-5",
+      "name": "正则表达式",
+      "summary": "使用字符类、分组、量词、断言和标志处理文本匹配。",
+      "objective": "能够预测涉及正则表达式的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用字符类、分组、量词、断言和标志处理文本匹配。"
+      ]
+    },
+    {
+      "id": "javascript-5-4",
+      "group": "javascript-5",
+      "name": "Proxy 与 Reflect",
+      "summary": "拦截对象操作并用 Reflect 保持默认行为和 receiver。",
+      "objective": "能够预测涉及Proxy 与 Reflect的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "拦截对象操作并用 Reflect 保持默认行为和 receiver。"
+      ]
+    },
+    {
+      "id": "javascript-5-5",
+      "group": "javascript-5",
+      "name": "属性访问与可选链",
+      "summary": "安全访问深层属性，理解短路和空值判断边界。",
+      "objective": "能够预测涉及属性访问与可选链的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "安全访问深层属性，理解短路和空值判断边界。"
+      ]
+    },
+    {
+      "id": "javascript-5-6",
+      "group": "javascript-5",
+      "name": "内存与垃圾回收",
+      "summary": "理解可达性、引用释放及闭包、监听器造成的泄漏。",
+      "objective": "能够预测涉及内存与垃圾回收的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解可达性、引用释放及闭包、监听器造成的泄漏。"
+      ]
+    },
+    {
+      "id": "javascript-5-7",
+      "group": "javascript-5",
+      "name": "不可变更新",
+      "summary": "通过复制受影响层级更新状态，避免共享引用带来的副作用。",
+      "objective": "能够预测涉及不可变更新的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "通过复制受影响层级更新状态，避免共享引用带来的副作用。"
+      ]
+    },
+    {
+      "id": "javascript-5-8",
+      "group": "javascript-5",
+      "name": "常见设计模式",
+      "summary": "在合适场景使用工厂、单例、观察者、策略和发布订阅。",
+      "objective": "能够预测涉及常见设计模式的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "在合适场景使用工厂、单例、观察者、策略和发布订阅。"
+      ]
+    },
+    {
+      "id": "javascript-6-1",
+      "group": "javascript-6",
+      "name": "DOM 节点与遍历",
+      "summary": "理解节点类型、元素树遍历和 NodeList、HTMLCollection。",
+      "objective": "能够预测涉及DOM 节点与遍历的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解节点类型、元素树遍历和 NodeList、HTMLCollection。"
+      ]
+    },
+    {
+      "id": "javascript-6-2",
+      "group": "javascript-6",
+      "name": "DOM 增删改",
+      "summary": "高效创建、插入、替换和移除节点，控制批量更新成本。",
+      "objective": "能够预测涉及DOM 增删改的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "高效创建、插入、替换和移除节点，控制批量更新成本。"
+      ]
+    },
+    {
+      "id": "javascript-6-3",
+      "group": "javascript-6",
+      "name": "事件捕获与冒泡",
+      "summary": "理解事件三阶段、target/currentTarget 和停止传播。",
+      "objective": "能够预测涉及事件捕获与冒泡的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解事件三阶段、target/currentTarget 和停止传播。"
+      ]
+    },
+    {
+      "id": "javascript-6-4",
+      "group": "javascript-6",
+      "name": "事件委托",
+      "summary": "利用冒泡在祖先统一处理动态子元素事件。",
+      "objective": "能够预测涉及事件委托的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "利用冒泡在祖先统一处理动态子元素事件。"
+      ]
+    },
+    {
+      "id": "javascript-6-5",
+      "group": "javascript-6",
+      "name": "BOM 与 location/history",
+      "summary": "控制地址、导航和历史记录，理解 SPA 路由基础。",
+      "objective": "能够预测涉及BOM 与 location/history的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "控制地址、导航和历史记录，理解 SPA 路由基础。"
+      ]
+    },
+    {
+      "id": "javascript-6-6",
+      "group": "javascript-6",
+      "name": "表单与 Fetch",
+      "summary": "读取 FormData，使用 fetch 处理请求、响应、超时和异常。",
+      "objective": "能够预测涉及表单与 Fetch的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "读取 FormData，使用 fetch 处理请求、响应、超时和异常。"
+      ]
+    },
+    {
+      "id": "javascript-6-7",
+      "group": "javascript-6",
+      "name": "Web Storage",
+      "summary": "区分 localStorage、sessionStorage 的容量、生命周期和同源限制。",
+      "objective": "能够预测涉及Web Storage的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "区分 localStorage、sessionStorage 的容量、生命周期和同源限制。"
+      ]
+    },
+    {
+      "id": "javascript-6-8",
+      "group": "javascript-6",
+      "name": "IndexedDB",
+      "summary": "使用对象仓库、索引和事务存储较大量结构化数据。",
+      "objective": "能够预测涉及IndexedDB的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "使用对象仓库、索引和事务存储较大量结构化数据。"
+      ]
+    },
+    {
+      "id": "javascript-6-9",
+      "group": "javascript-6",
+      "name": "Intersection/Resize Observer",
+      "summary": "异步观察元素可见性和尺寸变化，避免高频布局读取。",
+      "objective": "能够预测涉及Intersection/Resize Observer的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "异步观察元素可见性和尺寸变化，避免高频布局读取。"
+      ]
+    },
+    {
+      "id": "javascript-6-10",
+      "group": "javascript-6",
+      "name": "Clipboard 与拖放",
+      "summary": "理解剪贴板权限、安全上下文及 Drag and Drop 事件流程。",
+      "objective": "能够预测涉及Clipboard 与拖放的代码行为，并在实现或调试中正确使用。",
+      "difficulty": "高级",
+      "link": "/foundation/javascript",
+      "keyPoints": [
+        "理解剪贴板权限、安全上下文及 Drag and Drop 事件流程。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "javascript-1-1",
+      "target": "javascript-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-2",
+      "target": "javascript-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-3",
+      "target": "javascript-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-4",
+      "target": "javascript-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-5",
+      "target": "javascript-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-6",
+      "target": "javascript-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-7",
+      "target": "javascript-1-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-8",
+      "target": "javascript-1-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-1",
+      "target": "javascript-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-2",
+      "target": "javascript-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-3",
+      "target": "javascript-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-4",
+      "target": "javascript-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-5",
+      "target": "javascript-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-6",
+      "target": "javascript-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-7",
+      "target": "javascript-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-8",
+      "target": "javascript-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-1",
+      "target": "javascript-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-1",
+      "target": "javascript-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-2",
+      "target": "javascript-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-3",
+      "target": "javascript-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-4",
+      "target": "javascript-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-5",
+      "target": "javascript-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-6",
+      "target": "javascript-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-7",
+      "target": "javascript-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-8",
+      "target": "javascript-3-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-9",
+      "target": "javascript-3-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-2-1",
+      "target": "javascript-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-1",
+      "target": "javascript-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-2",
+      "target": "javascript-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-3",
+      "target": "javascript-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-4",
+      "target": "javascript-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-5",
+      "target": "javascript-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-6",
+      "target": "javascript-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-7",
+      "target": "javascript-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-8",
+      "target": "javascript-4-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-1",
+      "target": "javascript-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-1",
+      "target": "javascript-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-2",
+      "target": "javascript-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-3",
+      "target": "javascript-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-4",
+      "target": "javascript-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-5",
+      "target": "javascript-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-6",
+      "target": "javascript-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-7",
+      "target": "javascript-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-1",
+      "target": "javascript-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-1",
+      "target": "javascript-6-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-2",
+      "target": "javascript-6-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-3",
+      "target": "javascript-6-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-4",
+      "target": "javascript-6-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-5",
+      "target": "javascript-6-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-6",
+      "target": "javascript-6-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-7",
+      "target": "javascript-6-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-8",
+      "target": "javascript-6-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-6-9",
+      "target": "javascript-6-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-5-1",
+      "target": "javascript-6-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-1-5",
+      "target": "javascript-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-4-2",
+      "target": "javascript-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "javascript-3-1",
+      "target": "javascript-5-4",
+      "type": "prerequisite"
+    }
+  ]
+}

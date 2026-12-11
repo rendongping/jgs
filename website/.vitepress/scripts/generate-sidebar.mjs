@@ -162,12 +162,28 @@ function makeLevelSidebar(levelLabel, dir) {
   }));
 }
 
+const coreKnowledgeDomains = [
+  ['HTML', 'html'], ['CSS', 'css'], ['JavaScript', 'javascript'],
+  ['浏览器原理', 'browser'], ['工程化', 'engineering'], ['网络', 'network'],
+  ['性能优化', 'performance'], ['Vue', 'vue'], ['React', 'react'], ['TypeScript', 'typescript'],
+];
+
 const sidebar = {
+  '/knowledge-graph/': [
+    {
+      text: '核心知识图谱',
+      items: [
+        { text: '十个领域总览', link: '/knowledge-graph/' },
+        ...coreKnowledgeDomains.map(([text, slug]) => ({ text, link: `/knowledge-graph/${slug}` })),
+      ],
+    },
+  ],
   '/guide/': [
     {
       text: '开始学习',
       items: [
         { text: '快速开始', link: '/guide/getting-started' },
+        { text: '核心知识图谱', link: '/knowledge-graph/' },
         { text: '知识依赖图', link: '/guide/knowledge-map' },
         { text: '能力自评', link: '/guide/self-assessment' },
         { text: '学习路线', link: '/guide/learning-routes' },

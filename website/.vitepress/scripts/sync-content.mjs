@@ -192,6 +192,7 @@ function ensureDir(filePath) {
 const interviewIndex = [];
 
 function syncContent() {
+  syncCoreKnowledgeGraph();
   let syncedCount = 0;
 
   for (const { from, to } of contentMapping) {
@@ -300,6 +301,10 @@ function generateSitemap() {
   addUrl('/');
   addUrl('/guide/getting-started');
   addUrl('/guide/knowledge-map');
+  addUrl('/knowledge-graph/');
+  for (const domain of ['html', 'css', 'javascript', 'browser', 'engineering', 'network', 'performance', 'vue', 'react', 'typescript']) {
+    addUrl(`/knowledge-graph/${domain}`);
+  }
   addUrl('/guide/self-assessment');
   addUrl('/guide/learning-routes');
   addUrl('/guide/workflow');
@@ -594,6 +599,47 @@ function postProcess(filePath, from) {
   }
 
   fs.writeFileSync(filePath, content);
+}
+
+function syncCoreKnowledgeGraph() {
+  const sourceDir = path.join(rootDir, 'docs/core-knowledge-graph');
+  const targetDir = path.join(websiteDir, 'public/core-knowledge-graph');
+  const domains = ['html', 'css', 'javascript', 'browser', 'engineering', 'network', 'performance', 'vue', 'react', 'typescript'];
+  fs.mkdirSync(targetDir, { recursive: true });
+  let topicCount = 0;
+
+  for (const domain of domains) {
+    const file = `${domain}.json`;
+    const data = JSON.parse(fs.readFileSync(path.join(sourceDir, file), 'utf-8'));
+    const required = ['id', 'name', 'description', 'recommendedOrder', 'links', 'groups', 'nodes', 'edges'];
+    for (const field of required) {
+      if (!data[field]) throw new Error(`核心知识图谱 ${file} 缺少字段：${field}`);
+    }
+    const groupIds = new Set(data.groups.map(group => group.id));
+    const nodeIds = new Set();
+    if (groupIds.size !== data.groups.length) throw new Error(`核心知识图谱 ${file} 存在重复分组 ID`);
+    for (const node of data.nodes) {
+      if (!node.id || !node.name || !node.summary || !node.objective || !node.difficulty || !node.link) {
+        throw new Error(`核心知识图谱 ${file} 存在字段不完整的节点`);
+      }
+      if (nodeIds.has(node.id)) throw new Error(`核心知识图谱 ${file} 存在重复节点 ID：${node.id}`);
+      if (!groupIds.has(node.group)) throw new Error(`核心知识图谱 ${file} 节点 ${node.id} 引用了不存在的分组`);
+      if (!/^\/(foundation|engineering|architecture)\//.test(node.link)) {
+        throw new Error(`核心知识图谱 ${file} 节点 ${node.id} 的站内链接无效`);
+      }
+      nodeIds.add(node.id);
+    }
+    for (const edge of data.edges) {
+      if (!nodeIds.has(edge.source) || !nodeIds.has(edge.target)) {
+        throw new Error(`核心知识图谱 ${file} 存在无效关系：${edge.source} → ${edge.target}`);
+      }
+      if (edge.source === edge.target) throw new Error(`核心知识图谱 ${file} 存在自引用：${edge.source}`);
+    }
+    fs.writeFileSync(path.join(targetDir, file), JSON.stringify(data, null, 2));
+    topicCount += data.nodes.length;
+  }
+  fs.copyFileSync(path.join(sourceDir, 'index.json'), path.join(targetDir, 'index.json'));
+  console.log(`✅ 已校验并同步核心知识图谱：${domains.length} 个领域，${topicCount} 个知识点`);
 }
 
 syncContent();

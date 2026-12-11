@@ -33,6 +33,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '快速开始', link: '/guide/getting-started' },
+      { text: '核心知识图谱', link: '/knowledge-graph/' },
       {
         text: '知识领域',
         items: [
@@ -156,7 +157,11 @@ export default defineConfig({
   },
 
   vite: {
-    // Vite 配置
+    server: {
+      watch: {
+        ignored: ['**/.vitepress/dist/**', '**/.vitepress/cache/**', '**/node_modules/**'],
+      },
+    },
     build: {
       rollupOptions: {
         output: {

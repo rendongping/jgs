@@ -4,6 +4,7 @@ import './style.css';
 
 // 导入自定义组件
 import KnowledgeGraph from './components/KnowledgeGraph.vue';
+import CoreKnowledgeGraph from './components/CoreKnowledgeGraph.vue';
 import SelfAssessment from './components/SelfAssessment.vue';
 import InterviewCard from './components/InterviewCard.vue';
 import ProgressTracker from './components/ProgressTracker.vue';
@@ -19,17 +20,26 @@ import ContentFeedback from './components/ContentFeedback.vue';
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    // 注册 Service Worker（PWA 离线支持）
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(err => {
-          console.warn('Service Worker 注册失败', err);
-        });
+        if (import.meta.env.PROD) {
+          navigator.serviceWorker.register('/sw.js').catch(err => {
+            console.warn('Service Worker 注册失败', err);
+          });
+        } else {
+          navigator.serviceWorker.getRegistrations().then(registrations => {
+            registrations.forEach(registration => registration.unregister());
+          });
+          caches.keys().then(keys => {
+            keys.filter(key => key.startsWith('jgs-')).forEach(key => caches.delete(key));
+          });
+        }
       });
     }
 
     // 注册全局组件
     app.component('KnowledgeGraph', KnowledgeGraph);
+    app.component('CoreKnowledgeGraph', CoreKnowledgeGraph);
     app.component('SelfAssessment', SelfAssessment);
     app.component('InterviewCard', InterviewCard);
     app.component('ProgressTracker', ProgressTracker);

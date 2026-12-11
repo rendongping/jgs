@@ -1,0 +1,844 @@
+{
+  "id": "react",
+  "name": "React",
+  "description": "同时掌握 React 的组件模型、Hooks、渲染调度及核心生态。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/engineering/react",
+    "exercises": "/engineering/react-exercises",
+    "interview": "/engineering/react-interview"
+  },
+  "groups": [
+    {
+      "id": "react-1",
+      "name": "组件与数据",
+      "order": 1,
+      "description": "建立组件、数据和 UI 的一致模型，掌握列表、事件和表单。"
+    },
+    {
+      "id": "react-2",
+      "name": "Hooks",
+      "order": 2,
+      "description": "正确使用 Hooks 管理状态、引用和外部系统副作用。"
+    },
+    {
+      "id": "react-3",
+      "name": "状态与架构",
+      "order": 3,
+      "description": "设计局部、共享和服务端状态，避免冗余状态与无效传播。"
+    },
+    {
+      "id": "react-4",
+      "name": "渲染与调度",
+      "order": 4,
+      "description": "理解 Render、Commit、Fiber 和并发特性，选择正确的调度工具。"
+    },
+    {
+      "id": "react-5",
+      "name": "生态与质量",
+      "order": 5,
+      "description": "覆盖路由、拆包、测试、SSR 和性能等完整应用能力。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "react-1-1",
+      "group": "react-1",
+      "name": "函数组件",
+      "summary": "用纯函数根据输入描述 UI，理解组件调用和返回元素。",
+      "objective": "能够在 React 项目中使用或解释函数组件，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "用纯函数根据输入描述 UI，理解组件调用和返回元素。"
+      ]
+    },
+    {
+      "id": "react-1-2",
+      "group": "react-1",
+      "name": "JSX 与表达式",
+      "summary": "在 JS 中组合标签、表达式和属性，理解 JSX 编译结果。",
+      "objective": "能够在 React 项目中使用或解释JSX 与表达式，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在 JS 中组合标签、表达式和属性，理解 JSX 编译结果。"
+      ]
+    },
+    {
+      "id": "react-1-3",
+      "group": "react-1",
+      "name": "Props 与组合",
+      "summary": "通过 props 和 children 传递数据与结构，优先组合复用。",
+      "objective": "能够在 React 项目中使用或解释Props 与组合，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "通过 props 和 children 传递数据与结构，优先组合复用。"
+      ]
+    },
+    {
+      "id": "react-1-4",
+      "group": "react-1",
+      "name": "State 与快照",
+      "summary": "理解每次渲染捕获当次 state，更新会触发新渲染。",
+      "objective": "能够在 React 项目中使用或解释State 与快照，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "理解每次渲染捕获当次 state，更新会触发新渲染。"
+      ]
+    },
+    {
+      "id": "react-1-5",
+      "group": "react-1",
+      "name": "单向数据流",
+      "summary": "让数据从父到子流动，通过事件通知父级更新。",
+      "objective": "能够在 React 项目中使用或解释单向数据流，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "让数据从父到子流动，通过事件通知父级更新。"
+      ]
+    },
+    {
+      "id": "react-1-6",
+      "group": "react-1",
+      "name": "事件处理",
+      "summary": "使用合成事件传递处理函数，理解阻止默认与传播。",
+      "objective": "能够在 React 项目中使用或解释事件处理，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "使用合成事件传递处理函数，理解阻止默认与传播。"
+      ]
+    },
+    {
+      "id": "react-1-7",
+      "group": "react-1",
+      "name": "条件与列表渲染",
+      "summary": "按状态输出分支和列表，保持渲染逻辑清晰。",
+      "objective": "能够在 React 项目中使用或解释条件与列表渲染，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "按状态输出分支和列表，保持渲染逻辑清晰。"
+      ]
+    },
+    {
+      "id": "react-1-8",
+      "group": "react-1",
+      "name": "key 与协调",
+      "summary": "用稳定 key 标识同位置元素，避免索引导致状态错配。",
+      "objective": "能够在 React 项目中使用或解释key 与协调，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "用稳定 key 标识同位置元素，避免索引导致状态错配。"
+      ]
+    },
+    {
+      "id": "react-1-9",
+      "group": "react-1",
+      "name": "受控与非受控组件",
+      "summary": "比较 React state 控制输入和 DOM 保存输入的模式。",
+      "objective": "能够在 React 项目中使用或解释受控与非受控组件，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "比较 React state 控制输入和 DOM 保存输入的模式。"
+      ]
+    },
+    {
+      "id": "react-2-1",
+      "group": "react-2",
+      "name": "Hooks 调用规则",
+      "summary": "只在顶层和 React 函数中调用，保持每次渲染顺序一致。",
+      "objective": "能够在 React 项目中使用或解释Hooks 调用规则，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "只在顶层和 React 函数中调用，保持每次渲染顺序一致。"
+      ]
+    },
+    {
+      "id": "react-2-2",
+      "group": "react-2",
+      "name": "useState",
+      "summary": "声明局部状态，理解直接更新、函数更新和惰性初始化。",
+      "objective": "能够在 React 项目中使用或解释useState，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "声明局部状态，理解直接更新、函数更新和惰性初始化。"
+      ]
+    },
+    {
+      "id": "react-2-3",
+      "group": "react-2",
+      "name": "useReducer",
+      "summary": "用 reducer 集中描述复杂状态转移和 action。",
+      "objective": "能够在 React 项目中使用或解释useReducer，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "用 reducer 集中描述复杂状态转移和 action。"
+      ]
+    },
+    {
+      "id": "react-2-4",
+      "group": "react-2",
+      "name": "useEffect",
+      "summary": "在提交后同步外部系统，不把渲染计算写成副作用。",
+      "objective": "能够在 React 项目中使用或解释useEffect，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在提交后同步外部系统，不把渲染计算写成副作用。"
+      ]
+    },
+    {
+      "id": "react-2-5",
+      "group": "react-2",
+      "name": "Effect 依赖与清理",
+      "summary": "完整声明依赖，用清理函数处理订阅、请求和竞态。",
+      "objective": "能够在 React 项目中使用或解释Effect 依赖与清理，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "完整声明依赖，用清理函数处理订阅、请求和竞态。"
+      ]
+    },
+    {
+      "id": "react-2-6",
+      "group": "react-2",
+      "name": "useLayoutEffect",
+      "summary": "在浏览器绘制前同步读取或修改布局，谨慎避免阻塞。",
+      "objective": "能够在 React 项目中使用或解释useLayoutEffect，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在浏览器绘制前同步读取或修改布局，谨慎避免阻塞。"
+      ]
+    },
+    {
+      "id": "react-2-7",
+      "group": "react-2",
+      "name": "useRef",
+      "summary": "保存跨渲染不变且更新不触发渲染的值或 DOM 引用。",
+      "objective": "能够在 React 项目中使用或解释useRef，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "保存跨渲染不变且更新不触发渲染的值或 DOM 引用。"
+      ]
+    },
+    {
+      "id": "react-2-8",
+      "group": "react-2",
+      "name": "useMemo/useCallback",
+      "summary": "缓存计算或函数引用，基于真实渲染成本使用。",
+      "objective": "能够在 React 项目中使用或解释useMemo/useCallback，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "缓存计算或函数引用，基于真实渲染成本使用。"
+      ]
+    },
+    {
+      "id": "react-2-9",
+      "group": "react-2",
+      "name": "useContext",
+      "summary": "读取最近 Provider 的值，理解更新导致的消费组件渲染。",
+      "objective": "能够在 React 项目中使用或解释useContext，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "读取最近 Provider 的值，理解更新导致的消费组件渲染。"
+      ]
+    },
+    {
+      "id": "react-2-10",
+      "group": "react-2",
+      "name": "自定义 Hook",
+      "summary": "抽取共享状态逻辑，保持 Hook 调用链和命名约定。",
+      "objective": "能够在 React 项目中使用或解释自定义 Hook，并分析相关渲染和状态行为。",
+      "difficulty": "入门",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "抽取共享状态逻辑，保持 Hook 调用链和命名约定。"
+      ]
+    },
+    {
+      "id": "react-3-1",
+      "group": "react-3",
+      "name": "状态提升",
+      "summary": "把共享状态下沉设计转为最近共同父级管理。",
+      "objective": "能够在 React 项目中使用或解释状态提升，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "把共享状态下沉设计转为最近共同父级管理。"
+      ]
+    },
+    {
+      "id": "react-3-2",
+      "group": "react-3",
+      "name": "状态建模",
+      "summary": "区分源数据、派生数据和 UI 状态，减少冗余和矛盾。",
+      "objective": "能够在 React 项目中使用或解释状态建模，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "区分源数据、派生数据和 UI 状态，减少冗余和矛盾。"
+      ]
+    },
+    {
+      "id": "react-3-3",
+      "group": "react-3",
+      "name": "Context 边界",
+      "summary": "按更新频率和职责拆分 Provider，避免泛化全局容器。",
+      "objective": "能够在 React 项目中使用或解释Context 边界，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "按更新频率和职责拆分 Provider，避免泛化全局容器。"
+      ]
+    },
+    {
+      "id": "react-3-4",
+      "group": "react-3",
+      "name": "外部 store",
+      "summary": "通过订阅和选择器读取 React 外状态，保持一致快照。",
+      "objective": "能够在 React 项目中使用或解释外部 store，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "通过订阅和选择器读取 React 外状态，保持一致快照。"
+      ]
+    },
+    {
+      "id": "react-3-5",
+      "group": "react-3",
+      "name": "Redux/Zustand",
+      "summary": "比较集中 action/reducer 与轻量 store 的状态组织方式。",
+      "objective": "能够在 React 项目中使用或解释Redux/Zustand，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "比较集中 action/reducer 与轻量 store 的状态组织方式。"
+      ]
+    },
+    {
+      "id": "react-3-6",
+      "group": "react-3",
+      "name": "服务端状态",
+      "summary": "用请求缓存、失效、重试和竞态处理管理远端数据。",
+      "objective": "能够在 React 项目中使用或解释服务端状态，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "用请求缓存、失效、重试和竞态处理管理远端数据。"
+      ]
+    },
+    {
+      "id": "react-3-7",
+      "group": "react-3",
+      "name": "组件设计",
+      "summary": "划分容器与展示、受控接口和职责，避免巨型组件。",
+      "objective": "能够在 React 项目中使用或解释组件设计，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "划分容器与展示、受控接口和职责，避免巨型组件。"
+      ]
+    },
+    {
+      "id": "react-3-8",
+      "group": "react-3",
+      "name": "逻辑复用",
+      "summary": "通过自定义 Hook、组合和 render props 选择复用方式。",
+      "objective": "能够在 React 项目中使用或解释逻辑复用，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "通过自定义 Hook、组合和 render props 选择复用方式。"
+      ]
+    },
+    {
+      "id": "react-4-1",
+      "group": "react-4",
+      "name": "Render 与 Commit",
+      "summary": "区分计算更新的渲染阶段和修改 DOM 的提交阶段。",
+      "objective": "能够在 React 项目中使用或解释Render 与 Commit，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "区分计算更新的渲染阶段和修改 DOM 的提交阶段。"
+      ]
+    },
+    {
+      "id": "react-4-2",
+      "group": "react-4",
+      "name": "Reconciliation",
+      "summary": "比较前后元素树，复用、插入、移动或删除 Fiber。",
+      "objective": "能够在 React 项目中使用或解释Reconciliation，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "比较前后元素树，复用、插入、移动或删除 Fiber。"
+      ]
+    },
+    {
+      "id": "react-4-3",
+      "group": "react-4",
+      "name": "Fiber 架构",
+      "summary": "理解工作单元、双缓存树和可中断渲染的数据结构。",
+      "objective": "能够在 React 项目中使用或解释Fiber 架构，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "理解工作单元、双缓存树和可中断渲染的数据结构。"
+      ]
+    },
+    {
+      "id": "react-4-4",
+      "group": "react-4",
+      "name": "批量更新",
+      "summary": "理解 React 18 自动批处理及 flushSync 的例外。",
+      "objective": "能够在 React 项目中使用或解释批量更新，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "理解 React 18 自动批处理及 flushSync 的例外。"
+      ]
+    },
+    {
+      "id": "react-4-5",
+      "group": "react-4",
+      "name": "并发渲染",
+      "summary": "允许可中断准备更新，理解渲染不等于立即提交。",
+      "objective": "能够在 React 项目中使用或解释并发渲染，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "允许可中断准备更新，理解渲染不等于立即提交。"
+      ]
+    },
+    {
+      "id": "react-4-6",
+      "group": "react-4",
+      "name": "useTransition",
+      "summary": "把非紧急更新标记为过渡，保持当前交互响应。",
+      "objective": "能够在 React 项目中使用或解释useTransition，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "把非紧急更新标记为过渡，保持当前交互响应。"
+      ]
+    },
+    {
+      "id": "react-4-7",
+      "group": "react-4",
+      "name": "useDeferredValue",
+      "summary": "延迟非关键值的更新，复用旧值保持界面响应。",
+      "objective": "能够在 React 项目中使用或解释useDeferredValue，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "延迟非关键值的更新，复用旧值保持界面响应。"
+      ]
+    },
+    {
+      "id": "react-4-8",
+      "group": "react-4",
+      "name": "Suspense",
+      "summary": "声明加载边界，协调懒加载和异步数据等待。",
+      "objective": "能够在 React 项目中使用或解释Suspense，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "声明加载边界，协调懒加载和异步数据等待。"
+      ]
+    },
+    {
+      "id": "react-4-9",
+      "group": "react-4",
+      "name": "错误边界",
+      "summary": "在类组件中捕获子树渲染和生命周期错误并展示降级 UI。",
+      "objective": "能够在 React 项目中使用或解释错误边界，并分析相关渲染和状态行为。",
+      "difficulty": "进阶",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在类组件中捕获子树渲染和生命周期错误并展示降级 UI。"
+      ]
+    },
+    {
+      "id": "react-5-1",
+      "group": "react-5",
+      "name": "React Router",
+      "summary": "使用路由、嵌套路由、参数和导航构建页面结构。",
+      "objective": "能够在 React 项目中使用或解释React Router，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "使用路由、嵌套路由、参数和导航构建页面结构。"
+      ]
+    },
+    {
+      "id": "react-5-2",
+      "group": "react-5",
+      "name": "代码分割与 lazy",
+      "summary": "用 lazy 和动态 import 按组件拆包并配合 Suspense。",
+      "objective": "能够在 React 项目中使用或解释代码分割与 lazy，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "用 lazy 和动态 import 按组件拆包并配合 Suspense。"
+      ]
+    },
+    {
+      "id": "react-5-3",
+      "group": "react-5",
+      "name": "memo 与渲染优化",
+      "summary": "在 props 相同时跳过重渲染，结合稳定引用使用。",
+      "objective": "能够在 React 项目中使用或解释memo 与渲染优化，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在 props 相同时跳过重渲染，结合稳定引用使用。"
+      ]
+    },
+    {
+      "id": "react-5-4",
+      "group": "react-5",
+      "name": "虚拟列表",
+      "summary": "只渲染可见项，处理动态尺寸和滚动状态。",
+      "objective": "能够在 React 项目中使用或解释虚拟列表，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "只渲染可见项，处理动态尺寸和滚动状态。"
+      ]
+    },
+    {
+      "id": "react-5-5",
+      "group": "react-5",
+      "name": "表单方案",
+      "summary": "按场景选择受控、非受控或表单库，处理校验和提交。",
+      "objective": "能够在 React 项目中使用或解释表单方案，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "按场景选择受控、非受控或表单库，处理校验和提交。"
+      ]
+    },
+    {
+      "id": "react-5-6",
+      "group": "react-5",
+      "name": "测试库与组件测试",
+      "summary": "以用户行为测试渲染和交互，避免绑定实现细节。",
+      "objective": "能够在 React 项目中使用或解释测试库与组件测试，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "以用户行为测试渲染和交互，避免绑定实现细节。"
+      ]
+    },
+    {
+      "id": "react-5-7",
+      "group": "react-5",
+      "name": "E2E",
+      "summary": "在浏览器验证关键流程、路由和真实接口集成。",
+      "objective": "能够在 React 项目中使用或解释E2E，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "在浏览器验证关键流程、路由和真实接口集成。"
+      ]
+    },
+    {
+      "id": "react-5-8",
+      "group": "react-5",
+      "name": "SSR/Next.js",
+      "summary": "理解服务端输出、水合、缓存和全栈框架数据模式。",
+      "objective": "能够在 React 项目中使用或解释SSR/Next.js，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "理解服务端输出、水合、缓存和全栈框架数据模式。"
+      ]
+    },
+    {
+      "id": "react-5-9",
+      "group": "react-5",
+      "name": "Server Components",
+      "summary": "区分服务端与客户端组件边界，减少客户端 JS。",
+      "objective": "能够在 React 项目中使用或解释Server Components，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "区分服务端与客户端组件边界，减少客户端 JS。"
+      ]
+    },
+    {
+      "id": "react-5-10",
+      "group": "react-5",
+      "name": "TypeScript 集成",
+      "summary": "为 Props、State、事件、Ref 和组件泛型提供类型。",
+      "objective": "能够在 React 项目中使用或解释TypeScript 集成，并分析相关渲染和状态行为。",
+      "difficulty": "高级",
+      "link": "/engineering/react",
+      "keyPoints": [
+        "为 Props、State、事件、Ref 和组件泛型提供类型。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "react-1-1",
+      "target": "react-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-2",
+      "target": "react-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-3",
+      "target": "react-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-4",
+      "target": "react-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-5",
+      "target": "react-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-6",
+      "target": "react-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-7",
+      "target": "react-1-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-8",
+      "target": "react-1-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-1",
+      "target": "react-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-2",
+      "target": "react-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-3",
+      "target": "react-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-4",
+      "target": "react-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-5",
+      "target": "react-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-6",
+      "target": "react-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-7",
+      "target": "react-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-8",
+      "target": "react-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-9",
+      "target": "react-2-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-1",
+      "target": "react-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-1",
+      "target": "react-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-2",
+      "target": "react-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-3",
+      "target": "react-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-4",
+      "target": "react-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-5",
+      "target": "react-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-6",
+      "target": "react-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-7",
+      "target": "react-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-1",
+      "target": "react-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-1",
+      "target": "react-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-2",
+      "target": "react-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-3",
+      "target": "react-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-4",
+      "target": "react-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-5",
+      "target": "react-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-6",
+      "target": "react-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-7",
+      "target": "react-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-8",
+      "target": "react-4-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-3-1",
+      "target": "react-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-1",
+      "target": "react-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-2",
+      "target": "react-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-3",
+      "target": "react-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-4",
+      "target": "react-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-5",
+      "target": "react-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-6",
+      "target": "react-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-7",
+      "target": "react-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-8",
+      "target": "react-5-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-5-9",
+      "target": "react-5-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-1",
+      "target": "react-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-1-4",
+      "target": "react-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-2-1",
+      "target": "react-2-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-3",
+      "target": "react-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "react-4-8",
+      "target": "react-5-2",
+      "type": "prerequisite"
+    }
+  ]
+}

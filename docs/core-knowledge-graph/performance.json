@@ -1,0 +1,808 @@
+{
+  "id": "performance",
+  "name": "性能优化",
+  "description": "以用户指标为起点，通过测量、定位、优化和监控持续改善体验。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/architecture/performance",
+    "exercises": "/architecture/performance-exercises",
+    "interview": "/architecture/performance-interview"
+  },
+  "groups": [
+    {
+      "id": "performance-1",
+      "name": "指标与测量",
+      "order": 1,
+      "description": "先建立用户体验指标和测量方法，用数据决定优化对象。"
+    },
+    {
+      "id": "performance-2",
+      "name": "加载优化",
+      "order": 2,
+      "description": "缩短关键请求链，减少首屏代码、连接和传输成本。"
+    },
+    {
+      "id": "performance-3",
+      "name": "资源优化",
+      "order": 3,
+      "description": "针对图片、字体、视频和 CSS 选择具体加载策略。"
+    },
+    {
+      "id": "performance-4",
+      "name": "运行时优化",
+      "order": 4,
+      "description": "从主线程、渲染、DOM 和内存定位交互卡顿。"
+    },
+    {
+      "id": "performance-5",
+      "name": "框架与持续治理",
+      "order": 5,
+      "description": "结合框架渲染、服务端输出和持续监控形成优化闭环。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "performance-1-1",
+      "group": "performance-1",
+      "name": "以用户为中心的性能",
+      "summary": "关注内容出现、交互响应和视觉稳定，而非只盯 load 时间。",
+      "objective": "能够测量或分析以用户为中心的性能，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "关注内容出现、交互响应和视觉稳定，而非只盯 load 时间。"
+      ]
+    },
+    {
+      "id": "performance-1-2",
+      "group": "performance-1",
+      "name": "FCP 与 TTFB",
+      "summary": "分别衡量首个内容绘制和首字节到达，区分服务端与渲染延迟。",
+      "objective": "能够测量或分析FCP 与 TTFB，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "分别衡量首个内容绘制和首字节到达，区分服务端与渲染延迟。"
+      ]
+    },
+    {
+      "id": "performance-1-3",
+      "group": "performance-1",
+      "name": "LCP",
+      "summary": "衡量最大内容元素呈现时间，定位资源、服务端和渲染阻塞因素。",
+      "objective": "能够测量或分析LCP，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "衡量最大内容元素呈现时间，定位资源、服务端和渲染阻塞因素。"
+      ]
+    },
+    {
+      "id": "performance-1-4",
+      "group": "performance-1",
+      "name": "INP",
+      "summary": "衡量交互到下一次绘制的整体响应，分析输入、处理和呈现延迟。",
+      "objective": "能够测量或分析INP，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "衡量交互到下一次绘制的整体响应，分析输入、处理和呈现延迟。"
+      ]
+    },
+    {
+      "id": "performance-1-5",
+      "group": "performance-1",
+      "name": "CLS",
+      "summary": "衡量非预期布局偏移，通过尺寸预留和稳定字体加载改善。",
+      "objective": "能够测量或分析CLS，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "衡量非预期布局偏移，通过尺寸预留和稳定字体加载改善。"
+      ]
+    },
+    {
+      "id": "performance-1-6",
+      "group": "performance-1",
+      "name": "TBT 与长任务",
+      "summary": "分析主线程超过 50ms 的任务及其对交互的阻塞。",
+      "objective": "能够测量或分析TBT 与长任务，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "分析主线程超过 50ms 的任务及其对交互的阻塞。"
+      ]
+    },
+    {
+      "id": "performance-1-7",
+      "group": "performance-1",
+      "name": "Lab 与 RUM",
+      "summary": "区分受控实验室测试和真实用户数据，结合定位与共性问题。",
+      "objective": "能够测量或分析Lab 与 RUM，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "区分受控实验室测试和真实用户数据，结合定位与共性问题。"
+      ]
+    },
+    {
+      "id": "performance-1-8",
+      "group": "performance-1",
+      "name": "Performance API",
+      "summary": "使用 Navigation、Resource、Paint、Observer 采集浏览器性能数据。",
+      "objective": "能够测量或分析Performance API，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "使用 Navigation、Resource、Paint、Observer 采集浏览器性能数据。"
+      ]
+    },
+    {
+      "id": "performance-1-9",
+      "group": "performance-1",
+      "name": "Lighthouse",
+      "summary": "在受控节流环境执行性能审计并复现优化建议。",
+      "objective": "能够测量或分析Lighthouse，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "在受控节流环境执行性能审计并复现优化建议。"
+      ]
+    },
+    {
+      "id": "performance-1-10",
+      "group": "performance-1",
+      "name": "WebPageTest",
+      "summary": "从多地区、设备和网络条件分析瀑布、影片和核心指标。",
+      "objective": "能够测量或分析WebPageTest，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "从多地区、设备和网络条件分析瀑布、影片和核心指标。"
+      ]
+    },
+    {
+      "id": "performance-2-1",
+      "group": "performance-2",
+      "name": "关键请求链",
+      "summary": "识别首屏必需资源的依赖顺序，缩短串行请求深度。",
+      "objective": "能够测量或分析关键请求链，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "识别首屏必需资源的依赖顺序，缩短串行请求深度。"
+      ]
+    },
+    {
+      "id": "performance-2-2",
+      "group": "performance-2",
+      "name": "资源优先级",
+      "summary": "结合 fetchpriority、预加载和标签属性调整浏览器调度。",
+      "objective": "能够测量或分析资源优先级，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "结合 fetchpriority、预加载和标签属性调整浏览器调度。"
+      ]
+    },
+    {
+      "id": "performance-2-3",
+      "group": "performance-2",
+      "name": "preload/preconnect",
+      "summary": "提前加载关键资源或建立连接，避免无效预载造成竞争。",
+      "objective": "能够测量或分析preload/preconnect，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "提前加载关键资源或建立连接，避免无效预载造成竞争。"
+      ]
+    },
+    {
+      "id": "performance-2-4",
+      "group": "performance-2",
+      "name": "代码分割与懒加载",
+      "summary": "按路由、组件和可见性延迟非首屏代码。",
+      "objective": "能够测量或分析代码分割与懒加载，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "按路由、组件和可见性延迟非首屏代码。"
+      ]
+    },
+    {
+      "id": "performance-2-5",
+      "group": "performance-2",
+      "name": "Tree Shaking 与瘦身",
+      "summary": "移除未使用导出、重复依赖和过大库，结合包分析验证。",
+      "objective": "能够测量或分析Tree Shaking 与瘦身，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "移除未使用导出、重复依赖和过大库，结合包分析验证。"
+      ]
+    },
+    {
+      "id": "performance-2-6",
+      "group": "performance-2",
+      "name": "第三方脚本治理",
+      "summary": "评估脚本成本，延迟、异步、自托管或移除低价值脚本。",
+      "objective": "能够测量或分析第三方脚本治理，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "评估脚本成本，延迟、异步、自托管或移除低价值脚本。"
+      ]
+    },
+    {
+      "id": "performance-2-7",
+      "group": "performance-2",
+      "name": "压缩与缓存",
+      "summary": "通过文本压缩、内容哈希和缓存策略减少传输与重复请求。",
+      "objective": "能够测量或分析压缩与缓存，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "通过文本压缩、内容哈希和缓存策略减少传输与重复请求。"
+      ]
+    },
+    {
+      "id": "performance-2-8",
+      "group": "performance-2",
+      "name": "CDN 与边缘分发",
+      "summary": "缩短物理网络路径，优化缓存命中和回源链路。",
+      "objective": "能够测量或分析CDN 与边缘分发，提出优化方案并用前后数据验证收益。",
+      "difficulty": "入门",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "缩短物理网络路径，优化缓存命中和回源链路。"
+      ]
+    },
+    {
+      "id": "performance-3-1",
+      "group": "performance-3",
+      "name": "图片尺寸与格式",
+      "summary": "按显示尺寸生成 AVIF/WebP 等候选，避免过大图片解码传输。",
+      "objective": "能够测量或分析图片尺寸与格式，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "按显示尺寸生成 AVIF/WebP 等候选，避免过大图片解码传输。"
+      ]
+    },
+    {
+      "id": "performance-3-2",
+      "group": "performance-3",
+      "name": "响应式图片",
+      "summary": "用 srcset、sizes、picture 按视口和格式选择资源。",
+      "objective": "能够测量或分析响应式图片，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "用 srcset、sizes、picture 按视口和格式选择资源。"
+      ]
+    },
+    {
+      "id": "performance-3-3",
+      "group": "performance-3",
+      "name": "字体加载与交换",
+      "summary": "控制 font-display、子集和预加载，平衡不可见文本与布局偏移。",
+      "objective": "能够测量或分析字体加载与交换，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "控制 font-display、子集和预加载，平衡不可见文本与布局偏移。"
+      ]
+    },
+    {
+      "id": "performance-3-4",
+      "group": "performance-3",
+      "name": "视频加载",
+      "summary": "配置 poster、preload 和分段流，避免首屏下载完整视频。",
+      "objective": "能够测量或分析视频加载，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "配置 poster、preload 和分段流，避免首屏下载完整视频。"
+      ]
+    },
+    {
+      "id": "performance-3-5",
+      "group": "performance-3",
+      "name": "关键 CSS",
+      "summary": "内联首屏必要样式并延迟其余 CSS，缩短渲染阻塞。",
+      "objective": "能够测量或分析关键 CSS，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "内联首屏必要样式并延迟其余 CSS，缩短渲染阻塞。"
+      ]
+    },
+    {
+      "id": "performance-3-6",
+      "group": "performance-3",
+      "name": "脚本 defer/async",
+      "summary": "按依赖和执行时机选择非解析阻塞加载方式。",
+      "objective": "能够测量或分析脚本 defer/async，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "按依赖和执行时机选择非解析阻塞加载方式。"
+      ]
+    },
+    {
+      "id": "performance-3-7",
+      "group": "performance-3",
+      "name": "Service Worker 缓存",
+      "summary": "设计预缓存和运行时策略，处理版本更新与离线回退。",
+      "objective": "能够测量或分析Service Worker 缓存，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "设计预缓存和运行时策略，处理版本更新与离线回退。"
+      ]
+    },
+    {
+      "id": "performance-4-1",
+      "group": "performance-4",
+      "name": "关键渲染路径",
+      "summary": "减少阻塞 DOM/CSSOM 和首次绘制的资源与执行工作。",
+      "objective": "能够测量或分析关键渲染路径，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "减少阻塞 DOM/CSSOM 和首次绘制的资源与执行工作。"
+      ]
+    },
+    {
+      "id": "performance-4-2",
+      "group": "performance-4",
+      "name": "减少布局抖动",
+      "summary": "批量读写布局，避免读写交替触发同步强制布局。",
+      "objective": "能够测量或分析减少布局抖动，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "批量读写布局，避免读写交替触发同步强制布局。"
+      ]
+    },
+    {
+      "id": "performance-4-3",
+      "group": "performance-4",
+      "name": "重绘与合成优化",
+      "summary": "控制绘制面积和合成层数量，优先 transform、opacity。",
+      "objective": "能够测量或分析重绘与合成优化，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "控制绘制面积和合成层数量，优先 transform、opacity。"
+      ]
+    },
+    {
+      "id": "performance-4-4",
+      "group": "performance-4",
+      "name": "长任务拆分",
+      "summary": "通过 yielding、调度或 Worker 把长工作拆成可响应的小任务。",
+      "objective": "能够测量或分析长任务拆分，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "通过 yielding、调度或 Worker 把长工作拆成可响应的小任务。"
+      ]
+    },
+    {
+      "id": "performance-4-5",
+      "group": "performance-4",
+      "name": "事件与输入响应",
+      "summary": "减少处理逻辑、使用 passive，并尽快提供视觉反馈。",
+      "objective": "能够测量或分析事件与输入响应，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "减少处理逻辑、使用 passive，并尽快提供视觉反馈。"
+      ]
+    },
+    {
+      "id": "performance-4-6",
+      "group": "performance-4",
+      "name": "虚拟列表",
+      "summary": "只渲染视口附近项，处理动态高度、滚动锚点和回收。",
+      "objective": "能够测量或分析虚拟列表，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "只渲染视口附近项，处理动态高度、滚动锚点和回收。"
+      ]
+    },
+    {
+      "id": "performance-4-7",
+      "group": "performance-4",
+      "name": "列表与 DOM 规模",
+      "summary": "控制节点数量、深度和无效更新，降低样式与布局成本。",
+      "objective": "能够测量或分析列表与 DOM 规模，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "控制节点数量、深度和无效更新，降低样式与布局成本。"
+      ]
+    },
+    {
+      "id": "performance-4-8",
+      "group": "performance-4",
+      "name": "内存泄漏",
+      "summary": "通过堆快照定位监听器、闭包、缓存和游离 DOM 的保留。",
+      "objective": "能够测量或分析内存泄漏，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "通过堆快照定位监听器、闭包、缓存和游离 DOM 的保留。"
+      ]
+    },
+    {
+      "id": "performance-4-9",
+      "group": "performance-4",
+      "name": "Worker 与 WASM",
+      "summary": "把 CPU 密集计算移出主线程，评估消息和编译成本。",
+      "objective": "能够测量或分析Worker 与 WASM，提出优化方案并用前后数据验证收益。",
+      "difficulty": "进阶",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "把 CPU 密集计算移出主线程，评估消息和编译成本。"
+      ]
+    },
+    {
+      "id": "performance-5-1",
+      "group": "performance-5",
+      "name": "Vue 运行时优化",
+      "summary": "使用稳定 key、浅响应式、计算缓存和按需渲染减少更新。",
+      "objective": "能够测量或分析Vue 运行时优化，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "使用稳定 key、浅响应式、计算缓存和按需渲染减少更新。"
+      ]
+    },
+    {
+      "id": "performance-5-2",
+      "group": "performance-5",
+      "name": "React 渲染优化",
+      "summary": "通过状态下沉、memo 和列表优化减少无意义渲染。",
+      "objective": "能够测量或分析React 渲染优化，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "通过状态下沉、memo 和列表优化减少无意义渲染。"
+      ]
+    },
+    {
+      "id": "performance-5-3",
+      "group": "performance-5",
+      "name": "路由级按需加载",
+      "summary": "按页面拆分框架、业务和第三方依赖，控制预取。",
+      "objective": "能够测量或分析路由级按需加载，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "按页面拆分框架、业务和第三方依赖，控制预取。"
+      ]
+    },
+    {
+      "id": "performance-5-4",
+      "group": "performance-5",
+      "name": "SSR/SSG/流式渲染",
+      "summary": "选择服务端输出策略改善首屏，同时关注 hydration 成本。",
+      "objective": "能够测量或分析SSR/SSG/流式渲染，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "选择服务端输出策略改善首屏，同时关注 hydration 成本。"
+      ]
+    },
+    {
+      "id": "performance-5-5",
+      "group": "performance-5",
+      "name": "性能 trace 定位",
+      "summary": "从长任务、网络、布局等轨迹建立可复现的证据链。",
+      "objective": "能够测量或分析性能 trace 定位，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "从长任务、网络、布局等轨迹建立可复现的证据链。"
+      ]
+    },
+    {
+      "id": "performance-5-6",
+      "group": "performance-5",
+      "name": "性能预算",
+      "summary": "为指标、资源和依赖设定可执行阈值，纳入评审和 CI。",
+      "objective": "能够测量或分析性能预算，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "为指标、资源和依赖设定可执行阈值，纳入评审和 CI。"
+      ]
+    },
+    {
+      "id": "performance-5-7",
+      "group": "performance-5",
+      "name": "RUM 指标采集",
+      "summary": "按页面、设备和网络采集分位数，避免只看平均值。",
+      "objective": "能够测量或分析RUM 指标采集，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "按页面、设备和网络采集分位数，避免只看平均值。"
+      ]
+    },
+    {
+      "id": "performance-5-8",
+      "group": "performance-5",
+      "name": "回归监控",
+      "summary": "对比版本与时间段指标，设置告警并关联发布变更。",
+      "objective": "能够测量或分析回归监控，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "对比版本与时间段指标，设置告警并关联发布变更。"
+      ]
+    },
+    {
+      "id": "performance-5-9",
+      "group": "performance-5",
+      "name": "优化闭环",
+      "summary": "持续执行测量、假设、优化、验证和上线监控。",
+      "objective": "能够测量或分析优化闭环，提出优化方案并用前后数据验证收益。",
+      "difficulty": "高级",
+      "link": "/architecture/performance",
+      "keyPoints": [
+        "持续执行测量、假设、优化、验证和上线监控。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "performance-1-1",
+      "target": "performance-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-2",
+      "target": "performance-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-3",
+      "target": "performance-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-4",
+      "target": "performance-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-5",
+      "target": "performance-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-6",
+      "target": "performance-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-7",
+      "target": "performance-1-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-8",
+      "target": "performance-1-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-9",
+      "target": "performance-1-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-1",
+      "target": "performance-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-2",
+      "target": "performance-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-3",
+      "target": "performance-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-4",
+      "target": "performance-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-5",
+      "target": "performance-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-6",
+      "target": "performance-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-7",
+      "target": "performance-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-1",
+      "target": "performance-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-1",
+      "target": "performance-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-2",
+      "target": "performance-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-3",
+      "target": "performance-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-4",
+      "target": "performance-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-5",
+      "target": "performance-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-6",
+      "target": "performance-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-1",
+      "target": "performance-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-1",
+      "target": "performance-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-2",
+      "target": "performance-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-3",
+      "target": "performance-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-4",
+      "target": "performance-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-5",
+      "target": "performance-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-6",
+      "target": "performance-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-7",
+      "target": "performance-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-8",
+      "target": "performance-4-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-3-1",
+      "target": "performance-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-1",
+      "target": "performance-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-2",
+      "target": "performance-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-3",
+      "target": "performance-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-4",
+      "target": "performance-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-5",
+      "target": "performance-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-6",
+      "target": "performance-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-7",
+      "target": "performance-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-8",
+      "target": "performance-5-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-1",
+      "target": "performance-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-3",
+      "target": "performance-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-4",
+      "target": "performance-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-5",
+      "target": "performance-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-1-8",
+      "target": "performance-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-2-4",
+      "target": "performance-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-4-3",
+      "target": "performance-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "performance-5-6",
+      "target": "performance-5-8",
+      "type": "prerequisite"
+    }
+  ]
+}

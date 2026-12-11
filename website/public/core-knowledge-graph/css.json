@@ -1,0 +1,845 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "description": "从层叠与布局原理到现代响应式和样式工程，系统理解 CSS。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/html-css",
+    "exercises": "/foundation/html-css-exercises",
+    "interview": "/foundation/html-css-interview"
+  },
+  "groups": [
+    {
+      "id": "css-1",
+      "name": "语言与级联",
+      "order": 1,
+      "description": "先掌握 CSS 冲突裁决规则，才能可靠预测任何一条样式的最终结果。"
+    },
+    {
+      "id": "css-2",
+      "name": "盒模型与定位",
+      "order": 2,
+      "description": "理解元素如何占位、定位并形成格式化上下文，是排查布局问题的基础。"
+    },
+    {
+      "id": "css-3",
+      "name": "布局系统",
+      "order": 3,
+      "description": "掌握一维 Flex、二维 Grid 及统一对齐体系，选择适合内容的布局工具。"
+    },
+    {
+      "id": "css-4",
+      "name": "视觉表现",
+      "order": 4,
+      "description": "控制尺寸、颜色、文字和视觉效果，建立稳定的页面表现。"
+    },
+    {
+      "id": "css-5",
+      "name": "响应式与现代 CSS",
+      "order": 5,
+      "description": "从视口响应式走向组件响应式，用现代 CSS 减少不必要的 JavaScript。"
+    },
+    {
+      "id": "css-6",
+      "name": "动画与工程",
+      "order": 6,
+      "description": "用可访问动画、模块化命名和设计 Token 建立可维护的样式工程。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "css-1-1",
+      "group": "css-1",
+      "name": "CSS 语法与 at-rule",
+      "summary": "理解声明、规则集和 @media、@supports、@import 等 at-rule 的解析方式。",
+      "objective": "能够解释CSS 语法与 at-rule的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解声明、规则集和 @media、@supports、@import 等 at-rule 的解析方式。"
+      ]
+    },
+    {
+      "id": "css-1-2",
+      "group": "css-1",
+      "name": "选择器与组合器",
+      "summary": "使用类型、类、属性、伪类及后代、子代、兄弟组合器精确选中元素。",
+      "objective": "能够解释选择器与组合器的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用类型、类、属性、伪类及后代、子代、兄弟组合器精确选中元素。"
+      ]
+    },
+    {
+      "id": "css-1-3",
+      "group": "css-1",
+      "name": "优先级",
+      "summary": "按内联、ID、类、类型及 !important 计算冲突声明的胜出顺序。",
+      "objective": "能够解释优先级的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "按内联、ID、类、类型及 !important 计算冲突声明的胜出顺序。"
+      ]
+    },
+    {
+      "id": "css-1-4",
+      "group": "css-1",
+      "name": "继承",
+      "summary": "区分会继承与不会继承的属性，理解 inherit、initial、unset、revert。",
+      "objective": "能够解释继承的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "区分会继承与不会继承的属性，理解 inherit、initial、unset、revert。"
+      ]
+    },
+    {
+      "id": "css-1-5",
+      "group": "css-1",
+      "name": "层叠来源",
+      "summary": "理解用户代理、用户、作者、动画和过渡声明在层叠中的位置。",
+      "objective": "能够解释层叠来源的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解用户代理、用户、作者、动画和过渡声明在层叠中的位置。"
+      ]
+    },
+    {
+      "id": "css-1-6",
+      "group": "css-1",
+      "name": "@layer 级联层",
+      "summary": "用显式层级管理基础、组件和覆盖样式，降低选择器优先级战争。",
+      "objective": "能够解释@layer 级联层的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用显式层级管理基础、组件和覆盖样式，降低选择器优先级战争。"
+      ]
+    },
+    {
+      "id": "css-1-7",
+      "group": "css-1",
+      "name": "初始/继承/还原值",
+      "summary": "掌握属性默认值与 revert、revert-layer 回退到不同层叠来源的差异。",
+      "objective": "能够解释初始/继承/还原值的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握属性默认值与 revert、revert-layer 回退到不同层叠来源的差异。"
+      ]
+    },
+    {
+      "id": "css-2-1",
+      "group": "css-2",
+      "name": "内容盒与边框盒",
+      "summary": "用 box-sizing 确定 width 和 height 是否包含 padding 和 border。",
+      "objective": "能够解释内容盒与边框盒的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 box-sizing 确定 width 和 height 是否包含 padding 和 border。"
+      ]
+    },
+    {
+      "id": "css-2-2",
+      "group": "css-2",
+      "name": "display 内外显示类型",
+      "summary": "理解 block、inline、flex、grid 如何分别决定外部参与和内部布局。",
+      "objective": "能够解释display 内外显示类型的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 block、inline、flex、grid 如何分别决定外部参与和内部布局。"
+      ]
+    },
+    {
+      "id": "css-2-3",
+      "group": "css-2",
+      "name": "常规流",
+      "summary": "掌握块级、行内元素在文档流中的排列、尺寸和换行规则。",
+      "objective": "能够解释常规流的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握块级、行内元素在文档流中的排列、尺寸和换行规则。"
+      ]
+    },
+    {
+      "id": "css-2-4",
+      "group": "css-2",
+      "name": "包含块",
+      "summary": "理解百分比尺寸和定位偏移相对于哪个祖先计算。",
+      "objective": "能够解释包含块的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解百分比尺寸和定位偏移相对于哪个祖先计算。"
+      ]
+    },
+    {
+      "id": "css-2-5",
+      "group": "css-2",
+      "name": "边距折叠",
+      "summary": "识别相邻块、父子块及空块的垂直 margin 合并条件和规避方式。",
+      "objective": "能够解释边距折叠的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "识别相邻块、父子块及空块的垂直 margin 合并条件和规避方式。"
+      ]
+    },
+    {
+      "id": "css-2-6",
+      "group": "css-2",
+      "name": "定位体系",
+      "summary": "区分 static、relative、absolute、fixed、sticky 的参照物和占位行为。",
+      "objective": "能够解释定位体系的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "区分 static、relative、absolute、fixed、sticky 的参照物和占位行为。"
+      ]
+    },
+    {
+      "id": "css-2-7",
+      "group": "css-2",
+      "name": "z-index 与层叠上下文",
+      "summary": "理解 z-index 只在特定层叠上下文内比较，以及上下文创建条件。",
+      "objective": "能够解释z-index 与层叠上下文的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 z-index 只在特定层叠上下文内比较，以及上下文创建条件。"
+      ]
+    },
+    {
+      "id": "css-2-8",
+      "group": "css-2",
+      "name": "BFC 与 IFC",
+      "summary": "理解块级格式化上下文的浮动包含、边距隔离和行内格式化规则。",
+      "objective": "能够解释BFC 与 IFC的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解块级格式化上下文的浮动包含、边距隔离和行内格式化规则。"
+      ]
+    },
+    {
+      "id": "css-3-1",
+      "group": "css-3",
+      "name": "Flex 主轴与交叉轴",
+      "summary": "用 flex-direction、justify-content、align-items 控制方向与对齐。",
+      "objective": "能够解释Flex 主轴与交叉轴的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 flex-direction、justify-content、align-items 控制方向与对齐。"
+      ]
+    },
+    {
+      "id": "css-3-2",
+      "group": "css-3",
+      "name": "Flex 尺寸分配",
+      "summary": "通过 grow、shrink、basis 计算剩余空间分配和收缩结果。",
+      "objective": "能够解释Flex 尺寸分配的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "通过 grow、shrink、basis 计算剩余空间分配和收缩结果。"
+      ]
+    },
+    {
+      "id": "css-3-3",
+      "group": "css-3",
+      "name": "Grid 轨道与线",
+      "summary": "使用 fr、minmax、repeat 定义显式网格轨道及网格线定位。",
+      "objective": "能够解释Grid 轨道与线的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 fr、minmax、repeat 定义显式网格轨道及网格线定位。"
+      ]
+    },
+    {
+      "id": "css-3-4",
+      "group": "css-3",
+      "name": "Grid 区域与自动流",
+      "summary": "用 grid-area、template-areas 和 auto-placement 组织二维布局。",
+      "objective": "能够解释Grid 区域与自动流的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 grid-area、template-areas 和 auto-placement 组织二维布局。"
+      ]
+    },
+    {
+      "id": "css-3-5",
+      "group": "css-3",
+      "name": "对齐体系",
+      "summary": "统一理解 justify/align、self/content/items 在不同布局中的轴向作用。",
+      "objective": "能够解释对齐体系的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "统一理解 justify/align、self/content/items 在不同布局中的轴向作用。"
+      ]
+    },
+    {
+      "id": "css-3-6",
+      "group": "css-3",
+      "name": "Subgrid",
+      "summary": "让子网格继承父网格轨道，解决跨组件行列对齐。",
+      "objective": "能够解释Subgrid的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "让子网格继承父网格轨道，解决跨组件行列对齐。"
+      ]
+    },
+    {
+      "id": "css-3-7",
+      "group": "css-3",
+      "name": "多列布局",
+      "summary": "用 column-count、column-width、gap 和 break-inside 创建文本多列。",
+      "objective": "能够解释多列布局的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 column-count、column-width、gap 和 break-inside 创建文本多列。"
+      ]
+    },
+    {
+      "id": "css-4-1",
+      "group": "css-4",
+      "name": "单位与计算函数",
+      "summary": "掌握 px、rem、em、%、vw/vh、ch 及 calc、min、max、clamp。",
+      "objective": "能够解释单位与计算函数的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握 px、rem、em、%、vw/vh、ch 及 calc、min、max、clamp。"
+      ]
+    },
+    {
+      "id": "css-4-2",
+      "group": "css-4",
+      "name": "颜色体系",
+      "summary": "理解 RGB、HSL、Lab/OKLCH、透明度和 currentColor 的使用。",
+      "objective": "能够解释颜色体系的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 RGB、HSL、Lab/OKLCH、透明度和 currentColor 的使用。"
+      ]
+    },
+    {
+      "id": "css-4-3",
+      "group": "css-4",
+      "name": "背景与边框",
+      "summary": "组合 background 简写、渐变、多重背景及 outline 和 border 的差异。",
+      "objective": "能够解释背景与边框的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "组合 background 简写、渐变、多重背景及 outline 和 border 的差异。"
+      ]
+    },
+    {
+      "id": "css-4-4",
+      "group": "css-4",
+      "name": "字体与文本排版",
+      "summary": "控制字体族、字重、行高、字距、换行、溢出和文本装饰。",
+      "objective": "能够解释字体与文本排版的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "控制字体族、字重、行高、字距、换行、溢出和文本装饰。"
+      ]
+    },
+    {
+      "id": "css-4-5",
+      "group": "css-4",
+      "name": "阴影与滤镜",
+      "summary": "使用 box-shadow、filter、backdrop-filter 创建层次和视觉效果。",
+      "objective": "能够解释阴影与滤镜的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 box-shadow、filter、backdrop-filter 创建层次和视觉效果。"
+      ]
+    },
+    {
+      "id": "css-4-6",
+      "group": "css-4",
+      "name": "变形 transform",
+      "summary": "理解 translate、scale、rotate 的顺序、原点及合成渲染。",
+      "objective": "能够解释变形 transform的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 translate、scale、rotate 的顺序、原点及合成渲染。"
+      ]
+    },
+    {
+      "id": "css-4-7",
+      "group": "css-4",
+      "name": "裁剪与遮罩",
+      "summary": "用 clip-path、mask 控制可见区域，区分其与 overflow 裁剪的用途。",
+      "objective": "能够解释裁剪与遮罩的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 clip-path、mask 控制可见区域，区分其与 overflow 裁剪的用途。"
+      ]
+    },
+    {
+      "id": "css-5-1",
+      "group": "css-5",
+      "name": "媒体查询",
+      "summary": "按宽度、分辨率、输入能力和用户偏好应用条件样式。",
+      "objective": "能够解释媒体查询的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "按宽度、分辨率、输入能力和用户偏好应用条件样式。"
+      ]
+    },
+    {
+      "id": "css-5-2",
+      "group": "css-5",
+      "name": "移动优先与流体布局",
+      "summary": "从基础移动端样式逐层增强，用相对单位和 clamp 平滑适配。",
+      "objective": "能够解释移动优先与流体布局的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "从基础移动端样式逐层增强，用相对单位和 clamp 平滑适配。"
+      ]
+    },
+    {
+      "id": "css-5-3",
+      "group": "css-5",
+      "name": "响应式图片样式",
+      "summary": "控制 object-fit、aspect-ratio 和尺寸约束，避免变形与布局偏移。",
+      "objective": "能够解释响应式图片样式的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "控制 object-fit、aspect-ratio 和尺寸约束，避免变形与布局偏移。"
+      ]
+    },
+    {
+      "id": "css-5-4",
+      "group": "css-5",
+      "name": "容器查询",
+      "summary": "根据组件容器而非视口尺寸改变布局和样式。",
+      "objective": "能够解释容器查询的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "根据组件容器而非视口尺寸改变布局和样式。"
+      ]
+    },
+    {
+      "id": "css-5-5",
+      "group": "css-5",
+      "name": ":has 关系选择",
+      "summary": "根据后代或后续兄弟状态选择祖先，实现纯 CSS 关系驱动样式。",
+      "objective": "能够解释:has 关系选择的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "根据后代或后续兄弟状态选择祖先，实现纯 CSS 关系驱动样式。"
+      ]
+    },
+    {
+      "id": "css-5-6",
+      "group": "css-5",
+      "name": "CSS 变量",
+      "summary": "理解自定义属性的继承、回退、作用域与运行时更新。",
+      "objective": "能够解释CSS 变量的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解自定义属性的继承、回退、作用域与运行时更新。"
+      ]
+    },
+    {
+      "id": "css-5-7",
+      "group": "css-5",
+      "name": "逻辑属性",
+      "summary": "使用 inline/block 方向替代 left/right，适配不同书写模式。",
+      "objective": "能够解释逻辑属性的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 inline/block 方向替代 left/right，适配不同书写模式。"
+      ]
+    },
+    {
+      "id": "css-5-8",
+      "group": "css-5",
+      "name": "prefers-reduced-motion",
+      "summary": "尊重减少动态效果偏好，为非必要动画提供降级体验。",
+      "objective": "能够解释prefers-reduced-motion的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "尊重减少动态效果偏好，为非必要动画提供降级体验。"
+      ]
+    },
+    {
+      "id": "css-6-1",
+      "group": "css-6",
+      "name": "transition",
+      "summary": "配置属性、时长、缓动和延迟，理解可动画属性及触发条件。",
+      "objective": "能够解释transition的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "配置属性、时长、缓动和延迟，理解可动画属性及触发条件。"
+      ]
+    },
+    {
+      "id": "css-6-2",
+      "group": "css-6",
+      "name": "@keyframes 动画",
+      "summary": "用关键帧、iteration、direction、fill-mode 编排连续动画。",
+      "objective": "能够解释@keyframes 动画的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用关键帧、iteration、direction、fill-mode 编排连续动画。"
+      ]
+    },
+    {
+      "id": "css-6-3",
+      "group": "css-6",
+      "name": "合成友好动画",
+      "summary": "优先 transform、opacity，减少动画引发布局和绘制的频率。",
+      "objective": "能够解释合成友好动画的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "优先 transform、opacity，减少动画引发布局和绘制的频率。"
+      ]
+    },
+    {
+      "id": "css-6-4",
+      "group": "css-6",
+      "name": "BEM 与命名",
+      "summary": "通过 Block、Element、Modifier 命名建立清晰组件边界和变体。",
+      "objective": "能够解释BEM 与命名的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "通过 Block、Element、Modifier 命名建立清晰组件边界和变体。"
+      ]
+    },
+    {
+      "id": "css-6-5",
+      "group": "css-6",
+      "name": "CSS Modules",
+      "summary": "在构建时局部化类名，处理组合、全局样式和依赖关系。",
+      "objective": "能够解释CSS Modules的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "在构建时局部化类名，处理组合、全局样式和依赖关系。"
+      ]
+    },
+    {
+      "id": "css-6-6",
+      "group": "css-6",
+      "name": "CSS-in-JS",
+      "summary": "理解组件样式绑定、动态主题及运行时或编译时成本。",
+      "objective": "能够解释CSS-in-JS的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解组件样式绑定、动态主题及运行时或编译时成本。"
+      ]
+    },
+    {
+      "id": "css-6-7",
+      "group": "css-6",
+      "name": "设计 Token",
+      "summary": "把颜色、字号、间距等决策抽象为可复用、可主题的变量体系。",
+      "objective": "能够解释设计 Token的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "把颜色、字号、间距等决策抽象为可复用、可主题的变量体系。"
+      ]
+    },
+    {
+      "id": "css-6-8",
+      "group": "css-6",
+      "name": "主题切换",
+      "summary": "用变量作用域、color-scheme 和数据属性实现明暗及多品牌主题。",
+      "objective": "能够解释主题切换的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用变量作用域、color-scheme 和数据属性实现明暗及多品牌主题。"
+      ]
+    },
+    {
+      "id": "css-6-9",
+      "group": "css-6",
+      "name": "样式性能与维护",
+      "summary": "控制无效样式、巨大选择器和样式膨胀，并结合覆盖率与构建分析治理。",
+      "objective": "能够解释样式性能与维护的计算或渲染规则，并独立实现、调试相关样式。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "控制无效样式、巨大选择器和样式膨胀，并结合覆盖率与构建分析治理。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "css-1-1",
+      "target": "css-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-2",
+      "target": "css-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-3",
+      "target": "css-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-4",
+      "target": "css-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-5",
+      "target": "css-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-6",
+      "target": "css-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-1",
+      "target": "css-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-2",
+      "target": "css-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-3",
+      "target": "css-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-4",
+      "target": "css-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-5",
+      "target": "css-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-6",
+      "target": "css-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-7",
+      "target": "css-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-1-1",
+      "target": "css-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-1",
+      "target": "css-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-2",
+      "target": "css-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-3",
+      "target": "css-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-4",
+      "target": "css-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-5",
+      "target": "css-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-6",
+      "target": "css-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-1",
+      "target": "css-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-1",
+      "target": "css-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-2",
+      "target": "css-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-3",
+      "target": "css-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-4",
+      "target": "css-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-5",
+      "target": "css-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-6",
+      "target": "css-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-3-1",
+      "target": "css-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-1",
+      "target": "css-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-2",
+      "target": "css-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-3",
+      "target": "css-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-4",
+      "target": "css-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-5",
+      "target": "css-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-6",
+      "target": "css-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-7",
+      "target": "css-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-1",
+      "target": "css-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-1",
+      "target": "css-6-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-2",
+      "target": "css-6-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-3",
+      "target": "css-6-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-4",
+      "target": "css-6-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-5",
+      "target": "css-6-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-6",
+      "target": "css-6-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-7",
+      "target": "css-6-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-6-8",
+      "target": "css-6-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-1",
+      "target": "css-6-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-2-1",
+      "target": "css-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-4-6",
+      "target": "css-6-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "css-5-6",
+      "target": "css-6-8",
+      "type": "prerequisite"
+    }
+  ]
+}

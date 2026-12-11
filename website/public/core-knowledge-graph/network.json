@@ -1,0 +1,855 @@
+{
+  "id": "network",
+  "name": "网络",
+  "description": "从网络分层到 HTTP、缓存、安全和实时通信，理解 Web 数据传输。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/network",
+    "exercises": "/foundation/network-exercises",
+    "interview": "/foundation/network-interview"
+  },
+  "groups": [
+    {
+      "id": "network-1",
+      "name": "网络基础",
+      "order": 1,
+      "description": "建立从 DNS、路由到 TCP/UDP/QUIC 的传输基础。"
+    },
+    {
+      "id": "network-2",
+      "name": "HTTP 协议",
+      "order": 2,
+      "description": "掌握 HTTP 报文、语义和各版本传输机制的演进。"
+    },
+    {
+      "id": "network-3",
+      "name": "TLS 与安全",
+      "order": 3,
+      "description": "理解加密、证书和 TLS 如何建立可信传输。"
+    },
+    {
+      "id": "network-4",
+      "name": "缓存与身份",
+      "order": 4,
+      "description": "掌握缓存验证、会话身份和跨站请求防护。"
+    },
+    {
+      "id": "network-5",
+      "name": "跨域与实时",
+      "order": 5,
+      "description": "理解浏览器跨域限制及不同实时通信方案。"
+    },
+    {
+      "id": "network-6",
+      "name": "传输与诊断",
+      "order": 6,
+      "description": "通过 CDN、代理、压缩和诊断工具优化真实网络链路。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "network-1-1",
+      "group": "network-1",
+      "name": "OSI 与 TCP/IP 分层",
+      "summary": "把应用、传输、网络、链路各层职责对应到一次 Web 请求。",
+      "objective": "能够解释OSI 与 TCP/IP 分层在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "把应用、传输、网络、链路各层职责对应到一次 Web 请求。"
+      ]
+    },
+    {
+      "id": "network-1-2",
+      "group": "network-1",
+      "name": "IP 与子网",
+      "summary": "理解 IP 地址、网络前缀、网关和子网划分的基本意义。",
+      "objective": "能够解释IP 与子网在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解 IP 地址、网络前缀、网关和子网划分的基本意义。"
+      ]
+    },
+    {
+      "id": "network-1-3",
+      "group": "network-1",
+      "name": "DNS 解析",
+      "summary": "串联浏览器缓存、系统缓存、递归解析和权威应答过程。",
+      "objective": "能够解释DNS 解析在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "串联浏览器缓存、系统缓存、递归解析和权威应答过程。"
+      ]
+    },
+    {
+      "id": "network-1-4",
+      "group": "network-1",
+      "name": "ARP 与路由",
+      "summary": "理解局域网 MAC 地址发现和跨网络逐跳转发。",
+      "objective": "能够解释ARP 与路由在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解局域网 MAC 地址发现和跨网络逐跳转发。"
+      ]
+    },
+    {
+      "id": "network-1-5",
+      "group": "network-1",
+      "name": "TCP 连接与可靠传输",
+      "summary": "掌握三次握手、四次挥手、序列号、确认和重传。",
+      "objective": "能够解释TCP 连接与可靠传输在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "掌握三次握手、四次挥手、序列号、确认和重传。"
+      ]
+    },
+    {
+      "id": "network-1-6",
+      "group": "network-1",
+      "name": "拥塞与流量控制",
+      "summary": "区分接收方窗口控制与网络拥塞窗口调整。",
+      "objective": "能够解释拥塞与流量控制在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "区分接收方窗口控制与网络拥塞窗口调整。"
+      ]
+    },
+    {
+      "id": "network-1-7",
+      "group": "network-1",
+      "name": "UDP 与 QUIC",
+      "summary": "理解无连接传输及 QUIC 在 UDP 上实现可靠、多路复用和加密。",
+      "objective": "能够解释UDP 与 QUIC在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解无连接传输及 QUIC 在 UDP 上实现可靠、多路复用和加密。"
+      ]
+    },
+    {
+      "id": "network-2-1",
+      "group": "network-2",
+      "name": "请求与响应报文",
+      "summary": "阅读起始行、Header、Body，理解请求和响应结构。",
+      "objective": "能够解释请求与响应报文在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "阅读起始行、Header、Body，理解请求和响应结构。"
+      ]
+    },
+    {
+      "id": "network-2-2",
+      "group": "network-2",
+      "name": "方法与安全幂等",
+      "summary": "掌握 GET、POST、PUT、PATCH、DELETE 的语义及安全幂等差异。",
+      "objective": "能够解释方法与安全幂等在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "掌握 GET、POST、PUT、PATCH、DELETE 的语义及安全幂等差异。"
+      ]
+    },
+    {
+      "id": "network-2-3",
+      "group": "network-2",
+      "name": "状态码",
+      "summary": "按 1xx-5xx 判断处理中、成功、重定向、客户端或服务端结果。",
+      "objective": "能够解释状态码在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "按 1xx-5xx 判断处理中、成功、重定向、客户端或服务端结果。"
+      ]
+    },
+    {
+      "id": "network-2-4",
+      "group": "network-2",
+      "name": "Header 体系",
+      "summary": "按请求、响应、表示和通用头理解协商、缓存、认证与连接控制。",
+      "objective": "能够解释Header 体系在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "按请求、响应、表示和通用头理解协商、缓存、认证与连接控制。"
+      ]
+    },
+    {
+      "id": "network-2-5",
+      "group": "network-2",
+      "name": "HTTP/1.1 连接管理",
+      "summary": "理解持久连接、管道限制和浏览器并行连接策略。",
+      "objective": "能够解释HTTP/1.1 连接管理在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解持久连接、管道限制和浏览器并行连接策略。"
+      ]
+    },
+    {
+      "id": "network-2-6",
+      "group": "network-2",
+      "name": "HTTP/2 多路复用",
+      "summary": "理解二进制帧、流、头部压缩及 TCP 层队头阻塞。",
+      "objective": "能够解释HTTP/2 多路复用在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解二进制帧、流、头部压缩及 TCP 层队头阻塞。"
+      ]
+    },
+    {
+      "id": "network-2-7",
+      "group": "network-2",
+      "name": "HTTP/3",
+      "summary": "理解 QUIC 上独立流如何减少丢包造成的队头阻塞。",
+      "objective": "能够解释HTTP/3在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解 QUIC 上独立流如何减少丢包造成的队头阻塞。"
+      ]
+    },
+    {
+      "id": "network-2-8",
+      "group": "network-2",
+      "name": "内容协商",
+      "summary": "通过 Accept、Content-Type、语言、编码协商资源表示。",
+      "objective": "能够解释内容协商在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过 Accept、Content-Type、语言、编码协商资源表示。"
+      ]
+    },
+    {
+      "id": "network-2-9",
+      "group": "network-2",
+      "name": "分块与 Range",
+      "summary": "理解流式分块传输和断点、分段范围请求。",
+      "objective": "能够解释分块与 Range在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "入门",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解流式分块传输和断点、分段范围请求。"
+      ]
+    },
+    {
+      "id": "network-3-1",
+      "group": "network-3",
+      "name": "对称与非对称加密",
+      "summary": "比较密钥交换效率与公钥身份加密、签名用途。",
+      "objective": "能够解释对称与非对称加密在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "比较密钥交换效率与公钥身份加密、签名用途。"
+      ]
+    },
+    {
+      "id": "network-3-2",
+      "group": "network-3",
+      "name": "证书与信任链",
+      "summary": "理解域名、有效期、CA 链和证书验证失败原因。",
+      "objective": "能够解释证书与信任链在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解域名、有效期、CA 链和证书验证失败原因。"
+      ]
+    },
+    {
+      "id": "network-3-3",
+      "group": "network-3",
+      "name": "TLS 握手",
+      "summary": "理解参数协商、证书验证、密钥建立及会话复用。",
+      "objective": "能够解释TLS 握手在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解参数协商、证书验证、密钥建立及会话复用。"
+      ]
+    },
+    {
+      "id": "network-3-4",
+      "group": "network-3",
+      "name": "HTTPS 完整性",
+      "summary": "理解加密、消息认证和服务器身份如何共同保护通信。",
+      "objective": "能够解释HTTPS 完整性在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解加密、消息认证和服务器身份如何共同保护通信。"
+      ]
+    },
+    {
+      "id": "network-3-5",
+      "group": "network-3",
+      "name": "HSTS",
+      "summary": "强制后续访问使用 HTTPS，理解预加载和首次访问边界。",
+      "objective": "能够解释HSTS在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "强制后续访问使用 HTTPS，理解预加载和首次访问边界。"
+      ]
+    },
+    {
+      "id": "network-3-6",
+      "group": "network-3",
+      "name": "常见 Web 攻击的网络基础",
+      "summary": "理解中间人、降级、重放和 DNS 污染的协议层原理。",
+      "objective": "能够解释常见 Web 攻击的网络基础在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解中间人、降级、重放和 DNS 污染的协议层原理。"
+      ]
+    },
+    {
+      "id": "network-4-1",
+      "group": "network-4",
+      "name": "强缓存",
+      "summary": "通过 Cache-Control、Expires 在有效期内直接使用本地副本。",
+      "objective": "能够解释强缓存在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过 Cache-Control、Expires 在有效期内直接使用本地副本。"
+      ]
+    },
+    {
+      "id": "network-4-2",
+      "group": "network-4",
+      "name": "协商缓存",
+      "summary": "通过验证器向服务器确认未修改后复用缓存。",
+      "objective": "能够解释协商缓存在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过验证器向服务器确认未修改后复用缓存。"
+      ]
+    },
+    {
+      "id": "network-4-3",
+      "group": "network-4",
+      "name": "Cache-Control",
+      "summary": "掌握 max-age、no-cache、no-store、private、immutable 等指令。",
+      "objective": "能够解释Cache-Control在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "掌握 max-age、no-cache、no-store、private、immutable 等指令。"
+      ]
+    },
+    {
+      "id": "network-4-4",
+      "group": "network-4",
+      "name": "ETag 与 Last-Modified",
+      "summary": "比较实体标签和修改时间的验证方式及精度。",
+      "objective": "能够解释ETag 与 Last-Modified在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "比较实体标签和修改时间的验证方式及精度。"
+      ]
+    },
+    {
+      "id": "network-4-5",
+      "group": "network-4",
+      "name": "Cookie 属性",
+      "summary": "理解 Domain、Path、Expires、Secure、HttpOnly、SameSite。",
+      "objective": "能够解释Cookie 属性在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解 Domain、Path、Expires、Secure、HttpOnly、SameSite。"
+      ]
+    },
+    {
+      "id": "network-4-6",
+      "group": "network-4",
+      "name": "Session",
+      "summary": "在服务端保存会话状态，通过会话标识关联请求。",
+      "objective": "能够解释Session在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "在服务端保存会话状态，通过会话标识关联请求。"
+      ]
+    },
+    {
+      "id": "network-4-7",
+      "group": "network-4",
+      "name": "Token/JWT",
+      "summary": "理解令牌认证、JWT 三部分、签名验证和过期刷新。",
+      "objective": "能够解释Token/JWT在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解令牌认证、JWT 三部分、签名验证和过期刷新。"
+      ]
+    },
+    {
+      "id": "network-4-8",
+      "group": "network-4",
+      "name": "跨站请求与 CSRF",
+      "summary": "利用 SameSite、CSRF Token、Origin 校验阻止跨站伪造操作。",
+      "objective": "能够解释跨站请求与 CSRF在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "进阶",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "利用 SameSite、CSRF Token、Origin 校验阻止跨站伪造操作。"
+      ]
+    },
+    {
+      "id": "network-5-1",
+      "group": "network-5",
+      "name": "同源与跨域",
+      "summary": "按协议、域名、端口判断来源及浏览器读取限制。",
+      "objective": "能够解释同源与跨域在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "按协议、域名、端口判断来源及浏览器读取限制。"
+      ]
+    },
+    {
+      "id": "network-5-2",
+      "group": "network-5",
+      "name": "CORS 简单请求",
+      "summary": "理解允许的方法和字段条件，以及 ACAO 等响应头。",
+      "objective": "能够解释CORS 简单请求在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解允许的方法和字段条件，以及 ACAO 等响应头。"
+      ]
+    },
+    {
+      "id": "network-5-3",
+      "group": "network-5",
+      "name": "CORS 预检",
+      "summary": "理解 OPTIONS 预检的触发条件、缓存和凭据规则。",
+      "objective": "能够解释CORS 预检在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解 OPTIONS 预检的触发条件、缓存和凭据规则。"
+      ]
+    },
+    {
+      "id": "network-5-4",
+      "group": "network-5",
+      "name": "JSONP 与代理",
+      "summary": "了解历史跨域方案的限制及同源代理转发方式。",
+      "objective": "能够解释JSONP 与代理在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "了解历史跨域方案的限制及同源代理转发方式。"
+      ]
+    },
+    {
+      "id": "network-5-5",
+      "group": "network-5",
+      "name": "WebSocket",
+      "summary": "理解 HTTP 升级握手和全双工长连接消息。",
+      "objective": "能够解释WebSocket在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解 HTTP 升级握手和全双工长连接消息。"
+      ]
+    },
+    {
+      "id": "network-5-6",
+      "group": "network-5",
+      "name": "SSE",
+      "summary": "通过长连接接收服务端单向文本事件流和自动重连。",
+      "objective": "能够解释SSE在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过长连接接收服务端单向文本事件流和自动重连。"
+      ]
+    },
+    {
+      "id": "network-5-7",
+      "group": "network-5",
+      "name": "轮询与长轮询",
+      "summary": "比较定时请求和挂起等待的实时性、开销与适用场景。",
+      "objective": "能够解释轮询与长轮询在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "比较定时请求和挂起等待的实时性、开销与适用场景。"
+      ]
+    },
+    {
+      "id": "network-5-8",
+      "group": "network-5",
+      "name": "WebRTC 基础",
+      "summary": "理解点对点媒体传输、ICE、STUN/TURN 和信令角色。",
+      "objective": "能够解释WebRTC 基础在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解点对点媒体传输、ICE、STUN/TURN 和信令角色。"
+      ]
+    },
+    {
+      "id": "network-6-1",
+      "group": "network-6",
+      "name": "CDN",
+      "summary": "通过就近边缘节点缓存分发资源，理解回源和缓存刷新。",
+      "objective": "能够解释CDN在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过就近边缘节点缓存分发资源，理解回源和缓存刷新。"
+      ]
+    },
+    {
+      "id": "network-6-2",
+      "group": "network-6",
+      "name": "正向与反向代理",
+      "summary": "区分代表客户端与代表服务端转发请求的角色。",
+      "objective": "能够解释正向与反向代理在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "区分代表客户端与代表服务端转发请求的角色。"
+      ]
+    },
+    {
+      "id": "network-6-3",
+      "group": "network-6",
+      "name": "负载均衡",
+      "summary": "理解流量分发、健康检查、会话保持和容错。",
+      "objective": "能够解释负载均衡在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "理解流量分发、健康检查、会话保持和容错。"
+      ]
+    },
+    {
+      "id": "network-6-4",
+      "group": "network-6",
+      "name": "压缩 gzip/Brotli",
+      "summary": "通过内容编码减少文本传输体积，权衡 CPU 与压缩率。",
+      "objective": "能够解释压缩 gzip/Brotli在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "通过内容编码减少文本传输体积，权衡 CPU 与压缩率。"
+      ]
+    },
+    {
+      "id": "network-6-5",
+      "group": "network-6",
+      "name": "连接复用与 Keep-Alive",
+      "summary": "复用 TCP/TLS 连接，减少重复握手开销。",
+      "objective": "能够解释连接复用与 Keep-Alive在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "复用 TCP/TLS 连接，减少重复握手开销。"
+      ]
+    },
+    {
+      "id": "network-6-6",
+      "group": "network-6",
+      "name": "DevTools Network",
+      "summary": "阅读请求详情、时序、负载和启动者，定位网络问题。",
+      "objective": "能够解释DevTools Network在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "阅读请求详情、时序、负载和启动者，定位网络问题。"
+      ]
+    },
+    {
+      "id": "network-6-7",
+      "group": "network-6",
+      "name": "curl 与抓包",
+      "summary": "用 curl 重放请求，用抓包分析 DNS、TCP、TLS 和 HTTP。",
+      "objective": "能够解释curl 与抓包在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "用 curl 重放请求，用抓包分析 DNS、TCP、TLS 和 HTTP。"
+      ]
+    },
+    {
+      "id": "network-6-8",
+      "group": "network-6",
+      "name": "网络瀑布图分析",
+      "summary": "识别排队、连接、等待、下载阶段及关键请求链。",
+      "objective": "能够解释网络瀑布图分析在请求链路中的作用，并通过请求示例或抓包进行判断。",
+      "difficulty": "高级",
+      "link": "/foundation/network",
+      "keyPoints": [
+        "识别排队、连接、等待、下载阶段及关键请求链。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "network-1-1",
+      "target": "network-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-2",
+      "target": "network-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-3",
+      "target": "network-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-4",
+      "target": "network-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-5",
+      "target": "network-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-6",
+      "target": "network-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-1",
+      "target": "network-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-2",
+      "target": "network-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-3",
+      "target": "network-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-4",
+      "target": "network-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-5",
+      "target": "network-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-6",
+      "target": "network-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-7",
+      "target": "network-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-8",
+      "target": "network-2-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-1",
+      "target": "network-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-1",
+      "target": "network-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-2",
+      "target": "network-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-3",
+      "target": "network-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-4",
+      "target": "network-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-5",
+      "target": "network-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-1",
+      "target": "network-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-1",
+      "target": "network-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-2",
+      "target": "network-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-3",
+      "target": "network-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-4",
+      "target": "network-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-5",
+      "target": "network-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-6",
+      "target": "network-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-7",
+      "target": "network-4-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-3-1",
+      "target": "network-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-1",
+      "target": "network-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-2",
+      "target": "network-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-3",
+      "target": "network-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-4",
+      "target": "network-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-5",
+      "target": "network-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-6",
+      "target": "network-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-7",
+      "target": "network-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-4-1",
+      "target": "network-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-1",
+      "target": "network-6-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-2",
+      "target": "network-6-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-3",
+      "target": "network-6-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-4",
+      "target": "network-6-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-5",
+      "target": "network-6-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-6",
+      "target": "network-6-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-7",
+      "target": "network-6-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-5-1",
+      "target": "network-6-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-3",
+      "target": "network-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-5",
+      "target": "network-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-1-7",
+      "target": "network-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-2-4",
+      "target": "network-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "network-6-1",
+      "target": "network-6-8",
+      "type": "prerequisite"
+    }
+  ]
+}

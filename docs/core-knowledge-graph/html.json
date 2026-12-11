@@ -1,0 +1,662 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "description": "从文档结构、语义和交互出发，建立现代 HTML 的完整知识框架。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/foundation/html-css",
+    "exercises": "/foundation/html-css-exercises",
+    "interview": "/foundation/html-css-interview"
+  },
+  "groups": [
+    {
+      "id": "html-1",
+      "name": "文档基础",
+      "order": 1,
+      "description": "理解 HTML 文档如何被解析，以及元信息和脚本加载如何影响页面。"
+    },
+    {
+      "id": "html-2",
+      "name": "语义与内容",
+      "order": 2,
+      "description": "用语义元素准确表达内容结构，同时兼顾可访问性和 SEO。"
+    },
+    {
+      "id": "html-3",
+      "name": "表单与交互",
+      "order": 3,
+      "description": "利用原生表单完成输入、分组、提交和约束校验。"
+    },
+    {
+      "id": "html-4",
+      "name": "链接与嵌入",
+      "order": 4,
+      "description": "理解页面导航、外部资源嵌入及现代原生交互能力。"
+    },
+    {
+      "id": "html-5",
+      "name": "质量与可访问性",
+      "order": 5,
+      "description": "让页面具备可访问、可检索、可分享和国际化所需的基础信息。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "html-1-1",
+      "group": "html-1",
+      "name": "文档结构与 DOCTYPE",
+      "summary": "声明标准渲染模式，理解文档根元素、解析入口与 quirks 模式的影响。",
+      "objective": "能够解释文档结构与 DOCTYPE的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "声明标准渲染模式，理解文档根元素、解析入口与 quirks 模式的影响。"
+      ]
+    },
+    {
+      "id": "html-1-2",
+      "group": "html-1",
+      "name": "html/head/body",
+      "summary": "划分文档元信息、页面主体与资源引用，理解浏览器的隐式补全规则。",
+      "objective": "能够解释html/head/body的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "划分文档元信息、页面主体与资源引用，理解浏览器的隐式补全规则。"
+      ]
+    },
+    {
+      "id": "html-1-3",
+      "group": "html-1",
+      "name": "字符编码与视口",
+      "summary": "用 UTF-8 避免乱码，用 viewport 控制移动端布局视口和初始缩放。",
+      "objective": "能够解释字符编码与视口的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 UTF-8 避免乱码，用 viewport 控制移动端布局视口和初始缩放。"
+      ]
+    },
+    {
+      "id": "html-1-4",
+      "group": "html-1",
+      "name": "元信息 metadata",
+      "summary": "配置 description、robots、 referrer 等元数据，理解它们对抓取、分享和请求的作用。",
+      "objective": "能够解释元信息 metadata的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "配置 description、robots、 referrer 等元数据，理解它们对抓取、分享和请求的作用。"
+      ]
+    },
+    {
+      "id": "html-1-5",
+      "group": "html-1",
+      "name": "title 与基础 URL",
+      "summary": "设置页面标题和 base URL，理解相对链接解析及 base 对路由的影响。",
+      "objective": "能够解释title 与基础 URL的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "设置页面标题和 base URL，理解相对链接解析及 base 对路由的影响。"
+      ]
+    },
+    {
+      "id": "html-1-6",
+      "group": "html-1",
+      "name": "script 加载 defer/async",
+      "summary": "区分 defer 的顺序执行与 async 的下载后尽快执行，避免阻塞 HTML 解析。",
+      "objective": "能够解释script 加载 defer/async的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "区分 defer 的顺序执行与 async 的下载后尽快执行，避免阻塞 HTML 解析。"
+      ]
+    },
+    {
+      "id": "html-2-1",
+      "group": "html-2",
+      "name": "语义化页面区域",
+      "summary": "使用 header、nav、main、aside、footer 建立可被人和辅助技术理解的页面结构。",
+      "objective": "能够解释语义化页面区域的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 header、nav、main、aside、footer 建立可被人和辅助技术理解的页面结构。"
+      ]
+    },
+    {
+      "id": "html-2-2",
+      "group": "html-2",
+      "name": "标题与文档大纲",
+      "summary": "用 h1-h6 表达内容层级，避免仅凭字号选择标题或跳跃层级。",
+      "objective": "能够解释标题与文档大纲的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 h1-h6 表达内容层级，避免仅凭字号选择标题或跳跃层级。"
+      ]
+    },
+    {
+      "id": "html-2-3",
+      "group": "html-2",
+      "name": "文本与内联语义",
+      "summary": "掌握 p、strong、em、mark、time、abbr 等元素表达的真实含义。",
+      "objective": "能够解释文本与内联语义的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握 p、strong、em、mark、time、abbr 等元素表达的真实含义。"
+      ]
+    },
+    {
+      "id": "html-2-4",
+      "group": "html-2",
+      "name": "列表",
+      "summary": "按内容关系选择无序、有序和描述列表，掌握嵌套列表的结构。",
+      "objective": "能够解释列表的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "按内容关系选择无序、有序和描述列表，掌握嵌套列表的结构。"
+      ]
+    },
+    {
+      "id": "html-2-5",
+      "group": "html-2",
+      "name": "表格",
+      "summary": "用 caption、th、scope、thead/tbody 表达数据关系和表头归属。",
+      "objective": "能够解释表格的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 caption、th、scope、thead/tbody 表达数据关系和表头归属。"
+      ]
+    },
+    {
+      "id": "html-2-6",
+      "group": "html-2",
+      "name": "引用与代码",
+      "summary": "区分 blockquote、q、cite、code、pre 的引用与代码语义。",
+      "objective": "能够解释引用与代码的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "区分 blockquote、q、cite、code、pre 的引用与代码语义。"
+      ]
+    },
+    {
+      "id": "html-2-7",
+      "group": "html-2",
+      "name": "图片与 figure",
+      "summary": "使用 alt、figure、figcaption 表达图片替代文本及其与正文的关系。",
+      "objective": "能够解释图片与 figure的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 alt、figure、figcaption 表达图片替代文本及其与正文的关系。"
+      ]
+    },
+    {
+      "id": "html-2-8",
+      "group": "html-2",
+      "name": "多媒体 audio/video",
+      "summary": "配置 controls、source、track、poster，理解格式兼容、字幕和可访问性。",
+      "objective": "能够解释多媒体 audio/video的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "入门",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "配置 controls、source、track、poster，理解格式兼容、字幕和可访问性。"
+      ]
+    },
+    {
+      "id": "html-3-1",
+      "group": "html-3",
+      "name": "form 与提交机制",
+      "summary": "理解 action、method、enctype 和默认 GET/POST 提交过程。",
+      "objective": "能够解释form 与提交机制的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 action、method、enctype 和默认 GET/POST 提交过程。"
+      ]
+    },
+    {
+      "id": "html-3-2",
+      "group": "html-3",
+      "name": "label 与控件关联",
+      "summary": "通过 for/id 或包裹关系提供可点击、可朗读的控件名称。",
+      "objective": "能够解释label 与控件关联的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "通过 for/id 或包裹关系提供可点击、可朗读的控件名称。"
+      ]
+    },
+    {
+      "id": "html-3-3",
+      "group": "html-3",
+      "name": "input 类型",
+      "summary": "按数据选择 text、email、number、date 等类型，获得合适键盘和原生行为。",
+      "objective": "能够解释input 类型的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "按数据选择 text、email、number、date 等类型，获得合适键盘和原生行为。"
+      ]
+    },
+    {
+      "id": "html-3-4",
+      "group": "html-3",
+      "name": "常用表单属性",
+      "summary": "掌握 name、value、required、disabled、readonly、autocomplete 的实际差异。",
+      "objective": "能够解释常用表单属性的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握 name、value、required、disabled、readonly、autocomplete 的实际差异。"
+      ]
+    },
+    {
+      "id": "html-3-5",
+      "group": "html-3",
+      "name": "原生约束校验",
+      "summary": "使用 required、pattern、min/max、minlength 和 validity 进行无 JS 基础校验。",
+      "objective": "能够解释原生约束校验的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用 required、pattern、min/max、minlength 和 validity 进行无 JS 基础校验。"
+      ]
+    },
+    {
+      "id": "html-3-6",
+      "group": "html-3",
+      "name": "select/datalist",
+      "summary": "区分固定选项与可输入建议，理解 option 的 value 和选中状态。",
+      "objective": "能够解释select/datalist的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "区分固定选项与可输入建议，理解 option 的 value 和选中状态。"
+      ]
+    },
+    {
+      "id": "html-3-7",
+      "group": "html-3",
+      "name": "textarea 与按钮",
+      "summary": "掌握多行输入及 submit、button、reset 三种按钮行为。",
+      "objective": "能够解释textarea 与按钮的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "掌握多行输入及 submit、button、reset 三种按钮行为。"
+      ]
+    },
+    {
+      "id": "html-3-8",
+      "group": "html-3",
+      "name": "fieldset 与表单分组",
+      "summary": "用 fieldset、legend 表达相关控件组，理解禁用整组控件的效果。",
+      "objective": "能够解释fieldset 与表单分组的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 fieldset、legend 表达相关控件组，理解禁用整组控件的效果。"
+      ]
+    },
+    {
+      "id": "html-4-1",
+      "group": "html-4",
+      "name": "超链接与导航",
+      "summary": "理解绝对/相对 URL、片段导航、target 和 download 的行为与安全边界。",
+      "objective": "能够解释超链接与导航的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解绝对/相对 URL、片段导航、target 和 download 的行为与安全边界。"
+      ]
+    },
+    {
+      "id": "html-4-2",
+      "group": "html-4",
+      "name": "资源提示 preload/prefetch",
+      "summary": "通过 preload 提前获取当前关键资源，通过 prefetch 为后续导航做准备。",
+      "objective": "能够解释资源提示 preload/prefetch的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "通过 preload 提前获取当前关键资源，通过 prefetch 为后续导航做准备。"
+      ]
+    },
+    {
+      "id": "html-4-3",
+      "group": "html-4",
+      "name": "iframe 与沙箱",
+      "summary": "嵌入独立文档，使用 sandbox、allow、referrerpolicy 限制能力与信息暴露。",
+      "objective": "能够解释iframe 与沙箱的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "嵌入独立文档，使用 sandbox、allow、referrerpolicy 限制能力与信息暴露。"
+      ]
+    },
+    {
+      "id": "html-4-4",
+      "group": "html-4",
+      "name": "object/embed",
+      "summary": "了解外部资源嵌入方式、插件兼容限制及现代替代方案。",
+      "objective": "能够解释object/embed的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "了解外部资源嵌入方式、插件兼容限制及现代替代方案。"
+      ]
+    },
+    {
+      "id": "html-4-5",
+      "group": "html-4",
+      "name": "Web Components 宿主",
+      "summary": "理解 slot、template 与自定义元素的挂载位置，为 Shadow DOM 组件提供结构。",
+      "objective": "能够解释Web Components 宿主的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "理解 slot、template 与自定义元素的挂载位置，为 Shadow DOM 组件提供结构。"
+      ]
+    },
+    {
+      "id": "html-4-6",
+      "group": "html-4",
+      "name": "dialog 与 popover",
+      "summary": "使用原生对话框和弹出层管理焦点、关闭行为及顶层渲染。",
+      "objective": "能够解释dialog 与 popover的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "进阶",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "使用原生对话框和弹出层管理焦点、关闭行为及顶层渲染。"
+      ]
+    },
+    {
+      "id": "html-5-1",
+      "group": "html-5",
+      "name": "可访问名称",
+      "summary": "通过文本、label、alt、aria-label 等让控件获得准确的可朗读名称。",
+      "objective": "能够解释可访问名称的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "通过文本、label、alt、aria-label 等让控件获得准确的可朗读名称。"
+      ]
+    },
+    {
+      "id": "html-5-2",
+      "group": "html-5",
+      "name": "键盘与焦点",
+      "summary": "保证交互元素可 Tab 到达、焦点可见，并管理 tabindex 和焦点顺序。",
+      "objective": "能够解释键盘与焦点的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "保证交互元素可 Tab 到达、焦点可见，并管理 tabindex 和焦点顺序。"
+      ]
+    },
+    {
+      "id": "html-5-3",
+      "group": "html-5",
+      "name": "ARIA 的使用边界",
+      "summary": "优先使用原生语义，仅在语义不足时补充角色、状态和属性。",
+      "objective": "能够解释ARIA 的使用边界的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "优先使用原生语义，仅在语义不足时补充角色、状态和属性。"
+      ]
+    },
+    {
+      "id": "html-5-4",
+      "group": "html-5",
+      "name": "SEO 基础",
+      "summary": "提供可抓取内容、唯一标题与描述、规范链接和合理状态，避免仅依赖 JS 渲染。",
+      "objective": "能够解释SEO 基础的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "提供可抓取内容、唯一标题与描述、规范链接和合理状态，避免仅依赖 JS 渲染。"
+      ]
+    },
+    {
+      "id": "html-5-5",
+      "group": "html-5",
+      "name": "结构化数据",
+      "summary": "用 JSON-LD 描述文章、商品、组织等实体，帮助搜索引擎理解页面。",
+      "objective": "能够解释结构化数据的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "用 JSON-LD 描述文章、商品、组织等实体，帮助搜索引擎理解页面。"
+      ]
+    },
+    {
+      "id": "html-5-6",
+      "group": "html-5",
+      "name": "社交分享元信息",
+      "summary": "配置 Open Graph 与 Twitter Card 的标题、摘要、图片和链接预览。",
+      "objective": "能够解释社交分享元信息的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "配置 Open Graph 与 Twitter Card 的标题、摘要、图片和链接预览。"
+      ]
+    },
+    {
+      "id": "html-5-7",
+      "group": "html-5",
+      "name": "国际化 lang/dir",
+      "summary": "声明页面及局部语言和文字方向，改善朗读、排版和翻译行为。",
+      "objective": "能够解释国际化 lang/dir的关键行为，并在页面结构、调试或代码评审中正确运用。",
+      "difficulty": "高级",
+      "link": "/foundation/html-css",
+      "keyPoints": [
+        "声明页面及局部语言和文字方向，改善朗读、排版和翻译行为。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "html-1-1",
+      "target": "html-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-2",
+      "target": "html-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-3",
+      "target": "html-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-4",
+      "target": "html-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-5",
+      "target": "html-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-1",
+      "target": "html-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-2",
+      "target": "html-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-3",
+      "target": "html-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-4",
+      "target": "html-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-5",
+      "target": "html-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-6",
+      "target": "html-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-7",
+      "target": "html-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-1",
+      "target": "html-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-1",
+      "target": "html-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-2",
+      "target": "html-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-3",
+      "target": "html-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-4",
+      "target": "html-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-5",
+      "target": "html-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-6",
+      "target": "html-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-7",
+      "target": "html-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-1",
+      "target": "html-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-1",
+      "target": "html-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-2",
+      "target": "html-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-3",
+      "target": "html-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-4",
+      "target": "html-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-5",
+      "target": "html-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-1",
+      "target": "html-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-1",
+      "target": "html-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-2",
+      "target": "html-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-3",
+      "target": "html-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-4",
+      "target": "html-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-5",
+      "target": "html-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-6",
+      "target": "html-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-4-1",
+      "target": "html-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-1",
+      "target": "html-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-3-2",
+      "target": "html-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-1-6",
+      "target": "html-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-5-2",
+      "target": "html-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "html-2-1",
+      "target": "html-5-4",
+      "type": "prerequisite"
+    }
+  ]
+}

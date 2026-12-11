@@ -1,0 +1,742 @@
+{
+  "id": "engineering",
+  "name": "工程化",
+  "description": "覆盖代码从开发、构建、测试到部署和治理的完整交付链路。",
+  "recommendedOrder": "按分组顺序建立主干，再通过关联节点查漏补缺。",
+  "links": {
+    "learn": "/engineering/build-tools",
+    "exercises": "/engineering/build-tools-exercises",
+    "interview": "/engineering/build-tools-interview"
+  },
+  "groups": [
+    {
+      "id": "engineering-1",
+      "name": "源码与协作",
+      "order": 1,
+      "description": "建立可复现、可协作的源码与依赖管理基础。"
+    },
+    {
+      "id": "engineering-2",
+      "name": "开发环境",
+      "order": 2,
+      "description": "理解开发服务器、转译、环境配置和调试链路。"
+    },
+    {
+      "id": "engineering-3",
+      "name": "构建与产物",
+      "order": 3,
+      "description": "沿模块图到产物理解构建，并针对加载和构建速度优化。"
+    },
+    {
+      "id": "engineering-4",
+      "name": "质量与仓库",
+      "order": 4,
+      "description": "用分层测试和 Monorepo 任务治理保障多包质量。"
+    },
+    {
+      "id": "engineering-5",
+      "name": "交付与治理",
+      "order": 5,
+      "description": "打通 CI/CD、部署回滚、监控预算与供应链安全。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "engineering-1-1",
+      "group": "engineering-1",
+      "name": "ESM/CJS 与模块解析",
+      "summary": "理解两种模块格式、导入导出和 Node/打包器解析规则。",
+      "objective": "能够配置或诊断ESM/CJS 与模块解析，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解两种模块格式、导入导出和 Node/打包器解析规则。"
+      ]
+    },
+    {
+      "id": "engineering-1-2",
+      "group": "engineering-1",
+      "name": "npm/pnpm/yarn",
+      "summary": "比较包安装、依赖布局、工作区和脚本运行方式。",
+      "objective": "能够配置或诊断npm/pnpm/yarn，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "比较包安装、依赖布局、工作区和脚本运行方式。"
+      ]
+    },
+    {
+      "id": "engineering-1-3",
+      "group": "engineering-1",
+      "name": "依赖版本与锁文件",
+      "summary": "理解 semver 范围、确定性安装和直接/传递依赖升级。",
+      "objective": "能够配置或诊断依赖版本与锁文件，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解 semver 范围、确定性安装和直接/传递依赖升级。"
+      ]
+    },
+    {
+      "id": "engineering-1-4",
+      "group": "engineering-1",
+      "name": "Git 分支与提交",
+      "summary": "使用分支、合并、变基和原子提交管理变更历史。",
+      "objective": "能够配置或诊断Git 分支与提交，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "使用分支、合并、变基和原子提交管理变更历史。"
+      ]
+    },
+    {
+      "id": "engineering-1-5",
+      "group": "engineering-1",
+      "name": "代码评审",
+      "summary": "围绕正确性、可维护性、测试和风险进行可追踪评审。",
+      "objective": "能够配置或诊断代码评审，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "围绕正确性、可维护性、测试和风险进行可追踪评审。"
+      ]
+    },
+    {
+      "id": "engineering-1-6",
+      "group": "engineering-1",
+      "name": "Lint 与格式化",
+      "summary": "用 ESLint 检查代码问题，用 Prettier 统一格式并集成编辑器。",
+      "objective": "能够配置或诊断Lint 与格式化，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "用 ESLint 检查代码问题，用 Prettier 统一格式并集成编辑器。"
+      ]
+    },
+    {
+      "id": "engineering-1-7",
+      "group": "engineering-1",
+      "name": "提交约束与 changeset",
+      "summary": "规范提交信息、记录变更并自动生成版本和 CHANGELOG。",
+      "objective": "能够配置或诊断提交约束与 changeset，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "规范提交信息、记录变更并自动生成版本和 CHANGELOG。"
+      ]
+    },
+    {
+      "id": "engineering-2-1",
+      "group": "engineering-2",
+      "name": "Node 与浏览器差异",
+      "summary": "理解全局对象、模块、文件系统和 Web API 的运行时差异。",
+      "objective": "能够配置或诊断Node 与浏览器差异，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解全局对象、模块、文件系统和 Web API 的运行时差异。"
+      ]
+    },
+    {
+      "id": "engineering-2-2",
+      "group": "engineering-2",
+      "name": "Babel/SWC 转译",
+      "summary": "通过 preset、插件和 AST 将现代语法转换为目标环境代码。",
+      "objective": "能够配置或诊断Babel/SWC 转译，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "通过 preset、插件和 AST 将现代语法转换为目标环境代码。"
+      ]
+    },
+    {
+      "id": "engineering-2-3",
+      "group": "engineering-2",
+      "name": "浏览器兼容与 polyfill",
+      "summary": "依据 browserslist 按需补充 API，区分语法转译与运行时补丁。",
+      "objective": "能够配置或诊断浏览器兼容与 polyfill，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "依据 browserslist 按需补充 API，区分语法转译与运行时补丁。"
+      ]
+    },
+    {
+      "id": "engineering-2-4",
+      "group": "engineering-2",
+      "name": "Source Map",
+      "summary": "建立压缩产物与源码的位置映射，用于调试和错误堆栈还原。",
+      "objective": "能够配置或诊断Source Map，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "建立压缩产物与源码的位置映射，用于调试和错误堆栈还原。"
+      ]
+    },
+    {
+      "id": "engineering-2-5",
+      "group": "engineering-2",
+      "name": "Dev Server",
+      "summary": "提供本地 HTTP、文件监听、路径回退和开发中间件能力。",
+      "objective": "能够配置或诊断Dev Server，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "提供本地 HTTP、文件监听、路径回退和开发中间件能力。"
+      ]
+    },
+    {
+      "id": "engineering-2-6",
+      "group": "engineering-2",
+      "name": "HMR",
+      "summary": "通过更新通道替换变化模块并处理接受、冒泡和状态保留。",
+      "objective": "能够配置或诊断HMR，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "通过更新通道替换变化模块并处理接受、冒泡和状态保留。"
+      ]
+    },
+    {
+      "id": "engineering-2-7",
+      "group": "engineering-2",
+      "name": "环境变量与多模式",
+      "summary": "区分构建时注入、运行时配置及不同环境的敏感信息边界。",
+      "objective": "能够配置或诊断环境变量与多模式，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "区分构建时注入、运行时配置及不同环境的敏感信息边界。"
+      ]
+    },
+    {
+      "id": "engineering-2-8",
+      "group": "engineering-2",
+      "name": "代理与 mock",
+      "summary": "在开发期转发 API、处理跨域并模拟响应和异常场景。",
+      "objective": "能够配置或诊断代理与 mock，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "入门",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "在开发期转发 API、处理跨域并模拟响应和异常场景。"
+      ]
+    },
+    {
+      "id": "engineering-3-1",
+      "group": "engineering-3",
+      "name": "Webpack 模块图",
+      "summary": "从 entry 递归解析依赖，理解 Module、Chunk 和 Asset 的形成。",
+      "objective": "能够配置或诊断Webpack 模块图，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "从 entry 递归解析依赖，理解 Module、Chunk 和 Asset 的形成。"
+      ]
+    },
+    {
+      "id": "engineering-3-2",
+      "group": "engineering-3",
+      "name": "Loader 与 Plugin",
+      "summary": "用 Loader 转换单文件，用 Plugin 钩子扩展完整构建生命周期。",
+      "objective": "能够配置或诊断Loader 与 Plugin，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "用 Loader 转换单文件，用 Plugin 钩子扩展完整构建生命周期。"
+      ]
+    },
+    {
+      "id": "engineering-3-3",
+      "group": "engineering-3",
+      "name": "Vite 预构建",
+      "summary": "理解依赖发现、esbuild 转换合并和缓存失效条件。",
+      "objective": "能够配置或诊断Vite 预构建，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解依赖发现、esbuild 转换合并和缓存失效条件。"
+      ]
+    },
+    {
+      "id": "engineering-3-4",
+      "group": "engineering-3",
+      "name": "Rollup 与库构建",
+      "summary": "利用 ESM 输出、external 和多格式产物构建可复用包。",
+      "objective": "能够配置或诊断Rollup 与库构建，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "利用 ESM 输出、external 和多格式产物构建可复用包。"
+      ]
+    },
+    {
+      "id": "engineering-3-5",
+      "group": "engineering-3",
+      "name": "代码分割",
+      "summary": "按入口、路由或共享依赖拆包，理解异步 Chunk 加载。",
+      "objective": "能够配置或诊断代码分割，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "按入口、路由或共享依赖拆包，理解异步 Chunk 加载。"
+      ]
+    },
+    {
+      "id": "engineering-3-6",
+      "group": "engineering-3",
+      "name": "Tree Shaking",
+      "summary": "依赖 ESM 静态分析和 sideEffects 移除未使用导出。",
+      "objective": "能够配置或诊断Tree Shaking，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "依赖 ESM 静态分析和 sideEffects 移除未使用导出。"
+      ]
+    },
+    {
+      "id": "engineering-3-7",
+      "group": "engineering-3",
+      "name": "压缩与混淆",
+      "summary": "通过删除空白、缩短标识符和语法优化降低产物大小。",
+      "objective": "能够配置或诊断压缩与混淆，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "通过删除空白、缩短标识符和语法优化降低产物大小。"
+      ]
+    },
+    {
+      "id": "engineering-3-8",
+      "group": "engineering-3",
+      "name": "静态资源与哈希",
+      "summary": "处理资源 URL、内联阈值和内容哈希，配合长期缓存。",
+      "objective": "能够配置或诊断静态资源与哈希，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "处理资源 URL、内联阈值和内容哈希，配合长期缓存。"
+      ]
+    },
+    {
+      "id": "engineering-3-9",
+      "group": "engineering-3",
+      "name": "CSS 构建",
+      "summary": "完成预处理器、PostCSS、自动前缀、提取和压缩流程。",
+      "objective": "能够配置或诊断CSS 构建，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "完成预处理器、PostCSS、自动前缀、提取和压缩流程。"
+      ]
+    },
+    {
+      "id": "engineering-3-10",
+      "group": "engineering-3",
+      "name": "构建缓存与性能",
+      "summary": "利用持久缓存、并行和减少无效工作优化冷/热构建。",
+      "objective": "能够配置或诊断构建缓存与性能，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "利用持久缓存、并行和减少无效工作优化冷/热构建。"
+      ]
+    },
+    {
+      "id": "engineering-4-1",
+      "group": "engineering-4",
+      "name": "单元测试",
+      "summary": "隔离函数和模块，验证输入输出、边界和异常。",
+      "objective": "能够配置或诊断单元测试，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "隔离函数和模块，验证输入输出、边界和异常。"
+      ]
+    },
+    {
+      "id": "engineering-4-2",
+      "group": "engineering-4",
+      "name": "组件测试",
+      "summary": "从用户视角验证渲染、交互、事件和可访问行为。",
+      "objective": "能够配置或诊断组件测试，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "从用户视角验证渲染、交互、事件和可访问行为。"
+      ]
+    },
+    {
+      "id": "engineering-4-3",
+      "group": "engineering-4",
+      "name": "E2E 测试",
+      "summary": "在真实浏览器覆盖关键业务流程、路由和集成。",
+      "objective": "能够配置或诊断E2E 测试，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "在真实浏览器覆盖关键业务流程、路由和集成。"
+      ]
+    },
+    {
+      "id": "engineering-4-4",
+      "group": "engineering-4",
+      "name": "测试覆盖率",
+      "summary": "理解语句、分支、函数和行覆盖率，避免只追求数字。",
+      "objective": "能够配置或诊断测试覆盖率，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解语句、分支、函数和行覆盖率，避免只追求数字。"
+      ]
+    },
+    {
+      "id": "engineering-4-5",
+      "group": "engineering-4",
+      "name": "Monorepo 工作区",
+      "summary": "在一个仓库管理多包链接、依赖和独立发布。",
+      "objective": "能够配置或诊断Monorepo 工作区，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "在一个仓库管理多包链接、依赖和独立发布。"
+      ]
+    },
+    {
+      "id": "engineering-4-6",
+      "group": "engineering-4",
+      "name": "任务编排与缓存",
+      "summary": "按依赖拓扑执行构建测试，复用本地或远端任务缓存。",
+      "objective": "能够配置或诊断任务编排与缓存，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "按依赖拓扑执行构建测试，复用本地或远端任务缓存。"
+      ]
+    },
+    {
+      "id": "engineering-4-7",
+      "group": "engineering-4",
+      "name": "依赖提升与幽灵依赖",
+      "summary": "理解 node_modules 布局及未声明依赖可用的问题。",
+      "objective": "能够配置或诊断依赖提升与幽灵依赖，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "进阶",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "理解 node_modules 布局及未声明依赖可用的问题。"
+      ]
+    },
+    {
+      "id": "engineering-5-1",
+      "group": "engineering-5",
+      "name": "CI 流水线",
+      "summary": "在提交后自动执行安装、检查、测试、构建和产物保存。",
+      "objective": "能够配置或诊断CI 流水线，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "在提交后自动执行安装、检查、测试、构建和产物保存。"
+      ]
+    },
+    {
+      "id": "engineering-5-2",
+      "group": "engineering-5",
+      "name": "CD 与环境晋级",
+      "summary": "把同一产物按开发、预发、生产环境推进并记录审批。",
+      "objective": "能够配置或诊断CD 与环境晋级，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "把同一产物按开发、预发、生产环境推进并记录审批。"
+      ]
+    },
+    {
+      "id": "engineering-5-3",
+      "group": "engineering-5",
+      "name": "静态部署与回滚",
+      "summary": "部署带哈希资源与 HTML，保留可快速恢复的历史版本。",
+      "objective": "能够配置或诊断静态部署与回滚，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "部署带哈希资源与 HTML，保留可快速恢复的历史版本。"
+      ]
+    },
+    {
+      "id": "engineering-5-4",
+      "group": "engineering-5",
+      "name": "灰度与特性开关",
+      "summary": "按用户或比例逐步释放能力，支持快速关闭和观测。",
+      "objective": "能够配置或诊断灰度与特性开关，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "按用户或比例逐步释放能力，支持快速关闭和观测。"
+      ]
+    },
+    {
+      "id": "engineering-5-5",
+      "group": "engineering-5",
+      "name": "错误监控与埋点",
+      "summary": "采集异常、来源、用户上下文和关键业务事件。",
+      "objective": "能够配置或诊断错误监控与埋点，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "采集异常、来源、用户上下文和关键业务事件。"
+      ]
+    },
+    {
+      "id": "engineering-5-6",
+      "group": "engineering-5",
+      "name": "性能预算",
+      "summary": "为包体积、请求和核心指标设阈值，并在 CI 中阻止退化。",
+      "objective": "能够配置或诊断性能预算，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "为包体积、请求和核心指标设阈值，并在 CI 中阻止退化。"
+      ]
+    },
+    {
+      "id": "engineering-5-7",
+      "group": "engineering-5",
+      "name": "依赖更新",
+      "summary": "通过自动更新、兼容验证和分批升级控制维护风险。",
+      "objective": "能够配置或诊断依赖更新，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "通过自动更新、兼容验证和分批升级控制维护风险。"
+      ]
+    },
+    {
+      "id": "engineering-5-8",
+      "group": "engineering-5",
+      "name": "许可证与供应链安全",
+      "summary": "审查开源许可、依赖来源、完整性和恶意包风险。",
+      "objective": "能够配置或诊断许可证与供应链安全，并说明它对交付效率、产物或质量的影响。",
+      "difficulty": "高级",
+      "link": "/engineering/build-tools",
+      "keyPoints": [
+        "审查开源许可、依赖来源、完整性和恶意包风险。"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "engineering-1-1",
+      "target": "engineering-1-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-2",
+      "target": "engineering-1-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-3",
+      "target": "engineering-1-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-4",
+      "target": "engineering-1-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-5",
+      "target": "engineering-1-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-6",
+      "target": "engineering-1-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-1",
+      "target": "engineering-2-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-2",
+      "target": "engineering-2-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-3",
+      "target": "engineering-2-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-4",
+      "target": "engineering-2-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-5",
+      "target": "engineering-2-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-6",
+      "target": "engineering-2-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-7",
+      "target": "engineering-2-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-1",
+      "target": "engineering-2-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-1",
+      "target": "engineering-3-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-2",
+      "target": "engineering-3-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-3",
+      "target": "engineering-3-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-4",
+      "target": "engineering-3-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-5",
+      "target": "engineering-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-6",
+      "target": "engineering-3-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-7",
+      "target": "engineering-3-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-8",
+      "target": "engineering-3-9",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-9",
+      "target": "engineering-3-10",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-1",
+      "target": "engineering-3-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-1",
+      "target": "engineering-4-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-2",
+      "target": "engineering-4-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-3",
+      "target": "engineering-4-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-4",
+      "target": "engineering-4-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-5",
+      "target": "engineering-4-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-6",
+      "target": "engineering-4-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-1",
+      "target": "engineering-4-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-1",
+      "target": "engineering-5-2",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-2",
+      "target": "engineering-5-3",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-3",
+      "target": "engineering-5-4",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-4",
+      "target": "engineering-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-5",
+      "target": "engineering-5-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-6",
+      "target": "engineering-5-7",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-5-7",
+      "target": "engineering-5-8",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-4-1",
+      "target": "engineering-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-1",
+      "target": "engineering-3-6",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-1-3",
+      "target": "engineering-5-1",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-2-4",
+      "target": "engineering-5-5",
+      "type": "prerequisite"
+    },
+    {
+      "source": "engineering-3-5",
+      "target": "engineering-3-8",
+      "type": "prerequisite"
+    }
+  ]
+}

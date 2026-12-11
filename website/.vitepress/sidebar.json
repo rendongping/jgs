@@ -1,4 +1,55 @@
 {
+  "/knowledge-graph/": [
+    {
+      "text": "核心知识图谱",
+      "items": [
+        {
+          "text": "十个领域总览",
+          "link": "/knowledge-graph/"
+        },
+        {
+          "text": "HTML",
+          "link": "/knowledge-graph/html"
+        },
+        {
+          "text": "CSS",
+          "link": "/knowledge-graph/css"
+        },
+        {
+          "text": "JavaScript",
+          "link": "/knowledge-graph/javascript"
+        },
+        {
+          "text": "浏览器原理",
+          "link": "/knowledge-graph/browser"
+        },
+        {
+          "text": "工程化",
+          "link": "/knowledge-graph/engineering"
+        },
+        {
+          "text": "网络",
+          "link": "/knowledge-graph/network"
+        },
+        {
+          "text": "性能优化",
+          "link": "/knowledge-graph/performance"
+        },
+        {
+          "text": "Vue",
+          "link": "/knowledge-graph/vue"
+        },
+        {
+          "text": "React",
+          "link": "/knowledge-graph/react"
+        },
+        {
+          "text": "TypeScript",
+          "link": "/knowledge-graph/typescript"
+        }
+      ]
+    }
+  ],
   "/guide/": [
     {
       "text": "开始学习",
@@ -6,6 +57,10 @@
         {
           "text": "快速开始",
           "link": "/guide/getting-started"
+        },
+        {
+          "text": "核心知识图谱",
+          "link": "/knowledge-graph/"
         },
         {
           "text": "知识依赖图",

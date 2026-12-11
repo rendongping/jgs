@@ -7,6 +7,9 @@ hero:
   tagline: 覆盖基础、工程化、架构、领导力四大层级，24 个知识领域，98 份学习资料，助你完成蜕变。
   actions:
     - theme: brand
+      text: 核心知识图谱
+      link: /knowledge-graph/
+    - theme: alt
       text: 开始学习
       link: /guide/getting-started
     - theme: alt
