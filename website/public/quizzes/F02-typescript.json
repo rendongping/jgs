@@ -38,8 +38,8 @@
       ],
       "options": [
         "any",
-        "unknown",
         "never",
+        "unknown",
         "void"
       ]
     },
@@ -57,10 +57,10 @@
         "type-alias"
       ],
       "options": [
-        "interface",
         "type",
         "两者都支持",
-        "两者都不支持"
+        "两者都不支持",
+        "interface"
       ]
     },
     {
@@ -77,8 +77,8 @@
         "strict"
       ],
       "options": [
-        "仅 noImplicitAny",
         "strictNullChecks 等所有严格选项",
+        "仅 noImplicitAny",
         "仅 allowUnreachableCode",
         "仅 strictFunctionTypes"
       ]
@@ -113,12 +113,12 @@
         "types"
       ],
       "options": [
-        "number",
-        "string",
         "boolean",
         "Array",
         "object",
-        "tuple"
+        "tuple",
+        "number",
+        "string"
       ]
     },
     {
@@ -135,8 +135,8 @@
         "narrowing"
       ],
       "options": [
-        "if (typeof x 的值为 string)",
         "if (x is string)",
+        "if (typeof x 的值为 string)",
         "if (x as string)",
         "if (string x)"
       ]
@@ -155,8 +155,8 @@
       ],
       "options": [
         "运行时类型检查",
-        "定义类型变量，让调用时推断具体类型",
         "表示任意 JavaScript 值",
+        "定义类型变量，让调用时推断具体类型",
         "固定为 string 类型"
       ]
     },
@@ -176,12 +176,12 @@
         "utility-types"
       ],
       "options": [
-        "Partial",
         "Pick",
         "Omit",
         "Record",
         "Map",
-        "Set"
+        "Set",
+        "Partial"
       ]
     },
     {
@@ -212,8 +212,8 @@
       "options": [
         "T & U",
         "T | U",
-        "T extends U ? X : Y",
-        "keyof T"
+        "keyof T",
+        "T extends U ? X : Y"
       ]
     },
     {
@@ -230,8 +230,8 @@
         "keyof"
       ],
       "options": [
-        "获取类型的所有属性值",
         "获取类型的所有属性名联合类型",
+        "获取类型的所有属性值",
         "判断属性是否存在",
         "遍历对象属性"
       ]
@@ -251,10 +251,10 @@
         "advanced-types"
       ],
       "options": [
-        "可以赋值给任何类型",
-        "任何类型都可以赋值给 never",
         "常用于穷尽性检查",
-        "与 void 含义相同"
+        "与 void 含义相同",
+        "可以赋值给任何类型",
+        "任何类型都可以赋值给 never"
       ]
     },
     {
@@ -291,9 +291,9 @@
         "tsconfig"
       ],
       "options": [
-        "experimentalDecorators",
         "emitDecoratorMetadata",
         "allowDecorators",
+        "experimentalDecorators",
         "useDecorators"
       ]
     }

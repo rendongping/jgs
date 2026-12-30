@@ -1859,7 +1859,7 @@ const info = await ipcRenderer.invoke('get-device-info');
 
 ---
 
-## 架构题（60 道）{#architect}
+## 架构题（7 道）{#architect}
 
 <a id="FB-17-SD-R-024"></a>
 ### FB-17-SD-R-024：如何设计一个大型跨端应用的架构？

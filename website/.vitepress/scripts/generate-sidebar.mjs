@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createInterviewViewGroups } from './interview-sidebar-groups.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -306,7 +307,7 @@ const sidebar = {
       collapsed: true,
       items: getFiles('interview-bank/flashcards')
     }
-  ].filter(g => g.items.length > 0),
+  ].concat(createInterviewViewGroups(getFiles)).filter(g => g.items.length > 0),
 };
 
 const outputPath = path.join(__dirname, '../sidebar.json');

@@ -1,14 +1,14 @@
 {
-  "auditedAt": "2026-11-28T01:17:40.881Z",
+  "auditedAt": "2026-12-30T03:53:02.881Z",
   "summary": {
-    "total": 4652,
+    "total": 4650,
     "errors": 0,
-    "warnings": 4583,
+    "warnings": 4579,
     "ok": 2819,
     "checks": {
       "missing-optional": {
         "severity": "warning",
-        "count": 4583
+        "count": 4579
       }
     }
   },
@@ -71,7 +71,7 @@
       "id": "FB-01-CO-B-005",
       "title": "解释 `this` 的指向规则。",
       "file": "01-javascript.md",
-      "line": 367,
+      "line": 366,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -80,7 +80,7 @@
       "id": "FB-01-CD-B-001",
       "title": "手写一个数组去重函数。",
       "file": "01-javascript.md",
-      "line": 424,
+      "line": 423,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -89,7 +89,7 @@
       "id": "FB-01-CD-B-001",
       "title": "手写一个数组去重函数。",
       "file": "01-javascript.md",
-      "line": 424,
+      "line": 423,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -98,7 +98,7 @@
       "id": "FB-01-CA-B-003",
       "title": "下面代码的输出是什么？（`==` 隐式类型转换）",
       "file": "01-javascript.md",
-      "line": 489,
+      "line": 488,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -107,7 +107,7 @@
       "id": "FB-01-CA-B-003",
       "title": "下面代码的输出是什么？（`==` 隐式类型转换）",
       "file": "01-javascript.md",
-      "line": 489,
+      "line": 488,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -116,7 +116,7 @@
       "id": "FB-01-CA-B-003",
       "title": "下面代码的输出是什么？（`==` 隐式类型转换）",
       "file": "01-javascript.md",
-      "line": 489,
+      "line": 488,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -125,7 +125,7 @@
       "id": "FB-01-CO-B-006",
       "title": "`map`、`filter`、`reduce` 的区别是什么？",
       "file": "01-javascript.md",
-      "line": 544,
+      "line": 543,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -134,7 +134,7 @@
       "id": "FB-01-CO-B-006",
       "title": "`map`、`filter`、`reduce` 的区别是什么？",
       "file": "01-javascript.md",
-      "line": 544,
+      "line": 543,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -143,7 +143,7 @@
       "id": "FB-01-CO-B-007",
       "title": "`null` 和 `undefined` 的区别？",
       "file": "01-javascript.md",
-      "line": 590,
+      "line": 589,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -152,7 +152,7 @@
       "id": "FB-01-CO-B-007",
       "title": "`null` 和 `undefined` 的区别？",
       "file": "01-javascript.md",
-      "line": 590,
+      "line": 589,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -161,7 +161,7 @@
       "id": "FB-01-CO-B-007",
       "title": "`null` 和 `undefined` 的区别？",
       "file": "01-javascript.md",
-      "line": 590,
+      "line": 589,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -170,7 +170,7 @@
       "id": "FB-01-CA-B-004",
       "title": "下面代码的输出是什么？（宏任务与微任务）",
       "file": "01-javascript.md",
-      "line": 642,
+      "line": 641,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -179,7 +179,7 @@
       "id": "FB-01-CO-B-008",
       "title": "什么是深拷贝和浅拷贝？如何实现？",
       "file": "01-javascript.md",
-      "line": 706,
+      "line": 705,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -188,7 +188,7 @@
       "id": "FB-01-CO-B-008",
       "title": "什么是深拷贝和浅拷贝？如何实现？",
       "file": "01-javascript.md",
-      "line": 706,
+      "line": 705,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -197,7 +197,7 @@
       "id": "FB-01-CO-B-009",
       "title": "解释事件委托（Event Delegation）。",
       "file": "01-javascript.md",
-      "line": 772,
+      "line": 771,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -206,7 +206,7 @@
       "id": "FB-01-CO-B-009",
       "title": "解释事件委托（Event Delegation）。",
       "file": "01-javascript.md",
-      "line": 772,
+      "line": 771,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -215,7 +215,7 @@
       "id": "FB-01-CO-B-010",
       "title": "什么是原型和原型链？",
       "file": "01-javascript.md",
-      "line": 822,
+      "line": 821,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -224,7 +224,7 @@
       "id": "FB-01-CO-B-015",
       "title": "JavaScript 中如何捕获和处理异常？`finally` 在 `return` 前后会如何执行？",
       "file": "01-javascript.md",
-      "line": 1348,
+      "line": 1343,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -233,7 +233,7 @@
       "id": "FB-01-CD-B-003",
       "title": "手写 Array.prototype.flat 的实现",
       "file": "01-javascript.md",
-      "line": 1484,
+      "line": 1479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -242,7 +242,7 @@
       "id": "FB-01-CD-B-003",
       "title": "手写 Array.prototype.flat 的实现",
       "file": "01-javascript.md",
-      "line": 1484,
+      "line": 1479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -251,7 +251,7 @@
       "id": "FB-01-CD-B-003",
       "title": "手写 Array.prototype.flat 的实现",
       "file": "01-javascript.md",
-      "line": 1484,
+      "line": 1479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -260,7 +260,7 @@
       "id": "FB-01-CD-B-004",
       "title": "手写 JSON.stringify 的简化版",
       "file": "01-javascript.md",
-      "line": 1522,
+      "line": 1517,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -269,7 +269,7 @@
       "id": "FB-01-CD-B-004",
       "title": "手写 JSON.stringify 的简化版",
       "file": "01-javascript.md",
-      "line": 1522,
+      "line": 1517,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -278,7 +278,7 @@
       "id": "FB-01-CD-B-004",
       "title": "手写 JSON.stringify 的简化版",
       "file": "01-javascript.md",
-      "line": 1522,
+      "line": 1517,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -287,7 +287,7 @@
       "id": "FB-01-CO-B-019",
       "title": "Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？",
       "file": "01-javascript.md",
-      "line": 1570,
+      "line": 1565,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -296,7 +296,7 @@
       "id": "FB-01-CO-B-019",
       "title": "Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？",
       "file": "01-javascript.md",
-      "line": 1570,
+      "line": 1565,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -305,7 +305,7 @@
       "id": "FB-01-CO-B-019",
       "title": "Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？",
       "file": "01-javascript.md",
-      "line": 1570,
+      "line": 1565,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -314,7 +314,7 @@
       "id": "FB-01-CP-B-004",
       "title": "简述事件循环，宏任务和微任务有什么区别？",
       "file": "01-javascript.md",
-      "line": 7444,
+      "line": 7224,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -323,7 +323,7 @@
       "id": "FB-01-CP-B-004",
       "title": "简述事件循环，宏任务和微任务有什么区别？",
       "file": "01-javascript.md",
-      "line": 7444,
+      "line": 7224,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -332,7 +332,7 @@
       "id": "FB-01-CP-B-004",
       "title": "简述事件循环，宏任务和微任务有什么区别？",
       "file": "01-javascript.md",
-      "line": 7444,
+      "line": 7224,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -341,7 +341,7 @@
       "id": "FB-01-CO-B-018",
       "title": "`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？",
       "file": "01-javascript.md",
-      "line": 7508,
+      "line": 7288,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -350,7 +350,7 @@
       "id": "FB-01-CO-B-018",
       "title": "`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？",
       "file": "01-javascript.md",
-      "line": 7508,
+      "line": 7288,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -359,7 +359,7 @@
       "id": "FB-01-CO-B-018",
       "title": "`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？",
       "file": "01-javascript.md",
-      "line": 7508,
+      "line": 7288,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -368,7 +368,7 @@
       "id": "FB-01-CD-A-001",
       "title": "手写 `call`、`apply`、`bind`。",
       "file": "01-javascript.md",
-      "line": 7571,
+      "line": 7351,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -377,7 +377,7 @@
       "id": "FB-01-CD-A-001",
       "title": "手写 `call`、`apply`、`bind`。",
       "file": "01-javascript.md",
-      "line": 7571,
+      "line": 7351,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -386,7 +386,7 @@
       "id": "FB-01-CD-A-002",
       "title": "手写一个深拷贝函数。",
       "file": "01-javascript.md",
-      "line": 7634,
+      "line": 7414,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -395,7 +395,7 @@
       "id": "FB-01-CD-A-002",
       "title": "手写一个深拷贝函数。",
       "file": "01-javascript.md",
-      "line": 7634,
+      "line": 7414,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -404,7 +404,7 @@
       "id": "FB-01-CA-A-001",
       "title": "下面代码的输出是什么？（事件循环嵌套进阶）",
       "file": "01-javascript.md",
-      "line": 7730,
+      "line": 7510,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -413,7 +413,7 @@
       "id": "FB-01-CA-A-001",
       "title": "下面代码的输出是什么？（事件循环嵌套进阶）",
       "file": "01-javascript.md",
-      "line": 7730,
+      "line": 7510,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -422,7 +422,7 @@
       "id": "FB-01-CD-A-003",
       "title": "手写 Promise.all。",
       "file": "01-javascript.md",
-      "line": 7799,
+      "line": 7579,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -431,7 +431,7 @@
       "id": "FB-01-CD-A-003",
       "title": "手写 Promise.all。",
       "file": "01-javascript.md",
-      "line": 7799,
+      "line": 7579,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -440,7 +440,7 @@
       "id": "FB-01-CO-A-001",
       "title": "解释 `Promise` 的链式调用原理。",
       "file": "01-javascript.md",
-      "line": 7874,
+      "line": 7654,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -449,7 +449,7 @@
       "id": "FB-01-CO-A-001",
       "title": "解释 `Promise` 的链式调用原理。",
       "file": "01-javascript.md",
-      "line": 7874,
+      "line": 7654,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -458,7 +458,7 @@
       "id": "FB-01-CO-A-001",
       "title": "解释 `Promise` 的链式调用原理。",
       "file": "01-javascript.md",
-      "line": 7874,
+      "line": 7654,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -467,7 +467,7 @@
       "id": "FB-01-CA-A-002",
       "title": "`setTimeout` 一定准时执行吗？",
       "file": "01-javascript.md",
-      "line": 7919,
+      "line": 7699,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -476,7 +476,7 @@
       "id": "FB-01-CA-A-002",
       "title": "`setTimeout` 一定准时执行吗？",
       "file": "01-javascript.md",
-      "line": 7919,
+      "line": 7699,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -485,7 +485,7 @@
       "id": "FB-01-CO-A-002",
       "title": "`for...of` 和 `for...in` 的区别？",
       "file": "01-javascript.md",
-      "line": 7968,
+      "line": 7748,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -494,7 +494,7 @@
       "id": "FB-01-CO-A-002",
       "title": "`for...of` 和 `for...in` 的区别？",
       "file": "01-javascript.md",
-      "line": 7968,
+      "line": 7748,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -503,7 +503,7 @@
       "id": "FB-01-CO-A-003",
       "title": "解释 `Object.defineProperty` 和 `Proxy` 的区别。",
       "file": "01-javascript.md",
-      "line": 8015,
+      "line": 7795,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -512,7 +512,7 @@
       "id": "FB-01-CO-A-003",
       "title": "解释 `Object.defineProperty` 和 `Proxy` 的区别。",
       "file": "01-javascript.md",
-      "line": 8015,
+      "line": 7795,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -521,7 +521,7 @@
       "id": "FB-01-CD-A-004",
       "title": "手写一个防抖（debounce）函数。",
       "file": "01-javascript.md",
-      "line": 8064,
+      "line": 7844,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -530,7 +530,7 @@
       "id": "FB-01-CD-A-004",
       "title": "手写一个防抖（debounce）函数。",
       "file": "01-javascript.md",
-      "line": 8064,
+      "line": 7844,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -539,7 +539,7 @@
       "id": "FB-01-CO-A-004",
       "title": "解释 `Symbol` 的用途。",
       "file": "01-javascript.md",
-      "line": 8133,
+      "line": 7913,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -548,7 +548,7 @@
       "id": "FB-01-CO-A-004",
       "title": "解释 `Symbol` 的用途。",
       "file": "01-javascript.md",
-      "line": 8133,
+      "line": 7913,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -557,7 +557,7 @@
       "id": "FB-01-CO-A-004",
       "title": "解释 `Symbol` 的用途。",
       "file": "01-javascript.md",
-      "line": 8133,
+      "line": 7913,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -566,7 +566,7 @@
       "id": "FB-01-CD-A-006",
       "title": "实现函数柯里化（curry）和函数组合（compose）。",
       "file": "01-javascript.md",
-      "line": 8591,
+      "line": 8367,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -575,7 +575,7 @@
       "id": "FB-01-CO-A-012",
       "title": "Object.is 与 === 有什么区别？",
       "file": "01-javascript.md",
-      "line": 8753,
+      "line": 8529,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -584,7 +584,7 @@
       "id": "FB-01-CO-A-012",
       "title": "Object.is 与 === 有什么区别？",
       "file": "01-javascript.md",
-      "line": 8753,
+      "line": 8529,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -593,7 +593,7 @@
       "id": "FB-01-CO-A-012",
       "title": "Object.is 与 === 有什么区别？",
       "file": "01-javascript.md",
-      "line": 8753,
+      "line": 8529,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -602,7 +602,7 @@
       "id": "FB-01-CD-A-009",
       "title": "手写 Promise.race",
       "file": "01-javascript.md",
-      "line": 8797,
+      "line": 8573,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -611,7 +611,7 @@
       "id": "FB-01-CD-A-009",
       "title": "手写 Promise.race",
       "file": "01-javascript.md",
-      "line": 8797,
+      "line": 8573,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -620,7 +620,7 @@
       "id": "FB-01-CD-A-009",
       "title": "手写 Promise.race",
       "file": "01-javascript.md",
-      "line": 8797,
+      "line": 8573,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -629,7 +629,7 @@
       "id": "FB-01-CD-A-010",
       "title": "手写 Promise.any",
       "file": "01-javascript.md",
-      "line": 8836,
+      "line": 8612,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -638,7 +638,7 @@
       "id": "FB-01-CD-A-010",
       "title": "手写 Promise.any",
       "file": "01-javascript.md",
-      "line": 8836,
+      "line": 8612,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -647,7 +647,7 @@
       "id": "FB-01-CD-A-010",
       "title": "手写 Promise.any",
       "file": "01-javascript.md",
-      "line": 8836,
+      "line": 8612,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -656,7 +656,7 @@
       "id": "FB-01-CO-A-013",
       "title": "ArrayBuffer、SharedArrayBuffer 和 Atomics 各是什么？",
       "file": "01-javascript.md",
-      "line": 8882,
+      "line": 8658,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -665,7 +665,7 @@
       "id": "FB-01-CO-A-013",
       "title": "ArrayBuffer、SharedArrayBuffer 和 Atomics 各是什么？",
       "file": "01-javascript.md",
-      "line": 8882,
+      "line": 8658,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -674,7 +674,7 @@
       "id": "FB-01-CO-A-013",
       "title": "ArrayBuffer、SharedArrayBuffer 和 Atomics 各是什么？",
       "file": "01-javascript.md",
-      "line": 8882,
+      "line": 8658,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -683,7 +683,7 @@
       "id": "FB-01-CD-A-011",
       "title": "手写一个 sleep / delay 函数",
       "file": "01-javascript.md",
-      "line": 8921,
+      "line": 8697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -692,7 +692,7 @@
       "id": "FB-01-CD-A-011",
       "title": "手写一个 sleep / delay 函数",
       "file": "01-javascript.md",
-      "line": 8921,
+      "line": 8697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -701,7 +701,7 @@
       "id": "FB-01-CD-A-011",
       "title": "手写一个 sleep / delay 函数",
       "file": "01-javascript.md",
-      "line": 8921,
+      "line": 8697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -710,7 +710,7 @@
       "id": "FB-01-CO-A-014",
       "title": "什么是尾调用优化？JavaScript 中有什么限制？",
       "file": "01-javascript.md",
-      "line": 8962,
+      "line": 8738,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -719,7 +719,7 @@
       "id": "FB-01-CO-A-014",
       "title": "什么是尾调用优化？JavaScript 中有什么限制？",
       "file": "01-javascript.md",
-      "line": 8962,
+      "line": 8738,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -728,7 +728,7 @@
       "id": "FB-01-CO-A-014",
       "title": "什么是尾调用优化？JavaScript 中有什么限制？",
       "file": "01-javascript.md",
-      "line": 8962,
+      "line": 8738,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -737,7 +737,7 @@
       "id": "FB-01-CD-A-012",
       "title": "手写一个 JSONP 函数",
       "file": "01-javascript.md",
-      "line": 9008,
+      "line": 8784,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -746,7 +746,7 @@
       "id": "FB-01-CD-A-012",
       "title": "手写一个 JSONP 函数",
       "file": "01-javascript.md",
-      "line": 9008,
+      "line": 8784,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -755,7 +755,7 @@
       "id": "FB-01-CD-A-012",
       "title": "手写一个 JSONP 函数",
       "file": "01-javascript.md",
-      "line": 9008,
+      "line": 8784,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -764,7 +764,7 @@
       "id": "FB-01-CO-A-015",
       "title": "Symbol.iterator 与 Generator 的关系是什么？",
       "file": "01-javascript.md",
-      "line": 9057,
+      "line": 8833,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -773,7 +773,7 @@
       "id": "FB-01-CO-A-015",
       "title": "Symbol.iterator 与 Generator 的关系是什么？",
       "file": "01-javascript.md",
-      "line": 9057,
+      "line": 8833,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -782,7 +782,7 @@
       "id": "FB-01-CO-A-015",
       "title": "Symbol.iterator 与 Generator 的关系是什么？",
       "file": "01-javascript.md",
-      "line": 9057,
+      "line": 8833,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -791,7 +791,7 @@
       "id": "FB-01-CD-A-013",
       "title": "手写一个 JSON.parse 的简化版",
       "file": "01-javascript.md",
-      "line": 9105,
+      "line": 8881,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -800,7 +800,7 @@
       "id": "FB-01-CD-A-013",
       "title": "手写一个 JSON.parse 的简化版",
       "file": "01-javascript.md",
-      "line": 9105,
+      "line": 8881,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -809,7 +809,7 @@
       "id": "FB-01-CD-A-013",
       "title": "手写一个 JSON.parse 的简化版",
       "file": "01-javascript.md",
-      "line": 9105,
+      "line": 8881,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -818,7 +818,7 @@
       "id": "FB-01-CO-A-016",
       "title": "eval、Function 构造函数和 new Function 有什么安全风险？",
       "file": "01-javascript.md",
-      "line": 9229,
+      "line": 9005,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -827,7 +827,7 @@
       "id": "FB-01-CO-A-016",
       "title": "eval、Function 构造函数和 new Function 有什么安全风险？",
       "file": "01-javascript.md",
-      "line": 9229,
+      "line": 9005,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -836,7 +836,7 @@
       "id": "FB-01-CO-A-016",
       "title": "eval、Function 构造函数和 new Function 有什么安全风险？",
       "file": "01-javascript.md",
-      "line": 9229,
+      "line": 9005,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -845,7 +845,7 @@
       "id": "FB-01-CD-A-014",
       "title": "手写一个模板字符串解析器",
       "file": "01-javascript.md",
-      "line": 9272,
+      "line": 9048,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -854,7 +854,7 @@
       "id": "FB-01-CD-A-014",
       "title": "手写一个模板字符串解析器",
       "file": "01-javascript.md",
-      "line": 9272,
+      "line": 9048,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -863,7 +863,7 @@
       "id": "FB-01-CD-A-014",
       "title": "手写一个模板字符串解析器",
       "file": "01-javascript.md",
-      "line": 9272,
+      "line": 9048,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -872,7 +872,7 @@
       "id": "FB-01-CO-A-017",
       "title": "import.meta 和动态 import 有什么作用？",
       "file": "01-javascript.md",
-      "line": 9312,
+      "line": 9088,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -881,7 +881,7 @@
       "id": "FB-01-CO-A-017",
       "title": "import.meta 和动态 import 有什么作用？",
       "file": "01-javascript.md",
-      "line": 9312,
+      "line": 9088,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -890,7 +890,7 @@
       "id": "FB-01-CO-A-017",
       "title": "import.meta 和动态 import 有什么作用？",
       "file": "01-javascript.md",
-      "line": 9312,
+      "line": 9088,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -899,7 +899,7 @@
       "id": "FB-01-CD-A-015",
       "title": "手写一个 EventEmitter（发布订阅）",
       "file": "01-javascript.md",
-      "line": 9361,
+      "line": 9137,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -908,7 +908,7 @@
       "id": "FB-01-CD-A-015",
       "title": "手写一个 EventEmitter（发布订阅）",
       "file": "01-javascript.md",
-      "line": 9361,
+      "line": 9137,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -917,34 +917,7 @@
       "id": "FB-01-CD-A-015",
       "title": "手写一个 EventEmitter（发布订阅）",
       "file": "01-javascript.md",
-      "line": 9361,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「参考资源」"
-    },
-    {
-      "id": "FB-01-CD-A-007",
-      "title": "手写一个 `Promise.all`，并说明其特点。",
-      "file": "01-javascript.md",
-      "line": 15572,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「延伸追问」"
-    },
-    {
-      "id": "FB-01-CD-A-007",
-      "title": "手写一个 `Promise.all`，并说明其特点。",
-      "file": "01-javascript.md",
-      "line": 15572,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「相关题目」"
-    },
-    {
-      "id": "FB-01-CD-A-007",
-      "title": "手写一个 `Promise.all`，并说明其特点。",
-      "file": "01-javascript.md",
-      "line": 15572,
+      "line": 9137,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -953,7 +926,7 @@
       "id": "FB-01-CO-A-009",
       "title": "如何理解 `this` 的绑定规则？优先级是怎样的？",
       "file": "01-javascript.md",
-      "line": 15640,
+      "line": 15142,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -962,7 +935,7 @@
       "id": "FB-01-CO-A-009",
       "title": "如何理解 `this` 的绑定规则？优先级是怎样的？",
       "file": "01-javascript.md",
-      "line": 15640,
+      "line": 15142,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -971,7 +944,7 @@
       "id": "FB-01-CO-A-009",
       "title": "如何理解 `this` 的绑定规则？优先级是怎样的？",
       "file": "01-javascript.md",
-      "line": 15640,
+      "line": 15142,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -980,7 +953,7 @@
       "id": "FB-01-CO-A-010",
       "title": "原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？",
       "file": "01-javascript.md",
-      "line": 15706,
+      "line": 15208,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -989,7 +962,7 @@
       "id": "FB-01-CO-A-010",
       "title": "原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？",
       "file": "01-javascript.md",
-      "line": 15706,
+      "line": 15208,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -998,7 +971,7 @@
       "id": "FB-01-CO-A-010",
       "title": "原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？",
       "file": "01-javascript.md",
-      "line": 15706,
+      "line": 15208,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1007,7 +980,7 @@
       "id": "FB-01-CP-A-001",
       "title": "ES6 模块与 CommonJS 模块有什么区别？",
       "file": "01-javascript.md",
-      "line": 15760,
+      "line": 15262,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1016,7 +989,7 @@
       "id": "FB-01-CP-A-001",
       "title": "ES6 模块与 CommonJS 模块有什么区别？",
       "file": "01-javascript.md",
-      "line": 15760,
+      "line": 15262,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1025,7 +998,7 @@
       "id": "FB-01-CP-A-001",
       "title": "ES6 模块与 CommonJS 模块有什么区别？",
       "file": "01-javascript.md",
-      "line": 15760,
+      "line": 15262,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1034,7 +1007,7 @@
       "id": "FB-01-CA-A-004",
       "title": "解释 `async/await` 的执行过程，下面代码输出什么？",
       "file": "01-javascript.md",
-      "line": 15806,
+      "line": 15308,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1043,7 +1016,7 @@
       "id": "FB-01-CA-A-004",
       "title": "解释 `async/await` 的执行过程，下面代码输出什么？",
       "file": "01-javascript.md",
-      "line": 15806,
+      "line": 15308,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1052,7 +1025,7 @@
       "id": "FB-01-CA-A-004",
       "title": "解释 `async/await` 的执行过程，下面代码输出什么？",
       "file": "01-javascript.md",
-      "line": 15806,
+      "line": 15308,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1061,7 +1034,7 @@
       "id": "FB-01-CO-A-011",
       "title": "解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？",
       "file": "01-javascript.md",
-      "line": 15886,
+      "line": 15388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1070,7 +1043,7 @@
       "id": "FB-01-CO-A-011",
       "title": "解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？",
       "file": "01-javascript.md",
-      "line": 15886,
+      "line": 15388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1079,7 +1052,7 @@
       "id": "FB-01-CO-A-011",
       "title": "解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？",
       "file": "01-javascript.md",
-      "line": 15886,
+      "line": 15388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1088,7 +1061,7 @@
       "id": "FB-01-CD-A-008",
       "title": "什么是函数柯里化（Currying）？手写实现。",
       "file": "01-javascript.md",
-      "line": 15937,
+      "line": 15439,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1097,7 +1070,7 @@
       "id": "FB-01-CD-A-008",
       "title": "什么是函数柯里化（Currying）？手写实现。",
       "file": "01-javascript.md",
-      "line": 15937,
+      "line": 15439,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1106,7 +1079,7 @@
       "id": "FB-01-CD-A-008",
       "title": "什么是函数柯里化（Currying）？手写实现。",
       "file": "01-javascript.md",
-      "line": 15937,
+      "line": 15439,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1115,7 +1088,7 @@
       "id": "FB-01-CO-P-001",
       "title": "解释 V8 的垃圾回收机制。",
       "file": "01-javascript.md",
-      "line": 16001,
+      "line": 15503,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1124,7 +1097,7 @@
       "id": "FB-01-CO-P-002",
       "title": "解释 JavaScript 的事件循环（Event Loop）完整机制。",
       "file": "01-javascript.md",
-      "line": 16056,
+      "line": 15558,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1133,7 +1106,7 @@
       "id": "FB-01-CD-P-001",
       "title": "手写一个符合 Promise/A+ 规范的 Promise。",
       "file": "01-javascript.md",
-      "line": 16113,
+      "line": 15615,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1142,7 +1115,7 @@
       "id": "FB-01-CD-P-001",
       "title": "手写一个符合 Promise/A+ 规范的 Promise。",
       "file": "01-javascript.md",
-      "line": 16113,
+      "line": 15615,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1151,7 +1124,7 @@
       "id": "FB-01-CO-P-003",
       "title": "解释 JavaScript 的模块化发展历程。",
       "file": "01-javascript.md",
-      "line": 16289,
+      "line": 15791,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1160,7 +1133,7 @@
       "id": "FB-01-CO-P-003",
       "title": "解释 JavaScript 的模块化发展历程。",
       "file": "01-javascript.md",
-      "line": 16289,
+      "line": 15791,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1169,7 +1142,7 @@
       "id": "FB-01-CA-P-001",
       "title": "下面代码的输出是什么？（async/await 执行顺序）",
       "file": "01-javascript.md",
-      "line": 16338,
+      "line": 15840,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1178,7 +1151,7 @@
       "id": "FB-01-CA-P-001",
       "title": "下面代码的输出是什么？（async/await 执行顺序）",
       "file": "01-javascript.md",
-      "line": 16338,
+      "line": 15840,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1187,7 +1160,7 @@
       "id": "FB-01-CD-P-002",
       "title": "手写一个 LRU Cache。",
       "file": "01-javascript.md",
-      "line": 16399,
+      "line": 15901,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1196,7 +1169,7 @@
       "id": "FB-01-CD-P-002",
       "title": "手写一个 LRU Cache。",
       "file": "01-javascript.md",
-      "line": 16399,
+      "line": 15901,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1205,7 +1178,7 @@
       "id": "FB-01-CO-P-004",
       "title": "解释 `Generator` 和 `Iterator` 的关系。",
       "file": "01-javascript.md",
-      "line": 16463,
+      "line": 15965,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1214,7 +1187,7 @@
       "id": "FB-01-CO-P-004",
       "title": "解释 `Generator` 和 `Iterator` 的关系。",
       "file": "01-javascript.md",
-      "line": 16463,
+      "line": 15965,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1223,7 +1196,7 @@
       "id": "FB-01-CO-P-004",
       "title": "解释 `Generator` 和 `Iterator` 的关系。",
       "file": "01-javascript.md",
-      "line": 16463,
+      "line": 15965,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1232,7 +1205,7 @@
       "id": "FB-01-CO-P-009",
       "title": "Top-level await 是什么？有什么兼容和降级方案？",
       "file": "01-javascript.md",
-      "line": 16882,
+      "line": 16380,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1241,7 +1214,7 @@
       "id": "FB-01-CO-P-009",
       "title": "Top-level await 是什么？有什么兼容和降级方案？",
       "file": "01-javascript.md",
-      "line": 16882,
+      "line": 16380,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1250,7 +1223,7 @@
       "id": "FB-01-CO-P-009",
       "title": "Top-level await 是什么？有什么兼容和降级方案？",
       "file": "01-javascript.md",
-      "line": 16882,
+      "line": 16380,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1259,7 +1232,7 @@
       "id": "FB-01-CD-P-006",
       "title": "手写一个带并发限制的异步任务调度器",
       "file": "01-javascript.md",
-      "line": 16932,
+      "line": 16430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1268,7 +1241,7 @@
       "id": "FB-01-CD-P-006",
       "title": "手写一个带并发限制的异步任务调度器",
       "file": "01-javascript.md",
-      "line": 16932,
+      "line": 16430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1277,7 +1250,7 @@
       "id": "FB-01-CD-P-006",
       "title": "手写一个带并发限制的异步任务调度器",
       "file": "01-javascript.md",
-      "line": 16932,
+      "line": 16430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1286,7 +1259,7 @@
       "id": "FB-01-CO-P-010",
       "title": "Temporal API 是什么？它解决了 Date 的哪些问题？",
       "file": "01-javascript.md",
-      "line": 16980,
+      "line": 16478,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1295,7 +1268,7 @@
       "id": "FB-01-CO-P-010",
       "title": "Temporal API 是什么？它解决了 Date 的哪些问题？",
       "file": "01-javascript.md",
-      "line": 16980,
+      "line": 16478,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1304,7 +1277,7 @@
       "id": "FB-01-CO-P-010",
       "title": "Temporal API 是什么？它解决了 Date 的哪些问题？",
       "file": "01-javascript.md",
-      "line": 16980,
+      "line": 16478,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1313,7 +1286,7 @@
       "id": "FB-01-SC-P-002",
       "title": "设计一个前端路由拦截与权限校验系统",
       "file": "01-javascript.md",
-      "line": 17033,
+      "line": 16531,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1322,7 +1295,7 @@
       "id": "FB-01-SC-P-002",
       "title": "设计一个前端路由拦截与权限校验系统",
       "file": "01-javascript.md",
-      "line": 17033,
+      "line": 16531,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1331,7 +1304,7 @@
       "id": "FB-01-SC-P-002",
       "title": "设计一个前端路由拦截与权限校验系统",
       "file": "01-javascript.md",
-      "line": 17033,
+      "line": 16531,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1340,7 +1313,7 @@
       "id": "FB-01-PE-P-001",
       "title": "V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。",
       "file": "01-javascript.md",
-      "line": 17088,
+      "line": 16586,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1349,7 +1322,7 @@
       "id": "FB-01-PE-P-001",
       "title": "V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。",
       "file": "01-javascript.md",
-      "line": 17088,
+      "line": 16586,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1358,7 +1331,7 @@
       "id": "FB-01-PE-P-001",
       "title": "V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。",
       "file": "01-javascript.md",
-      "line": 17088,
+      "line": 16586,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1367,7 +1340,7 @@
       "id": "FB-01-SD-P-001",
       "title": "设计一个支持取消的 Promise，并解释实现原理。",
       "file": "01-javascript.md",
-      "line": 17139,
+      "line": 16637,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1376,7 +1349,7 @@
       "id": "FB-01-SD-P-001",
       "title": "设计一个支持取消的 Promise，并解释实现原理。",
       "file": "01-javascript.md",
-      "line": 17139,
+      "line": 16637,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1385,7 +1358,7 @@
       "id": "FB-01-SD-P-001",
       "title": "设计一个支持取消的 Promise，并解释实现原理。",
       "file": "01-javascript.md",
-      "line": 17139,
+      "line": 16637,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1394,7 +1367,7 @@
       "id": "FB-01-CD-P-004",
       "title": "如何实现一个响应式系统（类似 Vue3 的 reactive）？",
       "file": "01-javascript.md",
-      "line": 17199,
+      "line": 16697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1403,7 +1376,7 @@
       "id": "FB-01-CD-P-004",
       "title": "如何实现一个响应式系统（类似 Vue3 的 reactive）？",
       "file": "01-javascript.md",
-      "line": 17199,
+      "line": 16697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1412,7 +1385,7 @@
       "id": "FB-01-CD-P-004",
       "title": "如何实现一个响应式系统（类似 Vue3 的 reactive）？",
       "file": "01-javascript.md",
-      "line": 17199,
+      "line": 16697,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1421,7 +1394,7 @@
       "id": "FB-01-CO-P-007",
       "title": "解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？",
       "file": "01-javascript.md",
-      "line": 17285,
+      "line": 16783,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1430,7 +1403,7 @@
       "id": "FB-01-CO-P-007",
       "title": "解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？",
       "file": "01-javascript.md",
-      "line": 17285,
+      "line": 16783,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1439,7 +1412,7 @@
       "id": "FB-01-CO-P-007",
       "title": "解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？",
       "file": "01-javascript.md",
-      "line": 17285,
+      "line": 16783,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1448,7 +1421,7 @@
       "id": "FB-01-CP-P-001",
       "title": "解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？",
       "file": "01-javascript.md",
-      "line": 17337,
+      "line": 16835,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1457,7 +1430,7 @@
       "id": "FB-01-CP-P-001",
       "title": "解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？",
       "file": "01-javascript.md",
-      "line": 17337,
+      "line": 16835,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1466,7 +1439,7 @@
       "id": "FB-01-CP-P-001",
       "title": "解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？",
       "file": "01-javascript.md",
-      "line": 17337,
+      "line": 16835,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1475,7 +1448,7 @@
       "id": "FB-01-SD-P-002",
       "title": "如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。",
       "file": "01-javascript.md",
-      "line": 17385,
+      "line": 16883,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1484,7 +1457,7 @@
       "id": "FB-01-SD-P-002",
       "title": "如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。",
       "file": "01-javascript.md",
-      "line": 17385,
+      "line": 16883,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1493,7 +1466,7 @@
       "id": "FB-01-SD-P-002",
       "title": "如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。",
       "file": "01-javascript.md",
-      "line": 17385,
+      "line": 16883,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1502,7 +1475,7 @@
       "id": "FB-01-CD-P-005",
       "title": "手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？",
       "file": "01-javascript.md",
-      "line": 17446,
+      "line": 16944,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1511,7 +1484,7 @@
       "id": "FB-01-CD-P-005",
       "title": "手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？",
       "file": "01-javascript.md",
-      "line": 17446,
+      "line": 16944,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1520,7 +1493,7 @@
       "id": "FB-01-CD-P-005",
       "title": "手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？",
       "file": "01-javascript.md",
-      "line": 17446,
+      "line": 16944,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1529,7 +1502,7 @@
       "id": "FB-01-CO-P-008",
       "title": "什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？",
       "file": "01-javascript.md",
-      "line": 17536,
+      "line": 17034,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1538,7 +1511,7 @@
       "id": "FB-01-CO-P-008",
       "title": "什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？",
       "file": "01-javascript.md",
-      "line": 17536,
+      "line": 17034,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1547,7 +1520,7 @@
       "id": "FB-01-CO-P-008",
       "title": "什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？",
       "file": "01-javascript.md",
-      "line": 17536,
+      "line": 17034,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1556,7 +1529,7 @@
       "id": "FB-01-SC-P-001",
       "title": "什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？",
       "file": "01-javascript.md",
-      "line": 17601,
+      "line": 17099,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -1565,7 +1538,7 @@
       "id": "FB-01-SC-P-001",
       "title": "什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？",
       "file": "01-javascript.md",
-      "line": 17601,
+      "line": 17099,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1574,7 +1547,7 @@
       "id": "FB-01-SC-P-001",
       "title": "什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？",
       "file": "01-javascript.md",
-      "line": 17601,
+      "line": 17099,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1583,7 +1556,7 @@
       "id": "FB-01-SD-R-001",
       "title": "如何设计一个前端代码执行沙箱？",
       "file": "01-javascript.md",
-      "line": 17662,
+      "line": 17158,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1592,7 +1565,7 @@
       "id": "FB-01-SD-R-001",
       "title": "如何设计一个前端代码执行沙箱？",
       "file": "01-javascript.md",
-      "line": 17662,
+      "line": 17158,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1601,7 +1574,7 @@
       "id": "FB-01-SD-R-002",
       "title": "如何设计一个前端脚本加载器？",
       "file": "01-javascript.md",
-      "line": 17730,
+      "line": 17226,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1610,7 +1583,7 @@
       "id": "FB-01-SD-R-002",
       "title": "如何设计一个前端脚本加载器？",
       "file": "01-javascript.md",
-      "line": 17730,
+      "line": 17226,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1619,7 +1592,7 @@
       "id": "FB-01-SC-R-001",
       "title": "在低代码平台中，如何安全执行用户自定义的 JavaScript 逻辑？",
       "file": "01-javascript.md",
-      "line": 17839,
+      "line": 17335,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1628,7 +1601,7 @@
       "id": "FB-01-SC-R-001",
       "title": "在低代码平台中，如何安全执行用户自定义的 JavaScript 逻辑？",
       "file": "01-javascript.md",
-      "line": 17839,
+      "line": 17335,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -1637,7 +1610,7 @@
       "id": "FB-01-CP-R-001",
       "title": "从架构师角度，如何为大型前端团队制定 JavaScript 代码规范？",
       "file": "01-javascript.md",
-      "line": 17904,
+      "line": 17400,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -1646,7 +1619,7 @@
       "id": "FB-01-CP-R-001",
       "title": "从架构师角度，如何为大型前端团队制定 JavaScript 代码规范？",
       "file": "01-javascript.md",
-      "line": 17904,
+      "line": 17400,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2417,19 +2390,10 @@
       "message": "缺少推荐段落「相关题目」"
     },
     {
-      "id": "FB-02-CO-P-008",
-      "title": "TypeScript 的类型兼容性是基于名义类型还是结构类型？",
-      "file": "02-typescript.md",
-      "line": 3242,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「参考资源」"
-    },
-    {
       "id": "FB-02-CO-P-009",
       "title": "`tsconfig.json` 中的 `strict` 模式包含哪些选项？",
       "file": "02-typescript.md",
-      "line": 3316,
+      "line": 3241,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2438,7 +2402,7 @@
       "id": "FB-02-CD-P-002",
       "title": "手写一个类型安全的事件总线（Event Bus）",
       "file": "02-typescript.md",
-      "line": 3380,
+      "line": 3305,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2447,7 +2411,7 @@
       "id": "FB-02-CD-P-002",
       "title": "手写一个类型安全的事件总线（Event Bus）",
       "file": "02-typescript.md",
-      "line": 3380,
+      "line": 3305,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2456,7 +2420,7 @@
       "id": "FB-02-CO-P-010",
       "title": "Declaration Files（.d.ts）的作用是什么？",
       "file": "02-typescript.md",
-      "line": 3467,
+      "line": 3392,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2465,7 +2429,7 @@
       "id": "FB-02-CO-P-015",
       "title": "TypeScript 的类型兼容性是基于结构类型还是名义类型？",
       "file": "02-typescript.md",
-      "line": 3528,
+      "line": 3453,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2474,7 +2438,7 @@
       "id": "FB-02-CO-P-015",
       "title": "TypeScript 的类型兼容性是基于结构类型还是名义类型？",
       "file": "02-typescript.md",
-      "line": 3528,
+      "line": 3453,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2483,7 +2447,7 @@
       "id": "FB-02-CO-P-015",
       "title": "TypeScript 的类型兼容性是基于结构类型还是名义类型？",
       "file": "02-typescript.md",
-      "line": 3528,
+      "line": 3453,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2492,7 +2456,7 @@
       "id": "FB-02-CO-P-016",
       "title": "TypeScript Compiler API 可以做什么？请举一个应用场景。",
       "file": "02-typescript.md",
-      "line": 3585,
+      "line": 3510,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2501,7 +2465,7 @@
       "id": "FB-02-CO-P-016",
       "title": "TypeScript Compiler API 可以做什么？请举一个应用场景。",
       "file": "02-typescript.md",
-      "line": 3585,
+      "line": 3510,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2510,7 +2474,7 @@
       "id": "FB-02-CO-P-016",
       "title": "TypeScript Compiler API 可以做什么？请举一个应用场景。",
       "file": "02-typescript.md",
-      "line": 3585,
+      "line": 3510,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2519,7 +2483,7 @@
       "id": "FB-02-CO-P-017",
       "title": "什么是递归类型？使用递归类型要注意什么？",
       "file": "02-typescript.md",
-      "line": 3644,
+      "line": 3569,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2528,7 +2492,7 @@
       "id": "FB-02-CO-P-017",
       "title": "什么是递归类型？使用递归类型要注意什么？",
       "file": "02-typescript.md",
-      "line": 3644,
+      "line": 3569,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2537,7 +2501,7 @@
       "id": "FB-02-CO-P-017",
       "title": "什么是递归类型？使用递归类型要注意什么？",
       "file": "02-typescript.md",
-      "line": 3644,
+      "line": 3569,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2546,7 +2510,7 @@
       "id": "FB-02-CO-P-018",
       "title": "制定一个从 JavaScript 迁移到 TypeScript 的方案",
       "file": "02-typescript.md",
-      "line": 3698,
+      "line": 3623,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2555,7 +2519,7 @@
       "id": "FB-02-CO-P-018",
       "title": "制定一个从 JavaScript 迁移到 TypeScript 的方案",
       "file": "02-typescript.md",
-      "line": 3698,
+      "line": 3623,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2564,7 +2528,7 @@
       "id": "FB-02-CO-P-018",
       "title": "制定一个从 JavaScript 迁移到 TypeScript 的方案",
       "file": "02-typescript.md",
-      "line": 3698,
+      "line": 3623,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2573,7 +2537,7 @@
       "id": "FB-02-CO-P-019",
       "title": "如何在类型安全与开发效率之间取得平衡？",
       "file": "02-typescript.md",
-      "line": 3740,
+      "line": 3665,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2582,7 +2546,7 @@
       "id": "FB-02-CO-P-019",
       "title": "如何在类型安全与开发效率之间取得平衡？",
       "file": "02-typescript.md",
-      "line": 3740,
+      "line": 3665,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2591,7 +2555,7 @@
       "id": "FB-02-CO-P-019",
       "title": "如何在类型安全与开发效率之间取得平衡？",
       "file": "02-typescript.md",
-      "line": 3740,
+      "line": 3665,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2600,7 +2564,7 @@
       "id": "FB-02-CO-P-020",
       "title": "TypeScript 装饰器有哪些类型？其原理是什么？",
       "file": "02-typescript.md",
-      "line": 3782,
+      "line": 3707,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2609,7 +2573,7 @@
       "id": "FB-02-CO-P-020",
       "title": "TypeScript 装饰器有哪些类型？其原理是什么？",
       "file": "02-typescript.md",
-      "line": 3782,
+      "line": 3707,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2618,7 +2582,7 @@
       "id": "FB-02-CO-P-020",
       "title": "TypeScript 装饰器有哪些类型？其原理是什么？",
       "file": "02-typescript.md",
-      "line": 3782,
+      "line": 3707,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2627,7 +2591,7 @@
       "id": "FB-02-CO-P-021",
       "title": "类型体操的度在哪里？如何保持可维护性？",
       "file": "02-typescript.md",
-      "line": 3836,
+      "line": 3761,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2636,7 +2600,7 @@
       "id": "FB-02-CO-P-021",
       "title": "类型体操的度在哪里？如何保持可维护性？",
       "file": "02-typescript.md",
-      "line": 3836,
+      "line": 3761,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2645,7 +2609,7 @@
       "id": "FB-02-CO-P-021",
       "title": "类型体操的度在哪里？如何保持可维护性？",
       "file": "02-typescript.md",
-      "line": 3836,
+      "line": 3761,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2654,7 +2618,7 @@
       "id": "FB-02-PE-R-001",
       "title": "如何优化大型 TypeScript 项目的编译性能？",
       "file": "02-typescript.md",
-      "line": 3886,
+      "line": 3811,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2663,7 +2627,7 @@
       "id": "FB-02-SD-R-001",
       "title": "如何为大型前端项目设计类型系统架构？",
       "file": "02-typescript.md",
-      "line": 3966,
+      "line": 3891,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2672,34 +2636,34 @@
       "id": "FB-02-SD-R-001",
       "title": "如何为大型前端项目设计类型系统架构？",
       "file": "02-typescript.md",
+      "line": 3891,
+      "severity": "warning",
+      "check": "missing-optional",
+      "message": "缺少推荐段落「参考资源」"
+    },
+    {
+      "id": "FB-02-EN-R-001",
+      "title": "Monorepo 中 TypeScript 配置应该如何设计？",
+      "file": "02-typescript.md",
+      "line": 3966,
+      "severity": "warning",
+      "check": "missing-optional",
+      "message": "缺少推荐段落「相关题目」"
+    },
+    {
+      "id": "FB-02-EN-R-001",
+      "title": "Monorepo 中 TypeScript 配置应该如何设计？",
+      "file": "02-typescript.md",
       "line": 3966,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
     },
     {
-      "id": "FB-02-EN-R-001",
-      "title": "Monorepo 中 TypeScript 配置应该如何设计？",
-      "file": "02-typescript.md",
-      "line": 4041,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「相关题目」"
-    },
-    {
-      "id": "FB-02-EN-R-001",
-      "title": "Monorepo 中 TypeScript 配置应该如何设计？",
-      "file": "02-typescript.md",
-      "line": 4041,
-      "severity": "warning",
-      "check": "missing-optional",
-      "message": "缺少推荐段落「参考资源」"
-    },
-    {
       "id": "FB-02-SD-R-002",
       "title": "如何设计类型安全的 API Client？",
       "file": "02-typescript.md",
-      "line": 4121,
+      "line": 4046,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2708,7 +2672,7 @@
       "id": "FB-02-SD-R-002",
       "title": "如何设计类型安全的 API Client？",
       "file": "02-typescript.md",
-      "line": 4121,
+      "line": 4046,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2717,7 +2681,7 @@
       "id": "FB-02-SD-R-003",
       "title": "如何在企业级应用中合理使用 Decorators？",
       "file": "02-typescript.md",
-      "line": 4211,
+      "line": 4136,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2726,7 +2690,7 @@
       "id": "FB-02-SC-R-001",
       "title": "如何制定一个从 JavaScript 迁移到 TypeScript 的方案？",
       "file": "02-typescript.md",
-      "line": 4288,
+      "line": 4213,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2735,7 +2699,7 @@
       "id": "FB-02-SC-R-001",
       "title": "如何制定一个从 JavaScript 迁移到 TypeScript 的方案？",
       "file": "02-typescript.md",
-      "line": 4288,
+      "line": 4213,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2744,7 +2708,7 @@
       "id": "FB-02-CP-R-001",
       "title": "如何在类型安全与开发效率（DX）之间取得平衡？",
       "file": "02-typescript.md",
-      "line": 4354,
+      "line": 4279,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2753,7 +2717,7 @@
       "id": "FB-02-CP-R-001",
       "title": "如何在类型安全与开发效率（DX）之间取得平衡？",
       "file": "02-typescript.md",
-      "line": 4354,
+      "line": 4279,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2762,7 +2726,7 @@
       "id": "FB-02-SD-R-004",
       "title": "TypeScript Compiler API 可以做什么？请设计一个应用场景。",
       "file": "02-typescript.md",
-      "line": 4419,
+      "line": 4344,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2771,7 +2735,7 @@
       "id": "FB-02-CO-B-011",
       "title": "TypeScript 和 JavaScript 有什么关系？它的核心优势是什么？",
       "file": "02-typescript.md",
-      "line": 4505,
+      "line": 4430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2780,7 +2744,7 @@
       "id": "FB-02-CO-B-011",
       "title": "TypeScript 和 JavaScript 有什么关系？它的核心优势是什么？",
       "file": "02-typescript.md",
-      "line": 4505,
+      "line": 4430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2789,7 +2753,7 @@
       "id": "FB-02-CO-B-011",
       "title": "TypeScript 和 JavaScript 有什么关系？它的核心优势是什么？",
       "file": "02-typescript.md",
-      "line": 4505,
+      "line": 4430,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2798,7 +2762,7 @@
       "id": "FB-02-CP-B-001",
       "title": "`interface` 和 `type` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4554,
+      "line": 4479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2807,7 +2771,7 @@
       "id": "FB-02-CP-B-001",
       "title": "`interface` 和 `type` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4554,
+      "line": 4479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2816,7 +2780,7 @@
       "id": "FB-02-CP-B-001",
       "title": "`interface` 和 `type` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4554,
+      "line": 4479,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2825,7 +2789,7 @@
       "id": "FB-02-CP-B-002",
       "title": "`any`、`unknown`、`never` 的区别？",
       "file": "02-typescript.md",
-      "line": 4608,
+      "line": 4533,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2834,7 +2798,7 @@
       "id": "FB-02-CP-B-002",
       "title": "`any`、`unknown`、`never` 的区别？",
       "file": "02-typescript.md",
-      "line": 4608,
+      "line": 4533,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2843,7 +2807,7 @@
       "id": "FB-02-CP-B-002",
       "title": "`any`、`unknown`、`never` 的区别？",
       "file": "02-typescript.md",
-      "line": 4608,
+      "line": 4533,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2852,7 +2816,7 @@
       "id": "FB-02-CD-B-003",
       "title": "什么是泛型？写一个实际应用的例子。",
       "file": "02-typescript.md",
-      "line": 4665,
+      "line": 4590,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2861,7 +2825,7 @@
       "id": "FB-02-CD-B-003",
       "title": "什么是泛型？写一个实际应用的例子。",
       "file": "02-typescript.md",
-      "line": 4665,
+      "line": 4590,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2870,7 +2834,7 @@
       "id": "FB-02-CD-B-003",
       "title": "什么是泛型？写一个实际应用的例子。",
       "file": "02-typescript.md",
-      "line": 4665,
+      "line": 4590,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2879,7 +2843,7 @@
       "id": "FB-02-CO-B-012",
       "title": "TypeScript 中的类型推断是什么？什么情况下需要显式注解？",
       "file": "02-typescript.md",
-      "line": 4720,
+      "line": 4645,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2888,7 +2852,7 @@
       "id": "FB-02-CO-B-012",
       "title": "TypeScript 中的类型推断是什么？什么情况下需要显式注解？",
       "file": "02-typescript.md",
-      "line": 4720,
+      "line": 4645,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2897,7 +2861,7 @@
       "id": "FB-02-CO-B-012",
       "title": "TypeScript 中的类型推断是什么？什么情况下需要显式注解？",
       "file": "02-typescript.md",
-      "line": 4720,
+      "line": 4645,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2906,7 +2870,7 @@
       "id": "FB-02-CP-B-003",
       "title": "`readonly` 和 `const` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4774,
+      "line": 4699,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2915,7 +2879,7 @@
       "id": "FB-02-CP-B-003",
       "title": "`readonly` 和 `const` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4774,
+      "line": 4699,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2924,7 +2888,7 @@
       "id": "FB-02-CP-B-003",
       "title": "`readonly` 和 `const` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4774,
+      "line": 4699,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2933,7 +2897,7 @@
       "id": "FB-02-CP-B-004",
       "title": "如何实现可选属性？`?` 和 `undefined` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4830,
+      "line": 4755,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2942,7 +2906,7 @@
       "id": "FB-02-CP-B-004",
       "title": "如何实现可选属性？`?` 和 `undefined` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4830,
+      "line": 4755,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2951,7 +2915,7 @@
       "id": "FB-02-CP-B-004",
       "title": "如何实现可选属性？`?` 和 `undefined` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 4830,
+      "line": 4755,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2960,7 +2924,7 @@
       "id": "FB-02-CD-A-004",
       "title": "什么是泛型约束？写一个带约束的泛型函数。",
       "file": "02-typescript.md",
-      "line": 4887,
+      "line": 4812,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2969,7 +2933,7 @@
       "id": "FB-02-CD-A-004",
       "title": "什么是泛型约束？写一个带约束的泛型函数。",
       "file": "02-typescript.md",
-      "line": 4887,
+      "line": 4812,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -2978,7 +2942,7 @@
       "id": "FB-02-CD-A-004",
       "title": "什么是泛型约束？写一个带约束的泛型函数。",
       "file": "02-typescript.md",
-      "line": 4887,
+      "line": 4812,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -2987,7 +2951,7 @@
       "id": "FB-02-CO-A-011",
       "title": "解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。",
       "file": "02-typescript.md",
-      "line": 4946,
+      "line": 4871,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -2996,7 +2960,7 @@
       "id": "FB-02-CO-A-011",
       "title": "解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。",
       "file": "02-typescript.md",
-      "line": 4946,
+      "line": 4871,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3005,7 +2969,7 @@
       "id": "FB-02-CO-A-011",
       "title": "解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。",
       "file": "02-typescript.md",
-      "line": 4946,
+      "line": 4871,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3014,7 +2978,7 @@
       "id": "FB-02-CD-A-005",
       "title": "什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。",
       "file": "02-typescript.md",
-      "line": 5002,
+      "line": 4927,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3023,7 +2987,7 @@
       "id": "FB-02-CD-A-005",
       "title": "什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。",
       "file": "02-typescript.md",
-      "line": 5002,
+      "line": 4927,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3032,7 +2996,7 @@
       "id": "FB-02-CD-A-005",
       "title": "什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。",
       "file": "02-typescript.md",
-      "line": 5002,
+      "line": 4927,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3041,7 +3005,7 @@
       "id": "FB-02-CD-A-006",
       "title": "解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。",
       "file": "02-typescript.md",
-      "line": 5063,
+      "line": 4988,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3050,7 +3014,7 @@
       "id": "FB-02-CD-A-006",
       "title": "解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。",
       "file": "02-typescript.md",
-      "line": 5063,
+      "line": 4988,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3059,7 +3023,7 @@
       "id": "FB-02-CD-A-006",
       "title": "解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。",
       "file": "02-typescript.md",
-      "line": 5063,
+      "line": 4988,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3068,7 +3032,7 @@
       "id": "FB-02-CD-A-007",
       "title": "什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。",
       "file": "02-typescript.md",
-      "line": 5114,
+      "line": 5039,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3077,7 +3041,7 @@
       "id": "FB-02-CD-A-007",
       "title": "什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。",
       "file": "02-typescript.md",
-      "line": 5114,
+      "line": 5039,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3086,7 +3050,7 @@
       "id": "FB-02-CD-A-007",
       "title": "什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。",
       "file": "02-typescript.md",
-      "line": 5114,
+      "line": 5039,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3095,7 +3059,7 @@
       "id": "FB-02-CO-A-012",
       "title": "解释 discriminated union（可辨识联合），并说明其优势。",
       "file": "02-typescript.md",
-      "line": 5160,
+      "line": 5085,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3104,7 +3068,7 @@
       "id": "FB-02-CO-A-012",
       "title": "解释 discriminated union（可辨识联合），并说明其优势。",
       "file": "02-typescript.md",
-      "line": 5160,
+      "line": 5085,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3113,7 +3077,7 @@
       "id": "FB-02-CO-A-012",
       "title": "解释 discriminated union（可辨识联合），并说明其优势。",
       "file": "02-typescript.md",
-      "line": 5160,
+      "line": 5085,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3122,7 +3086,7 @@
       "id": "FB-02-CO-A-013",
       "title": "如何处理第三方库没有类型声明的问题？",
       "file": "02-typescript.md",
-      "line": 5218,
+      "line": 5143,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3131,7 +3095,7 @@
       "id": "FB-02-CO-A-013",
       "title": "如何处理第三方库没有类型声明的问题？",
       "file": "02-typescript.md",
-      "line": 5218,
+      "line": 5143,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3140,7 +3104,7 @@
       "id": "FB-02-CO-A-013",
       "title": "如何处理第三方库没有类型声明的问题？",
       "file": "02-typescript.md",
-      "line": 5218,
+      "line": 5143,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3149,7 +3113,7 @@
       "id": "FB-02-CO-P-011",
       "title": "解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。",
       "file": "02-typescript.md",
-      "line": 5267,
+      "line": 5192,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3158,7 +3122,7 @@
       "id": "FB-02-CO-P-011",
       "title": "解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。",
       "file": "02-typescript.md",
-      "line": 5267,
+      "line": 5192,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3167,7 +3131,7 @@
       "id": "FB-02-CO-P-011",
       "title": "解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。",
       "file": "02-typescript.md",
-      "line": 5267,
+      "line": 5192,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3176,7 +3140,7 @@
       "id": "FB-02-CO-P-012",
       "title": "什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。",
       "file": "02-typescript.md",
-      "line": 5325,
+      "line": 5250,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3185,7 +3149,7 @@
       "id": "FB-02-CO-P-012",
       "title": "什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。",
       "file": "02-typescript.md",
-      "line": 5325,
+      "line": 5250,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3194,7 +3158,7 @@
       "id": "FB-02-CO-P-012",
       "title": "什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。",
       "file": "02-typescript.md",
-      "line": 5325,
+      "line": 5250,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3203,7 +3167,7 @@
       "id": "FB-02-SD-P-001",
       "title": "如何设计一个类型安全的前端 API 请求层？",
       "file": "02-typescript.md",
-      "line": 5390,
+      "line": 5315,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3212,7 +3176,7 @@
       "id": "FB-02-SD-P-001",
       "title": "如何设计一个类型安全的前端 API 请求层？",
       "file": "02-typescript.md",
-      "line": 5390,
+      "line": 5315,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3221,7 +3185,7 @@
       "id": "FB-02-SD-P-001",
       "title": "如何设计一个类型安全的前端 API 请求层？",
       "file": "02-typescript.md",
-      "line": 5390,
+      "line": 5315,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3230,7 +3194,7 @@
       "id": "FB-02-SC-P-001",
       "title": "解释 `declare`、`namespace`、`module` 的区别与使用场景。",
       "file": "02-typescript.md",
-      "line": 5463,
+      "line": 5388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3239,7 +3203,7 @@
       "id": "FB-02-SC-P-001",
       "title": "解释 `declare`、`namespace`、`module` 的区别与使用场景。",
       "file": "02-typescript.md",
-      "line": 5463,
+      "line": 5388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3248,7 +3212,7 @@
       "id": "FB-02-SC-P-001",
       "title": "解释 `declare`、`namespace`、`module` 的区别与使用场景。",
       "file": "02-typescript.md",
-      "line": 5463,
+      "line": 5388,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3257,7 +3221,7 @@
       "id": "FB-02-CO-P-013",
       "title": "Vue3 和 React 中是如何利用 TypeScript 类型系统的？",
       "file": "02-typescript.md",
-      "line": 5522,
+      "line": 5447,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3266,7 +3230,7 @@
       "id": "FB-02-CO-P-013",
       "title": "Vue3 和 React 中是如何利用 TypeScript 类型系统的？",
       "file": "02-typescript.md",
-      "line": 5522,
+      "line": 5447,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3275,7 +3239,7 @@
       "id": "FB-02-CO-P-013",
       "title": "Vue3 和 React 中是如何利用 TypeScript 类型系统的？",
       "file": "02-typescript.md",
-      "line": 5522,
+      "line": 5447,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3284,7 +3248,7 @@
       "id": "FB-02-SC-P-002",
       "title": "TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？",
       "file": "02-typescript.md",
-      "line": 5575,
+      "line": 5500,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3293,7 +3257,7 @@
       "id": "FB-02-SC-P-002",
       "title": "TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？",
       "file": "02-typescript.md",
-      "line": 5575,
+      "line": 5500,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3302,7 +3266,7 @@
       "id": "FB-02-SC-P-002",
       "title": "TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？",
       "file": "02-typescript.md",
-      "line": 5575,
+      "line": 5500,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3311,7 +3275,7 @@
       "id": "FB-02-CP-P-001",
       "title": "`satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 5626,
+      "line": 5551,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3320,7 +3284,7 @@
       "id": "FB-02-CP-P-001",
       "title": "`satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 5626,
+      "line": 5551,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3329,7 +3293,7 @@
       "id": "FB-02-CP-P-001",
       "title": "`satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？",
       "file": "02-typescript.md",
-      "line": 5626,
+      "line": 5551,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -3338,7 +3302,7 @@
       "id": "FB-02-CO-P-014",
       "title": "什么是 Branded Type？它解决了什么问题？",
       "file": "02-typescript.md",
-      "line": 5685,
+      "line": 5610,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「延伸追问」"
@@ -3347,7 +3311,7 @@
       "id": "FB-02-CO-P-014",
       "title": "什么是 Branded Type？它解决了什么问题？",
       "file": "02-typescript.md",
-      "line": 5685,
+      "line": 5610,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「相关题目」"
@@ -3356,7 +3320,7 @@
       "id": "FB-02-CO-P-014",
       "title": "什么是 Branded Type？它解决了什么问题？",
       "file": "02-typescript.md",
-      "line": 5685,
+      "line": 5610,
       "severity": "warning",
       "check": "missing-optional",
       "message": "缺少推荐段落「参考资源」"
@@ -41360,7 +41324,7 @@
           "message": "缺少推荐段落「参考资源」"
         }
       ],
-      "refLen": 324,
+      "refLen": 320,
       "file": "01-javascript.md"
     },
     {
@@ -41368,7 +41332,7 @@
       "title": "解释 `this` 的指向规则。",
       "type": "CO",
       "level": "B",
-      "line": 367,
+      "line": 366,
       "grade": "warning",
       "issues": [
         {
@@ -41385,7 +41349,7 @@
       "title": "手写一个数组去重函数。",
       "type": "CD",
       "level": "B",
-      "line": 424,
+      "line": 423,
       "grade": "warning",
       "issues": [
         {
@@ -41407,7 +41371,7 @@
       "title": "下面代码的输出是什么？（`==` 隐式类型转换）",
       "type": "CA",
       "level": "B",
-      "line": 489,
+      "line": 488,
       "grade": "warning",
       "issues": [
         {
@@ -41434,7 +41398,7 @@
       "title": "`map`、`filter`、`reduce` 的区别是什么？",
       "type": "CO",
       "level": "B",
-      "line": 544,
+      "line": 543,
       "grade": "warning",
       "issues": [
         {
@@ -41456,7 +41420,7 @@
       "title": "`null` 和 `undefined` 的区别？",
       "type": "CO",
       "level": "B",
-      "line": 590,
+      "line": 589,
       "grade": "warning",
       "issues": [
         {
@@ -41483,7 +41447,7 @@
       "title": "下面代码的输出是什么？（宏任务与微任务）",
       "type": "CA",
       "level": "B",
-      "line": 642,
+      "line": 641,
       "grade": "warning",
       "issues": [
         {
@@ -41500,7 +41464,7 @@
       "title": "什么是深拷贝和浅拷贝？如何实现？",
       "type": "CO",
       "level": "B",
-      "line": 706,
+      "line": 705,
       "grade": "warning",
       "issues": [
         {
@@ -41522,7 +41486,7 @@
       "title": "解释事件委托（Event Delegation）。",
       "type": "CO",
       "level": "B",
-      "line": 772,
+      "line": 771,
       "grade": "warning",
       "issues": [
         {
@@ -41544,7 +41508,7 @@
       "title": "什么是原型和原型链？",
       "type": "CO",
       "level": "B",
-      "line": 822,
+      "line": 821,
       "grade": "warning",
       "issues": [
         {
@@ -41561,7 +41525,7 @@
       "title": "解构赋值是什么？有哪些常见用法？",
       "type": "CO",
       "level": "B",
-      "line": 878,
+      "line": 873,
       "grade": "ok",
       "issues": [],
       "refLen": 883,
@@ -41572,7 +41536,7 @@
       "title": "模板字符串有什么特性？什么是标签模板？",
       "type": "CO",
       "level": "B",
-      "line": 956,
+      "line": 951,
       "grade": "ok",
       "issues": [],
       "refLen": 689,
@@ -41583,7 +41547,7 @@
       "title": "默认参数、剩余参数与展开运算符有什么区别和联系？",
       "type": "CO",
       "level": "B",
-      "line": 1026,
+      "line": 1021,
       "grade": "ok",
       "issues": [],
       "refLen": 792,
@@ -41594,7 +41558,7 @@
       "title": "正则表达式中常用元字符有哪些？如何写一个简单的手机号校验？",
       "type": "CO",
       "level": "B",
-      "line": 1105,
+      "line": 1100,
       "grade": "ok",
       "issues": [],
       "refLen": 637,
@@ -41605,7 +41569,7 @@
       "title": "下面代码的输出是什么？如何正确输出 0、1、2？",
       "type": "CA",
       "level": "B",
-      "line": 1179,
+      "line": 1174,
       "grade": "ok",
       "issues": [],
       "refLen": 529,
@@ -41616,7 +41580,7 @@
       "title": "用 ES6+ 实现对象/数组的浅拷贝与合并，并比较 `Object.assign` 与展开运算符的区别。",
       "type": "CD",
       "level": "B",
-      "line": 1270,
+      "line": 1265,
       "grade": "ok",
       "issues": [],
       "refLen": 794,
@@ -41627,7 +41591,7 @@
       "title": "JavaScript 中如何捕获和处理异常？`finally` 在 `return` 前后会如何执行？",
       "type": "CO",
       "level": "B",
-      "line": 1348,
+      "line": 1343,
       "grade": "warning",
       "issues": [
         {
@@ -41644,7 +41608,7 @@
       "title": "严格模式下 `this` 的指向有哪些不同？",
       "type": "CO",
       "level": "B",
-      "line": 1423,
+      "line": 1418,
       "grade": "ok",
       "issues": [],
       "refLen": 534,
@@ -41655,7 +41619,7 @@
       "title": "手写 Array.prototype.flat 的实现",
       "type": "CD",
       "level": "B",
-      "line": 1484,
+      "line": 1479,
       "grade": "warning",
       "issues": [
         {
@@ -41682,7 +41646,7 @@
       "title": "手写 JSON.stringify 的简化版",
       "type": "CD",
       "level": "B",
-      "line": 1522,
+      "line": 1517,
       "grade": "warning",
       "issues": [
         {
@@ -41709,7 +41673,7 @@
       "title": "Set、Map、WeakMap、WeakSet 在垃圾回收上有什么差异？",
       "type": "CO",
       "level": "B",
-      "line": 1570,
+      "line": 1565,
       "grade": "warning",
       "issues": [
         {
@@ -41736,7 +41700,7 @@
       "title": "`typeof` 和 `instanceof` 各自能判断什么？局限性是什么？",
       "type": "CO",
       "level": "B",
-      "line": 1615,
+      "line": 1610,
       "grade": "ok",
       "issues": [],
       "refLen": 1039,
@@ -41747,7 +41711,7 @@
       "title": "为什么 `0.1 + 0.2 !== 0.3`？如何处理浮点数精度问题？",
       "type": "CO",
       "level": "B",
-      "line": 1697,
+      "line": 1689,
       "grade": "ok",
       "issues": [],
       "refLen": 864,
@@ -41758,7 +41722,7 @@
       "title": "字符串是不可变的意味着什么？`new String` 和字符串字面量有什么区别？",
       "type": "CO",
       "level": "B",
-      "line": 1775,
+      "line": 1764,
       "grade": "ok",
       "issues": [],
       "refLen": 787,
@@ -41769,7 +41733,7 @@
       "title": "`Number()`、`String()`、`Boolean()` 的显式转换规则是什么？",
       "type": "CO",
       "level": "B",
-      "line": 1849,
+      "line": 1835,
       "grade": "ok",
       "issues": [],
       "refLen": 1116,
@@ -41780,7 +41744,7 @@
       "title": "什么是作用域和作用域链？JavaScript 有哪几种作用域？",
       "type": "CO",
       "level": "B",
-      "line": 1933,
+      "line": 1916,
       "grade": "ok",
       "issues": [],
       "refLen": 808,
@@ -41791,7 +41755,7 @@
       "title": "函数声明和函数表达式有什么区别？",
       "type": "CO",
       "level": "B",
-      "line": 2014,
+      "line": 1994,
       "grade": "ok",
       "issues": [],
       "refLen": 724,
@@ -41802,7 +41766,7 @@
       "title": "什么是 IIFE？它和闭包有什么关系？ES6 之后还需要它吗？",
       "type": "CO",
       "level": "B",
-      "line": 2084,
+      "line": 2061,
       "grade": "ok",
       "issues": [],
       "refLen": 943,
@@ -41813,7 +41777,7 @@
       "title": "为什么把对象方法赋值给变量再调用，`this` 会丢失？",
       "type": "CO",
       "level": "B",
-      "line": 2164,
+      "line": 2138,
       "grade": "ok",
       "issues": [],
       "refLen": 950,
@@ -41824,7 +41788,7 @@
       "title": "`call`、`apply`、`bind` 的区别和使用场景是什么？",
       "type": "CO",
       "level": "B",
-      "line": 2247,
+      "line": 2218,
       "grade": "ok",
       "issues": [],
       "refLen": 1029,
@@ -41835,7 +41799,7 @@
       "title": "下面代码的输出是什么？（typeof 与类型判断综合）",
       "type": "CA",
       "level": "B",
-      "line": 2320,
+      "line": 2288,
       "grade": "ok",
       "issues": [],
       "refLen": 604,
@@ -41846,7 +41810,7 @@
       "title": "下面代码的输出是什么？（`+`、`-` 运算符的隐式转换）",
       "type": "CA",
       "level": "B",
-      "line": 2404,
+      "line": 2369,
       "grade": "ok",
       "issues": [],
       "refLen": 561,
@@ -41857,7 +41821,7 @@
       "title": "下面代码的输出是什么？（作用域遮蔽与参数提升）",
       "type": "CA",
       "level": "B",
-      "line": 2488,
+      "line": 2450,
       "grade": "ok",
       "issues": [],
       "refLen": 517,
@@ -41868,7 +41832,7 @@
       "title": "下面代码的输出是什么？（闭包是否共享同一个变量）",
       "type": "CA",
       "level": "B",
-      "line": 2571,
+      "line": 2530,
       "grade": "ok",
       "issues": [],
       "refLen": 439,
@@ -41879,7 +41843,7 @@
       "title": "下面代码的输出是什么？（this 的隐式绑定与绑定丢失）",
       "type": "CA",
       "level": "B",
-      "line": 2654,
+      "line": 2610,
       "grade": "ok",
       "issues": [],
       "refLen": 561,
@@ -41890,7 +41854,7 @@
       "title": "下面代码的输出是什么？（原型属性遮蔽与属性检查）",
       "type": "CA",
       "level": "B",
-      "line": 2737,
+      "line": 2690,
       "grade": "ok",
       "issues": [],
       "refLen": 662,
@@ -41901,7 +41865,7 @@
       "title": "下面代码的输出是什么？（ToPrimitive 与 valueOf / toString）",
       "type": "CA",
       "level": "B",
-      "line": 2824,
+      "line": 2774,
       "grade": "ok",
       "issues": [],
       "refLen": 755,
@@ -41912,7 +41876,7 @@
       "title": "商品列表点击任意按钮都提示最后一个商品，如何定位和修复？",
       "type": "SC",
       "level": "B",
-      "line": 2914,
+      "line": 2861,
       "grade": "ok",
       "issues": [],
       "refLen": 1241,
@@ -41923,7 +41887,7 @@
       "title": "类实例方法作为回调传入后 `this` 报 undefined，如何系统性修复？",
       "type": "SC",
       "level": "B",
-      "line": 3021,
+      "line": 2965,
       "grade": "ok",
       "issues": [],
       "refLen": 1003,
@@ -41934,7 +41898,7 @@
       "title": "配置对象被下游函数悄悄修改引发串数据，如何防御？",
       "type": "SC",
       "level": "B",
-      "line": 3121,
+      "line": 3062,
       "grade": "ok",
       "issues": [],
       "refLen": 943,
@@ -41945,7 +41909,7 @@
       "title": "引入第三方脚本后 `for...in` 遍历数组莫名多出一项，如何排查和根治？",
       "type": "SC",
       "level": "B",
-      "line": 3214,
+      "line": 3152,
       "grade": "ok",
       "issues": [],
       "refLen": 1156,
@@ -41956,7 +41920,7 @@
       "title": "宏任务和微任务分别有哪些常见成员？`queueMicrotask` 是做什么的？",
       "type": "CO",
       "level": "B",
-      "line": 3297,
+      "line": 3232,
       "grade": "ok",
       "issues": [],
       "refLen": 619,
@@ -41967,7 +41931,7 @@
       "title": "为什么说 Promise 的状态是不可逆的？executor 中多次调用 resolve 会怎样？",
       "type": "CO",
       "level": "B",
-      "line": 3355,
+      "line": 3287,
       "grade": "ok",
       "issues": [],
       "refLen": 717,
@@ -41978,7 +41942,7 @@
       "title": "async 函数的返回值是什么？`return` 一个普通值会发生什么？",
       "type": "CO",
       "level": "B",
-      "line": 3427,
+      "line": 3356,
       "grade": "ok",
       "issues": [],
       "refLen": 872,
@@ -41989,7 +41953,7 @@
       "title": "`Promise.prototype.finally` 有什么作用？它的回调返回值会影响链式结果吗？",
       "type": "CO",
       "level": "B",
-      "line": 3495,
+      "line": 3421,
       "grade": "ok",
       "issues": [],
       "refLen": 827,
@@ -42000,7 +41964,7 @@
       "title": "Generator 函数的基本用法是什么？`next()` 的返回值结构是什么？",
       "type": "CO",
       "level": "B",
-      "line": 3569,
+      "line": 3492,
       "grade": "ok",
       "issues": [],
       "refLen": 843,
@@ -42011,7 +41975,7 @@
       "title": "`await` 后面可以跟非 Promise 值吗？会发生什么？",
       "type": "CO",
       "level": "B",
-      "line": 3637,
+      "line": 3557,
       "grade": "ok",
       "issues": [],
       "refLen": 769,
@@ -42022,7 +41986,7 @@
       "title": "下面代码的输出顺序是什么？（await 让出微任务）",
       "type": "CA",
       "level": "B",
-      "line": 3712,
+      "line": 3630,
       "grade": "ok",
       "issues": [],
       "refLen": 426,
@@ -42033,7 +41997,7 @@
       "title": "下面代码的输出是什么？（Promise 链上 finally 的透传行为）",
       "type": "CA",
       "level": "B",
-      "line": 3786,
+      "line": 3701,
       "grade": "ok",
       "issues": [],
       "refLen": 357,
@@ -42044,7 +42008,7 @@
       "title": "下面代码的输出是什么？（Promise 的 executor 是同步执行的）",
       "type": "CA",
       "level": "B",
-      "line": 3860,
+      "line": 3772,
       "grade": "ok",
       "issues": [],
       "refLen": 390,
@@ -42055,7 +42019,7 @@
       "title": "下面代码的输出是什么？（then 链上的值传递与穿透）",
       "type": "CA",
       "level": "B",
-      "line": 3936,
+      "line": 3845,
       "grade": "ok",
       "issues": [],
       "refLen": 497,
@@ -42066,7 +42030,7 @@
       "title": "下面的 `try/catch` 能捕获到错误吗？输出是什么？（异步错误的捕获边界）",
       "type": "CA",
       "level": "B",
-      "line": 4012,
+      "line": 3918,
       "grade": "ok",
       "issues": [],
       "refLen": 508,
@@ -42077,7 +42041,7 @@
       "title": "页面初始化需要调用三个接口：先登录拿 token，再用 token 查用户信息，最后按用户 ID 拉订单列表。你会怎么组织这段异步代码？",
       "type": "SC",
       "level": "B",
-      "line": 4090,
+      "line": 3994,
       "grade": "ok",
       "issues": [],
       "refLen": 788,
@@ -42088,7 +42052,7 @@
       "title": "上传文件后后端异步转码，前端需要轮询任务状态直到完成。请设计这个轮询逻辑。",
       "type": "SC",
       "level": "B",
-      "line": 4172,
+      "line": 4073,
       "grade": "ok",
       "issues": [],
       "refLen": 924,
@@ -42099,7 +42063,7 @@
       "title": "如何给任意一个接口请求加上 5 秒超时控制？",
       "type": "SC",
       "level": "B",
-      "line": 4244,
+      "line": 4142,
       "grade": "ok",
       "issues": [],
       "refLen": 1102,
@@ -42110,7 +42074,7 @@
       "title": "手写一个 promisify 函数，把回调风格（error-first）的函数转换成返回 Promise 的函数。",
       "type": "CD",
       "level": "B",
-      "line": 4328,
+      "line": 4224,
       "grade": "ok",
       "issues": [],
       "refLen": 923,
@@ -42121,7 +42085,7 @@
       "title": "可选链 `?.` 和空值合并 `??` 是什么？和 `||` 有什么区别？",
       "type": "CO",
       "level": "B",
-      "line": 4404,
+      "line": 4297,
       "grade": "ok",
       "issues": [],
       "refLen": 1019,
@@ -42132,7 +42096,7 @@
       "title": "逻辑赋值运算符 `&&=`、`||=`、`??=` 是什么？有哪些实际用途？",
       "type": "CO",
       "level": "B",
-      "line": 4476,
+      "line": 4366,
       "grade": "ok",
       "issues": [],
       "refLen": 942,
@@ -42143,7 +42107,7 @@
       "title": "`Array.prototype.at()` 和 `String.prototype.at()` 解决了什么问题？",
       "type": "CO",
       "level": "B",
-      "line": 4557,
+      "line": 4444,
       "grade": "ok",
       "issues": [],
       "refLen": 744,
@@ -42154,7 +42118,7 @@
       "title": "BigInt 是什么？它和 Number 混用时有哪些坑？",
       "type": "CO",
       "level": "B",
-      "line": 4624,
+      "line": 4508,
       "grade": "ok",
       "issues": [],
       "refLen": 941,
@@ -42165,7 +42129,7 @@
       "title": "`Intl.NumberFormat` 有哪些常用格式化能力？",
       "type": "CO",
       "level": "B",
-      "line": 4691,
+      "line": 4572,
       "grade": "ok",
       "issues": [],
       "refLen": 1343,
@@ -42176,7 +42140,7 @@
       "title": "`Intl.DateTimeFormat` 如何本地化格式化日期？`dateStyle`/`timeStyle` 怎么用？",
       "type": "CO",
       "level": "B",
-      "line": 4769,
+      "line": 4647,
       "grade": "ok",
       "issues": [],
       "refLen": 1337,
@@ -42187,7 +42151,7 @@
       "title": "正则的命名捕获组是什么？在 `match`/`replace` 中怎么用？",
       "type": "CO",
       "level": "B",
-      "line": 4844,
+      "line": 4719,
       "grade": "ok",
       "issues": [],
       "refLen": 997,
@@ -42198,7 +42162,7 @@
       "title": "`String.prototype.matchAll` 和 `match` 有什么区别？",
       "type": "CO",
       "level": "B",
-      "line": 4922,
+      "line": 4794,
       "grade": "ok",
       "issues": [],
       "refLen": 929,
@@ -42209,7 +42173,7 @@
       "title": "下面代码的输出是什么？（`??` 与 `||` 的区别）",
       "type": "CA",
       "level": "B",
-      "line": 4996,
+      "line": 4865,
       "grade": "ok",
       "issues": [],
       "refLen": 493,
@@ -42220,7 +42184,7 @@
       "title": "下面代码的输出是什么？（正则 `g` 标志与 `lastIndex` 副作用）",
       "type": "CA",
       "level": "B",
-      "line": 5078,
+      "line": 4944,
       "grade": "ok",
       "issues": [],
       "refLen": 742,
@@ -42231,7 +42195,7 @@
       "title": "下面代码的输出是什么？（Proxy 的 get 拦截与默认值）",
       "type": "CA",
       "level": "B",
-      "line": 5173,
+      "line": 5036,
       "grade": "ok",
       "issues": [],
       "refLen": 558,
@@ -42242,7 +42206,7 @@
       "title": "下面代码的输出是什么？（`Promise.allSettled` 与 `Promise.all`）",
       "type": "CA",
       "level": "B",
-      "line": 5253,
+      "line": 5113,
       "grade": "ok",
       "issues": [],
       "refLen": 611,
@@ -42253,7 +42217,7 @@
       "title": "下面代码的输出是什么？（`Intl.NumberFormat` 货币与紧凑记数）",
       "type": "CA",
       "level": "B",
-      "line": 5330,
+      "line": 5187,
       "grade": "ok",
       "issues": [],
       "refLen": 543,
@@ -42264,7 +42228,7 @@
       "title": "多语言电商页面：如何用 Intl API 统一处理价格、日期、数字的本地化展示？",
       "type": "SC",
       "level": "B",
-      "line": 5409,
+      "line": 5263,
       "grade": "ok",
       "issues": [],
       "refLen": 1272,
@@ -42275,7 +42239,7 @@
       "title": "如何用正则对日志中的手机号/身份证做脱敏？给出方案与注意事项。",
       "type": "SC",
       "level": "B",
-      "line": 5480,
+      "line": 5331,
       "grade": "ok",
       "issues": [],
       "refLen": 1170,
@@ -42286,7 +42250,7 @@
       "title": "什么是纯函数？引用透明性是什么意思？",
       "type": "CO",
       "level": "B",
-      "line": 5567,
+      "line": 5418,
       "grade": "ok",
       "issues": [],
       "refLen": 518,
@@ -42297,7 +42261,7 @@
       "title": "下面代码的输出是什么？为什么 `try/catch` 捕获不到这两个错误？",
       "type": "CA",
       "level": "B",
-      "line": 5634,
+      "line": 5482,
       "grade": "ok",
       "issues": [],
       "refLen": 811,
@@ -42308,7 +42272,7 @@
       "title": "`throw` 可以抛出任意值吗？为什么应该抛 `Error` 对象而不是字符串？",
       "type": "CO",
       "level": "B",
-      "line": 5729,
+      "line": 5574,
       "grade": "ok",
       "issues": [],
       "refLen": 726,
@@ -42319,7 +42283,7 @@
       "title": "JavaScript 中的栈内存和堆内存分别存什么？",
       "type": "CO",
       "level": "B",
-      "line": 5800,
+      "line": 5642,
       "grade": "ok",
       "issues": [],
       "refLen": 596,
@@ -42330,7 +42294,7 @@
       "title": "`performance.now()` 和 `Date.now()` 有什么区别？测性能应该用哪个？",
       "type": "CO",
       "level": "B",
-      "line": 5860,
+      "line": 5699,
       "grade": "ok",
       "issues": [],
       "refLen": 643,
@@ -42341,7 +42305,7 @@
       "title": "为什么\"测一次耗时\"的结果不靠谱？正确的微基准测量姿势是什么？",
       "type": "PE",
       "level": "B",
-      "line": 5921,
+      "line": 5758,
       "grade": "ok",
       "issues": [],
       "refLen": 864,
@@ -42352,7 +42316,7 @@
       "title": "下面位运算代码的输出是什么？",
       "type": "CA",
       "level": "B",
-      "line": 5996,
+      "line": 5830,
       "grade": "ok",
       "issues": [],
       "refLen": 512,
@@ -42363,7 +42327,7 @@
       "title": "为什么 JavaScript 的位运算会先把操作数转换成 32 位有符号整数？",
       "type": "CO",
       "level": "B",
-      "line": 6074,
+      "line": 5905,
       "grade": "ok",
       "issues": [],
       "refLen": 692,
@@ -42374,7 +42338,7 @@
       "title": "下面位运算应用代码的输出是什么？",
       "type": "CA",
       "level": "B",
-      "line": 6140,
+      "line": 5968,
       "grade": "ok",
       "issues": [],
       "refLen": 525,
@@ -42385,7 +42349,7 @@
       "title": "Web Worker 是什么？它和主线程之间有哪些通信方式？",
       "type": "CO",
       "level": "B",
-      "line": 6220,
+      "line": 6045,
       "grade": "ok",
       "issues": [],
       "refLen": 966,
@@ -42396,7 +42360,7 @@
       "title": "下面代码的输出顺序是什么？（Promise.then 链与多个 setTimeout）",
       "type": "CA",
       "level": "B",
-      "line": 6289,
+      "line": 6111,
       "grade": "ok",
       "issues": [],
       "refLen": 449,
@@ -42407,7 +42371,7 @@
       "title": "下面代码的输出顺序是什么？（async 函数与 await 普通值）",
       "type": "CA",
       "level": "B",
-      "line": 6363,
+      "line": 6182,
       "grade": "ok",
       "issues": [],
       "refLen": 469,
@@ -42418,7 +42382,7 @@
       "title": "下面代码的输出顺序是什么？（Promise executor 同步性与 finally）",
       "type": "CA",
       "level": "B",
-      "line": 6438,
+      "line": 6254,
       "grade": "ok",
       "issues": [],
       "refLen": 457,
@@ -42429,7 +42393,7 @@
       "title": "宏任务里再注册宏任务和微任务，输出顺序是什么？",
       "type": "CP",
       "level": "B",
-      "line": 6517,
+      "line": 6330,
       "grade": "ok",
       "issues": [],
       "refLen": 297,
@@ -42440,7 +42404,7 @@
       "title": "下面代码的输出是什么？（方法赋值给变量后 this 丢失）",
       "type": "CA",
       "level": "B",
-      "line": 6593,
+      "line": 6403,
       "grade": "ok",
       "issues": [],
       "refLen": 401,
@@ -42451,7 +42415,7 @@
       "title": "下面代码的输出是什么？（解构出来的两个函数共享同一个闭包）",
       "type": "CA",
       "level": "B",
-      "line": 6669,
+      "line": 6476,
       "grade": "ok",
       "issues": [],
       "refLen": 479,
@@ -42462,7 +42426,7 @@
       "title": "下面代码的输出是什么？（对象字面量里的箭头函数方法）",
       "type": "CA",
       "level": "B",
-      "line": 6747,
+      "line": 6551,
       "grade": "ok",
       "issues": [],
       "refLen": 510,
@@ -42473,7 +42437,7 @@
       "title": "四种 this 绑定方式混用，逐行判断输出",
       "type": "CP",
       "level": "B",
-      "line": 6819,
+      "line": 6620,
       "grade": "ok",
       "issues": [],
       "refLen": 439,
@@ -42484,7 +42448,7 @@
       "title": "下面代码的输出是什么？（`+` 运算符的字符串拼接陷阱）",
       "type": "CA",
       "level": "B",
-      "line": 6896,
+      "line": 6694,
       "grade": "ok",
       "issues": [],
       "refLen": 453,
@@ -42495,7 +42459,7 @@
       "title": "下面代码的输出是什么？（`==` 的 falsy 值与引用比较陷阱）",
       "type": "CA",
       "level": "B",
-      "line": 6967,
+      "line": 6762,
       "grade": "ok",
       "issues": [],
       "refLen": 639,
@@ -42506,7 +42470,7 @@
       "title": "下面代码的输出是什么？（typeof 判断系列）",
       "type": "CA",
       "level": "B",
-      "line": 7048,
+      "line": 6840,
       "grade": "ok",
       "issues": [],
       "refLen": 582,
@@ -42517,7 +42481,7 @@
       "title": "下面代码的输出是什么？（var 提升遮蔽外层变量）",
       "type": "CA",
       "level": "B",
-      "line": 7121,
+      "line": 6910,
       "grade": "ok",
       "issues": [],
       "refLen": 509,
@@ -42528,7 +42492,7 @@
       "title": "默认参数里也有暂时性死区——找出这段代码里的两处错误并解释",
       "type": "CP",
       "level": "B",
-      "line": 7202,
+      "line": 6988,
       "grade": "ok",
       "issues": [],
       "refLen": 647,
@@ -42539,7 +42503,7 @@
       "title": "下面代码的输出是什么？（原型属性与自有属性的区分）",
       "type": "CA",
       "level": "B",
-      "line": 7285,
+      "line": 7068,
       "grade": "ok",
       "issues": [],
       "refLen": 546,
@@ -42550,7 +42514,7 @@
       "title": "下面代码的输出是什么？（Object.create 与原型指向判断）",
       "type": "CA",
       "level": "B",
-      "line": 7366,
+      "line": 7146,
       "grade": "ok",
       "issues": [],
       "refLen": 684,
@@ -42561,7 +42525,7 @@
       "title": "简述事件循环，宏任务和微任务有什么区别？",
       "type": "CP",
       "level": "B",
-      "line": 7444,
+      "line": 7224,
       "grade": "warning",
       "issues": [
         {
@@ -42588,7 +42552,7 @@
       "title": "`Promise` 的三种状态是什么？`.then` 和 `.catch` 如何链式调用？",
       "type": "CO",
       "level": "B",
-      "line": 7508,
+      "line": 7288,
       "grade": "warning",
       "issues": [
         {
@@ -42615,7 +42579,7 @@
       "title": "手写 `call`、`apply`、`bind`。",
       "type": "CD",
       "level": "A",
-      "line": 7571,
+      "line": 7351,
       "grade": "warning",
       "issues": [
         {
@@ -42637,7 +42601,7 @@
       "title": "手写一个深拷贝函数。",
       "type": "CD",
       "level": "A",
-      "line": 7634,
+      "line": 7414,
       "grade": "warning",
       "issues": [
         {
@@ -42659,7 +42623,7 @@
       "title": "下面代码的输出是什么？（事件循环嵌套进阶）",
       "type": "CA",
       "level": "A",
-      "line": 7730,
+      "line": 7510,
       "grade": "warning",
       "issues": [
         {
@@ -42681,7 +42645,7 @@
       "title": "手写 Promise.all。",
       "type": "CD",
       "level": "A",
-      "line": 7799,
+      "line": 7579,
       "grade": "warning",
       "issues": [
         {
@@ -42703,7 +42667,7 @@
       "title": "解释 `Promise` 的链式调用原理。",
       "type": "CO",
       "level": "A",
-      "line": 7874,
+      "line": 7654,
       "grade": "warning",
       "issues": [
         {
@@ -42730,7 +42694,7 @@
       "title": "`setTimeout` 一定准时执行吗？",
       "type": "CA",
       "level": "A",
-      "line": 7919,
+      "line": 7699,
       "grade": "warning",
       "issues": [
         {
@@ -42752,7 +42716,7 @@
       "title": "`for...of` 和 `for...in` 的区别？",
       "type": "CO",
       "level": "A",
-      "line": 7968,
+      "line": 7748,
       "grade": "warning",
       "issues": [
         {
@@ -42774,7 +42738,7 @@
       "title": "解释 `Object.defineProperty` 和 `Proxy` 的区别。",
       "type": "CO",
       "level": "A",
-      "line": 8015,
+      "line": 7795,
       "grade": "warning",
       "issues": [
         {
@@ -42796,7 +42760,7 @@
       "title": "手写一个防抖（debounce）函数。",
       "type": "CD",
       "level": "A",
-      "line": 8064,
+      "line": 7844,
       "grade": "warning",
       "issues": [
         {
@@ -42818,7 +42782,7 @@
       "title": "解释 `Symbol` 的用途。",
       "type": "CO",
       "level": "A",
-      "line": 8133,
+      "line": 7913,
       "grade": "warning",
       "issues": [
         {
@@ -42845,7 +42809,7 @@
       "title": "`Map`、`Set`、`WeakMap`、`WeakSet` 的区别和使用场景是什么？",
       "type": "CO",
       "level": "A",
-      "line": 8181,
+      "line": 7957,
       "grade": "ok",
       "issues": [],
       "refLen": 732,
@@ -42856,7 +42820,7 @@
       "title": "下面代码的输出顺序是什么？",
       "type": "CA",
       "level": "A",
-      "line": 8249,
+      "line": 8025,
       "grade": "ok",
       "issues": [],
       "refLen": 573,
@@ -42867,7 +42831,7 @@
       "title": "手写一个异步任务并发控制器。",
       "type": "CD",
       "level": "A",
-      "line": 8337,
+      "line": 8113,
       "grade": "ok",
       "issues": [],
       "refLen": 1156,
@@ -42878,7 +42842,7 @@
       "title": "ES6 `class` 继承的原理是什么？与 ES5 寄生组合式继承如何对应？",
       "type": "CO",
       "level": "A",
-      "line": 8436,
+      "line": 8212,
       "grade": "ok",
       "issues": [],
       "refLen": 993,
@@ -42889,7 +42853,7 @@
       "title": "`new` 操作符在执行时具体做了哪些事？",
       "type": "CO",
       "level": "A",
-      "line": 8522,
+      "line": 8298,
       "grade": "ok",
       "issues": [],
       "refLen": 626,
@@ -42900,7 +42864,7 @@
       "title": "实现函数柯里化（curry）和函数组合（compose）。",
       "type": "CD",
       "level": "A",
-      "line": 8591,
+      "line": 8367,
       "grade": "warning",
       "issues": [
         {
@@ -42917,7 +42881,7 @@
       "title": "`CommonJS` 和 `ES Module` 在循环依赖时的行为有什么不同？",
       "type": "CO",
       "level": "A",
-      "line": 8674,
+      "line": 8450,
       "grade": "ok",
       "issues": [],
       "refLen": 735,
@@ -42928,7 +42892,7 @@
       "title": "Object.is 与 === 有什么区别？",
       "type": "CO",
       "level": "A",
-      "line": 8753,
+      "line": 8529,
       "grade": "warning",
       "issues": [
         {
@@ -42955,7 +42919,7 @@
       "title": "手写 Promise.race",
       "type": "CD",
       "level": "A",
-      "line": 8797,
+      "line": 8573,
       "grade": "warning",
       "issues": [
         {
@@ -42982,7 +42946,7 @@
       "title": "手写 Promise.any",
       "type": "CD",
       "level": "A",
-      "line": 8836,
+      "line": 8612,
       "grade": "warning",
       "issues": [
         {
@@ -43009,7 +42973,7 @@
       "title": "ArrayBuffer、SharedArrayBuffer 和 Atomics 各是什么？",
       "type": "CO",
       "level": "A",
-      "line": 8882,
+      "line": 8658,
       "grade": "warning",
       "issues": [
         {
@@ -43036,7 +43000,7 @@
       "title": "手写一个 sleep / delay 函数",
       "type": "CD",
       "level": "A",
-      "line": 8921,
+      "line": 8697,
       "grade": "warning",
       "issues": [
         {
@@ -43063,7 +43027,7 @@
       "title": "什么是尾调用优化？JavaScript 中有什么限制？",
       "type": "CO",
       "level": "A",
-      "line": 8962,
+      "line": 8738,
       "grade": "warning",
       "issues": [
         {
@@ -43090,7 +43054,7 @@
       "title": "手写一个 JSONP 函数",
       "type": "CD",
       "level": "A",
-      "line": 9008,
+      "line": 8784,
       "grade": "warning",
       "issues": [
         {
@@ -43117,7 +43081,7 @@
       "title": "Symbol.iterator 与 Generator 的关系是什么？",
       "type": "CO",
       "level": "A",
-      "line": 9057,
+      "line": 8833,
       "grade": "warning",
       "issues": [
         {
@@ -43144,7 +43108,7 @@
       "title": "手写一个 JSON.parse 的简化版",
       "type": "CD",
       "level": "A",
-      "line": 9105,
+      "line": 8881,
       "grade": "warning",
       "issues": [
         {
@@ -43171,7 +43135,7 @@
       "title": "eval、Function 构造函数和 new Function 有什么安全风险？",
       "type": "CO",
       "level": "A",
-      "line": 9229,
+      "line": 9005,
       "grade": "warning",
       "issues": [
         {
@@ -43198,7 +43162,7 @@
       "title": "手写一个模板字符串解析器",
       "type": "CD",
       "level": "A",
-      "line": 9272,
+      "line": 9048,
       "grade": "warning",
       "issues": [
         {
@@ -43225,7 +43189,7 @@
       "title": "import.meta 和动态 import 有什么作用？",
       "type": "CO",
       "level": "A",
-      "line": 9312,
+      "line": 9088,
       "grade": "warning",
       "issues": [
         {
@@ -43252,7 +43216,7 @@
       "title": "手写一个 EventEmitter（发布订阅）",
       "type": "CD",
       "level": "A",
-      "line": 9361,
+      "line": 9137,
       "grade": "warning",
       "issues": [
         {
@@ -43279,7 +43243,7 @@
       "title": "词法作用域和动态作用域的区别？为什么说 JavaScript 的 `this` \"看起来像动态作用域\"？",
       "type": "CO",
       "level": "A",
-      "line": 9412,
+      "line": 9188,
       "grade": "ok",
       "issues": [],
       "refLen": 813,
@@ -43290,7 +43254,7 @@
       "title": "执行上下文、词法环境和变量环境分别是什么？它们如何解释提升和 TDZ？",
       "type": "CO",
       "level": "A",
-      "line": 9481,
+      "line": 9254,
       "grade": "ok",
       "issues": [],
       "refLen": 996,
@@ -43301,7 +43265,7 @@
       "title": "闭包在内存中是如何表示的？V8 对闭包有哪些优化？为什么闭包会被认为\"容易泄漏\"？",
       "type": "CO",
       "level": "A",
-      "line": 9547,
+      "line": 9317,
       "grade": "ok",
       "issues": [],
       "refLen": 820,
@@ -43312,7 +43276,7 @@
       "title": "什么是硬绑定和软绑定？多次 `bind` 的结果是什么？",
       "type": "CO",
       "level": "A",
-      "line": 9613,
+      "line": 9380,
       "grade": "ok",
       "issues": [],
       "refLen": 1189,
@@ -43323,7 +43287,7 @@
       "title": "`Object.create(null)` 和 `{}` 有什么区别？什么时候应该用空原型对象？",
       "type": "CO",
       "level": "A",
-      "line": 9698,
+      "line": 9462,
       "grade": "ok",
       "issues": [],
       "refLen": 1177,
@@ -43334,7 +43298,7 @@
       "title": "`instanceof` 的原理是什么？如何手写实现？`Symbol.hasInstance` 有什么作用？",
       "type": "CO",
       "level": "A",
-      "line": 9770,
+      "line": 9531,
       "grade": "ok",
       "issues": [],
       "refLen": 1438,
@@ -43345,7 +43309,7 @@
       "title": "下面代码的输出是什么？（this 四种绑定的优先级综合）",
       "type": "CA",
       "level": "A",
-      "line": 9859,
+      "line": 9617,
       "grade": "ok",
       "issues": [],
       "refLen": 861,
@@ -43356,7 +43320,7 @@
       "title": "下面代码的输出是什么？（ES5 寄生组合继承与原型链查找）",
       "type": "CA",
       "level": "A",
-      "line": 9957,
+      "line": 9712,
       "grade": "ok",
       "issues": [],
       "refLen": 811,
@@ -43367,7 +43331,7 @@
       "title": "下面代码的输出是什么？（提升 + 作用域链 + 闭包综合）",
       "type": "CA",
       "level": "A",
-      "line": 10058,
+      "line": 9810,
       "grade": "ok",
       "issues": [],
       "refLen": 790,
@@ -43378,7 +43342,7 @@
       "title": "设计一个带私有状态的购物车模块：闭包、`class #` 私有字段、WeakMap 三种方案如何取舍？",
       "type": "SC",
       "level": "A",
-      "line": 10146,
+      "line": 9895,
       "grade": "ok",
       "issues": [],
       "refLen": 1952,
@@ -43389,7 +43353,7 @@
       "title": "`Promise.resolve(x)` 对不同参数的行为分别是什么？它和 `new Promise(resolve => resolve(x))` 有区别吗？",
       "type": "CO",
       "level": "A",
-      "line": 10249,
+      "line": 9998,
       "grade": "ok",
       "issues": [],
       "refLen": 739,
@@ -43400,7 +43364,7 @@
       "title": "`await` 的底层机制是什么？为什么说它是 Generator + Promise 的语法糖？",
       "type": "CO",
       "level": "A",
-      "line": 10315,
+      "line": 10061,
       "grade": "ok",
       "issues": [],
       "refLen": 782,
@@ -43411,7 +43375,7 @@
       "title": "为什么 tree-shaking 只对 ES Module 有效，对 CommonJS 无能为力？",
       "type": "CO",
       "level": "A",
-      "line": 10381,
+      "line": 10124,
       "grade": "ok",
       "issues": [],
       "refLen": 811,
@@ -43422,7 +43386,7 @@
       "title": "`for await...of` 是什么？异步迭代器和普通迭代器有什么区别？",
       "type": "CO",
       "level": "A",
-      "line": 10455,
+      "line": 10195,
       "grade": "ok",
       "issues": [],
       "refLen": 1046,
@@ -43433,7 +43397,7 @@
       "title": "下面代码的输出是什么？（Generator 的 next 传参与执行顺序）",
       "type": "CA",
       "level": "A",
-      "line": 10532,
+      "line": 10270,
       "grade": "ok",
       "issues": [],
       "refLen": 471,
@@ -43444,7 +43408,7 @@
       "title": "下面代码的输出顺序是什么？（async/await + Promise 链 + setTimeout 混合进阶）",
       "type": "CA",
       "level": "A",
-      "line": 10608,
+      "line": 10343,
       "grade": "ok",
       "issues": [],
       "refLen": 568,
@@ -43455,7 +43419,7 @@
       "title": "下面代码的输出是什么？（Promise.all 中一个 reject 后，其余任务还会继续吗）",
       "type": "CA",
       "level": "A",
-      "line": 10698,
+      "line": 10430,
       "grade": "ok",
       "issues": [],
       "refLen": 616,
@@ -43466,7 +43430,7 @@
       "title": "下面两个模块的输出顺序是什么？（ESM 的静态提升与求值顺序）",
       "type": "CA",
       "level": "A",
-      "line": 10773,
+      "line": 10502,
       "grade": "ok",
       "issues": [],
       "refLen": 460,
@@ -43477,7 +43441,7 @@
       "title": "下面代码会发生什么？为什么 `timeout` 永远不输出？（微任务递归饥饿）",
       "type": "CA",
       "level": "A",
-      "line": 10844,
+      "line": 10570,
       "grade": "ok",
       "issues": [],
       "refLen": 615,
@@ -43488,7 +43452,7 @@
       "title": "前端需要对 10 万条数据做批量计算（如格式化、校验）后再渲染，直接 for 循环会卡死页面。如何利用事件循环解决这个问题？",
       "type": "SC",
       "level": "A",
-      "line": 10920,
+      "line": 10644,
       "grade": "ok",
       "issues": [],
       "refLen": 970,
@@ -43499,7 +43463,7 @@
       "title": "搜索联想框中用户快速输入，旧请求的响应比新请求晚返回，导致列表展示了过期结果。如何解决这个接口竞态问题？",
       "type": "SC",
       "level": "A",
-      "line": 10996,
+      "line": 10717,
       "grade": "ok",
       "issues": [],
       "refLen": 925,
@@ -43510,7 +43474,7 @@
       "title": "手写 `Promise.allSettled`，要求返回结果与原生行为一致。",
       "type": "CD",
       "level": "A",
-      "line": 11081,
+      "line": 10800,
       "grade": "ok",
       "issues": [],
       "refLen": 1180,
@@ -43521,7 +43485,7 @@
       "title": "手写一个带重试机制的异步函数 `retry`，支持重试次数、间隔和指数退避。",
       "type": "CD",
       "level": "A",
-      "line": 11173,
+      "line": 10889,
       "grade": "ok",
       "issues": [],
       "refLen": 1008,
@@ -43532,7 +43496,7 @@
       "title": "用 async/await 实现一个红绿灯循环：红灯亮 3 秒、绿灯亮 2 秒、黄灯亮 1 秒，无限循环切换。",
       "type": "CD",
       "level": "A",
-      "line": 11256,
+      "line": 10969,
       "grade": "ok",
       "issues": [],
       "refLen": 1088,
@@ -43543,7 +43507,7 @@
       "title": "用 Generator 实现惰性求值的 `range`、`map`、`filter`、`take`，并组合出\"前 5 个偶数的平方\"。",
       "type": "CD",
       "level": "A",
-      "line": 11349,
+      "line": 11059,
       "grade": "ok",
       "issues": [],
       "refLen": 998,
@@ -43554,7 +43518,7 @@
       "title": "Proxy 能拦截哪些操作？什么是可撤销 Proxy？",
       "type": "CO",
       "level": "A",
-      "line": 11433,
+      "line": 11143,
       "grade": "ok",
       "issues": [],
       "refLen": 1473,
@@ -43565,7 +43529,7 @@
       "title": "Reflect 的方法与 `Object` 同名方法有何差异？`receiver` 参数有什么用？",
       "type": "CO",
       "level": "A",
-      "line": 11514,
+      "line": 11221,
       "grade": "ok",
       "issues": [],
       "refLen": 1358,
@@ -43576,7 +43540,7 @@
       "title": "TC39 标准装饰器和 TypeScript 实验装饰器有什么区别？",
       "type": "CO",
       "level": "A",
-      "line": 11597,
+      "line": 11301,
       "grade": "ok",
       "issues": [],
       "refLen": 1463,
@@ -43587,7 +43551,7 @@
       "title": "除了 NumberFormat，Intl 家族还有哪些 API？各自解决什么问题？",
       "type": "CO",
       "level": "A",
-      "line": 11675,
+      "line": 11376,
       "grade": "ok",
       "issues": [],
       "refLen": 1817,
@@ -43598,7 +43562,7 @@
       "title": "正则的 `u`/`v`/`s` 标志和后行断言分别解决了什么问题？",
       "type": "CO",
       "level": "A",
-      "line": 11781,
+      "line": 11479,
       "grade": "ok",
       "issues": [],
       "refLen": 1277,
@@ -43609,7 +43573,7 @@
       "title": "Temporal 的核心类型体系是怎样的？`Instant`、`ZonedDateTime`、`PlainDateTime` 如何选型和互转？",
       "type": "CO",
       "level": "A",
-      "line": 11866,
+      "line": 11561,
       "grade": "ok",
       "issues": [],
       "refLen": 1548,
@@ -43620,7 +43584,7 @@
       "title": "ES2023 的数组不可变方法 `with`/`toSorted`/`toReversed`/`toSpliced` 是什么？为什么需要它们？",
       "type": "CO",
       "level": "A",
-      "line": 11949,
+      "line": 11641,
       "grade": "ok",
       "issues": [],
       "refLen": 1266,
@@ -43631,7 +43595,7 @@
       "title": "下面代码的输出是什么？（Proxy + Reflect 的 receiver 与 getter 中的 this）",
       "type": "CA",
       "level": "A",
-      "line": 12029,
+      "line": 11718,
       "grade": "ok",
       "issues": [],
       "refLen": 821,
@@ -43642,7 +43606,7 @@
       "title": "下面代码的匹配结果是什么？（命名捕获组 + 后行断言）",
       "type": "CA",
       "level": "A",
-      "line": 12123,
+      "line": 11809,
       "grade": "ok",
       "issues": [],
       "refLen": 550,
@@ -43653,7 +43617,7 @@
       "title": "下面代码的输出是什么？（Intl.RelativeTimeFormat 与 Intl.ListFormat）",
       "type": "CA",
       "level": "A",
-      "line": 12201,
+      "line": 11884,
       "grade": "ok",
       "issues": [],
       "refLen": 529,
@@ -43664,7 +43628,7 @@
       "title": "下面代码会发生什么？（Proxy.revocable 撤销后的行为）",
       "type": "CA",
       "level": "A",
-      "line": 12283,
+      "line": 11963,
       "grade": "ok",
       "issues": [],
       "refLen": 537,
@@ -43675,7 +43639,7 @@
       "title": "下面装饰器代码的输出顺序是什么？（TypeScript 实验装饰器求值顺序）",
       "type": "CA",
       "level": "A",
-      "line": 12369,
+      "line": 12046,
       "grade": "ok",
       "issues": [],
       "refLen": 597,
@@ -43686,7 +43650,7 @@
       "title": "用 Proxy 设计一个表单状态追踪与校验库，如何拦截嵌套对象的变更？",
       "type": "SC",
       "level": "A",
-      "line": 12464,
+      "line": 12138,
       "grade": "ok",
       "issues": [],
       "refLen": 2321,
@@ -43697,7 +43661,7 @@
       "title": "设计一个跨时区日程组件，Temporal 未普及时如何选型与降级？",
       "type": "SC",
       "level": "A",
-      "line": 12576,
+      "line": 12247,
       "grade": "ok",
       "issues": [],
       "refLen": 2226,
@@ -43708,7 +43672,7 @@
       "title": "用户可自定义正则的搜索功能，如何防止 ReDoS 回溯爆炸？",
       "type": "SC",
       "level": "A",
-      "line": 12667,
+      "line": 12335,
       "grade": "ok",
       "issues": [],
       "refLen": 889,
@@ -43719,7 +43683,7 @@
       "title": "为什么函数式编程强调不可变数据？JavaScript 中有哪些实现不可变的方式？",
       "type": "CO",
       "level": "A",
-      "line": 12722,
+      "line": 12390,
       "grade": "ok",
       "issues": [],
       "refLen": 704,
@@ -43730,7 +43694,7 @@
       "title": "下面代码的输出是什么？这段代码在函数式编程视角下有什么问题？",
       "type": "CA",
       "level": "A",
-      "line": 12792,
+      "line": 12457,
       "grade": "ok",
       "issues": [],
       "refLen": 561,
@@ -43741,7 +43705,7 @@
       "title": "高阶函数、柯里化和部分应用（Partial Application）有什么区别？",
       "type": "CO",
       "level": "A",
-      "line": 12874,
+      "line": 12536,
       "grade": "ok",
       "issues": [],
       "refLen": 672,
@@ -43752,7 +43716,7 @@
       "title": "函数记忆化（Memoize）在什么场景能提升性能？什么场景反而更慢？",
       "type": "PE",
       "level": "A",
-      "line": 12937,
+      "line": 12596,
       "grade": "ok",
       "issues": [],
       "refLen": 970,
@@ -43763,7 +43727,7 @@
       "title": "下面 Promise 链的输出是什么？`catch` 的位置如何影响链的行为？",
       "type": "CA",
       "level": "A",
-      "line": 13019,
+      "line": 12675,
       "grade": "ok",
       "issues": [],
       "refLen": 543,
@@ -43774,7 +43738,7 @@
       "title": "下面自定义错误类的代码输出是什么？`instanceof` 判断链如何工作？",
       "type": "CA",
       "level": "A",
-      "line": 13100,
+      "line": 12753,
       "grade": "ok",
       "issues": [],
       "refLen": 654,
@@ -43785,7 +43749,7 @@
       "title": "设计一个文件批量上传功能的错误处理与重试策略。",
       "type": "SC",
       "level": "A",
-      "line": 13190,
+      "line": 12840,
       "grade": "ok",
       "issues": [],
       "refLen": 1683,
@@ -43796,7 +43760,7 @@
       "title": "标记清除和引用计数两种 GC 算法有什么区别？为什么循环引用是引用计数的死穴？",
       "type": "CO",
       "level": "A",
-      "line": 13287,
+      "line": 12935,
       "grade": "ok",
       "issues": [],
       "refLen": 659,
@@ -43807,7 +43771,7 @@
       "title": "找出下面代码中的内存泄漏点，并给出修复方案。",
       "type": "CA",
       "level": "A",
-      "line": 13352,
+      "line": 12997,
       "grade": "ok",
       "issues": [],
       "refLen": 1046,
@@ -43818,7 +43782,7 @@
       "title": "用 Chrome DevTools 定位内存泄漏的完整操作流程是什么？",
       "type": "PE",
       "level": "A",
-      "line": 13458,
+      "line": 13100,
       "grade": "ok",
       "issues": [],
       "refLen": 800,
@@ -43829,7 +43793,7 @@
       "title": "设计一个\"对象被回收后缓存自动失效\"的缩略图缓存。",
       "type": "SC",
       "level": "A",
-      "line": 13527,
+      "line": 13166,
       "grade": "ok",
       "issues": [],
       "refLen": 1268,
@@ -43840,7 +43804,7 @@
       "title": "下面 `performance.mark` / `measure` 代码的输出是什么？各字段含义是什么？",
       "type": "CA",
       "level": "A",
-      "line": 13607,
+      "line": 13243,
       "grade": "ok",
       "issues": [],
       "refLen": 534,
@@ -43851,7 +43815,7 @@
       "title": "`PerformanceObserver` 相比 `performance.getEntries()` 轮询有什么优势？如何用它采集长任务？",
       "type": "PE",
       "level": "A",
-      "line": 13688,
+      "line": 13321,
       "grade": "ok",
       "issues": [],
       "refLen": 848,
@@ -43862,7 +43826,7 @@
       "title": "如何采集\"用户点击按钮到界面更新完成\"的完整耗时并上报？",
       "type": "SC",
       "level": "A",
-      "line": 13765,
+      "line": 13395,
       "grade": "ok",
       "issues": [],
       "refLen": 1111,
@@ -43873,7 +43837,7 @@
       "title": "用位掩码设计一个权限系统，并分析它的扩展性边界。",
       "type": "SC",
       "level": "A",
-      "line": 13842,
+      "line": 13469,
       "grade": "ok",
       "issues": [],
       "refLen": 1087,
@@ -43884,7 +43848,7 @@
       "title": "`structuredClone` 相比 `JSON.parse(JSON.stringify())` 解决了什么？哪些值仍然不能克隆？",
       "type": "CO",
       "level": "A",
-      "line": 13923,
+      "line": 13548,
       "grade": "ok",
       "issues": [],
       "refLen": 810,
@@ -43895,7 +43859,7 @@
       "title": "下面 `structuredClone` 代码的输出或行为分别是什么？",
       "type": "CA",
       "level": "A",
-      "line": 13991,
+      "line": 13613,
       "grade": "ok",
       "issues": [],
       "refLen": 484,
@@ -43906,7 +43870,7 @@
       "title": "ArrayBuffer 被 transfer（转移）之后，原侧的行为是什么？",
       "type": "CA",
       "level": "A",
-      "line": 14085,
+      "line": 13704,
       "grade": "ok",
       "issues": [],
       "refLen": 649,
@@ -43917,7 +43881,7 @@
       "title": "主线程要把一个 200MB 的 ArrayBuffer 交给 Worker 处理，如何避免传输成为瓶颈？",
       "type": "SC",
       "level": "A",
-      "line": 14183,
+      "line": 13799,
       "grade": "ok",
       "issues": [],
       "refLen": 1055,
@@ -43928,7 +43892,7 @@
       "title": "把 50 万条数据的排序聚合迁移到 Web Worker，如何评估收益与成本？",
       "type": "PE",
       "level": "A",
-      "line": 14262,
+      "line": 13875,
       "grade": "ok",
       "issues": [],
       "refLen": 773,
@@ -43939,7 +43903,7 @@
       "title": "下面代码的输出顺序是什么？（then 中返回 Promise 的微任务交错）",
       "type": "CA",
       "level": "A",
-      "line": 14326,
+      "line": 13939,
       "grade": "ok",
       "issues": [],
       "refLen": 611,
@@ -43950,7 +43914,7 @@
       "title": "Promise.race 与 Promise.all 混合 setTimeout 时输出什么？为什么？",
       "type": "CP",
       "level": "A",
-      "line": 14405,
+      "line": 14015,
       "grade": "ok",
       "issues": [],
       "refLen": 597,
@@ -43961,7 +43925,7 @@
       "title": "下面代码的输出顺序是什么？（async 函数多层嵌套 await）",
       "type": "CA",
       "level": "A",
-      "line": 14476,
+      "line": 14083,
       "grade": "ok",
       "issues": [],
       "refLen": 699,
@@ -43972,7 +43936,7 @@
       "title": "微任务里再注册微任务会怎样？这段代码输出什么、如果改成无限递归会发生什么？",
       "type": "CP",
       "level": "A",
-      "line": 14566,
+      "line": 14170,
       "grade": "ok",
       "issues": [],
       "refLen": 535,
@@ -43983,7 +43947,7 @@
       "title": "下面代码的输出是什么？（setTimeout 回调里的三种 this 写法）",
       "type": "CA",
       "level": "A",
-      "line": 14646,
+      "line": 14247,
       "grade": "ok",
       "issues": [],
       "refLen": 473,
@@ -43994,7 +43958,7 @@
       "title": "链式调用为什么能连起来？链中途把方法摘出来调用会发生什么？",
       "type": "CP",
       "level": "A",
-      "line": 14726,
+      "line": 14324,
       "grade": "ok",
       "issues": [],
       "refLen": 577,
@@ -44005,7 +43969,7 @@
       "title": "下面代码的输出是什么？（闭包内变量持久化且可变）",
       "type": "CA",
       "level": "A",
-      "line": 14804,
+      "line": 14399,
       "grade": "ok",
       "issues": [],
       "refLen": 417,
@@ -44016,7 +43980,7 @@
       "title": "闭包变量与 this 无关——下面代码输出什么，偷走的方法为什么还能工作？",
       "type": "CP",
       "level": "A",
-      "line": 14884,
+      "line": 14476,
       "grade": "ok",
       "issues": [],
       "refLen": 593,
@@ -44027,7 +43991,7 @@
       "title": "下面代码的输出是什么？（Number、parseInt、一元加号的差异）",
       "type": "CA",
       "level": "A",
-      "line": 14967,
+      "line": 14556,
       "grade": "ok",
       "issues": [],
       "refLen": 529,
@@ -44038,7 +44002,7 @@
       "title": "下面代码的输出是什么？（算术运算符的隐式转换）",
       "type": "CA",
       "level": "A",
-      "line": 15049,
+      "line": 14635,
       "grade": "ok",
       "issues": [],
       "refLen": 735,
@@ -44049,7 +44013,7 @@
       "title": "valueOf 和 toString 谁先被调用？追踪这段代码的每一次转换",
       "type": "CP",
       "level": "A",
-      "line": 15130,
+      "line": 14713,
       "grade": "ok",
       "issues": [],
       "refLen": 1064,
@@ -44060,7 +44024,7 @@
       "title": "下面代码的输出是什么？（typeof 与暂时性死区）",
       "type": "CA",
       "level": "A",
-      "line": 15233,
+      "line": 14813,
       "grade": "ok",
       "issues": [],
       "refLen": 566,
@@ -44071,7 +44035,7 @@
       "title": "下面代码的输出是什么？（函数声明与函数表达式的提升差异）",
       "type": "CA",
       "level": "A",
-      "line": 15310,
+      "line": 14887,
       "grade": "ok",
       "issues": [],
       "refLen": 567,
@@ -44082,7 +44046,7 @@
       "title": "改原型、加自有方法、再 delete——追踪五次 sayHi 调用的结果",
       "type": "CP",
       "level": "A",
-      "line": 15398,
+      "line": 14972,
       "grade": "ok",
       "issues": [],
       "refLen": 668,
@@ -44093,37 +44057,10 @@
       "title": "构造函数 return 一个对象会发生什么？new 的返回值规则综合判断",
       "type": "CP",
       "level": "A",
-      "line": 15490,
+      "line": 15061,
       "grade": "ok",
       "issues": [],
       "refLen": 754,
-      "file": "01-javascript.md"
-    },
-    {
-      "id": "FB-01-CD-A-007",
-      "title": "手写一个 `Promise.all`，并说明其特点。",
-      "type": "CD",
-      "level": "A",
-      "line": 15572,
-      "grade": "warning",
-      "issues": [
-        {
-          "severity": "warning",
-          "check": "missing-optional",
-          "message": "缺少推荐段落「延伸追问」"
-        },
-        {
-          "severity": "warning",
-          "check": "missing-optional",
-          "message": "缺少推荐段落「相关题目」"
-        },
-        {
-          "severity": "warning",
-          "check": "missing-optional",
-          "message": "缺少推荐段落「参考资源」"
-        }
-      ],
-      "refLen": 619,
       "file": "01-javascript.md"
     },
     {
@@ -44131,7 +44068,7 @@
       "title": "如何理解 `this` 的绑定规则？优先级是怎样的？",
       "type": "CO",
       "level": "A",
-      "line": 15640,
+      "line": 15142,
       "grade": "warning",
       "issues": [
         {
@@ -44158,7 +44095,7 @@
       "title": "原型链是什么？`__proto__`、`prototype`、`constructor` 的关系？",
       "type": "CO",
       "level": "A",
-      "line": 15706,
+      "line": 15208,
       "grade": "warning",
       "issues": [
         {
@@ -44185,7 +44122,7 @@
       "title": "ES6 模块与 CommonJS 模块有什么区别？",
       "type": "CP",
       "level": "A",
-      "line": 15760,
+      "line": 15262,
       "grade": "warning",
       "issues": [
         {
@@ -44212,7 +44149,7 @@
       "title": "解释 `async/await` 的执行过程，下面代码输出什么？",
       "type": "CA",
       "level": "A",
-      "line": 15806,
+      "line": 15308,
       "grade": "warning",
       "issues": [
         {
@@ -44239,7 +44176,7 @@
       "title": "解释一下 JavaScript 的垃圾回收机制，常见内存泄漏有哪些？",
       "type": "CO",
       "level": "A",
-      "line": 15886,
+      "line": 15388,
       "grade": "warning",
       "issues": [
         {
@@ -44266,7 +44203,7 @@
       "title": "什么是函数柯里化（Currying）？手写实现。",
       "type": "CD",
       "level": "A",
-      "line": 15937,
+      "line": 15439,
       "grade": "warning",
       "issues": [
         {
@@ -44293,7 +44230,7 @@
       "title": "解释 V8 的垃圾回收机制。",
       "type": "CO",
       "level": "P",
-      "line": 16001,
+      "line": 15503,
       "grade": "warning",
       "issues": [
         {
@@ -44310,7 +44247,7 @@
       "title": "解释 JavaScript 的事件循环（Event Loop）完整机制。",
       "type": "CO",
       "level": "P",
-      "line": 16056,
+      "line": 15558,
       "grade": "warning",
       "issues": [
         {
@@ -44327,7 +44264,7 @@
       "title": "手写一个符合 Promise/A+ 规范的 Promise。",
       "type": "CD",
       "level": "P",
-      "line": 16113,
+      "line": 15615,
       "grade": "warning",
       "issues": [
         {
@@ -44349,7 +44286,7 @@
       "title": "解释 JavaScript 的模块化发展历程。",
       "type": "CO",
       "level": "P",
-      "line": 16289,
+      "line": 15791,
       "grade": "warning",
       "issues": [
         {
@@ -44371,7 +44308,7 @@
       "title": "下面代码的输出是什么？（async/await 执行顺序）",
       "type": "CA",
       "level": "P",
-      "line": 16338,
+      "line": 15840,
       "grade": "warning",
       "issues": [
         {
@@ -44393,7 +44330,7 @@
       "title": "手写一个 LRU Cache。",
       "type": "CD",
       "level": "P",
-      "line": 16399,
+      "line": 15901,
       "grade": "warning",
       "issues": [
         {
@@ -44415,7 +44352,7 @@
       "title": "解释 `Generator` 和 `Iterator` 的关系。",
       "type": "CO",
       "level": "P",
-      "line": 16463,
+      "line": 15965,
       "grade": "warning",
       "issues": [
         {
@@ -44442,7 +44379,7 @@
       "title": "JavaScript 中常见的内存泄漏场景有哪些？如何排查？",
       "type": "CO",
       "level": "P",
-      "line": 16518,
+      "line": 16016,
       "grade": "ok",
       "issues": [],
       "refLen": 1045,
@@ -44453,7 +44390,7 @@
       "title": "下面代码的输出顺序是什么？`catch` 能否捕获到错误？",
       "type": "CA",
       "level": "P",
-      "line": 16613,
+      "line": 16111,
       "grade": "ok",
       "issues": [],
       "refLen": 524,
@@ -44464,7 +44401,7 @@
       "title": "手写一个 Generator 自动执行器，支持 `yield Promise`。",
       "type": "CD",
       "level": "P",
-      "line": 16701,
+      "line": 16199,
       "grade": "ok",
       "issues": [],
       "refLen": 1184,
@@ -44475,7 +44412,7 @@
       "title": "为什么 `Proxy` 通常要和 `Reflect` 一起使用？它们的关系是什么？",
       "type": "CO",
       "level": "P",
-      "line": 16799,
+      "line": 16297,
       "grade": "ok",
       "issues": [],
       "refLen": 1016,
@@ -44486,7 +44423,7 @@
       "title": "Top-level await 是什么？有什么兼容和降级方案？",
       "type": "CO",
       "level": "P",
-      "line": 16882,
+      "line": 16380,
       "grade": "warning",
       "issues": [
         {
@@ -44513,7 +44450,7 @@
       "title": "手写一个带并发限制的异步任务调度器",
       "type": "CD",
       "level": "P",
-      "line": 16932,
+      "line": 16430,
       "grade": "warning",
       "issues": [
         {
@@ -44540,7 +44477,7 @@
       "title": "Temporal API 是什么？它解决了 Date 的哪些问题？",
       "type": "CO",
       "level": "P",
-      "line": 16980,
+      "line": 16478,
       "grade": "warning",
       "issues": [
         {
@@ -44567,7 +44504,7 @@
       "title": "设计一个前端路由拦截与权限校验系统",
       "type": "SC",
       "level": "P",
-      "line": 17033,
+      "line": 16531,
       "grade": "warning",
       "issues": [
         {
@@ -44594,7 +44531,7 @@
       "title": "V8 引擎是如何执行 JavaScript 的？解释 Ignition、TurboFan、隐藏类、内联缓存。",
       "type": "PE",
       "level": "P",
-      "line": 17088,
+      "line": 16586,
       "grade": "warning",
       "issues": [
         {
@@ -44621,7 +44558,7 @@
       "title": "设计一个支持取消的 Promise，并解释实现原理。",
       "type": "SD",
       "level": "P",
-      "line": 17139,
+      "line": 16637,
       "grade": "warning",
       "issues": [
         {
@@ -44648,7 +44585,7 @@
       "title": "如何实现一个响应式系统（类似 Vue3 的 reactive）？",
       "type": "CD",
       "level": "P",
-      "line": 17199,
+      "line": 16697,
       "grade": "warning",
       "issues": [
         {
@@ -44675,7 +44612,7 @@
       "title": "解释 JavaScript 的模块循环依赖问题，ESM 和 CommonJS 分别是如何处理的？",
       "type": "CO",
       "level": "P",
-      "line": 17285,
+      "line": 16783,
       "grade": "warning",
       "issues": [
         {
@@ -44702,7 +44639,7 @@
       "title": "解释一下 Proxy 和 Reflect，为什么 Vue3 选择 Proxy 而不是 Object.defineProperty？",
       "type": "CP",
       "level": "P",
-      "line": 17337,
+      "line": 16835,
       "grade": "warning",
       "issues": [
         {
@@ -44729,7 +44666,7 @@
       "title": "如何设计一个高可靠的前端埋点 SDK？从错误监控、性能采集、数据上报等角度分析。",
       "type": "SD",
       "level": "P",
-      "line": 17385,
+      "line": 16883,
       "grade": "warning",
       "issues": [
         {
@@ -44756,7 +44693,7 @@
       "title": "手写一个符合 Promise/A+ 规范的 Promise，关键点有哪些？",
       "type": "CD",
       "level": "P",
-      "line": 17446,
+      "line": 16944,
       "grade": "warning",
       "issues": [
         {
@@ -44783,7 +44720,7 @@
       "title": "什么是 Iterator / Iterable 协议？如何让一个对象支持 `for…of`？",
       "type": "CO",
       "level": "P",
-      "line": 17536,
+      "line": 17034,
       "grade": "warning",
       "issues": [
         {
@@ -44810,7 +44747,7 @@
       "title": "什么是 Error Cause？在实际项目中如何构建分层的错误处理体系？",
       "type": "SC",
       "level": "P",
-      "line": 17601,
+      "line": 17099,
       "grade": "warning",
       "issues": [
         {
@@ -44837,7 +44774,7 @@
       "title": "如何设计一个前端代码执行沙箱？",
       "type": "SD",
       "level": "R",
-      "line": 17662,
+      "line": 17158,
       "grade": "warning",
       "issues": [
         {
@@ -44859,7 +44796,7 @@
       "title": "如何设计一个前端脚本加载器？",
       "type": "SD",
       "level": "R",
-      "line": 17730,
+      "line": 17226,
       "grade": "warning",
       "issues": [
         {
@@ -44881,7 +44818,7 @@
       "title": "在低代码平台中，如何安全执行用户自定义的 JavaScript 逻辑？",
       "type": "SC",
       "level": "R",
-      "line": 17839,
+      "line": 17335,
       "grade": "warning",
       "issues": [
         {
@@ -44903,7 +44840,7 @@
       "title": "从架构师角度，如何为大型前端团队制定 JavaScript 代码规范？",
       "type": "CP",
       "level": "R",
-      "line": 17904,
+      "line": 17400,
       "grade": "warning",
       "issues": [
         {
@@ -44925,7 +44862,7 @@
       "title": "如何设计一个前端错误监控 SDK？",
       "type": "SD",
       "level": "R",
-      "line": 17959,
+      "line": 17452,
       "grade": "ok",
       "issues": [],
       "refLen": 1302,
@@ -44962,7 +44899,7 @@
           "message": "缺少推荐段落「相关题目」"
         }
       ],
-      "refLen": 795,
+      "refLen": 804,
       "file": "02-typescript.md"
     },
     {
@@ -45969,28 +45906,11 @@
       "file": "02-typescript.md"
     },
     {
-      "id": "FB-02-CO-P-008",
-      "title": "TypeScript 的类型兼容性是基于名义类型还是结构类型？",
-      "type": "CO",
-      "level": "P",
-      "line": 3242,
-      "grade": "warning",
-      "issues": [
-        {
-          "severity": "warning",
-          "check": "missing-optional",
-          "message": "缺少推荐段落「参考资源」"
-        }
-      ],
-      "refLen": 522,
-      "file": "02-typescript.md"
-    },
-    {
       "id": "FB-02-CO-P-009",
       "title": "`tsconfig.json` 中的 `strict` 模式包含哪些选项？",
       "type": "CO",
       "level": "P",
-      "line": 3316,
+      "line": 3241,
       "grade": "warning",
       "issues": [
         {
@@ -46007,7 +45927,7 @@
       "title": "手写一个类型安全的事件总线（Event Bus）",
       "type": "CD",
       "level": "P",
-      "line": 3380,
+      "line": 3305,
       "grade": "warning",
       "issues": [
         {
@@ -46029,7 +45949,7 @@
       "title": "Declaration Files（.d.ts）的作用是什么？",
       "type": "CO",
       "level": "P",
-      "line": 3467,
+      "line": 3392,
       "grade": "warning",
       "issues": [
         {
@@ -46046,7 +45966,7 @@
       "title": "TypeScript 的类型兼容性是基于结构类型还是名义类型？",
       "type": "CO",
       "level": "P",
-      "line": 3528,
+      "line": 3453,
       "grade": "warning",
       "issues": [
         {
@@ -46073,7 +45993,7 @@
       "title": "TypeScript Compiler API 可以做什么？请举一个应用场景。",
       "type": "CO",
       "level": "P",
-      "line": 3585,
+      "line": 3510,
       "grade": "warning",
       "issues": [
         {
@@ -46100,7 +46020,7 @@
       "title": "什么是递归类型？使用递归类型要注意什么？",
       "type": "CO",
       "level": "P",
-      "line": 3644,
+      "line": 3569,
       "grade": "warning",
       "issues": [
         {
@@ -46127,7 +46047,7 @@
       "title": "制定一个从 JavaScript 迁移到 TypeScript 的方案",
       "type": "CO",
       "level": "P",
-      "line": 3698,
+      "line": 3623,
       "grade": "warning",
       "issues": [
         {
@@ -46154,7 +46074,7 @@
       "title": "如何在类型安全与开发效率之间取得平衡？",
       "type": "CO",
       "level": "P",
-      "line": 3740,
+      "line": 3665,
       "grade": "warning",
       "issues": [
         {
@@ -46181,7 +46101,7 @@
       "title": "TypeScript 装饰器有哪些类型？其原理是什么？",
       "type": "CO",
       "level": "P",
-      "line": 3782,
+      "line": 3707,
       "grade": "warning",
       "issues": [
         {
@@ -46208,7 +46128,7 @@
       "title": "类型体操的度在哪里？如何保持可维护性？",
       "type": "CO",
       "level": "P",
-      "line": 3836,
+      "line": 3761,
       "grade": "warning",
       "issues": [
         {
@@ -46235,7 +46155,7 @@
       "title": "如何优化大型 TypeScript 项目的编译性能？",
       "type": "PE",
       "level": "R",
-      "line": 3886,
+      "line": 3811,
       "grade": "warning",
       "issues": [
         {
@@ -46252,7 +46172,7 @@
       "title": "如何为大型前端项目设计类型系统架构？",
       "type": "SD",
       "level": "R",
-      "line": 3966,
+      "line": 3891,
       "grade": "warning",
       "issues": [
         {
@@ -46274,7 +46194,7 @@
       "title": "Monorepo 中 TypeScript 配置应该如何设计？",
       "type": "EN",
       "level": "R",
-      "line": 4041,
+      "line": 3966,
       "grade": "warning",
       "issues": [
         {
@@ -46296,7 +46216,7 @@
       "title": "如何设计类型安全的 API Client？",
       "type": "SD",
       "level": "R",
-      "line": 4121,
+      "line": 4046,
       "grade": "warning",
       "issues": [
         {
@@ -46318,7 +46238,7 @@
       "title": "如何在企业级应用中合理使用 Decorators？",
       "type": "SD",
       "level": "R",
-      "line": 4211,
+      "line": 4136,
       "grade": "warning",
       "issues": [
         {
@@ -46335,7 +46255,7 @@
       "title": "如何制定一个从 JavaScript 迁移到 TypeScript 的方案？",
       "type": "SC",
       "level": "R",
-      "line": 4288,
+      "line": 4213,
       "grade": "warning",
       "issues": [
         {
@@ -46357,7 +46277,7 @@
       "title": "如何在类型安全与开发效率（DX）之间取得平衡？",
       "type": "CP",
       "level": "R",
-      "line": 4354,
+      "line": 4279,
       "grade": "warning",
       "issues": [
         {
@@ -46379,7 +46299,7 @@
       "title": "TypeScript Compiler API 可以做什么？请设计一个应用场景。",
       "type": "SD",
       "level": "R",
-      "line": 4419,
+      "line": 4344,
       "grade": "warning",
       "issues": [
         {
@@ -46396,7 +46316,7 @@
       "title": "TypeScript 和 JavaScript 有什么关系？它的核心优势是什么？",
       "type": "CO",
       "level": "B",
-      "line": 4505,
+      "line": 4430,
       "grade": "warning",
       "issues": [
         {
@@ -46423,7 +46343,7 @@
       "title": "`interface` 和 `type` 有什么区别？",
       "type": "CP",
       "level": "B",
-      "line": 4554,
+      "line": 4479,
       "grade": "warning",
       "issues": [
         {
@@ -46450,7 +46370,7 @@
       "title": "`any`、`unknown`、`never` 的区别？",
       "type": "CP",
       "level": "B",
-      "line": 4608,
+      "line": 4533,
       "grade": "warning",
       "issues": [
         {
@@ -46477,7 +46397,7 @@
       "title": "什么是泛型？写一个实际应用的例子。",
       "type": "CD",
       "level": "B",
-      "line": 4665,
+      "line": 4590,
       "grade": "warning",
       "issues": [
         {
@@ -46504,7 +46424,7 @@
       "title": "TypeScript 中的类型推断是什么？什么情况下需要显式注解？",
       "type": "CO",
       "level": "B",
-      "line": 4720,
+      "line": 4645,
       "grade": "warning",
       "issues": [
         {
@@ -46531,7 +46451,7 @@
       "title": "`readonly` 和 `const` 有什么区别？",
       "type": "CP",
       "level": "B",
-      "line": 4774,
+      "line": 4699,
       "grade": "warning",
       "issues": [
         {
@@ -46558,7 +46478,7 @@
       "title": "如何实现可选属性？`?` 和 `undefined` 有什么区别？",
       "type": "CP",
       "level": "B",
-      "line": 4830,
+      "line": 4755,
       "grade": "warning",
       "issues": [
         {
@@ -46585,7 +46505,7 @@
       "title": "什么是泛型约束？写一个带约束的泛型函数。",
       "type": "CD",
       "level": "A",
-      "line": 4887,
+      "line": 4812,
       "grade": "warning",
       "issues": [
         {
@@ -46612,7 +46532,7 @@
       "title": "解释 `keyof`、`typeof`、`in`、`as` 在类型系统中的作用。",
       "type": "CO",
       "level": "A",
-      "line": 4946,
+      "line": 4871,
       "grade": "warning",
       "issues": [
         {
@@ -46639,7 +46559,7 @@
       "title": "什么是映射类型？手写 `Partial<T>`、`Readonly<T>`、`Pick<T, K>`。",
       "type": "CD",
       "level": "A",
-      "line": 5002,
+      "line": 4927,
       "grade": "warning",
       "issues": [
         {
@@ -46666,7 +46586,7 @@
       "title": "解释条件类型，并手写 `IsArray<T>`、`Extract<T, U>`。",
       "type": "CD",
       "level": "A",
-      "line": 5063,
+      "line": 4988,
       "grade": "warning",
       "issues": [
         {
@@ -46693,7 +46613,7 @@
       "title": "什么是 `infer`？用它实现 `ReturnType<T>` 和 `Parameters<T>`。",
       "type": "CD",
       "level": "A",
-      "line": 5114,
+      "line": 5039,
       "grade": "warning",
       "issues": [
         {
@@ -46720,7 +46640,7 @@
       "title": "解释 discriminated union（可辨识联合），并说明其优势。",
       "type": "CO",
       "level": "A",
-      "line": 5160,
+      "line": 5085,
       "grade": "warning",
       "issues": [
         {
@@ -46747,7 +46667,7 @@
       "title": "如何处理第三方库没有类型声明的问题？",
       "type": "CO",
       "level": "A",
-      "line": 5218,
+      "line": 5143,
       "grade": "warning",
       "issues": [
         {
@@ -46774,7 +46694,7 @@
       "title": "解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。",
       "type": "CO",
       "level": "P",
-      "line": 5267,
+      "line": 5192,
       "grade": "warning",
       "issues": [
         {
@@ -46801,7 +46721,7 @@
       "title": "什么是类型体操？请实现 `TupleToUnion<T>`、`DeepReadonly<T>`。",
       "type": "CO",
       "level": "P",
-      "line": 5325,
+      "line": 5250,
       "grade": "warning",
       "issues": [
         {
@@ -46828,7 +46748,7 @@
       "title": "如何设计一个类型安全的前端 API 请求层？",
       "type": "SD",
       "level": "P",
-      "line": 5390,
+      "line": 5315,
       "grade": "warning",
       "issues": [
         {
@@ -46855,7 +46775,7 @@
       "title": "解释 `declare`、`namespace`、`module` 的区别与使用场景。",
       "type": "SC",
       "level": "P",
-      "line": 5463,
+      "line": 5388,
       "grade": "warning",
       "issues": [
         {
@@ -46882,7 +46802,7 @@
       "title": "Vue3 和 React 中是如何利用 TypeScript 类型系统的？",
       "type": "CO",
       "level": "P",
-      "line": 5522,
+      "line": 5447,
       "grade": "warning",
       "issues": [
         {
@@ -46909,7 +46829,7 @@
       "title": "TypeScript 编译配置 `strict: true` 会开启哪些检查？实际项目中如何取舍？",
       "type": "SC",
       "level": "P",
-      "line": 5575,
+      "line": 5500,
       "grade": "warning",
       "issues": [
         {
@@ -46936,7 +46856,7 @@
       "title": "`satisfies` 与类型注解 `:T`、类型断言 `as T` 有什么区别？",
       "type": "CP",
       "level": "P",
-      "line": 5626,
+      "line": 5551,
       "grade": "warning",
       "issues": [
         {
@@ -46963,7 +46883,7 @@
       "title": "什么是 Branded Type？它解决了什么问题？",
       "type": "CO",
       "level": "P",
-      "line": 5685,
+      "line": 5610,
       "grade": "warning",
       "issues": [
         {
@@ -77660,7 +77580,7 @@
       "line": 540,
       "grade": "ok",
       "issues": [],
-      "refLen": 640,
+      "refLen": 634,
       "file": "20-git-workflow.md"
     },
     {
@@ -77781,7 +77701,7 @@
       "line": 1444,
       "grade": "ok",
       "issues": [],
-      "refLen": 634,
+      "refLen": 624,
       "file": "20-git-workflow.md"
     },
     {
@@ -106146,7 +106066,7 @@
       "line": 240,
       "grade": "ok",
       "issues": [],
-      "refLen": 1090,
+      "refLen": 1097,
       "file": "46-harmonyos.md"
     },
     {
@@ -106157,7 +106077,7 @@
       "line": 331,
       "grade": "ok",
       "issues": [],
-      "refLen": 1177,
+      "refLen": 1184,
       "file": "46-harmonyos.md"
     },
     {
@@ -106168,7 +106088,7 @@
       "line": 416,
       "grade": "ok",
       "issues": [],
-      "refLen": 1630,
+      "refLen": 1637,
       "file": "46-harmonyos.md"
     },
     {
@@ -106190,7 +106110,7 @@
       "line": 616,
       "grade": "ok",
       "issues": [],
-      "refLen": 1476,
+      "refLen": 1483,
       "file": "46-harmonyos.md"
     },
     {
@@ -106201,7 +106121,7 @@
       "line": 719,
       "grade": "ok",
       "issues": [],
-      "refLen": 965,
+      "refLen": 972,
       "file": "46-harmonyos.md"
     },
     {
@@ -106234,7 +106154,7 @@
       "line": 985,
       "grade": "ok",
       "issues": [],
-      "refLen": 1330,
+      "refLen": 1337,
       "file": "46-harmonyos.md"
     },
     {
@@ -106245,7 +106165,7 @@
       "line": 1085,
       "grade": "ok",
       "issues": [],
-      "refLen": 585,
+      "refLen": 599,
       "file": "46-harmonyos.md"
     },
     {
@@ -106256,7 +106176,7 @@
       "line": 1202,
       "grade": "ok",
       "issues": [],
-      "refLen": 1829,
+      "refLen": 1843,
       "file": "46-harmonyos.md"
     },
     {
@@ -106267,7 +106187,7 @@
       "line": 1335,
       "grade": "ok",
       "issues": [],
-      "refLen": 1500,
+      "refLen": 1514,
       "file": "46-harmonyos.md"
     },
     {
@@ -106300,7 +106220,7 @@
       "line": 1641,
       "grade": "ok",
       "issues": [],
-      "refLen": 1286,
+      "refLen": 1293,
       "file": "46-harmonyos.md"
     },
     {
@@ -106311,7 +106231,7 @@
       "line": 1743,
       "grade": "ok",
       "issues": [],
-      "refLen": 1849,
+      "refLen": 1856,
       "file": "46-harmonyos.md"
     },
     {
@@ -106322,7 +106242,7 @@
       "line": 1864,
       "grade": "ok",
       "issues": [],
-      "refLen": 1638,
+      "refLen": 1645,
       "file": "46-harmonyos.md"
     },
     {
@@ -106333,7 +106253,7 @@
       "line": 1983,
       "grade": "ok",
       "issues": [],
-      "refLen": 1294,
+      "refLen": 1301,
       "file": "46-harmonyos.md"
     },
     {
@@ -106344,7 +106264,7 @@
       "line": 2079,
       "grade": "ok",
       "issues": [],
-      "refLen": 1568,
+      "refLen": 1575,
       "file": "46-harmonyos.md"
     },
     {
@@ -106355,7 +106275,7 @@
       "line": 2188,
       "grade": "ok",
       "issues": [],
-      "refLen": 2938,
+      "refLen": 2952,
       "file": "46-harmonyos.md"
     },
     {

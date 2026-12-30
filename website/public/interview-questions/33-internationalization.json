@@ -1,0 +1,2289 @@
+{
+  "domain": "33",
+  "domainName": "国际化",
+  "total": 66,
+  "questions": [
+    {
+      "id": "FB-33-CO-B-001",
+      "title": "i18n 与 l10n 有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "l10n",
+        "国际化",
+        "本地化"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释国际化（i18n）与本地化（l10n）的区别，并举例说明。",
+      "answer": "- **i18n（Internationalization）**：国际化，是产品具备支持多语言/多地区的能力。它发生在产品开发阶段，强调架构和代码层面的可扩展性。\n  - 例如：使用翻译 key 而非硬编码文案、支持 RTL、时区/数字格式化、分离文化与代码。\n- **l10n（Localization）**：本地化，是把产品适配到特定地区的过程。它发生在内容/运营阶段。\n  - 例如：把中文翻译成英文、把日期格式改为 MM/DD/YYYY、使用当地货币、调整图标颜色/图片以符合文化习惯。\n\n关系：\n- i18n 是 l10n 的基础；没有好的国际化架构，本地化成本高、易出错。\n- l10n 不仅包括翻译，还包括法律、文化、UX 习惯等。",
+      "scoring": "- 概念区分（50%）：i18n 能力 vs l10n 适配\n- 举例能力（30%）：翻译、格式、文化\n- 关系理解（20%）：基础与过程",
+      "mistakes": "- 把 i18n 简单等同于“做多语言翻译”。\n- 认为先写死中文再改也来得及，忽视架构成本。",
+      "followUps": "- 全球化（g11n）与 i18n、l10n 的关系是什么？\n- 本地化是否包括合规（如 GDPR、个保法）？",
+      "related": "- [FB-33-CO-A-001 i18n 框架选型](#FB-33-CO-A-001)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [W3C i18n](https://www.w3.org/International/)",
+      "oralAnswer": "> i18n 国际化是产品具备支持多语言多地区的能力，比如用 key 而不是硬编码、支持 RTL；l10n 本地化是把它适配到具体地区，比如翻译、改日期格式、用当地货币。i18n 是 l10n 的基础。\n\n---\n\n<a id=\"FB-33-CO-B-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-001"
+    },
+    {
+      "id": "FB-33-CO-B-002",
+      "title": "locale 标识应该如何选择与管理？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "locale",
+        "BCP 47",
+        "语言标签",
+        "区域"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明 locale 的常见格式（如 `zh-CN`、`en-US`），并说明前端如何选择和切换 locale。",
+      "answer": "Locale 格式：\n- 推荐遵循 **BCP 47**，如 `language[-script][-region][-variant]`。\n- 常见示例：`zh-CN`、`zh-Hans`、`en-US`、`en-GB`、`ja-JP`。\n- 区分语言与区域很重要：比如 `en-US` 和 `en-GB` 在日期、货币、拼写上不同。\n\n选择与切换：\n- **用户显式选择**：优先级最高，保存到 Cookie/localStorage/账号偏好。\n- **URL 路径/域名**：如 `/zh-CN/docs` 或 `zh.example.com`，利于 SEO。\n- **浏览器语言**：`navigator.language` / `navigator.languages` 作为默认。\n- **IP/账号区域**：兜底策略，但需尊重用户选择。\n\n管理要点：\n- 统一 locale 解析函数，处理大小写、下划线转连字符（`zh_CN` -> `zh-CN`）。\n- 维护支持的 locale 列表与回退链（如 `zh-Hans-CN` -> `zh-Hans` -> `zh` -> `en`）。\n- 切换时重新加载语言包并刷新相关组件。",
+      "scoring": "- 格式规范（40%）：BCP 47、语言-区域\n- 选择策略（40%）：显式、URL、浏览器、IP\n- 回退管理（20%）：解析、回退链",
+      "mistakes": "- 只根据 `navigator.language` 强制设定，不尊重用户选择。\n- locale 格式不统一，导致匹配失败。",
+      "followUps": "- 如何支持同一语言多地区（如西班牙语在西班牙和拉美）？\n- locale 切换后数字/日期格式如何同步更新？",
+      "related": "- [FB-33-CO-B-005 日期/时间/数字/货币格式化](#FB-33-CO-B-005)\n- [FB-33-CO-A-002 多语言路由与 SEO](#FB-33-CO-A-002)",
+      "resources": "- [BCP 47 Language Tags](https://tools.ietf.org/html/bcp47)",
+      "oralAnswer": "> locale 推荐用 BCP 47 格式，比如 zh-CN、en-US。选择优先级：用户显式选择最高，然后是 URL、浏览器语言、IP 兜底。要统一解析、维护回退链，切换时重载语言包。\n\n---\n\n<a id=\"FB-33-CO-B-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-002"
+    },
+    {
+      "id": "FB-33-CO-B-003",
+      "title": "翻译文件应该如何组织？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "翻译文件",
+        "JSON",
+        "YAML",
+        "命名空间",
+        "目录结构"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明前端项目中翻译文件的组织方式，包括目录结构、命名空间和拆分策略。",
+      "answer": "组织方式：\n```\nlocales/\n  en/\n    common.json\n    home.json\n    user.json\n  zh-CN/\n    common.json\n    home.json\n    user.json\n```\n\n设计要点：\n- **按语言分目录**：每个 locale 一个目录，便于打包和加载。\n- **按页面/模块分命名空间**：避免单个文件过大，支持按需加载。\n- **通用与业务分离**：`common.json` 放全局文案，`user.json` 放用户模块。\n- **key 语义化**：如 `home.title`、`user.login.button`，避免用英文句子作 key。\n- **插值占位符**：使用 `&#123;&#123;name&#125;&#125;` 或 `{count}`，避免硬编码拼接。\n- **版本管理**：翻译文件纳入版本控制或 TMS，方便 diff 和回滚。\n\n加载策略：\n- 首屏加载核心语言包，路由切换时懒加载对应命名空间。\n- 构建时按 locale 拆分为独立 chunk。",
+      "scoring": "- 目录结构（40%）：按语言、模块组织\n- key 设计（30%）：语义化、插值\n- 加载策略（30%）：按需、懒加载、拆分",
+      "mistakes": "- 所有文案塞一个文件，导致首包过大。\n- key 用英文原文，修改后所有引用都要改。",
+      "followUps": "- 如何支持一个 key 在不同上下文有不同翻译？\n- 翻译文件过大时如何分包？",
+      "related": "- [FB-33-CO-A-001 i18n 框架选型](#FB-33-CO-A-001)\n- [FB-33-PE-P-001 语言包体积优化](#FB-33-PE-P-001)",
+      "resources": "- [i18next Namespaces](https://www.i18next.com/principles/namespaces)",
+      "oralAnswer": "> 翻译文件按语言分目录、按模块分命名空间，比如 locales/zh-CN/common.json、home.json。key 要语义化，用插值占位符。首屏加载核心包，其他路由懒加载。避免一个文件过大。\n\n---\n\n<a id=\"FB-33-CO-B-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-003"
+    },
+    {
+      "id": "FB-33-CO-B-004",
+      "title": "如何处理复数、性别、占位符等复杂文案？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "复数",
+        "性别",
+        "占位符",
+        "ICU MessageFormat",
+        "插值"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明国际化中复数、性别、占位符的处理方式，并给出示例。",
+      "answer": "使用 ICU MessageFormat 或框架内置插值：\n\n**占位符**：\n```\nHello, {name}!\n```\n\n**复数**：\n```\n{count, plural, =0 {No messages} one {1 message} other {# messages&#125;&#125;\n```\n不同语言复数规则不同（如俄语有 one/few/many/other），不能简单用 `count > 1` 判断。\n\n**性别/人称**：\n```\n{gender, select, male {He} female {She} other {They&#125;&#125; liked this.\n```\n\n**嵌套**：\n- 占位符中可嵌套复数和选择，但避免过度复杂导致翻译困难。\n\n前端实践：\n- 使用 `react-intl` / `vue-i18n` / `formatjs` 等支持 ICU 的库。\n- 不要把多个字符串拼接成句子，应使用带占位符的完整模板。\n- 给翻译人员提供上下文注释（context）。",
+      "scoring": "- ICU/插值（40%）：占位符、复数、select\n- 语言差异意识（30%）：不同语言复数规则\n- 工程实践（30%）：避免拼接、提供上下文",
+      "mistakes": "- 用字符串拼接实现复数，导致翻译无法适配其他语言。\n- 忽略阿拉伯语、俄语等复杂复数规则。",
+      "followUps": "- 中文没有复数变化，如何设计 key 以适应多语言？\n- 如果占位符需要 HTML，如何安全渲染？",
+      "related": "- [FB-33-CO-B-003 翻译文件组织](#FB-33-CO-B-003)\n- [FB-33-CO-A-001 i18n 框架选型](#FB-33-CO-A-001)",
+      "resources": "- [ICU Message Format](http://userguide.icu-project.org/formatparse/messages)",
+      "oralAnswer": "> 复杂文案用 ICU MessageFormat，比如 `{count, plural, one {} other {&#125;&#125;` 处理复数，用 `{gender, select, ...}` 处理性别。占位符用 `{name}`。不同语言复数规则不同，不能拼接字符串。要提供上下文注释。\n\n---\n\n<a id=\"FB-33-CO-B-005\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-004"
+    },
+    {
+      "id": "FB-33-CO-B-005",
+      "title": "日期、时间、数字、货币格式化要注意什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "日期格式化",
+        "数字格式化",
+        "货币",
+        "时区",
+        "Intl"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明国际化中日期、时间、数字、货币格式化的常见要求和前端实现方式。",
+      "answer": "使用浏览器原生 `Intl` API 或封装库（date-fns、dayjs、Numeral.js）：\n\n**日期时间**：\n- 使用 `Intl.DateTimeFormat`，避免手写格式字符串。\n- 区分长/短格式、是否包含时区。\n- 时区处理：存储 UTC，显示按用户时区转换。\n- 注意 12 小时制/24 小时制差异。\n\n**数字**：\n- 千分位、小数点、百分号因地区而异（如 `1,234.56` vs `1.234,56`）。\n- 使用 `Intl.NumberFormat`。\n\n**货币**：\n- 金额与币种分离，不要硬编码货币符号。\n- `Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY' })`。\n- 注意汇率换算应在服务端完成。\n\n**注意**：\n- 服务端存储统一用 ISO 8601 / UTC。\n- 避免在模板中硬编码格式串。\n- 对 SSR 场景，`Intl` 需在服务端和客户端一致。",
+      "scoring": "- API 使用（40%）：Intl.DateTimeFormat、Intl.NumberFormat\n- 时区/UTC（30%）：存储 UTC、显示转换\n- 地区差异（30%）：小数点、12/24 小时制、货币",
+      "mistakes": "- 用 `Date.prototype.toLocaleString()` 默认行为，结果不稳定。\n- 货币符号写死为 `¥` 或 `$`，未区分币种。",
+      "followUps": "- SSR 中如何避免服务端和客户端 Intl 输出不一致导致 hydrate 错误？\n- 相对时间（如“2 小时前”）如何国际化？",
+      "related": "- [FB-33-CO-B-002 locale 管理](#FB-33-CO-B-002)\n- [FB-33-CO-A-003 服务端渲染与国际化](#FB-33-CO-A-003)",
+      "resources": "- [MDN Intl](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Intl)",
+      "oralAnswer": "> 日期数字货币用 Intl API，不要手写格式。时间存 UTC，显示按用户时区转。货币和金额分离，汇率服务端算。注意不同地区的小数点、12/24 小时制差异。SSR 要保持服务端客户端一致。\n\n---\n\n<a id=\"FB-33-CO-B-006\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-005"
+    },
+    {
+      "id": "FB-33-CO-B-006",
+      "title": "RTL（从右到左）布局如何支持？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "RTL",
+        "从右到左",
+        "CSS",
+        "双向文本",
+        "阿拉伯语",
+        "希伯来语"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端如何支持阿拉伯语、希伯来语等 RTL 语言，包括 CSS、图标和交互。",
+      "answer": "CSS 支持：\n- 使用逻辑属性：`margin-inline-start/end`、`padding-inline-start/end`、`border-inline-start/end`。\n- 避免固定 `left/right`，改用 `inset-inline-start/end`。\n- 设置 `dir=\"rtl\"` 或 CSS `direction: rtl`。\n- 使用 CSS 变量或 postcss 插件做 LTR/RTL 转换（如 `rtlcss`）。\n\n图标与镜像：\n- 方向性图标（箭头、进度条、返回按钮）需要水平翻转。\n- 使用 SVG 图标时可通过 CSS `transform: scaleX(-1)` 或准备 RTL 版本。\n\n文本：\n- 混合 LTR 与 RTL 文本时使用 `<bdi>` 或 `dir=\"auto\"` 保证方向正确。\n- 使用 Unicode 双向算法（UBA）。\n\n交互：\n- 轮播、滑块、手势方向需适配 RTL。\n- 时间轴、步骤条从右向左排列。\n\n测试：\n- 用真实 RTL 语言测试布局，不要仅靠镜像工具。",
+      "scoring": "- CSS 逻辑属性（40%）：inline/start/end 替代 left/right\n- 图标镜像（20%）：方向性图标翻转\n- 文本方向（20%）：bdi、UBA\n- 交互适配（20%）：轮播、手势、时间轴",
+      "mistakes": "- 只把文字右对齐，忽略图标和交互方向。\n- 使用绝对定位的 left/right 导致 RTL 错位。",
+      "followUps": "- 如何在不重写样式的情况下支持 RTL？\n- 图表、日历组件支持 RTL 有哪些特殊处理？",
+      "related": "- [FB-33-CO-P-002 RTL 与复杂组件](#FB-33-CO-P-002)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [MDN RTL](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Internationalization#right-to-left_language_support)",
+      "oralAnswer": "> 支持 RTL 要用 CSS 逻辑属性如 margin-inline-start 替代 left/right，图标要镜像，混合文本用 bdi，轮播和手势方向也要反过来。最好用真实 RTL 语言测试。\n\n---\n\n<a id=\"FB-33-CO-B-007\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-006"
+    },
+    {
+      "id": "FB-33-CO-B-007",
+      "title": "如何动态加载语言包？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "动态加载",
+        "语言包",
+        "懒加载",
+        "代码分割"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端如何实现语言包的按需加载和切换，避免首屏加载所有语言资源。",
+      "answer": "实现方式：\n- **Webpack/Vite 动态导入**：\n  ```js\n  const messages = await import(`./locales/${locale}.json`);\n  ```\n- **i18next HTTP backend**：运行时从 CDN/服务器加载对应命名空间。\n- **按路由懒加载**：进入某个路由时再加载该模块的翻译文件。\n\n切换流程：\n1. 检测 locale 变化。\n2. 卸载旧语言包或保留作为回退。\n3. 异步加载新语言包。\n4. 更新 i18n 实例语言并触发 UI 刷新。\n5. 保存用户偏好。\n\n优化：\n- 预加载用户可能切换的邻近语言。\n- 对语言包做 gzip/Brotli 压缩。\n- 缓存到 localStorage/Service Worker，下次直接读取。\n- 使用 CDN 加速语言包分发。",
+      "scoring": "- 动态加载方式（40%）：import()、HTTP backend、路由懒加载\n- 切换流程（30%）：加载、刷新、保存偏好\n- 优化（30%）：预加载、压缩、缓存",
+      "mistakes": "- 打包所有语言到一个 bundle，导致首包过大。\n- 切换语言时不显示 loading，用户以为卡顿。",
+      "followUps": "- 语言包加载失败如何回退？\n- SSR 场景下动态加载语言包要注意什么？",
+      "related": "- [FB-33-PE-P-001 语言包体积优化](#FB-33-PE-P-001)\n- [FB-33-CO-A-003 服务端渲染与国际化](#FB-33-CO-A-003)",
+      "resources": "- [i18next Lazy Loading](https://www.i18next.com/how-to/add-or-load-translations)",
+      "oralAnswer": "> 语言包用动态 import 或 i18next HTTP backend 按需加载，按路由懒加载命名空间。切换时异步加载新包、刷新 UI、保存偏好。可以预加载邻近语言、压缩、缓存到 localStorage。避免打包所有语言到首包。\n\n---\n\n<a id=\"FB-33-CO-B-008\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-007"
+    },
+    {
+      "id": "FB-33-CO-B-008",
+      "title": "国际化测试应该覆盖哪些方面？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "国际化测试",
+        "伪本地化",
+        "布局",
+        "回归"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明国际化测试的常见类型和关键检查点。",
+      "answer": "国际化测试类型：\n- **伪本地化（Pseudo-localization）**：把字符串替换为加长版、含重音符号的版本，检查布局是否溢出。\n- **功能测试**：切换语言后页面功能是否正常。\n- **布局测试**：检查 RTL 语言、长文本、不同字体下的 UI 是否错位。\n- **格式化测试**：日期、数字、货币、复数在不同 locale 下是否正确。\n- **内容测试**：确保翻译完整，无遗漏 key 或英文残留。\n- **回归测试**：新增功能在多语言下验证。\n\n关键检查点：\n- 文案截断或重叠。\n- 图标方向、镜像是否正确。\n- 时区转换是否正确。\n- 表单校验提示是否翻译。\n- 路由、SEO 标签是否正确切换。\n- 多语言下的性能（语言包加载、渲染）。\n\n自动化：\n- 使用 `i18next-scanner` 检查未翻译 key。\n- 截图对比（Visual Regression）不同语言布局。\n- 在 CI 中跑伪本地化构建。",
+      "scoring": "- 测试类型（40%）：伪本地化、功能、布局、格式化、内容\n- 检查点（40%）：溢出、图标、时区、表单、路由\n- 自动化（20%）：扫描、截图、CI",
+      "mistakes": "- 只测试默认语言，上线后才发现多语言布局问题。\n- 忽略表单校验、错误提示的翻译。",
+      "followUps": "- 伪本地化是否会影响自动化测试断言？\n- 如何高效测试几十种语言？",
+      "related": "- [FB-33-CO-B-006 RTL 布局支持](#FB-33-CO-B-006)\n- [FB-33-CP-R-003 国际化度量与监控](#FB-33-CP-R-003)",
+      "resources": "- [i18next Pseudo Localization](https://www.i18next.com/misc/pseudolocalization)",
+      "oralAnswer": "> 国际化测试要做伪本地化检查布局溢出、切换语言功能测试、RTL 布局、日期数字格式化、内容完整性。还要检查表单提示、路由 SEO。可用 i18next-scanner 找未翻译 key、视觉回归截图、CI 跑伪本地化构建。\n\n---",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-008"
+    },
+    {
+      "id": "FB-33-CO-A-001",
+      "title": "前端 i18n 框架如何选型？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "i18n 框架",
+        "react-i18next",
+        "vue-i18n",
+        "FormatJS",
+        "Intl"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请比较主流前端国际化框架（如 react-i18next、vue-i18n、FormatJS/ react-intl），并给出选型建议。",
+      "answer": "| 框架 | 生态 | 特点 | 适用 |\n|------|------|------|------|\n| react-i18next | React | 功能全面、插件丰富、SSR 友好 | 大中型 React 项目 |\n| vue-i18n | Vue | 与 Vue 集成好、Composition API 支持 | Vue 2/3 项目 |\n| FormatJS / react-intl | React | 基于 ICU、提供底层 Intl 抽象 | 需要 ICU、自定义渲染 |\n| Lingui | React/Vue | 编译时提取、类型安全、体积小 | 追求性能与类型安全 |\n\n选型维度：\n- **框架匹配**：优先选择与前端框架深度集成的库。\n- **ICU 支持**：复杂复数、性别需要 ICU。\n- **SSR/SSG**：框架是否支持服务端渲染和 hydrate。\n- **体积**：运行时大小、是否支持 tree-shaking。\n- **开发体验**：TypeScript 支持、提取工具、IDE 插件。\n- **生态**：插件（HTTP backend、检测、伪本地化）、社区活跃度。\n\n建议：\n- React 项目：`react-i18next` 或 `Lingui`。\n- Vue 项目：`vue-i18n`。\n- 需要高度定制 ICU：`FormatJS`。",
+      "scoring": "- 框架对比（40%）：功能、生态、体积\n- 选型维度（40%）：ICU、SSR、TS、体积\n- 建议合理性（20%）：结合场景推荐",
+      "mistakes": "- 选型只看流行度，忽略 ICU 和 SSR 需求。\n- 多个项目各自引入不同框架，导致团队学习成本高。",
+      "followUps": "- 如果要在 React 和 Vue 两套项目中统一国际化方案，怎么做？\n- 编译时提取与运行时提取各有什么优劣？",
+      "related": "- [FB-33-CO-B-003 翻译文件组织](#FB-33-CO-B-003)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [i18next Comparison](https://www.i18next.com/overview/comparison)",
+      "oralAnswer": "> React 常用 react-i18next 或 Lingui，Vue 用 vue-i18n，需要高度 ICU 用 FormatJS。选型看框架匹配、ICU 支持、SSR、体积、TypeScript 和生态。团队内尽量统一。\n\n---\n\n<a id=\"FB-33-CO-A-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-001"
+    },
+    {
+      "id": "FB-33-CO-A-002",
+      "title": "多语言路由与 SEO 如何设计？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "多语言路由",
+        "SEO",
+        "hreflang",
+        "SSR",
+        "子目录",
+        "子域名"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请说明支持多语言的网站在 URL、SEO、服务端渲染方面的设计要点。",
+      "answer": "URL 策略：\n- **子目录**：`/zh-CN/products`、`/en-US/products`。推荐，权重集中，维护简单。\n- **子域名**：`zh.example.com`、`en.example.com`。适合多地区独立运营。\n- **顶级域名**：`example.cn`、`example.com`。成本高，适合大型本地化业务。\n- **URL 参数**：`?lang=zh`。不推荐 SEO。\n\nSEO 要点：\n- 每个页面添加 `hreflang` 标签，指明不同语言/地区版本。\n- HTML `lang` 属性与当前 locale 一致。\n- 提供 `x-default` 默认版本。\n- 避免不同语言内容混在同一 URL。\n- 生成 sitemap 时包含各语言 URL。\n\nSSR/SSG：\n- 服务端根据 URL locale 渲染对应语言。\n- 预渲染各语言版本页面，提升首屏和 SEO。\n- 注意服务端与客户端 locale 一致，避免 hydrate 错位。\n\n内容：\n- 元信息（title、description、OG 标签）也要翻译。\n- 图片 alt、JSON-LD 结构化数据也要本地化。",
+      "scoring": "- URL 策略（30%）：子目录、子域名、参数\n- SEO 实践（40%）：hreflang、lang 属性、sitemap\n- SSR/SSG（30%）：服务端渲染、hydrate 一致",
+      "mistakes": "- 只在前端切换语言，URL 不变，搜索引擎无法索引多语言。\n- hreflang 配置错误，导致搜索引擎混淆。",
+      "followUps": "- 如何让用户切换语言后 SEO 权重不分散？\n- 动态路由的多语言参数如何管理？",
+      "related": "- [FB-33-CO-B-002 locale 管理](#FB-33-CO-B-002)\n- [FB-33-CO-A-003 服务端渲染与国际化](#FB-33-CO-A-003)",
+      "resources": "- [Google hreflang guidelines](https://developers.google.com/search/docs/specialty/international/localized-versions)",
+      "oralAnswer": "> 多语言 URL 推荐子目录如 /zh-CN/products，SEO 要加 hreflang、html lang 属性、sitemap。SSR 按 URL locale 渲染，元信息和图片 alt 也要本地化。不要只用前端切换导致 SEO 无法索引。\n\n---\n\n<a id=\"FB-33-CO-A-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-002"
+    },
+    {
+      "id": "FB-33-CO-A-003",
+      "title": "服务端渲染与国际化如何结合？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "SSR",
+        "国际化",
+        "hydrate",
+        "locale",
+        "翻译包"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明在 SSR/SSG 项目中实现国际化的关键点，以及如何避免 hydrate 不一致。",
+      "answer": "关键点：\n- **locale 确定**：服务端从 URL、Cookie、请求头 `Accept-Language` 解析 locale。\n- **语言包加载**：服务端同步加载对应 locale 的翻译资源，或提前注入到 HTML。\n- **渲染**：服务端使用确定的 locale 渲染完整 HTML，包括 `lang` 属性、`dir`、格式化输出。\n- **客户端 hydrate**：客户端读取服务端注入的 locale 和初始状态，避免二次请求或重新渲染。\n\n避免 hydrate 不一致：\n- 服务端和客户端使用同一份 locale 和翻译数据。\n- 不要在服务端使用 `navigator.language`（服务端没有 navigator）。\n- 日期/数字格式化使用相同 `Intl` 配置。\n- 避免在 render 阶段读取随机数或时间等不稳定值。\n- 对不支持 `Intl` 的环境做 polyfill。\n\nSSG：\n- 为每种 locale 生成独立页面（`/en-US/about`、`/zh-CN/about`）。\n- 构建时加载所有语言包。\n\n性能：\n- 仅注入当前 locale 数据到 HTML，不要把所有语言包都打进去。\n- 使用 CDN 缓存按 locale 分片的页面。",
+      "scoring": "- locale 解析（30%）：URL、Cookie、Accept-Language\n- SSR 渲染（30%）：同步加载、HTML 注入\n- hydrate 一致（40%）：同一份数据、避免不稳定值",
+      "mistakes": "- 服务端和客户端各自决定 locale，导致内容不一致。\n- 把全部语言包注入 HTML，增大首包。",
+      "followUps": "- 如何在 SSR 中支持按用户偏好动态切换语言？\n- ISR 与多语言结合有哪些坑？",
+      "related": "- [FB-33-CO-A-002 多语言路由与 SEO](#FB-33-CO-A-002)\n- [FB-33-CO-B-007 动态加载语言包](#FB-33-CO-B-007)",
+      "resources": "- [Next.js i18n Routing](https://nextjs.org/docs/advanced-features/i18n-routing)",
+      "oralAnswer": "> SSR 国际化要在服务端从 URL/Cookie/Accept-Language 确定 locale，同步加载语言包渲染 HTML，并把 locale 和初始状态注入页面。客户端读取这些状态 hydrate，避免和服务端不一致。不要服务端用 navigator，也不要把所有语言包注入首屏。\n\n---\n\n<a id=\"FB-33-CO-A-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-003"
+    },
+    {
+      "id": "FB-33-CO-A-004",
+      "title": "翻译缺失与回退策略如何设计？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "翻译缺失",
+        "回退",
+        "fallback",
+        "key",
+        "开发体验"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明国际化中如何处理某个 key 在当前语言下没有翻译的情况，以及如何提升开发体验。",
+      "answer": "回退策略：\n- **语言回退**：`zh-Hans-CN` -> `zh-Hans` -> `zh` -> `en`。\n- **key 回退**：找不到翻译时显示 key 本身或默认语言文案，避免空白。\n- **兜底显示**：显示 `[missing: key]` 或带 emoji 提示，便于开发定位。\n\n开发体验：\n- **开发环境**：缺失翻译用显眼占位符，甚至 throw warning。\n- **生产环境**：回退到默认语言，并上报缺失 key。\n- **提取工具**：`i18next-scanner`、`babel-plugin-i18next-extract` 自动从代码提取 key。\n- **类型安全**：TypeScript 类型约束可用 key，避免 typo。\n- **翻译平台集成**：缺失 key 自动进入 TMS 待翻译队列。\n\n治理：\n- CI 中检查未翻译 key，阻断合并。\n- 统计各语言覆盖率，低于阈值告警。",
+      "scoring": "- 回退策略（40%）：语言回退、key 回退、兜底\n- 开发体验（40%）：开发提示、提取、类型、TMS\n- 治理（20%）：CI 检查、覆盖率",
+      "mistakes": "- 缺失时直接显示空白或报错，影响生产。\n- 没有自动提取，导致代码和翻译文件不同步。",
+      "followUps": "- 如何在不阻塞发版的情况下处理临时缺失翻译？\n- 翻译 key 的命名空间回退顺序如何设计？",
+      "related": "- [FB-33-CO-B-003 翻译文件组织](#FB-33-CO-B-003)\n- [FB-33-CO-A-001 i18n 框架选型](#FB-33-CO-A-001)",
+      "resources": "- [i18next Fallback](https://www.i18next.com/principles/fallback)",
+      "oralAnswer": "> 翻译缺失时先语言回退，再 key 回退，生产环境显示默认语言并上报。开发环境用显眼占位符。用扫描工具自动提取 key，TypeScript 约束 key，CI 检查未翻译，统计覆盖率。\n\n---\n\n<a id=\"FB-33-CO-A-005\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-004"
+    },
+    {
+      "id": "FB-33-CO-A-005",
+      "title": "翻译工作流与 TMS 如何落地？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "TMS",
+        "翻译工作流",
+        "Crowdin",
+        "Phrase",
+        "Lokalise"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请描述一个高效的前端翻译工作流，以及 TMS（翻译管理系统）在其中的作用。",
+      "answer": "工作流：\n1. **开发**：开发者用 key 写代码，附带上下文注释。\n2. **提取**：CI 自动扫描代码生成待翻译源文件（如 `.pot`、JSON）。\n3. **上传 TMS**：源文件上传到 Crowdin/Phrase/Lokalise。\n4. **翻译**：译者或机器翻译在 TMS 中翻译，术语库和记忆库保证一致。\n5. **审校**：QA/本地专家审校。\n6. **下载**：CI 从 TMS 拉取最新翻译文件。\n7. **构建/部署**：语言包随应用发布或独立部署到 CDN。\n8. **监控**：线上检查缺失、错误、用户反馈。\n\nTMS 作用：\n- 集中管理翻译资产。\n- 支持术语库、翻译记忆、机器翻译、审校流程。\n- 提供上下文截图、注释、角色权限。\n- 与 Git/CI 集成，实现自动化同步。\n\n最佳实践：\n- 自动同步，避免人工导出导入。\n- 关键文案人工审校，辅助文案可机翻。\n- 翻译文件版本化，支持回滚。",
+      "scoring": "- 工作流完整（40%）：提取、上传、翻译、审校、下载、部署\n- TMS 作用（30%）：资产管理、术语、审校、集成\n- 自动化（30%）：CI 同步、机器翻译、回滚",
+      "mistakes": "- 手动复制 Excel 翻译，容易遗漏和版本不一致。\n- TMS 与代码不同步，上线后翻译缺失。",
+      "followUps": "- 如何处理紧急文案上线但翻译未完成？\n- 机器翻译后如何评估质量？",
+      "related": "- [FB-33-CO-A-004 翻译缺失与回退](#FB-33-CO-A-004)\n- [FB-33-SD-R-002 设计翻译流水线](#FB-33-SD-R-002)",
+      "resources": "- [Crowdin Documentation](https://support.crowdin.com/)",
+      "oralAnswer": "> 翻译工作流是开发用 key 写代码，CI 扫描提取上传到 TMS，翻译审校后下载，再构建部署。TMS 管理术语、记忆库、审校流程和 CI 集成。要自动同步、关键文案人工审校、翻译文件版本化。\n\n---\n\n<a id=\"FB-33-CO-A-006\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-005"
+    },
+    {
+      "id": "FB-33-CO-A-006",
+      "title": "本地化的图片、文案和文化差异如何处理？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "本地化",
+        "文化差异",
+        "图片",
+        "文案",
+        "合规"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明国际化项目中，除了文字翻译，还需要处理哪些本地化元素。",
+      "answer": "本地化元素：\n- **图片与图标**：\n  - 避免使用只在特定文化中有意义的图标（如手势、动物、颜色）。\n  - 人物形象、场景要符合当地审美和法规。\n  - 图片中的文字要单独翻译或避免嵌入文字。\n- **颜色与布局**：\n  - 不同文化对颜色寓意不同（如红色在中国喜庆、在西方警示）。\n  - RTL 语言需要镜像布局。\n- **文案与文化**：\n  - 避免俚语、双关、宗教/政治敏感内容。\n  - 称呼、敬语、性别表达因语言而异。\n- **法律合规**：\n  - GDPR、个保法、COPPA、年龄 gate。\n  -  Cookie 同意横幅、隐私政策链接。\n- **支付方式与货币**：\n  - 本地化支付渠道、税率、价格显示。\n- **日期与度量**：\n  - 公历/农历、英制/公制、温度单位。\n\n实现方式：\n- 把图片路径也放入翻译文件或配置中心。\n- 使用本地化组件库，支持地区变体。\n- 建立本地化审查清单。",
+      "scoring": "- 本地化范围（50%）：图片、颜色、文案、法律、支付、度量\n- 文化敏感性（30%）：避免敏感内容、符合习俗\n- 实现方式（20%）：配置化、组件化、审查清单",
+      "mistakes": "- 只翻译文字，图片中仍含中文或特定文化元素。\n- 忽略不同地区的法律合规要求。",
+      "followUps": "- 如何管理不同地区营销活动中的图片文案？\n- A/B 测试的文案是否需要本地化？",
+      "related": "- [FB-33-CO-B-006 RTL 布局支持](#FB-33-CO-B-006)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [W3C Localization vs Internationalization](https://www.w3.org/International/questions/qa-i18n)",
+      "oralAnswer": "> 本地化不只是翻译文字，还包括图片图标、颜色、文案文化、法律合规、支付方式、日期度量。图片要配置化，避免嵌入文字；不同文化对颜色和手势理解不同；还要符合 GDPR、个保法等法规。\n\n---\n\n<a id=\"FB-33-CO-A-007\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-006"
+    },
+    {
+      "id": "FB-33-CO-A-007",
+      "title": "时区处理有哪些最佳实践？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "时区",
+        "UTC",
+        "夏令时",
+        "Intl",
+        "时间处理"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明国际化应用中处理日期和时区的最佳实践。",
+      "answer": "最佳实践：\n- **存储 UTC**：服务端数据库统一存储 UTC 时间戳，避免时区歧义。\n- **显示转换**：前端根据用户 locale 和时区转换为本地时间。\n- **明确语义**：区分“事件发生的绝对时间”和“用户本地显示时间”。\n- **夏令时**：使用 `Intl.DateTimeFormat` 或 moment-timezone/dayjs-timezone 处理 DST。\n- **相对时间**：使用 `Intl.RelativeTimeFormat`。\n- **时区选择**：\n  - 用户可手动选择时区，或从浏览器/账号偏好获取。\n  - 对预约、会议等场景，显示双方时区。\n- **避免**：\n  - 在数据库中存带时区字符串。\n  - 用客户端本地时间做业务计算。\n\n技术实现：\n- 推荐 `dayjs` + `utc`/`timezone` 插件或原生 `Temporal` API（未来）。\n- SSR 时服务端也要按用户时区渲染，可通过 cookie 传递时区。",
+      "scoring": "- 存储原则（30%）：UTC 存储\n- 显示原则（30%）：本地转换、相对时间\n- 夏令时/语义（20%）：DST、绝对 vs 本地\n- 工程实现（20%）：库选择、SSR",
+      "mistakes": "- 服务端返回已格式化的本地时间字符串，前端无法转换。\n- 忽略夏令时导致时间差一小时。",
+      "followUps": "- 跨时区会议如何显示“我的时间”和“对方时间”？\n- 服务端如何判断用户时区？",
+      "related": "- [FB-33-CO-B-005 日期时间数字货币格式化](#FB-33-CO-B-005)\n- [FB-33-CO-A-003 SSR 与国际化](#FB-33-CO-A-003)",
+      "resources": "- [Day.js Timezone](https://day.js.org/docs/en/plugin/timezone)",
+      "oralAnswer": "> 时间统一存 UTC，显示时按用户时区转换。用 Intl API 或 dayjs timezone 处理夏令时。预约会议要显示双方时区。不要存带时区字符串，也不要用客户端本地时间做业务计算。\n\n---\n\n<a id=\"FB-33-CD-A-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-007"
+    },
+    {
+      "id": "FB-33-CD-A-001",
+      "title": "如何设计一个支持多语言的组件库？",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "组件库",
+        "国际化",
+        "locale",
+        "翻译",
+        "可配置"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请设计一个支持多语言的 UI 组件库，并说明文案、日期、数字、RTL 的处理方式。",
+      "answer": "设计要点：\n- **文案内置**：\n  - 组件库自带默认语言包（如中文、英文）。\n  - 提供 `locale` 配置，业务可注入其他语言或覆盖。\n- **可覆盖**：\n  - 支持运行时替换组件文案，如 `locale.messages`。\n  - 对单组件提供 props 覆盖默认文案。\n- **日期/数字**：\n  - 使用 `Intl` API，接收外部 `locale` 和 `timeZone`。\n  - 对 DatePicker、Calendar 等组件按 locale 切换第一周、节假日。\n- **RTL**：\n  - 组件内部使用逻辑属性。\n  - 提供 `dir` 配置或自动根据 locale 判断。\n  - 方向性组件（Slider、Carousel）需适配。\n- **体积**：\n  - 语言包按 locale 拆分，业务按需引入。\n  - 默认只打包一种语言，其余懒加载。\n- **文档与示例**：\n  - 提供不同 locale 和 RTL 的 Storybook 示例。",
+      "scoring": "- 文案设计（30%）：内置、可覆盖、懒加载\n- 格式处理（30%）：日期、数字、Intl\n- RTL 支持（20%）：逻辑属性、方向性组件\n- 文档体积（20%）：按需加载、示例",
+      "mistakes": "- 组件库文案写死，业务无法覆盖。\n- 组件库打包所有语言，体积过大。",
+      "followUps": "- 组件库与业务项目的 i18n 框架如何整合？\n- 如何测试组件库在几十种语言下的布局？",
+      "related": "- [FB-33-CO-A-001 i18n 框架选型](#FB-33-CO-A-001)\n- [FB-33-SD-R-003 设计国际化组件库](#FB-33-SD-R-003)",
+      "resources": "- [Ant Design i18n](https://ant.design/docs/react/i18n)",
+      "oralAnswer": "> 组件库要内置默认语言包、允许业务注入和覆盖，用 Intl 处理日期数字，支持 dir 和 RTL，方向性组件要适配。语言包按 locale 拆分懒加载，文档提供多语言示例。\n\n---",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CD-A-001"
+    },
+    {
+      "id": "FB-33-SD-P-001",
+      "title": "如何设计大规模多语言前端平台？",
+      "type": "SD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "多语言平台",
+        "TMS",
+        "CI/CD",
+        "治理",
+        "微前端"
+      ],
+      "frequency": "high",
+      "duration": "7-10 分钟",
+      "description": "请设计一个支撑全公司多业务、多技术栈的大规模国际化平台，包括语言包管理、发布、治理。",
+      "answer": "平台目标：统一翻译资产、降低接入成本、保证质量和一致性。\n\n核心模块：\n1. **翻译资产管理**：\n   - 统一 TMS，集中管理所有项目 key、翻译、术语库、记忆库。\n   - key 命名空间与项目/业务域绑定。\n2. **代码集成**：\n   - 提供各框架 SDK（React/Vue/小程序）和 CLI。\n   - 统一 key 提取、上传、下载脚本。\n3. **发布与 CDN**：\n   - 语言包可独立发布到 CDN，应用运行时拉取。\n   - 支持按版本回滚和灰度。\n4. **质量与监控**：\n   - 缺失翻译检测、占位符一致性、长度检查。\n   - 术语一致性扫描、机器翻译质量评估。\n   - 线上用户反馈入口。\n5. **治理**：\n   - 语言包覆盖率、翻译及时率、Bug 数纳入团队考核。\n   - 公共文案共享，避免重复翻译。\n6. **微前端/组件库支持**：\n   - 子应用可独立管理语言包，主应用统一 locale。\n   - 组件库提供 locale 配置和按需加载。\n\n扩展性：\n- 支持新语言快速接入（配置 + TMS 项目）。\n- 与账号、权限、审计系统集成。",
+      "scoring": "- 模块完整（40%）：资产、集成、发布、质量、治理、组件库\n- 规模化能力（30%）：多业务、多技术栈、CDN\n- 治理度量（30%）：覆盖率、术语、考核",
+      "mistakes": "- 各业务独立维护 TMS，术语不一致。\n- 语言包随应用强耦合发布，无法热更新。",
+      "followUps": "- 如何处理业务之间文案冲突或重复？\n- 语言包 CDN 更新后如何清理客户端缓存？",
+      "related": "- [FB-33-CO-A-005 翻译工作流与 TMS](#FB-33-CO-A-005)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [W3C Internationalization](https://www.w3.org/International/)",
+      "oralAnswer": "> 大规模多语言平台要统一 TMS 管理翻译资产，提供各框架 SDK 和 CLI，语言包独立发布到 CDN，做缺失检测、术语一致性、质量监控。还要纳入团队考核，支持微前端和组件库，保证术语一致和热更新。\n\n---\n\n<a id=\"FB-33-CO-P-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-P-001"
+    },
+    {
+      "id": "FB-33-CO-P-001",
+      "title": "微前端与组件库国际化如何协同？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "微前端",
+        "组件库",
+        "国际化",
+        "locale",
+        "语言包"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "在微前端架构中，主应用、子应用、组件库可能各自有国际化需求。请说明如何协同它们的 locale 和语言包。",
+      "answer": "协同策略：\n- **统一 locale 上下文**：\n  - 主应用决定当前 locale，通过全局状态或 props 下发给子应用和组件库。\n  - 子应用监听 locale 变化并切换语言包。\n- **命名空间隔离**：\n  - 主应用、各子应用、组件库使用独立的 i18n 命名空间。\n  - 避免 key 冲突，也便于独立发布语言包。\n- **语言包加载**：\n  - 公共语言包由主应用或组件库加载。\n  - 子应用进入时再懒加载自己的语言包。\n- **组件库 locale**：\n  - 组件库暴露 `locale` prop 或注入全局 locale。\n  - 组件库语言包可独立发布，业务按需引入。\n- **切换同步**：\n  - locale 切换时广播事件，所有子应用同步切换。\n  - 避免子应用仍显示旧语言。\n\n边界：\n- 子应用独立部署时，语言包版本要与组件版本匹配。\n- SSR 微前端需保证服务端注入的 locale 一致。",
+      "scoring": "- 统一 locale（30%）：主应用决定、下发\n- 命名空间（30%）：隔离、避免冲突\n- 加载与切换（30%）：懒加载、同步广播\n- 版本匹配（10%）：语言包与组件版本",
+      "mistakes": "- 各子应用各自决定 locale，导致界面语言不一致。\n- 组件库文案写死，无法随业务 locale 切换。",
+      "followUps": "- 主子应用使用不同 i18n 框架怎么办？\n- 如何测试微前端多语言切换的完整性？",
+      "related": "- [FB-33-CD-A-001 设计多语言组件库](#FB-33-CD-A-001)\n- [FB-26-SD-R-025 微前端架构设计](#FB-26-SD-R-025)",
+      "resources": "- [qiankun 微前端](https://qiankun.umijs.org/)",
+      "oralAnswer": "> 微前端里主应用定 locale 下发给子应用和组件库，各自用独立命名空间避免冲突。公共包主应用加载，子应用按需懒加载。切换时广播同步。组件库要暴露 locale。注意语言包版本和 SSR 一致。\n\n---\n\n<a id=\"FB-33-CO-P-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-001"
+    },
+    {
+      "id": "FB-33-CO-P-002",
+      "title": "RTL 与复杂组件（图表、日历）如何支持？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "RTL",
+        "图表",
+        "日历",
+        "复杂组件",
+        "双向文本"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请说明在 RTL 语言下，图表、日历、时间轴等复杂组件需要做哪些特殊处理。",
+      "answer": "通用原则：\n- 检测 `dir=\"rtl\"` 或 locale 方向，组件内部切换渲染方向。\n- 使用 Canvas/SVG 时注意坐标系从右到左。\n\n图表：\n- X 轴从右到左递增。\n- 图例、提示框位置镜像。\n- 堆叠顺序、饼图起始角度可能需要调整。\n- 使用 ECharts/Highcharts 等支持 RTL 的配置。\n\n日历：\n- 周起始日因 locale 不同（如中东周六/周日开始，美国周日，欧洲周一）。\n- 日期排列从右到左。\n- 节假日、工作日按当地规则。\n\n时间轴/步骤条：\n- 起点在右侧，依次向左。\n- 箭头、进度方向镜像。\n\n表格/列表：\n- 列顺序是否需要反转取决于内容语义（一般保持逻辑顺序，只调整对齐）。\n- 操作按钮通常放在左侧。\n\n实现方式：\n- 组件库提供 `direction` 上下文。\n- 对 Canvas/SVG 计算时根据方向调整坐标。\n- 通过 Visual Regression 测试 RTL 效果。",
+      "scoring": "- RTL 原则（30%）：方向检测、坐标镜像\n- 图表处理（30%）：轴方向、图例、起始角\n- 日历/时间轴（20%）：周起始、排列方向\n- 测试（20%）：视觉回归",
+      "mistakes": "- 只做 CSS 镜像，忽略 Canvas/SVG 内部坐标。\n- 把所有列表列顺序都反转，破坏阅读逻辑。",
+      "followUps": "- 如何在 SVG 路径动画中支持 RTL？\n- 地图组件支持 RTL 有哪些挑战？",
+      "related": "- [FB-33-CO-B-006 RTL 布局支持](#FB-33-CO-B-006)\n- [FB-33-CD-A-001 设计多语言组件库](#FB-33-CD-A-001)",
+      "resources": "- [ECharts RTL](https://echarts.apache.org/)",
+      "oralAnswer": "> RTL 下复杂组件要检测方向并镜像。图表 X 轴从右到左、图例提示框镜像；日历注意周起始日和排列方向；时间轴起点在右。Canvas/SVG 要调整坐标。要用视觉回归测试。\n\n---\n\n<a id=\"FB-33-PE-P-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-002"
+    },
+    {
+      "id": "FB-33-PE-P-001",
+      "title": "语言包体积如何优化？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "语言包体积",
+        "懒加载",
+        "压缩",
+        "tree-shaking",
+        "CDN"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请说明如何减少国际化带来的前端资源体积，并提升加载速度。",
+      "answer": "优化手段：\n- **按需加载**：首屏只加载当前 locale 的必需命名空间，其他懒加载。\n- **代码分割**：按 locale 拆分为独立 chunk，避免打包所有语言。\n- **压缩**：JSON 语言包 gzip/Brotli 压缩；构建时去除注释和空格。\n- **复用公共文案**：把公共文案抽到独立命名空间，避免重复。\n- **减少 key 长度**：key 语义化但不过长；构建时压缩 key（如 hash）。\n- **使用 CDN**：语言包部署到 CDN，利用缓存和就近访问。\n- **Service Worker 缓存**：语言包更新频率低，可长期缓存。\n- **运行时合并**：服务端把页面所需文案注入 HTML，减少一次请求。\n- **剔除未使用 key**：扫描代码，只打包被引用的 key。\n\n监控：\n- 统计各语言包大小、加载时间、缓存命中率。\n- 设定语言包体积预算。",
+      "scoring": "- 加载策略（30%）：按需、懒加载、代码分割\n- 压缩缓存（30%）：gzip、CDN、Service Worker\n- 体积治理（30%）：公共文案、key 长度、剔除未用\n- 监控（10%）：体积预算、缓存命中",
+      "mistakes": "- 所有语言包打包到一个 bundle。\n- 语言包不做缓存，每次页面都重新下载。",
+      "followUps": "- 如何在运行时动态精简语言包？\n- 语言包体积预算如何落地到 CI？",
+      "related": "- [FB-33-CO-B-007 动态加载语言包](#FB-33-CO-B-007)\n- [FB-33-SD-P-001 大规模多语言平台](#FB-33-SD-P-001)",
+      "resources": "- [Webpack Code Splitting](https://webpack.js.org/guides/code-splitting/)",
+      "oralAnswer": "> 优化语言包体积要按需加载、按 locale 拆 chunk、压缩、CDN、Service Worker 缓存。公共文案抽离，key 不要过长，剔除未使用 key。还可以服务端注入首屏文案。监控各语言包大小和缓存命中率。\n\n---\n\n<a id=\"FB-33-CO-P-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-PE-P-001"
+    },
+    {
+      "id": "FB-33-CO-P-003",
+      "title": "自动翻译与人工校对流程如何设计？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "机器翻译",
+        "人工校对",
+        "MTPE",
+        "翻译质量",
+        "TMS"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请设计一个结合机器翻译与人工校对的翻译流程，兼顾效率与质量。",
+      "answer": "流程：\n1. **机器翻译（MT）**：新 key 自动调用翻译引擎（Google Translate、DeepL、Azure Translator）。\n2. **翻译后编辑（MTPE）**：译者在 TMS 中基于机翻结果修改，保留记忆库。\n3. **术语与规则检查**：\n   - 自动检查占位符、变量一致性。\n   - 术语库匹配，确保品牌词、专业词一致。\n4. **审校**：QA 或本地专家抽检或全检。\n5. **上下文验证**：在 UI 截图或 staging 环境中查看实际效果。\n6. **发布**：通过 CI 自动下载并部署。\n7. **反馈闭环**：线上用户可反馈翻译问题，回流到 TMS。\n\n质量控制：\n- 对高可见、高风险文案强制人工审校。\n- 对辅助、低频文案可采用机翻直接发布。\n- 使用 BLEU/COMET 等自动评分辅助判断机翻质量。\n- 建立翻译质量 KPI（错误率、用户反馈数）。",
+      "scoring": "- 流程设计（40%）：MT、MTPE、审校、上下文验证、反馈\n- 质量控制（30%）：术语、自动评分、KPI\n- 效率平衡（30%）：不同文案分级处理",
+      "mistakes": "- 所有文案直接机翻上线，导致质量和品牌受损。\n- 人工审校流程过重，影响发布速度。",
+      "followUps": "- 如何让译者在 TMS 中理解文案上下文？\n- 自动翻译 API 成本和延迟如何优化？",
+      "related": "- [FB-33-CO-A-005 翻译工作流与 TMS](#FB-33-CO-A-005)\n- [FB-33-SD-R-002 设计翻译流水线](#FB-33-SD-R-002)",
+      "resources": "- [DeepL API](https://www.deepl.com/pro-api)",
+      "oralAnswer": "> 机器翻译加人工校对流程：新机翻、译者做 MTPE、术语和占位符检查、QA 审校、在 staging 看效果、CI 发布、线上反馈回流。高可见文案必须人工，辅助文案可机翻。用 BLEU/COMET 评估质量，建立 KPI。\n\n---\n\n<a id=\"FB-33-CO-P-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-003"
+    },
+    {
+      "id": "FB-33-CO-P-004",
+      "title": "设计文案与代码如何解耦？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "文案解耦",
+        "设计系统",
+        "文案管理",
+        "UI 文案"
+      ],
+      "frequency": "low",
+      "duration": "7-10 分钟",
+      "description": "请说明如何把 UI 文案从产品逻辑中解耦，以支持快速迭代和多语言本地化。",
+      "answer": "解耦方式：\n- **key 化**：代码中只引用 key，不直接写文案。\n- **统一管理**：文案集中放在 TMS 或配置中心，产品/运营可直接修改。\n- **组件化**：\n  - 把常用文案模式封装成组件（如 `EmptyState`、`ConfirmDialog`）。\n  - 组件接收配置参数，文案由外部传入。\n- **设计工具集成**：\n  - Figma 插件与 TMS 同步，设计稿直接引用 key。\n  - 设计变更自动同步到代码和翻译流程。\n- **A/B 测试支持**：\n  - 文案作为配置，可快速替换做实验。\n  - 不同文案版本与翻译对应。\n- **上下文注释**：\n  - 每个 key 附带用途、最大长度、截图，帮助译者理解。\n\n收益：\n- 产品改文案无需发版（若语言包走 CDN）。\n- 减少开发介入，提高本地化效率。",
+      "scoring": "- key 化与集中管理（40%）：代码引用 key、TMS 管理\n- 组件化（20%）：通用组件、外部传文案\n- 设计与 A/B（20%）：Figma 集成、文案实验\n- 上下文（20%）：注释、截图",
+      "mistakes": "- 代码里大量拼接字符串，导致无法提取翻译。\n- 文案和设计稿脱节，翻译后才发现布局问题。",
+      "followUps": "- 如何处理 UI 中需要加粗/链接的富文本文案？\n- 文案配置化后如何做好版本控制？",
+      "related": "- [FB-33-CO-A-005 翻译工作流与 TMS](#FB-33-CO-A-005)\n- [FB-33-SD-R-002 设计翻译流水线](#FB-33-SD-R-002)",
+      "resources": "- [Figma Localization Plugins](https://www.figma.com/community)",
+      "oralAnswer": "> 文案解耦要做到代码只引用 key，文案在 TMS 统一管理；通用组件外部传文案；Figma 与 TMS 同步；文案配置化支持 A/B。还要给译者上下文注释和截图。这样产品改文案可以不发版。\n\n---\n\n<a id=\"FB-33-CP-P-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-004"
+    },
+    {
+      "id": "FB-33-CP-P-001",
+      "title": "多语言 A/B 测试如何设计？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "A/B 测试",
+        "文案实验",
+        "本地化",
+        "多语言"
+      ],
+      "frequency": "low",
+      "duration": "7-10 分钟",
+      "description": "请说明在国际化场景下，如何对文案、布局、功能做 A/B 测试。",
+      "answer": "设计要点：\n- **实验维度**：\n  - 文案：同一功能不同措辞。\n  - 布局：不同 locale 下按钮位置、图片、颜色。\n  - 功能：某些地区开启/关闭特定功能。\n- **分组策略**：\n  - 按 userId 哈希分桶，保证同一用户稳定。\n  - 不同 locale 可独立实验，避免样本混杂。\n- **配置化**：\n  - 实验配置与文案 key 解耦，支持同一 key 多版本。\n  - 远程配置中心下发实验参数。\n- **埋点**：\n  - 上报实验组、locale、关键指标（CTR、转化率、留存）。\n  - 注意不同地区指标可比性。\n- **合规**：\n  - 用户同意、隐私政策声明。\n  - 某些地区对实验有法律限制。\n- **分析**：\n  - 分 locale 看效果，避免全局结论掩盖地区差异。\n  - 统计显著性、样本量计算。",
+      "scoring": "- 实验维度（30%）：文案、布局、功能\n- 分组与配置（30%）：userId 分桶、远程配置\n- 埋点与分析（20%）：指标、locale 分层\n- 合规（20%）：用户同意、法律",
+      "mistakes": "- 把不同 locale 用户混在一起看结果。\n- 实验文案未进入翻译流程，导致多语言版本缺失。",
+      "followUps": "- 如何防止 A/B 实验影响 SEO？\n- 多语言实验的样本量如何估算？",
+      "related": "- [FB-33-CO-P-004 文案与代码解耦](#FB-33-CO-P-004)\n- [FB-36-CD-A-001 前端埋点与 A/B 实验](#FB-36-CD-A-001)",
+      "resources": "- [Optimizely Localization](https://www.optimizely.com/)",
+      "oralAnswer": "> 多语言 A/B 测试要按 locale 独立分组，实验配置与文案 key 解耦，通过远程配置下发。埋点要带上实验组和 locale，分析时分地区看。注意用户同意和法律合规，不要把不同地区混在一起。\n\n---",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CP-P-001"
+    },
+    {
+      "id": "FB-33-SD-R-001",
+      "title": "如何设计全球化前端架构？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "全球化",
+        "国际化架构",
+        "SSR",
+        "CDN",
+        "多语言"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请为一个面向全球用户的产品设计前端架构，涵盖路由、部署、性能、SEO、合规等方面。",
+      "answer": "架构要点：\n- **多区域部署**：\n  - 静态资源部署到全球 CDN，按 region 路由到最近节点。\n  - SSR/Edge Rendering 在靠近用户的边缘节点执行。\n- **多语言路由**：\n  - 子目录结构 `/zh-CN/`、`/en-US/`，子域名或独立域名作为补充。\n  - Edge 函数根据用户偏好重定向或改写请求。\n- **语言包策略**：\n  - 语言包按 locale 拆分为独立 chunk，CDN 分发。\n  - 关键路径文案可内联到 HTML。\n- **SEO**：\n  - 每个 locale 生成独立 HTML，hreflang、sitemap、OG 标签完整。\n  - 搜索引擎可索引每个语言版本。\n- **合规**：\n  - GDPR、个保法、Cookie 同意、数据本地化存储。\n  - 不同地区隐私政策、年龄 gate。\n- **性能**：\n  - 预加载用户可能切换的语言包。\n  - 字体子集化，只加载当前 locale 所需字符。\n  - 图片/视频按地区 CDN 分发。\n- **监控**：\n  - 分地区、分语言监控性能、错误、转化率。\n\n治理：\n- 统一国际化平台，TMS、组件库、设计系统协同。",
+      "scoring": "- 部署与路由（30%）：CDN、Edge、子目录\n- 性能（25%）：语言包拆分、字体子集、预加载\n- SEO/合规（25%）：hreflang、数据本地化\n- 治理（20%）：统一平台、TMS",
+      "mistakes": "- 只翻译文字，未考虑部署和 SEO。\n- 全球用户访问单一数据中心，延迟高。",
+      "followUps": "- 如何评估进入新国家/地区的技术成本？\n- 数据本地化要求对前端架构有什么影响？",
+      "related": "- [FB-33-CO-A-002 多语言路由与 SEO](#FB-33-CO-A-002)\n- [FB-33-SD-P-001 大规模多语言平台](#FB-33-SD-P-001)",
+      "resources": "- [Google Internationalization](https://developers.google.com/search/docs/specialty/international)",
+      "oralAnswer": "> 全球化前端要全球 CDN 部署、子目录多语言路由、按 locale 拆分语言包、Edge 渲染、完整的 hreflang 和 sitemap。还要合规、数据本地化、字体子集、分地区监控。统一国际化平台和 TMS 协同。\n\n---\n\n<a id=\"FB-33-SD-R-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-R-001"
+    },
+    {
+      "id": "FB-33-SD-R-002",
+      "title": "如何设计一条翻译流水线？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "翻译流水线",
+        "CI/CD",
+        "TMS",
+        "自动化",
+        "质量门禁"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一条从代码提交到多语言上线的自动化翻译流水线。",
+      "answer": "流水线阶段：\n1. **代码提交**：开发者新增/修改 key，附带上下文注释。\n2. **提取**：CI 运行 i18next-scanner 等工具提取 key 到源文件。\n3. **差异检测**：对比上一版本，识别新增/变更/废弃 key。\n4. **上传 TMS**：自动上传到 Crowdin/Phrase，进入待翻译队列。\n5. **机器翻译（可选）**：对低优先级 key 自动预翻译。\n6. **人工翻译/审校**：译者在 TMS 工作，完成后标记完成。\n7. **质量门禁**：\n   - 占位符一致、术语一致、长度检查。\n   - 缺失翻译拦截。\n8. **下载翻译**：CI 从 TMS 拉取最新翻译文件。\n9. **构建与测试**：\n   - 伪本地化构建、视觉回归、多语言功能测试。\n10. **部署**：\n    - 语言包发布到 CDN，应用可选择独立发版或随应用发版。\n11. **监控与反馈**：线上缺失/错误反馈回流 TMS。\n\n关键设计：\n- 分支策略：每个代码分支对应 TMS 分支，避免冲突。\n- 回滚：语言包版本化，支持快速回滚。\n- 灰度：新语言可先对部分地区用户灰度。",
+      "scoring": "- 流水线完整（40%）：提取、上传、翻译、下载、构建、部署\n- 质量门禁（30%）：占位符、术语、缺失、视觉回归\n- 可回滚/灰度（30%）：版本化、分支策略",
+      "mistakes": "- 翻译流程与代码流程脱节，上线后才发现缺失。\n- 没有质量门禁，错误翻译直接上线。",
+      "followUps": "- 如何处理紧急文案未翻译就需上线？\n- TMS 与 Git 分支如何映射？",
+      "related": "- [FB-33-CO-A-005 翻译工作流与 TMS](#FB-33-CO-A-005)\n- [FB-33-SD-P-001 大规模多语言平台](#FB-33-SD-P-001)",
+      "resources": "- [Phrase GitHub Sync](https://help.phrase.com/help/github-sync)",
+      "oralAnswer": "> 翻译流水线从代码提取 key，上传到 TMS，差异检测，人工或机翻，审校后质量门禁检查占位符、术语、缺失。然后下载、构建、伪本地化测试、部署到 CDN，线上反馈回流。要分支映射、版本化、支持灰度回滚。\n\n---\n\n<a id=\"FB-33-SD-R-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-R-002"
+    },
+    {
+      "id": "FB-33-SD-R-003",
+      "title": "如何设计国际化组件库？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "国际化组件库",
+        "locale",
+        "RTL",
+        "设计系统"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一个面向多业务、多框架的国际化组件库，说明文案、格式、RTL、版本管理。",
+      "answer": "设计要点：\n- **多框架支持**：\n  - 核心逻辑与框架无关（纯 JS + Intl）。\n  - 提供 React/Vue/Angular 封装层。\n- **文案管理**：\n  - 组件库自带默认语言包，业务可注入或覆盖。\n  - key 命名空间隔离，如 `@company/components/button`。\n- **格式化抽象**：\n  - 封装 `useLocale` / `LocaleProvider`，统一处理日期、数字、相对时间。\n  - 接收外部 `locale` 和 `timeZone`。\n- **RTL 支持**：\n  - 内部使用逻辑属性。\n  - 方向性组件（Slider、Steps、Pagination）根据 dir 切换。\n- **主题与本地化**：\n  - 颜色、间距保持中性，避免文化特定默认。\n  - 允许地区主题覆盖。\n- **版本管理**：\n  - 语言包随组件版本发布，保持兼容。\n  - 提供迁移指南和废弃 key 处理。\n- **文档与测试**：\n  - Storybook 展示各 locale 和 RTL 效果。\n  - 视觉回归覆盖多语言。",
+      "scoring": "- 框架无关（20%）：核心逻辑抽象\n- 文案与格式（30%）：注入、覆盖、Intl\n- RTL（20%）：逻辑属性、方向组件\n- 版本与文档（30%）：版本兼容、Storybook、视觉回归",
+      "mistakes": "- 组件库只支持一种框架，其他业务无法复用。\n- 文案写死，业务无法覆盖。",
+      "followUps": "- 组件库语言包如何与业务项目合并？\n- 如何保持组件库文案更新不影响业务？",
+      "related": "- [FB-33-CD-A-001 设计多语言组件库](#FB-33-CD-A-001)\n- [FB-33-CO-P-001 微前端与组件库国际化协同](#FB-33-CO-P-001)",
+      "resources": "- [Ant Design Internationalization](https://ant.design/docs/react/i18n)",
+      "oralAnswer": "> 国际化组件库要核心逻辑与框架无关，提供 React/Vue 封装；自带默认语言包允许覆盖；统一 locale 和 timeZone；内部用逻辑属性支持 RTL；方向性组件适配。语言包随版本发布，文档用 Storybook 展示多语言效果。\n\n---\n\n<a id=\"FB-33-SD-R-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-R-003"
+    },
+    {
+      "id": "FB-33-SD-R-004",
+      "title": "多语言内容管理系统（CMS）如何设计？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "CMS",
+        "多语言内容",
+        "本地化",
+        "内容管理"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一个支持多语言运营内容（文章、活动页、商品信息）的 CMS 前端方案。",
+      "answer": "CMS 设计要点：\n- **内容模型**：\n  - 每个内容实体有主语言版本和多个翻译版本。\n  - 字段级翻译 vs 整体翻译：对结构化内容按字段翻译；对富文本整体翻译。\n- **翻译工作流**：\n  - 编辑创建主语言内容后发起翻译任务。\n  - TMS/人工翻译完成后审校、发布。\n- **内容版本**：\n  - 支持草稿、审校中、已发布、归档状态。\n  - 不同语言版本可独立发布。\n- **预览与对比**：\n  - 编辑可预览各语言效果。\n  - 对比主语言与翻译差异。\n- **前端渲染**：\n  - 根据 URL locale 从 CMS API 拉取对应内容。\n  - 支持 ISR/SSG，预渲染多语言页面。\n- **SEO**：\n  - 多语言页面互链，hreflang 完整。\n  - slug 本地化（如 `/zh-CN/产品`、`/en-US/product`）。\n- **合规**：\n  - 不同地区内容审核、下架、年龄限制。\n\n扩展：\n- 内容个性化：按地区推荐不同内容。\n- A/B 测试：不同文案/图片实验。",
+      "scoring": "- 内容模型（30%）：字段/整体翻译、版本状态\n- 工作流（20%）：翻译任务、审校、发布\n- 前端渲染（20%）：API、SSG/ISR\n- SEO/合规（30%）：hreflang、slug、审核",
+      "mistakes": "- 所有语言内容强耦合发布，无法独立上线。\n- slug 不本地化，影响 SEO 和用户体验。",
+      "followUps": "- 富文本内容中的图片/链接如何本地化？\n- 如何实现内容的多地区审核流程？",
+      "related": "- [FB-33-CO-A-002 多语言路由与 SEO](#FB-33-CO-A-002)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [Contentful Localization](https://www.contentful.com/)",
+      "oralAnswer": "> 多语言 CMS 内容实体有主语言和多个翻译版本，可按字段翻译。工作流是编辑创建后发起翻译、审校、发布，各语言独立发布。前端按 URL locale 拉内容，支持 SSG，SEO 要做 hreflang 和本地化 slug。还要考虑地区审核。\n\n---\n\n<a id=\"FB-33-CP-R-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-R-004"
+    },
+    {
+      "id": "FB-33-CP-R-001",
+      "title": "国际化度量与监控应该关注哪些指标？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "国际化度量",
+        "监控",
+        "覆盖率",
+        "质量",
+        "性能"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一套国际化度量体系，用于持续评估多语言产品的质量、效率和用户体验。",
+      "answer": "度量指标：\n- **覆盖度**：\n  - 各语言翻译覆盖率。\n  - 页面/功能多语言适配覆盖率。\n- **质量**：\n  - 缺失翻译数量、占位符错误数。\n  - 术语不一致数。\n  - 用户反馈的翻译错误数。\n  - 视觉回归发现的布局问题数。\n- **效率**：\n  - 新文案从提交到上线平均时长。\n  - 译者人效（字数/天）。\n  - 机翻占比与人工审校占比。\n- **体验**：\n  - 分 locale 的首屏加载时间。\n  - 语言包加载失败率。\n  - 用户手动切换语言比例。\n  - 各地区转化率/留存差异。\n- **合规**：\n  - 隐私政策/用户同意覆盖率。\n  - 数据本地化符合率。\n\n监控手段：\n- Dashboard 展示各语言健康度。\n- CI 门禁阻断未翻译、占位符错误。\n- 线上监控语言包加载失败和缺失 key。\n- 定期用户调研和本地化走查。",
+      "scoring": "- 指标全面（40%）：覆盖、质量、效率、体验、合规\n- 监控手段（30%）：Dashboard、CI、线上监控\n- 持续改进（30%）：KPI、复盘、反馈闭环",
+      "mistakes": "- 只看翻译覆盖率，忽略质量和用户体验。\n- 没有分 locale 的性能监控。",
+      "followUps": "- 如何量化国际化对业务增长的贡献？\n- 各地区转化率差异大时如何判断是本地化问题还是产品问题？",
+      "related": "- [FB-33-CO-A-005 翻译工作流与 TMS](#FB-33-CO-A-005)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [W3C Internationalization](https://www.w3.org/International/)",
+      "oralAnswer": "> 国际化度量要看覆盖度、翻译质量、上线效率、用户体验和合规。监控包括 CI 门禁、Dashboard、线上语言包加载和缺失 key、用户反馈。要分 locale 看性能和转化，持续复盘改进。\n\n---\n\n<a id=\"FB-33-CP-R-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CP-R-001"
+    },
+    {
+      "id": "FB-33-CP-R-002",
+      "title": "跨团队国际化治理如何推进？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "国际化治理",
+        "跨团队",
+        "规范",
+        "TMS",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "作为国际化负责人，你如何推动前端、产品、设计、运营等多个团队协同做好国际化？",
+      "answer": "治理框架：\n- **统一规范**：\n  - 制定国际化开发规范、key 命名规范、文案提交规范。\n  - 提供 ADR 模板记录重大决策。\n- **统一平台**：\n  - 统一 TMS、组件库、设计系统、翻译流水线。\n  - 避免各业务重复建设。\n- **角色分工**：\n  - 前端：技术框架、语言包加载、RTL 适配。\n  - 产品：定义多语言策略、优先级、合规要求。\n  - 设计：输出多语言/RTL 设计稿。\n  - 运营/本地化：翻译、审校、内容发布。\n- **流程嵌入**：\n  - 需求评审加入国际化 Checklist。\n  - 设计稿必须包含英文/RTL 版本。\n  - 代码评审检查硬编码文案和 RTL 问题。\n- **培训与赋能**：\n  - 定期培训国际化最佳实践。\n  - 建立 FAQ 和案例库。\n- **度量与激励**：\n  - 将覆盖率、质量、上线时效纳入团队 OKR。\n  - 对优秀实践进行表彰和推广。\n\n推动策略：\n- 先找痛点（如反复出现的翻译 Bug）建立信任。\n- 从核心项目试点，再推广到全公司。\n- 用数据说明国际化对业务的价值。",
+      "scoring": "- 治理框架（40%）：规范、平台、角色、流程\n- 跨团队协作（30%）：前端/产品/设计/运营分工\n- 推动策略（30%）：试点、痛点、数据",
+      "mistakes": "- 只靠前端团队推动，产品和设计不参与。\n- 规范过于繁琐，业务团队抵触。",
+      "followUps": "- 如何处理业务团队为赶进度跳过国际化？\n- 如何建立国际化的“质量门禁”？",
+      "related": "- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)\n- [FB-33-CP-R-001 国际化度量与监控](#FB-33-CP-R-001)",
+      "resources": "- [W3C Internationalization](https://www.w3.org/International/)",
+      "oralAnswer": "> 跨团队国际化治理要统一规范、统一平台、明确分工：前端负责技术框架，产品定策略，设计出多语言稿，运营翻译审校。流程里需求评审、设计稿、代码评审都加国际化 Checklist。先试点核心项目，用数据证明价值，再推广。\n\n---\n\n<a id=\"FB-33-CP-R-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CP-R-002"
+    },
+    {
+      "id": "FB-33-CP-R-003",
+      "title": "合规与本地化法律要求如何影响前端架构？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "合规",
+        "GDPR",
+        "个人信息保护法",
+        "数据本地化",
+        "Cookie"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请说明 GDPR、个人信息保护法、数据本地化等法律要求如何影响前端架构设计。",
+      "answer": "影响点：\n- **数据采集**：\n  - 采集前需明确告知并获得同意（Cookie 横幅、隐私政策）。\n  - 默认最小化，禁止默认开启非必要埋点和广告。\n- **数据存储**：\n  - 敏感数据本地化存储，某些国家要求数据不出境。\n  - 前端不持久化敏感个人信息。\n- **Cookie 与追踪**：\n  - 按类别（必要、分析、营销）管理 Cookie 同意。\n  - 未同意前不加载分析/广告脚本。\n- **用户权利**：\n  - 提供导出、删除、更正个人数据入口。\n  - 未成年人需额外保护（年龄 gate、监护人同意）。\n- **内容合规**：\n  - 不同地区的内容审核、下架、版权、语言政策。\n- **架构调整**：\n  - 部署到符合数据本地化要求的区域。\n  - 配置中心按地区下发合规策略（是否显示 Cookie 横幅、是否启用某些功能）。\n  - 埋点 SDK 支持同意状态开关。\n\n前端实践：\n- Consent Management Platform（CMP）。\n- 地区化配置中心。\n- 隐私协议和同意记录持久化。",
+      "scoring": "- 法律理解（30%）：GDPR、个保法、数据本地化\n- 架构影响（40%）：采集、存储、Cookie、用户权利、部署\n- 前端实践（30%）：CMP、配置中心、同意状态",
+      "mistakes": "- 认为合规只是法务工作，技术层不调整。\n- 全球统一一套隐私策略和 Cookie 横幅。",
+      "followUps": "- 如何在不破坏业务埋点的情况下实现同意管理？\n- 数据本地化要求对 CDN 和 API 部署有什么影响？",
+      "related": "- [FB-31-CO-P-003 隐私合规技术要求](#FB-31-CO-P-003)\n- [FB-33-SD-R-001 设计全球化前端架构](#FB-33-SD-R-001)",
+      "resources": "- [GDPR Official Text](https://gdpr-info.eu/)",
+      "oralAnswer": "> 合规影响前端采集前告知同意、数据本地化、Cookie 分类管理、用户导出删除权利、内容审核等。架构上要用 Consent 管理平台、地区配置中心、按区域部署。埋点 SDK 按同意状态开关，不要全球统一一套策略。\n<a id=\"FB-33-CP-B-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CP-R-003"
+    },
+    {
+      "id": "FB-33-CP-B-001",
+      "title": "什么是 i18n 和 l10n？有什么区别？",
+      "type": "CP",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "什么是 i18n 和 l10n？有什么区别。",
+      "answer": "- **一句话回答**：i18n（internationalization，i 和 n 之间 18 个字母）是让产品在架构上具备支持多语言、多地区的能力；l10n（localization，10 个字母）是把产品具体适配到某个语言/地区的过程。i18n 是能力，l10n 是基于这个能力做的具体适配。\n\n- **从工程维度对照**：\n  - 发生阶段：i18n 在开发期（代码不写死文案、用 ICU 处理复数、CSS 用逻辑属性）；l10n 在内容与运营期（翻译文案、替换图片、调整日期/货币格式）。\n  - 产物：i18n 的产物是框架、key 体系、格式化抽象；l10n 的产物是各语言的翻译文件、本地化素材、合规文案。\n  - 负责人：i18n 主要由前端/架构负责；l10n 由译者、本地化团队、法务共同负责。\n  - 失败代价：i18n 没做好，后期每加一种语言都要改代码；l10n 没做好，只是某个语言版本质量差。\n\n- **举例**：一个按钮写 `t('common.submit')` 是 i18n；把 `common.submit` 翻译成「提交 / Submit / 送信」是 l10n。日期用 `Intl.DateTimeFormat(locale)` 渲染是 i18n；`en-US` 显示 `MM/DD/YYYY`、`zh-CN` 显示 `YYYY 年 M 月 D 日` 是 l10n。\n\n- **补充关系**：全球化 g11n（globalization）= i18n + l10n + 市场/合规运营的整体战略。l10n 也不止翻译，还包括法律合规（GDPR、个保法）、文化习惯（颜色、图标、手势寓意）与商业规则（支付方式、税率）。",
+      "scoring": "- 定义准确（50%）\n- 区别说明（30%）\n- 举例说明（20%）\n\n---",
+      "mistakes": "- 把 i18n 等同于\"接一个翻译库/翻译插件\"，没有意识到它还包括格式化（Intl）、RTL 布局、locale 协商等架构能力。\n- 把 l10n 窄化为\"文字翻译\"，忽略日期、货币、度量单位、图片素材与合规文案的本地化。\n- 认为\"先硬编码中文上线，以后再做国际化成本也不高\"——后期改造要逐处替换字符串、补 ICU 复数、改 CSS 方向属性，成本远高于开发期外置。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> i18n（Internationalization）是国际化，使产品具备支持多语言和地区的能力。 l10n（Localization）是本地化，针对特定地区进行适配，如翻译、RTL、货币、日期格式。 区别：i18n 是能力，l10n 是具体适配。\n\n---\n\n<a id=\"FB-33-CO-B-009\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CP-B-001"
+    },
+    {
+      "id": "FB-33-CO-B-009",
+      "title": "前端 i18n 有哪些核心问题需要解决？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "前端 i18n 有哪些核心问题需要解决。",
+      "answer": "- **一句话回答**：前端 i18n 要解决的不只是\"把中文换成英文\"，而是文案管理、格式化、布局方向、locale 协商、资源加载与翻译协作一整条链路。\n\n- **核心问题清单**：\n  1. **文案外置与 key 管理**：代码只引用语义化 key（如 `order.submit`），不硬编码任何面向用户的字符串；key 需要命名规范与提取工具（i18next-scanner、@formatjs/cli）。\n  2. **插值与语法差异**：复数、性别、语序因语言而异，必须用 ICU MessageFormat 这类模板，禁止字符串拼接造句。例如阿拉伯语有 zero/one/two/few/many/other 六个复数类别。\n  3. **格式化**：日期、时间、数字、货币、相对时间用 `Intl.DateTimeFormat` / `Intl.NumberFormat` / `Intl.RelativeTimeFormat`；时间统一存 UTC，显示按用户时区转换。\n  4. **布局方向**：阿拉伯语、希伯来语是 RTL，需要 CSS 逻辑属性（`margin-inline-start`）、图标镜像、`dir=\"rtl\"`。\n  5. **locale 协商与回退**：用户显式选择 > URL > Cookie > `Accept-Language` > 默认语言；缺 key 时沿回退链（`zh-Hant-HK → zh-Hant → zh → en`）兜底。\n  6. **资源加载性能**：按 locale × 命名空间拆分语言包，首屏只加载当前语言的核心包，其余懒加载、走 CDN 缓存。\n  7. **翻译工作流**：与 TMS（Crowdin/Lokalise/Phrase）集成，自动提取、机翻 + 人工审校、CI 门禁。\n  8. **SEO 与路由**：每种语言独立 URL、`hreflang` 标签、SSR 输出对应语言 HTML。\n\n- **面试回答技巧**：按\"文案 → 格式 → 布局 → 加载 → 协作\"的层次组织，比零散罗列更显体系化。",
+      "scoring": "- 文本翻译（25%）\n- 格式化（25%）\n- RTL（25%）\n- 内容管理（15%）\n- 路由（10%）\n\n---",
+      "mistakes": "- 把 i18n 窄化为\"文案翻译\"，完全不提复数规则、日期/货币格式化和 RTL，暴露出只做过单语言项目。\n- 提到复数时用 `count > 1 ? 's' : ''` 这类拼接思路回答，说明不知道不同语言复数类别数量不同（俄语 4 类、阿拉伯语 6 类）。\n- 回答 locale 选择时说\"读 `navigator.language` 就行了\"，忽略用户显式选择优先、回退链和 SSR 场景（服务端没有 `navigator`）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 文本翻译：key 管理、插值、复数。 - 格式化：日期、数字、货币、度量单位。 - RTL 适配：布局镜像、图标、动画。 - 内容管理：翻译平台集成、版本控制。\n\n---\n\n<a id=\"FB-33-CO-B-010\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-009"
+    },
+    {
+      "id": "FB-33-CO-B-010",
+      "title": "如何处理 RTL 布局？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "如何处理 RTL 布局。",
+      "answer": "- **一句话回答**：RTL 支持 = 声明方向 + 用 CSS 逻辑属性写样式 + 镜像方向性图标 + 适配交互，并用真实 RTL 语言验证。\n\n- **具体做法**：\n  1. **声明方向**：在 `<html dir=\"rtl\" lang=\"ar\">` 上设置，或局部容器 `dir=\"rtl\"`；切换语言时同步切换 `dir`。\n  2. **CSS 逻辑属性**：用 `margin-inline-start/end`、`padding-inline-start/end`、`inset-inline-start/end`、`text-align: start/end`、`border-start-start-radius` 替代 `left/right` 相关物理属性。存量项目可用 PostCSS 插件（rtlcss）在构建时自动翻转生成 RTL 样式表。\n  3. **flex/grid 天然适配**：`flex-direction: row` 在 RTL 下自动反向，无需改代码；绝对定位才是重灾区。\n  4. **图标镜像**：方向性图标（前进/返回箭头、进度条、树形缩进线）水平翻转，可用 `[dir=\"rtl\"] .icon-arrow { transform: scaleX(-1); }`；但时钟、播放键、品牌 logo、问号等**不应**镜像。\n  5. **双向文本**：RTL 段落中混排 LTR 内容（英文品牌名、URL、数字）时用 `<bdi>` 或 `dir=\"auto\"` 包裹，避免 Unicode 双向算法把标点和数字排乱。\n  6. **交互适配**：轮播滑动方向、滑块起点、步骤条顺序、时间轴方向都要反转。\n  7. **验证**：用真实 RTL 语言（ar/he）或伪 RTL locale（如 `en-XB`）跑视觉回归，不能只靠把页面镜像截图自查。\n\n- **代码示例**：\n\n```css\n/* 不推荐 */\n.card { margin-left: 16px; left: 0; }\n/* 推荐：LTR/RTL 一份代码同时成立 */\n.card { margin-inline-start: 16px; inset-inline-start: 0; }\n```",
+      "scoring": "- 逻辑属性（40%）\n- dir 属性（20%）\n- 图标与动画（25%）\n- 测试（15%）\n\n---",
+      "mistakes": "- 只给 `body` 加 `direction: rtl` 就收工，导致代码块、纯数字、英文段落也被右向排，正确做法是配合 `unicode-bidi` 和局部 `dir=\"ltr\"`。\n- 把所有图标无差别镜像，包括时钟指针、播放按钮、品牌 logo——这些在 RTL 语境下保持原方向。\n- 存量样式大量使用 `left: 0`、`margin-left` 物理属性和绝对定位，RTL 下布局整体错位且无法靠逻辑属性渐进修复，只能逐处重构。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 使用 CSS 逻辑属性（margin-inline-start、text-align: start）。 - 设置 html dir=\"rtl\"。 - 布局使用 flex/grid 时自动适配。 - 方向性图标需要镜像。\n\n---\n\n<a id=\"FB-33-CO-A-008\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-010"
+    },
+    {
+      "id": "FB-33-CO-A-008",
+      "title": "ICU MessageFormat 有什么作用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "ICU MessageFormat 有什么作用。",
+      "answer": "- **一句话回答**：ICU MessageFormat 是一套跨语言的消息模板标准，用一条带语法的消息字符串表达插值、复数、选择、日期数字格式化，让翻译人员（而非代码）决定语序和词形。\n\n- **为什么需要它**：不同语言的语序、复数规则、词形变化不同，代码拼接无法表达。例如英语是 `{count} messages`，俄语需要根据数字个位在 one/few/many 间变化，阿拉伯语有 6 个复数类别；只有把这些差异交给翻译模板，代码才能一份通用。\n\n- **核心语法**：\n\n```text\nHello, {name}!                                    // 插值\n{count, plural, =0 {没有消息} one {1 条消息} other {# 条消息}}   // 复数\n{gender, select, female {她} male {他} other {TA}} 赞了你       // 选择\n{num, number, ::currency/CNY}                     // 数字/货币\n{ts, date, medium} {ts, time, short}              // 日期时间\n{pos, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}  // 序数\n```\n\n  - `plural` 的类别集合由 CLDR 按 locale 决定：中文只有 `other`，英语 `one/other`，俄语 `one/few/many/other`，阿拉伯语 `zero/one/two/few/many/other`。\n  - `=0` 这类精确匹配优先于类别匹配，可用来处理\"零\"的特殊文案。\n  - 占位符顺序可以由翻译自由调整，例如 `{user} 回复了 {post}` 在某些语言里可写成 `{post} 被 {user} 回复了`。\n\n- **前端落地**：react-intl / FormatJS（`@formatjs/intl-messageformat`）运行时解析；Lingui 编译期把消息编译成函数，去掉运行时 parser 体积。翻译平台（Crowdin/Phrase）原生支持 ICU，能做占位符一致性校验。\n\n- **注意事项**：大括号需要转义（`'{'} 字面量用单引号包裹）；嵌套不要超过两层，否则译者难以理解；CI 里要加 ICU 语法校验，避免非法模板上线后渲染抛错。",
+      "scoring": "- 作用说明（40%）\n- 复数示例（30%）\n- 其他场景（30%）\n\n---",
+      "mistakes": "- 复数逻辑写成 `count === 1 ? 'item' : 'items'` 的代码判断，换成俄语、阿拉伯语后词形完全错误。\n- `plural` 消息漏写 `other` 分支——`other` 是 ICU 的必选分支，缺失会直接抛 `FORMAT_ERROR`。\n- 在消息里嵌套三四层 plural/select，译者看不懂上下文，翻译错误率暴增；正确做法是拆成多条消息。\n- 以为占位符顺序固定，在代码里按位置拼接 `{0} {1}`，翻译调整语序后语义错乱。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> ICU MessageFormat 用于处理复杂翻译场景，如插值、复数、选择、日期数字格式化。 示例： （代码示例）\n\n---\n\n<a id=\"FB-33-SD-A-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-008"
+    },
+    {
+      "id": "FB-33-SD-A-001",
+      "title": "如何设计一个可扩展的翻译工作流？",
+      "type": "SD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "如何设计一个可扩展的翻译工作流。",
+      "answer": "- **一句话回答**：可扩展的翻译工作流 = 代码里的 key 自动提取 → 上传 TMS → 机翻 + 人工审校 → 质量门禁 → CI 拉取语言包 → 构建发布，全程无人工搬运文件。\n\n- **流水线设计**：\n  1. **开发期**：开发者只写语义化 key 并附上下文注释（用途、最大长度、截图链接）；ESLint 规则禁止 JSX 中出现硬编码可见文本。\n  2. **提取**：CI 跑 `i18next-scanner` 或 `@formatjs/cli extract`，生成源语言文件并做 diff，识别新增/变更/废弃 key；废弃 key 同步从 TMS 归档，避免垃圾堆积。\n  3. **上传 TMS**：按 Git 分支映射 TMS 分支，feature 分支的 key 互不干扰，合并主干时翻译一并合并。\n  4. **翻译**：低优先级 key 先走机器翻译预填充（DeepL/Google），高可见文案强制 MTPE（机翻 + 人工后编辑）；术语库保证品牌词、专业词一致。\n  5. **质量门禁**：下载前自动校验——ICU 语法合法、占位符与源语言一致、译文长度不超过源文案 1.5 倍（伪本地化预警）、术语命中。\n  6. **下载与构建**：CI 定时或事件触发拉取语言包，语言包独立发布到 CDN 并带版本号，应用运行时按版本拉取，支持秒级回滚。\n  7. **验证**：伪本地化构建跑视觉回归；线上监控缺失 key 上报，回流 TMS。\n\n- **可扩展性要点**：新增语言只需在 TMS 建目标语言 + 配置中心登记回退链；新增业务线复用同一套 CLI 与门禁，通过命名空间隔离。\n\n- **兜底**：翻译未完成不阻塞发版——回退到默认语言并标记缺失，紧急文案可临时机翻上线后走人工复审。",
+      "scoring": "- 角色分工（30%）\n- 工具集成（30%）\n- CI/CD（25%）\n- 兜底机制（15%）\n\n---",
+      "mistakes": "- 用 Excel 在开发与翻译之间人工互传文件，版本对不上、key 丢失、合并冲突频发，且无法审计谁改了什么。\n- 翻译文件与应用代码同仓库强耦合发布，改一个错字也要全量发版；语言包应独立版本化发布到 CDN。\n- 没有分支映射策略，两个 feature 分支在 TMS 里互相覆盖对方的新 key，合并后翻译大面积丢失。\n- 把\"翻译全部完成\"设为发版硬阻塞，紧急需求被卡死；正确做法是默认语言回退 + 缺失监控。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 开发者使用 key，不手写翻译。 - 提取工具自动抽取 key 到翻译文件。 - 上传翻译平台（Crowdin/Lokalise）。 - 翻译人员翻译，审核人员审核。\n\n---\n\n<a id=\"FB-33-EN-A-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-A-001"
+    },
+    {
+      "id": "FB-33-EN-A-001",
+      "title": "全球化部署需要考虑哪些合规问题？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "locale",
+        "TMS",
+        "国际化",
+        "本地化",
+        "Intl"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "全球化部署需要考虑哪些合规问题。",
+      "answer": "- **一句话回答**：全球化部署的合规不是法务一家的事，它直接决定前端的数据采集、存储位置、脚本加载时机和地区化部署架构。\n\n- **合规清单与前端影响**：\n  1. **数据本地化**：中国《个人信息保护法》、俄罗斯、印度等要求特定数据境内存储。前端影响：API 域名、静态资源 CDN 需要按区域拆分；配置中心按地区下发不同的 API 端点。\n  2. **数据跨境传输**：欧盟数据出境需 SCC/充分性认定，中国需出境评估或标准合同。前端影响：埋点、错误监控（Sentry）、A/B 平台的数据上报地址要按地区路由，不能全球打到同一个采集端点。\n  3. **用户同意（Consent）**：GDPR/ePrivacy 要求非必要 Cookie 与追踪在同意前不得执行。前端需要接入 CMP（Consent Management Platform），按\"必要/分析/营销\"分类管理，**未同意前不加载**分析、广告脚本（用 `type=\"text/plain\"` 占位或动态注入），同意状态变更要能热生效。\n  4. **未成年人保护**：COPPA（美国 13 岁以下）、个保法（14 岁以下）要求年龄 gate 与监护人同意，前端需实现年龄校验流程并限制未成年人数据采集。\n  5. **内容合规**：不同地区的内容审查、禁售品、版权与语言政策（如加拿大魁北克法语优先）影响页面内容投放与默认语言策略。\n  6. **无障碍与消费者权益**：部分市场（如欧盟 EAA）对无障碍、价格透明有强制要求。\n\n- **架构层落地**：地区化配置中心（按 region 下发功能开关、隐私弹窗样式、脚本白名单）；同意状态作为埋点 SDK 的总开关；同意记录持久化并可审计。",
+      "scoring": "- 数据本地化（30%）\n- 用户同意（25%）\n- 跨境传输（20%）\n- 内容合规（15%）\n- 其他（10%）\n\n---",
+      "mistakes": "- Cookie 横幅只是\"展示一下\"，分析/广告脚本在页面加载时已执行，同意与否不影响行为——这在 GDPR 下是实质违规。\n- 全球一套隐私弹窗和隐私政策，忽略中国、欧盟、加州（CCPA）在\"选择退出 vs 选择加入\"上的规则差异。\n- 把用户敏感信息（邮箱、手机号）长期存在 localStorage 并随埋点上报到境外服务，同时踩数据跨境和不必要采集两个坑。\n- 认为合规是纯法务工作，前端不做地区化部署和同意状态管理，上线后被下架再返工。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 数据本地化（中国个保法、GDPR）。 - 用户同意（Cookie、隐私政策）。 - 内容合规（不同地区法律）。\n\n<a id=\"FB-33-CO-B-011\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-EN-A-001"
+    },
+    {
+      "id": "FB-33-CO-B-011",
+      "title": "前端国际化的核心问题有哪些",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "国际化",
+        "i18n",
+        "翻译",
+        "语言",
+        "本地化"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明前端国际化需要解决的主要问题。",
+      "answer": "- **一句话回答**：前端国际化要解决六大问题——文案外置、语法差异、格式化、布局方向、语言协商与加载、翻译协作流，外加非文本元素的本地化。\n\n- **逐条展开**：\n  1. **文案外置与 key 管理**：代码只引用 key，不硬编码；key 语义化（`checkout.payButton`），配套提取扫描工具，CI 检测未翻译 key。\n  2. **语法差异**：复数（阿拉伯语 6 类、俄语 4 类）、性别、语序不同，必须用 ICU MessageFormat 模板，禁止字符串拼接。\n  3. **格式化**：日期/时间/数字/货币/相对时间统一走 `Intl` API；时间存 UTC，按用户时区显示；货币金额与币种分离，汇率由服务端处理。\n  4. **布局方向**：RTL 语言用 CSS 逻辑属性、`dir` 属性、图标镜像、`<bdi>` 处理双向文本混排。\n  5. **语言协商与加载**：locale 优先级（用户选择 > URL > Cookie > Accept-Language > 默认），回退链设计，语言包按 locale × 命名空间拆分懒加载。\n  6. **翻译协作流**：TMS 集成、自动提取上传、机翻 + 审校、质量门禁、缺失回退与上报。\n  7. **非文本本地化**：图片素材、颜色寓意、SEO（hreflang、独立 URL）、合规文案（GDPR/个保法）。\n\n- **最小落地清单（面试可收尾用）**：选一套 i18n 框架（react-i18next / vue-i18n）→ 文案全部 key 化 → 格式化走 Intl → 翻译文件按 namespace 拆分懒加载 → 接入 TMS 自动化同步 → CI 加缺失 key 与硬编码检查。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：文本翻译、复数、日期、数字、货币格式化 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把国际化等同于\"文案替换\"，全程不提复数、日期货币格式化和 RTL，暴露没有真实多语言项目经验。\n- 举的解决方案是 `if (lang === 'en') { ... } else { ... }` 到处分支判断，而不是 key 化 + 资源包的基础设施思路。\n- 只讲前端运行时，完全不提翻译从哪来（TMS、提取工具、审校流程），说明把国际化当成了纯编码问题。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 文本翻译；复数、日期、数字、货币格式化；布局方向；语言切换与状态保持；SEO 与路由；文化差异与本地化。同时要避免硬编码中文。\n\n---\n\n<a id=\"FB-33-CO-A-009\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-011"
+    },
+    {
+      "id": "FB-33-CO-A-009",
+      "title": "i18n 与 l10n 的区别",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "l10n",
+        "国际化",
+        "本地化",
+        "翻译"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释国际化与本地化的区别。",
+      "answer": "- **一句话回答**：i18n 是开发期建设的\"可本地化能力\"（架构），l10n 是基于该能力针对具体地区做的\"适配工作\"（内容与运营）；先有 i18n，l10n 才能低成本规模化。\n\n- **工程视角对照**：\n\n| 维度 | i18n（国际化） | l10n（本地化） |\n|------|------|------|\n| 阶段 | 设计与编码期 | 翻译与发布期 |\n| 产出 | key 体系、ICU 模板、Intl 格式化、RTL 布局能力、locale 回退链 | 各语言翻译文件、本地化图片、合规文案、地区运营内容 |\n| 角色 | 前端/架构师 | 译者、本地化经理、法务、运营 |\n| 失败表现 | 每加一种语言都要改代码、发版 | 某个语言版本质量差、被投诉 |\n| 度量 | 硬编码检测数、伪本地化覆盖率 | 翻译覆盖率、术语一致性、用户反馈 |\n\n- **举例**：代码写 `t('cart.itemCount', { count })` 并用 ICU plural 是 i18n；把这条消息翻成\"1 item / {count} items\"和日语、俄语版本是 l10n。`Intl.NumberFormat` 按 locale 输出 `1,234.56` 或 `1.234,56` 是 i18n；决定德国站用欧元、逗号小数是 l10n。\n\n- **延伸**：g11n（globalization）= i18n + l10n + 市场进入与合规的整体战略。一个常见误区是把日期格式错乱、复数错误当作\"翻译 bug\"反复修，根因其实是 i18n 架构缺失。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：i18n、l10n 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 面试全程混用两个词，被追问\"你们团队谁负责 i18n\"时答成翻译同学，说明没有区分架构能力与内容生产。\n- 认为\"接了翻译平台/买了翻译服务就完成了国际化\"——那是 l10n；没有 key 化和格式化抽象，翻译文件根本接不进代码。\n- 把 l10n 问题（日期显示 `2024/3/5` 在美国用户看来是 3 月 5 日）当 UI bug 逐个修，而不是在 i18n 层统一用 Intl 解决。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> i18n；l10n；i18n 是能力，l10n 是内容；示例。同时要避免混用两个概念。\n\n---\n\n<a id=\"FB-33-SC-A-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-009"
+    },
+    {
+      "id": "FB-33-SC-A-001",
+      "title": "如何设计前端多语言资源管理",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "多语言",
+        "资源",
+        "JSON",
+        "命名空间",
+        "懒加载"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计前端多语言资源的组织、加载和维护方案。",
+      "answer": "- **一句话回答**：多语言资源管理的关键是\"按 locale × 命名空间二维拆分 + 语义化 key + 按需加载 + 回退链 + 版本化\"，让资源可维护、可增量加载、可回滚。\n\n- **组织方式**：\n\n```text\nlocales/\n  zh-CN/\n    common.json      # 全局：按钮、校验提示、导航\n    checkout.json    # 业务模块\n    settings.json\n  en-US/\n    common.json\n    checkout.json\n```\n\n  - 命名空间按页面/业务模块拆，公共文案抽到 `common`，避免每个模块重复翻译\"确定/取消\"。\n  - key 用语义命名（`checkout.pay.success`），**不要用中文或英文原文作 key**——原文改动会导致所有语言失配。\n  - 同一词不同含义用不同 key 并带 context（如 `noun.post` / `action.post`）。\n\n- **加载方案**：\n\n```js\ni18next.use(HttpBackend).init({\n  lng: locale,\n  fallbackLng: { 'zh-Hant': ['zh-Hans', 'en'], default: ['en'] },\n  ns: ['common'],               // 首屏只带 common\n  defaultNS: 'common',\n  backend: { loadPath: '/locales/{{lng}}/{{ns}}.{{hash}}.json' },\n});\n// 路由进入时再 i18next.loadNamespaces('checkout')\n```\n\n  - 首屏只加载当前 locale 的 `common`，路由级命名空间随路由 chunk 懒加载。\n  - 语言包 URL 带内容 hash，CDN 长缓存 + 新版本秒级生效。\n\n- **维护与治理**：CI 扫描代码提取 key（i18next-scanner），检测未翻译/未使用 key；TypeScript 用 `as const` 生成 key 类型避免 typo；语言包随版本号发布，支持回滚。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：按页面/模块拆分 namespace，避免全量加载、资源文件格式 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 所有语言合并成一个大 JSON 打进首包，20 种语言时首屏多加载几百 KB 永远用不到的资源。\n- 用中文原文当 key（`t('提交订单')`），文案改一个字所有语言映射全断，且 key 里无法携带复数占位语义。\n- key 删除后不清翻译文件，几年后语言包里一半是死 key，体积虚胖且译者反复翻译无用文案。\n- 命名空间边界与路由边界不一致，导致首屏需要的 key 分散在多个包里，形成请求瀑布。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 按页面/模块拆分 namespace，避免全量加载；资源文件格式；按需加载；回退机制；插值与组件；翻译管理平台。同时要避免所有语言一个文件。\n\n---\n\n<a id=\"FB-33-CO-A-010\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-001"
+    },
+    {
+      "id": "FB-33-CO-A-010",
+      "title": "React/Vue 中常见的 i18n 方案",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "React Intl",
+        "vue-i18n",
+        "FormatJS",
+        "i18next"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请比较主流前端 i18n 库及其特点。",
+      "answer": "- **一句话回答**：React 主流是 react-i18next 和 FormatJS（react-intl），Vue 用 vue-i18n，追求类型安全和体积可选 Lingui；选型核心看 ICU 支持、SSR、TS 体验和生态，而不是 star 数。\n\n- **对比**：\n\n| 库 | 框架 | 消息格式 | 特点 | 适用 |\n|------|------|------|------|------|\n| react-i18next / i18next | 跨框架 | 自有 JSON 格式 + ICU 插件 | 生态最全：HTTP backend、语言检测、命名空间、伪本地化插件 | 大中型项目、需要 TMS 深度集成 |\n| FormatJS / react-intl | React | 原生 ICU MessageFormat | 类型安全好，`@formatjs/cli` 提取/校验/编译一体 | 复数/性别复杂、对 ICU 规范要求高 |\n| vue-i18n | Vue | 自有格式（类 ICU） | 与 Vue 深度集成，Composition API、SFC `<i18n>` 块 | Vue 2/3 项目首选 |\n| Lingui | React/Vue | ICU，编译期 | 消息编译成 JS 函数，无运行时 parser，体积小、类型安全最佳 | 对包体积敏感、追求 DX |\n\n- **选型维度**：\n  - **框架契合**：Vue 项目不要硬上 react-intl 思路的库。\n  - **ICU 支持**：有俄语/阿拉伯语等复杂复数需求时必须是真 ICU 或等价能力。\n  - **SSR/SSG**：服务端能否同步加载语言包、hydrate 是否保证同一份消息数据（否则 hydration mismatch）。\n  - **工程链**：提取工具、TMS 对接、CI 校验、TS 类型生成。\n  - **体积**：运行时大小（FormatJS 全量较大，Lingui 编译后最小）、语言包是否可拆分懒加载。\n\n- **统一建议**：公司多项目尽量统一消息格式（推荐 ICU），即使库不同，翻译平台侧也能一套流程对接。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：i18next、react-intl/FormatJS 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 只按 GitHub star 或\"大家都在用\"选型，没验证 SSR hydrate 一致性和 ICU 复数支持，接入后才发现硬伤。\n- 同一公司 React 用 FormatJS 私有格式、Vue 用 vue-i18n 格式，翻译平台要维护两套语法解析，术语库无法复用。\n- 忽略编译期 vs 运行时的取舍：运行时解析 ICU 每次渲染都有成本，高流量页面应考虑 Lingui 这类编译期方案或消息预编译。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> i18next；react-intl/FormatJS；vue-i18n；选型；统一消息格式便于翻译平台对接。同时要避免每个项目用不同库。\n\n---\n\n<a id=\"FB-33-PE-A-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-010"
+    },
+    {
+      "id": "FB-33-PE-A-001",
+      "title": "国际化对前端性能的影响及优化",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "性能",
+        "资源体积",
+        "懒加载",
+        "打包"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明多语言资源对性能的影响及优化手段。",
+      "answer": "- **一句话回答**：i18n 的性能成本来自语言包体积、消息解析、字体和 polyfill 四块，优化主线是\"只加载当前语言所需的最小集合，并让它可缓存\"。\n\n- **成本来源**：\n  1. **语言包体积**：N 种语言全量打包，首屏 JS 线性膨胀。\n  2. **消息解析**：ICU 消息运行时 parse + format，长列表页面每次 render 重复解析有可观开销。\n  3. **字体**：中日韩字体动辄数 MB，全量加载不可接受。\n  4. **Intl polyfill**：老浏览器需要 full-icu 数据，体积可观。\n\n- **优化手段**：\n  - **按需加载**：首屏只内联/加载当前 locale 的 `common` 命名空间；路由级命名空间随路由 chunk 懒加载；其余语言用户不切换就永不加载。\n  - **消息预编译**：构建时用 `@formatjs/cli compile` 或 Lingui 把 ICU 消息编译成 AST/函数，砍掉运行时 parser，消除重复解析。\n  - **缓存策略**：语言包 URL 带 contenthash，CDN `immutable` 长缓存；Service Worker 预缓存默认语言；升级走新版本 URL，无需清缓存。\n  - **SSR 注入**：服务端把首屏所需消息序列化进 HTML，客户端 hydrate 直接用，零额外请求。\n  - **字体子集化**：`@font-face` 配 `unicode-range`，按字符集切片；不同 locale 只加载对应切片。\n  - **polyfill 按需**：`if (!Intl.PluralRules)` 动态 import polyfill，现代浏览器零成本。\n\n- **度量**：分 locale 监控 LCP、语言包加载体积与失败率、formatter 缓存命中率；给语言包设体积预算并在 CI 卡门禁。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：按需加载语言包，避免打包所有语言、拆分 namespace，路由级加载 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把所有语言打成一个 bundle，理由是\"单个文件不大\"——20 种语言 × 300KB 就是 6MB 死重。\n- 每种 locale 都全量加载 CJK 字体，没用 `unicode-range` 子集化，首屏字体请求数 MB。\n- ICU 消息在每次 render 时 `new IntlMessageFormat(msg, locale)` 重新解析，列表页掉帧；正确做法是缓存编译结果或构建期预编译。\n- 无条件为所有用户加载 Intl polyfill，而不是按能力检测动态加载。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 按需加载语言包，避免打包所有语言；拆分 namespace，路由级加载；预加载默认语言，其他语言异步加载；服务端渲染时注入初始语言数据；压缩资源，使用 CDN。同时要避免打包 50 种语言。\n\n---\n\n<a id=\"FB-33-SC-P-001\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-PE-A-001"
+    },
+    {
+      "id": "FB-33-SC-P-001",
+      "title": "如何处理 ICU 复数与插值",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "ICU",
+        "复数",
+        "插值",
+        "国际化",
+        "格式化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明 ICU 消息格式中的复数、选择、插值用法。",
+      "answer": "- **一句话回答**：ICU 复数与插值的关键是\"复数类别由 CLDR 按语言决定、语序由翻译模板决定\"，代码只传值，永远不拼接、不假设单复数二元结构。\n\n- **插值**：`你好，{name}`。占位符内容由框架默认转义（react-intl/vue-i18n 均如此），但把**用户输入**塞进占位符再 `v-html`/`dangerouslySetInnerHTML` 渲染就绕过转义了，必须走富文本白名单方案。占位符顺序由翻译决定，代码不得依赖位置。\n\n- **复数（plural）**：\n\n```text\n{count, plural,\n  =0 {没有未读消息}\n  one {1 条未读消息}\n  other {# 条未读消息}}\n```\n\n  - 类别集合随 locale 变化：英语 `one/other`；俄语 `one/few/many/other`（1 条 / 2-4 条 / 5-20 条 / 其他）；阿拉伯语 6 类（`zero/one/two/few/many/other`）；日语、中文只有 `other`。\n  - 这些类别规则来自 CLDR，由库的 `Intl.PluralRules` 自动选择，**代码里写 `count > 1` 判断复数是原则性错误**。\n  - `=0` 精确匹配优先于类别，用来处理\"零\"的友好文案；`#` 表示格式化后的数值，会按 locale 加千分位。\n  - `offset` 可处理\"你和另外 N 人\"：`{count, plural, offset:1 one {你和其他 # 人} other {你和其他 # 人}}`。\n\n- **选择（select）**：`{gender, select, female {她} male {他} other {TA}}`，用于语法性别、敬语等场景；某些语言（波兰语、俄语）动词形态也随性别变化，这类差异只能放在模板里。\n\n- **工程实践**：给译者提供 ICU 语法说明和在线预览；CI 校验消息语法与占位符一致性；嵌套控制在两层以内；中文消息也要写完整 plural 结构，方便翻译平台为其他语言生成正确分支。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：插值、复数 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 用 `count === 1 ? 'item' : 'items'` 或字符串拼接处理复数，俄语/阿拉伯语上线后词形全错。\n- plural 消息漏写 `other` 分支——ICU 规范中 `other` 必选，缺失在运行时直接抛格式化错误。\n- 中文模板只写一个分支（`有 # 条消息`），不给翻译平台留出其他语言的复数分支结构，导致小语种无法正确翻译。\n- 把用户昵称直接插进带 HTML 的消息再 `v-html` 输出，昵称里的 `<img onerror>` 变成 XSS；插值默认转义被手动绕过。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 插值；复数；选择；数字日期；让翻译人员掌握 ICU 语法。同时要避免用代码拼接复数。\n\n---\n\n<a id=\"FB-33-CO-P-005\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-P-001"
+    },
+    {
+      "id": "FB-33-CO-P-005",
+      "title": "RTL 语言布局如何支持",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "RTL",
+        "国际化",
+        "布局",
+        "CSS",
+        "方向"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明支持阿拉伯语、希伯来语等 RTL 语言的方案。",
+      "answer": "- **一句话回答**：RTL 支持是一套\"声明方向 + 逻辑属性 + 选择性镜像 + 双向文本处理 + 交互反转\"的系统工程，不是把页面整体翻转。\n\n- **分层方案**：\n  1. **方向声明**：`<html dir=\"rtl\" lang=\"ar\">`；组件库提供 `direction` 上下文，切换 locale 时联动切换 `dir`。\n  2. **样式层**：新代码一律用逻辑属性（`margin-inline-start`、`inset-inline-end`、`text-align: start`）；存量代码用 PostCSS + rtlcss 构建时生成 RTL 变体样式，按需加载，避免维护两套手写样式。\n  3. **图标镜像白名单**：只镜像\"方向性\"图标（前进/返回箭头、面包屑分隔符、进度条、树缩进）；**不镜像**时钟、播放/暂停、logo、勾选、带文字的图标、问号。维护一份图标镜像清单比全局 `scaleX(-1)` 可靠得多。\n  4. **双向文本（bidi）**：RTL 段落混排英文品牌名、URL、数字时用 `<bdi>` 或 `dir=\"auto\"` 隔离，否则 Unicode 双向算法会把尾标点排错位置（典型症状：`!مرحبا Apple` 感叹号跑到开头）。代码块、终端输出强制 `dir=\"ltr\"`。\n  5. **Canvas/SVG/图表**：CSS 镜像影响不到画布内部坐标，图表轴方向、图例位置要在渲染逻辑里按 direction 计算（ECharts 等有 RTL 配置项）。\n  6. **交互**：轮播、滑块、拖拽排序、手势滑动方向反转；键盘左右方向键语义反转。\n  7. **数字**：阿拉伯语环境默认仍用拉丁数字（Western Arabic numerals 在多数中东产品里是惯例），是否用 Eastern Arabic numerals（٠١٢٣）要按地区确认，不能想当然。\n\n- **验证**：伪 RTL locale（`en-XB`）+ 真实 ar/he 走查 + 视觉回归截图对比。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：HTML dir 属性设置为 rtl、CSS 逻辑属性 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 全局 `body { transform: scaleX(-1) }` 或粗暴 `direction: rtl` 翻转一切，导致视频进度条、时钟图标、英文混排文本全部错乱。\n- 无差别镜像所有图标，把时钟、播放按钮、品牌 logo 也翻了，阿拉伯用户看着是反的。\n- 忽略 Canvas/SVG 内部坐标系，CSS 镜像后图表交互热区与视觉位置错位（点了左边触发右边的 tooltip）。\n- 阿语页面里的英文品牌名和 URL 不加 `<bdi>` 隔离，标点位置错乱被用户当作乱码 bug 上报。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> HTML dir 属性设置为 rtl；CSS 逻辑属性；使用 CSS-in-JS 或 PostCSS 插件自动翻转；图标和动画方向适配；测试。同时要避免写死 left/right。\n\n---\n\n<a id=\"FB-33-SC-A-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-005"
+    },
+    {
+      "id": "FB-33-SC-A-002",
+      "title": "国际化与路由/SEO 的结合",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "路由",
+        "SEO",
+        "hreflang",
+        "SSR"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计支持多语言的 URL 和 SEO 方案。",
+      "answer": "- **一句话回答**：多语言 SEO 的三要素是\"每种语言独立可索引 URL + 正确的 hreflang 互链 + SSR/SSG 输出对应语言的完整 HTML\"。\n\n- **URL 策略取舍**：\n\n| 方案 | 示例 | 优点 | 缺点 |\n|------|------|------|------|\n| 子目录 | `/zh-CN/products` | 权重集中在主域，维护简单，**大多数项目首选** | 地区品牌感弱 |\n| 子域名 | `zh.example.com` | 可按地区独立部署/运营 | 搜索引擎视作近似独立站点，权重分散 |\n| ccTLD | `example.cn` | 地区信任度最强 | 成本高，每个域名独立积累权重 |\n| query/hash | `?lang=zh`、`#/zh` | 实现最简单 | **SEO 不可用**，搜索引擎难以索引区分 |\n\n- **SEO 关键技术点**：\n  - `hreflang` 标签互相引用：每个语言版本页面都要列出**包括自己在内**的所有版本 + `x-default`；链接必须成对（A 指 B，B 必须指回 A），否则 Google 会忽略整组标注。\n  - `<html lang=\"zh-CN\">` 与内容语言一致；`canonical` 指向本语言自身，不要所有语言 canonical 到默认语言（那样其他语言版本不会被索引）。\n  - 各语言 sitemap 或单 sitemap 内用 `xhtml:link` 标注语言变体。\n  - title、description、OG 标签、图片 alt、JSON-LD 全部本地化。\n  - **不要按 IP/AUA 302 重定向爬虫**——Googlebot 主要从美国 IP 抓取，强制跳转会让非英语版本永远无法被索引；正确做法是提示条让用户自选。\n\n- **渲染层**：SSR/SSG 按 URL locale 输出对应语言 HTML，服务端与客户端共用同一份消息数据避免 hydrate 不一致；Edge/CDN 缓存键包含 locale 变体。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：URL 方案、HTML lang 属性与 hreflang 标签 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 语言切换只改前端状态，URL 不变，搜索引擎眼里只有一个语言版本，多语言内容完全无法被索引。\n- hreflang 只写了\"指向其他语言\"没写自引用，或 A 指 B、B 不回指 A，整组标注被搜索引擎丢弃。\n- 所有语言页面 canonical 都指向英文版，结果其他语言版本被判定为重复内容不予收录。\n- 按访问者 IP 自动 302 到\"猜测的语言\"，爬虫被重定向走，地区页面索引全丢。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> URL 方案；HTML lang 属性与 hreflang 标签；SSR 输出对应语言 HTML；默认语言重定向或 canonical；搜索引擎可索引各语言版本。同时要避免用 hash 或 cookie 切换语言无独立 URL。\n\n---\n\n<a id=\"FB-33-CO-A-011\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-002"
+    },
+    {
+      "id": "FB-33-CO-A-011",
+      "title": "时区与日期时间处理",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "时区",
+        "日期",
+        "国际化",
+        "moment",
+        "dayjs"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端如何处理多时区、夏令时和日期格式化。",
+      "answer": "- **一句话回答**：时区处理的铁律是\"存储与传输用 UTC 绝对时间，展示时按用户 IANA 时区转换，转换交给 Intl/成熟库，绝不手写偏移\"。\n\n- **数据契约**：服务端存 UTC（epoch 毫秒或 ISO 8601 带 `Z`），API 传输保持 ISO 8601；**绝不**传\"2024-03-05 14:00:00\"这种无时区字符串，也无法恢复。时区用 IANA 名称（`Asia/Shanghai`、`America/New_York`），不用 `+08:00` 偏移——偏移无法表达夏令时规则。\n\n- **显示转换**：\n\n```js\nnew Intl.DateTimeFormat('zh-CN', {\n  dateStyle: 'medium',\n  timeStyle: 'short',\n  timeZone: userTimeZone,          // IANA 名称，如 'Asia/Shanghai'\n}).format(new Date(isoString));\n```\n\n  - 用户时区来源：账号偏好 > `Intl.DateTimeFormat().resolvedOptions().timeZone` > 服务端默认值；SSR 时通过 Cookie 把时区带给服务端，保证服务端渲染与客户端一致。\n  - 相对时间用 `Intl.RelativeTimeFormat`（`2 小时前` / `2 hours ago`）。\n\n- **夏令时（DST）陷阱**：每年两次切换会产生\"不存在的本地时间\"（如美国 3 月某个 02:30 不存在）和\"重复的本地时间\"（11 月某个 01:30 发生两次）。用 `America/New_York` 这类 IANA 名称时 Intl/dayjs-timezone 自动处理；手写 `+8`、`-5` 偏移在 DST 切换周会差一小时。\n\n- **业务语义**：预约、会议类场景要同时显示双方时区；跨日统计（\"今日订单\"）必须明确按谁的时区切日——服务端按固定业务时区切，前端只展示。\n\n- **库选择**：原生 `Intl` 优先；复杂计算用 dayjs + timezone 插件或 date-fns-tz；moment 已进入维护模式不建议新项目使用；`Temporal` 提案落地后是最优解。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：存储 UTC 时间，显示按用户时区、使用 Temporal 或 date-fns/dayjs 等现代库 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 数据库存 `2024-03-05 14:00:00` 本地时间字符串，前端 `new Date()` 解析后按浏览器时区解释，跨时区用户看到的时间全错且不可恢复。\n- 手写 `new Date(ts + 8 * 3600 * 1000)` 做时区转换，遇到夏令时和半时区（印度 +5:30、尼泊尔 +5:45）直接出错。\n- 把 locale 当 timeZone 用：用户选英语界面不代表他在美国时区，语言偏好和时区是两个独立维度。\n- \"今天 23:30 创建 + 1 小时\"跨日边界没处理，统计报表把数据归错日期。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 存储 UTC 时间，显示按用户时区；使用 Temporal 或 date-fns/dayjs 等现代库；避免手写时区转换；让用户选择时区或按浏览器时区；注意跨天时间边界。同时要避免用本地时间存储。\n\n---\n\n<a id=\"FB-33-SC-P-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-011"
+    },
+    {
+      "id": "FB-33-SC-P-002",
+      "title": "如何设计组件库的多语言支持",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "组件库",
+        "多语言",
+        "i18n",
+        "插槽",
+        "配置"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个支持多语言的通用组件库。",
+      "answer": "- **一句话回答**：组件库多语言的核心是\"内置默认语言包 + 业务可注入可覆盖 + 命名空间隔离 + 与业务 i18n 体系打通 + RTL 内建\"，参考 Ant Design 的 ConfigProvider 模式。\n\n- **设计要点**：\n  1. **内置与可覆盖**：组件库自带常用语言包（zh-CN、en-US），通过全局配置注入：\n\n```jsx\n<ConfigProvider locale={zhCN} direction=\"ltr\">\n  <App />\n</ConfigProvider>\n```\n\n     单个组件再提供 props 级覆盖（如 `<Empty description={...} />`），覆盖优先级：组件 props > 全局 locale > 内置默认。\n  2. **命名空间隔离**：组件库文案用独立命名空间（如 `@ui/*`），不与业务 key 混编，避免冲突，也便于独立发布和版本管理。\n  3. **与业务 i18n 打通**：如果业务用 i18next，组件库提供适配层把业务 i18n 实例的文案传给组件，保证\"切换语言时组件库文案和业务文案同时变\"，而不是两套 locale 状态各管各的。\n  4. **格式化走 Intl**：DatePicker、Calendar 等接收 `locale` 和 `timeZone`，周起始日、月份名、数字全部按 locale 输出，不写死。\n  5. **RTL 内建**：内部样式全部用逻辑属性，方向性组件（Slider、Steps、Pagination、Carousel）根据 `direction` 反转；业务只需在 ConfigProvider 上配一次。\n  6. **按需加载**：语言包按 locale 拆文件，业务 `import zhCN from '@ui/locale/zh_CN'` 只引入用到的语言，组件库不做全量打包。\n  7. **版本与迁移**：语言包随组件库版本发布，废弃 key 给迁移指南；新增 key 未翻译时回退内置英文，不渲染 key 名。\n\n- **验证**：Storybook 提供 locale × direction 两个全局开关，视觉回归覆盖 ar/he 等 RTL 语言。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：组件内部文案通过 i18n 配置注入、提供 locale 属性或全局 ConfigProvider 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 组件内部写死中文（如分页直接渲染\"上一页\"），业务无论如何配置都改不掉。\n- 组件库 locale 状态与业务 i18n 状态分离，用户切换语言后业务文案变了、DatePicker 月份还是旧语言。\n- 组件库把所有语言包打进 esm 产物且没有按文件拆分，业务引入一个组件被迫背上几十种语言。\n- 只处理文案不处理 direction，RTL 语言下 Slider 方向、Steps 顺序全反了还没入口可配。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 组件内部文案通过 i18n 配置注入；提供 locale 属性或全局 ConfigProvider；允许通过 slot/children 覆盖默认文案；默认语言包可替换；避免组件库与业务翻译冲突。同时要避免组件库硬编码中文。\n\n---\n\n<a id=\"FB-33-CO-P-006\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-P-002"
+    },
+    {
+      "id": "FB-33-CO-P-006",
+      "title": "翻译管理系统如何与前端集成",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "TMS",
+        "翻译",
+        "CI/CD",
+        "API",
+        "Crowdin"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明翻译管理平台与前端工程化的集成。",
+      "answer": "- **一句话回答**：TMS 与前端集成的本质是\"代码仓库与翻译平台之间的双向自动同步 + 质量门禁\"，消灭人工导出导入。\n\n- **集成模式（三种，按自动化程度递进）**：\n  1. **Git 同步**：Crowdin/Phrase 的 GitHub/GitLab 集成，监听源语言文件变更自动建翻译任务，译完自动提 PR。接入成本最低。\n  2. **CLI/API 流水线**：CI 里 `crowdin push sources` / `crowdin pull translations`，自己控制分支映射、质量门禁、发布时机。适合多分支并行的大团队。\n  3. **运行时 OTA（Over-the-Air）**：语言包发布到 CDN，应用运行时按版本拉取，改文案不发版。适合运营文案高频变更场景，但要有版本与缓存管理。\n\n- **关键设计点**：\n  - **上下文传递**：key 携带 description、最大长度、截图（TMS 的 in-context editing 可让译者直接在页面上翻译），没有上下文的孤立字符串是翻译错误的主要来源。\n  - **分支映射**：Git feature 分支 ↔ TMS 分支，合并主干时翻译随之合并，避免并行需求互相覆盖。\n  - **质量门禁**：拉取后 CI 校验——ICU 语法合法、占位符集合与源语言一致、术语库命中、长度超限预警，不合格阻断合并。\n  - **回退与缺失**：未翻译 key 回退默认语言，线上缺失 key 上报回流 TMS 形成闭环。\n  - **安全**：翻译内容是不可信输入——CI 校验译文不含 `<script>`、`on*=` 属性，防止翻译供应链注入；TMS token 放 CI secrets，不下发到前端运行时。\n\n- **效果度量**：新 key 从提交到各语言上线的平均时长、翻译覆盖率、门禁拦截次数。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：开发提交源语言 key-value、翻译人员在 TMS 翻译 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 开发导出 Excel 发给翻译、译完手工合并回 JSON，版本错漏无法追溯，并行需求必丢 key。\n- 前端运行时直接请求 TMS 的 API 拉翻译，无 CDN 缓存、无版本控制，TMS 抖动直接影响线上渲染。\n- 没有占位符一致性校验，译者删掉 `{count}` 或改了占位符名，线上渲染抛错或显示 `undefined`。\n- 多分支共用一个 TMS 主干，两个需求的翻译互相覆盖，合并后一边的文案消失。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 开发提交源语言 key-value；翻译人员在 TMS 翻译；CI 拉取最新翻译生成语言包；翻译进度与缺失检查；回退到源语言或默认语言。同时要避免手动复制翻译文件。\n\n---\n\n<a id=\"FB-33-SC-A-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-006"
+    },
+    {
+      "id": "FB-33-SC-A-003",
+      "title": "前端如何做语言切换体验",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "语言切换",
+        "i18n",
+        "状态",
+        "路由",
+        "刷新"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请设计流畅的语言切换体验。",
+      "answer": "- **一句话回答**：流畅的语言切换 = 偏好持久化 + 新语言包就绪后再原子切换 + 全链路状态同步（URL/dir/字体/格式化），整个过程无闪烁、无白屏、无残留旧文案。\n\n- **切换流程设计**：\n  1. **保存偏好**：写入 Cookie（SSR 可读）+ localStorage + 登录用户同步到账号偏好，三处一致。\n  2. **预加载再切换**：先异步加载新语言包（显示局部 loading 而非整页白屏），**加载完成后**一次性切换 i18n 实例语言，避免\"一半新语言一半旧语言\"的中间态。React 里可用 Suspense 边界或状态机控制。\n  3. **原子更新**：切换语言的同时更新 `<html lang>` 与 `dir`（RTL 语言）、字体族、URL 前缀（`/en/...` → `/zh-CN/...`）；组件树通过响应式订阅整体重渲染，不整页 reload。\n  4. **联动刷新非文案内容**：日期/数字/货币格式化输出、相对时间、图片素材、SEO meta 标签（title、hreflang）都要随 locale 更新。\n  5. **失败回退**：新语言包加载失败时保留当前语言并提示，上报监控；绝不显示 key 名。\n  6. **微前端/多实例**：通过全局事件广播 locale 变更，所有子应用、组件库同步切换。\n\n- **体验细节**：切换入口常驻导航；记住滚动位置与表单未提交内容（不整页刷新是前提）；预取用户可能切换的备选语言包（如检测到浏览器语言与当前不同）。\n\n- **SSR 场景**：偏好写 Cookie，服务端据此渲染目标语言 HTML，切换时直接导航到新 locale URL 即可获得 SSR 页面，避免客户端二次渲染抖动。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：切换时保存偏好到 localStorage/用户配置、异步加载新语言包并替换 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 切换瞬间先渲染 key 名或空白（语言包还没到就切了 locale），正确顺序是\"先加载完成，再切语言\"。\n- 用 `location.reload()` 整页刷新，丢失路由状态、表单输入和滚动位置，体验生硬。\n- locale 切了但忘了同步 `dir` 和字体，阿拉伯语下布局还是 LTR、字体回退成默认无衬线。\n- 语言偏好只存内存，用户刷新或下次访问又回到默认语言；或只存 localStorage，SSR 场景服务端读不到导致首屏语言与水合后不一致。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 切换时保存偏好到 localStorage/用户配置；异步加载新语言包并替换；必要时刷新页面或路由切换；图片、日期、数字同步更新；避免闪烁。同时要避免切换后部分文案未更新。\n\n---\n\n<a id=\"FB-33-CO-B-012\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-003"
+    },
+    {
+      "id": "FB-33-CO-B-012",
+      "title": "什么是伪本地化（Pseudolocalization）",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "伪本地化",
+        "i18n",
+        "测试",
+        "占位符"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "请解释伪本地化及其在国际化测试中的作用。",
+      "answer": "- **一句话回答**：伪本地化（pseudolocalization）是用\"机器改造的假译文\"替换源文案做测试的技术，在真实翻译完成前就能暴露硬编码、布局溢出和拼接问题。\n\n- **典型变换规则**（以 `en-XA` 伪 locale 为例）：\n  1. **字符替换**：ASCII 字母换成带重音符号的相近字符（`a→à`、`e→ë`），凡页面还显示纯 ASCII 文本，说明它没走 i18n 流程——硬编码现形。\n  2. **文本膨胀**：整体加长 30%~40%（如 `[Šhøω мé þħé ωéïřđ öñé!!!]`），模拟德语、芬兰语等比英语长的语言，按钮截断、文字重叠立刻可见。\n  3. **括号包裹**：给每段文案加 `[...]` 定界符，截断（末尾 `]` 丢了）和字符串拼接（出现多个 `[...] [...]` 碎块）一眼可见。\n  4. **伪 RTL（`en-XB`）**：把文本强制反向显示，不接入真实阿拉伯语就能初查 RTL 布局。\n\n- **能发现的问题**：硬编码文案、布局溢出/截断、字符串拼接造句、key 缺失、占位符位置异常。\n\n- **工程集成**：i18next 有伪本地化后处理器；Android/Chrome 内置 `en-XA`/`en-XB`；CI 里跑一份伪本地化构建 + 视觉回归，把布局检查左移到开发期。\n\n- **局限**：它验证的是\"可本地化性\"（i18n 质量），**不验证翻译质量**（l10n）；不能替代真实语言走查——文化适切性、术语一致性、语序自然度仍需译者确认。自动化测试断言若按原文匹配，伪本地化环境下会大面积失败，断言应基于 key 或 data-testid。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：伪本地化、帮助发现硬编码文本、布局截断、缺少翻译 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 以为开了伪本地化就\"测过多语言了\"，真实语言（尤其是 RTL 和 CJK）的布局、字体问题依然漏网。\n- 伪本地化开关进了生产构建，线上用户看到 `[Àççöúñţ!!!]` 这类假文案。\n- E2E 断言写死匹配英文原文，伪本地化环境下全部误报，团队因此关掉伪本地化 CI 门禁，工具形同虚设。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 伪本地化；帮助发现硬编码文本、布局截断、缺少翻译；常用；可在开发/测试环境自动启用；不替代真实翻译测试。同时要避免未做伪本地化直接上线。\n\n---\n\n<a id=\"FB-33-SC-P-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-012"
+    },
+    {
+      "id": "FB-33-SC-P-003",
+      "title": "国际化项目的测试策略",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "i18n",
+        "测试",
+        "RTL",
+        "截图",
+        "翻译"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何测试国际化前端应用。",
+      "answer": "- **一句话回答**：国际化测试要分五层——静态扫描、格式化单测、组件/RTL 渲染测试、多语言 E2E 与视觉回归、线上缺失监控，核心策略是用伪本地化把大部分问题挡在 CI。\n\n- **分层方案**：\n  1. **静态层（成本最低，CI 门禁）**：\n     - ESLint 规则禁硬编码可见文本（`i18next/no-literal-string` 等）。\n     - 扫描未翻译 key、未使用 key；校验各语言占位符集合一致、ICU 语法合法。\n     - 术语库一致性检查（品牌词不得翻译）。\n  2. **格式化单测**：对日期/数字/货币/复数函数做 per-locale 快照测试，固定 `timeZone` 保证可重复（`TZ=UTC` 跑测试）。\n  3. **组件层**：关键组件在 `dir=\"rtl\"` + 长文案（伪本地化膨胀 40%）下渲染断言；表单校验提示、错误页这类\"边缘文案\"必须覆盖。\n  4. **E2E 与视觉回归**：\n     - 语言切换主路径：切换 → 断言 URL、`lang`/`dir` 属性、关键文案、格式化输出。\n     - 截图对比按 locale × viewport 矩阵跑（Percy/Chromatic），重点页 + ar/he（RTL）+ de（长词）+ ja（CJK）即可代表多数问题，不必 30 种语言全跑。\n  5. **线上监控**：运行时缺失 key 上报、语言包加载失败率、分 locale 的错误率与性能，回流 TMS。\n\n- **覆盖率指标**：翻译覆盖率（CI 卡阈值，如 100% 才允许发布正式版）、伪本地化构建零硬编码告警、视觉回归通过数。\n\n- **取舍**：真实语言全量人工走查成本极高，策略是\"伪本地化 CI 全量 + 代表语言自动截图 + 目标市场本地团队抽检\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：功能测试、布局测试 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 只测默认语言，长文案语言（德语平均比英语长 30%）上线后按钮文字溢出截断。\n- 测试环境时区不固定，日期格式化快照在 CI（UTC）和本地（UTC+8）结果不同，测试时好时坏被迫跳过。\n- E2E 断言按英文文案匹配，伪本地化或其他语言下断言全挂，最后团队只维护英语一条路径。\n- 漏测报错与表单校验文案——主流程文案翻了，错误提示还是英文，用户在最需要帮助时看不懂。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 功能测试；布局测试；格式测试；截图测试；缺失翻译检测。同时要避免只测默认语言。\n\n---\n\n<a id=\"FB-33-PE-A-002\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-P-003"
+    },
+    {
+      "id": "FB-33-PE-A-002",
+      "title": "多语言包的体积优化",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "体积",
+        "按需加载",
+        "压缩",
+        "拆分"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何减小小语言包体积。",
+      "answer": "- **一句话回答**：语言包体积优化的主线是\"测量 → 拆分（locale × namespace）→ 瘦身（删死 key、预编译）→ 缓存（contenthash + CDN）\"，先量化再动手。\n\n- **第一步：测量**。用 webpack-bundle-analyzer 看语言包在产物中的占比，常见情况是语言包占 JS 总量 20% 以上却无人察觉；给每语言每命名空间设体积预算，CI 超预算报警。\n\n- **拆分**：\n  - 按 locale 拆：用户只下载当前语言；构建时每种语言独立 chunk，或干脆语言包不打进 bundle、放 CDN 按 `{{lng}}/{{ns}}.json` 运行时拉取。\n  - 按命名空间拆：`common` 首屏必需，业务模块随路由懒加载；粒度权衡——分太细会产生几十个小请求，HTTP/2 下也要控制数量，一般一个路由一个命名空间。\n\n- **瘦身**：\n  - **删死 key**：CI 用 i18next-scanner 对比代码引用与翻译文件，未使用 key 自动清理。\n  - **消息预编译**：构建期用 `@formatjs/cli compile` 把 ICU 消息编译成 AST，运行时免去 parser（FormatJS parser 约 30KB+ gz）和每次渲染的解析开销。\n  - **key 压缩**：极端场景可把 key 映射成短 hash（工具链保证映射表），但通常删死 key + 拆包已足够，不要过早优化。\n  - **去重**：各命名空间重复的公共文案收敛到 `common`。\n\n- **传输与缓存**：JSON 走 gzip/Brotli；URL 带 contenthash 配 `Cache-Control: immutable`；语言包更新发新版本 URL 而不是清缓存；Service Worker 预缓存默认语言包。\n\n- **运行时兜底**：缺 key 回退默认语言，不为兜底而把默认语言整包常驻——默认语言的 `common` 常驻即可，其余按 namespace 回退加载。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：只打包默认语言，其他按需加载、按路由/页面拆分 namespace 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 20 种语言全量打进一个 bundle，用户为首屏多付几百 KB 永远用不到的 JS。\n- 语言包从不清理死 key，三五年后一半条目代码里已没有引用，译者还在花钱翻译它们。\n- 语言包 URL 不带 hash，CDN 缓存时间设长了用户拿到旧翻译，设短了每次会话都重新下载。\n- ICU 消息每次 render 现场解析，长列表页面掉帧；应构建期预编译或缓存 `IntlMessageFormat` 实例。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 只打包默认语言，其他按需加载；按路由/页面拆分 namespace；移除未使用的 key；压缩 JSON 或转 JS 模块；服务端提供语言包 CDN。同时要避免全量语言包打包。\n\n---\n\n<a id=\"FB-33-CO-P-007\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-PE-A-002"
+    },
+    {
+      "id": "FB-33-CO-P-007",
+      "title": "货币与数字格式化",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "货币",
+        "数字",
+        "i18n",
+        "Intl",
+        "格式化"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端如何正确格式化货币和数字。",
+      "answer": "- **一句话回答**：货币与数字格式化必须用 `Intl.NumberFormat`，金额以最小单位整数存储、币种单独传输、汇率换算在服务端完成，前端只负责\"按 locale 展示\"。\n\n- **正确用法**：\n\n```js\nnew Intl.NumberFormat('de-DE', {\n  style: 'currency',\n  currency: 'EUR',\n}).format(1234567.89 / 100);   // 金额字段存\"分\"，展示时换算\n// → \"12.345,68 €\"（德国：点千分位、逗号小数、符号后置）\n\nnew Intl.NumberFormat('en-US', { notation: 'compact' }).format(1200000); // \"1.2M\"\nnew Intl.NumberFormat('zh-CN', { style: 'percent' }).format(0.35);       // \"35%\"\n```\n\n- **关键认知**：\n  - **locale 与 currency 是正交的两个维度**：`en-US` 用户也可能看日元价格（`ja-JP` 风格数字 + `JPY`），币种由业务数据决定，locale 由用户偏好决定，不要混为一谈。\n  - **符号位置、小数/千分位符号、分组方式都随 locale 变化**：美国 `$1,234.56`，德国 `1.234,56 €`，瑞士 `CHF 1'234.56`，印度是 lakh/crore 分组（`12,34,567`）。硬编码\"符号在前\"在欧元德语区就是错的。\n  - **小数位数随币种变化**：JPY 是 0 位小数，KWD 是 3 位，`Intl` 自动处理，自己 `toFixed(2)` 会把日元多算出两位小数。\n  - **金额计算禁用浮点**：`0.1 + 0.2 !== 0.3`，服务端以最小单位（分/厘）整数存储传输，前端展示时除以 100；换算与舍入规则（银行家舍入 vs 四舍五入）是业务决策，必须在服务端统一。\n  - 其他选项：`signDisplay`（正负号）、`currencyDisplay`（`¥` / `CN¥` / `CNY`）、`minimumFractionDigits`。\n\n- **性能**：`Intl.NumberFormat` 实例创建有开销，按 `locale + options` 缓存复用，不要每次渲染 new。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：使用 Intl.NumberFormat、区分货币符号、小数位、千分位 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 用 `toFixed(2)` + 字符串拼 `¥` 格式化货币：日元被加上两位小数，德语区符号位置、千分位全错。\n- 用浮点数直接存金额做加减，`19.99 * 3` 出现 `59.969999...`，对账差一分钱。\n- 把币种和 locale 绑定（\"英语用户就显示美元\"），英国用户看到 `$`、在日华人看到 `¥` 报价。\n- 汇率换算在前端做，多端汇率不一致，用户下单价与支付价不同引发客诉——换算必须是服务端单点职责。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 使用 Intl.NumberFormat；区分货币符号、小数位、千分位；注意不同地区小数点和千分位符号；货币单位与汇率由服务端提供；不要用字符串拼接货币。同时要避免硬编码 ¥/$。\n\n---\n\n<a id=\"FB-33-SC-A-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-P-007"
+    },
+    {
+      "id": "FB-33-SC-A-004",
+      "title": "如何处理翻译中的占位符和 HTML",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "占位符",
+        "HTML",
+        "XSS",
+        "转义"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明翻译文案中包含变量或 HTML 的安全渲染方案。",
+      "answer": "- **一句话回答**：威胁模型要先想清楚——翻译文件本身也是不可信输入（译者账号被盗、众包翻译被污染），原则是\"插值默认转义、富文本走组件映射、渲染前白名单过滤、CSP 兜底\"。\n\n- **分层方案**：\n  1. **普通插值**：react-intl、vue-i18n、i18next 对占位符值默认转义，这是安全基线，不要关闭。\n  2. **文案需要富文本（加粗、链接）时**：不要把 HTML 字符串塞进翻译文件再 `v-html`。正确做法是\"占位符映射组件\"：\n\n```jsx\n// 翻译文件：'请阅读 <link>隐私政策</link> 后勾选'\n<FormattedMessage\n  id=\"privacy.notice\"\n  values={{\n    link: (chunks) => <a href=\"/privacy\">{chunks}</a>,  // 标签语义由代码控制\n    strong: (chunks) => <strong>{chunks}</strong>,\n  }}\n/>\n```\n\n     译者只能决定标签位置，不能注入 href 之外的内容；vue-i18n 对应 `<i18n-t>` 组件。\n  3. **确实需要 HTML 的场景**（CMS 富文本）：服务端 + 前端双层 DOMPurify 白名单过滤（只允许 `b/i/a/span` 等少量标签与属性，`a` 强制 `rel=\"noopener\"` 且校验协议只允许 http/https），CSP 禁内联脚本兜底。\n  4. **CI 校验**：翻译文件入库前扫描——禁止 `<script>`、`on*=` 事件属性、`javascript:` 协议、占位符被删除或改名。\n  5. **用户输入**：用户昵称、评论等进入插值时同样依赖默认转义；任何把\"翻译结果 + 用户输入\"拼成 HTML 字符串再渲染的写法都是漏洞。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：变量插值默认转义、需要 HTML 时使用库提供的富文本组件 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 为图省事把 `<a href=\"...\">` 写进翻译 JSON 再 `v-html` 渲染，译者（或被盗的译者账号）把 href 换成钓鱼链接、插入 `<img onerror>` 即成存储型 XSS。\n- 以为\"翻译是内部员工提供的，可信\"，忽略众包翻译、TMS 账号泄露的供应链风险，渲染侧零防护。\n- 用 `v-html` 输出带 `{username}` 插值的翻译，插值先发生、HTML 后解析，用户昵称里的标签绕过了框架转义。\n- DOMPurify 白名单放行全部标签，或忘了过滤 `a` 标签的 `javascript:` href，过滤形同虚设。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 变量插值默认转义；需要 HTML 时使用库提供的富文本组件；限制允许的标签和属性；避免用户输入直接放入翻译；对富文本做 DOMPurify 过滤。同时要避免直接 v-html 翻译结果。\n\n---\n\n<a id=\"FB-33-CO-A-012\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-004"
+    },
+    {
+      "id": "FB-33-CO-A-012",
+      "title": "国际化中的语言回退策略",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "回退",
+        "语言",
+        "方言",
+        "默认语言",
+        "i18n"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明多语言 fallback 策略。",
+      "answer": "- **一句话回答**：回退策略分两层——locale 协商回退（选哪种语言）和 key 级回退（缺翻译时显示什么），两层都要可配置、有兜底、可监控。\n\n- **locale 协商优先级**（从高到低）：\n  1. 用户显式选择（存 Cookie + 账号偏好）\n  2. URL 路径/子域名（`/zh-CN/...`，利于 SEO 和分享）\n  3. `Accept-Language` 请求头 / `navigator.languages`（注意是数组，按权重取第一个受支持的）\n  4. 默认语言（通常是英语或主市场语言）\n\n- **key 级回退链**：按 BCP 47 逐级截断再落到默认语言：\n\n```js\nfallbackLng: {\n  'zh-Hant-HK': ['zh-Hant', 'zh-Hans', 'en'],  // 繁中(香港) → 繁中 → 简中 → 英文\n  'zh-Hant':    ['zh-Hans', 'en'],\n  'es-MX':      ['es-419', 'es', 'en'],         // 墨西哥西语 → 拉美西语 → 西语\n  default:      ['en'],\n}\n```\n\n  - 回退是**逐 key** 进行的：某语言包整体存在但个别 key 缺失时，只回退缺失的 key，其余仍用当前语言。\n  - 回退链必须无环、有终点（default 分支），配置变更时校验。\n\n- **缺失时的显示策略**：\n  - 生产：回退到默认语言文案，**绝不**显示 key 名或空白；同时上报缺失 key（语言、key、页面）回流 TMS。\n  - 开发：显示 `[missing: checkout.pay]` 这类显眼占位，或在控制台报错，让问题在开发期暴露。\n\n- **SEO 注意**：回退渲染出的页面内容与 URL 语言不符时，需评估是否给该 URL 加 `noindex` 或 canonical 到默认语言版本，避免搜索引擎索引到\"货不对板\"的页面。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：用户选择 > 浏览器语言 > 默认语言、方言回退到基础语言 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 缺失 key 直接渲染 `checkout.pay.success` 或空白，用户以为系统故障；生产环境必须回退默认语言并埋点上报。\n- 回退链配置成环（A→B→A）或没有 default 终点，极端情况下解析死循环或抛错。\n- 整包回退而非逐 key 回退：某语言 95% 已翻译，因为 5% 缺失就把整页回退成英文，体验倒退。\n- 只读 `navigator.language`（单值）而忽略 `navigator.languages`（优先级数组），`['fr', 'en']` 的用户本可用法语却被打到英语。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 用户选择 > 浏览器语言 > 默认语言；方言回退到基础语言；回退链可配置；找不到翻译时显示 key 或默认语言；避免空字符串。同时要避免直接回退英文忽略地区。\n\n---\n\n<a id=\"FB-33-SD-R-005\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-012"
+    },
+    {
+      "id": "FB-33-SD-R-005",
+      "title": "设计一个可扩展的国际化架构",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "i18n",
+        "架构",
+        "插件",
+        "多语言",
+        "SSR",
+        "组件库"
+      ],
+      "frequency": "low",
+      "duration": "8-15 分钟",
+      "description": "请为公司级前端产品设计国际化架构。",
+      "answer": "- **一句话回答**：公司级国际化架构 = 统一 SDK 契约 + 分层语言资源 + 自动化翻译流水线 + 治理门禁 + 观测度量，目标是\"新业务接入成本趋近于零，新语言上线只改配置\"。\n\n- **架构分层**：\n  1. **统一 SDK 契约**：封装公司级 i18n SDK，对外只暴露 `t(key, params)`、`formatDate/Number/Currency`、`changeLocale()`、`useLocale()` 这一组稳定 API；底层绑定一套消息格式（推荐 ICU MessageFormat）和一套实现（i18next/FormatJS），业务代码不直接依赖第三方库 API——未来换实现时业务零改动。提供 React/Vue/小程序各端适配层。\n  2. **资源分层治理**：\n     - 平台公共文案（登录、导航、通用按钮）→ 平台命名空间，一处翻译全公司复用。\n     - 组件库文案 → 组件库命名空间，随组件版本发布。\n     - 业务文案 → 业务命名空间，业务自治。\n     - key 命名规范（`{域}.{模块}.{语义}`）+ ESLint 禁硬编码文案。\n  3. **加载与分发**：语言包按 locale × namespace 拆分，构建期或独立发布到 CDN（URL 带版本/hash，immutable 缓存）；SSR 服务端注入首屏消息，其余路由懒加载；关键路径文案可内联 HTML。\n  4. **翻译流水线**：CI 提取 key → TMS（分支映射、术语库、MTPE）→ 质量门禁（占位符/术语/长度/ICU 语法）→ 语言包版本化发布 → 可回滚、可灰度。\n  5. **RTL 与本地化内建**：设计系统层用逻辑属性、提供 direction 上下文；字体子集化；伪本地化构建 + 视觉回归进 CI。\n  6. **观测与治理**：翻译覆盖率、缺失 key 上报、语言包体积预算、分 locale 性能与转化监控；覆盖率与缺失率纳入团队看板。\n\n- **关键取舍**：语言包\"随应用发版\"还是\"CDN 独立发布\"——前者简单可靠，后者支持文案热更新；推荐核心文案随应用、运营文案走 CDN 的混合模式。SDK 封装有成本，但公司级规模下屏蔽实现差异、统一治理的收益远大于成本。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：统一 i18n 库和消息格式、语言资源分层 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 各业务线各自选型（A 项目 react-intl、B 项目 i18next、C 项目自研），消息格式不统一，翻译平台要维护三套接入，术语库无法复用。\n- 业务代码直接 import 第三方 i18n 库 API，框架升级或换库时全公司几千处调用点要逐一改。\n- 语言包与业务代码同仓库同版本强耦合，改一个错字要走完整应用发版流程，紧急文案修复以天计。\n- RTL 支持上线前才发现，组件库样式全是 `left/right` 物理属性，改造成本远超设计期内建逻辑属性。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 统一 i18n 库和消息格式；语言资源分层；按需加载与 SSR 注入；翻译管理系统集成；RTL 与本地化适配；自动化测试与缺失检测。同时要避免各项目各自为政。\n\n---\n\n<a id=\"FB-33-CO-B-013\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SD-R-005"
+    },
+    {
+      "id": "FB-33-CO-B-013",
+      "title": "Intl API 在前端的使用",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Intl",
+        "DateTimeFormat",
+        "RelativeTime",
+        "ListFormat"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明 Intl API 能解决哪些国际化问题。",
+      "answer": "- **一句话回答**：`Intl` 是浏览器内置的国际化 API 家族，覆盖日期、数字、货币、相对时间、列表、排序、复数规则、文本分段，是前端格式化的标准答案——不翻译文案，但负责一切\"按 locale 展示\"。\n\n- **各构造器与示例**：\n\n```js\n// 日期时间\nnew Intl.DateTimeFormat('zh-CN', { dateStyle: 'full', timeZone: 'Asia/Shanghai' })\n  .format(new Date());                    // \"2024年3月5日星期二\"\n\n// 数字 / 货币 / 百分比 / 紧凑记数\nnew Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(1234.5); // \"1.234,50 €\"\nnew Intl.NumberFormat('en', { notation: 'compact' }).format(1200000);                  // \"1.2M\"\n\n// 相对时间\nnew Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }).format(-1, 'day'); // \"昨天\"\n\n// 列表连接（各语言连接词不同）\nnew Intl.ListFormat('zh-CN', { type: 'conjunction' }).format(['甲', '乙', '丙']); // \"甲、乙和丙\"\n\n// 排序（按语言规则，支持数字感知）\nnew Intl.Collator('zh-CN', { numeric: true }).compare('第2章', '第10章'); // -1（正确排序）\n\n// 复数规则查询\nnew Intl.PluralRules('ar').select(3);     // \"few\"\n\n// 语言/地区/货币显示名翻译\nnew Intl.DisplayNames('zh-CN', { type: 'region' }).of('US'); // \"美国\"\n\n// 按词/句分段（泰语等无空格语言的断行、搜索高亮）\nnew Intl.Segmenter('th', { granularity: 'word' }).segment('สวัสดีครับ');\n```\n\n- **使用要点**：\n  - **缓存实例**：构造器要解析 locale 数据，开销不小；按 `locale + options` 缓存复用，或模块级创建一次，禁止每次 render 都 new。\n  - 不传 locale 参数时使用运行时默认 locale（受 `navigator.language` 影响），SSR 场景必须显式传入，否则服务端与客户端输出不一致导致 hydration 警告。\n  - **兼容性**：`Segmenter`、`DisplayNames` 较新；老浏览器用 `@formatjs/intl-*` polyfill，并按能力检测动态加载。\n  - `Intl` 基于 CLDR 数据，Node.js 早期版本默认 small-icu（只带英语），服务端要确认 full-icu 或 Node 13+ 默认行为。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：Intl.DateTimeFormat 格式化日期时间、Intl.NumberFormat 格式化数字、货币、百分比 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 手写 `YYYY-MM-DD` 拼接或正则千分位，遇到德语逗号小数、印度 lakh 分组、佛历（泰国年份 +543）全部出错。\n- 每次渲染都 `new Intl.DateTimeFormat(...)`，长列表页面 CPU 开销明显；应缓存 formatter 实例。\n- 以为 Intl 能做文案翻译——它只做格式化，文案翻译是 i18n 框架 + 语言包的事。\n- SSR 不显式传 locale，服务端按 Node 默认 locale（通常 en-US）渲染、客户端按浏览器 locale 渲染，hydration 文本不匹配。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> Intl.DateTimeFormat 格式化日期时间；Intl.NumberFormat 格式化数字、货币、百分比；Intl.RelativeTimeFormat 相对时间；Intl.ListFormat 列表连接；Intl.Collator 字符串排序；现代浏览器支持，需 polyfill。同时要避免手写日期格式化。\n\n---\n\n<a id=\"FB-33-SC-P-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-013"
+    },
+    {
+      "id": "FB-33-SC-P-004",
+      "title": "如何处理多语言下的 SEO 与预渲染",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "i18n",
+        "SEO",
+        "SSR",
+        "预渲染",
+        "hreflang"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明多语言站点的 SEO 最佳实践。",
+      "answer": "- **一句话回答**：多语言 SEO 与预渲染的核心是\"locale × 路由的静态/服务端渲染矩阵 + hreflang 集群完整一致 + 不做基于 IP 的强制重定向\"，让每个语言版本都能被独立抓取、索引、排名。\n\n- **预渲染矩阵**：\n  - SSG/ISR 按 `locale × 路由` 生成页面变体；Next.js 的 `i18n` 配置 + `getStaticPaths` 枚举所有 locale，或 Edge 渲染按 URL locale 出 HTML。\n  - CDN 缓存键必须包含 locale（路径段天然区分），避免把英语缓存回给中文用户。\n  - 首屏消息服务端注入 HTML，客户端 hydrate 复用同一份数据，避免二次请求与文本不匹配。\n\n- **hreflang 集群规则**（最易出错处）：\n  - 每个页面输出**包括自身在内**的所有语言版本链接 + `x-default`。\n  - 互链必须对称：A 页面声明 B 是英文版，B 必须声明 A 是中文版，否则 Google 丢弃整组。\n  - hreflang 指向的 URL 必须与 canonical 一致；语言代码用 BCP 47（`zh-Hans`、`pt-BR`），不写 `cn`、`ch` 这类非标准值。\n  - 服务端渲染进 HTML head，**不要用 JS 异步注入**——部分爬虫不执行 JS，hreflang 白配。\n\n- **重定向策略**：不按 IP 对爬虫 302 到猜测语言（Googlebot 多从美国抓取，会导致非英语版本索引丢失）；正确做法是页面顶部放\"切换到中文站？\"提示条，让用户自主选择，同时记住偏好。\n\n- **运维监控**：sitemap 按语言拆分并互相标注变体；Search Console 分 locale 看收录与点击率；日志分析各语言爬虫抓取分布，发现某语言长期零抓取时排查 hreflang/重定向问题。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：每种语言有独立 URL、HTML lang 和 hreflang 标签 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 预渲染只生成默认语言，其他语言靠客户端切换——爬虫抓到的是空壳或英文内容，多语言收录全丢。\n- hreflang 用 JS 在客户端注入，或只写\"指向别人\"不写自引用、互链不对称，整组标注被搜索引擎忽略。\n- CDN/Edge 缓存键不含 locale，英语页缓存被中文用户命中，或反之，线上出现串语言事故。\n- 按 IP 把爬虫 302 到美国站，其他地区语言版本永远无法被索引，SEO 团队查几个月才定位到。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 每种语言有独立 URL；HTML lang 和 hreflang 标签；SSR/SSG 输出各语言版本；sitemap 包含各语言链接；避免自动重定向导致爬虫无法索引。同时要避免用 JS 切换语言无独立 URL。\n\n---\n\n<a id=\"FB-33-PE-A-003\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-P-004"
+    },
+    {
+      "id": "FB-33-PE-A-003",
+      "title": "国际化对首屏性能的影响",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "首屏",
+        "SSR",
+        "语言包",
+        "加载"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明多语言对首屏性能的影响及优化。",
+      "answer": "- **一句话回答**：国际化对首屏的影响集中在四条链路——语言包请求、消息解析、字体加载、Intl polyfill，优化目标是\"首屏只为当前语言付一次最小成本\"。\n\n- **影响链路分析**：\n  1. **语言包请求**：若首屏渲染依赖语言包请求完成，就在关键路径上多出至少一个 RTT；串行加载（先 JS 再请求语言包再渲染）会形成请求瀑布，LCP 直接恶化。\n  2. **解析成本**：大 JSON 的 `JSON.parse` 与 ICU 消息运行时解析都在主线程。\n  3. **字体**：CJK 全量字体数 MB，不加子集化首屏字体下载成为瓶颈。\n  4. **polyfill**：为老浏览器打 full-icu，又是几百 KB。\n\n- **优化方案（按收益排序）**：\n  - **SSR 内联当前 locale 消息**：服务端把首屏所需命名空间的消息序列化进 HTML（如 `window.__I18N__`），首屏零额外请求、渲染不等待语言包；其余命名空间 defer 懒加载。\n  - **只加载当前语言**：语言包按 locale × namespace 拆分，URL 带 contenthash，CDN immutable 长缓存 + `preconnect` 语言包域名。\n  - **消息预编译**：构建期把 ICU 编译成 AST/函数，省掉运行时 parser 体积与首次解析 CPU。\n  - **字体子集化**：`unicode-range` 切片 + `font-display: swap`；按 locale 只加载所需字符集切片；正文优先、标题字重按需。\n  - **polyfill 按需**：能力检测后动态 import；现代浏览器零成本。\n  - **非 SSR 的 CSR 场景**：首屏 loading 骨架与语言包请求并行，避免白屏；默认语言可随主 bundle 内联（它本来就是兜底）。\n\n- **度量**：分 locale 监控 LCP/INP、语言包体积与加载失败率；CI 设语言包体积预算。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：语言包过大增加请求和解析时间、SSR 时注入当前语言数据减少请求 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 首屏渲染阻塞等待语言包请求（i18n 初始化 `await` 串行在 render 前），白屏时间随网络劣化线性增长。\n- 所有语言全量打进主 bundle 或内联进 HTML，\"避免请求\"变成了\"膨胀首包\"，本末倒置。\n- CJK 全量字体直接引用，没用 `unicode-range` 子集，首屏字体几 MB；或所有 locale 加载同一套中日韩字体。\n- 为所有用户无条件加载 Intl polyfill，而不是 `if (!('PluralRules' in Intl))` 能力检测后动态加载。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 语言包过大增加请求和解析时间；SSR 时注入当前语言数据减少请求；按需加载 namespace；语言包缓存和 CDN；默认语言内联，其他异步。同时要避免首屏加载所有语言。\n\n---\n\n<a id=\"FB-33-CO-A-013\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-PE-A-003"
+    },
+    {
+      "id": "FB-33-CO-A-013",
+      "title": "文化本地化与简单翻译的区别",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "本地化",
+        "文化",
+        "颜色",
+        "图标",
+        "文案"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "请举例说明本地化不只是翻译。",
+      "answer": "- **一句话回答**：翻译解决\"文字看不懂\"，本地化解决\"产品不像为当地做的\"——后者覆盖视觉、结构、商业规则、法律与内容运营五个层面，需要工程上的配置化支撑。\n\n- **本地化远超翻译的具体维度**：\n  1. **视觉符号**：颜色寓意（红色在中国喜庆、在部分市场表警示/亏损，股市红涨绿跌 vs 欧美绿涨红跌）、手势图标（OK 手势在巴西是冒犯）、人物形象与着装、动物寓意。\n  2. **结构格式**：姓名顺序（中日韩姓在前）、地址格式（中国从大到小、美国从小到大）、电话/邮编格式、度量衡（英制 vs 公制）、第一周从周日还是周一开始。\n  3. **商业规则**：本地支付方式（支付宝/微信 vs 信用卡 vs 货到付款）、货币与税率展示习惯（欧美标价是否含税差异）、定价心理（`.99` 尾数并非全球通用）。\n  4. **法律合规**：GDPR/个保法的同意流程、未成年人年龄 gate、特定市场的内容审查与下架、医疗/金融广告的强制披露文案。\n  5. **内容运营**：本地节日活动（斋月、黑五、双 11）、本地客服渠道、甚至产品功能差异（某些市场阉割或增强特定功能）。\n\n- **工程支撑方式**：\n  - 图片、图标、营销素材路径也放进 locale 配置（`assets/zh-CN/banner.png`），不硬编码。\n  - 地区 feature flag + 配置中心，按 region 下发合规策略与功能开关。\n  - 图片中不嵌入文字（文字做成覆盖层），否则每张图都要出 N 语言版本。\n  - 建立本地化审查清单，目标市场本地团队（或母语评审）对高可见页面签字确认。\n\n- **一句话收尾**：翻译管\"语言对不对\"，本地化管\"用户觉不觉得这是为他们做的产品\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：颜色、图标、手势在不同文化含义不同、日期格式、地址格式、姓名顺序 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 营销 banner 里的中文直接烧进位图，出海时要么重新设计要么用户看着中文图配英文文案。\n- 全球复用一套手势/动物/颜色素材，踩中目标市场的文化禁忌（如竖起大拇指图标在中东部分地区的含义）。\n- 把合规文案（隐私政策、免责声明）当普通文案让译者自由发挥，译文的法律效力出问题；合规文案必须法务审定后再锁定。\n- 用\"英文文案长度\"设计 UI 和投放素材，德语长 30%+ 导致广告图文字溢出、落地页排版崩坏。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 颜色、图标、手势在不同文化含义不同；日期格式、地址格式、姓名顺序；支付方式、货币、税务规则；内容策略；需要本地团队审核。同时要避免只做直译。\n\n---\n\n<a id=\"FB-33-SC-A-005\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-013"
+    },
+    {
+      "id": "FB-33-SC-A-005",
+      "title": "如何在前端做翻译质量检查",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "翻译",
+        "质量",
+        "检查",
+        "CI",
+        "lint"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何在工程流程中保障翻译质量。",
+      "answer": "- **一句话回答**：翻译质量保障要\"左移 + 自动化 + 闭环\"：开发期给足上下文，CI 做机器可查的校验，线上靠监控和用户反馈兜住漏网之鱼。\n\n- **左移（开发期）**：\n  - key 携带上下文：description（用途）、最大长度约束、截图；TMS 的 in-context editing 让译者直接在页面上看到文案位置。\n  - ESLint 禁硬编码文案，从源头保证所有文案进 i18n 流程。\n  - 术语库前置：品牌词、产品名登记\"不得翻译\"或指定译法。\n\n- **CI 自动化门禁（最能挡事故的一层）**：\n  - **占位符一致性**：译文的 `{count}`、`{name}` 集合必须与源语言完全一致——译者删占位符会导致运行时渲染 `undefined` 或抛错。\n  - **ICU 语法校验**：plural/select 括号配平、`other` 分支存在。\n  - **长度检查**：译文超过源文案阈值（如 1.5 倍）预警，防 UI 溢出。\n  - **安全扫描**：译文禁含 `<script>`、`on*=`、`javascript:` 协议。\n  - **覆盖率门禁**：目标语言翻译覆盖率低于阈值（如 100%/95%）阻断发布或告警。\n\n- **流程层**：\n  - 高可见文案（首页、支付、合规）强制人工审校；长尾运营文案可机翻 + 抽检（如 20% 抽审）。\n  - 翻译在功能开发周期内并行启动，而不是\"封版后才送翻\"。\n\n- **线上闭环**：\n  - 运行时缺失 key、回退到默认语言的次数上报监控。\n  - 产品内用户反馈入口（\"报告翻译问题\"），反馈回流 TMS 形成闭环。\n  - 质量指标看板：缺失数、占位符错误数、用户反馈数、MTPE 修改率（衡量机翻质量）。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：CI 检测未翻译 key 和占位符不匹配、伪本地化测试布局 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 功能封版后才把文案丢给翻译，翻译周期挤压发布，要么延期要么带着英文占位上线。\n- CI 不校验占位符一致性，译者把 `{count}` 翻丢或改名，线上渲染崩了才被用户报障。\n- 质量保障只有\"译者自觉 + 上线前人工抽查\"，没有任何自动化门禁，问题发现全靠运气。\n- 线上缺失 key、回退次数没有监控，某语言缺了 200 条翻译直到客诉才知道。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> CI 检测未翻译 key 和占位符不匹配；伪本地化测试布局；翻译人员与开发协作平台；关键页面截图对比；用户反馈渠道与快速修正。同时要避免上线前才给翻译。\n\n---\n\n<a id=\"FB-33-CO-B-014\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-005"
+    },
+    {
+      "id": "FB-33-CO-B-014",
+      "title": "Locale 与 Language Tag 的区别",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Locale",
+        "Language Tag",
+        "i18n",
+        "地区",
+        "语言"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 locale 和 language tag 的含义。",
+      "answer": "- **一句话回答**：Language Tag 是一个\"标识符字符串\"（如 `zh-CN`），Locale 是\"标识符背后那一整套地区约定数据\"（日期格式、数字格式、排序规则、日历、书写方向），tag 是 key，locale 是 value。\n\n- **Language Tag（BCP 47）**：\n  - 结构：`language[-script][-region][-extension]`，如 `zh-Hans-CN`、`zh-Hant-TW`、`en-US`、`es-419`（拉美西语，419 是 UN M.49 地区码）。\n  - 只回答\"这是哪种语言变体\"，不含任何格式规则。\n  - 常见坑：大小写不敏感但惯例是语言小写、地区大写、script 首字母大写；`zh_CN` 下划线是 Java/后端风格，BCP 47 标准用连字符，跨端传输要统一归一化。\n\n- **Locale（地区约定）**：\n  - 是 CLDR（Unicode Common Locale Data Repository）里一套数据的实例：同一语言不同地区约定不同——`en-US` 日期 `MM/DD/YYYY`、`en-GB` 是 `DD/MM/YYYY`；`de-DE` 小数用逗号、`de-CH` 千分位用撇号。\n  - 浏览器通过 `Intl` 按 tag 查 CLDR 数据执行格式化；`Intl.Locale` 可以解析 tag 拿到 language/script/region 子字段。\n  - 格式化参数可与 tag 分离控制：`new Intl.NumberFormat('zh-CN-u-nu-latn')` 这类 Unicode extension 或在 options 里指定 `calendar`、`numberingSystem`、`hourCycle`。\n\n- **实践要点**：\n  - 存储/传输用 BCP 47 标准形式，入口处归一化（`zh_cn` → `zh-CN`）。\n  - **语言与地区都要保存**：只存 `zh` 就丢了简体/繁体、大陆/台湾的差异，直接影响文案用词和格式。\n  - 比较 tag 不要字符串相等比较，用 `Intl.Locale` 解析或 `Intl.getCanonicalLocales()` 归一化后再比。\n  - locale 决定格式，时区、币种是独立维度，不要混在一个字段里。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：Language Tag 如 zh-CN、en-US，标识语言+地区、Locale 包含语言、地区、格式约定 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 只存语言不存地区（`zh` 了事），无法区分简/繁、大陆/台湾用词，也无法正确格式化（`en-US` vs `en-GB` 日期顺序相反）。\n- 用字符串相等比较 locale（`'zh-CN' === 'zh-cn'` 为 false），匹配失败静默回退英语；应先用 `Intl.getCanonicalLocales` 归一化。\n- 把 `zh_CN`（下划线）直接传给 `Intl`，部分环境抛 `RangeError: Incorrect locale information provided`，跨端契约不统一。\n- 忽略 script 子标签：`zh-Hans` 和 `zh-Hant` 混为一谈，简体界面给台湾用户看导致用词和字形双错。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> Language Tag 如 zh-CN、en-US，标识语言+地区；Locale 包含语言、地区、格式约定；Locale 影响日期、数字、货币格式；选择时应区分语言与地区；回退链基于 language tag。同时要避免只保存语言不保存地区。\n\n---\n\n<a id=\"FB-33-SC-A-006\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-B-014"
+    },
+    {
+      "id": "FB-33-SC-A-006",
+      "title": "多语言下的日期格式化",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "日期",
+        "格式化",
+        "i18n",
+        "Intl",
+        "locale"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端如何按 locale 格式化日期。",
+      "answer": "- **一句话回答**：多语言日期格式化 = 数据契约层统一 UTC/ISO 8601，展示层用 `Intl.DateTimeFormat` 按 locale + timeZone 输出，绝不手写格式串。\n\n- **正确用法**：\n\n```js\nconst fmt = new Intl.DateTimeFormat(locale, {\n  dateStyle: 'long',      // full/long/medium/short，由 CLDR 决定字段顺序与分隔符\n  timeStyle: 'short',\n  timeZone: userTimeZone, // IANA 名称；不传则用运行时默认时区\n});\nfmt.format(new Date(isoString));\n// zh-CN → \"2024年3月5日 14:30\"\n// en-US → \"March 5, 2024 at 2:30 PM\"\n// de-DE → \"5. März 2024 um 14:30\"\n```\n\n- **关键细节**：\n  - **优先用 `dateStyle`/`timeStyle` 预设**，而不是逐字段拼 `year/month/day`——预设由 CLDR 保证符合当地习惯（字段顺序、是否带\"年/月/日\"后缀、12/24 小时制）。\n  - **日历差异**：`calendar` 选项支持 `buddhist`（泰国佛历，年份 +543）、`japanese`（日本年号）、`islamic` 等；`new Intl.DateTimeFormat('th-TH')` 默认就是佛历，做跨系统数据交换时要小心\"今年\"到底是哪一年。\n  - **hourCycle**：`h23`/`h12`/`h11`/`h24` 可覆盖，但优先跟随 locale 习惯（`hour12: undefined`），除非产品明确要求。\n  - **存储与传输**：UTC epoch 或 ISO 8601 带 `Z`；时区显示按用户偏好（账号 > 浏览器），SSR 通过 Cookie 传时区保证服务端渲染与客户端一致。\n  - **性能**：formatter 实例按 `locale + options + timeZone` 缓存复用，不要每次渲染 new。\n  - **测试**：per-locale 快照测试 + `TZ=UTC` 固定测试环境时区，否则 CI（UTC）与本地（UTC+8）快照对不上。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：使用 Intl.DateTimeFormat、根据用户 locale 选择格式 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 手写 `'YYYY-MM-DD HH:mm'` 拼接：美国用户看到的是 24 小时制和 ISO 顺序，德国人看到的是点号分隔缺失，全都\"不规范\"。\n- `new Date('2024-03-05 14:00:00')` 解析无时区字符串，Safari 老版本直接 `Invalid Date`，且无时区的时间本身就有歧义。\n- 忽略日历系统：对接泰国业务时把佛历 2567 当公历存进数据库，数据全错 543 年。\n- SSR 不显式传 timeZone/hourCycle，服务端（UTC 容器）与客户端（用户本地时区）输出不一致，hydration 文本不匹配报警。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 使用 Intl.DateTimeFormat；根据用户 locale 选择格式；区分长、短、数字格式；存储 UTC，显示本地；考虑日历差异。同时要避免手写日期格式。\n\n---\n\n<a id=\"FB-33-CO-A-014\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-006"
+    },
+    {
+      "id": "FB-33-CO-A-014",
+      "title": "翻译中的上下文问题",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "翻译",
+        "上下文",
+        "一词多义",
+        "i18n"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明同一词汇在不同上下文中翻译不同的处理。",
+      "answer": "- **一句话回答**：同一个词在不同语境译法不同（一词多义 + 语法环境不同），解法是\"不同含义用不同 key + 给译者足够上下文 + 术语库锁定\"，而不是指望译者猜。\n\n- **为什么上下文是刚需**：\n  - 一词多义：英文 `Post` 作名词是\"帖子\"、作动词是\"发布\"；`Save` 在编辑页是\"保存\"、在促销页是\"立省\"。中文\"关\"可以是\"关闭\"也可以是\"关于\"。\n  - 语法环境：某些语言里同一英文词在不同句式中词形不同（格变化、性数配合），孤立词条无法译对。\n  - 复用陷阱：为\"省 key\"把按钮\"Submit\"复用到表单和意见反馈两个场景，德语里两处合适的译法可能完全不同。\n\n- **工程手段**：\n  1. **key 语义带场景**：`action.submitForm`、`noun.post`、`verb.post`，让含义在 key 层显式化，不从原文推断。\n  2. **description/context 字段**：每条 key 附带用途说明（\"个人主页的'发帖'按钮，动词\"）、所在页面、最大长度。\n  3. **截图与 in-context editing**：提取工具或 TMS 自动关联截图，译者在页面上直接看到文案位置再翻译（Crowdin/Lokalise 均支持）。\n  4. **术语库（termbase）**：品牌词、产品名、行业术语登记指定译法或\"不翻译\"，TMS 在译者输入时强制提示。\n  5. **语法差异进 ICU 模板**：性别、格、敬语差异用 `select`/嵌套消息表达，交给翻译模板而不是代码分支。\n  6. **评审环节**：关键市场由母语者做上下文走查，而不只看翻译记忆库匹配率。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：给翻译 key 添加上下文描述、同一词不同含义用不同 key 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 同一个 key 复用到含义不同的多个场景（`Submit` 既当\"提交表单\"又当\"提交审核\"），某语言一个译法无法兼顾两处，改一处坏另一处。\n- 给翻译平台的只有裸 JSON key-value，没有任何 description 和截图，译者只能靠猜，错译率高、来回澄清拖慢周期。\n- 品牌名、产品名没有进术语库，被译者逐字翻译（如把产品名直译成当地语言），品牌资产受损。\n- 把\"翻译质量差\"归因于译者水平，实际是上下文传递机制缺失——换更好的译者同样会错。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 给翻译 key 添加上下文描述；同一词不同含义用不同 key；提供截图或使用场景；使用 ICU select 处理性别等；避免孤立字符串。同时要避免同一 key 用于多个含义。\n\n---\n\n<a id=\"FB-33-PE-A-004\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-014"
+    },
+    {
+      "id": "FB-33-PE-A-004",
+      "title": "多语言资源分包策略",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "i18n",
+        "资源分包",
+        "按需加载",
+        "性能"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何按页面拆分包多语言资源。",
+      "answer": "- **一句话回答**：语言包分包是\"请求数量 vs 缓存命中率 vs 首屏必需体积\"的权衡，推荐\"按 locale × 路由命名空间二维拆分 + 公共包收敛 + 长缓存 + 预取\"。\n\n- **拆分维度**：\n  - **按 locale**：这是第一刀，用户只下载当前语言；语言包不打进主 bundle，走独立 chunk 或 CDN 运行时拉取。\n  - **按命名空间/路由**：`common`（导航、按钮、校验提示）首屏必需；每个路由对应一个命名空间，随路由 chunk 懒加载。\n\n```js\n// 路由级加载示例（react-i18next 思路）\nconst loader = () => Promise.all([\n  import('./CheckoutPage'),\n  import('../../locales/zh-CN/checkout.json'),\n]);\n```\n\n- **粒度权衡**：\n  - 分太粗：一个 200KB 的 `common.json` 包含全站文案，首屏背着用不到的部分。\n  - 分太细：几十个 5KB 小文件，即使 HTTP/2 也有请求调度开销和压缩率损失；经验值是一个路由一个命名空间，公共文案集中，单包控制在几十 KB 内。\n  - 拆包边界与路由边界对齐，避免首屏所需 key 散落在多个包里形成瀑布。\n\n- **缓存与更新**：\n  - URL 带 contenthash（`/locales/zh-CN/checkout.a1b2c3.json`），`Cache-Control: immutable` 长缓存；更新发新 URL，天然无缓存失效问题。\n  - 公共包稳定性要求高：频繁变动会让所有用户缓存失效，公共 key 的增删改尽量批量发。\n  - Service Worker 预缓存默认语言的 `common`。\n  - 预取：用户悬停语言切换器或检测到浏览器语言不同时，`prefetch` 备选语言包。\n\n- **度量与门禁**：bundle analyzer 定期看语言包占比；每包体积预算进 CI；线上监控各包加载失败率与 P95 加载耗时。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：每个页面/模块独立语言包、进入路由时加载对应包 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 极端一：全站所有语言一个文件打进主 bundle；极端二：每个组件一个语言文件、首屏 40 个小请求——两种都是没做粒度权衡。\n- 分包边界和路由边界不一致，首屏文案散落在三个包里，必须全部下载完才能渲染，形成请求瀑布。\n- 公共包每周都在变（新功能顺手往里加 key），全用户缓存反复失效；公共包应收敛为低频变更。\n- 语言包 URL 不带 hash，CDN 缓存策略进退两难：缓存久了用户拿旧翻译，缓存短了每次会话都重新下载。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 每个页面/模块独立语言包；进入路由时加载对应包；公共文案放基础包；预加载默认语言；按语言分包打包。同时要避免所有文案一个文件。\n\n---\n\n<a id=\"FB-33-SC-A-007\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-PE-A-004"
+    },
+    {
+      "id": "FB-33-SC-A-007",
+      "title": "RTL 测试要点",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "RTL",
+        "测试",
+        "布局",
+        "方向",
+        "i18n"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明 RTL 语言界面测试的关键点。",
+      "answer": "- **一句话回答**：RTL 测试要覆盖\"布局镜像、图标方向、双向文本、交互方向、格式化内容\"五类检查点，用真实 RTL 语言 + 伪 RTL locale + 视觉回归三层手段。\n\n- **测试检查清单**：\n  1. **布局镜像**：导航、侧边栏、面包屑、步骤条、时间轴整体从右向左；flex/grid 自动反向是否符合预期；绝对定位元素（dropdown、tooltip、弹层）是否锚点正确。\n  2. **图标方向**：箭头、返回、进度类图标已镜像；时钟、播放键、logo、勾选**没有**被误镜像。\n  3. **双向文本（bidi）**：RTL 段落中的英文品牌名、URL、邮箱、数字位置正确；句尾标点没有跑到行首（典型 bidi bug 症状）；用 `<bdi>`/`dir=\"auto\"` 修复的点位逐一验证。\n  4. **表单与输入**：输入框对齐、占位符方向；**手机号、邮箱、密码输入框应保持 LTR**（`dir=\"ltr\"`），即使页面是 RTL。\n  5. **交互方向**：轮播滑动手势、滑块拖拽方向、键盘左右键语义、滚动驱动的动画方向。\n  6. **数字与格式化**：阿拉伯语环境下默认仍用拉丁数字还是 Eastern Arabic numerals（٠١٢٣）——按目标市场惯例确认；日期、货币格式按 `ar-SA` 等 locale 快照验证。\n  7. **代码块/技术内容**：代码、终端输出、URL 强制 `dir=\"ltr\"` 且左对齐。\n\n- **测试手段**：\n  - 伪 RTL locale（`en-XB`，i18next 后处理器或 Chrome 内置）做日常开发自查，不用等翻译。\n  - 真实 ar/he 语言包做验收；关键页面 Percy/Chromatic 视觉回归按 LTR/RTL 双方向截图。\n  - E2E：切换 `dir=\"rtl\"` 后跑核心路径冒烟（导航、表单提交、弹层交互）。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：整体布局是否镜像、图标和箭头方向是否正确 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 只验证\"文字翻成了阿拉伯语\"，没有验证布局镜像和交互方向，轮播、滑块、弹层在 RTL 下全是反的或错位。\n- 手机号/邮箱输入框跟着页面变成 RTL，用户输入时光标行为诡异、内容显示顺序错乱——这类输入必须强制 `dir=\"ltr\"`。\n- 只用浏览器镜像插件自查，不用真实 ar/he 语言验收，bidi 标点问题、字体回退问题全部漏掉。\n- 视觉回归只跑 LTR 一个方向，RTL 布局退化（某次改动引入 `margin-left`）上线后才被发现。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 整体布局是否镜像；图标和箭头方向是否正确；文本对齐方式；表单输入框方向；数字和标点显示。同时要避免只翻译文本不测试布局。\n\n---\n\n<a id=\"FB-33-CO-A-015\"></a>",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-SC-A-007"
+    },
+    {
+      "id": "FB-33-CO-A-015",
+      "title": "ICU Message Format 简介",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "33",
+      "domainName": "国际化",
+      "domainIds": [
+        "33"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "ICU",
+        "message format",
+        "国际化",
+        "复数",
+        "插值"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明 ICU Message Format 解决了什么问题。",
+      "answer": "- **一句话回答**：ICU MessageFormat 是 Unicode ICU 项目定义的消息模板标准，用一条字符串统一表达插值、复数、选择、序数、日期数字格式化，是连接\"代码传值\"与\"翻译控语法\"的契约层，被 FormatJS、i18next（插件）、Lingui、各大 TMS 广泛支持。\n\n- **它解决的问题**：不同语言的语序、复数类别、词形变化差异巨大，代码无法硬编码这些规则；ICU 把语言规则声明在消息里，代码只负责传参数。复数类别（`zero/one/two/few/many/other`）由 CLDR 按 locale 定义，英语 2 类、俄语 4 类、阿拉伯语 6 类、中文 1 类，同一条消息结构自动适配。\n\n- **语法速览**：\n\n```text\n{name}                                          // 简单插值\n{count, plural, one {# item} other {# items}}   // 复数\n{count, selectordinal, one {#st} other {#th}}   // 序数（1st/2nd/3rd）\n{gender, select, female {她} other {TA}}        // 选择\n{price, number, ::currency/EUR}                 // 数字骨架（skeleton）\n{ts, date, medium} {ts, time, short}            // 日期/时间\n```\n\n  - 字面量花括号用单引号转义：`'{literal}'`。\n  - 消息可嵌套，但工程上建议不超过两层。\n\n- **实现与生态**：\n  - 运行时解析：`@formatjs/intl-messageformat`（JS 参考实现），ICU4C/ICU4J（C/Java）。\n  - 编译期：Lingui 把消息编译成函数；`@formatjs/cli compile` 预编译成 AST，砍掉运行时 parser 体积。\n  - TMS（Crowdin/Phrase/Lokalise）原生理解 ICU，能做语法高亮、占位符一致性校验、译者预览。\n\n- **局限与对策**：ICU 本身不支持富文本标签（`<link>` 这类），各库用\"标签映射组件\"扩展（react-intl 的 rich text formatting）；复杂嵌套可读性差，应拆消息；语法错误要到运行时才暴露，所以 CI 必须加消息语法校验。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：统一插值、复数、选择、数字日期格式、支持不同语言复数规则 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 以为 ICU 是 react-intl 的私有语法，不知道它是跨平台标准（Android、iOS、后端 Java 都在用），导致前后端消息格式各自为政、无法共享翻译资产。\n- 上线前不校验 ICU 语法，译者多写/少写一个花括号，生产环境渲染该消息时抛 `SyntaxError`，页面局部白屏。\n- 在 ICU 消息里直接写 `<b>` HTML 标签再 `v-html` 渲染，既破坏规范（ICU 不管 HTML）又引入 XSS 面；富文本应走库提供的标签映射机制。\n- plural 漏写必选的 `other` 分支，或用代码 `count>1` 判断绕过 ICU，俄语、阿拉伯语上线后复数形态全错。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [W3C i18n](https://www.w3.org/standards/webdesign/i18n)\n- [React Intl](https://formatjs.io/docs/react-intl/)",
+      "oralAnswer": "> 统一插值、复数、选择、数字日期格式；支持不同语言复数规则；便于翻译平台解析；如 {count, plural, one {# item}}；被 react-intl、FormatJS 使用。同时要避免不用 ICU 自己拼字符串。\n\n---",
+      "sourceFile": "by-domain/33-internationalization.md",
+      "url": "/interview-bank/by-domain/33-internationalization#FB-33-CO-A-015"
+    }
+  ]
+}

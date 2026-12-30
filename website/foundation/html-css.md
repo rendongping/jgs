@@ -402,6 +402,11 @@ document.documentElement.style.setProperty('--color-primary', '#ef4444');
 - 🟡 [Tailwind CSS 文档](https://tailwindcss.com/docs)
 - 🔴 [CSSWG 规范](https://www.w3.org/Style/CSS/specs.en.html)
 
+---
+
+> **领域编号**：F06 HTML/CSS 工程化
+> **最后更新**：2026-12-30
+
 
 
 ---

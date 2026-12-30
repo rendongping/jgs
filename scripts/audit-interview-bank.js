@@ -217,6 +217,27 @@ function main() {
       add(q, 'warning', 'short-answer', `参考答案仅 ${q.answer.length} 字符（不足 ${SHORT_ANSWER_MIN}）`);
   }
 
+  const tagsPath = path.join(ROOT, 'interview-bank', 'data', 'tags.json');
+  if (fs.existsSync(tagsPath)) {
+    const tagData = JSON.parse(fs.readFileSync(tagsPath, 'utf8'));
+    const tagIds = new Set();
+    const tagNames = new Set();
+    for (const tag of tagData.tags || []) {
+      const normalizedName = tag.name.trim().toLowerCase();
+      if (tag.id !== tag.id.trim()) {
+        issues.push({ id: tag.id, title: tag.name, file: 'data/tags.json', line: 1, severity: 'error', check: 'tag-registry', message: `标签 ID「${tag.id}」包含首尾空格` });
+      }
+      if (tagIds.has(tag.id)) {
+        issues.push({ id: tag.id, title: tag.name, file: 'data/tags.json', line: 1, severity: 'error', check: 'tag-registry', message: `标签 ID「${tag.id}」重复` });
+      }
+      if (tagNames.has(normalizedName)) {
+        issues.push({ id: tag.id, title: tag.name, file: 'data/tags.json', line: 1, severity: 'error', check: 'tag-registry', message: `标签名称「${tag.name}」重复` });
+      }
+      tagIds.add(tag.id);
+      tagNames.add(normalizedName);
+    }
+  }
+
   // 汇总
   const perQuestion = new Map();
   for (const q of questions) perQuestion.set(q.id + '@' + q.line, { q, issues: [] });
@@ -277,6 +298,7 @@ function main() {
     fs.writeFileSync(OUT_FILE, JSON.stringify(report, null, 2) + '\n');
     console.log(`\n已写入 ${path.relative(ROOT, OUT_FILE)}`);
   }
+  if (errorCount) process.exitCode = 1;
 }
 
 main();

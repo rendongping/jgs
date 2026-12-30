@@ -1,18 +1,27 @@
 {
   "name": "frontend-architect-website",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "前端架构师知识图谱增强型静态网站",
   "type": "module",
   "scripts": {
-    "sync": "node .vitepress/scripts/sync-content.mjs && node .vitepress/scripts/generate-sidebar.mjs",
+    "sync": "node .vitepress/scripts/sync-content.mjs && node .vitepress/scripts/generate-sidebar.mjs && node ../scripts/update-metadata.js && node ../scripts/sync-project-stats.js",
     "dev": "npm run sync && vitepress dev",
-    "build": "npm run sync && vitepress build",
-    "preview": "vitepress preview"
+    "build": "npm run sync && vitepress build && node .vitepress/scripts/audit-dist.mjs",
+    "preview": "vitepress preview",
+    "audit": "node ../scripts/audit-interview-bank.js && node ../scripts/audit-quizzes.js && node ../scripts/audit-coding-challenges.js && node ../scripts/audit-vue-components.js && node .vitepress/scripts/audit-config.mjs && bash ../scripts/lint-docs.sh && node ../scripts/update-metadata.js --check && node ../scripts/sync-project-stats.js --check",
+    "ci": "npm run sync && npm run audit && npm run build"
   },
   "devDependencies": {
-    "echarts": "^5.5.0",
-    "markdown-it": "^14.2.0",
-    "vitepress": "^1.3.4",
-    "vue": "^3.4.0"
+    "echarts": "^6.1.0",
+    "markdown-it": "^14.3.3",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
+  },
+  "overrides": {
+    "vite": "6.4.6",
+    "postcss": "8.5.35",
+    "nanoid": "3.3.18",
+    "source-map-js": "1.2.2",
+    "linkify-it": "5.0.2"
   }
 }

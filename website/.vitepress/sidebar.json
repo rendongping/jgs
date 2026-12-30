@@ -1251,6 +1251,70 @@
           "link": "/interview-bank/flashcards/vue-core"
         }
       ]
+    },
+    {
+      "text": "按公司风格",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "bank-ops",
+          "link": "/interview-bank/by-company/bank-ops"
+        },
+        {
+          "text": "big-tech",
+          "link": "/interview-bank/by-company/big-tech"
+        },
+        {
+          "text": "ecommerce",
+          "link": "/interview-bank/by-company/ecommerce"
+        },
+        {
+          "text": "fintech",
+          "link": "/interview-bank/by-company/fintech"
+        },
+        {
+          "text": "foreign-company",
+          "link": "/interview-bank/by-company/foreign-company"
+        },
+        {
+          "text": "gaming",
+          "link": "/interview-bank/by-company/gaming"
+        },
+        {
+          "text": "startup",
+          "link": "/interview-bank/by-company/startup"
+        }
+      ]
+    },
+    {
+      "text": "按面试轮次",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "01-screening",
+          "link": "/interview-bank/by-round/01-screening"
+        },
+        {
+          "text": "02-technical-1",
+          "link": "/interview-bank/by-round/02-technical-1"
+        },
+        {
+          "text": "03-technical-2",
+          "link": "/interview-bank/by-round/03-technical-2"
+        },
+        {
+          "text": "04-system-design",
+          "link": "/interview-bank/by-round/04-system-design"
+        },
+        {
+          "text": "05-manager",
+          "link": "/interview-bank/by-round/05-manager"
+        },
+        {
+          "text": "06-hr",
+          "link": "/interview-bank/by-round/06-hr"
+        }
+      ]
     }
   ]
 }

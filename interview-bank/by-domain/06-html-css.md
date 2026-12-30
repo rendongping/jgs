@@ -1086,7 +1086,7 @@ HTML5 引入的结构化语义标签及各自语义：
 
 **相关题目**：
 - [FB-06-CO-B-001 什么是语义化 HTML？为什么要使用语义化标签？](#FB-06-CO-B-001)
-- [level-01-foundation/F06-html-css/03-面试题.md](../../level-01-foundation/F06-html-css/03-面试题.md)
+- [F06 HTML/CSS 工程化面试题](/foundation/html-css-interview)
 
 **参考资源**：
 - [MDN - article](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/article)
@@ -1154,7 +1154,7 @@ button {
 
 **相关题目**：
 - [FB-06-CO-B-001 什么是语义化 HTML？为什么要使用语义化标签？](#FB-06-CO-B-001)
-- [level-01-foundation/F07-a11y/03-面试题.md](../../level-01-foundation/F07-a11y/03-面试题.md)
+- [F07 Web 无障碍面试题](/foundation/a11y-interview)
 
 **参考资源**：
 - [MDN - button](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/button)
@@ -1221,7 +1221,7 @@ button {
 
 **相关题目**：
 - [FB-06-CO-B-023 HTML5 原生表单校验有哪些属性？浏览器何时触发校验？](#FB-06-CO-B-023)
-- [level-01-foundation/F07-a11y/03-面试题.md](../../level-01-foundation/F07-a11y/03-面试题.md)
+- [F07 Web 无障碍面试题](/foundation/a11y-interview)
 
 **参考资源**：
 - [MDN - label](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/label)
@@ -1286,7 +1286,7 @@ button {
 
 **相关题目**：
 - [FB-06-CO-B-022 `<label>` 与表单控件有哪几种关联方式？为什么必须关联？](#FB-06-CO-B-022)
-- [level-01-foundation/F06-html-css/03-面试题.md](../../level-01-foundation/F06-html-css/03-面试题.md)
+- [F06 HTML/CSS 工程化面试题](/foundation/html-css-interview)
 
 **参考资源**：
 - [MDN - 表单数据校验](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Forms/Form_validation)
@@ -1355,7 +1355,7 @@ button {
 
 **相关题目**：
 - [FB-06-CO-A-021 为什么 Chrome 中直接给 video.src 赋 m3u8 播不了？HLS 与 MSE 的原理是什么？](#FB-06-CO-A-021)
-- [level-01-foundation/F06-html-css/03-面试题.md](../../level-01-foundation/F06-html-css/03-面试题.md)
+- [F06 HTML/CSS 工程化面试题](/foundation/html-css-interview)
 
 **参考资源**：
 - [MDN - video](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/video)
@@ -1415,7 +1415,7 @@ alt（替代文本）的作用：
 
 **相关题目**：
 - [FB-06-CO-B-001 什么是语义化 HTML？为什么要使用语义化标签？](#FB-06-CO-B-001)
-- [level-01-foundation/F07-a11y/03-面试题.md](../../level-01-foundation/F07-a11y/03-面试题.md)
+- [F07 Web 无障碍面试题](/foundation/a11y-interview)
 
 **参考资源**：
 - [MDN - img 的 alt](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/img)
@@ -1479,7 +1479,7 @@ alt（替代文本）的作用：
 
 **相关题目**：
 - [FB-06-CO-B-027 Open Graph 协议是什么？常用 og 标签有哪些？](#FB-06-CO-B-027)
-- [level-01-foundation/F06-html-css/03-面试题.md](../../level-01-foundation/F06-html-css/03-面试题.md)
+- [F06 HTML/CSS 工程化面试题](/foundation/html-css-interview)
 
 **参考资源**：
 - [Google 搜索中心 - 标题链接与摘要](https://developers.google.com/search/docs/appearance/title-link)
@@ -1610,7 +1610,7 @@ Twitter/X 使用自己的 `twitter:card` 系列标签（如 `summary_large_image
 
 **相关题目**：
 - [FB-06-CO-A-018 ARIA 第一规则是什么？role 和 aria-* 属性是什么关系？](#FB-06-CO-A-018)
-- [level-01-foundation/F07-a11y/03-面试题.md](../../level-01-foundation/F07-a11y/03-面试题.md)
+- [F07 Web 无障碍面试题](/foundation/a11y-interview)
 
 **参考资源**：
 - [MDN - aria-label](https://developer.mozilla.org/zh-CN/docs/Web/Accessibility/ARIA/Attributes/aria-label)

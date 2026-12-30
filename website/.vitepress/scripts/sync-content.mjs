@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import MarkdownIt from 'markdown-it';
 import { buildIndex as buildKnowledgeIndex } from './build-knowledge-index.mjs';
+import { buildInterviewQuestions } from './build-interview-questions.mjs';
+import { publishInterviewBank } from './publish-interview-bank.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -158,6 +160,8 @@ const contentMapping = [
   { from: 'docs/resources.md', to: 'resources/resources.md' },
   { from: 'docs/project-handbook.md', to: 'resources/project-handbook.md' },
   { from: 'docs/architect-workflow.md', to: 'resources/architect-workflow.md' },
+  { from: 'docs/CONTRIBUTING.md', to: 'resources/contributing.md' },
+  { from: 'docs/STYLE-GUIDE.md', to: 'resources/style-guide.md' },
   { from: 'docs/case-studies/01-from-url-to-interactive.md', to: 'cases/from-url-to-interactive.md' },
   { from: 'docs/case-studies/02-large-admin-system.md', to: 'cases/large-admin-system.md' },
   { from: 'docs/case-studies/03-technology-selection.md', to: 'cases/technology-selection.md' },
@@ -189,10 +193,12 @@ function ensureDir(filePath) {
   }
 }
 
-const interviewIndex = [];
+
+const sourceMap = {};
 
 function syncContent() {
   syncCoreKnowledgeGraph();
+  syncCaseAssets();
   let syncedCount = 0;
 
   for (const { from, to } of contentMapping) {
@@ -209,12 +215,14 @@ function syncContent() {
 
     // 对特定文件插入增强组件
     postProcess(targetPath, from);
+    sourceMap[to] = from;
 
     syncedCount++;
   }
 
   // 同步前端面试题总库
-  syncInterviewBank();
+  publishInterviewBank({ rootDir, websiteDir, postProcess, sourceMap });
+  buildInterviewQuestions();
 
   // 同步客观题题库到 public/quizzes
   syncQuizzes();
@@ -222,57 +230,11 @@ function syncContent() {
   // 构建知识库索引供 AI 助手使用
   buildKnowledgeIndex();
 
-  // 生成面试题索引供随机抽测使用
-  generateInterviewIndex();
+  fs.writeFileSync(path.join(__dirname, '../source-map.json'), JSON.stringify(sourceMap, null, 2));
+
 
   console.log(`✅ 已同步 ${syncedCount} 个文件`);
   generateSitemap();
-}
-
-function syncInterviewBank() {
-  const sourceDir = path.join(rootDir, 'interview-bank');
-  const targetDir = path.join(websiteDir, 'interview-bank');
-
-  if (!fs.existsSync(sourceDir)) {
-    console.warn('⚠️  面试题库源目录不存在：interview-bank/');
-    return;
-  }
-
-  copyDir(sourceDir, targetDir, rootDir);
-  console.log('✅ 已同步 interview-bank/ 面试题总库');
-}
-
-function copyDir(sourceDir, targetDir, baseSourceDir) {
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
-  }
-
-  const entries = fs.readdirSync(sourceDir, { withFileTypes: true });
-  for (const entry of entries) {
-    const src = path.join(sourceDir, entry.name);
-    const dest = path.join(targetDir, entry.name);
-    if (entry.isDirectory()) {
-      copyDir(src, dest, baseSourceDir);
-    } else if (entry.name.endsWith('.md') || entry.name.endsWith('.json')) {
-      fs.copyFileSync(src, dest);
-      if (entry.name.endsWith('.md')) {
-        postProcess(dest, path.relative(baseSourceDir, src).replace(/\\/g, '/'));
-      }
-    }
-  }
-}
-
-function generateInterviewIndex() {
-  if (!interviewIndex.length) return;
-  const publicDir = path.join(websiteDir, 'public');
-  if (!fs.existsSync(publicDir)) {
-    fs.mkdirSync(publicDir, { recursive: true });
-  }
-  fs.writeFileSync(
-    path.join(publicDir, 'interview-index.json'),
-    JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), total: interviewIndex.length, questions: interviewIndex }, null, 2)
-  );
-  console.log(`✅ 已生成面试题索引：${interviewIndex.length} 道题`);
 }
 
 function syncQuizzes() {
@@ -291,7 +253,15 @@ function syncQuizzes() {
     const dest = path.join(quizTargetDir, file);
     fs.copyFileSync(src, dest);
   }
-  console.log(`✅ 已同步 ${files.length} 个题库文件`);
+  const combined = [];
+  const domains = [];
+  for (const file of files) {
+    const data = JSON.parse(fs.readFileSync(path.join(quizSourceDir, file), 'utf-8'));
+    domains.push({ id: data.domainId, name: data.domainName, total: data.questions.length });
+    combined.push(...data.questions.map(question => ({ ...question, domainId: data.domainId, domainName: data.domainName })));
+  }
+  fs.writeFileSync(path.join(quizTargetDir, 'index.json'), JSON.stringify({ version: 1, total: combined.length, domains, questions: combined }, null, 2));
+  console.log(`✅ 已同步 ${files.length} 个题库文件，${combined.length} 道客观题`);
 }
 
 function generateSitemap() {
@@ -503,18 +473,6 @@ function transformQuestions(bodyLines, slug, difficulty) {
       `<InterviewCard id="${id}" title="${escapeProp(title)}" difficulty="${difficulty}" questionBase64="${base64Encode(questionHtml)}" answerBase64="${base64Encode(answerHtml)}" />`
     );
 
-    // 收集面试题索引
-    const cleanQuestionText = questionBody.replace(/^#+\s*/gm, '').replace(/\*\*/g, '').slice(0, 300);
-    const cleanAnswerText = (answerBody + ' ' + dimensionBody).replace(/^#+\s*/gm, '').replace(/\*\*/g, '').slice(0, 500);
-    interviewIndex.push({
-      id,
-      slug,
-      title: currentTitle,
-      difficulty: difficulty || '🟢',
-      question: cleanQuestionText,
-      answer: cleanAnswerText,
-    });
-
     currentQuestion = [];
     currentQNum = '';
     currentTitle = '';
@@ -599,6 +557,15 @@ function postProcess(filePath, from) {
   }
 
   fs.writeFileSync(filePath, content);
+}
+
+function syncCaseAssets() {
+  const sourceDir = path.join(rootDir, 'docs/case-studies/assets');
+  const targetDir = path.join(websiteDir, 'public/cases/assets');
+  if (!fs.existsSync(sourceDir)) return;
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.cpSync(sourceDir, targetDir, { recursive: true });
+  console.log('✅ 已同步综合案例资源');
 }
 
 function syncCoreKnowledgeGraph() {

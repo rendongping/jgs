@@ -1950,7 +1950,7 @@ git rebase -i main
 
 ---
 
-## 架构题（64 道）{#architect}
+## 架构题（7 道）{#architect}
 
 <a id="FB-20-SD-R-025"></a>
 ### FB-20-SD-R-025：如何为千人规模的前端团队设计 Git 分支策略？

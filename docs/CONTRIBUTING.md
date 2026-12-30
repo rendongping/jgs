@@ -75,6 +75,14 @@ level-0X-层级名称/
 
 为每个领域的“延伸阅读”补充优质文章、书籍、视频链接。
 
+### 3.5 提交 Pull Request
+
+1. 修改 `level-*`、`interview-bank/`、`docs/` 或 `templates/` 中的原始文件；`website/` 下的同步副本由构建脚本生成。
+2. 运行 `bash scripts/lint-docs.sh`。
+3. 在 `website/` 目录运行 `npm run audit`，检查题库结构、客观题选项、编程参考答案和统计一致性。
+4. 如需修改网站功能，再运行 `npm run build` 验证生产构建。
+5. 提交 PR，说明修改内容、影响范围和验证结果。
+
 ---
 
 ## 四、内容审核流程
@@ -85,7 +93,7 @@ level-0X-层级名称/
 
 - [ ] 新增领域三件套齐全。
 - [ ] 文档符合 `STYLE-GUIDE.md` 规范。
-- [ ] 代码示例可运行或经过验证。
+- [ ] 代码示例可运行或经过验证（编程题可运行 `node scripts/audit-coding-challenges.js`）。
 - [ ] 没有明显的格式错误（可用 markdownlint 检查）。
 - [ ] 已更新 README.md 和 前端架构师进阶规划.md。
 - [ ] 已在 CHANGELOG.md 中记录变更。

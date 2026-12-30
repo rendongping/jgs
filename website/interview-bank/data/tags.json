@@ -3,14 +3,6 @@
   "description": "前端面试题总库 — 标签体系",
   "tags": [
     {
-      "id": " coercion",
-      "name": "类型转换",
-      "domainIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
       "id": "0-dao-1",
       "name": "0 到 1",
       "domainIds": [
@@ -82,6 +74,8 @@
         "06",
         "07",
         "14",
+        "16",
+        "25",
         "34",
         "47",
         "51"
@@ -526,6 +520,7 @@
         "03",
         "04",
         "25",
+        "31",
         "51",
         "52"
       ]
@@ -785,6 +780,7 @@
       "name": "API 设计",
       "domainIds": [
         "04",
+        "14",
         "19",
         "25",
         "30"
@@ -804,6 +800,7 @@
         "04",
         "05",
         "15",
+        "19",
         "25"
       ]
     },
@@ -822,30 +819,10 @@
       ]
     },
     {
-      "id": "api-she-ji",
-      "name": "API 设计",
-      "domainIds": [
-        "04",
-        "14",
-        "19",
-        "25",
-        "30"
-      ]
-    },
-    {
       "id": "api-shi-pei",
       "name": "API 适配",
       "domainIds": [
         "25"
-      ]
-    },
-    {
-      "id": "api-wang-guan",
-      "name": "API 网关",
-      "domainIds": [
-        "04",
-        "05",
-        "19"
       ]
     },
     {
@@ -1008,6 +985,8 @@
         "01",
         "02",
         "08",
+        "13",
+        "16",
         "53"
       ]
     },
@@ -1077,6 +1056,8 @@
       "name": "异步",
       "domainIds": [
         "01",
+        "13",
+        "15",
         "19",
         "47"
       ]
@@ -1228,13 +1209,6 @@
     },
     {
       "id": "babylon-js",
-      "name": "Babylon.js",
-      "domainIds": [
-        "50"
-      ]
-    },
-    {
-      "id": "babylon.js",
       "name": "Babylon.js",
       "domainIds": [
         "50"
@@ -1820,13 +1794,6 @@
       ]
     },
     {
-      "id": "bian-liang-ti-sheng",
-      "name": "变量提升",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "bian-yi",
       "name": "编译",
       "domainIds": [
@@ -1883,13 +1850,6 @@
       "name": "编译选项",
       "domainIds": [
         "02"
-      ]
-    },
-    {
-      "id": "bian-yi-yuan-li",
-      "name": "编译原理",
-      "domainIds": [
-        "53"
       ]
     },
     {
@@ -2076,13 +2036,6 @@
       ]
     },
     {
-      "id": "biao-qian-mo-ban",
-      "name": "标签模板",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "biao-qian-ti-xi",
       "name": "标签体系",
       "domainIds": [
@@ -2169,15 +2122,6 @@
       "name": "并发合并",
       "domainIds": [
         "12"
-      ]
-    },
-    {
-      "id": "bing-fa-kong-zhi",
-      "name": "并发控制",
-      "domainIds": [
-        "01",
-        "08",
-        "19"
       ]
     },
     {
@@ -2552,13 +2496,6 @@
       ]
     },
     {
-      "id": "c++",
-      "name": "C++",
-      "domainIds": [
-        "46"
-      ]
-    },
-    {
       "id": "cache",
       "name": "Cache",
       "domainIds": [
@@ -2596,6 +2533,11 @@
       "domainIds": [
         "03",
         "04",
+        "10",
+        "11",
+        "19",
+        "22",
+        "24",
         "27",
         "29"
       ]
@@ -2759,13 +2701,6 @@
       ]
     },
     {
-      "id": "cdn-1",
-      "name": "cdn",
-      "domainIds": [
-        "27"
-      ]
-    },
-    {
       "id": "cdn-huan-cun",
       "name": "CDN 缓存",
       "domainIds": [
@@ -2807,7 +2742,8 @@
       "domainIds": [
         "13",
         "21",
-        "28"
+        "28",
+        "30"
       ]
     },
     {
@@ -3676,15 +3612,6 @@
       ]
     },
     {
-      "id": "circular-dependency",
-      "name": "循环依赖",
-      "domainIds": [
-        "01",
-        "11",
-        "23"
-      ]
-    },
-    {
       "id": "class",
       "name": "class",
       "domainIds": [
@@ -3728,15 +3655,6 @@
       "name": "Client Components",
       "domainIds": [
         "15"
-      ]
-    },
-    {
-      "id": "closure",
-      "name": "闭包",
-      "domainIds": [
-        "01",
-        "09",
-        "47"
       ]
     },
     {
@@ -3841,6 +3759,14 @@
       "name": "COEP",
       "domainIds": [
         "03"
+      ]
+    },
+    {
+      "id": "coercion",
+      "name": "类型转换",
+      "domainIds": [
+        "01",
+        "02"
       ]
     },
     {
@@ -3982,7 +3908,8 @@
         "01",
         "08",
         "11",
-        "12"
+        "12",
+        "19"
       ]
     },
     {
@@ -4011,14 +3938,6 @@
       "name": "从右向左匹配",
       "domainIds": [
         "06"
-      ]
-    },
-    {
-      "id": "congestion-control",
-      "name": "拥塞控制",
-      "domainIds": [
-        "04",
-        "51"
       ]
     },
     {
@@ -4651,13 +4570,6 @@
       ]
     },
     {
-      "id": "d3-js",
-      "name": "D3.js",
-      "domainIds": [
-        "34"
-      ]
-    },
-    {
       "id": "da-bao",
       "name": "打包",
       "domainIds": [
@@ -4798,14 +4710,6 @@
       "name": "大型依赖",
       "domainIds": [
         "10"
-      ]
-    },
-    {
-      "id": "da-yu-yan-mo-xing",
-      "name": "大语言模型",
-      "domainIds": [
-        "18",
-        "52"
       ]
     },
     {
@@ -5014,13 +4918,6 @@
       ]
     },
     {
-      "id": "dan-li-mo-shi",
-      "name": "单例模式",
-      "domainIds": [
-        "09"
-      ]
-    },
-    {
       "id": "dan-ti",
       "name": "单体",
       "domainIds": [
@@ -5150,6 +5047,7 @@
       "id": "database",
       "name": "数据库",
       "domainIds": [
+        "19",
         "35",
         "53"
       ]
@@ -5494,21 +5392,6 @@
       ]
     },
     {
-      "id": "di-dai-ma",
-      "name": "低代码",
-      "domainIds": [
-        "01",
-        "13",
-        "14",
-        "16",
-        "18",
-        "21",
-        "25",
-        "52",
-        "56"
-      ]
-    },
-    {
       "id": "di-gui",
       "name": "递归",
       "domainIds": [
@@ -5650,13 +5533,6 @@
       ]
     },
     {
-      "id": "diff-1",
-      "name": "Diff",
-      "domainIds": [
-        "47"
-      ]
-    },
-    {
       "id": "ding-dian-zhuo-se-qi",
       "name": "顶点着色器",
       "domainIds": [
@@ -5741,13 +5617,6 @@
       "id": "dns-an-quan",
       "name": "DNS 安全",
       "domainIds": [
-        "04"
-      ]
-    },
-    {
-      "id": "dns-security",
-      "name": "DNS 安全",
-      "domainIds": [
         "04",
         "05"
       ]
@@ -5814,13 +5683,6 @@
       "name": "domain model",
       "domainIds": [
         "02"
-      ]
-    },
-    {
-      "id": "domain-resolution",
-      "name": "域名解析",
-      "domainIds": [
-        "04"
       ]
     },
     {
@@ -6102,17 +5964,6 @@
       ]
     },
     {
-      "id": "dui-lie",
-      "name": "队列",
-      "domainIds": [
-        "01",
-        "08",
-        "32",
-        "36",
-        "53"
-      ]
-    },
-    {
       "id": "dui-pai",
       "name": "堆排",
       "domainIds": [
@@ -6143,15 +5994,6 @@
       ]
     },
     {
-      "id": "dui-xiang",
-      "name": "对象",
-      "domainIds": [
-        "01",
-        "08",
-        "16"
-      ]
-    },
-    {
       "id": "dui-xiang-chuang-jian",
       "name": "对象创建",
       "domainIds": [
@@ -6163,14 +6005,6 @@
       "name": "对象存储",
       "domainIds": [
         "35"
-      ]
-    },
-    {
-      "id": "dui-xiang-he-bing",
-      "name": "对象合并",
-      "domainIds": [
-        "01",
-        "05"
       ]
     },
     {
@@ -6273,7 +6107,8 @@
       "name": "多活",
       "domainIds": [
         "04",
-        "22"
+        "22",
+        "25"
       ]
     },
     {
@@ -6288,14 +6123,6 @@
       "name": "多浏览器测试",
       "domainIds": [
         "12"
-      ]
-    },
-    {
-      "id": "duo-lu-fu-yong",
-      "name": "多路复用",
-      "domainIds": [
-        "04",
-        "53"
       ]
     },
     {
@@ -6543,13 +6370,6 @@
       ]
     },
     {
-      "id": "edge-1",
-      "name": "edge",
-      "domainIds": [
-        "27"
-      ]
-    },
-    {
       "id": "edge-ai",
       "name": "Edge AI",
       "domainIds": [
@@ -6749,16 +6569,6 @@
       ]
     },
     {
-      "id": "error-handling",
-      "name": "错误处理",
-      "domainIds": [
-        "01",
-        "02",
-        "29",
-        "30"
-      ]
-    },
-    {
       "id": "error-handling-1",
       "name": "error-handling",
       "domainIds": [
@@ -6770,16 +6580,6 @@
       "name": "error message",
       "domainIds": [
         "07"
-      ]
-    },
-    {
-      "id": "error-monitoring",
-      "name": "错误监控",
-      "domainIds": [
-        "01",
-        "25",
-        "30",
-        "48"
       ]
     },
     {
@@ -6906,7 +6706,8 @@
       "name": "事件委托",
       "domainIds": [
         "01",
-        "03"
+        "03",
+        "15"
       ]
     },
     {
@@ -6953,14 +6754,6 @@
       "name": "EventEmitter",
       "domainIds": [
         "19"
-      ]
-    },
-    {
-      "id": "exception-handling",
-      "name": "异常处理",
-      "domainIds": [
-        "01",
-        "30"
       ]
     },
     {
@@ -7254,15 +7047,6 @@
       "name": "范围蔓延",
       "domainIds": [
         "41"
-      ]
-    },
-    {
-      "id": "fan-xing",
-      "name": "泛型",
-      "domainIds": [
-        "02",
-        "14",
-        "16"
       ]
     },
     {
@@ -7746,13 +7530,6 @@
       ]
     },
     {
-      "id": "ffmpeg.wasm",
-      "name": "ffmpeg.wasm",
-      "domainIds": [
-        "51"
-      ]
-    },
-    {
       "id": "fft",
       "name": "FFT",
       "domainIds": [
@@ -8049,6 +7826,9 @@
       "domainIds": [
         "01",
         "10",
+        "21",
+        "23",
+        "24",
         "26",
         "27",
         "30",
@@ -8230,13 +8010,6 @@
       ]
     },
     {
-      "id": "function",
-      "name": "函数",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "function-calling",
       "name": "Function Calling",
       "domainIds": [
@@ -8323,6 +8096,7 @@
         "19",
         "25",
         "29",
+        "32",
         "53"
       ]
     },
@@ -8366,17 +8140,6 @@
       "name": "高潜人才",
       "domainIds": [
         "42"
-      ]
-    },
-    {
-      "id": "garbage-collection",
-      "name": "垃圾回收",
-      "domainIds": [
-        "01",
-        "03",
-        "27",
-        "29",
-        "53"
       ]
     },
     {
@@ -8507,7 +8270,9 @@
       "id": "generic",
       "name": "泛型",
       "domainIds": [
-        "02"
+        "02",
+        "14",
+        "16"
       ]
     },
     {
@@ -8699,14 +8464,6 @@
       "name": "工厂",
       "domainIds": [
         "53"
-      ]
-    },
-    {
-      "id": "gong-chang-mo-shi",
-      "name": "工厂模式",
-      "domainIds": [
-        "09",
-        "28"
       ]
     },
     {
@@ -9276,13 +9033,6 @@
       ]
     },
     {
-      "id": "gou-zao-han-shu",
-      "name": "构造函数",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "gpg",
       "name": "GPG",
       "domainIds": [
@@ -9430,13 +9180,6 @@
       "domainIds": [
         "09",
         "53"
-      ]
-    },
-    {
-      "id": "guan-cha-zhe-mo-shi",
-      "name": "观察者模式",
-      "domainIds": [
-        "09"
       ]
     },
     {
@@ -9694,13 +9437,6 @@
       ]
     },
     {
-      "id": "h-264",
-      "name": "H.264",
-      "domainIds": [
-        "51"
-      ]
-    },
-    {
       "id": "h.264",
       "name": "H.264",
       "domainIds": [
@@ -9797,14 +9533,6 @@
       "name": "函数声明",
       "domainIds": [
         "01"
-      ]
-    },
-    {
-      "id": "han-shu-shi-bian-cheng",
-      "name": "函数式编程",
-      "domainIds": [
-        "01",
-        "29"
       ]
     },
     {
@@ -10007,13 +9735,6 @@
       ]
     },
     {
-      "id": "head-of-line-blocking",
-      "name": "队头阻塞",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "headless",
       "name": "Headless",
       "domainIds": [
@@ -10046,17 +9767,6 @@
       "name": "Hermes",
       "domainIds": [
         "17"
-      ]
-    },
-    {
-      "id": "high-concurrency",
-      "name": "高并发",
-      "domainIds": [
-        "04",
-        "25",
-        "29",
-        "32",
-        "53"
       ]
     },
     {
@@ -10270,21 +9980,6 @@
       ]
     },
     {
-      "id": "http-2",
-      "name": "HTTP/2",
-      "domainIds": [
-        "04",
-        "19"
-      ]
-    },
-    {
-      "id": "http-3",
-      "name": "HTTP/3",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "http-huan-cun",
       "name": "HTTP 缓存",
       "domainIds": [
@@ -10296,13 +9991,6 @@
       "id": "http-status-code",
       "name": "HTTP 状态码",
       "domainIds": [
-        "04"
-      ]
-    },
-    {
-      "id": "http-zhuang-tai-ma",
-      "name": "HTTP 状态码",
-      "domainIds": [
         "04",
         "19"
       ]
@@ -10311,7 +9999,8 @@
       "id": "http2",
       "name": "HTTP/2",
       "domainIds": [
-        "04"
+        "04",
+        "19"
       ]
     },
     {
@@ -10400,21 +10089,6 @@
         "35",
         "36",
         "53"
-      ]
-    },
-    {
-      "id": "huan-cun-ce-lve",
-      "name": "缓存策略",
-      "domainIds": [
-        "03",
-        "04",
-        "10",
-        "11",
-        "19",
-        "22",
-        "24",
-        "27",
-        "29"
       ]
     },
     {
@@ -10781,6 +10455,7 @@
       "name": "幂等性",
       "domainIds": [
         "04",
+        "11",
         "19"
       ]
     },
@@ -10915,14 +10590,6 @@
       ]
     },
     {
-      "id": "inheritance",
-      "name": "继承",
-      "domainIds": [
-        "01",
-        "09"
-      ]
-    },
-    {
       "id": "inheritedwidget",
       "name": "InheritedWidget",
       "domainIds": [
@@ -10997,13 +10664,6 @@
       "name": "interactive",
       "domainIds": [
         "20"
-      ]
-    },
-    {
-      "id": "interceptor",
-      "name": "拦截器",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -11533,22 +11193,6 @@
       "name": "技术愿景",
       "domainIds": [
         "39"
-      ]
-    },
-    {
-      "id": "ji-shu-zhai",
-      "name": "技术债",
-      "domainIds": [
-        "13",
-        "14",
-        "21",
-        "25",
-        "30",
-        "39",
-        "41",
-        "43",
-        "44",
-        "54"
       ]
     },
     {
@@ -12261,13 +11905,6 @@
       ]
     },
     {
-      "id": "jie-gou-fu-zhi",
-      "name": "解构赋值",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "jie-gou-hua-biao-da",
       "name": "结构化表达",
       "domainIds": [
@@ -12454,17 +12091,6 @@
       "name": "静态提升",
       "domainIds": [
         "16"
-      ]
-    },
-    {
-      "id": "jing-tai-zi-yuan",
-      "name": "静态资源",
-      "domainIds": [
-        "04",
-        "10",
-        "12",
-        "22",
-        "27"
       ]
     },
     {
@@ -12869,19 +12495,6 @@
       ]
     },
     {
-      "id": "ke-fang-wen-xing",
-      "name": "可访问性",
-      "domainIds": [
-        "06",
-        "07",
-        "14",
-        "16",
-        "25",
-        "34",
-        "47"
-      ]
-    },
-    {
       "id": "ke-fang-wen-xing-cheng-shu-du",
       "name": "可访问性成熟度",
       "domainIds": [
@@ -12936,29 +12549,6 @@
       "name": "可观测",
       "domainIds": [
         "12"
-      ]
-    },
-    {
-      "id": "ke-guan-ce-xing",
-      "name": "可观测性",
-      "domainIds": [
-        "01",
-        "03",
-        "11",
-        "12",
-        "13",
-        "15",
-        "16",
-        "18",
-        "19",
-        "21",
-        "22",
-        "24",
-        "25",
-        "26",
-        "28",
-        "32",
-        "51"
       ]
     },
     {
@@ -13035,13 +12625,6 @@
         "17",
         "25",
         "53"
-      ]
-    },
-    {
-      "id": "ke-li-hua",
-      "name": "柯里化",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -13176,13 +12759,6 @@
         "15",
         "16",
         "33",
-        "47"
-      ]
-    },
-    {
-      "id": "key-1",
-      "name": "Key",
-      "domainIds": [
         "47"
       ]
     },
@@ -13799,18 +13375,6 @@
       ]
     },
     {
-      "id": "lazy-loading",
-      "name": "懒加载",
-      "domainIds": [
-        "03",
-        "07",
-        "09",
-        "27",
-        "33",
-        "52"
-      ]
-    },
-    {
       "id": "lazy-loading-1",
       "name": "lazy-loading",
       "domainIds": [
@@ -13859,11 +13423,15 @@
       "name": "领导力",
       "domainIds": [
         "07",
+        "25",
         "30",
         "38",
         "40",
         "41",
-        "43"
+        "43",
+        "54",
+        "55",
+        "56"
       ]
     },
     {
@@ -14009,13 +13577,6 @@
       ]
     },
     {
-      "id": "lei-xing-tui-duan",
-      "name": "类型推断",
-      "domainIds": [
-        "02"
-      ]
-    },
-    {
       "id": "lei-xing-wei-zhi",
       "name": "类型位置",
       "domainIds": [
@@ -14034,14 +13595,6 @@
       "id": "lei-xing-zhu-jie",
       "name": "类型注解",
       "domainIds": [
-        "02"
-      ]
-    },
-    {
-      "id": "lei-xing-zhuan-huan",
-      "name": "类型转换",
-      "domainIds": [
-        "01",
         "02"
       ]
     },
@@ -14417,22 +13970,6 @@
       ]
     },
     {
-      "id": "ling-dao-li",
-      "name": "领导力",
-      "domainIds": [
-        "07",
-        "25",
-        "30",
-        "38",
-        "40",
-        "41",
-        "43",
-        "54",
-        "55",
-        "56"
-      ]
-    },
-    {
       "id": "ling-dao-li-ping-gu",
       "name": "领导力评估",
       "domainIds": [
@@ -14452,20 +13989,6 @@
       "domainIds": [
         "12",
         "22"
-      ]
-    },
-    {
-      "id": "ling-xin-ren",
-      "name": "零信任",
-      "domainIds": [
-        "04",
-        "05",
-        "12",
-        "23",
-        "25",
-        "31",
-        "35",
-        "52"
       ]
     },
     {
@@ -14897,8 +14420,14 @@
       "name": "低代码",
       "domainIds": [
         "01",
+        "13",
+        "14",
+        "16",
+        "18",
+        "21",
         "25",
-        "52"
+        "52",
+        "56"
       ]
     },
     {
@@ -15013,13 +14542,6 @@
     {
       "id": "m3u8",
       "name": "M3U8",
-      "domainIds": [
-        "51"
-      ]
-    },
-    {
-      "id": "m3u8-1",
-      "name": "m3u8",
       "domainIds": [
         "51"
       ]
@@ -15234,6 +14756,7 @@
       "domainIds": [
         "01",
         "03",
+        "19",
         "27",
         "47",
         "48"
@@ -15334,14 +14857,6 @@
       ]
     },
     {
-      "id": "mi-deng-xing",
-      "name": "幂等性",
-      "domainIds": [
-        "04",
-        "11"
-      ]
-    },
-    {
       "id": "mi-yue",
       "name": "密钥",
       "domainIds": [
@@ -15396,13 +14911,6 @@
       "name": "面试官认证",
       "domainIds": [
         "42"
-      ]
-    },
-    {
-      "id": "mian-shi-ji-qiao",
-      "name": "面试技巧",
-      "domainIds": [
-        "55"
       ]
     },
     {
@@ -15504,22 +15012,6 @@
       ]
     },
     {
-      "id": "micro-frontend",
-      "name": "微前端",
-      "domainIds": [
-        "03",
-        "09",
-        "25",
-        "26",
-        "27",
-        "28",
-        "29",
-        "30",
-        "31",
-        "33"
-      ]
-    },
-    {
       "id": "micro-frontend-1",
       "name": "micro-frontend",
       "domainIds": [
@@ -15539,7 +15031,8 @@
       "name": "微任务",
       "domainIds": [
         "01",
-        "03"
+        "03",
+        "16"
       ]
     },
     {
@@ -15730,13 +15223,6 @@
       ]
     },
     {
-      "id": "mo-ban-zi-fu-chuan",
-      "name": "模板字符串",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "mo-ban-zi-mian-liang-lei-xing",
       "name": "模板字面量类型",
       "domainIds": [
@@ -15763,19 +15249,6 @@
       "domainIds": [
         "25",
         "29"
-      ]
-    },
-    {
-      "id": "mo-kuai-hua",
-      "name": "模块化",
-      "domainIds": [
-        "01",
-        "16",
-        "25",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -15841,13 +15314,6 @@
       "name": "模拟面试",
       "domainIds": [
         "55"
-      ]
-    },
-    {
-      "id": "mo-ren-can-shu",
-      "name": "默认参数",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -16009,13 +15475,6 @@
       ]
     },
     {
-      "id": "module.json5",
-      "name": "module.json5",
-      "domainIds": [
-        "46"
-      ]
-    },
-    {
       "id": "modulegraph",
       "name": "moduleGraph",
       "domainIds": [
@@ -16027,6 +15486,7 @@
       "name": "模块化",
       "domainIds": [
         "01",
+        "16",
         "25",
         "46",
         "47",
@@ -16129,14 +15589,6 @@
       "domainIds": [
         "11",
         "33"
-      ]
-    },
-    {
-      "id": "multi-active",
-      "name": "多活",
-      "domainIds": [
-        "04",
-        "25"
       ]
     },
     {
@@ -16337,18 +15789,6 @@
       ]
     },
     {
-      "id": "nei-cun-xie-lou",
-      "name": "内存泄漏",
-      "domainIds": [
-        "01",
-        "03",
-        "19",
-        "27",
-        "47",
-        "48"
-      ]
-    },
-    {
       "id": "nei-cun-you-hua",
       "name": "内存优化",
       "domainIds": [
@@ -16461,6 +15901,7 @@
       "name": "网络请求",
       "domainIds": [
         "04",
+        "17",
         "27",
         "46"
       ]
@@ -16494,13 +15935,6 @@
       ]
     },
     {
-      "id": "new-operator",
-      "name": "new",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "newtype",
       "name": "newtype",
       "domainIds": [
@@ -16512,14 +15946,6 @@
       "name": "Next.js",
       "domainIds": [
         "15",
-        "29",
-        "35"
-      ]
-    },
-    {
-      "id": "next.js",
-      "name": "Next.js",
-      "domainIds": [
         "29",
         "35"
       ]
@@ -16759,14 +16185,6 @@
       ]
     },
     {
-      "id": "oauth-2-0",
-      "name": "OAuth 2.0",
-      "domainIds": [
-        "05",
-        "31"
-      ]
-    },
-    {
       "id": "oauth-2.0",
       "name": "OAuth 2.0",
       "domainIds": [
@@ -16779,7 +16197,8 @@
       "name": "对象",
       "domainIds": [
         "01",
-        "08"
+        "08",
+        "16"
       ]
     },
     {
@@ -16810,6 +16229,16 @@
       "domainIds": [
         "01",
         "03",
+        "11",
+        "12",
+        "13",
+        "15",
+        "16",
+        "18",
+        "19",
+        "21",
+        "22",
+        "24",
         "25",
         "26",
         "27",
@@ -16965,13 +16394,6 @@
       ]
     },
     {
-      "id": "operating-system",
-      "name": "操作系统",
-      "domainIds": [
-        "53"
-      ]
-    },
-    {
       "id": "options-api",
       "name": "Options API",
       "domainIds": [
@@ -16995,13 +16417,6 @@
     },
     {
       "id": "osi-qi-ceng-mo-xing",
-      "name": "OSI 七层模型",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
-      "id": "osi-seven-layer-model",
       "name": "OSI 七层模型",
       "domainIds": [
         "04"
@@ -17310,37 +16725,6 @@
         "24",
         "27",
         "30"
-      ]
-    },
-    {
-      "id": "performance-1",
-      "name": "performance",
-      "domainIds": [
-        "27",
-        "30"
-      ]
-    },
-    {
-      "id": "performance-optimization",
-      "name": "性能优化",
-      "domainIds": [
-        "01",
-        "03",
-        "04",
-        "06",
-        "08",
-        "26",
-        "27",
-        "29",
-        "30",
-        "34",
-        "45",
-        "46",
-        "47",
-        "48",
-        "50",
-        "51",
-        "52"
       ]
     },
     {
@@ -17867,13 +17251,6 @@
       ]
     },
     {
-      "id": "poc-1",
-      "name": "POC",
-      "domainIds": [
-        "39"
-      ]
-    },
-    {
       "id": "polyfill",
       "name": "Polyfill",
       "domainIds": [
@@ -17966,16 +17343,6 @@
         "12",
         "13",
         "20"
-      ]
-    },
-    {
-      "id": "preflight-request",
-      "name": "预检请求",
-      "domainIds": [
-        "03",
-        "04",
-        "05",
-        "31"
       ]
     },
     {
@@ -18107,13 +17474,6 @@
       ]
     },
     {
-      "id": "promise-1",
-      "name": "promise",
-      "domainIds": [
-        "30"
-      ]
-    },
-    {
       "id": "promise-a",
       "name": "Promise/A+",
       "domainIds": [
@@ -18229,13 +17589,6 @@
       ]
     },
     {
-      "id": "protocol-conversion",
-      "name": "协议转换",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "prototype",
       "name": "prototype",
       "domainIds": [
@@ -18310,13 +17663,6 @@
       "domainIds": [
         "12",
         "35"
-      ]
-    },
-    {
-      "id": "pure-function",
-      "name": "纯函数",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -18466,19 +17812,6 @@
       "name": "前端分层",
       "domainIds": [
         "25"
-      ]
-    },
-    {
-      "id": "qian-duan-gong-cheng-hua",
-      "name": "前端工程化",
-      "domainIds": [
-        "01",
-        "21",
-        "23",
-        "24",
-        "26",
-        "30",
-        "41"
       ]
     },
     {
@@ -18717,14 +18050,6 @@
       ]
     },
     {
-      "id": "qiang-huan-cun",
-      "name": "强缓存",
-      "domainIds": [
-        "03",
-        "04"
-      ]
-    },
-    {
       "id": "qiankun",
       "name": "qiankun",
       "domainIds": [
@@ -18911,13 +18236,6 @@
       ]
     },
     {
-      "id": "quan-qiu-fen-fa",
-      "name": "全球分发",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "quan-qiu-hua",
       "name": "全球化",
       "domainIds": [
@@ -19090,17 +18408,6 @@
       "name": "Rate Limit",
       "domainIds": [
         "19"
-      ]
-    },
-    {
-      "id": "rate-limiting",
-      "name": "限流",
-      "domainIds": [
-        "04",
-        "05",
-        "25",
-        "35",
-        "53"
       ]
     },
     {
@@ -19278,14 +18585,6 @@
       "name": "Readonly",
       "domainIds": [
         "02"
-      ]
-    },
-    {
-      "id": "real-time-communication",
-      "name": "实时通信",
-      "domainIds": [
-        "04",
-        "32"
       ]
     },
     {
@@ -20236,7 +19535,8 @@
       "id": "scope",
       "name": "作用域",
       "domainIds": [
-        "01"
+        "01",
+        "10"
       ]
     },
     {
@@ -20292,13 +19592,6 @@
       ]
     },
     {
-      "id": "sdk-1",
-      "name": "sdk",
-      "domainIds": [
-        "30"
-      ]
-    },
-    {
       "id": "sdl",
       "name": "SDL",
       "domainIds": [
@@ -20348,18 +19641,6 @@
       "name": "Secure",
       "domainIds": [
         "05"
-      ]
-    },
-    {
-      "id": "security-architecture",
-      "name": "安全架构",
-      "domainIds": [
-        "03",
-        "04",
-        "25",
-        "31",
-        "51",
-        "52"
       ]
     },
     {
@@ -20423,13 +19704,6 @@
         "13",
         "16",
         "24",
-        "30"
-      ]
-    },
-    {
-      "id": "sentry-1",
-      "name": "sentry",
-      "domainIds": [
         "30"
       ]
     },
@@ -20640,13 +19914,6 @@
       "name": "筛选",
       "domainIds": [
         "16"
-      ]
-    },
-    {
-      "id": "shallow-copy",
-      "name": "浅拷贝",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -20905,14 +20172,6 @@
       "name": "深度优先",
       "domainIds": [
         "53"
-      ]
-    },
-    {
-      "id": "shen-fen-ren-zheng",
-      "name": "身份认证",
-      "domainIds": [
-        "04",
-        "31"
       ]
     },
     {
@@ -21188,15 +20447,6 @@
       ]
     },
     {
-      "id": "shi-jian-wei-tuo",
-      "name": "事件委托",
-      "domainIds": [
-        "01",
-        "03",
-        "15"
-      ]
-    },
-    {
       "id": "shi-jian-xi-tong",
       "name": "事件系统",
       "domainIds": [
@@ -21222,17 +20472,6 @@
       "name": "事件序列",
       "domainIds": [
         "36"
-      ]
-    },
-    {
-      "id": "shi-jian-xun-huan",
-      "name": "事件循环",
-      "domainIds": [
-        "01",
-        "03",
-        "08",
-        "19",
-        "27"
       ]
     },
     {
@@ -21659,7 +20898,8 @@
       "id": "shu",
       "name": "树",
       "domainIds": [
-        "02"
+        "02",
+        "08"
       ]
     },
     {
@@ -21794,26 +21034,10 @@
       ]
     },
     {
-      "id": "shu-ju-ku",
-      "name": "数据库",
-      "domainIds": [
-        "19",
-        "35",
-        "53"
-      ]
-    },
-    {
       "id": "shu-ju-ku-suo-yin",
       "name": "数据库索引",
       "domainIds": [
         "53"
-      ]
-    },
-    {
-      "id": "shu-ju-lei-xing",
-      "name": "数据类型",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -22001,18 +21225,6 @@
       "name": "数字格式化",
       "domainIds": [
         "33"
-      ]
-    },
-    {
-      "id": "shu-zu",
-      "name": "数组",
-      "domainIds": [
-        "01",
-        "02",
-        "08",
-        "13",
-        "16",
-        "53"
       ]
     },
     {
@@ -22535,13 +21747,6 @@
       ]
     },
     {
-      "id": "ssr-1",
-      "name": "ssr",
-      "domainIds": [
-        "27"
-      ]
-    },
-    {
       "id": "ssr-at-edge",
       "name": "SSR at Edge",
       "domainIds": [
@@ -22623,21 +21828,13 @@
       ]
     },
     {
-      "id": "state",
+      "id": "state-2",
       "name": "state",
       "domainIds": [
         "05",
         "07",
         "15",
         "46",
-        "47"
-      ]
-    },
-    {
-      "id": "state-1",
-      "name": "State",
-      "domainIds": [
-        "05",
         "47"
       ]
     },
@@ -22660,6 +21857,9 @@
       "name": "静态资源",
       "domainIds": [
         "04",
+        "10",
+        "12",
+        "22",
         "27"
       ]
     },
@@ -22769,13 +21969,6 @@
         "01",
         "02",
         "15"
-      ]
-    },
-    {
-      "id": "string-interpolation",
-      "name": "字符串插值",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -23141,13 +22334,6 @@
       ]
     },
     {
-      "id": "tcp-ip-si-ceng-mo-xing",
-      "name": "TCP/IP 四层模型",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "tdd",
       "name": "TDD",
       "domainIds": [
@@ -23174,12 +22360,16 @@
       "id": "tech-debt",
       "name": "技术债",
       "domainIds": [
+        "13",
+        "14",
+        "21",
         "25",
         "30",
         "39",
         "41",
         "43",
-        "44"
+        "44",
+        "54"
       ]
     },
     {
@@ -23232,26 +22422,11 @@
       ]
     },
     {
-      "id": "tensorflow.js",
-      "name": "TensorFlow.js",
-      "domainIds": [
-        "35"
-      ]
-    },
-    {
       "id": "terraform",
       "name": "Terraform",
       "domainIds": [
         "12",
         "35"
-      ]
-    },
-    {
-      "id": "testing-strategy",
-      "name": "测试策略",
-      "domainIds": [
-        "28",
-        "30"
       ]
     },
     {
@@ -23291,14 +22466,6 @@
     },
     {
       "id": "three-js",
-      "name": "Three.js",
-      "domainIds": [
-        "34",
-        "50"
-      ]
-    },
-    {
-      "id": "three.js",
       "name": "Three.js",
       "domainIds": [
         "34",
@@ -23726,25 +22893,10 @@
       ]
     },
     {
-      "id": "transport-layer",
-      "name": "传输层",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
       "id": "traverse",
       "name": "Traverse",
       "domainIds": [
         "10"
-      ]
-    },
-    {
-      "id": "tree",
-      "name": "树",
-      "domainIds": [
-        "02",
-        "08"
       ]
     },
     {
@@ -24904,26 +24056,10 @@
       ]
     },
     {
-      "id": "wang-luo-mo-xing",
-      "name": "网络模型",
-      "domainIds": [
-        "04"
-      ]
-    },
-    {
-      "id": "wang-luo-qing-qiu",
-      "name": "网络请求",
-      "domainIds": [
-        "04",
-        "17",
-        "27",
-        "46"
-      ]
-    },
-    {
       "id": "wasm",
       "name": "WebAssembly",
       "domainIds": [
+        "25",
         "35",
         "36",
         "49"
@@ -24933,13 +24069,7 @@
       "id": "wasm-1",
       "name": "WASM",
       "domainIds": [
-        "35"
-      ]
-    },
-    {
-      "id": "wasm-2",
-      "name": "Wasm",
-      "domainIds": [
+        "35",
         "36"
       ]
     },
@@ -25022,6 +24152,7 @@
       "name": "Web 安全",
       "domainIds": [
         "04",
+        "05",
         "30",
         "31"
       ]
@@ -25057,16 +24188,6 @@
       ]
     },
     {
-      "id": "web-security",
-      "name": "Web 安全",
-      "domainIds": [
-        "04",
-        "05",
-        "30",
-        "31"
-      ]
-    },
-    {
       "id": "web-security-1",
       "name": "web-security",
       "domainIds": [
@@ -25092,14 +24213,6 @@
         "36",
         "49",
         "51"
-      ]
-    },
-    {
-      "id": "webassembly",
-      "name": "WebAssembly",
-      "domainIds": [
-        "25",
-        "49"
       ]
     },
     {
@@ -25162,13 +24275,6 @@
         "10",
         "12",
         "21",
-        "27"
-      ]
-    },
-    {
-      "id": "webpack-1",
-      "name": "webpack",
-      "domainIds": [
         "27"
       ]
     },
@@ -25304,15 +24410,6 @@
         "30",
         "31",
         "33"
-      ]
-    },
-    {
-      "id": "wei-ren-wu",
-      "name": "微任务",
-      "domainIds": [
-        "01",
-        "03",
-        "16"
       ]
     },
     {
@@ -25794,6 +24891,7 @@
         "05",
         "19",
         "24",
+        "25",
         "35",
         "53"
       ]
@@ -26128,15 +25226,6 @@
       ]
     },
     {
-      "id": "xie-shang-huan-cun",
-      "name": "协商缓存",
-      "domainIds": [
-        "03",
-        "04",
-        "27"
-      ]
-    },
-    {
       "id": "xie-tong",
       "name": "协同",
       "domainIds": [
@@ -26410,6 +25499,7 @@
         "21",
         "23",
         "26",
+        "27",
         "29",
         "30",
         "34",
@@ -26599,13 +25689,6 @@
       ]
     },
     {
-      "id": "xuan-ran-liu-cheng",
-      "name": "渲染流程",
-      "domainIds": [
-        "27"
-      ]
-    },
-    {
       "id": "xuan-ran-liu-shui-xian",
       "name": "渲染流水线",
       "domainIds": [
@@ -26732,7 +25815,8 @@
       "name": "循环依赖",
       "domainIds": [
         "01",
-        "11"
+        "11",
+        "23"
       ]
     },
     {
@@ -26813,14 +25897,6 @@
       "name": "研发效率",
       "domainIds": [
         "22"
-      ]
-    },
-    {
-      "id": "yan-ge-mo-shi",
-      "name": "严格模式",
-      "domainIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -27027,17 +26103,6 @@
       "name": "业务组件",
       "domainIds": [
         "14"
-      ]
-    },
-    {
-      "id": "yi-bu",
-      "name": "异步",
-      "domainIds": [
-        "01",
-        "13",
-        "15",
-        "19",
-        "47"
       ]
     },
     {
@@ -27824,13 +26889,6 @@
       ]
     },
     {
-      "id": "yuan-bian-cheng",
-      "name": "元编程",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "yuan-cheng-huan-cun",
       "name": "远程缓存",
       "domainIds": [
@@ -28200,6 +27258,8 @@
       "domainIds": [
         "04",
         "05",
+        "12",
+        "23",
         "25",
         "31",
         "35",
@@ -28428,13 +27488,6 @@
       ]
     },
     {
-      "id": "zheng-ze-biao-da-shi",
-      "name": "正则表达式",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "zhi-biao",
       "name": "指标",
       "domainIds": [
@@ -28477,13 +27530,6 @@
       "domainIds": [
         "41",
         "46"
-      ]
-    },
-    {
-      "id": "zhi-hang-shang-xia-wen",
-      "name": "执行上下文",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -29407,13 +28453,6 @@
       ]
     },
     {
-      "id": "zi-dong-zhi-hang-qi",
-      "name": "自动执行器",
-      "domainIds": [
-        "01"
-      ]
-    },
-    {
       "id": "zi-duan-mo-xing",
       "name": "字段模型",
       "domainIds": [
@@ -29460,13 +28499,6 @@
       "name": "字符串替换",
       "domainIds": [
         "18"
-      ]
-    },
-    {
-      "id": "zi-fu-chuan-xiao-yan",
-      "name": "字符串校验",
-      "domainIds": [
-        "01"
       ]
     },
     {
@@ -30071,14 +29103,6 @@
       "name": "作品集",
       "domainIds": [
         "55"
-      ]
-    },
-    {
-      "id": "zuo-yong-yu",
-      "name": "作用域",
-      "domainIds": [
-        "01",
-        "10"
       ]
     },
     {

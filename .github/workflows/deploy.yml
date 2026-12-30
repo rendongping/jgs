@@ -34,6 +34,10 @@ jobs:
         working-directory: website
         run: npm ci
 
+      - name: Audit content and dependencies
+        working-directory: website
+        run: npm run audit && npm audit --audit-level=high --registry=https://registry.npmjs.org
+
       - name: Build website
         working-directory: website
         env:

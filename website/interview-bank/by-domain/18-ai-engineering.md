@@ -2116,7 +2116,7 @@ A/B 测试方法：
 
 ---
 
-## 架构题（113 道）{#architect}
+## 架构题（43 道）{#architect}
 
 <a id="FB-18-SD-R-025"></a>
 ### FB-18-SD-R-025：如何设计一个前端 AI Copilot 的架构？

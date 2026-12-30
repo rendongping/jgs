@@ -1774,7 +1774,7 @@
 - [FB-02-CO-P-005 什么是 Declaration Merging（声明合并）？](../by-domain/02-typescript.md#FB-02-CO-P-005)
 - [FB-02-CO-P-006 什么是 Module Augmentation（模块增强）？](../by-domain/02-typescript.md#FB-02-CO-P-006)
 - [FB-02-CO-P-007 什么是 Variance（型变）？请解释协变、逆变、双变和不变。](../by-domain/02-typescript.md#FB-02-CO-P-007)
-- [FB-02-CO-P-008 TypeScript 的类型兼容性是基于名义类型还是结构类型？](../by-domain/02-typescript.md#FB-02-CO-P-008)
+- [FB-02-CO-P-015 TypeScript 的类型兼容性是基于名义类型还是结构类型？](../by-domain/02-typescript.md#FB-02-CO-P-015)
 - [FB-02-CO-P-009 `tsconfig.json` 中的 `strict` 模式包含哪些选项？](../by-domain/02-typescript.md#FB-02-CO-P-009)
 - [FB-02-CO-P-010 Declaration Files（.d.ts）的作用是什么？](../by-domain/02-typescript.md#FB-02-CO-P-010)
 - [FB-02-CO-P-011 解释 TypeScript 的协变、逆变、双向协变和不变，并举例子。](../by-domain/02-typescript.md#FB-02-CO-P-011)

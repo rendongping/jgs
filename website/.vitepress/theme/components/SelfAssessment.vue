@@ -92,6 +92,8 @@
       </table>
     </div>
 
+    <AssessmentMobileList :domains=domains :evidenceFor=evidenceFor />
+
     <div class="assessment-actions">
       <button class="action-btn" @click="resetRatings">重置评估</button>
       <button class="action-btn primary" @click="saveRatings">保存评估</button>
@@ -112,6 +114,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
+import AssessmentMobileList from './AssessmentMobileList.vue';
 
 const levelLabels = ['了解', '理解', '应用', '分析', '评估', '创造'];
 const levelDescriptions = [
@@ -527,7 +530,13 @@ const levelGroups = [
   { name: '领导力层', key: 'level04', ids: domains.filter(d => d.level === 4).map(d => d.id) },
 ];
 
-const { data, setRating: saveRating, exportData, importData, resetData } = useLearningData();
+const {
+  data,
+  setRating: saveRating,
+  exportRatings: exportAssessmentData,
+  importRatings: importAssessmentData,
+  resetRatings: clearRatings,
+} = useLearningData();
 const isClient = ref(false);
 const radarChartRef = ref(null);
 const fileInputRef = ref(null);
@@ -561,7 +570,7 @@ const levelAverages = computed(() => {
 const weakAreas = computed(() => {
   return domains
     .map(d => ({ ...d, score: ratings.value[d.id] || 0 }))
-    .filter(d => d.score <= 2)
+    .filter(d => d.score > 0 && d.score <= 2)
     .sort((a, b) => a.score - b.score)
     .slice(0, 5)
     .map(d => ({ id: d.id, name: d.name, link: d.link }));
@@ -588,7 +597,7 @@ function resetRatings() {
   if (typeof window !== 'undefined' && !window.confirm('确定要重置所有评估结果吗？')) {
     return;
   }
-  resetData();
+  clearRatings();
   updateRadarChart();
 }
 
@@ -600,7 +609,7 @@ function saveRatings() {
 
 function exportRatings() {
   if (typeof window === 'undefined') return;
-  const blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(exportAssessmentData(), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -621,7 +630,7 @@ function importRatings(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      importData(e.target.result);
+      importAssessmentData(e.target.result);
       updateRadarChart();
       if (typeof window !== 'undefined') {
         window.alert('评估数据导入成功');
@@ -1009,4 +1018,16 @@ onUnmounted(() => {
     gap: 8px;
   }
 }
+
+
+
+@media (max-width: 768px) {
+  .assessment-table-wrapper {
+    display: none;
+  }
+  .assessment-actions button {
+    min-height: 44px;
+  }
+}
+
 </style>

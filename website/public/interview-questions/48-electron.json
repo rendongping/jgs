@@ -1,0 +1,1768 @@
+{
+  "domain": "48",
+  "domainName": "Electron",
+  "total": 54,
+  "questions": [
+    {
+      "id": "FB-48-CO-B-001",
+      "title": "Electron 主进程与渲染进程有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "通信"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明 Electron 中主进程（Main Process）与渲染进程（Renderer Process）的职责、运行环境及通信方式。",
+      "answer": "1. **核心要点**\n   - 一个 Electron 应用有且只有一个主进程，负责应用生命周期、窗口管理与系统级 API 调用。\n   - 每个 `BrowserWindow` 会创建一个独立的渲染进程，负责运行页面 JavaScript、渲染 UI。\n   - 两者通过 IPC（Inter-Process Communication）交换数据，渲染进程默认不能直接访问 Node.js 和系统 API。\n\n2. **详细解释**\n\n   | 维度 | 主进程 | 渲染进程 |\n   |------|--------|----------|\n   | 入口 | `package.json` 中的 `main` 字段 | `BrowserWindow.loadURL/loadFile` 加载的 HTML |\n   | 运行环境 | Node.js + Chromium 嵌入层 | Chromium 渲染引擎 |\n   | 权限 | 可访问文件、网络、系统 API、原生模块 | 默认只能访问 Web API，Node 能力受 `webPreferences` 控制 |\n   | 崩溃影响 | 主进程崩溃会导致应用退出 | 单个渲染进程崩溃通常只影响对应窗口 |\n   | 数量 | 全局唯一 | 通常每个窗口一个，可配置多窗口复用 |\n\n3. **代码示例**\n\n   ```js\n   // main.js（主进程）\n   const { app, BrowserWindow, ipcMain } = require('electron');\n\n   function createWindow() {\n     const win = new BrowserWindow({\n       width: 800,\n       height: 600,\n       webPreferences: {\n         preload: `${__dirname}/preload.js`,\n         contextIsolation: true,\n         nodeIntegration: false,\n       },\n     });\n     win.loadFile('index.html');\n   }\n\n   app.whenReady().then(createWindow);\n   ```\n\n4. **最佳实践**\n   - 敏感操作（文件读写、数据库、网络请求）尽量放在主进程或受控的 preload 脚本中。\n   - 渲染进程应通过 `contextBridge` 暴露的有限 API 与主进程通信，遵循最小权限原则。",
+      "scoring": "- 能准确区分主进程与渲染进程的职责（40%）\n- 能说明两者运行环境与权限差异（30%）\n- 能指出通过 IPC 通信并提及安全隔离（30%）",
+      "mistakes": "- 认为渲染进程默认可以像 Node.js 一样使用 `fs`、`path`。\n- 把主进程当作“后台线程”，混淆进程与线程概念。\n- 忽略主进程崩溃会导致整个应用退出。",
+      "followUps": "- 如果渲染进程需要读取本地文件，应该怎么做？\n- `nodeIntegration: true` 会带来哪些安全风险？",
+      "related": "- [FB-48-CO-B-005 contextIsolation 与 nodeIntegration](#FB-48-CO-B-005)\n- [FB-48-CD-B-006 手写简单 IPC 调用](#FB-48-CD-B-006)",
+      "resources": "- [Electron 官方文档 - 进程模型](https://www.electronjs.org/docs/latest/tutorial/process-model)\n- [Electron 安全最佳实践](https://www.electronjs.org/docs/latest/tutorial/security)",
+      "oralAnswer": "> Electron 里主进程只有一个，跑的是 Node.js，管应用生命周期、创建窗口和调系统 API；渲染进程是每个 BrowserWindow 对应一个，跑页面 JS、渲染 UI。两者不能直接共享数据，要通过 IPC 通信。为了安全，渲染进程默认不能直接用 Node.js API，需要走 preload 和 contextBridge。\n\n---\n\n<a id=\"FB-48-CO-B-002\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-001"
+    },
+    {
+      "id": "FB-48-CO-B-002",
+      "title": "Electron 应用的启动流程是怎样的？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "2-3 分钟",
+      "description": "请描述一个 Electron 应用从执行到窗口显示的主要流程，并说明 `app` 模块中常用生命周期事件的作用。",
+      "answer": "1. **核心要点**\n   - Electron 启动时先进入主进程，读取 `package.json` 的 `main` 字段加载入口脚本。\n   - 主进程等待 `app.whenReady()` 后创建 `BrowserWindow` 并加载页面。\n   - 常用生命周期事件包括 `ready`、`window-all-closed`、`activate`、`before-quit`、`quit`。\n\n2. **详细解释**\n\n   典型启动流程：\n\n   ```text\n   执行 electron . → 启动主进程 → 加载 main.js\n   → app.whenReady() 触发 → 创建 BrowserWindow\n   → loadFile/loadURL 加载页面 → 渲染进程启动 → 窗口显示\n   ```\n\n   常用事件：\n   - `ready` / `whenReady()`：应用初始化完成，可以安全创建窗口。\n   - `window-all-closed`：所有窗口关闭时触发；Windows/Linux 通常退出应用，macOS 通常保持运行。\n   - `activate`：macOS 点击 Dock 或重新激活应用时触发，用于重新创建窗口。\n   - `before-quit` / `quit`：应用即将退出 / 已经退出，用于清理资源。\n\n3. **代码示例**\n\n   ```js\n   const { app, BrowserWindow } = require('electron');\n\n   function createWindow() {\n     const win = new BrowserWindow({ width: 800, height: 600 });\n     win.loadFile('index.html');\n   }\n\n   app.whenReady().then(createWindow);\n\n   app.on('window-all-closed', () => {\n     if (process.platform !== 'darwin') app.quit();\n   });\n\n   app.on('activate', () => {\n     if (BrowserWindow.getAllWindows().length === 0) createWindow();\n   });\n   ```\n\n4. **最佳实践**\n   - 使用 `app.whenReady()` 而不是 `app.on('ready', ...)`，避免事件已触发导致回调不执行。\n   - macOS 与 Windows/Linux 的窗口关闭行为不同，需要分别处理。",
+      "scoring": "- 能按顺序描述启动流程（40%）\n- 能说明 `whenReady`、`window-all-closed`、`activate` 的作用（40%）\n- 能写出跨平台兼容的处理（20%）",
+      "mistakes": "- 在 `app.whenReady()` 之前就创建 `BrowserWindow`。\n- macOS 上点击 Dock 图标无法重新打开窗口。\n- 混淆 `before-quit` 和 `will-quit` 的触发时机。",
+      "followUps": "- `app.whenReady()` 返回 Promise 有什么好处？\n- 如果需要在启动时只运行单个实例，应该怎么做？",
+      "related": "- [FB-48-CO-B-003 BrowserWindow 常用配置](#FB-48-CO-B-003)\n- [FB-48-SC-A-004 多窗口管理](#FB-48-SC-A-004)",
+      "resources": "- [Electron app 模块文档](https://www.electronjs.org/docs/latest/api/app)",
+      "oralAnswer": "> Electron 启动时先跑主进程，读取 package.json 里的 main 字段进入 main.js；等 app.whenReady() 触发后创建 BrowserWindow，加载页面，渲染进程启动，窗口显示。常用事件有 window-all-closed，所有窗口关掉时退出应用，但 macOS 一般不退；activate 是 macOS 重新点 Dock 时用来再创建窗口。\n\n---\n\n<a id=\"FB-48-CO-B-003\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-002"
+    },
+    {
+      "id": "FB-48-CO-B-003",
+      "title": "BrowserWindow 有哪些常用配置项？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "用户体验"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请列举 `BrowserWindow` 中常用的配置项，并说明 `webPreferences` 下关键安全相关选项的作用。",
+      "answer": "1. **核心要点**\n   - `BrowserWindow` 用于创建应用窗口，其配置影响窗口外观、行为及渲染进程能力。\n   - `webPreferences` 决定渲染进程的安全模型与可用能力，是最需要重点关注的配置区域。\n\n2. **详细解释**\n\n   常用窗口配置：\n\n   | 配置项 | 作用 |\n   |--------|------|\n   | `width` / `height` | 窗口初始尺寸 |\n   | `minWidth` / `minHeight` | 最小尺寸 |\n   | `x` / `y` | 窗口初始位置 |\n   | `show` | 是否立即显示；可配合 `ready-to-show` 事件避免白屏 |\n   | `frame` | 是否显示系统标题栏；false 用于自定义标题栏 |\n   | `transparent` | 是否支持透明背景 |\n   | `alwaysOnTop` | 是否置顶 |\n   | `icon` | 窗口图标 |\n   | `titleBarStyle` | macOS 标题栏样式 |\n\n   `webPreferences` 关键安全项：\n\n   | 配置项 | 推荐值 | 说明 |\n   |--------|--------|------|\n   | `preload` | 必填（需要时） | 指定 preload 脚本路径 |\n   | `contextIsolation` | `true` | 隔离 preload 与页面 JS 上下文 |\n   | `nodeIntegration` | `false` | 禁止渲染进程直接使用 Node.js |\n   | `sandbox` | `true` | 启用 Chromium 沙箱 |\n   | `webSecurity` | `true` | 禁止跨域等不安全 Web 行为 |\n   | `allowRunningInsecureContent` | `false` | 禁止 HTTPS 页面加载 HTTP 资源 |\n\n3. **代码示例**\n\n   ```js\n   const win = new BrowserWindow({\n     width: 1200,\n     height: 800,\n     show: false,\n     webPreferences: {\n       preload: `${__dirname}/preload.js`,\n       contextIsolation: true,\n       nodeIntegration: false,\n       sandbox: true,\n       webSecurity: true,\n     },\n   });\n\n   win.once('ready-to-show', () => win.show());\n   ```\n\n4. **最佳实践**\n   - 生产环境务必开启 `contextIsolation` 并关闭 `nodeIntegration`。\n   - 使用 `ready-to-show` 事件后再显示窗口，提升首屏体验。",
+      "scoring": "- 能列举 4 个以上常用窗口配置（40%）\n- 能说明 `webPreferences` 中安全相关选项（40%）\n- 能给出 `show` + `ready-to-show` 的最佳实践（20%）",
+      "mistakes": "- 将 `nodeIntegration` 设为 `true` 以图方便。\n- 忽略 `contextIsolation`，导致页面脚本可篡改 preload 全局对象。\n- 在 `show: true` 时直接加载大量资源，造成白屏。",
+      "followUps": "- `frame: false` 后如何实现窗口拖拽和关闭按钮？\n- `sandbox: true` 对 preload 脚本有什么影响？",
+      "related": "- [FB-48-CO-B-004 preload 脚本](#FB-48-CO-B-004)\n- [FB-48-SE-A-003 安全最佳实践](#FB-48-SE-A-003)",
+      "resources": "- [BrowserWindow API 文档](https://www.electronjs.org/docs/latest/api/browser-window)",
+      "oralAnswer": "> BrowserWindow 配置分两类：一类是窗口外观和行为，比如 width、height、show、frame、alwaysOnTop；另一类是 webPreferences，决定渲染进程能力。安全方面要重点关注 contextIsolation 开 true、nodeIntegration 关 false、sandbox 开 true、webSecurity 开 true。另外推荐 show 先设 false，等 ready-to-show 再显示，避免白屏。\n\n---\n\n<a id=\"FB-48-CO-B-004\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-003"
+    },
+    {
+      "id": "FB-48-CO-B-004",
+      "title": "preload 脚本是什么？为什么要使用它？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "沙箱"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 Electron 中 preload 脚本的作用、执行时机，以及它为什么是实现安全 IPC 的关键。",
+      "answer": "1. **核心要点**\n   - preload 脚本在页面脚本执行之前加载，运行在渲染进程中，但拥有访问部分 Electron/Node API 的权限。\n   - 它作为渲染进程与主进程之间的“受控桥梁”，通过 `contextBridge` 向页面暴露有限、白名单化的能力。\n\n2. **详细解释**\n   - 执行时机：preload 在 DOM 构建前、页面 JS 执行前运行。\n   - 权限差异：preload 可以访问 `ipcRenderer`、`process` 等 Electron API；页面脚本默认不能。\n   - 安全作用：将“需要 Node/Electron 能力”的操作收敛到 preload，渲染进程只调用暴露的接口，降低攻击面。\n   - 配合 `contextIsolation: true` 时，preload 与页面运行在不同 V8 上下文中，页面无法直接读取或篡改 preload 内部变量。\n\n3. **代码示例**\n\n   ```js\n   // preload.js\n   const { contextBridge, ipcRenderer } = require('electron');\n\n   contextBridge.exposeInMainWorld('electronAPI', {\n     readConfig: (key) => ipcRenderer.invoke('read-config', key),\n   });\n   ```\n\n   ```js\n   // renderer.js\n   window.electronAPI.readConfig('theme').then((value) => {\n     console.log(value);\n   });\n   ```\n\n4. **最佳实践**\n   - preload 中只暴露最小必要 API，禁止暴露 `ipcRenderer.sendSync`、shell 打开任意 URL 等高危能力。\n   - 对 IPC 频道做白名单校验，避免页面调用未授权的频道。",
+      "scoring": "- 能说明 preload 的执行时机和运行环境（30%）\n- 能理解 preload 作为安全桥梁的作用（40%）\n- 能写出使用 `contextBridge` 暴露 API 的示例（30%）",
+      "mistakes": "- 把大量业务逻辑写到 preload，使其变成“第二主进程”。\n- 在 preload 中直接挂载对象到 `window`，未使用 `contextBridge`。\n- 暴露 `ipcRenderer` 全部能力给页面。",
+      "followUps": "- `contextIsolation` 关闭时，preload 如何向页面暴露对象？为什么不推荐？\n- preload 脚本能不能直接操作 DOM？",
+      "related": "- [FB-48-CO-B-005 contextIsolation 与 nodeIntegration](#FB-48-CO-B-005)\n- [FB-48-CD-A-002 用 contextBridge 暴露安全 API](#FB-48-CD-A-002)",
+      "resources": "- [Electron preload 脚本文档](https://www.electronjs.org/docs/latest/tutorial/tutorial-preload)",
+      "oralAnswer": "> preload 是在页面 JS 之前运行的一个脚本，它还在渲染进程里，但能访问 Electron 和 Node 的部分 API。我们用它来做渲染进程和主进程之间的安全桥梁：在 preload 里通过 contextBridge 把需要的能力挂到 window 上，页面只能调用这些暴露出来的方法，不能直接访问 ipcRenderer。这样攻击面就小很多。\n\n---\n\n<a id=\"FB-48-CO-B-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-004"
+    },
+    {
+      "id": "FB-48-CO-B-005",
+      "title": "contextIsolation 和 nodeIntegration 各有什么作用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "沙箱"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 `webPreferences` 中 `contextIsolation` 与 `nodeIntegration` 的含义、默认值及安全影响。",
+      "answer": "1. **核心要点**\n   - `contextIsolation` 决定 preload 脚本与页面脚本是否共享同一个 JavaScript 上下文。\n   - `nodeIntegration` 决定渲染进程是否可以直接使用 Node.js API。\n   - 现代 Electron 推荐 `contextIsolation: true`、`nodeIntegration: false`。\n\n2. **详细解释**\n\n   | 配置项 | `contextIsolation` | `nodeIntegration` |\n   |--------|--------------------|--------------------|\n   | 含义 | 是否将 preload 运行在独立的 V8 上下文中 | 是否将 Node.js 注入到渲染进程全局 |\n   | 默认值 | Electron 12+ 为 `true` | `false` |\n   | 安全影响 | true 时页面无法污染 preload 全局变量 | false 时页面无法直接使用 `require('fs')` 等 |\n   | 使用场景 | 需要保护 preload 内部逻辑时使用 | 仅在受信任、无用户内容的场景才开启 |\n\n   危险组合：`nodeIntegration: true` + `contextIsolation: false` 会让页面脚本获得完整 Node.js 能力，任意 XSS 都可演变为任意代码执行。\n\n3. **代码示例**\n\n   ```js\n   const win = new BrowserWindow({\n     webPreferences: {\n       contextIsolation: true,\n       nodeIntegration: false,\n       preload: `${__dirname}/preload.js`,\n     },\n   });\n   ```\n\n4. **最佳实践**\n   - 永远不要为加载远程或不可信内容的窗口关闭 `contextIsolation` 或开启 `nodeIntegration`。\n   - 如果旧代码依赖 `require`，应迁移到 `contextBridge` + `ipcRenderer.invoke`。",
+      "scoring": "- 能准确解释两个配置的含义（40%）\n- 能说明默认值和安全影响（30%）\n- 能指出危险组合及迁移方案（30%）",
+      "mistakes": "- 认为 `nodeIntegration: false` 后 preload 也不能用 Node.js API。\n- 把 `contextIsolation` 关闭后直接用 `window.api = { ... }` 暴露能力。\n- 为兼容旧版本同时开启 `nodeIntegration` 和 `contextIsolation: false`。",
+      "followUps": "- `contextIsolation: true` 时，preload 中的全局变量页面能访问到吗？\n- 如果业务确实需要渲染进程使用 Node API，有哪些更安全的替代方案？",
+      "related": "- [FB-48-CO-B-004 preload 脚本](#FB-48-CO-B-004)\n- [FB-48-SE-A-003 安全最佳实践](#FB-48-SE-A-003)",
+      "resources": "- [Electron contextIsolation 文档](https://www.electronjs.org/docs/latest/tutorial/context-isolation)\n- [Electron nodeIntegration 文档](https://www.electronjs.org/docs/latest/tutorial/security#2-do-not-enable-nodejs-integration-for-remote-content)",
+      "oralAnswer": "> contextIsolation 控制 preload 和页面脚本是不是在同一个 JS 上下文里。设为 true 时，它们互相隔离，页面污染不了 preload 里的东西。nodeIntegration 控制渲染进程能不能直接用 Node.js API，默认 false。推荐 contextIsolation true、nodeIntegration false。如果两者都关掉，XSS 就可能直接执行任意 Node 代码，非常危险。\n\n---\n\n<a id=\"FB-48-CD-B-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-005"
+    },
+    {
+      "id": "FB-48-CD-B-006",
+      "title": "请手写一个渲染进程调用主进程的完整 IPC 示例",
+      "type": "CD",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "通信"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请写出主进程、preload 脚本和渲染进程三方协作，实现“渲染进程向主进程请求用户数据并等待返回”的代码。",
+      "answer": "1. **核心要点**\n   - 主进程使用 `ipcMain.handle` 注册异步处理函数。\n   - preload 通过 `contextBridge` 暴露一个调用方法。\n   - 渲染进程调用暴露的 API，得到 Promise 结果。\n\n2. **代码示例**\n\n   ```js\n   // main.js\n   const { app, BrowserWindow, ipcMain } = require('electron');\n   const path = require('path');\n\n   ipcMain.handle('get-user', async (event, userId) => {\n     // 模拟查询\n     return { id: userId, name: 'Alice' };\n   });\n\n   function createWindow() {\n     const win = new BrowserWindow({\n       width: 800,\n       height: 600,\n       webPreferences: {\n         preload: path.join(__dirname, 'preload.js'),\n         contextIsolation: true,\n         nodeIntegration: false,\n       },\n     });\n     win.loadFile('index.html');\n   }\n\n   app.whenReady().then(createWindow);\n   ```\n\n   ```js\n   // preload.js\n   const { contextBridge, ipcRenderer } = require('electron');\n\n   contextBridge.exposeInMainWorld('electronAPI', {\n     getUser: (userId) => ipcRenderer.invoke('get-user', userId),\n   });\n   ```\n\n   ```html\n   <!-- index.html -->\n   <script>\n     window.electronAPI.getUser(42).then((user) => {\n       console.log(user); // { id: 42, name: 'Alice' }\n     });\n   </script>\n   ```\n\n3. **最佳实践**\n   - 使用 `invoke/handle` 替代 `send/on` 的请求响应模式，代码更直观且避免事件泄漏。\n   - preload 中应避免将 `ipcRenderer` 整体暴露，只暴露具体方法。",
+      "scoring": "- 主进程正确使用 `ipcMain.handle`（30%）\n- preload 正确使用 `contextBridge` 暴露方法（30%）\n- 渲染进程调用方式正确（20%）\n- 安全选项配置正确（20%）",
+      "mistakes": "- 主进程用 `ipcMain.on` 处理请求但没有通过 `event.reply` 返回结果。\n- preload 直接写 `window.api = { ... }` 而不是使用 `contextBridge`。\n- 渲染进程直接 `require('electron')`，忽略 `nodeIntegration` 限制。",
+      "followUps": "- 如果主进程处理耗时很长，渲染进程如何取消这次调用？\n- 多个渲染进程同时调用同一个 handle，主进程如何区分来源？",
+      "related": "- [FB-48-CO-A-001 IPC 通信方式](#FB-48-CO-A-001)\n- [FB-48-CD-A-002 用 contextBridge 暴露安全 API](#FB-48-CD-A-002)",
+      "resources": "- [ipcMain 文档](https://www.electronjs.org/docs/latest/api/ipc-main)\n- [ipcRenderer 文档](https://www.electronjs.org/docs/latest/api/ipc-renderer)",
+      "oralAnswer": "> 主进程用 ipcMain.handle 注册一个叫 get-user 的处理器，返回用户数据；preload 里通过 contextBridge 暴露一个 getUser 方法，内部调用 ipcRenderer.invoke('get-user', userId)；渲染进程直接调 window.electronAPI.getUser，拿到 Promise 结果。推荐用 invoke/handle，比 send/on 更直观，也不容易漏掉返回。\n\n---\n\n<a id=\"FB-48-CO-B-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CD-B-006"
+    },
+    {
+      "id": "FB-48-CO-B-007",
+      "title": "Electron 中如何调试主进程和渲染进程？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "调试"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请分别说明 Electron 主进程与渲染进程的调试方式，并推荐一种高效的开发调试工作流。",
+      "answer": "1. **核心要点**\n   - 渲染进程调试与 Chrome 类似，可直接打开 DevTools。\n   - 主进程调试需要借助 `--inspect` 参数或 VSCode 的 attach 配置。\n\n2. **详细解释**\n\n   渲染进程：\n   - 代码中调用 `win.webContents.openDevTools()`。\n   - 或使用快捷键 `Ctrl+Shift+I` / `Cmd+Option+I`。\n   - DevTools 中可查看 Elements、Console、Network、Performance、Memory 等面板。\n\n   主进程：\n   - 启动时添加 `--inspect=5858`：\n     ```bash\n     electron --inspect=5858 .\n     ```\n   - 在 Chrome 中打开 `chrome://inspect` 并连接。\n   - 或在 VSCode `launch.json` 中配置 attach：\n     ```json\n     {\n       \"type\": \"node\",\n       \"request\": \"attach\",\n       \"name\": \"Attach to Main Process\",\n       \"port\": 5858,\n       \"restart\": true,\n       \"sourceMaps\": true\n     }\n     ```\n\n   preload 脚本：\n   - 可在 preload 中打 `console.log`，日志会出现在对应窗口的 DevTools Console。\n\n3. **最佳实践**\n   - 开发环境使用 `electronmon` 或 `nodemon` 自动重启主进程。\n   - 渲染进程使用热更新（如 Vite + `vite-plugin-electron`）。\n   - 生产环境关闭 DevTools，避免暴露源码。",
+      "scoring": "- 能说出渲染进程打开 DevTools 的方法（30%）\n- 能说明主进程 `--inspect` 调试方式（30%）\n- 能给出 VSCode attach 配置或高效工作流（40%）",
+      "mistakes": "- 只会在渲染进程打断点，不知道主进程怎么调试。\n- 生产包中忘记关闭 DevTools。\n- 调试主进程时端口冲突没有检查。",
+      "followUps": "- 如何在 preload 脚本中打断点？\n- 调试生产环境崩溃时，你会采用哪些手段？",
+      "related": "- [FB-48-CO-B-002 启动流程](#FB-48-CO-B-002)\n- [FB-48-CP-P-006 崩溃报告与错误监控](#FB-48-CP-P-006)",
+      "resources": "- [Electron 调试指南](https://www.electronjs.org/docs/latest/tutorial/debugging-main-process)",
+      "oralAnswer": "> 渲染进程调试最简单，直接 win.webContents.openDevTools() 或者按快捷键，和 Chrome 一样。主进程要启动时加 --inspect=5858，然后在 Chrome 的 chrome://inspect 连上，或者在 VSCode 里配 attach。preload 里的 console.log 会出现在对应窗口的 Console 里。开发时可以用 electronmon 自动重启主进程，渲染用 Vite 热更新。\n\n---\n\n<a id=\"FB-48-CO-B-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-007"
+    },
+    {
+      "id": "FB-48-CO-B-008",
+      "title": "Menu、Tray 和 Notification 的基本用法是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "用户体验"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明 Electron 中应用菜单（Menu）、系统托盘（Tray）和通知（Notification）的基本用法及平台差异。",
+      "answer": "1. **核心要点**\n   - Menu 用于构建应用菜单和上下文菜单。\n   - Tray 用于在系统托盘/菜单栏显示图标和菜单。\n   - Notification 用于发送系统通知，通常由主进程发起。\n\n2. **详细解释**\n\n   应用菜单：\n   ```js\n   const { Menu } = require('electron');\n   const template = [\n     {\n       label: 'File',\n       submenu: [\n         { label: 'Open', click: () => { /* ... */ } },\n         { role: 'quit' },\n       ],\n     },\n   ];\n   Menu.setApplicationMenu(Menu.buildFromTemplate(template));\n   ```\n\n   系统托盘：\n   ```js\n   const { Tray, Menu } = require('electron');\n   const tray = new Tray('/path/to/icon.png');\n   const contextMenu = Menu.buildFromTemplate([\n     { label: 'Show', click: () => win.show() },\n     { label: 'Quit', click: () => app.quit() },\n   ]);\n   tray.setToolTip('My App');\n   tray.setContextMenu(contextMenu);\n   ```\n\n   通知：\n   ```js\n   const { Notification } = require('electron');\n   new Notification({ title: 'Hello', body: 'You have a message' }).show();\n   ```\n\n3. **平台差异**\n   - macOS：应用菜单默认显示在屏幕顶部；Tray 图标显示在菜单栏；通知需要 app bundle ID。\n   - Windows：Tray 在任务栏右下角；通知需要应用被固定到开始屏幕或具有有效签名。\n   - Linux：通知依赖桌面环境（GNOME/KDE）和 `libnotify`。\n\n4. **最佳实践**\n   - 主进程负责创建 Menu、Tray、Notification，避免渲染进程直接调用系统级 UI。\n   - 使用 `role` 遵循平台原生语义（如 `copy`、`paste`、`quit`）。",
+      "scoring": "- 能分别说明 Menu、Tray、Notification 的作用（40%）\n- 能写出基本使用示例（30%）\n- 能提及平台差异和最佳实践（30%）",
+      "mistakes": "- 在渲染进程中直接创建 Tray 或 Notification。\n- macOS 上最小化到托盘后点击 Dock 无法恢复窗口。\n- 忽略不同平台通知权限和图标尺寸要求。",
+      "followUps": "- 如何实现点击托盘图标显示/隐藏窗口？\n- 通知点击后如何激活对应窗口？",
+      "related": "- [FB-48-SC-A-004 多窗口管理](#FB-48-SC-A-004)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Menu 文档](https://www.electronjs.org/docs/latest/api/menu)\n- [Tray 文档](https://www.electronjs.org/docs/latest/api/tray)\n- [Notification 文档](https://www.electronjs.org/docs/latest/api/notification)",
+      "oralAnswer": "> Menu 是应用菜单，用 Menu.buildFromTemplate 和 Menu.setApplicationMenu 设置；Tray 是系统托盘图标，创建 Tray 实例并设置右键菜单；Notification 是系统通知，主进程 new Notification 然后 show。平台差异要注意：macOS 菜单在顶部，Windows 托盘在右下角，通知权限和签名要求也不一样。这些一般都在主进程做。\n\n---",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-008"
+    },
+    {
+      "id": "FB-48-CO-A-001",
+      "title": "Electron IPC 有哪些通信方式？如何选择？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "通信"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请介绍 Electron 中常见的 IPC 通信方式，包括 `ipcRenderer.send`、`ipcRenderer.invoke`、`ipcMain.on`、`ipcMain.handle` 等，并说明各自的适用场景。",
+      "answer": "1. **核心要点**\n   - IPC 通信分为“单向发送”和“请求-响应”两种模式。\n   - `send/on` 适合事件广播或无需返回结果的场景。\n   - `invoke/handle` 适合需要返回 Promise 的调用，语义更接近函数调用。\n   - `remote` 模块已废弃，应避免使用。\n\n2. **详细解释**\n\n   | 方式 | 调用方 | 处理方 | 返回值 | 适用场景 |\n   |------|--------|--------|--------|----------|\n   | `ipcRenderer.send(channel, ...args)` | 渲染进程 | `ipcMain.on(channel, handler)` | 无 | 通知主进程执行某个动作 |\n   | `ipcRenderer.invoke(channel, ...args)` | 渲染进程 | `ipcMain.handle(channel, handler)` | Promise | 需要等待结果，如读取配置、查询数据 |\n   | `webContents.send(channel, ...args)` | 主进程 | `ipcRenderer.on(channel, handler)` | 无 | 主进程向指定渲染进程广播 |\n   | `ipcRenderer.once(channel, handler)` | 渲染进程 | - | 无 | 只监听一次，避免内存泄漏 |\n\n3. **代码示例**\n\n   ```js\n   // 单向发送\n   // renderer\n   window.electronAPI.sendLog('page-mounted');\n\n   // main\n   ipcMain.on('log', (event, message) => {\n     logger.info(message);\n   });\n   ```\n\n   ```js\n   // 请求-响应\n   // renderer\n   const user = await window.electronAPI.getUser(1);\n\n   // main\n   ipcMain.handle('get-user', async (event, id) => {\n     return db.users.findById(id);\n   });\n   ```\n\n4. **最佳实践**\n   - 优先使用 `invoke/handle`，因为它天然支持 `async/await` 和错误透传。\n   - 使用 `once` 或手动 `removeListener` 清理一次性监听。\n   - 避免在 `ipcMain.on` 中执行同步阻塞操作，防止主进程卡顿。",
+      "scoring": "- 能区分 send/on 与 invoke/handle 的语义差异（40%）\n- 能说明主进程向渲染进程通信的方式（30%）\n- 能指出 remote 已废弃并给出替代方案（30%）",
+      "mistakes": "- 用 `send/on` 模拟请求响应，结果需要维护回调 ID，容易出错。\n- 忘记清理 `ipcRenderer.on` 监听器，导致渲染进程内存泄漏。\n- 误认为 `remote` 仍然推荐。",
+      "followUps": "- 如果需要在多个渲染进程之间广播消息，怎么做？\n- `ipcMain.handle` 中抛出的错误如何被渲染进程捕获？",
+      "related": "- [FB-48-CD-B-006 手写简单 IPC 调用](#FB-48-CD-B-006)\n- [FB-48-CD-A-002 用 contextBridge 暴露安全 API](#FB-48-CD-A-002)",
+      "resources": "- [Electron IPC 教程](https://www.electronjs.org/docs/latest/tutorial/ipc)",
+      "oralAnswer": "> Electron IPC 主要分单向和请求响应。单向用 ipcRenderer.send 配合 ipcMain.on，适合通知；请求响应用 invoke 配合 handle，返回 Promise，更像函数调用。主进程给渲染进程发消息用 webContents.send。remote 已经废弃，不要用。优先 invoke/handle，记得清理监听器。\n\n---\n\n<a id=\"FB-48-CD-A-002\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-001"
+    },
+    {
+      "id": "FB-48-CD-A-002",
+      "title": "如何在 preload 中通过 contextBridge 安全地暴露 API？",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "沙箱",
+        "通信"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请手写一个 preload 脚本，向渲染进程暴露一组受控 API，要求对 IPC 频道做白名单校验，并支持事件订阅与取消订阅。",
+      "answer": "1. **核心要点**\n   - 使用 `contextBridge.exposeInMainWorld` 暴露 API。\n   - 对 `send` 和 `on` 的频道做白名单校验，防止页面调用未授权频道。\n   - 订阅函数需要包装，确保 `ipcRenderer.removeListener` 能正确移除。\n\n2. **代码示例**\n\n   ```js\n   // preload.js\n   const { contextBridge, ipcRenderer } = require('electron');\n\n   const VALID_SEND_CHANNELS = ['save-file', 'open-dialog'];\n   const VALID_RECEIVE_CHANNELS = ['file-saved', 'theme-changed'];\n\n   contextBridge.exposeInMainWorld('electronAPI', {\n     // 发送（单向）\n     send: (channel, data) => {\n       if (VALID_SEND_CHANNELS.includes(channel)) {\n         ipcRenderer.send(channel, data);\n       } else {\n         console.error(`Unauthorized send channel: ${channel}`);\n       }\n     },\n\n     // 请求响应\n     invoke: (channel, ...args) => {\n       if (VALID_SEND_CHANNELS.includes(channel)) {\n         return ipcRenderer.invoke(channel, ...args);\n       }\n       return Promise.reject(new Error(`Unauthorized invoke channel: ${channel}`));\n     },\n\n     // 订阅事件\n     on: (channel, callback) => {\n       if (!VALID_RECEIVE_CHANNELS.includes(channel)) {\n         console.error(`Unauthorized receive channel: ${channel}`);\n         return () => {};\n       }\n\n       const wrapper = (event, ...args) => callback(...args);\n       ipcRenderer.on(channel, wrapper);\n\n       // 返回取消订阅函数\n       return () => {\n         ipcRenderer.removeListener(channel, wrapper);\n       };\n     },\n   });\n   ```\n\n   ```js\n   // renderer.js\n   window.electronAPI.send('save-file', { content: 'hello' });\n\n   const unsubscribe = window.electronAPI.on('theme-changed', (theme) => {\n     document.body.className = theme;\n   });\n\n   // 组件卸载时取消订阅\n   unsubscribe();\n   ```\n\n3. **最佳实践**\n   - 白名单应放在 preload 脚本中，而不是渲染进程，防止被绕过。\n   - 不要在 preload 中暴露 `ipcRenderer.sendSync`，它会阻塞渲染进程。\n   - 暴露的回调函数需要封装，避免直接把页面函数传给 `ipcRenderer.on`。",
+      "scoring": "- 正确使用 `contextBridge` 暴露 API（30%）\n- 对发送和接收频道做白名单校验（30%）\n- 正确实现订阅/取消订阅封装（25%）\n- 安全选项与最小权限意识（15%）",
+      "mistakes": "- 把白名单逻辑放在渲染进程，页面可篡改。\n- 直接暴露 `ipcRenderer.on` 给页面，导致页面可以监听任意频道。\n- 取消订阅时传入原函数不一致，导致监听器未移除。",
+      "followUps": "- 如果渲染进程需要传递回调给主进程，怎么做才安全？\n- 如何避免 preload 脚本被重复加载导致事件重复注册？",
+      "related": "- [FB-48-CO-B-005 contextIsolation 与 nodeIntegration](#FB-48-CO-B-005)\n- [FB-48-SE-A-003 安全最佳实践](#FB-48-SE-A-003)",
+      "resources": "- [contextBridge 文档](https://www.electronjs.org/docs/latest/api/context-bridge)",
+      "oralAnswer": "> 在 preload 里用 contextBridge.exposeInMainWorld 暴露 API。要对 IPC 频道做白名单，只有允许的频道才能 send 或 invoke。对于 on 订阅，要在 preload 里包一层 wrapper，然后返回一个取消订阅函数，让渲染进程在组件卸载时调用。不要把 ipcRenderer 整个暴露出去。\n\n---\n\n<a id=\"FB-48-SE-A-003\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CD-A-002"
+    },
+    {
+      "id": "FB-48-SE-A-003",
+      "title": "Electron 应用应该遵循哪些安全最佳实践？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "CSP",
+        "沙箱"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请从进程隔离、渲染策略、内容安全策略、更新与签名等方面，说明 Electron 应用应采取的安全措施。",
+      "answer": "1. **核心要点**\n   - Electron 的安全目标是让渲染进程即使被攻破，也无法危及用户系统。\n   - 核心手段：隔离、沙箱、最小权限、CSP、签名更新、禁用危险 API。\n\n2. **详细解释**\n\n   进程与渲染安全：\n   - `contextIsolation: true` + `nodeIntegration: false` + `sandbox: true` 是基线。\n   - 禁用 `enableRemoteModule` 和 `allowRunningInsecureContent`。\n   - 不要加载远程不可信内容到主窗口；如需加载，使用 `<webview>` 或 `BrowserView` 并开启沙箱。\n\n   内容安全策略（CSP）：\n   - 通过 HTTP 头或 `<meta>` 标签设置 CSP：\n     ```html\n     <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self';\">\n     ```\n   - 禁止 `unsafe-inline`、`unsafe-eval`，限制只能加载本地资源。\n\n   链接与弹窗：\n   - 拦截 `window.open` 和新窗口请求，统一用 `shell.openExternal` 打开外部链接。\n   - 对 `will-navigate` 和 `new-window` 事件做 URL 白名单校验。\n\n   更新与签名：\n   - 启用自动更新并校验签名，防止中间人替换安装包。\n   - 使用 HTTPS 分发更新文件和更新服务器。\n\n3. **最佳实践清单**\n\n   ```js\n   const win = new BrowserWindow({\n     webPreferences: {\n       nodeIntegration: false,\n       contextIsolation: true,\n       sandbox: true,\n       enableRemoteModule: false,\n       allowRunningInsecureContent: false,\n       webSecurity: true,\n       preload: path.join(__dirname, 'preload.js'),\n     },\n   });\n   ```",
+      "scoring": "- 能说出渲染进程安全基线配置（40%）\n- 能说明 CSP 的作用和配置方式（25%）\n- 能说明链接拦截、签名更新等防御措施（20%）\n- 能解释“最小权限”原则（15%）",
+      "mistakes": "- 为省事开启 `nodeIntegration: true`。\n- CSP 设置过宽，允许 `unsafe-inline` 或远程脚本。\n- 直接信任用户输入并用于 `shell.openExternal`。",
+      "followUps": "- 如果应用必须加载第三方网页，如何最大程度降低风险？\n- Electron 的 `sandbox` 和 Chromium 的沙箱是什么关系？",
+      "related": "- [FB-48-CO-B-005 contextIsolation 与 nodeIntegration](#FB-48-CO-B-005)\n- [FB-48-SE-P-002 preload 与上下文隔离安全模型](#FB-48-SE-P-002)",
+      "resources": "- [Electron 安全最佳实践](https://www.electronjs.org/docs/latest/tutorial/security)\n- [Electron CSP 指南](https://www.electronjs.org/docs/latest/tutorial/security#content-security-policy)",
+      "oralAnswer": "> Electron 安全核心就是让渲染进程即使被攻破也动不了系统。基线配置是 contextIsolation true、nodeIntegration false、sandbox true，禁用 remote。还要配 CSP，禁止 inline 和 eval，限制只加载本地资源。外部链接用 shell.openExternal 打开，并对 will-navigate 做白名单。最后更新包要签名、走 HTTPS。\n\n---\n\n<a id=\"FB-48-SC-A-004\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SE-A-003"
+    },
+    {
+      "id": "FB-48-SC-A-004",
+      "title": "如何实现 Electron 多窗口管理与状态同步？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "模块化",
+        "通信"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "在一个需要支持多个独立窗口的 Electron 应用中，你如何管理窗口生命周期、实现窗口间通信，并保持关键状态同步？",
+      "answer": "1. **核心要点**\n   - 使用一个窗口管理器集中维护 `BrowserWindow` 实例，避免直接散落创建逻辑。\n   - 状态同步以主进程为“唯一数据源”，通过 IPC 广播变更。\n   - 不同窗口通过唯一 ID 标识，便于定向通信。\n\n2. **详细解释**\n\n   窗口管理器示例：\n\n   ```js\n   // window-manager.js\n   const { BrowserWindow } = require('electron');\n   const windows = new Map();\n\n   function createWindow(name, options = {}) {\n     const win = new BrowserWindow({\n       width: 800,\n       height: 600,\n       show: false,\n       ...options,\n     });\n     win.loadFile(`${name}.html`);\n     win.once('ready-to-show', () => win.show());\n\n     const id = win.id;\n     windows.set(id, { name, win });\n\n     win.on('closed', () => windows.delete(id));\n     return win;\n   }\n\n   function broadcast(channel, ...args) {\n     for (const { win } of windows.values()) {\n       if (!win.isDestroyed()) {\n         win.webContents.send(channel, ...args);\n       }\n     }\n   }\n\n   module.exports = { createWindow, broadcast, windows };\n   ```\n\n   状态同步：\n   - 主进程维护一份应用状态（如当前登录用户、主题、未读消息数）。\n   - 窗口创建时主动推送一次当前状态；状态变更时通过 `broadcast` 通知所有窗口。\n   - 渲染进程通过 `window.electronAPI.on('state-changed', handler)` 订阅。\n\n3. **最佳实践**\n   - 不要在窗口之间直接通信，统一经过主进程中转，便于管控和日志。\n   - 关闭窗口前保存布局/状态，下次启动恢复。\n   - macOS 下所有窗口关闭后保持应用活跃，通过 `activate` 事件恢复窗口。",
+      "scoring": "- 能设计窗口管理器并维护窗口集合（30%）\n- 能以主进程为中心实现状态同步（30%）\n- 能实现窗口间广播与定向通信（25%）\n- 能考虑生命周期与跨平台行为（15%）",
+      "mistakes": "- 在多个文件里直接 `new BrowserWindow`，窗口状态无法统一管理。\n- 渲染进程之间直接通过 `localStorage` 或 BroadcastChannel 同步，绕过主进程管控。\n- 窗口关闭后未清理引用，导致内存泄漏。",
+      "followUps": "- 如果窗口数量很多，如何避免主进程成为性能瓶颈？\n- 如何实现“只运行一个实例”并激活已有窗口？",
+      "related": "- [FB-48-CO-B-002 启动流程](#FB-48-CO-B-002)\n- [FB-48-SC-R-005 多窗口状态同步架构](#FB-48-SC-R-005)",
+      "resources": "- [BrowserWindow 管理示例](https://www.electronjs.org/docs/latest/tutorial/window-customization)",
+      "oralAnswer": "> 多窗口我会做一个窗口管理器，统一管理所有 BrowserWindow 实例，用 Map 存起来，给每个窗口一个 ID。状态同步以主进程为唯一数据源，窗口创建时推送一次当前状态，状态变了就广播给所有还活着的窗口。窗口之间不直接通信，统一走主进程，方便管控和日志。macOS 所有窗口关了应用还跑着，要点 Dock 能恢复。\n\n---\n\n<a id=\"FB-48-PE-A-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-A-004"
+    },
+    {
+      "id": "FB-48-PE-A-005",
+      "title": "Electron 应用有哪些性能优化手段？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "性能优化",
+        "用户体验"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请从启动速度、包体积、运行时内存与渲染流畅度四个维度，介绍 Electron 应用的常见性能优化方案。",
+      "answer": "1. **核心要点**\n   - Electron 应用性能问题常集中在“启动慢、包体大、内存高、渲染卡”。\n   - 优化需要兼顾主进程、渲染进程、构建产物和分发策略。\n\n2. **详细解释**\n\n   启动速度：\n   - 使用 `show: false` + `ready-to-show` 避免白屏。\n   - 延迟加载非首屏模块，首页只加载必要资源。\n   - 主进程避免在 `ready` 回调中执行同步初始化。\n\n   包体积：\n   - 使用 `electron-builder` 的 `files` 白名单，只打包必要文件。\n   - 移除未使用的依赖，使用 `npm prune --production`。\n   - 按平台分包，避免 Windows 用户下载 macOS 资源。\n   - 使用 asar 打包，但避免把大资源文件放入 asar。\n\n   运行时内存：\n   - 及时关闭不用的 `BrowserWindow` 和 `BrowserView`。\n   - 清理 IPC 监听器，避免闭包长期持有窗口引用。\n   - 对大数据分页/虚拟滚动，避免一次性渲染大量 DOM。\n\n   渲染流畅度：\n   - 避免在主进程执行耗时计算，使用 Worker 或隐藏窗口。\n   - 使用 `requestAnimationFrame` 做动画，减少重排重绘。\n   - 复杂页面使用路由懒加载和代码分割。\n\n3. **代码示例**\n\n   ```js\n   // 延迟展示窗口，提升首屏体验\n   const win = new BrowserWindow({ show: false });\n   win.loadFile('index.html');\n   win.once('ready-to-show', () => win.show());\n   ```\n\n4. **最佳实践**\n   - 使用 Performance 和 Memory DevTools 定期分析渲染进程。\n   - 使用 `process.memoryUsage()` 和 `app.getAppMetrics()` 监控主进程与渲染进程内存。",
+      "scoring": "- 能从启动、包体积、内存、渲染四个维度分析（40%）\n- 能给出具体优化措施和代码示例（30%）\n- 能提到监控与度量的手段（30%）",
+      "mistakes": "- 只优化渲染进程，忽略主进程阻塞导致的卡顿。\n- 把 node_modules 全部打进 asar，导致包体巨大。\n- 窗口隐藏后仍保留大量引用和监听器。",
+      "followUps": "- 如何测量 Electron 应用的真实启动时间？\n- `BrowserView` 和 `webview` 在性能上有什么区别？",
+      "related": "- [FB-48-PE-P-003 内存管理与泄漏排查](#FB-48-PE-P-003)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Electron 性能优化指南](https://www.electronjs.org/docs/latest/tutorial/performance)",
+      "oralAnswer": "> Electron 性能优化主要从四块入手：启动速度、包体积、内存、渲染。启动时用 show false 加 ready-to-show 再显示，延迟加载非首屏。包体积用 builder 白名单、删无用依赖、按平台分包。内存要及时关窗口、清理监听器。渲染避免主进程阻塞，复杂页面做懒加载和虚拟滚动。还要用 DevTools 和 app.getAppMetrics 做监控。\n\n---\n\n<a id=\"FB-48-CO-A-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-PE-A-005"
+    },
+    {
+      "id": "FB-48-CO-A-006",
+      "title": "Electron 自动更新是如何工作的？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "发布",
+        "部署"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 自动更新的常见实现方案、核心事件及 macOS 与 Windows 在更新流程上的差异。",
+      "answer": "1. **核心要点**\n   - Electron 官方提供 `autoUpdater` 模块，但只支持 macOS 和 Windows。\n   - 社区常用 `electron-updater`（`electron-builder` 配套），支持更多发布目标（S3、GitHub、Generic）。\n   - Linux 通常通过包管理器（deb/rpm/AppImage/snap）分发更新。\n\n2. **详细解释**\n\n   基本流程：\n\n   ```text\n   应用启动 → 检查更新服务器 → 发现新版本 → 下载更新包 →\n   通知用户 → 退出并安装（Windows：silent；macOS：next-launch）\n   ```\n\n   核心事件（electron-updater）：\n\n   | 事件 | 说明 |\n   |------|------|\n   | `checking-for-update` | 正在检查更新 |\n   | `update-available` | 发现新版本 |\n   | `update-not-available` | 当前已是最新 |\n   | `download-progress` | 下载进度 |\n   | `update-downloaded` | 下载完成，可调用 quitAndInstall |\n   | `error` | 更新出错 |\n\n3. **代码示例**\n\n   ```js\n   const { autoUpdater } = require('electron-updater');\n\n   function setupUpdater() {\n     autoUpdater.checkForUpdatesAndNotify();\n\n     autoUpdater.on('update-available', (info) => {\n       console.log('Update available', info.version);\n     });\n\n     autoUpdater.on('update-downloaded', () => {\n       autoUpdater.quitAndInstall();\n     });\n   }\n   ```\n\n4. **平台差异**\n   - macOS：应用必须经过签名和公证（notarization），否则 `autoUpdater` 无法替换应用。\n   - Windows：使用 Squirrel.Windows 打包的 `.exe` 安装包支持自动更新；签名可避免 SmartScreen 拦截。\n   - Linux：一般不使用 autoUpdater，依赖系统包管理器。",
+      "scoring": "- 能说明自动更新的基本流程（30%）\n- 能列举核心事件及含义（30%）\n- 能说明 macOS/Windows 签名与平台差异（25%）\n- 能给出配置或代码示例（15%）",
+      "mistakes": "- 在 macOS 上未签名/未公证就期望自动更新生效。\n- 更新服务器返回 HTTP，导致中间人劫持。\n- Linux 也使用 autoUpdater，结果无效。",
+      "followUps": "- 如何实现灰度更新，只让部分用户收到更新？\n- 如果用户拒绝更新，如何保证旧版本仍可用？",
+      "related": "- [FB-48-EN-A-007 打包与代码签名](#FB-48-EN-A-007)\n- [FB-48-SD-R-003 自动更新与灰度分发策略](#FB-48-SD-R-003)",
+      "resources": "- [electron-updater 文档](https://www.electron.build/auto-update.html)\n- [Electron autoUpdater 文档](https://www.electronjs.org/docs/latest/api/auto-updater)",
+      "oralAnswer": "> Electron 自动更新常用 electron-updater，它配合 electron-builder 可以从 S3、GitHub 或 generic 服务器拉更新。流程是检查更新、发现新版本、下载、通知、退出安装。常用事件有 update-available、download-progress、update-downloaded。macOS 必须签名和公证才能自动更新，Windows 也要签名避免拦截，Linux 一般走包管理器。\n\n---\n\n<a id=\"FB-48-EN-A-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-006"
+    },
+    {
+      "id": "FB-48-EN-A-007",
+      "title": "Electron 打包与代码签名的流程是什么？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "构建",
+        "签名"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请介绍使用 `electron-builder` 打包 Electron 应用的基本流程，并说明 macOS 和 Windows 代码签名的要求与实践。",
+      "answer": "1. **核心要点**\n   - `electron-builder` 通过读取 `package.json` 的 `build` 字段生成安装包。\n   - 代码签名用于证明应用来源可信，是自动更新、系统信任的前提。\n   - macOS 需要 Apple Developer ID 证书 + 公证；Windows 需要代码签名证书（EV/OV）。\n\n2. **详细解释**\n\n   打包配置示例：\n\n   ```json\n   {\n     \"build\": {\n       \"appId\": \"com.example.myapp\",\n       \"productName\": \"MyApp\",\n       \"directories\": {\n         \"output\": \"dist\"\n       },\n       \"files\": [\n         \"build/**/*\",\n         \"main/**/*\",\n         \"node_modules/**/*\",\n         \"package.json\"\n       ],\n       \"mac\": {\n         \"category\": \"public.app-category.productivity\",\n         \"target\": \"dmg\"\n       },\n       \"win\": {\n         \"target\": \"nsis\"\n       },\n       \"publish\": {\n         \"provider\": \"github\"\n       }\n     }\n   }\n   ```\n\n   打包命令：\n   ```bash\n   electron-builder --mac --win --linux\n   ```\n\n   代码签名：\n   - macOS：配置 `CSC_LINK`（p12 文件）和 `CSC_KEY_PASSWORD`；Electron-builder 会自动签名。公证需额外配置 `APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID`。\n   - Windows：配置 `CSC_LINK`（p12）或 `WIN_CSC_LINK`；EV 证书通常通过硬件令牌或 CI 签名服务调用。\n\n3. **最佳实践**\n   - 将证书密码、Apple 专用密码通过 CI  Secrets 注入，不要提交到仓库。\n   - 本地开发关闭签名，CI 构建时启用签名。\n   - 打包前运行测试并做依赖审计，避免把开发依赖打进产物。",
+      "scoring": "- 能说明 electron-builder 基本配置（30%）\n- 能说明 macOS 签名与公证要求（30%）\n- 能说明 Windows 签名证书类型（20%）\n- 能给出 CI/安全实践（20%）",
+      "mistakes": "- 把签名证书和密码直接放在代码仓库。\n- 混淆 macOS 的 App Store 证书与 Developer ID 证书。\n- Windows 使用自签名证书期望消除 SmartScreen。",
+      "followUps": "- 未签名的 macOS 应用如何分发？有什么限制？\n- CI 中如何安全地存储和使用签名证书？",
+      "related": "- [FB-48-CO-A-006 自动更新机制](#FB-48-CO-A-006)\n- [FB-48-EN-R-006 CI/CD 签名公证流水线](#FB-48-EN-R-006)",
+      "resources": "- [electron-builder 代码签名](https://www.electron.build/code-signing)\n- [Apple 公证指南](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution)",
+      "oralAnswer": "> 用 electron-builder 打包时，在 package.json 的 build 字段里配 appId、productName、files、mac/win/linux 目标。打包命令是 electron-builder --mac --win。代码签名方面，macOS 需要 Apple Developer ID 证书，还要公证，配 CSC_LINK、APPLE_ID 这些环境变量；Windows 用代码签名证书，EV 最好。证书密码一定要走 CI Secrets，别提交到仓库。\n\n---\n\n<a id=\"FB-48-EN-A-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-A-007"
+    },
+    {
+      "id": "FB-48-EN-A-008",
+      "title": "Electron 应用如何制定测试策略？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "测试框架",
+        "自动化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请为 Electron 应用设计一套测试策略，覆盖单元测试、集成测试和端到端测试，并说明如何选择工具。",
+      "answer": "1. **核心要点**\n   - Electron 测试应分层：单元测试测渲染/主进程逻辑，集成测试测 IPC 契约，E2E 测完整用户流程。\n   - 优先使用 Playwright 或 Spectron 继任方案进行 E2E；单元测试可用 Jest/Vitest。\n\n2. **详细解释**\n\n   单元测试：\n   - 渲染进程组件/工具函数：使用 Vitest + jsdom 或 happy-dom。\n   - 主进程纯函数：在 Node 环境下直接 Jest/Vitest 测试。\n   - Electron API 依赖使用 mock，避免真正启动 Electron。\n\n   IPC 集成测试：\n   - 启动 Electron 应用，通过 `ipcRenderer.invoke` 或暴露的测试钩子调用主进程服务。\n   - 验证主进程对渲染进程请求的响应是否符合契约。\n\n   E2E 测试：\n   - Playwright：支持 Electron 应用启动和页面操作，示例：\n     ```js\n     const { electronLauncher } = require('playwright');\n     const electronApp = await electronLauncher.launch({ args: ['.'] });\n     const page = await electronApp.firstWindow();\n     await page.click('text=Open');\n     await expect(page.locator('text=File loaded')).toBeVisible();\n     await electronApp.close();\n     ```\n   - Spectron 已停止维护，新项目不推荐。\n\n3. **最佳实践**\n   - 将业务逻辑与 Electron API 解耦，便于 mock 和单元测试。\n   - 在 CI 中使用 headless 模式运行 E2E，设置合理的超时。\n   - 对关键 IPC 频道编写契约测试，防止主/渲染接口不同步。",
+      "scoring": "- 能设计分层测试策略（30%）\n- 能说明各层工具选择及原因（30%）\n- 能给出 IPC 契约测试或 E2E 示例（25%）\n- 能提到 CI 与 mock 实践（15%）",
+      "mistakes": "- 只写 E2E，导致测试慢且不稳定。\n- 在单元测试中直接引入 Electron 模块，环境配置复杂。\n- 主进程与渲染进程接口变更后没有同步更新测试。",
+      "followUps": "- 如何测试 preload 脚本中的白名单逻辑？\n- 主进程崩溃如何用 E2E 捕获？",
+      "related": "- [FB-48-CD-A-002 用 contextBridge 暴露安全 API](#FB-48-CD-A-002)\n- [FB-48-CP-P-006 崩溃报告与错误监控](#FB-48-CP-P-006)",
+      "resources": "- [Playwright Electron 测试](https://playwright.dev/docs/api/class-electron)\n- [Electron 测试文档](https://www.electronjs.org/docs/latest/tutorial/automated-testing)",
+      "oralAnswer": "> Electron 测试我分三层：单元测试用 Vitest/Jest，渲染组件和主进程纯逻辑分别跑；IPC 集成测试启动应用后验证主/渲染契约；E2E 用 Playwright，它能直接启动 Electron 应用并操作页面。Spectron 已经废弃，新项目别用。关键是把业务逻辑和 Electron API 解耦，好 mock。\n\n---",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-A-008"
+    },
+    {
+      "id": "FB-48-FS-P-001",
+      "title": "Electron 的进程模型与 Chromium 有什么关系？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "生命周期"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请从架构层面说明 Electron 的进程模型，并解释它如何利用 Chromium 的多进程架构，以及主进程在其中的角色。",
+      "answer": "1. **核心要点**\n   - Electron 将 Chromium 的“浏览器进程”替换为主进程（Node.js + Electron 嵌入层）。\n   - 每个 `BrowserWindow` 对应 Chromium 的一个渲染进程（Renderer Process）。\n   - Electron 还包含 GPU 进程、网络服务进程、工具进程等辅助进程。\n\n2. **详细解释**\n\n   Chromium 原始模型：\n   - Browser Process：负责 UI、标签页管理、网络、存储等。\n   - Renderer Process：每个标签页一个，负责页面渲染与 JS 执行。\n   - GPU Process：负责图形渲染。\n   - Network Service：负责网络请求。\n\n   Electron 模型：\n   - 主进程 ≈ Chromium Browser Process + Node.js 运行时 + 系统 API 访问能力。\n   - 渲染进程 ≈ Chromium Renderer Process，但 Electron 注入 Node.js/Electron API（受 `webPreferences` 控制）。\n   - 主进程通过 `webContents` 控制渲染进程，与 Chromium Browser Process 控制标签页类似。\n\n   关键差异：\n   - Chromium 的 Browser Process 不运行页面 JS，而 Electron 主进程可以运行任意 Node.js 代码。\n   - Electron 渲染进程默认与 Node.js 隔离，但可通过配置打破隔离，这也是安全模型的关键。\n\n3. **最佳实践**\n   - 理解主进程不能阻塞，否则所有渲染进程的交互都会卡顿。\n   - 大量计算应放到 Worker、隐藏窗口或原生模块，而不是主进程。",
+      "scoring": "- 能说明 Electron 主进程替代 Chromium Browser Process 的角色（40%）\n- 能描述渲染进程、GPU 进程、网络服务进程的关系（30%）\n- 能指出主进程阻塞对所有渲染进程的影响（30%）",
+      "mistakes": "- 认为主进程就是 Chromium 的渲染进程。\n- 忽略 GPU 进程和网络服务进程在 Electron 中的存在。\n- 在主进程中执行耗时操作而不自知。",
+      "followUps": "- 一个 `BrowserWindow` 一定对应一个渲染进程吗？什么情况下会复用？\n- Electron 的 Service Worker 和 Shared Worker 行为与浏览器有什么不同？",
+      "related": "- [FB-48-CO-B-001 主进程与渲染进程](#FB-48-CO-B-001)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Electron 进程模型](https://www.electronjs.org/docs/latest/tutorial/process-model)\n- [Chromium 多进程架构](https://www.chromium.org/developers/design-documents/multi-process-architecture/)",
+      "oralAnswer": "> Electron 基于 Chromium 的多进程架构，但把 Chromium 的 Browser Process 换成了我们自己的主进程，主进程里有 Node.js 和系统 API。每个 BrowserWindow 对应一个 Chromium 的渲染进程。此外还有 GPU 进程、网络服务进程等。主进程一旦阻塞，所有窗口都会卡，所以重活要放到 Worker 或隐藏窗口。\n\n---\n\n<a id=\"FB-48-SE-P-002\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-FS-P-001"
+    },
+    {
+      "id": "FB-48-SE-P-002",
+      "title": "preload 与 contextIsolation 的底层安全模型是怎样的？",
+      "type": "SE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "沙箱",
+        "CSP"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请深入解释 preload 脚本与 `contextIsolation` 在 V8 层面是如何工作的，以及 `contextBridge` 为何能安全地在两个上下文之间传递数据。",
+      "answer": "1. **核心要点**\n   - `contextIsolation: true` 时，preload 脚本与页面脚本运行在不同的 V8 上下文中（World）。\n   - `contextBridge` 使用结构化克隆算法（Structured Clone Algorithm）在两个 World 之间复制数据，避免共享引用。\n   - 这种机制类似 Chrome 扩展的内容脚本隔离。\n\n2. **详细解释**\n\n   V8 上下文隔离：\n   - 渲染进程内部可以存在多个 V8 Context（World）。\n   - 页面脚本运行在“主 World”，preload 脚本运行在独立的“preload World”。\n   - 两个 World 的全局对象（`window`）互不相同，prototype chain 也隔离。\n\n   `contextBridge.exposeInMainWorld`：\n   - 将 preload World 中的对象“克隆”到主 World 的 `window` 上。\n   - 复制过程使用 Structured Clone Algorithm，函数会被包装为可调用句柄，但无法传递原型链、DOM 节点、Promise 等。\n   - 暴露后的对象在主 World 中是只读/不可扩展的，页面无法篡改其结构。\n\n   安全意义：\n   - 即使页面脚本存在 XSS，攻击者也无法访问 preload 内部变量或 `require`。\n   - 页面只能调用经 `contextBridge` 暴露且白名单化的接口。\n\n3. **代码示例**\n\n   ```js\n   // preload.js\n   const { contextBridge, ipcRenderer } = require('electron');\n\n   contextBridge.exposeInMainWorld('api', {\n     // 暴露的函数在主 World 中可被调用\n     readFile: (path) => ipcRenderer.invoke('read-file', path),\n   });\n   ```\n\n4. **最佳实践**\n   - 永远不要关闭 `contextIsolation` 来绕过通信限制。\n   - 暴露的 API 应尽量保持幂等、参数校验严格，避免传递函数回调。",
+      "scoring": "- 能说明 V8 World / Context 隔离的概念（35%）\n- 能解释 contextBridge 使用结构化克隆传递数据（35%）\n- 能分析该模型对 XSS 攻击的防御价值（30%）",
+      "mistakes": "- 认为 `contextBridge` 只是简单的 `window.api = ...`。\n- 在 `contextIsolation: false` 下使用 `contextBridge`，此时隔离已失效。\n- 暴露复杂对象或 DOM 节点，导致克隆失败或行为异常。",
+      "followUps": "- `contextBridge` 暴露的 Promise 为什么不能直接返回？\n- 如果需要在两个 World 之间共享一个单例对象，应该怎么做？",
+      "related": "- [FB-48-CO-B-004 preload 脚本](#FB-48-CO-B-004)\n- [FB-48-SE-A-003 安全最佳实践](#FB-48-SE-A-003)",
+      "resources": "- [Electron Context Isolation 深入文档](https://www.electronjs.org/docs/latest/tutorial/context-isolation)\n- [Chromium Isolated Worlds](https://www.chromium.org/blink/webcomponents/#Isolated-Worlds)",
+      "oralAnswer": "> contextIsolation 为 true 时，preload 和页面脚本跑在不同的 V8 上下文里，互相看不到对方的 window 和原型链。contextBridge 通过结构化克隆把 preload 里的对象复制一份到页面的 window 上，页面只能拿到暴露出来的只读接口。这样即使页面被 XSS，也拿不到 preload 内部的 require 和 ipcRenderer。\n\n---\n\n<a id=\"FB-48-PE-P-003\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SE-P-002"
+    },
+    {
+      "id": "FB-48-PE-P-003",
+      "title": "Electron 如何进行内存管理与泄漏排查？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "内存泄漏",
+        "性能优化"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用的内存模型，并给出常见的内存泄漏场景、排查工具及优化方案。",
+      "answer": "1. **核心要点**\n   - Electron 应用内存由主进程和多个渲染进程共同占用，进程级隔离使泄漏通常局限在单个窗口。\n   - 常见泄漏：IPC 监听器未清理、窗口引用被长期持有、DOM/闭包累积、原生模块未释放。\n\n2. **详细解释**\n\n   内存模型：\n   - 主进程：管理窗口、处理系统事件，泄漏会全局影响应用。\n   - 渲染进程：每个窗口独立，JavaScript 堆、DOM、V8 引擎都在其中。\n   - 原生模块：C++ 扩展可能产生 V8 堆外内存泄漏。\n\n   常见泄漏场景：\n   - 在 `ipcRenderer.on` 中注册监听器，窗口关闭前未移除。\n   - 主进程持有已关闭窗口的引用，导致窗口对象无法回收。\n   - 使用 `BrowserView` 或 `webContents` 后未调用 `destroy()`。\n   - 大数组/对象长期缓存在内存中且无淘汰策略。\n\n   排查工具：\n   - 渲染进程：DevTools Memory 面板，抓取 Heap Snapshot 对比差异。\n   - 主进程：`--inspect` 启动后用 Chrome DevTools 附加，抓取 Heap Snapshot。\n   - 进程级监控：`app.getAppMetrics()`、`process.memoryUsage()`。\n\n3. **代码示例**\n\n   ```js\n   // 及时清理监听器\n   const { ipcRenderer } = require('electron');\n\n   function onThemeChange(handler) {\n     const wrapper = (event, theme) => handler(theme);\n     ipcRenderer.on('theme-change', wrapper);\n     return () => ipcRenderer.removeListener('theme-change', wrapper);\n   }\n   ```\n\n4. **最佳实践**\n   - 窗口关闭时清理所有 IPC 监听、定时器和订阅。\n   - 避免在主进程中缓存整个窗口对象，必要时使用 WeakRef。\n   - 对大数据使用分页、虚拟滚动或磁盘缓存。\n   - 定期使用 Heap Snapshot 做回归测试。",
+      "scoring": "- 能说明主进程与渲染进程的内存模型（30%）\n- 能列举 3 个以上常见泄漏场景（30%）\n- 能使用 DevTools Heap Snapshot 等工具排查（25%）\n- 能给出预防和清理方案（15%）",
+      "mistakes": "- 只在渲染进程中排查，忽略主进程泄漏。\n- 关闭窗口后仍通过全局变量持有 `BrowserWindow` 实例。\n- 使用 `setInterval` 未清理，导致渲染进程持续运行。",
+      "followUps": "- 如何判断是主进程还是渲染进程内存泄漏？\n- 原生模块导致的堆外内存泄漏如何定位？",
+      "related": "- [FB-48-PE-A-005 性能优化](#FB-48-PE-A-005)\n- [FB-48-SC-A-004 多窗口管理](#FB-48-SC-A-004)",
+      "resources": "- [Electron 性能指南 - 内存](https://www.electronjs.org/docs/latest/tutorial/performance#memory)\n- [Chrome DevTools Memory 面板](https://developer.chrome.com/docs/devtools/memory/)",
+      "oralAnswer": "> Electron 内存分主进程和各个渲染进程。泄漏常见有几种：IPC 监听没清、窗口关了但主进程还引用着、BrowserView 没 destroy、闭包里 hoard 大对象。排查时渲染进程直接用 DevTools Memory 抓 Heap Snapshot，主进程要加 --inspect 用 Chrome 附加。预防措施是窗口关闭时清理监听器和引用，大数据分页或虚拟滚动。\n\n---\n\n<a id=\"FB-48-CD-P-004\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-PE-P-003"
+    },
+    {
+      "id": "FB-48-CD-P-004",
+      "title": "请手写一个带超时控制和类型安全的 IPC 调用封装",
+      "type": "CD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "通信",
+        "模块化"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请在 preload 和渲染进程侧手写一个 IPC 调用封装，要求：\n1. 支持调用超时自动拒绝；\n2. 渲染进程侧有类型约束；\n3. 频道名做白名单校验。",
+      "answer": "1. **核心要点**\n   - 使用 `Promise.race` 实现超时控制。\n   - 使用 TypeScript 泛型定义 IPC 频道契约，让渲染侧调用时获得类型提示。\n   - 白名单校验放在 preload 中，避免被页面绕过。\n\n2. **代码示例**\n\n   ```ts\n   // ipc-channels.ts（渲染进程与 preload 共享的契约）\n   export interface IpcChannels {\n     'get-user': { args: [id: number]; return: { id: number; name: string } };\n     'save-file': { args: [content: string]; return: boolean };\n   }\n   ```\n\n   ```ts\n   // preload.ts\n   import { contextBridge, ipcRenderer, IpcRendererEvent } from 'electron';\n   import type { IpcChannels } from './ipc-channels';\n\n   type Channel = keyof IpcChannels;\n   const VALID_CHANNELS: Channel[] = ['get-user', 'save-file'];\n\n   function isValidChannel(channel: string): channel is Channel {\n     return VALID_CHANNELS.includes(channel as Channel);\n   }\n\n   const api = {\n     invoke: <K extends Channel>(\n       channel: K,\n       ...args: IpcChannels[K]['args']\n     ): Promise<IpcChannels[K]['return']> => {\n       if (!isValidChannel(channel)) {\n         return Promise.reject(new Error(`Unauthorized channel: ${channel}`));\n       }\n       return ipcRenderer.invoke(channel, ...args) as Promise<IpcChannels[K]['return']>;\n     },\n\n     on: <K extends Channel>(\n       channel: K,\n       callback: (...args: IpcChannels[K]['args']) => void\n     ) => {\n       if (!isValidChannel(channel)) return () => {};\n       const wrapper = (_event: IpcRendererEvent, ...args: IpcChannels[K]['args']) =>\n         callback(...args);\n       ipcRenderer.on(channel, wrapper);\n       return () => ipcRenderer.removeListener(channel, wrapper);\n     },\n   };\n\n   contextBridge.exposeInMainWorld('electronAPI', api);\n   ```\n\n   ```ts\n   // renderer.ts\n   import type { IpcChannels } from './ipc-channels';\n\n   declare global {\n     interface Window {\n       electronAPI: {\n         invoke: <K extends keyof IpcChannels>(\n           channel: K,\n           ...args: IpcChannels[K]['args']\n         ) => Promise<IpcChannels[K]['return']>;\n       };\n     }\n   }\n\n   async function invokeWithTimeout<K extends keyof IpcChannels>(\n     channel: K,\n     timeoutMs: number,\n     ...args: IpcChannels[K]['args']\n   ): Promise<IpcChannels[K]['return']> {\n     return Promise.race([\n       window.electronAPI.invoke(channel, ...args),\n       new Promise<never>((_, reject) =>\n         setTimeout(() => reject(new Error(`IPC timeout: ${channel}`)), timeoutMs)\n       ),\n     ]);\n   }\n\n   // 使用\n   const user = await invokeWithTimeout('get-user', 5000, 1);\n   ```\n\n3. **最佳实践**\n   - IPC 契约文件由主进程、preload、渲染进程共享，确保三端一致。\n   - 超时时间应根据操作合理设置，避免过短导致正常请求失败。\n   - 对超时 Promise 做取消或忽略后续结果处理，防止竞态。",
+      "scoring": "- preload 实现白名单校验和类型安全（35%）\n- 渲染侧实现超时封装（30%）\n- 能说明 IPC 契约共享方案（20%）\n- 考虑取消/竞态处理（15%）",
+      "mistakes": "- 超时只 reject，但没有阻止后续 IPC 响应被处理。\n- 白名单放在渲染进程，可被绕过。\n- TypeScript 泛型约束错误，导致调用端失去类型提示。",
+      "followUps": "- 如果主进程处理时间确实超过超时时间，如何优雅降级？\n- 如何在 preload 中支持取消一个正在进行的 invoke？",
+      "related": "- [FB-48-CD-A-002 用 contextBridge 暴露安全 API](#FB-48-CD-A-002)\n- [FB-48-CO-A-001 IPC 通信方式](#FB-48-CO-A-001)",
+      "resources": "- [TypeScript Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)\n- [Promise.race MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race)",
+      "oralAnswer": "> 我会先定义一个 IpcChannels 类型契约，主进程、preload 和渲染进程共享。preload 里用泛型把 invoke 和 on 的类型绑到契约上，并对 channel 做白名单校验。渲染进程再包一层 invokeWithTimeout，用 Promise.race 加 setTimeout 实现超时拒绝。这样调用 window.electronAPI.invoke 时有类型提示，写错频道或参数类型会直接报错。\n\n---\n\n<a id=\"FB-48-CO-P-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CD-P-004"
+    },
+    {
+      "id": "FB-48-CO-P-005",
+      "title": "Electron 如何集成原生模块（Native Addon）？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "构建",
+        "平台"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 集成 C/C++ 原生模块的原理、常见问题及解决方式，并比较 N-API 与 NAN 的优劣。",
+      "answer": "1. **核心要点**\n   - Electron 使用自己的 Node.js ABI，因此 npm 上预编译的 Node 原生模块通常不能直接在 Electron 中使用。\n   - 需要通过 `electron-rebuild` 或 `prebuild-install` 按 Electron 的 Node 版本和 ABI 重新编译。\n   - 推荐使用 N-API，ABI 稳定性更好。\n\n2. **详细解释**\n\n   原生模块编译：\n   - Node.js 版本与 Electron 内嵌 Node 版本的 ABI 不同。\n   - `electron-rebuild -f -w <module>` 会根据当前 Electron 版本的 headers 重新编译。\n   - 或使用 `prebuild-install` 下载为 Electron 预编译好的二进制。\n\n   N-API vs NAN：\n\n   | 维度 | N-API | NAN |\n   |------|-------|-----|\n   | ABI 稳定性 | 稳定，跨 Node/Electron 版本 | 依赖 V8/Node 内部 API，需针对版本重新编译 |\n   | 学习成本 | 较低，API 更抽象 | 需要熟悉 V8 API |\n   | 维护性 | 更好，官方推荐 | 较复杂 |\n   | 适用场景 | 新模块首选 |  legacy 模块 |\n\n   常见问题：\n   - 启动时报 `NODE_MODULE_VERSION` 不匹配：说明模块 ABI 与 Electron 不一致。\n   - Windows 上缺少 Python/Visual Studio 构建工具。\n   - 原生模块在渲染进程中加载时，受 `nodeIntegration` 与 `sandbox` 限制。\n\n3. **最佳实践**\n   - 尽量在主进程中加载原生模块，通过 IPC 向渲染进程暴露能力。\n   - 对原生模块使用上下文感知（context-aware）初始化，支持 Worker 和重载。\n   - CI 中按平台矩阵预编译二进制，避免用户本地编译。",
+      "scoring": "- 能说明 Electron 与 Node.js ABI 差异（30%）\n- 能说明 N-API 与 NAN 的区别（30%）\n- 能说明 electron-rebuild/prebuild 的使用（25%）\n- 能给出主进程加载原生模块的安全建议（15%）",
+      "mistakes": "- 直接用 npm install 的模块在 Electron 中 require，忽略 ABI 不匹配。\n- 在渲染进程中直接加载原生模块并开启 `nodeIntegration`。\n- 未考虑不同操作系统和 CPU 架构的预编译问题。",
+      "followUps": "- 原生模块崩溃会导致整个应用退出吗？如何隔离？\n- 如何在 Electron 中调试 C++ 扩展的崩溃？",
+      "related": "- [FB-48-CO-B-001 主进程与渲染进程](#FB-48-CO-B-001)\n- [FB-48-CP-P-006 崩溃报告与错误监控](#FB-48-CP-P-006)",
+      "resources": "- [Electron 原生模块文档](https://www.electronjs.org/docs/latest/tutorial/using-native-node-modules)\n- [Node-API 文档](https://nodejs.org/api/n-api.html)",
+      "oralAnswer": "> Electron 自带一个特定版本的 Node.js，ABI 和普通 Node 不一样，所以原生模块一般要重新编译。用 electron-rebuild 或下载预编译二进制。推荐新模块用 N-API，ABI 稳定，不用每个 Electron 版本都重编。原生模块最好在主进程加载，通过 IPC 暴露给渲染，避免在渲染进程开 nodeIntegration。常见错误是看到 NODE_MODULE_VERSION 不匹配，就是 ABI 问题。\n\n---\n\n<a id=\"FB-48-CP-P-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-P-005"
+    },
+    {
+      "id": "FB-48-CP-P-006",
+      "title": "如何设计 Electron 的崩溃报告与错误监控方案？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "错误监控",
+        "监控",
+        "日志"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请设计一套 Electron 应用的崩溃报告与错误监控方案，覆盖主进程崩溃、渲染进程崩溃、JS 异常和用户行为日志。",
+      "answer": "1. **核心要点**\n   - 崩溃报告使用 `crashReporter` 模块或 Sentry 等第三方服务。\n   - JS 异常通过 `process.on('uncaughtException')` 和 `window.onerror` 捕获。\n   - 需要将 symbol 文件上传，才能在服务端还原堆栈。\n\n2. **详细解释**\n\n   crashReporter：\n   ```js\n   const { crashReporter } = require('electron');\n   crashReporter.start({\n     productName: 'MyApp',\n     companyName: 'MyCompany',\n     submitUrl: 'https://submit.backtrace.io/...',\n     uploadToServer: true,\n     compress: true,\n   });\n   ```\n   - 主进程和渲染进程都可以调用 `crashReporter.start`。\n   - 崩溃时会生成 minidump 文件并上传到服务器。\n\n   JS 异常捕获：\n   - 主进程：`process.on('uncaughtException', handler)` 和 `unhandledRejection`。\n   - 渲染进程：`window.onerror`、`window.onunhandledrejection`、Vue/React 错误边界。\n\n   Sentry 集成：\n   - 使用 `@sentry/electron` 同时捕获主进程与渲染进程异常。\n   - 配置 `dsn`、`release`、`environment` 和 `beforeSend` 做隐私脱敏。\n\n   用户行为日志：\n   - 在 preload 中封装日志 API，记录关键操作和页面跳转。\n   - 日志本地落盘并定期上传，避免网络问题丢失。\n\n3. **最佳实践**\n   - 对敏感信息（文件路径、用户 Token）做脱敏处理。\n   - 崩溃报告服务使用 HTTPS，并做速率限制。\n   - 保留 symbol 文件，便于符号化崩溃堆栈。",
+      "scoring": "- 能覆盖主进程/渲染进程崩溃与 JS 异常（35%）\n- 能说明 crashReporter 或 Sentry 的使用（30%）\n- 能说明符号化与隐私脱敏（20%）\n- 能给出日志与行为追踪方案（15%）",
+      "mistakes": "- 只监控渲染进程，忽略主进程崩溃。\n- 崩溃堆栈未符号化，无法定位问题。\n- 未做隐私脱敏，上传了用户敏感信息。",
+      "followUps": "- 如何防止崩溃报告服务本身不可用导致应用启动变慢？\n- 如果崩溃发生在启动早期，如何保证能收集到日志？",
+      "related": "- [FB-48-PE-P-003 内存管理与泄漏排查](#FB-48-PE-P-003)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Electron crashReporter 文档](https://www.electronjs.org/docs/latest/api/crash-reporter)\n- [Sentry Electron SDK](https://docs.sentry.io/platforms/electron/)",
+      "oralAnswer": "> 崩溃监控我分几块：主进程和渲染进程都用 crashReporter 或 Sentry 的 @sentry/electron 捕获崩溃；JS 异常主进程用 uncaughtException，渲染用 window.onerror。崩溃上传要配 HTTPS 和限速，上传 symbol 文件才能还原堆栈。还要做隐私脱敏，别把用户路径、Token 传上去。平时操作日志本地落盘，定期上传。\n\n---\n\n<a id=\"FB-48-SC-P-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CP-P-006"
+    },
+    {
+      "id": "FB-48-SC-P-007",
+      "title": "Electron 跨平台兼容性如何处理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "平台",
+        "用户体验"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "在开发需要同时支持 Windows、macOS 和 Linux 的 Electron 应用时，你会如何处理平台差异、路径、协议、窗口行为和系统 API？",
+      "answer": "1. **核心要点**\n   - 通过 `process.platform` 区分平台，并在业务层做平台适配层。\n   - 路径统一使用 Node.js 的 `path` 模块；外部链接使用 `shell.openExternal`。\n   - 不同平台的窗口行为、通知、托盘、菜单需要分别处理。\n\n2. **详细解释**\n\n   平台判断：\n   ```js\n   const isMac = process.platform === 'darwin';\n   const isWin = process.platform === 'win32';\n   const isLinux = process.platform === 'linux';\n   ```\n\n   路径处理：\n   - 使用 `path.join` / `path.resolve`，避免硬编码斜杠。\n   - 用户数据目录使用 `app.getPath('userData')`。\n\n   协议与外部链接：\n   - 自定义协议注册使用 `app.setAsDefaultProtocolClient`。\n   - 外部链接统一通过 `shell.openExternal(url)` 打开系统浏览器。\n\n   窗口行为：\n   - macOS：关闭最后一个窗口通常不退出应用，点击 Dock 重新激活。\n   - Windows/Linux：最后一个窗口关闭即退出。\n   - 自定义标题栏时，注意三个平台的最小化/最大化/关闭按钮位置不同。\n\n   通知与托盘：\n   - Windows 通知需要应用 ID 和有效签名。\n   - macOS 通知需要 bundle identifier；托盘图标尺寸建议 16x16 / 22x22。\n   - Linux 通知依赖桌面环境，部分发行版可能不支持某些特性。\n\n3. **最佳实践**\n   - 将平台差异封装到 `platform.ts` 或 `platform-*.ts` 模块中，业务代码不直接判断 `process.platform`。\n   - 使用 CI 矩阵构建三个平台安装包，避免在单一平台上交叉打包。\n   - 对关键平台相关功能做功能检测（feature detection）而非仅平台判断。",
+      "scoring": "- 能使用 platform/path/shell 等模块处理差异（30%）\n- 能说明窗口、通知、托盘的平台行为（30%）\n- 能设计平台适配层（25%）\n- 能提及 CI 构建和功能检测（15%）",
+      "mistakes": "- 硬编码 Windows 路径分隔符 `\\`。\n- 在 macOS 上关闭最后一个窗口后误调用 `app.quit()`。\n- 未在不同平台测试自定义协议和通知行为。",
+      "followUps": "- 如何处理 Windows 上 UAC 提权与 macOS 上辅助功能权限？\n- Linux 下 AppImage、deb、rpm、snap 各有什么兼容性取舍？",
+      "related": "- [FB-48-CO-B-008 Menu/Tray/Notification](#FB-48-CO-B-008)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Electron process.platform](https://www.electronjs.org/docs/latest/api/process#processplatform-readonly)\n- [Electron shell 文档](https://www.electronjs.org/docs/latest/api/shell)",
+      "oralAnswer": "> 跨平台我会封装一个 platform 适配层，用 process.platform 判断。路径统一用 path.join 和 app.getPath；外部链接用 shell.openExternal。窗口行为 macOS 关闭最后一个窗口不退出，Windows/Linux 退出。通知、托盘图标尺寸和权限各平台也不一样，要分别测。CI 里用矩阵构建三个平台安装包，不要在一台机器上交叉打包。\n\n---",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-P-007"
+    },
+    {
+      "id": "FB-48-SD-R-001",
+      "title": "如何设计一个大型 Electron 桌面应用的整体架构？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "模块化",
+        "组件化",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "15-20 分钟",
+      "description": "假设你要从零设计一个面向企业用户的大型 Electron 桌面应用，包含多个业务模块、多窗口、离线能力、自动更新和数据分析。请给出整体架构设计，包括目录结构、进程职责、通信机制、状态管理和更新策略。",
+      "answer": "1. **核心要点**\n   - 采用 Monorepo 组织主进程、渲染进程、共享契约和原生扩展。\n   - 主进程作为“控制中心”，负责窗口、系统 API、数据持久化和更新。\n   - 渲染进程只负责 UI，通过受限 IPC 契约与主进程交互。\n\n2. **详细解释**\n\n   目录结构示例：\n\n   ```text\n   my-electron-app/\n   ├── apps/\n   │   ├── main/          # 主进程（Node.js/Electron）\n   │   └── renderer/      # 渲染进程（React/Vue）\n   ├── packages/\n   │   ├── shared-ipc/    # IPC 类型契约与常量\n   │   ├── shared-ui/     # 共享 UI 组件\n   │   └── native-bridge/ # 原生模块封装\n   ├── scripts/\n   └── electron-builder.yml\n   ```\n\n   进程职责：\n   - 主进程：应用生命周期、窗口管理、系统菜单/托盘、数据库/文件访问、自动更新、崩溃报告、数据分析上传。\n   - 渲染进程：页面路由、组件状态、用户交互、调用 preload 暴露的 API。\n   - preload 脚本：IPC 白名单、平台能力封装、安全边界。\n\n   通信机制：\n   - 所有 IPC 频道在 `shared-ipc` 中定义类型契约。\n   - 主进程提供 Service 层，渲染进程通过 `invoke/handle` 调用。\n   - 状态变更使用发布订阅：主进程广播 `state-changed`，渲染进程订阅更新。\n\n   状态管理：\n   - 全局状态（用户、配置、权限）由主进程持久化并同步到各窗口。\n   - 局部 UI 状态由各渲染进程自行管理（Redux/Zustand/Pinia）。\n\n   更新策略：\n   - 使用 electron-updater + 私有更新服务器。\n   - 支持 Stable/Beta 通道和灰度发布。\n\n3. **最佳实践**\n   - 主进程代码按功能模块化（services/window-manager/ipc-handlers/updater）。\n   - 渲染进程代码分割，按业务路由懒加载。\n   - 关键操作记录审计日志，满足企业合规要求。",
+      "scoring": "- 能设计合理的 Monorepo 与目录结构（25%）\n- 能清晰划分主/渲染进程职责（25%）\n- 能设计 IPC 契约与状态同步机制（25%）\n- 能考虑更新、安全、可观测性等企业级诉求（25%）",
+      "mistakes": "- 把所有业务逻辑放在渲染进程，主进程只负责启动。\n- 没有共享 IPC 契约，导致主/渲染接口频繁不同步。\n- 忽略离线能力与企业合规审计需求。",
+      "followUps": "- 如果某个业务模块需要独立迭代，如何做到不重启应用即可更新？\n- 如何衡量这个架构的可扩展性和可维护性？",
+      "related": "- [FB-48-SC-A-004 多窗口管理](#FB-48-SC-A-004)\n- [FB-48-SD-R-003 自动更新与灰度分发策略](#FB-48-SD-R-003)",
+      "resources": "- [Electron 企业应用架构参考](https://www.electronjs.org/blog)\n- [Monorepo 工具选型](https://monorepo.tools/)",
+      "oralAnswer": "> 大型 Electron 应用我会用 Monorepo，主进程、渲染进程、共享 IPC 契约分开。主进程是控制中心，管窗口、系统 API、数据、更新；渲染进程只负责 UI。IPC 类型契约放在 shared-ipc，主进程提供 Service，渲染用 invoke/handle 调用。全局状态主进程持久化并广播给各窗口。更新用 electron-updater，支持多通道和灰度。还要考虑审计日志和崩溃监控。\n\n---\n\n<a id=\"FB-48-SD-R-002\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SD-R-001"
+    },
+    {
+      "id": "FB-48-SD-R-002",
+      "title": "如何设计一个安全的 Electron 应用架构？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "沙箱",
+        "CSP"
+      ],
+      "frequency": "high",
+      "duration": "15-20 分钟",
+      "description": "请从架构层面设计一个安全的 Electron 应用，覆盖进程隔离、权限模型、数据保护、更新安全和供应链安全。",
+      "answer": "1. **核心要点**\n   - 采用“纵深防御”策略：每一层都假设上一层可能被攻破。\n   - 渲染进程默认不可信，主进程和 preload 是安全边界。\n   - 敏感数据、凭证、系统调用必须留在主进程，并通过最小 API 暴露。\n\n2. **详细解释**\n\n   进程隔离与沙箱：\n   - 所有窗口启用 `contextIsolation: true`、`nodeIntegration: false`、`sandbox: true`。\n   - 需要加载外部内容的窗口使用 `BrowserView` 或 `<webview>` 并严格沙箱化。\n   - 禁止 `enableRemoteModule` 和 `allowRunningInsecureContent`。\n\n   权限模型：\n   - 定义能力矩阵：哪些渲染进程/页面可以调用哪些 IPC 频道。\n   - preload 中按频道白名单校验，主进程 handler 中再次校验来源窗口 ID 和权限。\n   - 对文件系统、剪贴板、摄像头等敏感能力做显式授权。\n\n   数据保护：\n   - 用户凭证使用系统钥匙链（keytar 或 safeStorage）存储，不落入渲染进程。\n   - 本地数据库加密，密钥派生自系统凭证或用户密码。\n   - 日志和崩溃报告中对 Token、路径、用户 ID 脱敏。\n\n   更新与供应链：\n   - 自动更新包必须签名，更新服务器使用 HTTPS。\n   - 使用 lockfile 和依赖扫描工具（Snyk/Dependabot）防止供应链攻击。\n   - CI 构建产物做哈希校验和签名审计。\n\n3. **架构示意图**\n\n   ```text\n   ┌─────────────────────────────────────┐\n   │  Renderer (Untrusted)               │\n   │  - Limited API via contextBridge    │\n   └──────────────┬──────────────────────┘\n                  │ IPC (whitelisted)\n   ┌──────────────▼──────────────────────┐\n   │  Preload (Trusted Bridge)           │\n   │  - Channel whitelist, validation    │\n   └──────────────┬──────────────────────┘\n                  │\n   ┌──────────────▼──────────────────────┐\n   │  Main Process (Trusted)             │\n   │  - File/DB/Network/System API       │\n   │  - Auth, Encryption, Updates        │\n   └─────────────────────────────────────┘\n   ```",
+      "scoring": "- 能设计分层防御架构（30%）\n- 能说明权限模型与 IPC 白名单（25%）\n- 能说明数据保护与凭证存储（25%）\n- 能说明更新安全与供应链安全（20%）",
+      "mistakes": "- 只关注 CSP，忽略进程隔离和权限模型。\n- 把用户 Token 存在 localStorage 或渲染进程内存。\n- 认为签名只影响用户体验，不影响安全。",
+      "followUps": "- 如果应用需要加载用户提供的第三方网页，如何设计隔离？\n- 如何进行 Electron 安全审计和渗透测试？",
+      "related": "- [FB-48-SE-A-003 安全最佳实践](#FB-48-SE-A-003)\n- [FB-48-SE-P-002 preload 与上下文隔离安全模型](#FB-48-SE-P-002)",
+      "resources": "- [Electron 安全最佳实践](https://www.electronjs.org/docs/latest/tutorial/security)\n- [OWASP Desktop Security](https://owasp.org/www-project-desktop-app-security-top-10/)",
+      "oralAnswer": "> 安全架构要纵深防御：渲染进程默认不可信，所有窗口开 contextIsolation、sandbox，关 nodeIntegration。IPC 做频道白名单，主进程 handler 再校验窗口和权限。敏感数据和凭证只留在主进程，用系统钥匙链存。日志和崩溃报告脱敏。更新包签名、HTTPS 分发，依赖做扫描。这样即使渲染被攻破，也拿不到系统和用户核心数据。\n\n---\n\n<a id=\"FB-48-SD-R-003\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SD-R-002"
+    },
+    {
+      "id": "FB-48-SD-R-003",
+      "title": "如何设计 Electron 的自动更新与灰度分发策略？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "发布",
+        "部署"
+      ],
+      "frequency": "medium",
+      "duration": "15-20 分钟",
+      "description": "请设计一套 Electron 应用的自动更新与灰度分发方案，要求支持版本通道、增量更新、回滚、签名验证和用户可控升级。",
+      "answer": "1. **核心要点**\n   - 使用私有更新服务器或对象存储作为更新源，按通道和百分比控制分发。\n   - 更新包必须签名，客户端校验签名和哈希后再安装。\n   - 支持强制更新、可选更新和回滚策略。\n\n2. **详细解释**\n\n   版本通道：\n   - Stable：全量用户，更新最谨慎。\n   - Beta：内测用户，提前验证新功能。\n   - Nightly：开发/自动化测试使用。\n   - 每个通道对应独立的更新清单（latest.yml / latest-mac.yml）。\n\n   灰度分发：\n   - 更新服务器根据用户 ID 哈希或设备 ID 决定灰度比例（如 5%、20%、100%）。\n   - 提供 override 接口，允许测试用户或白名单用户提前获取新版本。\n\n   增量更新：\n   - Windows 使用 differential update（如 electron-updater 支持 blockmap 差分）。\n   - macOS 通常下载完整 dmg/zip；可结合 App 自身增量机制。\n   - 大资源文件可单独热更新，不必每次重打安装包。\n\n   签名与回滚：\n   - 客户端下载后校验签名和 SHA256，失败则丢弃。\n   - 服务端保留最近 N 个版本的更新清单，发现新版严重 Bug 时切换清单指向旧版，实现回滚。\n\n   用户可控：\n   - 提供“立即更新”、“稍后提醒”、“跳过此版本”选项。\n   - 企业环境可关闭自动更新，改用管理员推送。\n\n3. **架构流程**\n\n   ```text\n   应用启动 → 上报版本/通道/设备 ID → 更新服务器\n   → 返回是否更新、下载 URL、签名信息\n   → 客户端下载 → 校验签名/哈希 → 静默下载或提示用户\n   → quitAndInstall 或下次启动生效\n   ```",
+      "scoring": "- 能设计多通道更新架构（25%）\n- 能说明灰度百分比与白名单机制（25%）\n- 能说明签名、校验与回滚策略（25%）\n- 能考虑用户可控与企业环境（25%）",
+      "mistakes": "- 所有用户同时推送新版本，导致问题扩散。\n- 客户端不校验更新包签名，存在中间人攻击风险。\n- 没有回滚能力，出现严重 Bug 只能发新版修复。",
+      "followUps": "- 如何实现 A/B 测试与更新策略联动？\n- 如果用户长期离线，如何保证其 eventually 能更新到安全版本？",
+      "related": "- [FB-48-CO-A-006 自动更新机制](#FB-48-CO-A-006)\n- [FB-48-EN-A-007 打包与代码签名](#FB-48-EN-A-007)",
+      "resources": "- [electron-updater 自动更新](https://www.electron.build/auto-update.html)\n- [Semantic Versioning](https://semver.org/)",
+      "oralAnswer": "> 我会设 Stable/Beta/Nightly 三个通道，每个通道有独立的 latest.yml。更新服务器根据用户或设备 ID 做灰度，比如先 5%，再 20%，最后全量。更新包必须签名，客户端校验哈希和签名。服务端保留最近几个版本，出问题切回旧版清单即可回滚。用户侧提供立即更新、稍后、跳过选项，企业环境可关自动更新。Windows 可以做差量更新，大资源文件单独热更。\n\n---\n\n<a id=\"FB-48-CP-R-004\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SD-R-003"
+    },
+    {
+      "id": "FB-48-CP-R-004",
+      "title": "electron-builder 与 electron-forge 如何选型？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "构建",
+        "CI/CD"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "在启动一个新的 Electron 项目时，你会如何在 `electron-builder`、`electron-forge` 和自定义构建方案之间做选型？请比较它们的优缺点并给出决策依据。",
+      "answer": "1. **核心要点**\n   - `electron-builder` 配置驱动、生态成熟、自动更新集成好，适合快速交付。\n   - `electron-forge` 是 Electron 官方推荐，插件化、与 Vite/Webpack 集成更灵活。\n   - 自定义方案适合有极强打包控制和私有基础设施的团队。\n\n2. **详细解释**\n\n   | 维度 | electron-builder | electron-forge | 自定义构建 |\n   |------|--------------------|----------------|------------|\n   | 配置方式 | package.json / yml 声明式 | 代码/插件式 | 完全自定义 |\n   | 自动更新 | electron-updater 成熟 | 需自行集成 | 完全自行实现 |\n   | 打包目标 | dmg、nsis、AppImage 等非常丰富 | 通过 maker 插件扩展 | 取决于实现 |\n   | 构建速度 | 较快，缓存成熟 | 依赖插件配置 | 可极致优化 |\n   | 与 Monorepo | 配置需调整 | 与 Vite/Webpack 集成更好 | 完全可控 |\n   | 社区与文档 | 生态大，问题多可查 | 官方维护，更新快 | 无社区支持 |\n\n   选型建议：\n   - 中小型项目、需要快速上线自动更新：选 `electron-builder`。\n   - 需要深度定制构建流程、使用 Vite、重视官方路线：选 `electron-forge`。\n   - 有自研签名/分发/更新基础设施的大型企业：可考虑自定义或基于 builder/forge 二次封装。\n\n3. **最佳实践**\n   - 不要同时混用 builder 和 forge，避免配置冲突。\n   - 将构建配置与源码分离，便于 CI 注入环境变量。\n   - 无论选哪个，都要把自动更新、签名、公证流程纳入 CI。",
+      "scoring": "- 能从配置、更新、扩展性等维度比较两者（40%）\n- 能给出明确选型建议及理由（30%）\n- 能说明自定义方案的适用场景与风险（20%）\n- 能提及 CI 集成实践（10%）",
+      "mistakes": "- 只根据“用的人多”选型，忽略团队技术栈。\n- 选择 electron-forge 后期发现缺少成熟自动更新方案。\n- 自定义构建导致维护成本失控。",
+      "followUps": "- 如果使用 Vite 作为渲染进程构建工具，哪个方案更顺手？\n- 自定义构建方案中最容易踩的坑是什么？",
+      "related": "- [FB-48-EN-A-007 打包与代码签名](#FB-48-EN-A-007)\n- [FB-48-EN-R-006 CI/CD 签名公证流水线](#FB-48-EN-R-006)",
+      "resources": "- [electron-builder 文档](https://www.electron.build/)\n- [electron-forge 文档](https://www.electronforge.io/)",
+      "oralAnswer": "> electron-builder 配置简单、生态成熟，自动更新配套好，适合快速交付；electron-forge 是官方推荐，插件化，和 Vite/Webpack 集成更灵活。中小型项目要自动更新我倾向 builder；项目要长期维护、深度定制就用 forge。自定义构建适合有大基础设施的团队，但维护成本高。不管选哪个，签名、公证、自动更新都要进 CI。\n\n---\n\n<a id=\"FB-48-SC-R-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CP-R-004"
+    },
+    {
+      "id": "FB-48-SC-R-005",
+      "title": "如何设计多窗口/多标签 Electron 应用的状态共享方案？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "通信",
+        "模块化"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "在一个类似 IDE 的 Electron 应用中，存在多个窗口或标签页，需要共享项目状态、用户配置和实时协作数据。请设计一套状态共享方案。",
+      "answer": "1. **核心要点**\n   - 以主进程为状态中枢，维护全局状态并持久化。\n   - 渲染进程不直接共享状态，通过订阅主进程广播获取更新。\n   - 对高频变更数据使用增量同步，避免全量广播。\n\n2. **详细解释**\n\n   状态分层：\n   - 全局状态：用户配置、登录态、主题、许可证，由主进程持久化到本地文件/数据库。\n   - 项目状态：当前打开的项目、文件树、最近打开列表，由主进程管理并广播。\n   - 局部状态：每个窗口/标签内的 UI 状态，由各渲染进程自行维护。\n\n   同步机制：\n   - 主进程维护状态对象和变更日志（patch log）。\n   - 状态变更时，主进程计算 patch，通过 `webContents.send('state-patch', patch)` 广播。\n   - 渲染进程应用 patch 到本地 store，保持 UI 一致。\n   - 新窗口创建时，主进程先推送一次完整快照，再订阅后续 patch。\n\n   冲突处理：\n   - 对于用户操作导致的冲突（如两个窗口同时修改同一文件），采用“最后写入 wins”或版本向量（version vector）。\n   - 对于关键配置修改，使用乐观锁：提交时携带版本号，主进程校验后应用。\n\n3. **代码示例**\n\n   ```js\n   // 主进程状态管理\n   const state = loadState();\n\n   function setState(patch) {\n     Object.assign(state, patch);\n     persistState(state);\n     broadcast('state-patch', patch);\n   }\n\n   function broadcast(channel, payload) {\n     for (const win of BrowserWindow.getAllWindows()) {\n       if (!win.isDestroyed()) {\n         win.webContents.send(channel, payload);\n       }\n     }\n   }\n   ```\n\n4. **最佳实践**\n   - 避免把大量状态放在 localStorage 或 BroadcastChannel，绕过主进程管控。\n   - 对状态变更做防抖/节流，防止高频操作导致 IPC 拥塞。\n   - 为状态同步设计幂等 patch，便于重放和恢复。",
+      "scoring": "- 能以主进程为状态中枢设计架构（30%）\n- 能区分全局/项目/局部状态（20%）\n- 能设计增量同步与快照恢复机制（30%）\n- 能处理冲突和性能问题（20%）",
+      "mistakes": "- 让渲染进程直接共享 Redux store，导致状态变更不可控。\n- 每次状态变更都广播整个状态对象，造成 IPC 和渲染性能问题。\n- 没有考虑离线或崩溃后的状态恢复。",
+      "followUps": "- 如果窗口跨机器（协作场景），这套方案如何扩展？\n-  Electron 的 Shared Worker 能否替代主进程状态中枢？",
+      "related": "- [FB-48-SC-A-004 多窗口管理](#FB-48-SC-A-004)\n- [FB-48-SD-R-001 大型应用整体架构](#FB-48-SD-R-001)",
+      "resources": "- [Electron IPC Patterns](https://www.electronjs.org/docs/latest/tutorial/ipc)\n- [CRDT 协同状态同步](https://crdt.tech/)",
+      "oralAnswer": "> 多窗口状态共享以主进程为中枢。全局状态和项目状态由主进程持有并持久化，状态变更时计算 patch 广播给所有窗口；新窗口先推一次完整快照，再订阅 patch。各窗口本地只维护 UI 状态。冲突处理可以用版本号乐观锁或最后写入 wins。不要把状态放 localStorage 共享，要走主进程。\n\n---\n\n<a id=\"FB-48-EN-R-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-R-005"
+    },
+    {
+      "id": "FB-48-EN-R-006",
+      "title": "如何设计 Electron 的 CI/CD、签名、公证与自动发布流水线？",
+      "type": "EN",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "CI/CD",
+        "构建",
+        "签名"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一条 Electron 应用的持续交付流水线，覆盖代码提交后的构建、测试、签名、公证、发布和自动更新推送。",
+      "answer": "1. **核心要点**\n   - 使用 GitHub Actions / GitLab CI 等矩阵构建 macOS、Windows、Linux 安装包。\n   - 签名和公证凭证通过 CI Secrets 注入，不进入仓库。\n   - 发布产物到 GitHub Releases 或私有存储，并更新 latest.yml 清单。\n\n2. **详细解释**\n\n   流水线阶段：\n\n   ```text\n   代码提交 → Lint/Test → 构建渲染产物 → 矩阵打包（mac/win/linux）\n   → 代码签名 → macOS 公证 → 生成 latest.yml → 上传 Release\n   → 更新服务器/CDN 生效 → 客户端拉取更新\n   ```\n\n   CI 配置要点：\n   - macOS runner：导入 p12 证书，配置 `CSC_LINK`、`CSC_KEY_PASSWORD`、`APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD`、`APPLE_TEAM_ID`。\n   - Windows runner：配置 `CSC_LINK` 或调用云端签名服务（如 Azure Key Vault / DigiCert KeyLocker）。\n   - Linux runner：打包 deb/rpm/AppImage，无需签名但可配置 GPG。\n\n   公证：\n   - macOS 使用 `notarytool` 在 CI 中自动提交并等待结果。\n   - 公证失败时流水线标记为失败，阻止发布。\n\n   发布与更新：\n   - electron-builder 的 `publish` 配置自动上传 GitHub Releases。\n   - 更新服务器解析 latest.yml 并按通道/灰度返回给客户端。\n\n3. **最佳实践**\n   - 每次发布打 tag，版本号与 git tag 一致。\n   - 在 CI 中运行 Playwright E2E 测试，确保打包后核心流程可用。\n   - 对发布产物计算 SHA256 并公开，便于客户端校验。",
+      "scoring": "- 能设计矩阵构建流水线（25%）\n- 能说明签名与公证凭证管理（25%）\n- 能说明发布产物与更新清单生成（25%）\n- 能考虑测试、回滚与安全性（25%）",
+      "mistakes": "- 在本地手动签名后上传到仓库。\n- 未对 macOS 应用做公证，导致用户无法打开。\n- CI 中没有 E2E 验证，导致发布版本存在严重问题。",
+      "followUps": "- 如何保护签名私钥不被 CI 日志泄露？\n- 如果某平台构建失败，如何做到部分发布？",
+      "related": "- [FB-48-EN-A-007 打包与代码签名](#FB-48-EN-A-007)\n- [FB-48-SD-R-003 自动更新与灰度分发策略](#FB-48-SD-R-003)",
+      "resources": "- [GitHub Actions Electron 示例](https://github.com/electron-react-boilerplate/electron-react-boilerplate/blob/main/.github/workflows/publish.yml)\n- [Apple notarytool 文档](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution)",
+      "oralAnswer": "> CI/CD 用 GitHub Actions 矩阵构建 mac、win、linux。先跑 lint 和测试，再打包。mac 和 win 要签名，证书和密码走 Secrets；mac 还要公证，用 notarytool。打包完生成 latest.yml，上传到 Release 或私有存储，更新服务器按通道灰度下发。每次发布要打 tag，CI 里还要跑 Playwright E2E 验证，避免发出去才发现问题。\n\n---\n\n<a id=\"FB-48-SS-R-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-R-006"
+    },
+    {
+      "id": "FB-48-SS-R-007",
+      "title": "作为技术负责人，你如何推动 Electron 项目落地与团队治理？",
+      "type": "SS",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "自动化",
+        "用户体验"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请从团队能力建设、开发规范、安全治理、性能基线和跨职能协作五个方面，说明作为技术负责人如何推动 Electron 项目成功落地。",
+      "answer": "1. **核心要点**\n   - Electron 项目不仅是前端项目，还涉及桌面客户端、系统 API、安全和发布运维。\n   - 需要通过规范、工具、培训和度量降低团队认知成本。\n\n2. **详细解释**\n\n   团队能力建设：\n   - 组织 Electron 安全、IPC、打包签名的专项培训。\n   - 建立 Electron 技术雷达，定期评估 builder/forge/测试工具版本。\n   - 指定“安全 Owner”和“构建 Owner”，避免责任分散。\n\n   开发规范：\n   - 强制 `contextIsolation: true`、`nodeIntegration: false` 的基线配置，代码审查中重点检查。\n   - IPC 频道必须在共享契约文件中注册，禁止随意新增频道。\n   - 统一目录结构和命名，主进程代码按 service/handler/manager 分层。\n\n   安全治理：\n   - 建立安全 checklist：CSP、白名单、签名、更新校验、凭证存储。\n   - 引入依赖扫描和 SAST，防止供应链风险。\n   - 定期做安全评审和桌面端渗透测试。\n\n   性能基线：\n   - 定义启动时间、包体积、内存占用的 SLI/SLO。\n   - CI 中自动采集性能指标，超过阈值阻断发布。\n   - 建立性能回归测试用例。\n\n   跨职能协作：\n   - 与产品经理对齐平台特性（macOS 菜单栏、Windows 托盘、Linux 包格式）。\n   - 与运维/安全团队明确签名证书、更新服务器、崩溃上报的归属。\n   - 建立用户反馈通道，对崩溃和更新失败做闭环跟踪。\n\n3. **最佳实践**\n   - 使用模板仓库和脚手架统一新项目创建流程。\n   - 每月举行一次 Electron 技术分享和事故复盘。\n   - 将 Electron 安全与性能纳入绩效和代码评审标准。",
+      "scoring": "- 能从五个维度系统阐述治理方案（40%）\n- 能给出可落地的规范和工具（30%）\n- 能体现跨职能协作和度量意识（30%）",
+      "mistakes": "- 只关注技术实现，忽略团队培训和规范。\n- 安全基线只在项目初期强调，后续逐渐松懈。\n- 性能指标不量化，无法判断是否退化。",
+      "followUps": "- 如何说服团队接受更严格的安全基线（如禁用 nodeIntegration）？\n- 如果业务要求快速上线，安全和性能基线如何取舍？",
+      "related": "- [FB-48-SD-R-002 安全架构设计](#FB-48-SD-R-002)\n- [FB-48-EN-R-006 CI/CD 签名公证流水线](#FB-48-EN-R-006)",
+      "resources": "- [Electron 团队安全清单](https://www.electronjs.org/docs/latest/tutorial/security)\n- [SRE 服务水平指标](https://sre.google/sre-book/service-level-objectives/)",
+      "oralAnswer": "> 推动 Electron 项目落地要从人、规范、安全、性能、协作五方面抓。团队上要培训 Electron 特性和安全要点，指定 Owner。规范上强制 contextIsolation true、nodeIntegration false，IPC 频道必须注册。安全上建立 checklist，做依赖扫描和渗透测试。性能上定义启动时间、包体积、内存的 SLO，CI 自动采集。还要和产品、运维、安全团队对齐签名、更新、崩溃上报这些职责。\n\n\n<a id=\"FB-48-CO-A-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SS-R-007"
+    },
+    {
+      "id": "FB-48-CO-A-007",
+      "title": "Electron 是什么？它的基本架构是怎样的？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "架构",
+        "Chromium",
+        "Node.js",
+        "桌面应用"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 的基本概念和架构组成。",
+      "answer": "Electron 是使用 Web 技术（HTML、CSS、JS）构建跨平台桌面应用的框架。\n\n基本架构：\n\n1. **主进程（Main Process）**\n   - 运行 Node.js，管理应用生命周期、窗口、系统级 API。\n   - 一个 Electron 应用只有一个主进程。\n   - 负责创建 BrowserWindow。\n\n2. **渲染进程（Renderer Process）**\n   - 每个 BrowserWindow 对应一个独立的渲染进程。\n   - 运行 Chromium，负责页面渲染和用户交互。\n   - 默认无法直接访问 Node.js API（需配置 contextIsolation、nodeIntegration）。\n\n3. **预加载脚本（Preload Script）**\n   - 在渲染进程加载页面之前执行。\n   - 运行在具有 Node.js 和 DOM 访问权限的上下文中。\n   - 用于安全地桥接主进程和渲染进程。\n\n4. **IPC 通信**\n   - 主进程与渲染进程通过 `ipcMain` / `ipcRenderer` 通信。\n\n5. **Chromium + Node.js 集成**\n   - 前端用 Chromium 渲染。\n   - 后端能力用 Node.js 实现。\n\n示例：\n```js\n// 主进程\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadURL('https://example.com');\n});\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 Electron 说成\"给网页套个壳的浏览器\"，忽略主进程的 Node.js 运行时与系统 API 能力，答不出 Chromium + Node.js 双层架构。\n- 认为渲染进程默认就能 `require('fs')`，不了解 `contextIsolation` / `nodeIntegration` 的默认隔离策略。\n- 说不清 preload 脚本的角色，把 IPC 描述成\"渲染进程直接 import 主进程模块\"。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 是用 Web 技术构建桌面应用的框架。有主进程管理应用和窗口，渲染进程负责页面，预加载脚本桥接两者，通过 IPC 通信。底层是 Chromium 加 Node.js。\n\n---\n\n<a id=\"FB-48-CO-A-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-007"
+    },
+    {
+      "id": "FB-48-CO-A-008",
+      "title": "Electron 主进程和渲染进程有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "主进程",
+        "渲染进程",
+        "区别"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 主进程和渲染进程的区别及各自职责。",
+      "answer": "主进程 vs 渲染进程：\n\n| 特性 | 主进程 | 渲染进程 |\n|------|--------|---------|\n| 数量 | 一个应用一个 | 每个窗口一个 |\n| 运行环境 | Node.js | Chromium |\n| 职责 | 应用生命周期、窗口管理、系统 API | 页面渲染、用户交互 |\n| 访问 DOM | 不能 | 能 |\n| 访问 Node.js | 能 | 默认不能，需配置 |\n| 崩溃影响 | 主进程崩溃应用退出 | 单个窗口崩溃不影响其他 |\n\n职责：\n- 主进程：创建窗口、菜单、托盘、系统通知、文件操作、网络请求等。\n- 渲染进程：展示 UI、处理用户输入、调用预加载脚本暴露的 API。\n\n通信：\n- 两者不能直接共享数据，需通过 IPC（ipcMain/ipcRenderer）异步通信。\n\n安全最佳实践：\n- 渲染进程不直接访问 Node.js。\n- 通过 preload 暴露有限的、白名单化的 API。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为一个应用只有一个渲染进程，不知道每个 `BrowserWindow` 对应独立渲染进程。\n- 混淆进程与线程，把渲染进程说成\"主进程开的子线程\"。\n- 认为单个渲染进程崩溃会导致整个应用退出（实际是主进程崩溃才退出，渲染进程崩溃只影响对应窗口）。\n- 认为两个进程可以直接共享 JS 对象，不了解跨进程数据必须经过 IPC 序列化传输。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 主进程一个应用一个，跑 Node.js，管生命周期和系统 API；渲染进程每个窗口一个，跑 Chromium，负责 UI。两者通过 IPC 通信，渲染进程默认不直接访问 Node.js。\n\n---\n\n<a id=\"FB-48-CO-A-009\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-008"
+    },
+    {
+      "id": "FB-48-CO-A-009",
+      "title": "Electron 的预加载脚本（Preload Script）有什么作用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "Preload",
+        "安全",
+        "IPC"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中预加载脚本的作用和安全意义。",
+      "answer": "预加载脚本作用：\n\n1. **桥接主进程和渲染进程**\n   - 在页面加载前执行，可以访问 Node.js 和 DOM。\n   - 将主进程能力安全地暴露给渲染进程。\n\n2. **安全隔离**\n   - 通过 `contextBridge.exposeInMainWorld` 暴露有限 API。\n   - 渲染进程无法直接访问完整的 Node.js 和 Electron API。\n\n3. **API 封装**\n   - 把复杂的 IPC 调用封装成简单的方法供前端调用。\n\n安全意义：\n- 默认 `contextIsolation: true` 时，预加载脚本和渲染进程上下文隔离。\n- 防止渲染进程中的恶意代码直接访问系统能力。\n- 是 Electron 安全模型的核心。\n\n示例：\n```js\n// preload.js\nconst { contextBridge, ipcRenderer } = require('electron');\ncontextBridge.exposeInMainWorld('electronAPI', {\n  openFile: () => ipcRenderer.invoke('dialog:openFile'),\n  onUpdate: (callback) => ipcRenderer.on('update', callback)\n});\n```\n\n渲染进程使用：\n```js\nconst path = await window.electronAPI.openFile();\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为 preload 运行在主进程里（实际运行在渲染进程的独立上下文中，只是能访问部分 Node/Electron API）。\n- 把 `ipcRenderer` 整个对象挂到 `window` 上暴露给页面，绕过最小权限原则，页面可调用任意频道。\n- 认为关掉 `contextIsolation` 也无妨，不了解页面脚本会污染 preload 的全局对象和原型链。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 预加载脚本在页面加载前执行，桥接主进程和渲染进程，用 contextBridge 暴露有限 API。它让渲染进程在安全隔离环境中运行，是 Electron 安全模型的核心。\n\n---\n\n<a id=\"FB-48-CO-A-011\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-009"
+    },
+    {
+      "id": "FB-48-CO-A-011",
+      "title": "Electron 的 BrowserWindow 有哪些常用配置？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "BrowserWindow",
+        "窗口",
+        "配置"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中创建窗口时常用的 BrowserWindow 配置项。",
+      "answer": "BrowserWindow 常用配置：\n\n```js\nconst win = new BrowserWindow({\n  width: 1200,\n  height: 800,\n  x: 100,\n  y: 100,\n  show: false,              // 初始不显示，加载完成后再 show\n  frame: false,             // 无边框窗口\n  transparent: true,        // 透明窗口\n  resizable: true,\n  minimizable: true,\n  maximizable: true,\n  fullscreen: false,\n  alwaysOnTop: false,\n  webPreferences: {\n    nodeIntegration: false,       // 不建议开启\n    contextIsolation: true,       // 安全，建议开启\n    preload: path.join(__dirname, 'preload.js'),\n    sandbox: true,                // 进一步隔离\n    allowRunningInsecureContent: false,\n    webSecurity: true,            // 启用同源策略\n  }\n});\n```\n\n常用事件：\n- `ready-to-show`：页面加载完成可显示。\n- `closed`：窗口关闭。\n- `minimize`、`maximize`、`resize`：窗口状态变化。\n\n最佳实践：\n- 先 `show: false`，等 `ready-to-show` 再显示，避免白屏。\n- `contextIsolation: true` 和 `nodeIntegration: false` 保障安全。\n- 通过 preload 暴露必要 API。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 `webPreferences` 里的配置（`preload`、`contextIsolation`、`sandbox`）错写成窗口顶层配置项。\n- 不知道 `show: false` + `ready-to-show` 的配合，直接 `show: true` 导致启动白屏闪烁。\n- 图省事开 `nodeIntegration: true`，被追问安全后果时说不出 XSS 演变为 RCE 的链路。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> BrowserWindow 常用配置有尺寸、位置、show、frame、transparent、resizable、webPreferences 等。建议 show:false 等 ready-to-show 再显示，contextIsolation 开，nodeIntegration 关，用 preload 暴露 API。\n\n---\n\n<a id=\"FB-48-CO-B-009\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-A-011"
+    },
+    {
+      "id": "FB-48-CO-B-009",
+      "title": "Electron 应用如何做自动更新？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "自动更新",
+        "autoUpdater",
+        "Squirrel"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用实现自动更新的常见方案。",
+      "answer": "Electron 自动更新方案：\n\n1. **electron-updater**\n   - 最常用的自动更新库。\n   - 支持 Windows、macOS、Linux。\n   - 可与 GitHub Releases、S3、私有服务器配合。\n\n2. **electron.autoUpdater**\n   - Electron 内置 API。\n   - Windows 需要 Squirrel.Windows，macOS 需要 Squirrel.Mac。\n\n3. **更新流程**\n   - 应用启动或定期检查更新。\n   - 下载更新包。\n   - 提示用户重启安装，或静默安装。\n\n4. **electron-updater 示例**\n   ```js\n   const { autoUpdater } = require('electron-updater');\n   autoUpdater.checkForUpdatesAndNotify();\n   ```\n\n5. **服务端配置**\n   - 需要部署更新服务器或静态文件服务。\n   - 提供 latest.yml / latest-mac.yml 等更新元数据。\n\n6. **签名要求**\n   - macOS 和 Windows 更新需要应用签名。\n   - 未签名应用可能无法自动更新。\n\n7. **灰度发布**\n   - 可通过更新服务器控制发布范围。\n   - 支持 staged rollout。\n\n注意事项：\n- 更新过程要做好错误处理和用户提示。\n- 大版本更新可能需要全量安装包。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为内置 `autoUpdater` 在所有平台开箱即用，忽略 macOS 必须签名公证才能替换应用、Linux 基本不支持 autoUpdater。\n- 说不清 `latest.yml` 更新清单的角色，以为客户端靠比对安装包文件名判断新版本。\n- 更新服务器走 HTTP 或客户端不校验更新包签名，存在中间人替换安装包的风险。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 自动更新常用 electron-updater，支持多平台，流程是检查、下载、提示重启。需要更新服务器、签名，可灰度发布。\n\n---\n\n<a id=\"FB-48-CO-B-010\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-009"
+    },
+    {
+      "id": "FB-48-CO-B-010",
+      "title": "Electron 如何打包和分发应用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "打包",
+        "electron-builder",
+        "分发"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用的打包和分发方式。",
+      "answer": "Electron 打包分发方式：\n\n1. **electron-builder**\n   - 最流行的打包工具。\n   - 支持打包为 exe、dmg、pkg、deb、rpm、AppImage 等。\n   - 可配置自动签名、自动更新。\n\n2. **electron-forge**\n   - Electron 官方推荐的构建工具。\n   - 集成了打包、发布、开发等功能。\n\n3. **打包配置**\n   - 在 package.json 中配置 build 字段。\n   - 指定应用图标、名称、版本、输出目录等。\n\n4. **签名与公证**\n   - Windows 需要代码签名证书。\n   - macOS 需要 Apple Developer ID 签名和公证（notarization）。\n\n5. **分发渠道**\n   - 官网下载。\n   - GitHub Releases。\n   - 应用商店（Mac App Store、Microsoft Store）。\n   - 企业内部部署。\n\n6. **增量更新**\n   - electron-builder 支持 differential download。\n   - 减小更新包体积。\n\n示例配置：\n```json\n\"build\": {\n  \"appId\": \"com.example.app\",\n  \"productName\": \"MyApp\",\n  \"directories\": { \"output\": \"dist\" },\n  \"mac\": { \"target\": \"dmg\" },\n  \"win\": { \"target\": \"nsis\" }\n}\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- `files` 配置不设白名单，把 `node_modules` 连同 devDependencies 整个打进安装包，包体积成倍膨胀。\n- 认为 macOS 只签名不公证也能正常分发（未公证的 dmg 会被 Gatekeeper 拦截，用户无法打开）。\n- 在一台机器上交叉打包所有平台，原生模块按错误的 ABI/架构编译，目标机器上启动即报 `NODE_MODULE_VERSION` 不匹配。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 打包常用 electron-builder 或 electron-forge，支持多平台格式。要配置签名公证，通过官网、GitHub Releases、应用商店分发。\n\n---\n\n<a id=\"FB-48-CO-B-011\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-010"
+    },
+    {
+      "id": "FB-48-CO-B-011",
+      "title": "Electron 应用如何调用系统原生能力？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Electron",
+        "原生能力",
+        "系统API",
+        "dialog",
+        "shell"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中如何调用文件选择、系统通知、打开浏览器等原生能力。",
+      "answer": "Electron 调用原生能力：\n\n1. **文件对话框**\n   ```js\n   const { dialog } = require('electron');\n   const result = await dialog.showOpenDialog({ properties: ['openFile'] });\n   ```\n\n2. **系统通知**\n   ```js\n   const { Notification } = require('electron');\n   new Notification({ title: '提示', body: '消息内容' }).show();\n   ```\n\n3. **打开浏览器**\n   ```js\n   const { shell } = require('electron');\n   await shell.openExternal('https://example.com');\n   ```\n\n4. **剪贴板**\n   ```js\n   const { clipboard } = require('electron');\n   clipboard.writeText('hello');\n   ```\n\n5. **系统托盘**\n   ```js\n   const { Tray } = require('electron');\n   const tray = new Tray('icon.png');\n   ```\n\n6. **文件/路径操作**\n   - Node.js fs、path 模块。\n\n7. **硬件信息**\n   - Node.js os 模块获取系统信息。\n\n安全注意：\n- 系统能力在主进程中调用。\n- 通过 IPC 暴露给渲染进程时要最小化权限。\n- 避免渲染进程直接触发危险操作。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 不知道 `dialog`、`Tray`、`Notification` 是主进程专属模块，把调用代码写进页面脚本，靠开 `nodeIntegration` 硬撑。\n- 让用户输入的 URL 直接进 `shell.openExternal`，不校验协议白名单，`file://`、`javascript:` 等危险协议可被利用。\n- 渲染进程需要触发原生能力时，不知道如何通过 preload + `ipcRenderer.invoke` 走受控通道。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 用 dialog、Notification、shell、clipboard、Tray 等模块调用原生能力，配合 Node.js 的 fs、os。系统能力在主进程调用，通过 IPC 安全暴露给渲染进程。\n\n---\n\n<a id=\"FB-48-EN-A-009\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-CO-B-011"
+    },
+    {
+      "id": "FB-48-EN-A-009",
+      "title": "Electron 应用的安全最佳实践有哪些？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "安全",
+        "最佳实践",
+        "CSP"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用开发中的安全注意事项。",
+      "answer": "Electron 安全最佳实践：\n\n1. **开启 contextIsolation**\n   - 默认应为 true，隔离预加载和渲染上下文。\n\n2. **关闭 nodeIntegration**\n   - 渲染进程默认不应访问 Node.js。\n\n3. **使用 preload 和 contextBridge**\n   - 只暴露必要的、白名单化的 API。\n\n4. **启用 CSP**\n   - 配置 Content-Security-Policy，限制脚本来源。\n\n5. **不信任远程内容**\n   - 不要直接加载不可信第三方 URL。\n   - 如果必须加载，使用 `<webview>` 并启用 sandbox。\n\n6. **校验 IPC 输入**\n   - 对渲染进程传入主进程的参数做校验。\n   - 不执行任意代码。\n\n7. **禁用 allowRunningInsecureContent**\n   - HTTPS 页面不加载 HTTP 资源。\n\n8. **保持 Electron 版本更新**\n   - 及时升级以修复 Chromium 和 Node.js 安全漏洞。\n\n9. **代码签名**\n   - 应用发布前做代码签名，防止篡改。\n\n10. **安全审计**\n    - 定期扫描依赖漏洞。\n    - 审查 preload 暴露的 API。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只会背配置清单说不出原因，比如不知道 `contextIsolation` 防的是页面脚本污染 preload 上下文。\n- CSP 里放行 `unsafe-inline` / `unsafe-eval`，策略形同虚设。\n- 主进程 handler 不校验 IPC 入参，把渲染进程传来的路径直接拼进 `fs.readFile`，造成任意文件读取。\n- 忽略 `will-navigate` / `new-window` 拦截，页面可被跳转到钓鱼站点或弹出不受控窗口。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 安全要开 contextIsolation、关 nodeIntegration、用 preload 暴露有限 API、启用 CSP、不信任远程内容、校验 IPC 输入、禁用不安全内容、保持版本更新、代码签名、安全审计。\n\n---\n\n<a id=\"FB-48-EN-A-010\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-A-009"
+    },
+    {
+      "id": "FB-48-EN-A-010",
+      "title": "Electron 应用如何做崩溃收集和日志记录？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "崩溃",
+        "日志",
+        "监控",
+        "Sentry"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用中崩溃收集和日志记录的方案。",
+      "answer": "Electron 崩溃收集和日志：\n\n1. **崩溃报告**\n   - 使用 Electron 内置 `crashReporter`。\n   - 收集崩溃堆栈、操作系统信息。\n   - 可上传到 Sentry、Backtrace 等服务。\n\n2. **Sentry**\n   - 成熟的错误监控服务，支持 Electron。\n   - 自动收集主进程和渲染进程错误。\n   - 支持 source map 还原堆栈。\n\n3. **日志记录**\n   - 使用 electron-log、winston 等日志库。\n   - 区分主进程和渲染进程日志。\n   - 日志写入本地文件，便于排查。\n\n4. **日志分级**\n   - info、warn、error、debug。\n   - 生产环境只记录 warn 和 error。\n\n5. **用户反馈**\n   - 崩溃时提示用户上报。\n   - 收集操作步骤和截图。\n\n6. **性能监控**\n   - 监控启动时间、内存占用、CPU 使用。\n   - 发现异常及时告警。\n\n7. **隐私保护**\n   - 日志中脱敏用户敏感信息。\n   - 遵守隐私政策。\n\n示例：\n```js\nconst { crashReporter } = require('electron');\ncrashReporter.start({\n  submitUrl: 'https://submit.backtrace.io/...',\n  uploadToServer: true\n});\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只在渲染进程挂 `window.onerror`，主进程的 `uncaughtException` 和原生层崩溃（minidump）完全没有覆盖。\n- 崩溃 dump 上传了但没保留对应版本的 symbol 文件，堆栈无法符号化，定位不到代码行。\n- 日志原样记录 token、用户文件路径等敏感信息，且不做日志轮转，本地文件无限增长。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 崩溃收集用 crashReporter 或 Sentry，日志用 electron-log/winston，分主进程和渲染进程，日志分级，生产只记录 warn/error，注意脱敏和隐私。\n\n---\n\n<a id=\"FB-48-EN-A-011\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-A-010"
+    },
+    {
+      "id": "FB-48-EN-A-011",
+      "title": "Electron 应用启动白屏如何优化？",
+      "type": "EN",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "白屏",
+        "启动优化",
+        "性能"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用启动时出现白屏的原因及优化方法。",
+      "answer": "白屏原因：\n- 窗口创建后立即显示，但页面尚未加载完成。\n- 首屏资源大、JS 执行慢、同步初始化阻塞。\n\n优化方法：\n\n1. **延迟显示窗口**\n   - `show: false` 创建窗口。\n   - 监听 `ready-to-show` 后再 `win.show()`。\n\n2. **使用启动屏/ splash**\n   - 先显示一个轻量 splash 窗口。\n   - 主窗口准备好后关闭 splash。\n\n3. **优化首屏加载**\n   - 压缩 JS/CSS/HTML。\n   - 延迟加载非首屏资源。\n\n4. **避免主进程阻塞**\n   - 初始化逻辑异步化。\n   - 复杂计算放 worker 或延迟执行。\n\n5. **预加载关键资源**\n   - 本地缓存常用资源。\n   - 使用 service worker（如使用 PWA 方式）。\n\n6. **骨架屏**\n   - 页面内先展示骨架屏或 loading。\n\n7. **禁用 DevTools 自动打开**\n   - 生产环境不要自动打开开发者工具。\n\n8. **使用 v8CacheOptions**\n   - 配置代码缓存，加速启动。\n\n示例：\n```js\nconst win = new BrowserWindow({ show: false });\nwin.once('ready-to-show', () => win.show());\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只会说\"用 `ready-to-show`\"，但窗口创建前主进程做同步重初始化（同步读大配置、同步编译）照样阻塞，白屏只是推迟出现。\n- 用 `loadURL` 加载远程页面却不做缓存、骨架屏和失败兜底，弱网下白屏时间不可控。\n- 把 splash 启动屏本身也做成加载整套前端资源的完整窗口，启动屏自己先白屏。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 白屏是因为窗口显示时页面未加载好。优化方法有 show:false 等 ready-to-show、启动屏 splash、优化首屏、异步初始化、预加载资源、骨架屏、代码缓存。\n\n---\n\n<a id=\"FB-48-SC-A-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-EN-A-011"
+    },
+    {
+      "id": "FB-48-SC-A-005",
+      "title": "Electron 中如何实现多窗口管理？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "多窗口",
+        "BrowserWindow",
+        "管理"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用中如何创建和管理多个窗口。",
+      "answer": "Electron 多窗口管理：\n\n1. **创建窗口**\n   - 主进程中通过 `new BrowserWindow()` 创建。\n   - 每个窗口对应独立渲染进程。\n\n2. **窗口引用管理**\n   - 用 Map 或数组保存窗口引用。\n   - 关闭时从集合中移除，防止内存泄漏。\n\n3. **窗口 ID**\n   - 为每个窗口分配唯一 ID。\n   - 方便后续通过 ID 查找和操作窗口。\n\n4. **单实例应用**\n   - 使用 `app.requestSingleInstanceLock()` 防止多开。\n   - 第二次启动时聚焦已有窗口。\n\n5. **窗口间通信**\n   - 通过主进程转发 IPC 消息。\n\n6. **窗口状态恢复**\n   - 保存窗口位置和大小，下次启动恢复。\n\n7. **父子窗口**\n   - 设置 `parent` 属性创建模态窗口。\n   - `modal: true` 时阻塞父窗口交互。\n\n示例：\n```js\nconst windows = new Map();\n\nfunction createWindow(id, options) {\n  const win = new BrowserWindow(options);\n  windows.set(id, win);\n  win.on('closed', () => windows.delete(id));\n  return win;\n}\n\nfunction getWindow(id) {\n  return windows.get(id);\n}\n```\n\n注意：\n- 窗口关闭后引用要清理。\n- 避免窗口对象被意外回收导致的问题。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 窗口引用存了但关闭时不从 Map 中移除，主进程内存泄漏，再次操作报 `Object has been destroyed`。\n- 向窗口发消息前不判 `win.isDestroyed()`，已销毁窗口的 `webContents.send` 直接让主进程抛异常。\n- 窗口间用 `BroadcastChannel` / `localStorage` 直接通信，绕过主进程，多窗口状态不一致且无法审计。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 多窗口在主进程创建，用 Map/数组管理引用，分配唯一 ID，单实例用 requestSingleInstanceLock，窗口间通信经主进程转发，保存状态，可创建父子模态窗口。\n\n---\n\n<a id=\"FB-48-SC-A-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-A-005"
+    },
+    {
+      "id": "FB-48-SC-A-006",
+      "title": "Electron 应用如何实现自定义标题栏？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "自定义标题栏",
+        "无边框",
+        "UI"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中实现自定义标题栏的方案。",
+      "answer": "自定义标题栏方案：\n\n1. **无边框窗口**\n   - 创建窗口时设置 `frame: false`。\n   - 隐藏系统默认标题栏。\n\n2. **HTML/CSS 实现标题栏**\n   - 在渲染进程中用 div 模拟标题栏。\n   - 包含标题、最小化、最大化、关闭按钮。\n\n3. **窗口控制按钮**\n   - 通过 IPC 调用主进程窗口控制方法。\n   ```js\n   // 渲染进程\n   window.electronAPI.minimizeWindow();\n   \n   // 主进程\n   ipcMain.on('minimize-window', () => win.minimize());\n   ```\n\n4. **拖拽区域**\n   - 用 `-webkit-app-region: drag` 设置可拖拽区域。\n   - 按钮区域设置 `-webkit-app-region: no-drag` 避免被拖拽。\n\n5. **系统按钮样式**\n   - Windows 和 macOS 按钮位置不同。\n   - 根据平台显示不同布局。\n\n6. **最大化/还原状态**\n   - 监听窗口最大化事件，切换按钮图标。\n\n7. **双击最大化**\n   - 在标题栏区域监听双击事件，调用 maximize/unmaximize。\n\n8. **注意**\n   - 自定义标题栏会损失部分系统原生行为。\n   - 需要处理右键菜单、窗口吸附等。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 设了 `frame: false` 却忘记给标题栏加 `-webkit-app-region: drag`，窗口完全拖不动。\n- 最小化/关闭按钮区域没设 `no-drag`，点按钮变成拖动窗口。\n- 在渲染进程里直接调 `win.minimize()`（渲染进程拿不到 `win`），没有通过 IPC 通知主进程控制窗口。\n- macOS 上 `frame: false` 丢掉原生红绿灯按钮，不知道用 `titleBarStyle: 'hiddenInset'` 保留系统按钮区域。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 自定义标题栏用 frame:false 无边框，HTML/CSS 模拟，按钮通过 IPC 调主进程控制窗口，拖拽区用 -webkit-app-region:drag，注意平台差异和最大化状态。\n\n---\n\n<a id=\"FB-48-SC-A-007\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-A-006"
+    },
+    {
+      "id": "FB-48-SC-A-007",
+      "title": "Electron 中如何实现托盘图标和菜单？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "托盘",
+        "Tray",
+        "菜单"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中实现系统托盘图标和右键菜单的方法。",
+      "answer": "Electron 托盘实现：\n\n1. **创建 Tray**\n   ```js\n   const { Tray, Menu } = require('electron');\n   const tray = new Tray('path/to/icon.png');\n   ```\n\n2. **设置提示和菜单**\n   ```js\n   const contextMenu = Menu.buildFromTemplate([\n     { label: '打开', click: () => win.show() },\n     { label: '退出', click: () => app.quit() }\n   ]);\n   tray.setToolTip('My App');\n   tray.setContextMenu(contextMenu);\n   ```\n\n3. **点击托盘图标显示窗口**\n   ```js\n   tray.on('click', () => {\n     win.isVisible() ? win.hide() : win.show();\n   });\n   ```\n\n4. **最小化到托盘**\n   - 窗口最小化或关闭时隐藏到托盘。\n   - 点击托盘图标恢复。\n\n5. **平台差异**\n   - macOS 托盘图标建议用模板图。\n   - Windows/Linux 支持右键菜单和左键点击。\n\n6. **右键菜单动态更新**\n   - 根据应用状态动态生成菜单项。\n\n注意：\n- 退出应用前要销毁 tray，避免残留。\n- 图标尺寸和格式要适配各平台。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- `Tray` 实例没挂在主进程长生命周期变量上，被 GC 回收后托盘图标莫名消失（经典坑）。\n- macOS 上直接使用彩色大图做托盘图标，深色菜单栏下看不清，不知道用 Template Image。\n- 退出应用只调 `app.quit()` 不 `tray.destroy()`，托盘图标残留。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 用 Tray 创建托盘图标，Menu.buildFromTemplate 创建右键菜单，监听 click 显示/隐藏窗口。可实现最小化到托盘，注意平台差异和退出时销毁 tray。\n\n---\n\n<a id=\"FB-48-SC-A-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-A-007"
+    },
+    {
+      "id": "FB-48-SC-A-008",
+      "title": "Electron 如何与本地数据库交互？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "数据库",
+        "SQLite",
+        "本地存储"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用中本地数据存储和数据库交互的方案。",
+      "answer": "Electron 本地数据库方案：\n\n1. **SQLite**\n   - 使用 better-sqlite3、sqlite3 等 Node.js 包。\n   - 在主进程中操作数据库。\n   - 轻量、无需单独服务。\n\n2. **IndexedDB / LocalStorage**\n   - 渲染进程中可用浏览器存储。\n   - 适合小量结构化数据。\n   - 容量受限。\n\n3. **文件存储**\n   - 使用 Node.js fs 读写 JSON 文件。\n   - 适合配置、缓存等小数据。\n\n4. **LevelDB / RocksDB**\n   - 键值对数据库，高性能。\n   - 适合大量键值数据。\n\n5. **ORM 封装**\n   - 使用 TypeORM、Sequelize 等 ORM。\n   - 但 Electron 中使用需注意兼容性和打包。\n\n最佳实践：\n- 数据库操作在主进程完成。\n- 通过 IPC 暴露增删改查接口给渲染进程。\n- 注意数据安全和备份。\n- 数据库文件放在用户数据目录（app.getPath('userData')）。\n\n示例：\n```js\nconst Database = require('better-sqlite3');\nconst db = new Database(path.join(app.getPath('userData'), 'app.db'));\ndb.exec('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)');\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在渲染进程里直接操作 better-sqlite3，被迫开 `nodeIntegration`，破坏安全模型；正确做法是主进程操作 + IPC 暴露增删改查。\n- 数据库文件放进应用安装目录或 asar 包内（只读），运行即报错，应放 `app.getPath('userData')`。\n- 不知道 better-sqlite3 是原生模块，没做 `electron-rebuild`，启动报 `NODE_MODULE_VERSION` 不匹配。\n- 多窗口各自开数据库连接并发写，不在主进程统一串行化，出现锁冲突或数据损坏。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 本地数据库常用 SQLite，在主进程操作，通过 IPC 暴露接口。也可用 IndexedDB、文件存储、LevelDB。数据库文件放 userData 目录。\n\n---\n\n<a id=\"FB-48-SC-P-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-A-008"
+    },
+    {
+      "id": "FB-48-SC-P-008",
+      "title": "Electron 应用的性能优化有哪些方向？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "性能优化",
+        "内存",
+        "启动",
+        "包体积"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 桌面应用的性能优化方向。",
+      "answer": "Electron 性能优化方向：\n\n1. **包体积优化**\n   - 移除无用依赖。\n   - 按需打包 native 模块。\n   - 压缩资源文件。\n\n2. **启动速度**\n   - 延迟显示窗口，使用 splash。\n   - 异步初始化，避免主进程阻塞。\n   - 减少首屏资源。\n\n3. **内存优化**\n   - 及时关闭不用的窗口。\n   - 避免内存泄漏（监听、定时器清理）。\n   - 限制渲染进程数量。\n\n4. **渲染性能**\n   - 前端页面按 Web 性能优化手段优化。\n   - 减少 DOM 操作，使用虚拟列表等。\n\n5. **IPC 优化**\n   - 减少 IPC 通信次数。\n   - 批量传输数据，避免大数据频繁传递。\n\n6. **多进程利用**\n   - 复杂计算使用 Node.js worker_threads。\n   - 避免阻塞主进程。\n\n7. **懒加载**\n   - 功能模块按需加载。\n   - 窗口按需创建。\n\n8. **更新策略**\n   - 增量更新，减少下载体积。\n\n9. **监控**\n   - 使用 DevTools、Sentry、自定义监控。\n   - 定位性能瓶颈。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只套用网页优化手段（懒加载、虚拟列表），完全没提主进程阻塞、IPC 序列化开销、多渲染进程内存叠加这些桌面端特有问题。\n- 把耗时计算（大文件解析、加解密、批量压缩）放主进程同步执行，所有窗口一起卡死。\n- 优化全凭感觉，不会用 `app.getAppMetrics()`、DevTools Performance/Memory 面板先定位瓶颈再动手。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 性能优化包括包体积、启动速度、内存、渲染性能、IPC、多进程、懒加载、增量更新、监控。要综合运用 Web 优化和桌面端特有优化。\n\n---\n\n<a id=\"FB-48-SC-P-009\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-P-008"
+    },
+    {
+      "id": "FB-48-SC-P-009",
+      "title": "Electron 应用如何做进程间状态共享？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "状态共享",
+        "IPC",
+        "主进程"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中多窗口或多进程间共享状态的方案。",
+      "answer": "Electron 状态共享方案：\n\n1. **主进程作为单一数据源**\n   - 状态保存在主进程。\n   - 各渲染进程通过 IPC 读写状态。\n   - 状态变更后广播给所有相关窗口。\n\n2. **本地存储共享**\n   - 使用 SQLite、文件、IndexedDB 等持久化存储。\n   - 各进程读取同一数据源。\n   - 需要处理并发写入和同步。\n\n3. **Redux + electron-redux**\n   - 在主进程维护 Redux store。\n   - 渲染进程通过 IPC 同步状态。\n\n4. **自定义事件总线**\n   - 主进程维护事件总线。\n   - 各窗口订阅和发布状态变更。\n\n5. **shared workers**\n   - 渲染进程间可通过 SharedWorker 共享内存（有限支持）。\n\n最佳实践：\n- 优先使用主进程作为状态中心。\n- 避免各渲染进程各自维护不一致的状态副本。\n- 状态变更要有明确的 owner 和广播机制。\n- 注意 IPC 性能，避免频繁同步大数据。\n\n示例：\n```js\n// 主进程\nconst state = { user: null };\nipcMain.handle('get-state', () => state);\nipcMain.on('set-state', (event, newState) => {\n  state = { ...state, ...newState };\n  BrowserWindow.getAllWindows().forEach(win => {\n    win.webContents.send('state-changed', state);\n  });\n});\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 让每个渲染进程各自维护一份状态副本、互不通知，多窗口数据不一致。\n- 状态一变就全量广播整个 state 对象，高频变更（如输入联想、进度条）打爆 IPC 通道。\n- 新窗口创建后只订阅增量事件、不先拉一次全量快照，窗口打开时状态为空。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 状态共享常用主进程作为单一数据源，IPC 读写并广播；或用本地存储、Redux、事件总线。要避免各窗口状态不一致，注意 IPC 性能。\n\n---\n\n<a id=\"FB-48-SC-P-010\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-P-009"
+    },
+    {
+      "id": "FB-48-SC-P-010",
+      "title": "Electron 如何集成 WebRTC 或音视频能力？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "WebRTC",
+        "音视频",
+        "桌面捕获"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 中实现音视频通话或屏幕录制功能的方案。",
+      "answer": "Electron 音视频能力：\n\n1. **WebRTC**\n   - Electron 基于 Chromium，天然支持 WebRTC。\n   - 渲染进程中可直接使用 navigator.mediaDevices.getUserMedia。\n   - 需要处理麦克风和摄像头权限。\n\n2. **桌面捕获**\n   - 使用 `desktopCapturer` 模块获取屏幕/窗口源。\n   - 与 WebRTC 结合实现屏幕共享。\n   ```js\n   const sources = await desktopCapturer.getSources({ types: ['window', 'screen'] });\n   ```\n\n3. **原生音视频库**\n   - 通过 Node.js 调用 ffmpeg、GStreamer 等。\n   - 适合复杂处理，但集成成本高。\n\n4. **第三方 SDK**\n   - 集成声网、腾讯云、Twilio 等音视频 SDK。\n   - 有 Electron 版本或 Web SDK。\n\n5. **权限处理**\n   - macOS 需要 info.plist 配置摄像头、麦克风权限。\n   - Windows 需要处理系统权限弹窗。\n\n6. **性能优化**\n   - 视频渲染使用硬件加速。\n   - 控制码率和分辨率。\n   - 多窗口共享时减少重复编码。\n\n示例：\n```js\n// 获取摄像头\nconst stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });\nvideoElement.srcObject = stream;\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 不知道 Electron 里屏幕共享要先用主进程 `desktopCapturer.getSources` 拿 sourceId，再作为 `chromeMediaSource` 约束传给 `getUserMedia`，直接调 `getDisplayMedia` 期待弹出系统选择器。\n- macOS 漏配 `Info.plist` 的 `NSCameraUsageDescription` / `NSMicrophoneUsageDescription`，打包后权限弹窗不出现、采集静默失败。\n- 试图在主进程里做音视频采集（主进程没有 WebRTC 媒体 API），架构方向就错了。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 支持 WebRTC，可用 desktopCapturer 做屏幕共享，也可集成 ffmpeg 或第三方音视频 SDK。要处理权限，macOS 需配置 plist，注意性能优化。\n\n---\n\n<a id=\"FB-48-SC-P-011\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-P-010"
+    },
+    {
+      "id": "FB-48-SC-P-011",
+      "title": "Electron 应用如何做国际化（i18n）？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Electron",
+        "国际化",
+        "i18n",
+        "多语言"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用实现多语言国际化的方案。",
+      "answer": "Electron 国际化方案：\n\n1. **渲染进程 i18n**\n   - 使用 i18next、react-intl、vue-i18n 等前端国际化库。\n   - 根据用户选择或系统语言切换。\n\n2. **主进程 i18n**\n   - 菜单、托盘提示、系统对话框文案需要多语言。\n   - 使用 i18next-node 或自定义多语言模块。\n\n3. **语言检测**\n   - 使用 `app.getLocale()` 获取系统语言。\n   - 用户可手动覆盖。\n\n4. **资源管理**\n   - 语言文件放在本地 resources 目录。\n   - 按语言分文件管理。\n\n5. **动态切换**\n   - 切换语言后重新加载菜单和窗口内容。\n   - 部分文案需要重启生效。\n\n6. **日期数字格式化**\n   - 使用 Intl API 或 moment/dayjs 处理。\n\n7. **RTL 支持**\n   - 阿拉伯语、希伯来语等从右到左布局。\n   - 需要 CSS 和布局适配。\n\n最佳实践：\n- 主进程和渲染进程共享语言配置。\n- 所有用户可见文案都走 i18n。\n- 提供语言切换入口。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只国际化渲染进程页面，忘了主进程侧的应用菜单、托盘 tooltip、系统对话框文案也要多语言。\n- 切换语言后不重建 Menu 模板，菜单仍显示旧语言。\n- 语言包打进 asar 且主进程文案写死在代码里，用户反馈翻译错误只能发新版本修复。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 国际化渲染进程用前端 i18n 库，主进程菜单等用 node i18n 库，通过 app.getLocale 检测系统语言，资源分文件管理，注意动态切换和 RTL 支持。\n\n---\n\n<a id=\"FB-48-SE-A-004\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SC-P-011"
+    },
+    {
+      "id": "FB-48-SE-A-004",
+      "title": "Electron 应用如何防止 XSS 和 RCE 攻击？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "XSS",
+        "RCE",
+        "安全"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用中防止 XSS 和远程代码执行攻击的措施。",
+      "answer": "防护措施：\n\n1. **开启 contextIsolation**\n   - 隔离预加载脚本和页面上下文。\n   - 防止页面脚本访问 Electron API。\n\n2. **关闭 nodeIntegration**\n   - 渲染进程不能直接访问 Node.js，降低 RCE 风险。\n\n3. **使用 contextBridge 暴露有限 API**\n   - 只暴露必要功能，避免暴露危险 API。\n\n4. **启用 CSP**\n   - 限制脚本来源，防止内联脚本执行。\n\n5. **输入输出转义**\n   - 渲染用户输入时做转义，防止 XSS。\n\n6. **不加载不可信远程内容**\n   - 避免直接加载第三方网页。\n   - 使用 webview 并启用 sandbox。\n\n7. **禁用 eval 和 new Function**\n   - 配置 CSP 禁止不安全的脚本执行。\n\n8. **及时更新 Electron**\n   - 修复 Chromium 和 Node.js 漏洞。\n\n9. **代码签名和完整性校验**\n   - 防止应用被篡改。\n\n10. **安全审计**\n    - 定期审查 preload 暴露的 API。\n    - 扫描依赖漏洞。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 XSS 当成\"页面被注入广告\"级别的问题，不知道 Electron 中 XSS + `nodeIntegration: true` 等于直接 RCE，可读用户文件、执行系统命令。\n- 加载远程内容的窗口和本地窗口共用一套 `webPreferences`，远程窗口没有单独收紧沙箱和权限。\n- 渲染进程用 `innerHTML` 渲染 IPC 传来的主进程数据而不转义，形成存储型 XSS。\n- 只配 CSP 却不关 `nodeIntegration`，攻击者绕过 CSP 后仍握有完整 Node 能力。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 防 XSS 和 RCE 要开 contextIsolation、关 nodeIntegration、用 contextBridge 暴露有限 API、启用 CSP、输入转义、不加载不可信内容、禁用 eval、及时更新、代码签名、安全审计。\n\n---\n\n<a id=\"FB-48-SE-A-005\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SE-A-004"
+    },
+    {
+      "id": "FB-48-SE-A-005",
+      "title": "Electron 应用的代码签名流程是怎样的？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "代码签名",
+        "证书",
+        "发布"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用在不同平台做代码签名的流程。",
+      "answer": "代码签名流程：\n\n**Windows**：\n1. 购买代码签名证书（OV/EV）。\n2. 安装证书到本地存储。\n3. 在 electron-builder 配置 `certificateFile` 和 `certificatePassword`。\n4. 打包时自动签名 exe 和 installer。\n5. EV 证书可消除 SmartScreen 警告。\n\n**macOS**：\n1. 加入 Apple Developer Program。\n2. 生成 Developer ID Application 证书。\n3. 配置 electron-builder 的 `identity` 和 `hardenedRuntime`。\n4. 打包时签名 .app。\n5. 提交 Apple 公证（notarization）。\n6. 用户下载后可正常运行，不被 Gatekeeper 拦截。\n\n**Linux**：\n- 通常不需要代码签名。\n- 部分发行版可用 GPG 签名包。\n\nelectron-builder 配置示例：\n```json\n\"build\": {\n  \"win\": {\n    \"certificateFile\": \"cert.p12\",\n    \"certificatePassword\": \"xxx\"\n  },\n  \"mac\": {\n    \"identity\": \"Developer ID Application: XXX\",\n    \"hardenedRuntime\": true,\n    \"gatekeeperAssess\": false,\n    \"entitlements\": \"entitlements.mac.plist\"\n  }\n}\n```\n\n注意：\n- 证书和密码要安全保管。\n- CI/CD 中可通过环境变量传入。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- Windows 上用自签名证书，以为能消除 SmartScreen 拦截（只有受信 CA 签发的 OV/EV 证书才积累声誉，EV 可立即消除警告）。\n- macOS 混淆 Development 证书和 Developer ID Application 证书，用开发证书签的包在他人机器上被 Gatekeeper 拦截。\n- 证书文件和密码明文提交进仓库，或在 CI 日志中被打印出来。\n- macOS 公证提交后不等待 `notarytool` 结果就发布，公证失败的包直接流到用户手里。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Windows 用代码签名证书配置 electron-builder 自动签名；macOS 用 Apple Developer ID 证书签名并公证；Linux 一般不需要。证书要安全保管，CI 中用环境变量。\n\n---\n\n<a id=\"FB-48-SE-A-006\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SE-A-005"
+    },
+    {
+      "id": "FB-48-SE-A-006",
+      "title": "Electron 应用如何保护本地敏感数据？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Electron",
+        "敏感数据",
+        "加密",
+        "安全存储"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Electron 应用中如何安全存储用户敏感数据。",
+      "answer": "保护本地敏感数据：\n\n1. **使用系统密钥链**\n   - Windows：DPAPI / Credential Locker。\n   - macOS：Keychain。\n   - Linux：Secret Service API / libsecret。\n   - 使用 keytar、safe-storage 等库。\n\n2. **加密存储**\n   - 敏感数据加密后再写入文件或 storage。\n   - 密钥可派生自机器特征或用户密码。\n\n3. **不长期保存敏感信息**\n   - Token 设置过期时间。\n   - 敏感操作重新验证。\n\n4. **限制 preload API**\n   - 渲染进程无法直接读写敏感文件。\n   - 通过 IPC 暴露受控接口。\n\n5. **日志脱敏**\n   - 日志中不记录密码、token、身份证号等。\n\n6. **存储位置**\n   - 使用 `app.getPath('userData')`，不要放安装目录。\n\n7. **安全删除**\n   - 注销或卸载时清理敏感数据。\n\n示例（safeStorage）：\n```js\nconst { safeStorage } = require('electron');\nconst encrypted = safeStorage.encryptString('secret');\nconst decrypted = safeStorage.decryptString(encrypted);\n```\n\n注意：\n- 安全存储依赖操作系统，换设备后可能无法解密。\n- 关键密钥不要硬编码在代码中。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 token、密码明文存进 `localStorage` 或 `userData` 目录下的 JSON 文件，任何能读该目录的进程都能拿到。\n- 用硬编码在代码里的密钥做 AES 加密，密钥随安装包分发，等于没加密。\n- 不知道 `safeStorage` 加密依赖系统钥匙串，换机器或换系统账户后密文解不开，没有设计重新登录的降级流程。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 保护敏感数据用系统密钥链、加密存储、不长期保存、限制 preload API、日志脱敏、数据放 userData、安全删除。可用 safeStorage 模块。\n\n---\n\n<a id=\"FB-48-SS-R-008\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SE-A-006"
+    },
+    {
+      "id": "FB-48-SS-R-008",
+      "title": "Electron 与 Tauri 相比各有什么优缺点？",
+      "type": "SS",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "Tauri",
+        "对比",
+        "桌面开发"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请对比 Electron 和 Tauri 两种桌面应用开发框架。",
+      "answer": "Electron vs Tauri：\n\n| 维度 | Electron | Tauri |\n|------|---------|-------|\n| 技术栈 | Chromium + Node.js | 系统 WebView + Rust |\n| 包体积 | 较大（约 100MB+） | 较小（通常 3-10MB） |\n| 内存占用 | 较高 | 较低 |\n| 性能 | 好 | 很好 |\n| 开发语言 | JS/TS | JS/TS + Rust |\n| 原生能力 | 丰富，Node.js 生态 | Rust 实现，需自己写或找插件 |\n| 安全性 | 成熟，需注意配置 | 默认更安全，Rust 内存安全 |\n| 社区生态 | 非常成熟 | 快速增长 |\n| 学习曲线 | 低 | 需要 Rust 基础 |\n\n选择建议：\n- 追求小包体积、低内存、高性能：Tauri。\n- 需要丰富原生能力、Node.js 生态、快速开发：Electron。\n- 团队有 Rust 经验可尝试 Tauri。\n- 复杂业务、成熟产品 Electron 更稳妥。\n\n趋势：\n- Tauri 是新兴框架，受到轻量应用青睐。\n- Electron 仍在大量生产环境使用，生态成熟。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只会说\"Tauri 包小所以选 Tauri\"，不知道 Tauri 依赖系统 WebView（Windows 上要分发 WebView2 运行时、macOS 用 WKWebView），跨平台渲染一致性不如自带 Chromium 的 Electron。\n- 忽略 Node.js 生态锁定：项目重度依赖 node-pty、better-sqlite3 等原生模块时，迁 Tauri 等于用 Rust 重写一遍。\n- 认为 Tauri\"没有 Node 就绝对安全\"，忽略 WebView 自身漏洞和 Rust command 暴露面同样需要审计。\n- 选型只比技术参数，不提团队 Rust 人才储备、调试工具链成熟度和存量代码迁移成本。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 用 Chromium+Node.js，包大、生态成熟；Tauri 用系统 WebView+Rust，包小、内存低、更安全，但需要 Rust。复杂项目选 Electron，追求轻量选 Tauri。\n\n---\n\n<a id=\"FB-48-SS-R-009\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SS-R-008"
+    },
+    {
+      "id": "FB-48-SS-R-009",
+      "title": "Electron 应用的未来演进方向有哪些？",
+      "type": "SS",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "未来",
+        "演进",
+        "趋势"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请谈谈 Electron 框架的未来发展趋势和可能的演进方向。",
+      "answer": "Electron 未来演进方向：\n\n1. **性能优化**\n   - 持续跟进 Chromium 性能改进。\n   - 减小包体积和内存占用。\n\n2. **安全性增强**\n   - 默认安全配置更严格。\n   - 加强与操作系统安全机制的集成。\n\n3. **更好的跨平台支持**\n   - Windows、macOS、Linux 体验更一致。\n   - 对新系统特性更快适配。\n\n4. **与 Web 标准对齐**\n   - 支持更多现代 Web API。\n   - PWA 能力融合。\n\n5. **替代方案竞争**\n   - Tauri、Flutter Desktop、WebView2 等竞争。\n   - Electron 需持续保持生态优势。\n\n6. **企业级能力**\n   - 更强的部署、更新、管理、监控能力。\n   - 适合大规模企业应用。\n\n7. **开发体验**\n   - 更好的调试工具、构建工具、模板。\n\n8. **AI 集成**\n   - 桌面端 AI 能力调用和本地模型集成。\n\n建议：\n- Electron 仍将是桌面 Web 技术栈的主流选择之一。\n- 同时关注 Tauri 等轻量方案，根据场景选择。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 空谈\"性能会更好、会更安全\"，举不出具体方向（如 `utilityProcess` 替代 remote、Fuses 运行时能力锁定、V8 沙箱跟进）。\n- 断言 Electron 会被 Tauri 取代，忽视 VS Code、Slack、Figma 等存量生态和 Chromium 的快速跟进能力。\n- 混淆 Electron 演进与 Web 平台演进，把 PWA、WebGPU 等浏览器特性说成 Electron 独有规划。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron 未来会聚焦性能优化、安全增强、跨平台一致性、Web 标准对齐，同时面临 Tauri 等竞争。企业级能力、开发体验、AI 集成也是方向。\n\n---\n\n<a id=\"FB-48-SS-R-010\"></a>",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SS-R-009"
+    },
+    {
+      "id": "FB-48-SS-R-010",
+      "title": "设计一个 Electron 跨平台 IDE 的核心架构。",
+      "type": "SS",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "48",
+      "domainName": "Electron",
+      "domainIds": [
+        "48"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Electron",
+        "IDE",
+        "架构",
+        "桌面应用"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计一个基于 Electron 的跨平台 IDE 的核心架构。",
+      "answer": "Electron IDE 核心架构：\n\n1. **主进程**\n   - 应用生命周期、窗口管理、菜单、托盘。\n   - 文件系统访问、进程管理、插件宿主。\n   - LSP/Language Server 通信。\n\n2. **渲染进程**\n   - 编辑器 UI：侧边栏、标签页、状态栏、终端面板。\n   - 使用 Monaco Editor / CodeMirror 实现代码编辑。\n   - 主题、布局、插件 UI。\n\n3. **预加载脚本**\n   - 暴露文件读写、执行命令、IPC 等有限 API。\n   - 隔离渲染进程与 Node.js。\n\n4. **工作区管理**\n   - 项目打开、文件树、搜索、Git 集成。\n   - 状态持久化到本地数据库或 JSON。\n\n5. **扩展系统**\n   - 插件 API 设计，支持 UI 扩展和后台任务。\n   - 插件运行在独立 worker 或子进程，避免阻塞主进程。\n\n6. **终端集成**\n   - 使用 node-pty 在渲染进程中嵌入终端。\n   - 注意安全和跨平台兼容。\n\n7. **构建与调试**\n   - 调用外部构建工具和调试器。\n   - 通过 IPC 传递任务输出和调试信息。\n\n8. **性能优化**\n   - 大文件分片加载，虚拟滚动文件树。\n   - 多进程并行处理任务。\n   - 内存监控和泄漏防护。\n\n9. **安全**\n   - 插件沙箱、代码签名、CSP、权限最小化。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把语言服务（LSP）、文件监听、构建任务全塞进主进程，大项目下主进程阻塞，编辑器整体卡顿。\n- 插件直接跑在渲染进程主上下文且能 `require` 任意模块，恶意插件可读用户文件——正确做法是独立 extension host 进程加受限 API。\n- 终端用 `child_process` 而非 `node-pty`，没有伪终端导致 vim、top、ssh 等交互式程序无法正常工作。\n- 大文件全量读进 Monaco，不做分片加载或大文件降级策略，打开几百 MB 日志直接 OOM。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Electron IDE 架构分主进程管生命周期和系统能力，渲染进程做编辑器 UI，preload 桥接，工作区管项目文件，插件系统独立运行，终端用 node-pty，注意性能和安全。\n\n---",
+      "sourceFile": "by-domain/48-electron.md",
+      "url": "/interview-bank/by-domain/48-electron#FB-48-SS-R-010"
+    }
+  ]
+}

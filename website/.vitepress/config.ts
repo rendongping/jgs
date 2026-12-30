@@ -12,6 +12,11 @@ const sidebar = fs.existsSync(sidebarPath)
   ? JSON.parse(fs.readFileSync(sidebarPath, 'utf-8'))
   : {};
 
+const sourceMapPath = path.join(__dirname, 'source-map.json');
+const sourceMap = fs.existsSync(sourceMapPath)
+  ? JSON.parse(fs.readFileSync(sourceMapPath, 'utf-8'))
+  : {};
+
 export default defineConfig({
   lang: 'zh-CN',
   title: '前端架构师知识库',
@@ -19,7 +24,7 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
-  ignoreDeadLinks: true,
+  ignoreDeadLinks: false,
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
@@ -28,6 +33,11 @@ export default defineConfig({
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }],
   ],
+
+  transformPageData(pageData) {
+    const normalized = pageData.filePath.replace(/\\/g, '/');
+    pageData.frontmatter.sourcePath = sourceMap[normalized] || `website/${normalized}`;
+  },
 
   themeConfig: {
     nav: [
@@ -87,6 +97,26 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const source = sourceMap[env.relativePath.replace(/\\/g, '/')];
+          const isInterview = source?.endsWith('/03-面试题.md') ||
+            source?.startsWith('interview-bank/by-') ||
+            source?.startsWith('interview-bank/mock-papers/');
+          if (isInterview) {
+            const raw = fs.readFileSync(path.resolve(__dirname, '../..', source), 'utf8');
+            const headings = [];
+            let inFence = false;
+            for (const line of raw.split(/\r?\n/)) {
+              if (/^\s*(```|~~~)/.test(line)) {
+                inFence = !inFence;
+              } else if (!inFence && /^#{1,3}\s/.test(line)) {
+                headings.push(line);
+              }
+            }
+            return md.render(headings.join('\n'), env);
+          }
+          return md.render(src, env);
+        },
         locales: {
           root: {
             translations: {
@@ -122,7 +152,11 @@ export default defineConfig({
     lastUpdatedText: '更新时间',
 
     editLink: {
-      pattern: 'https://github.com/rendongping/jgs/edit/master/website/:path',
+      pattern: ({ filePath, frontmatter }) => {
+        const normalized = filePath.replace(/\\/g, '/');
+        const source = frontmatter.sourcePath || `website/${normalized}`;
+        return `https://github.com/rendongping/jgs/edit/master/${source}`;
+      },
       text: '在 GitHub 上编辑此页'
     }
   },
@@ -172,7 +206,7 @@ export default defineConfig({
           }
         }
       },
-      chunkSizeWarningLimit: 2000
+      chunkSizeWarningLimit: 1000
     },
     ssr: {
       noExternal: ['echarts']

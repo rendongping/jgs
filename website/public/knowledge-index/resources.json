@@ -1,0 +1,3611 @@
+{
+  "version": 1,
+  "totalChunks": 635,
+  "chunks": [
+    {
+      "id": 0,
+      "title": "前端架构师工作流与面试模拟",
+      "heading": "",
+      "text": "# 前端架构师工作流与面试模拟\n\n> 还原前端架构师的真实工作场景，帮助学习者理解架构师每天都在做什么，并提供面试模拟训练。\n\n---",
+      "url": "/resources/architect-workflow"
+    },
+    {
+      "id": 2,
+      "title": "",
+      "heading": "周一：规划与对齐",
+      "text": "### 周一：规划与对齐\n\n| 时间 | 事项 | 涉及能力 |\n|------|------|---------|\n| 上午 | 参加业务周会，理解本周业务重点 | L01 Business |\n| 下午 | 团队周会，同步技术进展和风险 | L02 Team |\n| 晚上 | review 技术雷达，更新趋势跟踪 | L03 Strategy |",
+      "url": "/resources/architect-workflow#周一-规划与对齐"
+    },
+    {
+      "id": 3,
+      "title": "",
+      "heading": "周二：设计与评审",
+      "text": "### 周二：设计与评审\n\n| 时间 | 事项 | 涉及能力 |\n|------|------|---------|\n| 上午 | 参与需求评审，评估技术可行性 | A01 System Architecture |\n| 下午 | 主持架构评审会，输出 ADR | A01、L03 |\n| 晚上 | Code Review | E04 Code Quality |",
+      "url": "/resources/architect-workflow#周二-设计与评审"
+    },
+    {
+      "id": 4,
+      "title": "",
+      "heading": "周三：深度工作",
+      "text": "### 周三：深度工作\n\n| 时间 | 事项 | 涉及能力 |\n|------|------|---------|\n| 上午 | 性能优化专项，分析 Core Web Vitals | A03 Performance |\n| 下午 | 搭建可观测性看板，配置告警 | A06 Observability |\n| 晚上 | 阅读源码或技术文章 | 各领域 |",
+      "url": "/resources/architect-workflow#周三-深度工作"
+    },
+    {
+      "id": 5,
+      "title": "",
+      "heading": "周四：工程化与落地",
+      "text": "### 周四：工程化与落地\n\n| 时间 | 事项 | 涉及能力 |\n|------|------|---------|\n| 上午 | 优化 CI/CD 流水线 | E03 CI/CD |\n| 下午 | 推动组件库/工具库升级 | E05 Design System、E02 Monorepo |\n| 晚上 | 编写技术文档或分享 PPT | L02 Team |",
+      "url": "/resources/architect-workflow#周四-工程化与落地"
+    },
+    {
+      "id": 6,
+      "title": "",
+      "heading": "周五：复盘与培养",
+      "text": "### 周五：复盘与培养\n\n| 时间 | 事项 | 涉及能力 |\n|------|------|---------|\n| 上午 | 事故复盘或技术债清理 | A06、L03 |\n| 下午 | 1on1 沟通，指导团队成员 | L02 Team |\n| 晚上 | 写周报，规划下周重点 | L03 Strategy |\n\n---",
+      "url": "/resources/architect-workflow#周五-复盘与培养"
+    },
+    {
+      "id": 8,
+      "title": "",
+      "heading": "模式一：需求到来时",
+      "text": "### 模式一：需求到来时\n\n业务需求 → 理解业务目标 → 评估技术可行性 → 输出技术方案 → 评审 → 落地\n\n关键问题：\n- 这个需求要解决什么业务问题？\n- 有哪些技术方案？各有什么 trade-off？\n- 对现有架构有什么影响？\n- 需要多少人力和时间？",
+      "url": "/resources/architect-workflow#模式一-需求到来时"
+    },
+    {
+      "id": 9,
+      "title": "",
+      "heading": "模式二：技术选型时",
+      "text": "### 模式二：技术选型时\n\n明确问题 → 收集候选方案 → 建立评估标准 → POC 验证 → 评审决策 → 输出 ADR\n\n使用工具：\n- templates/TECH-SELECTION-SCORECARD.md\n- templates/ADR-TEMPLATE.md",
+      "url": "/resources/architect-workflow#模式二-技术选型时"
+    },
+    {
+      "id": 10,
+      "title": "",
+      "heading": "模式三：线上故障时",
+      "text": "### 模式三：线上故障时\n\n发现 → 确认影响范围 → 止损 → 定位 → 修复 → 验证 → 复盘\n\n关键原则：\n- 先止损，后定位。\n- 不要在线上 debug。\n- 及时沟通，透明信息。",
+      "url": "/resources/architect-workflow#模式三-线上故障时"
+    },
+    {
+      "id": 11,
+      "title": "",
+      "heading": "模式四：团队建设时",
+      "text": "### 模式四：团队建设时\n\n- 制定规范：docs/STYLE-GUIDE.md\n- Code Review：templates/CODE-REVIEW-CHECKLIST.md\n- 技术分享：每周一次内部分享\n- 导师制：为新人分配导师\n\n---",
+      "url": "/resources/architect-workflow#模式四-团队建设时"
+    },
+    {
+      "id": 13,
+      "title": "",
+      "heading": "模拟场景：应聘前端架构师岗位",
+      "text": "### 模拟场景：应聘前端架构师岗位\n\n#### 问题一：请介绍一下你过去主导的最有挑战性的项目。\n\n参考答案框架：\n\n> 我最具挑战的项目是 XX 中后台系统重构。\n>\n> 背景：原系统有 5 年历史，技术栈混杂，代码耦合严重，新需求迭代越来越慢。\n>\n> 我的角色：前端架构师，负责整体技术方案设计和推进。\n>\n> 方案：\n> 1. 统一技术栈为 React + TypeScript。\n> 2. 用 Monorepo 管理组件库、工具库和业务应用。\n> 3. 用微前端拆分系统，各业务线独立部署。\n> 4. 建立 CI/CD、测试、监控体系。\n>\n> 成果：\n> - 需求交付周期从 2 周缩短到 3 天。\n> - 线上故障率下降 60%。\n> - 组件复用率提升到 70%。\n>\n> 反思：\n> - 早期低估了迁移成本，应该先做 POC 验证。\n> - 应该更早引入可观测性，避免问题发现滞后。\n\n#### 问题二：如果让你从 0 搭建一个前端团队，你会怎么做？\n\n参考答案框架：\n\n> 我会分四个阶段：\n>\n> 第一阶段：夯实基础（1-3 个月）\n> - 统一技术栈和开发规范。\n> - 搭建 CI/CD、代码质量工具。\n> - 建立 Code Review 和文档文化。\n>\n> 第二阶段：效率提升（3-6 个月）\n> - 建设组件库、脚手架、工具函数。\n> - 优化开发和发布流程。\n> - 引入自动化测试。\n>\n> 第三阶段：能力扩展（6-12 个月）\n> - 支持多端、多业务线。\n> - 建设性能监控和可观测性体系。\n> - 引入 AI 辅助开发等新技术。\n>\n> 第四阶段：技术引领（1 年以上）\n> - 制定技术战略和演进路线图。\n> - 建立行业影响力。\n> - 输出开源项目或技术标准。\n>\n> 同时，我会重视团队文化：心理安全、持续学习、结果导向。\n\n#### 问题三：",
+      "url": "/resources/architect-workflow#模拟场景-应聘前端架构师岗位"
+    },
+    {
+      "id": 14,
+      "title": "",
+      "heading": "模拟场景：应聘前端架构师岗位",
+      "text": "如何说服业务方投入时间偿还技术债？\n\n参考答案框架：\n\n> 我会用业务语言解释技术债的影响：\n>\n> 1. 量化影响：\n>    - 这项债务导致每次迭代多耗费 X 小时。\n>    - 过去一年因此产生了 Y 个线上故障。\n>    - 新功能上线时间平均延迟 Z 天。\n>\n> 2. 类比说明：\n>    - 技术债就像信用卡债务，现在不还，利息会越来越高。\n>\n> 3. 提出方案：\n>    - 不主张一次性还清，而是每个迭代预留 10%-20% 时间。\n>    - 优先处理影响最大的结构性债务。\n>\n> 4. 对齐业务节奏：\n>    - 业务淡季多还，旺季少还，不影响核心交付。\n\n---",
+      "url": "/resources/architect-workflow#模拟场景-应聘前端架构师岗位"
+    },
+    {
+      "id": 16,
+      "title": "",
+      "heading": "技术深度类",
+      "text": "### 技术深度类\n\n1. 请解释 React/Vue 的 diff 算法。\n2. 浏览器渲染流程是怎样的？\n3. HTTP/2 和 HTTP/3 有什么区别？\n4. 如何设计一个高性能的前端状态管理方案？\n5. 微前端有哪些方案，各有什么优缺点？",
+      "url": "/resources/architect-workflow#技术深度类"
+    },
+    {
+      "id": 17,
+      "title": "",
+      "heading": "架构设计类",
+      "text": "### 架构设计类\n\n6. 如何设计一个支持百万用户的电商前端架构？\n7. 前后端分离后，BFF 应该由谁维护？\n8. 如何设计一个可扩展的组件库？\n9. SSR 和 CSR 怎么选？\n10. 如何保障前端应用的稳定性？",
+      "url": "/resources/architect-workflow#架构设计类"
+    },
+    {
+      "id": 18,
+      "title": "",
+      "heading": "软技能类",
+      "text": "### 软技能类\n\n11. 如何进行技术选型？\n12. 如何推动团队接受新技术？\n13. 如何处理团队内的技术分歧？\n14. 如何平衡业务压力和代码质量？\n15. 你最近关注的技术趋势是什么？\n\n---",
+      "url": "/resources/architect-workflow#软技能类"
+    },
+    {
+      "id": 19,
+      "title": "",
+      "heading": "第五部分：模拟面试评分表",
+      "text": "## 第五部分：模拟面试评分表\n\n| 维度 | 权重 | 优秀 | 良好 | 一般 | 待提升 |\n|------|------|------|------|------|--------|\n| 技术深度 | 30% | 能深入原理，有源码级理解 | 能理解原理，能举例 | 只停留在概念 | 概念模糊 |\n| 架构思维 | 25% | 能系统设计，考虑权衡 | 能给出方案，但不够完整 | 只关注单点 | 缺乏架构意识 |\n| 实战经验 | 20% | 有真实项目，能量化成果 | 有项目经验，但不够深入 | 经验较少 | mostly 理论 |\n| 表达能力 | 15% | 逻辑清晰，结构完整 | 表达清楚，偶有不顺 | 表达一般 | 逻辑混乱 |\n| 软技能 | 10% | 展现领导力、协作意识 | 有团队意识 | 一般 | 缺乏软技能 |\n\n---\n\n> **最后更新**：2026-06-18",
+      "url": "/resources/architect-workflow#第五部分-模拟面试评分表"
+    },
+    {
+      "id": 20,
+      "title": "跨领域综合案例一：从输入 URL 到页面可交互",
+      "heading": "",
+      "text": "# 跨领域综合案例一：从输入 URL 到页面可交互\n\n> 本案例串联 **网络（F04）+ 浏览器（F03）+ JavaScript（F01）+ 性能（A03）+ 安全（F05）** 五个领域，通过一个真实的电商商品详情页优化项目，展示前端全链路架构设计与优化方法。\n\n---",
+      "url": "/cases/from-url-to-interactive"
+    },
+    {
+      "id": 22,
+      "title": "",
+      "heading": "1.1 项目背景",
+      "text": "### 1.1 项目背景\n\n某电商平台商品详情页（PDP）是流量最大的页面之一，日均 PV 超过 500 万。随着业务迭代，页面加载越来越慢，用户反馈“打开商品页要白屏很久”。",
+      "url": "/cases/from-url-to-interactive#1-1-项目背景"
+    },
+    {
+      "id": 23,
+      "title": "",
+      "heading": "1.2 业务 KPI（基线数据）",
+      "text": "### 1.2 业务 KPI（基线数据）\n\n| 指标 | 优化前（P75） | 业务目标 |\n|------|--------------|---------|\n| LCP（最大内容绘制） | 4.2s | < 2.5s |\n| INP（交互到下一次绘制） | 380ms | < 200ms |\n| FCP（首次内容绘制） | 1.8s | < 1.0s |\n| 页面完全加载时间 | 6.5s | < 3.5s |\n| 商品详情页跳出率 | 42% | < 30% |\n| 转化率 | 3.1% | 提升至 4.0% |",
+      "url": "/cases/from-url-to-interactive#1-2-业务-kpi-基线数据"
+    },
+    {
+      "id": 24,
+      "title": "",
+      "heading": "1.3 技术目标",
+      "text": "### 1.3 技术目标\n\n- 将 LCP 从 4.2s 降至 2.5s 以内。\n- 减少首屏请求数量和体积。\n- 建立性能监控基线，防止性能退化。\n- 保证安全合规（HTTPS、CSP、敏感数据保护）。\n\n---",
+      "url": "/cases/from-url-to-interactive#1-3-技术目标"
+    },
+    {
+      "id": 26,
+      "title": "",
+      "heading": "2.1 关键争议",
+      "text": "### 2.1 关键争议\n\n| 争议点 | 方案 A | 方案 B | 最终决策 |\n|--------|--------|--------|---------|\n| 是否做 SSR？ | 做 SSR，首屏快但架构复杂 | 保持 CSR，通过预渲染和缓存优化 | **方案 A**，因为 SEO 和首屏体验是核心诉求 |\n| 图片格式 | 全量 WebP | WebP + AVIF 渐进降级 | **方案 B**，AVIF 压缩率更高，但需兜底 |\n| 第三方脚本治理 | 全部保留 | 延迟加载非关键第三方脚本 | **方案 B**，减少第三方对首屏的阻塞 |\n| 缓存策略 | 全站强缓存 | HTML 协商缓存 + 静态资源强缓存 | **方案 B**，保证内容更新及时性 |",
+      "url": "/cases/from-url-to-interactive#2-1-关键争议"
+    },
+    {
+      "id": 27,
+      "title": "",
+      "heading": "2.2 决策理由",
+      "text": "### 2.2 决策理由\n\n- **SSR 方案**：虽然增加 Node.js BFF 维护成本，但能显著降低 FCP 和 LCP，且对 SEO 友好。团队有 Next.js 经验，风险可控。\n- **图片格式**：AVIF 在商品图场景下体积比 WebP 再减少 30%，但需为旧浏览器提供 WebP/JPEG 兜底。\n- **第三方脚本**：通过 `async`/`defer` 和 Intersection Observer 延迟加载广告、统计脚本，减少主线程阻塞。\n\n---",
+      "url": "/cases/from-url-to-interactive#2-2-决策理由"
+    },
+    {
+      "id": 28,
+      "title": "",
+      "heading": "三、全链路时序图",
+      "text": "## 三、全链路时序图\n\n```\n用户输入 https://example.com/product/123\n         │\n         ▼\n┌─────────────────┐\n│  DNS 解析        │  ~20-80ms（已做 DNS 预解析优化）\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  TCP + TLS 握手  │  ~100-300ms（HTTP/2 连接复用）\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  请求 HTML       │  BFF 聚合商品/库存/推荐数据\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  浏览器解析 HTML │  解析 → DOM Tree → CSSOM → Render Tree\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  加载关键资源    │  关键 CSS 内联、首屏图片优先、JS 延迟\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  渲染首屏        │  LCP 触发（主图 + 标题 + 价格）\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  非关键资源懒加载 │  评论、推荐、埋点、第三方脚本\n└─────────────────┘\n```\n\n---",
+      "url": "/cases/from-url-to-interactive#三-全链路时序图"
+    },
+    {
+      "id": 30,
+      "title": "",
+      "heading": "阶段一：网络请求（F04 计算机网络）",
+      "text": "### 阶段一：网络请求（F04 计算机网络）\n\n#### 优化前\n\n- DNS 解析耗时 120ms。\n- 每个请求都新建 TCP 连接。\n- 第三方 Cookie 和追踪脚本随 HTML 一起加载。\n\n#### 优化措施\n\n1. **DNS 预解析与预连接**：\n   ```html\n   <link rel=\"dns-prefetch\" href=\"//cdn.example.com\">\n   <link rel=\"preconnect\" href=\"//cdn.example.com\" crossorigin>\n   ```\n\n2. **HTTP/2 Server Push 替代方案**：\n   - 由于 HTTP/2 Server Push 已被弃用，改用 **103 Early Hints** + 关键资源预加载。\n   ```html\n   <link rel=\"preload\" href=\"/css/critical.css\" as=\"style\">\n   <link rel=\"preload\" href=\"/images/product-123.avif\" as=\"image\">\n   ```\n\n3. **BFF 接口聚合**：\n   - 原来页面需要调用 6 个独立接口（商品、库存、价格、推荐、评论、优惠券）。\n   - 通过 BFF 聚合为 1 个 `/api/pdp/123` 接口，减少 RTT。",
+      "url": "/cases/from-url-to-interactive#阶段一-网络请求-f04-计算机网络"
+    },
+    {
+      "id": 31,
+      "title": "",
+      "heading": "阶段二：浏览器渲染（F03 浏览器原理）",
+      "text": "### 阶段二：浏览器渲染（F03 浏览器原理）\n\n#### 优化前\n\n- CSS 文件 180KB，阻塞渲染。\n- JS 文件 450KB，同步加载阻塞解析。\n- 主图 1.2MB，未做响应式。\n\n#### 优化措施\n\n1. **关键 CSS 内联**：\n   - 提取首屏所需 CSS（约 14KB）内联到 HTML。\n   - 非关键 CSS 异步加载。\n\n2. **JS 异步加载**：\n   ```html\n   <script src=\"/js/main.js\" defer></script>\n   <script src=\"/js/analytics.js\" async></script>\n   ```\n\n3. **图片优化**：\n   - 主图使用 AVIF，压缩后 180KB。\n   - 使用 `srcset` 和 `sizes` 响应式加载。\n   - 非首屏图片懒加载。\n\n4. **减少重排重绘**：\n   - 价格、库存等动态内容使用 `transform` 和 `opacity` 动画。\n   - 避免在滚动事件中频繁读取 `offsetHeight`。",
+      "url": "/cases/from-url-to-interactive#阶段二-浏览器渲染-f03-浏览器原理"
+    },
+    {
+      "id": 32,
+      "title": "",
+      "heading": "阶段三：JavaScript 执行（F01 JavaScript）",
+      "text": "### 阶段三：JavaScript 执行（F01 JavaScript）\n\n#### 优化前\n\n- 页面初始化时同步执行大量埋点和第三方 SDK。\n- 长任务阻塞主线程，INP 高达 380ms。\n\n#### 优化措施\n\n1. **任务分片**：\n   - 使用 `scheduler` 或 `requestIdleCallback` 将非关键任务延迟到空闲时执行。\n   ```javascript\n   requestIdleCallback(() => {\n     initAnalytics();\n     initRecommendations();\n   });\n   ```\n\n2. **事件节流与防抖**：\n   - 图片放大镜、SKU 选择等交互使用节流。\n   - 搜索输入使用防抖。\n\n3. **代码分割**：\n   - 评论模块、推荐模块按需加载。\n   ```javascript\n   const Reviews = lazy(() => import('./Reviews'));\n   ```",
+      "url": "/cases/from-url-to-interactive#阶段三-javascript-执行-f01-javascript"
+    },
+    {
+      "id": 33,
+      "title": "",
+      "heading": "阶段四：性能优化（A03 性能工程）",
+      "text": "### 阶段四：性能优化（A03 性能工程）\n\n#### 优化前后对比\n\n| 指标 | 优化前 | 优化后 | 提升 |\n|------|--------|--------|------|\n| LCP | 4.2s | 2.1s | ↓ 50% |\n| INP | 380ms | 160ms | ↓ 58% |\n| FCP | 1.8s | 0.8s | ↓ 56% |\n| 完全加载 | 6.5s | 3.2s | ↓ 51% |\n| 首屏请求数 | 68 | 28 | ↓ 59% |\n| 首屏传输体积 | 2.8MB | 1.1MB | ↓ 61% |\n\n#### 性能监控体系建设\n\n- 接入 `web-vitals` 库采集真实用户数据。\n- 使用 Lighthouse CI 在 PR 阶段检测性能回归。\n- 设定性能预算：首屏 JS < 200KB，图片 < 500KB。",
+      "url": "/cases/from-url-to-interactive#阶段四-性能优化-a03-性能工程"
+    },
+    {
+      "id": 34,
+      "title": "",
+      "heading": "阶段五：安全（F05 Web 安全）",
+      "text": "### 阶段五：安全（F05 Web 安全）\n\n| 风险 | 防护措施 |\n|------|---------|\n| 中间人攻击 | 全站 HTTPS + HSTS |\n| XSS | CSP 策略、用户输入转义、DOM 清理 |\n| CSRF | SameSite Cookie、关键操作 Token |\n| 价格篡改 | 服务端二次校验，前端价格仅展示 |\n| 敏感数据泄露 | 日志脱敏、前端不暴露 API Key |\n\n---",
+      "url": "/cases/from-url-to-interactive#阶段五-安全-f05-web-安全"
+    },
+    {
+      "id": 36,
+      "title": "",
+      "heading": "5.1 团队分工",
+      "text": "### 5.1 团队分工\n\n| 角色 | 职责 |\n|------|------|\n| 前端性能小组 | 负责渲染优化、资源加载策略 |\n| BFF 小组 | 负责接口聚合、缓存、SSR 服务 |\n| 图片/CDN 小组 | 负责 AVIF 转码、CDN 分发 |\n| 安全小组 | 负责 CSP、HTTPS、合规审查 |",
+      "url": "/cases/from-url-to-interactive#5-1-团队分工"
+    },
+    {
+      "id": 37,
+      "title": "",
+      "heading": "5.2 成本与收益",
+      "text": "### 5.2 成本与收益\n\n| 投入项 | 成本 | 收益 |\n|--------|------|------|\n| SSR 服务 | 新增 2 台 Node 服务器 | LCP 降低 2s |\n| AVIF 转码 | 一次性开发 + 存储成本 | 图片体积减少 30% |\n| 性能监控 | 埋点与存储成本 | 防止性能退化 |",
+      "url": "/cases/from-url-to-interactive#5-2-成本与收益"
+    },
+    {
+      "id": 38,
+      "title": "",
+      "heading": "5.3 项目阻力与应对",
+      "text": "### 5.3 项目阻力与应对\n\n- **阻力 1**：业务方担心 SSR 影响上线节奏。\n  - **应对**：先对 10% 流量做 A/B 测试，验证转化率提升后再全量。\n- **阻力 2**：设计团队要求保留高清原图。\n  - **应对**：AVIF 视觉无损压缩，A/B 测试用户无法区分。\n\n---",
+      "url": "/cases/from-url-to-interactive#5-3-项目阻力与应对"
+    },
+    {
+      "id": 39,
+      "title": "",
+      "heading": "六、可下载资源",
+      "text": "## 六、可下载资源\n\n- [全链路时序图 SVG](./assets/01-url-to-interactive-timeline.svg)（待补充）\n- [优化前后 Lighthouse 报告 PDF](./assets/01-lighthouse-report.pdf)（待补充）\n- [性能预算配置](./assets/01-performance-budget.json)（待补充）\n\n---",
+      "url": "/cases/from-url-to-interactive#六-可下载资源"
+    },
+    {
+      "id": 40,
+      "title": "",
+      "heading": "七、总结",
+      "text": "## 七、总结\n\n从输入 URL 到页面可交互，前端工程师需要理解：\n\n- 网络如何建立连接、传输数据。\n- 浏览器如何解析、布局、绘制页面。\n- JavaScript 如何执行和请求数据。\n- 性能如何度量、如何优化。\n- 安全如何防护。\n\n本案例通过真实数据和 A/B 测试证明：**前端全链路优化能显著提升业务指标**。优化后商品详情页跳出率从 42% 降至 28%，转化率从 3.1% 提升至 3.9%。\n\n---\n\n> **涉及领域**：F01 JavaScript、F03 Browser、F04 Network、F05 Security、A03 Performance  \n> **最后更新**：2026-06-24",
+      "url": "/cases/from-url-to-interactive#七-总结"
+    },
+    {
+      "id": 41,
+      "title": "跨领域综合案例二：设计一个大型中后台系统",
+      "heading": "",
+      "text": "# 跨领域综合案例二：设计一个大型中后台系统\n\n> 本案例串联 **React（E06）+ 数据与状态管理（A05）+ Monorepo（E02）+ 微前端（A02）+ CI/CD（E03）+ 设计系统（E05）+ 可观测性（A06）+ 技术战略（L03）** 八个领域，通过一个 10 条业务线统一中后台的合成教学项目，展示大型前端系统的架构设计与落地过程。\n\n---",
+      "url": "/cases/large-admin-system"
+    },
+    {
+      "id": 43,
+      "title": "",
+      "heading": "1.1 项目背景",
+      "text": "### 1.1 项目背景\n\n一家公司有 10 条业务线，每条业务线都有独立的中后台系统。现状：\n\n- 技术栈不统一（Vue 2、Vue 3、React 都有）。\n- 每个系统重复开发相同的组件（表格、表单、权限）。\n- 发布互相影响，一个系统出问题可能影响全局。\n- 用户体验不一致，运营人员需要学习多套系统。",
+      "url": "/cases/large-admin-system#1-1-项目背景"
+    },
+    {
+      "id": 44,
+      "title": "",
+      "heading": "1.2 业务 KPI（教学设定的基线与目标）",
+      "text": "### 1.2 业务 KPI（教学设定的基线与目标）\n\n| 指标 | 优化前 | 业务目标 |\n|------|--------|---------|\n| 重复开发组件数 | 每个业务线平均 45 个 | 统一后复用率 > 80% |\n| 需求交付周期 | 2 周 | 缩短至 5 天 |\n| 线上故障数（月均） | 12 起 | 降至 4 起以下 |\n| 新功能上线影响范围 | 全站回归 | 子应用独立发布 |\n| 运营培训成本 | 每人 5 天 | 降至 1 天 |",
+      "url": "/cases/large-admin-system#1-2-业务-kpi-教学设定的基线与目标"
+    },
+    {
+      "id": 45,
+      "title": "",
+      "heading": "1.3 架构目标",
+      "text": "### 1.3 架构目标\n\n- 统一技术栈为 React + TypeScript。\n- 建立共享组件库和设计系统。\n- 各业务线独立开发、独立部署。\n- 统一用户体验和权限体系。\n- 建立完整的 CI/CD、监控和灰度发布能力。\n\n---",
+      "url": "/cases/large-admin-system#1-3-架构目标"
+    },
+    {
+      "id": 47,
+      "title": "",
+      "heading": "2.1 关键争议",
+      "text": "### 2.1 关键争议\n\n| 争议点 | 方案 A | 方案 B | 最终决策 |\n|--------|--------|--------|---------|\n| 技术栈统一 | 保留 Vue 2/3  legacy 系统，新业务用 React | 全部重写为 React | **方案 A**，渐进式迁移，降低风险 |\n| 微前端方案 | qiankun | Module Federation | **混合**：新应用用 MF，legacy 用 qiankun 接入 |\n| Monorepo vs Polyrepo | 单仓管理 | 多仓管理 | **Monorepo**，便于组件复用和统一 CI |\n| 权限中心 | 每个子应用自行实现 | 基座统一权限中心 | **基座统一**，子应用通过 SDK 获取权限 |",
+      "url": "/cases/large-admin-system#2-1-关键争议"
+    },
+    {
+      "id": 48,
+      "title": "",
+      "heading": "2.2 决策理由",
+      "text": "### 2.2 决策理由\n\n- **渐进式迁移**：全部重写成本高、风险大，先统一新业务，再逐步迁移老系统。\n- **混合微前端**：legacy 系统用 qiankun 的 JS 沙箱隔离，新系统用 Module Federation 共享依赖和组件。\n- **Monorepo**：10 条业务线共享组件库、工具库、类型定义，Monorepo 能显著降低版本管理成本。\n- **基座权限中心**：避免每个子应用重复实现权限逻辑，统一收口更安全。\n\n---",
+      "url": "/cases/large-admin-system#2-2-决策理由"
+    },
+    {
+      "id": 50,
+      "title": "",
+      "heading": "3.1 Monorepo 结构",
+      "text": "### 3.1 Monorepo 结构\n\n```\nadmin-platform/\n├── packages/\n│   ├── shared-ui/          # 共享组件库（Button、Table、Form、SearchForm）\n│   ├── shared-utils/       # 共享工具函数\n│   ├── shared-types/       # 共享类型定义\n│   ├── auth-sdk/           # 权限 SDK\n│   └── design-tokens/      # Design Token\n├── apps/\n│   ├── shell/              # 基座应用（菜单、路由、权限、主题）\n│   ├── order-admin/        # 订单管理\n│   ├── user-admin/         # 用户管理\n│   ├── finance-admin/      # 财务管理\n│   └── legacy-vue-admin/   # 旧 Vue 系统（通过 qiankun 接入）\n├── turbo.json\n└── pnpm-workspace.yaml\n```",
+      "url": "/cases/large-admin-system#3-1-monorepo-结构"
+    },
+    {
+      "id": 51,
+      "title": "",
+      "heading": "3.2 工具链",
+      "text": "### 3.2 工具链\n\n| 层级 | 工具 | 说明 |\n|------|------|------|\n| 包管理 | pnpm workspace | 高效磁盘利用、依赖隔离 |\n| 构建缓存 | Turborepo | 远程缓存、任务管道 |\n| 版本管理 | Changesets | 多包版本和 Changelog 管理 |\n| CI/CD | GitHub Actions | PR 检查、自动发布 |\n| 代码质量 | ESLint + Prettier + Husky | 提交前检查 |",
+      "url": "/cases/large-admin-system#3-2-工具链"
+    },
+    {
+      "id": 52,
+      "title": "",
+      "heading": "3.3 构建与发布数据（教学示例）",
+      "text": "### 3.3 构建与发布数据（教学示例）\n\n| 指标 | 优化前 | 优化后 |\n|------|--------|--------|\n| 全量构建时间 | 18 分钟 | 6 分钟（Turborepo 缓存命中） |\n| 单应用构建时间 | 18 分钟 | 2 分钟（只构建变更应用） |\n| 组件库发布周期 | 手动，易出错 | Changesets 自动化 |\n\n---",
+      "url": "/cases/large-admin-system#3-3-构建与发布数据-教学示例"
+    },
+    {
+      "id": 54,
+      "title": "",
+      "heading": "4.1 Design Token 三层结构",
+      "text": "### 4.1 Design Token 三层结构\n\n```json\n{\n  \"global\": {\n    \"color\": {\n      \"blue-500\": \"#1677ff\",\n      \"green-500\": \"#52c41a\"\n    }\n  },\n  \"alias\": {\n    \"color\": {\n      \"primary\": \"{global.color.blue-500}\",\n      \"success\": \"{global.color.green-500}\"\n    }\n  },\n  \"component\": {\n    \"button\": {\n      \"primary-bg\": \"{alias.color.primary}\",\n      \"primary-text\": \"#ffffff\"\n    }\n  }\n}\n```",
+      "url": "/cases/large-admin-system#4-1-design-token-三层结构"
+    },
+    {
+      "id": 55,
+      "title": "",
+      "heading": "4.2 组件库分层",
+      "text": "### 4.2 组件库分层\n\n| 层级 | 组件 | 维护方 |\n|------|------|--------|\n| 基础组件 | Button、Input、Table、Form | 平台组 |\n| 业务组件 | SearchForm、DataTable、PermissionButton | 平台组 + 业务组共建 |\n| 页面模板 | 列表页、详情页、表单页 | 业务组 |",
+      "url": "/cases/large-admin-system#4-2-组件库分层"
+    },
+    {
+      "id": 56,
+      "title": "",
+      "heading": "4.3 组件库采用率",
+      "text": "### 4.3 组件库采用率\n\n| 阶段 | 目标 | 实际 |\n|------|------|------|\n| 第 1 季度 | 30% | 35% |\n| 第 2 季度 | 60% | 68% |\n| 第 3 季度 | 85% | 88% |\n\n---",
+      "url": "/cases/large-admin-system#4-3-组件库采用率"
+    },
+    {
+      "id": 58,
+      "title": "",
+      "heading": "5.1 架构设计",
+      "text": "### 5.1 架构设计\n\n```\n用户访问 → 基座应用（shell）\n              │\n              ├── 路由匹配 → 加载对应子应用\n              │\n              ├── 权限校验 → 无权限则拦截\n              │\n              ├── 主题/语言下发 → 保证体验一致\n              │\n              └── 全局状态（用户、权限、通知）共享\n```",
+      "url": "/cases/large-admin-system#5-1-架构设计"
+    },
+    {
+      "id": 59,
+      "title": "",
+      "heading": "5.2 子应用接入方式",
+      "text": "### 5.2 子应用接入方式\n\n| 子应用 | 技术栈 | 接入方式 | 原因 |\n|--------|--------|---------|------|\n| order-admin | React 18 | Module Federation | 新系统，共享依赖 |\n| user-admin | React 18 | Module Federation | 新系统，共享依赖 |\n| finance-admin | React 18 | Module Federation | 新系统，共享依赖 |\n| legacy-vue-admin | Vue 2 | qiankun | 旧系统，渐进式迁移 |",
+      "url": "/cases/large-admin-system#5-2-子应用接入方式"
+    },
+    {
+      "id": 60,
+      "title": "",
+      "heading": "5.3 通信方案",
+      "text": "### 5.3 通信方案\n\n- **全局状态**：用户、权限、主题通过基座下发到子应用。\n- **事件通信**：使用自定义事件总线，避免子应用直接依赖。\n- **URL 状态**：路由参数作为跨应用通信的主要方式。\n\n```typescript\n// 子应用接收基座下发的权限\nwindow.__MICRO_APP_BASE__.on('permissions', (perms) => {\n  setPermissions(perms);\n});\n```\n\n---",
+      "url": "/cases/large-admin-system#5-3-通信方案"
+    },
+    {
+      "id": 62,
+      "title": "",
+      "heading": "6.1 状态分层",
+      "text": "### 6.1 状态分层\n\n| 状态类型 | 管理方式 | 示例 |\n|----------|---------|------|\n| 全局共享状态 | Zustand（基座提供） | 用户信息、权限、主题 |\n| 服务端状态 | TanStack Query | 列表数据、详情数据 |\n| 本地 UI 状态 | useState | 弹窗、加载、选中项 |\n| URL 状态 | React Router | 筛选、分页、排序 |",
+      "url": "/cases/large-admin-system#6-1-状态分层"
+    },
+    {
+      "id": 63,
+      "title": "",
+      "heading": "6.2 权限数据流",
+      "text": "### 6.2 权限数据流\n\n```\n登录 → 基座获取用户权限 → 存储在全局状态 → 子应用读取权限 → 渲染菜单和按钮\n```",
+      "url": "/cases/large-admin-system#6-2-权限数据流"
+    },
+    {
+      "id": 64,
+      "title": "",
+      "heading": "6.3 共享状态设计",
+      "text": "### 6.3 共享状态设计\n\n```typescript\n// packages/auth-sdk/src/store.ts\ninterface AuthState {\n  user: User | null;\n  permissions: Permission[];\n  setUser: (user: User) => void;\n  hasPermission: (code: string) => boolean;\n}\n\nexport const useAuthStore = create<AuthState>((set, get) => ({\n  user: null,\n  permissions: [],\n  setUser: (user) => set({ user, permissions: user.permissions }),\n  hasPermission: (code) => get().permissions.some(p => p.code === code)\n}));\n```\n\n---",
+      "url": "/cases/large-admin-system#6-3-共享状态设计"
+    },
+    {
+      "id": 66,
+      "title": "",
+      "heading": "7.1 CI/CD 流水线",
+      "text": "### 7.1 CI/CD 流水线\n\n```\n代码提交 → Lint/Type Check → 单元测试 → 构建 → 部署测试环境 → E2E 测试 → 灰度发布 → 全量发布\n```",
+      "url": "/cases/large-admin-system#7-1-ci-cd-流水线"
+    },
+    {
+      "id": 67,
+      "title": "",
+      "heading": "7.2 灰度发布策略",
+      "text": "### 7.2 灰度发布策略\n\n- 按用户 ID 灰度：1% → 5% → 20% → 50% → 100%。\n- 按业务线灰度：先灰度非核心业务线，再全量。\n- 自动回滚：错误率超过 1% 自动回滚。",
+      "url": "/cases/large-admin-system#7-2-灰度发布策略"
+    },
+    {
+      "id": 68,
+      "title": "",
+      "heading": "7.3 可观测性体系",
+      "text": "### 7.3 可观测性体系\n\n| 维度 | 工具 | 指标 |\n|------|------|------|\n| 错误监控 | Sentry | JS 错误率、API 错误率 |\n| 性能监控 | web-vitals + Lighthouse CI | LCP、INP、CLS |\n| 业务埋点 | 自研埋点平台 | 页面访问、按钮点击、表单提交 |\n| 日志收集 | ELK | 请求日志、错误日志 |\n\n---",
+      "url": "/cases/large-admin-system#7-3-可观测性体系"
+    },
+    {
+      "id": 69,
+      "title": "",
+      "heading": "八、优化成果（教学情境中的验收结果）",
+      "text": "## 八、优化成果（教学情境中的验收结果）\n\n| 指标 | 优化前 | 优化后 | 提升 |\n|------|--------|--------|------|\n| 需求交付周期 | 2 周 | 5 天 | ↓ 64% |\n| 月均线上故障 | 12 起 | 3 起 | ↓ 75% |\n| 组件复用率 | 20% | 85% | ↑ 325% |\n| 全量构建时间 | 18 分钟 | 6 分钟 | ↓ 67% |\n| 运营培训成本 | 5 天/人 | 1 天/人 | ↓ 80% |\n| 子应用独立发布 | 否 | 是 | 发布影响范围缩小 |\n\n> **数据口径说明**：本案例为合成教学案例，表中数字用于演示目标设定、测量和验收方式，并非生产环境实测结果。真实项目复用时，应记录指标定义、样本范围、统计周期、数据来源和基线版本；构建时间采用同环境至少 3 次测量，故障数按统一分级口径统计，组件复用率以可复用组件清单中的实际使用比例计算。\n\n---",
+      "url": "/cases/large-admin-system#八-优化成果-教学情境中的验收结果"
+    },
+    {
+      "id": 71,
+      "title": "",
+      "heading": "9.1 主要风险",
+      "text": "### 9.1 主要风险\n\n| 风险 | 缓解措施 |\n|------|---------|\n| legacy 系统迁移成本高 | 只迁移高频使用模块，低频模块继续用 qiankun |\n| 业务线抵触统一规范 | 成立前端委员会，业务线派代表参与规范制定 |\n| Monorepo 权限管理复杂 | 使用 CODEOWNERS + pnpm 工作区过滤 |\n| 微前端性能问题 | 共享 React/Vue 依赖，减少重复加载 |",
+      "url": "/cases/large-admin-system#9-1-主要风险"
+    },
+    {
+      "id": 72,
+      "title": "",
+      "heading": "9.2 组织保障",
+      "text": "### 9.2 组织保障\n\n- **前端委员会**：由各业务线前端负责人组成，负责技术选型和规范制定。\n- **平台组**：负责组件库、基座、工具链的维护。\n- **业务组**：负责各自子应用的业务开发。",
+      "url": "/cases/large-admin-system#9-2-组织保障"
+    },
+    {
+      "id": 73,
+      "title": "",
+      "heading": "9.3 如果重来一次会怎么改",
+      "text": "### 9.3 如果重来一次会怎么改\n\n- 更早引入 Changesets，避免早期组件库版本混乱。\n- 在微前端接入前先做更充分的性能基准测试。\n- 设计系统推广应从小范围试点开始，而不是一次性全团队推广。\n\n---",
+      "url": "/cases/large-admin-system#9-3-如果重来一次会怎么改"
+    },
+    {
+      "id": 74,
+      "title": "",
+      "heading": "十、可下载资源",
+      "text": "## 十、可下载资源\n\n- [Monorepo 目录结构图 SVG](./assets/02-monorepo-structure.svg)\n- [微前端架构图 SVG](./assets/02-micro-frontend-arch.svg)\n- [权限数据流时序图](./assets/02-auth-flow.svg)\n- [组件库 Design Token 示例](./assets/02-design-tokens.json)\n\n---",
+      "url": "/cases/large-admin-system#十-可下载资源"
+    },
+    {
+      "id": 75,
+      "title": "",
+      "heading": "十一、总结",
+      "text": "## 十一、总结\n\n大型中后台系统的架构设计涉及多个领域的协同：\n\n- 技术选型决定方向。\n- Monorepo 和 CI/CD 决定工程效率。\n- 设计系统决定用户体验一致性。\n- 微前端决定团队协作边界。\n- 状态管理决定应用可维护性。\n- 可观测性决定系统稳定性。\n\n本案例展示了**组织协作方式和技术基础设施共同升级**的架构演进路径。教学情境设定了 9 个月的渐进式改造周期、10 条业务线及上述验收指标，用于说明如何建立可验证的架构目标。\n\n---\n\n> **涉及领域**：E02 Monorepo、E03 CI/CD、E05 Design System、E06 React、A02 Micro Frontend、A05 Data & State、A06 Observability、L03 Strategy  \n> **最后更新**：2026-12-30",
+      "url": "/cases/large-admin-system#十一-总结"
+    },
+    {
+      "id": 76,
+      "title": "跨领域综合案例三：一次完整的技术选型",
+      "heading": "",
+      "text": "# 跨领域综合案例三：一次完整的技术选型\n\n> 本案例串联 **业务洞察（L01）+ 团队领导力（L02）+ 技术战略（L03）+ Node.js/BFF（E10）+ 数据与状态管理（A05）** 五个领域，通过一个面向商家的 SaaS 平台技术选型项目，展示架构师如何在复杂约束下做出最优决策。\n\n---",
+      "url": "/cases/technology-selection"
+    },
+    {
+      "id": 78,
+      "title": "",
+      "heading": "1.1 项目背景",
+      "text": "### 1.1 项目背景\n\n公司计划开发一个面向商家的 SaaS 平台，核心功能包括：\n\n- 商家管理商品、订单、客户。\n- 商品页面需要被搜索引擎收录（SEO）。\n- 商家网络环境可能较差，需要快速首屏加载。\n- 未来可能扩展移动端 H5 和小程序。",
+      "url": "/cases/technology-selection#1-1-项目背景"
+    },
+    {
+      "id": 79,
+      "title": "",
+      "heading": "1.2 业务 KPI",
+      "text": "### 1.2 业务 KPI\n\n| 指标 | 目标 |\n|------|------|\n| 首屏加载时间 | < 2s（3G 网络） |\n| SEO 收录率 | 商品页 100% 可被搜索引擎抓取 |\n| 开发周期 | 4 个月内上线 MVP |\n| 未来 1 年用户增长 | 10 万商家 |\n| 单用户获客成本 | 低于行业平均 20% |",
+      "url": "/cases/technology-selection#1-2-业务-kpi"
+    },
+    {
+      "id": 80,
+      "title": "",
+      "heading": "1.3 约束条件",
+      "text": "### 1.3 约束条件\n\n- 团队 8 人，6 人熟悉 React，2 人熟悉 Vue。\n- 缺少专职运维人员。\n- 数据安全要求高，涉及商家经营数据。\n- 预算有限，希望控制基础设施成本。\n\n---",
+      "url": "/cases/technology-selection#1-3-约束条件"
+    },
+    {
+      "id": 82,
+      "title": "",
+      "heading": "2.1 候选方案",
+      "text": "### 2.1 候选方案\n\n| 方案 | 技术栈 | 优势 | 劣势 |\n|------|--------|------|------|\n| A | Next.js + Vercel | SEO 优秀、Server Components、托管省心 | 成本随流量增长、数据合规风险 |\n| B | React + 自研 BFF + 阿里云 | 可控性强、成本可预测 | 运维负担重、开发周期长 |\n| C | Vue + Nuxt.js | 部分团队熟悉、生态成熟 | SEO 和性能略逊于 Next.js |",
+      "url": "/cases/technology-selection#2-1-候选方案"
+    },
+    {
+      "id": 83,
+      "title": "",
+      "heading": "2.2 POC 验证结果",
+      "text": "### 2.2 POC 验证结果\n\n为三个方案各实现了一个商品详情页原型，测试数据如下：\n\n| 指标 | 方案 A（Next.js + Vercel） | 方案 B（React + BFF） | 方案 C（Nuxt.js） |\n|------|---------------------------|----------------------|------------------|\n| Lighthouse 性能分数 | 96 | 82 | 88 |\n| 首屏时间（3G） | 1.6s | 2.4s | 1.9s |\n| 构建时间 | 45s | 90s | 60s |\n| 部署复杂度 | 低 | 高 | 中 |\n| 运维成本 | 中（按量计费） | 高（需自建运维） | 中 |\n| SEO 支持 | 优秀 | 良好 | 良好 |",
+      "url": "/cases/technology-selection#2-2-poc-验证结果"
+    },
+    {
+      "id": 84,
+      "title": "",
+      "heading": "2.3 团队评估",
+      "text": "### 2.3 团队评估\n\n| 维度 | 方案 A | 方案 B | 方案 C |\n|------|--------|--------|--------|\n| 团队熟悉度 | 7/10 | 8/10 | 7/10 |\n| 学习成本 | 中（App Router、Server Components） | 低 | 低 |\n| 招聘难度 | 易 | 易 | 易 |\n| 长期维护成本 | 中 | 高 | 中 |\n\n---",
+      "url": "/cases/technology-selection#2-3-团队评估"
+    },
+    {
+      "id": 85,
+      "title": "",
+      "heading": "三、技术选型评分卡",
+      "text": "## 三、技术选型评分卡\n\n| 维度 | 权重 | 方案 A | 方案 B | 方案 C |\n|------|------|--------|--------|--------|\n| SEO 支持 | 20% | 10 | 8 | 9 |\n| 首屏性能 | 20% | 10 | 6 | 8 |\n| 开发效率 | 15% | 9 | 5 | 8 |\n| 团队熟悉度 | 15% | 7 | 8 | 7 |\n| 可扩展性 | 15% | 8 | 9 | 7 |\n| 成本 | 10% | 6 | 8 | 7 |\n| 生态成熟度 | 5% | 9 | 8 | 8 |\n| **加权总分** | **100%** | **8.85** | **7.15** | **7.75** |\n\n> 评分说明：每项满分 10 分，权重反映业务优先级。方案 A 在 SEO 和首屏性能上优势明显，但成本略高。\n\n---",
+      "url": "/cases/technology-selection#三-技术选型评分卡"
+    },
+    {
+      "id": 87,
+      "title": "",
+      "heading": "4.1 参会人员",
+      "text": "### 4.1 参会人员\n\n- 前端架构师（主持人）\n- 后端负责人\n- 产品经理\n- 技术总监\n- 安全合规负责人",
+      "url": "/cases/technology-selection#4-1-参会人员"
+    },
+    {
+      "id": 88,
+      "title": "",
+      "heading": "4.2 关键争议",
+      "text": "### 4.2 关键争议\n\n| 争议点 | 支持方 | 反对方 | 最终决策 |\n|--------|--------|--------|---------|\n| 是否用 Vercel 托管？ | 前端团队、产品 | 安全合规 | **混合方案**：页面托管在 Vercel，敏感数据走私有 BFF |\n| Server Components 是否激进？ | 前端架构师 | 部分开发同学 | **试点使用**：核心商品页用 RSC，管理后台用 CSR |\n| 自研 BFF 还是 Next.js API Routes？ | 后端团队 | 前端团队 | **Next.js API Routes 作为轻量 BFF**，复杂业务由后端服务处理 |",
+      "url": "/cases/technology-selection#4-2-关键争议"
+    },
+    {
+      "id": 89,
+      "title": "",
+      "heading": "4.3 决策结论",
+      "text": "### 4.3 决策结论\n\n**最终选择：方案 A（Next.js + Vercel）**，但做了以下调整：\n\n- 页面渲染和托管使用 Vercel。\n- 敏感数据（订单、支付、商家信息）不经过 Vercel Edge，通过私有 BFF 处理。\n- 使用 Next.js API Routes 作为轻量 BFF，负责接口聚合和数据脱敏。\n\n---",
+      "url": "/cases/technology-selection#4-3-决策结论"
+    },
+    {
+      "id": 91,
+      "title": "",
+      "heading": "5.1 数据层设计（A05 数据与状态管理）",
+      "text": "### 5.1 数据层设计（A05 数据与状态管理）\n\n| 状态类型 | 技术 | 说明 |\n|----------|------|------|\n| 服务端状态 | TanStack Query | 商品、订单、客户列表数据 |\n| 全局状态 | Zustand | 用户信息、权限、主题 |\n| 表单状态 | React Hook Form + Zod | 商品发布、订单筛选 |\n| URL 状态 | Next.js App Router | 筛选、分页、排序 |",
+      "url": "/cases/technology-selection#5-1-数据层设计-a05-数据与状态管理"
+    },
+    {
+      "id": 92,
+      "title": "",
+      "heading": "5.2 BFF 设计（E10 Node.js / BFF）",
+      "text": "### 5.2 BFF 设计（E10 Node.js / BFF）\n\n```\n商家浏览器\n    │\n    ▼\nVercel Edge（Next.js）\n    │\n    ├── Server Components 渲染页面\n    │\n    └── API Routes（轻量 BFF）\n            │\n            ├── 聚合商家服务\n            ├── 聚合商品服务\n            ├── 聚合订单服务\n            └── 数据脱敏 + 鉴权\n                    │\n                    ▼\n            私有后端服务集群（阿里云）\n```",
+      "url": "/cases/technology-selection#5-2-bff-设计-e10-node-js-bff"
+    },
+    {
+      "id": 93,
+      "title": "",
+      "heading": "5.3 安全与合规设计",
+      "text": "### 5.3 安全与合规设计\n\n| 风险 | 缓解措施 |\n|------|---------|\n| 商家数据经过 Vercel | 敏感接口走私有 BFF，Vercel 只渲染公开页面 |\n| API 鉴权 | JWT + Refresh Token，BFF 统一校验 |\n| 数据脱敏 | BFF 层对手机号、地址等字段脱敏 |\n| 合规审计 | 所有敏感操作记录审计日志 |\n\n---",
+      "url": "/cases/technology-selection#5-3-安全与合规设计"
+    },
+    {
+      "id": 94,
+      "title": "",
+      "heading": "六、落地路径与里程碑",
+      "text": "## 六、落地路径与里程碑\n\n```\n第 1 个月：团队培训 + Next.js App Router 试点\n第 2 个月：基础架构搭建 + 共享组件库 + BFF 接口设计\n第 3 个月：核心功能开发（商品、订单、客户）\n第 4 个月：性能优化 + 安全审计 + 灰度发布\n```",
+      "url": "/cases/technology-selection#六-落地路径与里程碑"
+    },
+    {
+      "id": 95,
+      "title": "",
+      "heading": "6.1 培训计划",
+      "text": "### 6.1 培训计划\n\n- 2 人深入学习 Next.js App Router 和 Server Components。\n- 全员学习 React Server Actions 和 Suspense 边界。\n- 安全合规培训：数据分类、脱敏规则、审计要求。",
+      "url": "/cases/technology-selection#6-1-培训计划"
+    },
+    {
+      "id": 96,
+      "title": "",
+      "heading": "6.2 风险与缓解",
+      "text": "### 6.2 风险与缓解\n\n| 风险 | 可能性 | 影响 | 缓解措施 |\n|------|--------|------|---------|\n| 团队不熟悉 Next.js App Router | 中 | 高 | 预留学习时间，先在小项目试点 |\n| Vercel 成本随流量增长 | 高 | 中 | 评估自托管或混合部署方案 |\n| 数据安全合规 | 中 | 高 | 敏感数据不经过 Vercel Edge |\n| 第三方依赖风险 | 中 | 中 | 锁定版本，定期安全扫描 |\n\n---",
+      "url": "/cases/technology-selection#6-2-风险与缓解"
+    },
+    {
+      "id": 97,
+      "title": "",
+      "heading": "七、ADR 输出",
+      "text": "## 七、ADR 输出\n\n参考 `templates/ADR-TEMPLATE.md` 输出正式决策记录：\n\n```markdown",
+      "url": "/cases/technology-selection#七-adr-输出"
+    },
+    {
+      "id": 99,
+      "title": "",
+      "heading": "背景",
+      "text": "## 背景\n需要为商家 SaaS 平台选择前端技术栈，要求 SEO 友好、首屏快、开发效率高。",
+      "url": "/cases/technology-selection#背景"
+    },
+    {
+      "id": 100,
+      "title": "",
+      "heading": "备选方案",
+      "text": "## 备选方案\n1. Next.js + Vercel\n2. React + 自研 BFF + 阿里云\n3. Vue + Nuxt.js",
+      "url": "/cases/technology-selection#备选方案"
+    },
+    {
+      "id": 101,
+      "title": "",
+      "heading": "决策",
+      "text": "## 决策\n采用方案 1（Next.js + Vercel），敏感数据通过私有 BFF 处理。",
+      "url": "/cases/technology-selection#决策"
+    },
+    {
+      "id": 102,
+      "title": "",
+      "heading": "Trade-off",
+      "text": "## Trade-off\n- 获得更好的 SEO 和首屏性能。\n- 增加对 Vercel 和数据合规的关注。\n- 团队需要学习 Next.js App Router。",
+      "url": "/cases/technology-selection#trade-off"
+    },
+    {
+      "id": 106,
+      "title": "",
+      "heading": "八、项目成果（假设数据）",
+      "text": "## 八、项目成果（假设数据）\n\n| 指标 | 预测/实际 |\n|------|----------|\n| MVP 上线时间 | 4 个月 |\n| 商品页 SEO 收录率 | > 95% |\n| 首屏时间（3G） | 1.5s |\n| 开发效率提升 | 约 30%（相比自研 BFF） |\n| 运维人力投入 | 0.5 人/月 |\n\n---",
+      "url": "/cases/technology-selection#八-项目成果-假设数据"
+    },
+    {
+      "id": 107,
+      "title": "",
+      "heading": "九、总结",
+      "text": "## 九、总结\n\n技术选型不是技术问题，而是**业务、团队、成本、风险**的综合权衡。一个好的架构师：\n\n- 先理解业务需求和非功能性需求。\n- 用 POC 和数据说话，而不是凭感觉。\n- 考虑团队能力和成长路径。\n- 关注安全、合规和长期成本。\n- 输出清晰的 ADR，让决策可追溯。\n\n本案例的关键启示：**没有完美的技术方案，只有最适合当前约束的方案**。Next.js + Vercel 在 SEO 和性能上最优，但需要通过私有 BFF 和数据隔离来弥补安全和合规风险。\n\n---\n\n> **涉及领域**：E10 Node.js/BFF、A05 Data & State、L01 Business、L02 Team、L03 Strategy  \n> **最后更新**：2026-06-24",
+      "url": "/cases/technology-selection#九-总结"
+    },
+    {
+      "id": 108,
+      "title": "跨领域综合案例四：AI Native 数据看板",
+      "heading": "",
+      "text": "# 跨领域综合案例四：AI Native 数据看板\n\n> 本案例串联 **AI 工程化（E09）+ Node.js/BFF（E10）+ 数据与状态管理（A05）+ 系统架构（A01）+ 业务洞察（L01）** 五个领域，展示如何从零设计一个基于自然语言的数据看板系统。\n\n---",
+      "url": "/cases/ai-native-dashboard"
+    },
+    {
+      "id": 110,
+      "title": "",
+      "heading": "1.1 项目背景",
+      "text": "### 1.1 项目背景\n\n某电商公司的运营团队每天需要查看大量数据报表，但现有的 BI 工具学习成本高、报表配置繁琐。业务方希望：\n\n- 运营人员用自然语言描述需求，系统自动生成数据看板。\n- 例如：\"查看过去 30 天手机类目的销售额趋势和 Top 10 商品\"。",
+      "url": "/cases/ai-native-dashboard#1-1-项目背景"
+    },
+    {
+      "id": 111,
+      "title": "",
+      "heading": "1.2 业务 KPI",
+      "text": "### 1.2 业务 KPI\n\n| 指标 | 基线 | 目标 |\n|------|------|------|\n| 运营配置一个看板的平均时间 | 2 小时 | < 5 分钟 |\n| 看板需求响应周期 | 3-5 天 | < 1 天 |\n| 自然语言生成准确率 | - | > 85% |\n| 用户满意度 | 60% | > 85% |",
+      "url": "/cases/ai-native-dashboard#1-2-业务-kpi"
+    },
+    {
+      "id": 112,
+      "title": "",
+      "heading": "1.3 技术目标",
+      "text": "### 1.3 技术目标\n\n- 理解用户自然语言意图，转换为数据查询和图表配置。\n- 支持柱状图、折线图、饼图、表格等常见图表。\n- 降低幻觉，确保生成看板的数据口径正确。\n- 支持用户反馈闭环，持续优化模型效果。\n\n---",
+      "url": "/cases/ai-native-dashboard#1-3-技术目标"
+    },
+    {
+      "id": 114,
+      "title": "",
+      "heading": "2.1 整体架构",
+      "text": "### 2.1 整体架构\n\n```\n用户输入自然语言\n    │\n    ▼\n┌─────────────────┐\n│  意图理解层      │  语义解析、实体抽取、槽位填充\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  Schema 生成层   │  生成图表配置 + 数据查询 DSL\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  数据查询层      │  BFF 聚合数据、调用 MCP Server 查询数据库\n└────────┬────────┘\n         ▼\n┌─────────────────┐\n│  渲染层          │  前端根据 Schema 渲染图表和看板\n└─────────────────┘\n```",
+      "url": "/cases/ai-native-dashboard#2-1-整体架构"
+    },
+    {
+      "id": 115,
+      "title": "",
+      "heading": "2.2 关键模块",
+      "text": "### 2.2 关键模块\n\n| 模块 | 技术 | 职责 |\n|------|------|------|\n| 前端交互 | React + TypeScript | 自然语言输入、看板渲染、反馈收集 |\n| 意图理解 | LLM + Few-shot Prompt | 解析用户意图，抽取时间范围、指标、维度 |\n| Schema 生成 | Zod + JSON Schema | 生成结构化图表配置 |\n| BFF | NestJS + Node.js | 接口聚合、数据脱敏、鉴权 |\n| 数据层 | MCP Server + ClickHouse/MySQL | 通过 MCP 协议查询企业数据 |\n| 评估 | RAGAS + Promptfoo | 评估意图理解准确率和 Schema 正确率 |\n\n---",
+      "url": "/cases/ai-native-dashboard#2-2-关键模块"
+    },
+    {
+      "id": 117,
+      "title": "",
+      "heading": "3.1 自然语言 → Schema",
+      "text": "### 3.1 自然语言 → Schema\n\n**示例输入**：\n\n```\n\"过去 30 天手机类目的销售额趋势和 Top 10 商品\"\n```\n\n**LLM 输出（结构化 JSON）**：\n\n```json\n{\n  \"title\": \"手机类目销售分析\",\n  \"timeRange\": { \"type\": \"last_n_days\", \"value\": 30 },\n  \"filters\": [\n    { \"field\": \"category\", \"operator\": \"equals\", \"value\": \"手机\" }\n  ],\n  \"charts\": [\n    {\n      \"type\": \"line\",\n      \"title\": \"销售额趋势\",\n      \"xAxis\": \"date\",\n      \"yAxis\": \"gmv\"\n    },\n    {\n      \"type\": \"table\",\n      \"title\": \"Top 10 商品\",\n      \"columns\": [\"商品名称\", \"销售额\", \"销量\"],\n      \"sort\": { \"field\": \"gmv\", \"order\": \"desc\" },\n      \"limit\": 10\n    }\n  ]\n}\n```",
+      "url": "/cases/ai-native-dashboard#3-1-自然语言-schema"
+    },
+    {
+      "id": 118,
+      "title": "",
+      "heading": "3.2 Schema → 数据查询",
+      "text": "### 3.2 Schema → 数据查询\n\nBFF 根据 Schema 生成数据查询 DSL，通过 MCP Server 查询数据库：\n\n```typescript\n// BFF 层\nconst query = buildQuery(schema);\nconst result = await mcpClient.callTool('queryAnalytics', {\n  sql: query.sql,\n  params: query.params\n});\n```",
+      "url": "/cases/ai-native-dashboard#3-2-schema-数据查询"
+    },
+    {
+      "id": 119,
+      "title": "",
+      "heading": "3.3 数据 → 渲染",
+      "text": "### 3.3 数据 → 渲染\n\n前端根据 Schema 和数据渲染图表：\n\n```tsx\nfunction Dashboard({ schema, data }) {\n  return (\n    <div>\n      <h2>{schema.title}</h2>\n      {schema.charts.map(chart => {\n        if (chart.type === 'line') return <LineChart data={data[chart.title]} />;\n        if (chart.type === 'table') return <DataTable data={data[chart.title]} />;\n        return null;\n      })}\n    </div>\n  );\n}\n```\n\n---",
+      "url": "/cases/ai-native-dashboard#3-3-数据-渲染"
+    },
+    {
+      "id": 121,
+      "title": "",
+      "heading": "4.1 为什么用 MCP？",
+      "text": "### 4.1 为什么用 MCP？\n\n- 数据查询需要连接多个数据源（订单库、商品库、用户库）。\n- 不同数据源由不同团队维护，接口不统一。\n- MCP 提供标准化协议，让 AI 应用能动态发现和调用数据工具。",
+      "url": "/cases/ai-native-dashboard#4-1-为什么用-mcp"
+    },
+    {
+      "id": 122,
+      "title": "",
+      "heading": "4.2 MCP Server 示例",
+      "text": "### 4.2 MCP Server 示例\n\n```typescript\n// analytics-mcp-server.ts\nconst server = new MCPServer({\n  name: 'analytics-server',\n  resources: {\n    '/schemas/orders': { description: '订单表结构' }\n  },\n  tools: {\n    queryAnalytics: {\n      description: '执行分析查询',\n      parameters: z.object({ sql: z.string(), params: z.array(z.any()) }),\n      handler: async ({ sql, params }) => {\n        // 权限校验、SQL 审计、只读限制\n        return await readonlyQuery(sql, params);\n      }\n    }\n  }\n});\n```",
+      "url": "/cases/ai-native-dashboard#4-2-mcp-server-示例"
+    },
+    {
+      "id": 123,
+      "title": "",
+      "heading": "4.3 安全防护",
+      "text": "### 4.3 安全防护\n\n- **SQL 注入防护**：只允许预定义字段查询，禁止任意 SQL。\n- **权限隔离**：不同角色可查看的数据范围不同。\n- **审计日志**：记录每次自然语言查询和数据访问。\n\n---",
+      "url": "/cases/ai-native-dashboard#4-3-安全防护"
+    },
+    {
+      "id": 125,
+      "title": "",
+      "heading": "5.1 幻觉来源",
+      "text": "### 5.1 幻觉来源\n\n- 模型误解用户意图（如把\"销售额\"理解成\"销量\"）。\n- 模型生成的 Schema 不符合数据结构。\n- 数据口径不一致（如\"销售额\"是否包含退款）。",
+      "url": "/cases/ai-native-dashboard#5-1-幻觉来源"
+    },
+    {
+      "id": 126,
+      "title": "",
+      "heading": "5.2 治理措施",
+      "text": "### 5.2 治理措施\n\n| 措施 | 说明 |\n|------|------|\n| 数据字典 | 给模型提供字段含义、枚举值、计算公式 |\n| Few-shot 示例 | 提供常见问题的标准 Schema |\n| Schema 校验 | 用 Zod 校验模型输出 |\n| 人工确认 | 复杂查询先生成预览，用户确认后再执行 |\n| 反馈闭环 | 用户对生成结果点赞/点踩，用于模型微调 |",
+      "url": "/cases/ai-native-dashboard#5-2-治理措施"
+    },
+    {
+      "id": 127,
+      "title": "",
+      "heading": "5.3 评估指标",
+      "text": "### 5.3 评估指标\n\n| 指标 | 目标 |\n|------|------|\n| 意图理解准确率 | > 90% |\n| Schema 格式正确率 | > 95% |\n| 数据口径正确率 | > 85% |\n| 用户满意度 | > 85% |\n\n---",
+      "url": "/cases/ai-native-dashboard#5-3-评估指标"
+    },
+    {
+      "id": 129,
+      "title": "",
+      "heading": "6.1 关键决策",
+      "text": "### 6.1 关键决策\n\n| 决策点 | 选择 | 理由 |\n|--------|------|------|\n| 模型选择 | GPT-4o + 本地小模型兜底 | 复杂意图用 GPT-4o，简单意图用本地模型降本 |\n| 结构化输出 | Zod + JSON Schema | 保证前端可稳定渲染 |\n| 数据连接 | MCP Server | 标准化多数据源接入 |\n| 前端渲染 | Schema-driven UI | 灵活支持多种图表 |",
+      "url": "/cases/ai-native-dashboard#6-1-关键决策"
+    },
+    {
+      "id": 130,
+      "title": "",
+      "heading": "6.2 风险与缓解",
+      "text": "### 6.2 风险与缓解\n\n| 风险 | 缓解措施 |\n|------|---------|\n| 模型幻觉导致错误数据 | 数据字典 + 人工确认 + 反馈闭环 |\n| 数据安全 | MCP 权限隔离 + 审计日志 |\n| 成本高 | 本地小模型兜底 + 缓存常见查询 |\n| 用户不信任 AI | 展示查询过程和数据来源 |\n\n---",
+      "url": "/cases/ai-native-dashboard#6-2-风险与缓解"
+    },
+    {
+      "id": 131,
+      "title": "",
+      "heading": "七、项目成果",
+      "text": "## 七、项目成果\n\n| 指标 | 结果 |\n|------|------|\n| 看板配置时间 | 从 2 小时降至 3 分钟 |\n| 看板需求响应周期 | 从 3-5 天降至 < 1 天 |\n| 自然语言生成准确率 | 87% |\n| 用户满意度 | 88% |\n\n---",
+      "url": "/cases/ai-native-dashboard#七-项目成果"
+    },
+    {
+      "id": 132,
+      "title": "",
+      "heading": "八、总结",
+      "text": "## 八、总结\n\nAI Native 数据看板是前端架构师设计\"人与 AI 协作系统\"的典型场景。关键经验：\n\n- **结构化输出是核心**：让 LLM 输出可解析、可校验、可渲染的 Schema。\n- **MCP 让 AI 能连接企业数据**：通过标准化协议降低多数据源接入成本。\n- **幻觉治理不能靠模型 alone**：需要数据字典、校验、人工确认、反馈闭环共同作用。\n- **业务价值是最终衡量标准**：看板配置时间从 2 小时降到 3 分钟，才是真正的成功。\n\n---\n\n> **涉及领域**：E09 AI 工程化、E10 Node.js/BFF、A05 数据与状态管理、A01 系统架构、L01 业务洞察  \n> **最后更新**：2026-06-24",
+      "url": "/cases/ai-native-dashboard#八-总结"
+    },
+    {
+      "id": 133,
+      "title": "跨领域综合案例五：跨端电商平台架构演进",
+      "heading": "",
+      "text": "# 跨领域综合案例五：跨端电商平台架构演进\n\n> 本案例串联 **跨端技术（E08）+ 设计体系（E05）+ 微前端（A02）+ 性能工程（A03）+ 技术战略（L03）** 五个领域，展示一个电商平台从 H5 到小程序、App、鸿蒙的多端演进过程。\n\n---",
+      "url": "/cases/cross-platform-commerce"
+    },
+    {
+      "id": 135,
+      "title": "",
+      "heading": "1.1 项目背景",
+      "text": "### 1.1 项目背景\n\n某电商平台最初只有 H5 页面，随着业务发展，需要逐步覆盖：\n\n- 微信小程序（流量入口）\n- iOS/Android App（核心交易场景）\n- 鸿蒙原生应用（国家战略 + 新用户群体）\n- 车载/穿戴等新兴终端（未来布局）",
+      "url": "/cases/cross-platform-commerce#1-1-项目背景"
+    },
+    {
+      "id": 136,
+      "title": "",
+      "heading": "1.2 业务 KPI",
+      "text": "### 1.2 业务 KPI\n\n| 指标 | 目标 |\n|------|------|\n| 代码复用率 | 核心逻辑复用 > 70% |\n| 新端上线周期 | < 2 个月 |\n| 多端体验一致性 | 核心流程 UI 一致度 > 90% |\n| 性能指标 | 各端首屏时间 < 2s |\n| 开发维护成本 | 相比独立开发降低 40% |",
+      "url": "/cases/cross-platform-commerce#1-2-业务-kpi"
+    },
+    {
+      "id": 137,
+      "title": "",
+      "heading": "1.3 技术目标",
+      "text": "### 1.3 技术目标\n\n- 建立跨端公共层（组件、API、埋点、错误监控）。\n- 设计可扩展的跨端架构，支持未来新端接入。\n- 保证各端性能和体验一致性。\n- 支持鸿蒙等新兴平台的快速接入。\n\n---",
+      "url": "/cases/cross-platform-commerce#1-3-技术目标"
+    },
+    {
+      "id": 139,
+      "title": "",
+      "heading": "2.1 阶段一：H5 单端时代",
+      "text": "### 2.1 阶段一：H5 单端时代\n\n- 技术栈：React + TypeScript\n- 特点：快速迭代，但无法利用小程序和 App 的能力。",
+      "url": "/cases/cross-platform-commerce#2-1-阶段一-h5-单端时代"
+    },
+    {
+      "id": 140,
+      "title": "",
+      "heading": "2.2 阶段二：H5 + 小程序",
+      "text": "### 2.2 阶段二：H5 + 小程序\n\n- 引入 Taro，一套代码编译到 H5 和微信小程序。\n- 问题：Taro 对部分小程序新特性支持滞后，性能不如原生。",
+      "url": "/cases/cross-platform-commerce#2-2-阶段二-h5-小程序"
+    },
+    {
+      "id": 141,
+      "title": "",
+      "heading": "2.3 阶段三：多端统一（H5/小程序/App）",
+      "text": "### 2.3 阶段三：多端统一（H5/小程序/App）\n\n- 引入 Flutter 重构核心交易链路。\n- H5 和小程序继续用 Taro 维护非核心页面。\n- 问题：Flutter 与 Web 生态割裂，招聘和运维成本高。",
+      "url": "/cases/cross-platform-commerce#2-3-阶段三-多端统一-h5-小程序-app"
+    },
+    {
+      "id": 142,
+      "title": "",
+      "heading": "2.4 阶段四：鸿蒙与新兴终端接入",
+      "text": "### 2.4 阶段四：鸿蒙与新兴终端接入\n\n- 鸿蒙 ArkTS/ArkUI 原生开发核心页面。\n- 非核心页面通过 WebView 或元服务快速接入。\n- 建立跨端公共层，支持未来车机、穿戴等终端。\n\n---",
+      "url": "/cases/cross-platform-commerce#2-4-阶段四-鸿蒙与新兴终端接入"
+    },
+    {
+      "id": 144,
+      "title": "",
+      "heading": "3.1 公共层分层",
+      "text": "### 3.1 公共层分层\n\n```\n┌─────────────────────────────────────────┐\n│              业务层                      │  商品、订单、购物车、支付\n├─────────────────────────────────────────┤\n│              领域层                      │  领域模型、状态管理、业务规则\n├─────────────────────────────────────────┤\n│              适配层                      │  平台 API 适配、UI 组件适配\n├─────────────────────────────────────────┤\n│   H5   │  小程序  │  App  │  鸿蒙  │  车机  │\n└─────────────────────────────────────────┘\n```",
+      "url": "/cases/cross-platform-commerce#3-1-公共层分层"
+    },
+    {
+      "id": 145,
+      "title": "",
+      "heading": "3.2 公共层内容",
+      "text": "### 3.2 公共层内容\n\n| 层级 | 内容 | 示例 |\n|------|------|------|\n| 组件层 | 跨端 UI 组件 | Button、Card、List、Dialog |\n| API 层 | 网络、存储、定位封装 | `request()`、`storage.set()` |\n| 埋点层 | 统一埋点 SDK | `track(event, params)` |\n| 监控层 | 错误、性能监控 | `reportError()`、`reportPerf()` |\n| 状态层 | 共享状态管理 | 用户、购物车、订单 |",
+      "url": "/cases/cross-platform-commerce#3-2-公共层内容"
+    },
+    {
+      "id": 146,
+      "title": "",
+      "heading": "3.3 TypeScript 抽象示例",
+      "text": "### 3.3 TypeScript 抽象示例\n\n```typescript\n// packages/cross-platform/src/api/types.ts\ninterface PlatformAdapter {\n  request(config: RequestConfig): Promise<Response>;\n  setStorage(key: string, value: any): Promise<void>;\n  getStorage(key: string): Promise<any>;\n  navigateTo(url: string): void;\n}\n\n// H5 实现\nclass WebAdapter implements PlatformAdapter {\n  async request(config) { return fetch(config.url, config); }\n  // ...\n}\n\n// 小程序实现\nclass MiniProgramAdapter implements PlatformAdapter {\n  async request(config) { return wx.request(config); }\n  // ...\n}\n\n// 鸿蒙实现\nclass HarmonyAdapter implements PlatformAdapter {\n  async request(config) { return http.createHttp().request(config.url, config); }\n  // ...\n}\n```\n\n---",
+      "url": "/cases/cross-platform-commerce#3-3-typescript-抽象示例"
+    },
+    {
+      "id": 148,
+      "title": "",
+      "heading": "4.1 核心页面原生开发",
+      "text": "### 4.1 核心页面原生开发\n\n- 商品详情页、购物车、下单页使用 ArkTS/ArkUI 原生开发。\n- 保证性能和体验接近 iOS/Android App。",
+      "url": "/cases/cross-platform-commerce#4-1-核心页面原生开发"
+    },
+    {
+      "id": 149,
+      "title": "",
+      "heading": "4.2 非核心页面 WebView/元服务",
+      "text": "### 4.2 非核心页面 WebView/元服务\n\n- 活动页、帮助中心通过 WebView 或元服务快速接入。\n- 降低开发成本，加快上线速度。",
+      "url": "/cases/cross-platform-commerce#4-2-非核心页面-webview-元服务"
+    },
+    {
+      "id": 150,
+      "title": "",
+      "heading": "4.3 鸿蒙特有能力利用",
+      "text": "### 4.3 鸿蒙特有能力利用\n\n- **分布式能力**：手机上的购物车可以无缝流转到平板。\n- **元服务**：用户无需安装 App 即可使用核心功能。\n\n---",
+      "url": "/cases/cross-platform-commerce#4-3-鸿蒙特有能力利用"
+    },
+    {
+      "id": 152,
+      "title": "",
+      "heading": "5.1 性能优化",
+      "text": "### 5.1 性能优化\n\n| 端 | 优化重点 |\n|----|---------|\n| H5 | 代码分割、懒加载、CDN、图片优化 |\n| 小程序 | 分包加载、Skyline 渲染引擎、减少 setData |\n| App | 原生渲染、预加载、离线包 |\n| 鸿蒙 | ArkUI 声明式渲染、Ability 生命周期优化 |",
+      "url": "/cases/cross-platform-commerce#5-1-性能优化"
+    },
+    {
+      "id": 153,
+      "title": "",
+      "heading": "5.2 体验一致性",
+      "text": "### 5.2 体验一致性\n\n- **Design Token**：统一颜色、字体、间距。\n- **组件规范**：统一交互和视觉规范。\n- **动画规范**：统一转场和反馈动画。\n- **兜底策略**：低端设备降级为简化 UI。\n\n---",
+      "url": "/cases/cross-platform-commerce#5-2-体验一致性"
+    },
+    {
+      "id": 155,
+      "title": "",
+      "heading": "6.1 关键决策",
+      "text": "### 6.1 关键决策\n\n| 决策点 | 选择 | 理由 |\n|--------|------|------|\n| 跨端方案 | 混合策略：核心页原生，非核心页跨端框架 | 平衡性能和成本 |\n| 鸿蒙开发 | ArkTS 原生 + WebView 兜底 | 保证体验，快速覆盖 |\n| 状态管理 | 公共层统一 Zustand/Pinia | 多端状态一致 |\n| 组件库 | 跨端组件库 + 平台特殊适配 | 复用 + 灵活性 |",
+      "url": "/cases/cross-platform-commerce#6-1-关键决策"
+    },
+    {
+      "id": 156,
+      "title": "",
+      "heading": "6.2 风险与缓解",
+      "text": "### 6.2 风险与缓解\n\n| 风险 | 缓解措施 |\n|------|---------|\n| 鸿蒙生态不成熟 | 小范围试点，积累经验和组件 |\n| 多端代码复用率低 | 建立公共层和 Design Token |\n| 各端发布节奏不同 | 核心逻辑版本化管理，平台适配层独立发布 |\n| 性能差异大 | 每端独立性能基线和优化策略 |\n\n---",
+      "url": "/cases/cross-platform-commerce#6-2-风险与缓解"
+    },
+    {
+      "id": 157,
+      "title": "",
+      "heading": "七、项目成果",
+      "text": "## 七、项目成果\n\n| 指标 | 结果 |\n|------|------|\n| 核心逻辑复用率 | 75% |\n| 鸿蒙端上线周期 | 6 周 |\n| 多端 UI 一致度 | 92% |\n| 开发维护成本 | 降低 45% |\n| 小程序首屏时间 | 1.2s |\n| 鸿蒙首屏时间 | 1.5s |\n\n---",
+      "url": "/cases/cross-platform-commerce#七-项目成果"
+    },
+    {
+      "id": 158,
+      "title": "",
+      "heading": "八、总结",
+      "text": "## 八、总结\n\n跨端电商平台架构演进是前端架构师面临的典型挑战。关键经验：\n\n- **没有银弹**：核心页面用原生保证体验，非核心页面用跨端框架降低成本。\n- **公共层是复用的关键**：组件、API、埋点、监控、状态都需要统一抽象。\n- **鸿蒙是新战场**：需要提前布局 ArkTS/ArkUI 能力和团队储备。\n- **体验一致性需要体系化保障**：Design Token、组件规范、性能基线缺一不可。\n\n---\n\n> **涉及领域**：E08 跨端技术、E05 设计体系、A02 微前端、A03 性能工程、L03 技术战略  \n> **最后更新**：2026-06-24",
+      "url": "/cases/cross-platform-commerce#八-总结"
+    },
+    {
+      "id": 159,
+      "title": "贡献指南",
+      "heading": "",
+      "text": "# 贡献指南\n\n> 感谢你对本知识库的兴趣！本指南说明如何为“前端架构师知识图谱与学习资料库”贡献内容。\n\n---",
+      "url": "/resources/contributing"
+    },
+    {
+      "id": 160,
+      "title": "",
+      "heading": "一、贡献前必读",
+      "text": "## 一、贡献前必读\n\n1. 请先阅读 `docs/STYLE-GUIDE.md`，确保内容风格一致。\n2. 本知识库面向**初级到高级前端工程师**，内容应兼顾易懂性和深度。\n3. 所有新增内容需要经过“自检 + 审核”两步。\n\n---",
+      "url": "/resources/contributing#一-贡献前必读"
+    },
+    {
+      "id": 162,
+      "title": "",
+      "heading": "2.1 目录结构",
+      "text": "### 2.1 目录结构\n\n```\nlevel-0X-层级名称/\n  └── 领域名称/\n      ├── 01-学习文档.md\n      ├── 02-练习册.md\n      └── 03-面试题.md\n```",
+      "url": "/resources/contributing#2-1-目录结构"
+    },
+    {
+      "id": 163,
+      "title": "",
+      "heading": "2.2 目录命名",
+      "text": "### 2.2 目录命名\n\n- 使用小写英文和连字符，如 `ai-engineering`、`node-bff`。\n- 不使用拼音、中文或特殊字符。",
+      "url": "/resources/contributing#2-2-目录命名"
+    },
+    {
+      "id": 164,
+      "title": "",
+      "heading": "2.3 文件命名",
+      "text": "### 2.3 文件命名\n\n- 必须严格使用 `01-学习文档.md`、`02-练习册.md`、`03-面试题.md`。\n- 保持三件套齐全。",
+      "url": "/resources/contributing#2-3-文件命名"
+    },
+    {
+      "id": 165,
+      "title": "",
+      "heading": "2.4 领域编号",
+      "text": "### 2.4 领域编号\n\n新增领域时，需要：\n\n1. 在 README.md 的目录结构中添加对应条目。\n2. 在 `前端架构师进阶规划.md` 的知识图谱中添加对应条目。\n3. 在文档标题或开头标注领域编号，如 `E09 AI 工程化`。\n\n---",
+      "url": "/resources/contributing#2-4-领域编号"
+    },
+    {
+      "id": 167,
+      "title": "",
+      "heading": "3.1 新增知识领域",
+      "text": "### 3.1 新增知识领域\n\n如果你认为某个领域缺失，请按以下流程：\n\n1. 在 Issue 中提出新增建议，说明理由和拟包含内容。\n2. 获得同意后，创建新目录并编写三件套文档。\n3. 同步更新 README.md 和 前端架构师进阶规划.md。\n4. 在 CHANGELOG.md 中记录。",
+      "url": "/resources/contributing#3-1-新增知识领域"
+    },
+    {
+      "id": 168,
+      "title": "",
+      "heading": "3.2 完善现有文档",
+      "text": "### 3.2 完善现有文档\n\n- 补充代码示例\n- 修正错误或过时的内容\n- 增加案例或反模式\n- 优化语言表达",
+      "url": "/resources/contributing#3-2-完善现有文档"
+    },
+    {
+      "id": 169,
+      "title": "",
+      "heading": "3.3 补充工具模板",
+      "text": "### 3.3 补充工具模板\n\n在 `templates/` 或 `playbooks/` 目录下提供可直接使用的模板，如：\n\n- ADR 模板\n- 技术选型评分卡\n- Code Review 清单\n- 性能优化 SOP",
+      "url": "/resources/contributing#3-3-补充工具模板"
+    },
+    {
+      "id": 170,
+      "title": "",
+      "heading": "3.4 更新外部资源",
+      "text": "### 3.4 更新外部资源\n\n为每个领域的“延伸阅读”补充优质文章、书籍、视频链接。",
+      "url": "/resources/contributing#3-4-更新外部资源"
+    },
+    {
+      "id": 171,
+      "title": "",
+      "heading": "3.5 提交 Pull Request",
+      "text": "### 3.5 提交 Pull Request\n\n1. 修改 `level-*`、`interview-bank/`、`docs/` 或 `templates/` 中的原始文件；`website/` 下的同步副本由构建脚本生成。\n2. 运行 `bash scripts/lint-docs.sh`。\n3. 在 `website/` 目录运行 `npm run audit`，检查题库结构、客观题选项、编程参考答案和统计一致性。\n4. 如需修改网站功能，再运行 `npm run build` 验证生产构建。\n5. 提交 PR，说明修改内容、影响范围和验证结果。\n\n---",
+      "url": "/resources/contributing#3-5-提交-pull-request"
+    },
+    {
+      "id": 173,
+      "title": "",
+      "heading": "4.1 自检清单",
+      "text": "### 4.1 自检清单\n\n提交前请确保：\n\n- [ ] 新增领域三件套齐全。\n- [ ] 文档符合 `STYLE-GUIDE.md` 规范。\n- [ ] 代码示例可运行或经过验证（编程题可运行 `node scripts/audit-coding-challenges.js`）。\n- [ ] 没有明显的格式错误（可用 markdownlint 检查）。\n- [ ] 已更新 README.md 和 前端架构师进阶规划.md。\n- [ ] 已在 CHANGELOG.md 中记录变更。",
+      "url": "/resources/contributing#4-1-自检清单"
+    },
+    {
+      "id": 174,
+      "title": "",
+      "heading": "4.2 审核维度",
+      "text": "### 4.2 审核维度\n\n维护者会从以下维度审核：\n\n| 维度 | 权重 | 说明 |\n|------|------|------|\n| 准确性 | 30% | 技术概念、代码示例是否正确。 |\n| 完整性 | 25% | 是否覆盖核心知识点，三件套是否齐全。 |\n| 易学性 | 20% | 是否通俗易懂，是否适合自学者。 |\n| 一致性 | 15% | 是否符合本知识库的风格和规范。 |\n| 实用性 | 10% | 是否有案例、模板或可直接落地的内容。 |\n\n---",
+      "url": "/resources/contributing#4-2-审核维度"
+    },
+    {
+      "id": 176,
+      "title": "",
+      "heading": "5.1 版本号规则",
+      "text": "### 5.1 版本号规则\n\n采用语义化版本：\n\n- **MAJOR**：知识体系重大重构（如新增层级、合并领域）。\n- **MINOR**：新增领域、重要内容补充。\n- **PATCH**：修正错误、优化表达、更新链接。",
+      "url": "/resources/contributing#5-1-版本号规则"
+    },
+    {
+      "id": 177,
+      "title": "",
+      "heading": "5.2 变更记录",
+      "text": "### 5.2 变更记录\n\n所有变更必须记录在 `CHANGELOG.md` 中，格式：\n\n```markdown",
+      "url": "/resources/contributing#5-2-变更记录"
+    },
+    {
+      "id": 179,
+      "title": "",
+      "heading": "Added",
+      "text": "### Added\n- 新增 AI 工程化领域（E09）。\n- 新增 Node.js/BFF 领域（E10）。",
+      "url": "/resources/contributing#added"
+    },
+    {
+      "id": 180,
+      "title": "",
+      "heading": "Fixed",
+      "text": "### Fixed\n- 修正 前端架构师进阶规划.md 中的格式错误。\n```\n\n---",
+      "url": "/resources/contributing#fixed"
+    },
+    {
+      "id": 181,
+      "title": "",
+      "heading": "六、沟通方式",
+      "text": "## 六、沟通方式\n\n- 发现内容错误：直接提交修正，并在 CHANGELOG 中说明。\n- 提出新增建议：先开 Issue 讨论。\n- 重大结构调整：先在 Issue 中提案，获得共识后实施。\n\n---",
+      "url": "/resources/contributing#六-沟通方式"
+    },
+    {
+      "id": 182,
+      "title": "",
+      "heading": "七、贡献者承诺",
+      "text": "## 七、贡献者承诺\n\n提交内容即表示你同意：\n\n1. 内容是原创或已获得授权。\n2. 内容遵循本知识库的知识共享协议。\n3. 愿意接受社区审核和改进建议。\n\n---\n\n> 每一个贡献，都是在帮助更多前端工程师成长为架构师。感谢你的付出！",
+      "url": "/resources/contributing#七-贡献者承诺"
+    },
+    {
+      "id": 183,
+      "title": "前端架构师术语表",
+      "heading": "",
+      "text": "# 前端架构师术语表\n\n> 统一汇总本知识库中出现的关键术语，按领域分类，方便快速查阅。\n\n---",
+      "url": "/resources/glossary"
+    },
+    {
+      "id": 184,
+      "title": "",
+      "heading": "通用术语",
+      "text": "## 通用术语\n\n| 术语 | 英文 | 解释 |\n|------|------|------|\n| 架构师 | Architect | 负责系统设计、技术选型、技术战略的技术负责人 |\n| 技术债 | Technical Debt | 为短期目标采取非最优方案而积累的长期成本 |\n| 可观测性 | Observability | 通过外部输出理解系统内部状态的能力 |\n| SLO | Service Level Objective | 服务等级目标 |\n| SLA | Service Level Agreement | 服务等级协议 |\n| ADR | Architecture Decision Record | 架构决策记录 |\n| POC | Proof of Concept | 概念验证 |\n| Trade-off | Trade-off | 权衡，技术选型中不可避免的取舍 |\n\n---",
+      "url": "/resources/glossary#通用术语"
+    },
+    {
+      "id": 186,
+      "title": "",
+      "heading": "F01 JavaScript",
+      "text": "### F01 JavaScript\n\n| 术语 | 解释 |\n|------|------|\n| 事件循环 | Event Loop，JavaScript 异步任务的调度机制 |\n| 闭包 | Closure，函数记住其词法作用域的能力 |\n| 原型链 | Prototype Chain，对象属性查找的链式机制 |\n| this 绑定 | this 在函数调用时的指向规则 |\n| 微任务 | Microtask，Promise.then 等优先级高于宏任务的任务 |\n| 宏任务 | Macrotask，setTimeout、I/O 等任务 |\n| V8 | Google 开发的 JavaScript 引擎 |",
+      "url": "/resources/glossary#f01-javascript"
+    },
+    {
+      "id": 187,
+      "title": "",
+      "heading": "F02 TypeScript",
+      "text": "### F02 TypeScript\n\n| 术语 | 解释 |\n|------|------|\n| 泛型 | Generic，支持类型参数化的类型系统特性 |\n| 类型体操 | 用 TypeScript 类型系统编写复杂类型逻辑 |\n| 类型收窄 | Type Narrowing，缩小变量类型的过程 |\n| 结构类型 | Structural Typing，基于结构而非名义的类型兼容 |\n| 逆变/协变 | Variance，类型参数在复合类型中的传递方向 |",
+      "url": "/resources/glossary#f02-typescript"
+    },
+    {
+      "id": 188,
+      "title": "",
+      "heading": "F03 Browser",
+      "text": "### F03 Browser\n\n| 术语 | 解释 |\n|------|------|\n| DOM | Document Object Model，文档对象模型 |\n| CSSOM | CSS Object Model，CSS 对象模型 |\n| Render Tree | 渲染树，DOM 和 CSSOM 合成后的结果 |\n| 重排 | Reflow，元素几何属性变化导致的重新计算布局 |\n| 重绘 | Repaint，元素外观变化但不影响布局 |\n| 合成层 | Composite Layer，GPU 独立渲染的图层 |\n| 事件冒泡/捕获 | 事件在 DOM 中传播的两种方式 |",
+      "url": "/resources/glossary#f03-browser"
+    },
+    {
+      "id": 189,
+      "title": "",
+      "heading": "F04 Network",
+      "text": "### F04 Network\n\n| 术语 | 解释 |\n|------|------|\n| HTTP | 超文本传输协议 |\n| TCP | 传输控制协议，面向连接的可靠传输 |\n| UDP | 用户数据报协议，无连接的快速传输 |\n| DNS | 域名系统，域名到 IP 的解析服务 |\n| CDN | 内容分发网络 |\n| WebSocket | 全双工通信协议 |\n| RESTful | 基于 HTTP 的 API 设计风格 |\n| GraphQL | Facebook 提出的查询语言 |",
+      "url": "/resources/glossary#f04-network"
+    },
+    {
+      "id": 190,
+      "title": "",
+      "heading": "F05 Security",
+      "text": "### F05 Security\n\n| 术语 | 解释 |\n|------|------|\n| XSS | 跨站脚本攻击 |\n| CSRF | 跨站请求伪造 |\n| CSP | Content Security Policy，内容安全策略 |\n| MITM | 中间人攻击 |\n| OAuth 2.0 | 授权框架 |\n| CORS | 跨域资源共享 |",
+      "url": "/resources/glossary#f05-security"
+    },
+    {
+      "id": 191,
+      "title": "",
+      "heading": "F06 HTML/CSS",
+      "text": "### F06 HTML/CSS\n\n| 术语 | 解释 |\n|------|------|\n| 语义化 HTML | Semantic HTML，用恰当标签表达内容结构，利于 SEO 与无障碍 |\n| BEM | Block-Element-Modifier，CSS 类名命名方法论 |\n| 盒模型 | Box Model，content/padding/border/margin 的尺寸计算模型 |\n| 层叠与优先级 | Cascade & Specificity，CSS 规则冲突时的裁决机制 |\n| Flexbox | 弹性盒子，一维布局模型 |\n| Grid | 网格布局，二维布局模型 |\n| 容器查询 | Container Queries，基于容器尺寸而非视口的响应式样式 |\n| CSS 自定义属性 | CSS Custom Properties，运行时可变的样式变量 |",
+      "url": "/resources/glossary#f06-html-css"
+    },
+    {
+      "id": 192,
+      "title": "",
+      "heading": "F07 Accessibility (A11y)",
+      "text": "### F07 Accessibility (A11y)\n\n| 术语 | 解释 |\n|------|------|\n| WCAG | Web Content Accessibility Guidelines，Web 内容无障碍指南 |\n| WAI-ARIA | 为动态组件补充角色/状态/属性的无障碍规范 |\n| 屏幕阅读器 | Screen Reader，将界面内容转为语音或盲文的辅助技术 |\n| 无障碍树 | Accessibility Tree，浏览器暴露给辅助技术的结构树 |\n| 焦点管理 | Focus Management，键盘导航中焦点顺序与可见性的控制 |\n| 颜色对比度 | Color Contrast，文本与背景明度比，WCAG 要求至少 4.5:1 |",
+      "url": "/resources/glossary#f07-accessibility-a11y"
+    },
+    {
+      "id": 193,
+      "title": "",
+      "heading": "F08 Data Structures & Algorithms",
+      "text": "### F08 Data Structures & Algorithms\n\n| 术语 | 解释 |\n|------|------|\n| 大 O 表示法 | Big O，算法随输入规模增长的时间/空间开销度量 |\n| 哈希表 | Hash Table，基于散列函数实现平均 O(1) 查找的键值结构 |\n| LRU | Least Recently Used，最近最少使用缓存淘汰策略 |\n| 双指针 | Two Pointers，用两个指针遍历数组/链表的常用技巧 |\n| 单调栈 | Monotonic Stack，维护单调性以解决\"下一个更大元素\"类问题 |\n| 动态规划 | Dynamic Programming，利用重叠子问题与最优子结构求解的范式 |\n| 二叉搜索树 | Binary Search Tree，左小右大的有序树结构 |",
+      "url": "/resources/glossary#f08-data-structures-algorithms"
+    },
+    {
+      "id": 194,
+      "title": "",
+      "heading": "F09 Design Patterns",
+      "text": "### F09 Design Patterns\n\n| 术语 | 解释 |\n|------|------|\n| SOLID | 面向对象设计五原则（单一职责、开闭、里氏替换、接口隔离、依赖倒置） |\n| 观察者模式 | Observer，发布-订阅式的事件解耦模式 |\n| 策略模式 | Strategy，将可互换算法封装为统一接口 |\n| 工厂模式 | Factory，将对象创建逻辑与使用逻辑分离 |\n| 依赖注入 | Dependency Injection，由外部注入依赖而非内部创建 |\n| 组合优于继承 | Composition over Inheritance，优先用组合复用行为 |\n| 重构 | Refactoring，不改变外部行为前提下改善代码内部结构 |\n\n---",
+      "url": "/resources/glossary#f09-design-patterns"
+    },
+    {
+      "id": 196,
+      "title": "",
+      "heading": "E01 Build Tools",
+      "text": "### E01 Build Tools\n\n| 术语 | 解释 |\n|------|------|\n| Webpack | 模块打包工具 |\n| Vite | 基于 ES Module 的快速构建工具 |\n| Rollup | 适合库打包的构建工具 |\n| esbuild | 基于 Go 的高速打包器 |\n| Rspack | 基于 Rust 的 Webpack 兼容打包器 |\n| Tree Shaking | 移除未使用代码的优化技术 |\n| Code Splitting | 代码分割，按需加载 |",
+      "url": "/resources/glossary#e01-build-tools"
+    },
+    {
+      "id": 197,
+      "title": "",
+      "heading": "E02 Monorepo",
+      "text": "### E02 Monorepo\n\n| 术语 | 解释 |\n|------|------|\n| Monorepo | 单个仓库管理多个项目 |\n| Workspace | 工作区，Monorepo 中的子包管理 |\n| pnpm workspace | pnpm 的 Monorepo 方案 |\n| Nx | 企业级 Monorepo 工具 |\n| Turborepo | Vercel 提供的 Monorepo 构建缓存工具 |\n| Affected | 只构建受代码变更影响的项目 |",
+      "url": "/resources/glossary#e02-monorepo"
+    },
+    {
+      "id": 198,
+      "title": "",
+      "heading": "E03 CI/CD",
+      "text": "### E03 CI/CD\n\n| 术语 | 解释 |\n|------|------|\n| CI | Continuous Integration，持续集成 |\n| CD | Continuous Delivery/Deployment，持续交付/部署 |\n| Pipeline | 流水线，自动化的构建发布流程 |\n| GitHub Actions | GitHub 的 CI/CD 服务 |\n| Docker | 容器化平台 |\n| Artifact | 构建产物 |",
+      "url": "/resources/glossary#e03-ci-cd"
+    },
+    {
+      "id": 199,
+      "title": "",
+      "heading": "E04 Code Quality",
+      "text": "### E04 Code Quality\n\n| 术语 | 解释 |\n|------|------|\n| ESLint | JavaScript/TypeScript 静态分析工具 |\n| Prettier | 代码格式化工具 |\n| Husky | Git hooks 工具 |\n| lint-staged | 只对暂存区文件运行 lint |\n| Unit Test | 单元测试 |\n| E2E Test | 端到端测试 |\n| Mutation Testing | 变异测试 |",
+      "url": "/resources/glossary#e04-code-quality"
+    },
+    {
+      "id": 200,
+      "title": "",
+      "heading": "E05 Design System",
+      "text": "### E05 Design System\n\n| 术语 | 解释 |\n|------|------|\n| Design Token | 设计令牌，如颜色、字体、间距等原子化设计变量 |\n| Storybook | UI 组件开发和文档工具 |\n| Atomic CSS | 原子化 CSS |\n| CSS in JS | 在 JS 中写 CSS 的方案 |\n| A11y | Accessibility，可访问性 |",
+      "url": "/resources/glossary#e05-design-system"
+    },
+    {
+      "id": 201,
+      "title": "",
+      "heading": "E06 React / E07 Vue",
+      "text": "### E06 React / E07 Vue\n\n| 术语 | 解释 |\n|------|------|\n| 虚拟 DOM | Virtual DOM，内存中的 DOM 表示 |\n| Diff 算法 | 比较新旧虚拟 DOM 差异的算法 |\n| 响应式系统 | 数据变化自动驱动 UI 更新的机制 |\n| Hooks | React 的函数组件状态逻辑复用机制 |\n| Composition API | Vue 3 的组合式 API |\n| 调度机制 | Scheduler，协调任务优先级的机制 |",
+      "url": "/resources/glossary#e06-react-e07-vue"
+    },
+    {
+      "id": 202,
+      "title": "",
+      "heading": "E08 Cross Platform",
+      "text": "### E08 Cross Platform\n\n| 术语 | 解释 |\n|------|------|\n| React Native | 用 React 开发原生应用的框架 |\n| Flutter | Google 的跨端 UI 框架 |\n| Taro | 京东的跨端开发框架 |\n| UniApp | DCloud 的跨端开发框架 |\n| Electron | 桌面应用开发框架 |\n| 小程序 | 微信/支付宝等超级 App 内的轻应用 |",
+      "url": "/resources/glossary#e08-cross-platform"
+    },
+    {
+      "id": 203,
+      "title": "",
+      "heading": "E09 AI Engineering",
+      "text": "### E09 AI Engineering\n\n| 术语 | 解释 |\n|------|------|\n| LLM | Large Language Model，大语言模型 |\n| Prompt | 给模型的输入指令 |\n| RAG | Retrieval-Augmented Generation，检索增强生成 |\n| Agent | 能感知、决策、执行任务的智能体 |\n| Embedding | 将文本转化为向量的技术 |\n| Function Calling | 模型调用外部函数的能力 |\n| Token | 大模型处理文本的最小单位 |",
+      "url": "/resources/glossary#e09-ai-engineering"
+    },
+    {
+      "id": 204,
+      "title": "",
+      "heading": "E10 Node.js / BFF",
+      "text": "### E10 Node.js / BFF\n\n| 术语 | 解释 |\n|------|------|\n| Node.js | JavaScript 服务端运行时 |\n| BFF | Backend for Frontend，面向前端的后端 |\n| SSR | Server-Side Rendering，服务端渲染 |\n| SSG | Static Site Generation，静态站点生成 |\n| ISR | Incremental Static Regeneration，增量静态再生 |\n| Serverless | 无服务器计算 |\n| Edge Function | 运行在边缘节点的函数 |",
+      "url": "/resources/glossary#e10-node-js-bff"
+    },
+    {
+      "id": 205,
+      "title": "",
+      "heading": "E11 Git Workflow",
+      "text": "### E11 Git Workflow\n\n| 术语 | 解释 |\n|------|------|\n| Git Flow | 经典分支模型，feature / develop / release / hotfix 分支 |\n| Trunk Based Development | 主干开发，短生命周期分支 + 频繁合入主干 |\n| Conventional Commits | 约定式提交规范，如 `feat:` / `fix:` 前缀 |\n| SemVer | Semantic Versioning，语义化版本号（主版本.次版本.修订号） |\n| Changesets | Monorepo 中管理版本号与变更日志的工具 |\n| Rebase | 变基，将分支提交重放到新的基点上 |\n| CODEOWNERS | 声明目录与代码负责人的文件，用于自动指派评审 |",
+      "url": "/resources/glossary#e11-git-workflow"
+    },
+    {
+      "id": 206,
+      "title": "",
+      "heading": "E12 Developer Experience",
+      "text": "### E12 Developer Experience\n\n| 术语 | 解释 |\n|------|------|\n| DX | Developer Experience，开发者体验 |\n| 内循环 | Inner Loop，编码-运行-调试的本地快速反馈环 |\n| 脚手架 | Scaffold / CLI，项目与模块的初始化生成工具 |\n| 开发者门户 | Developer Portal，统一的服务/文档/工具入口，如 Backstage |\n| 文档工程 | Docs as Code，文档随代码同库管理、评审与发布 |\n| 研发效能 | Developer Productivity，常以 DORA 指标度量 |",
+      "url": "/resources/glossary#e12-developer-experience"
+    },
+    {
+      "id": 207,
+      "title": "",
+      "heading": "E13 Deployment & SRE",
+      "text": "### E13 Deployment & SRE\n\n| 术语 | 解释 |\n|------|------|\n| SRE | Site Reliability Engineering，站点可靠性工程 |\n| 蓝绿发布 | Blue-Green Deployment，两套环境切换流量的发布方式 |\n| 金丝雀发布 | Canary Release，先向小部分用户放量的发布方式 |\n| 回滚 | Rollback，发布异常时恢复到上一稳定版本 |\n| RTO | Recovery Time Objective，故障恢复时间目标 |\n| RPO | Recovery Point Objective，数据可丢失的时间点目标 |\n| 可用性 | Availability，常用\"几个 9\"衡量，如 99.95% |\n| 不可变基础设施 | Immutable Infrastructure，以替换代替原地修改的运维范式 |",
+      "url": "/resources/glossary#e13-deployment-sre"
+    },
+    {
+      "id": 208,
+      "title": "",
+      "heading": "E14 Package & Supply Chain",
+      "text": "### E14 Package & Supply Chain\n\n| 术语 | 解释 |\n|------|------|\n| Lockfile | 锁定依赖精确版本与完整依赖树的文件 |\n| SBOM | Software Bill of Materials，软件物料清单 |\n| 依赖审计 | Dependency Audit，检查依赖已知漏洞，如 npm audit |\n| SLSA | Supply-chain Levels for Software Artifacts，供应链安全成熟度框架 |\n| 私有 Registry | Private Registry，企业自建包仓库，如 Verdaccio / Nexus |\n| 幽灵依赖 | Phantom Dependency，未在 package.json 声明却可引用的依赖 |\n| 依赖混淆 | Dependency Confusion，利用公私有包同名实施的投毒攻击 |\n\n---",
+      "url": "/resources/glossary#e14-package-supply-chain"
+    },
+    {
+      "id": 210,
+      "title": "",
+      "heading": "A01 System Architecture",
+      "text": "### A01 System Architecture\n\n| 术语 | 解释 |\n|------|------|\n| MVC | Model-View-Controller，模型-视图-控制器 |\n| MVVM | Model-View-ViewModel，模型-视图-视图模型 |\n| BFF | Backend for Frontend |\n| DDD | Domain-Driven Design，领域驱动设计 |\n| 防腐层 | Anti-Corruption Layer，隔离外部模型变化的层 |\n| 限界上下文 | Bounded Context，DDD 中的业务边界 |",
+      "url": "/resources/glossary#a01-system-architecture"
+    },
+    {
+      "id": 211,
+      "title": "",
+      "heading": "A02 Micro Frontend",
+      "text": "### A02 Micro Frontend\n\n| 术语 | 解释 |\n|------|------|\n| 微前端 | 将前端应用拆分为可独立部署的子应用 |\n| qiankun | 阿里开源的微前端框架 |\n| single-spa | 微前端框架 |\n| Module Federation | Webpack 5 的模块共享能力 |\n| Web Components | 浏览器原生组件标准 |",
+      "url": "/resources/glossary#a02-micro-frontend"
+    },
+    {
+      "id": 212,
+      "title": "",
+      "heading": "A03 Performance",
+      "text": "### A03 Performance\n\n| 术语 | 解释 |\n|------|------|\n| LCP | Largest Contentful Paint |\n| INP | Interaction to Next Paint |\n| CLS | Cumulative Layout Shift |\n| FCP | First Contentful Paint |\n| TTFB | Time to First Byte |\n| 懒加载 | Lazy Loading |\n| 预加载 | Preload/Prefetch |",
+      "url": "/resources/glossary#a03-performance"
+    },
+    {
+      "id": 213,
+      "title": "",
+      "heading": "A04 Quality",
+      "text": "### A04 Quality\n\n| 术语 | 解释 |\n|------|------|\n| 单元测试 | Unit Test |\n| 集成测试 | Integration Test |\n| E2E 测试 | End-to-End Test |\n| Code Review | 代码审查 |\n| 灰度发布 | 逐步放量发布 |\n| 回归测试 | Regression Test |",
+      "url": "/resources/glossary#a04-quality"
+    },
+    {
+      "id": 214,
+      "title": "",
+      "heading": "A05 Data & State",
+      "text": "### A05 Data & State\n\n| 术语 | 解释 |\n|------|------|\n| 服务端状态 | 来自服务端的数据状态 |\n| 客户端状态 | 前端本地管理的状态 |\n| 乐观更新 | Optimistic Update |\n| 缓存失效 | Cache Invalidation |\n| 最终一致性 | Eventual Consistency |\n| CRDT | Conflict-free Replicated Data Type |",
+      "url": "/resources/glossary#a05-data-state"
+    },
+    {
+      "id": 215,
+      "title": "",
+      "heading": "A06 Observability",
+      "text": "### A06 Observability\n\n| 术语 | 解释 |\n|------|------|\n| Logs | 日志 |\n| Metrics | 指标 |\n| Traces | 追踪 |\n| SLO/SLA | 服务等级目标/协议 |\n| Error Budget | 错误预算 |\n| MTTD | Mean Time To Detect |\n| MTTR | Mean Time To Repair |",
+      "url": "/resources/glossary#a06-observability"
+    },
+    {
+      "id": 216,
+      "title": "",
+      "heading": "A07 Security Architecture",
+      "text": "### A07 Security Architecture\n\n| 术语 | 解释 |\n|------|------|\n| 威胁建模 | Threat Modeling，系统化识别、评估系统安全威胁的方法 |\n| STRIDE | 微软提出的威胁分类模型（仿冒/篡改/抵赖/信息泄露/拒绝服务/提权） |\n| SDL | Security Development Lifecycle，安全开发生命周期 |\n| 零信任 | Zero Trust，默认不信任任何内外部请求的安全架构 |\n| 最小权限 | Principle of Least Privilege，仅授予完成任务所需的最小权限 |\n| 纵深防御 | Defense in Depth，多层防御而非依赖单点防护 |\n| 隐私设计 | Privacy by Design，在系统设计阶段内嵌隐私保护 |\n| GDPR | 欧盟《通用数据保护条例》 |",
+      "url": "/resources/glossary#a07-security-architecture"
+    },
+    {
+      "id": 217,
+      "title": "",
+      "heading": "A08 Real-time",
+      "text": "### A08 Real-time\n\n| 术语 | 解释 |\n|------|------|\n| SSE | Server-Sent Events，服务端到客户端的单向推送协议 |\n| 长轮询 | Long Polling，客户端挂起等待服务端数据的准实时方案 |\n| OT | Operational Transformation，协同编辑的操作转换算法 |\n| 心跳保活 | Heartbeat，长连接中定期探测对端存活的机制 |\n| 断线重连 | Reconnection，连接中断后按指数退避等策略重连 |\n| 在线状态 | Presence，展示协作者在线/离线状态的能力 |\n| 房间/频道 | Room / Channel，实时消息分发的逻辑分组 |",
+      "url": "/resources/glossary#a08-real-time"
+    },
+    {
+      "id": 218,
+      "title": "",
+      "heading": "A09 Internationalization",
+      "text": "### A09 Internationalization\n\n| 术语 | 解释 |\n|------|------|\n| i18n | Internationalization，国际化（i 与 n 之间共 18 个字母） |\n| l10n | Localization，本地化，将产品适配特定语言与地区 |\n| Locale | 语言与地区的组合标识，如 zh-CN / en-US |\n| ICU Message Format | 支持复数、性别、变量插值的消息格式标准 |\n| CLDR | Unicode 通用 Locale 数据仓库，提供日期/数字/货币格式数据 |\n| RTL | Right-to-Left，阿拉伯语/希伯来语等从右向左的书写方向 |\n| 伪本地化 | Pseudo-localization，用伪造译文提前暴露 i18n 问题 |",
+      "url": "/resources/glossary#a09-internationalization"
+    },
+    {
+      "id": 219,
+      "title": "",
+      "heading": "A10 Visualization & Graphics",
+      "text": "### A10 Visualization & Graphics\n\n| 术语 | 解释 |\n|------|------|\n| SVG | Scalable Vector Graphics，可缩放矢量图形 |\n| Canvas | 基于像素的 2D 位图画布 API |\n| WebGL | 在浏览器中调用 GPU 的 3D 图形 API |\n| WebGPU | 下一代浏览器图形与通用计算 API |\n| D3.js | 数据驱动文档（Data-Driven Documents）的可视化库 |\n| 脏矩形 | Dirty Rectangle，只重绘变化区域的渲染优化 |\n| 数据抽稀 | Data Sampling/Decimation，大数据量下的降采样渲染策略 |\n| OffscreenCanvas | 可在 Worker 中渲染的离屏画布 |",
+      "url": "/resources/glossary#a10-visualization-graphics"
+    },
+    {
+      "id": 220,
+      "title": "",
+      "heading": "A11 Serverless / Edge",
+      "text": "### A11 Serverless / Edge\n\n| 术语 | 解释 |\n|------|------|\n| FaaS | Function as a Service，函数即服务 |\n| 边缘计算 | Edge Computing，在靠近用户的边缘节点执行计算 |\n| 冷启动 | Cold Start，函数实例首次调用的初始化延迟 |\n| V8 Isolate | Cloudflare Workers 采用的轻量级隔离运行时 |\n| ESR | Edge Side Rendering，在边缘节点进行页面渲染 |\n| 边缘 KV | 分布在边缘节点的键值存储，如 Workers KV |\n| 回源 | Origin Pull，边缘节点缓存未命中时回源站取数据 |",
+      "url": "/resources/glossary#a11-serverless-edge"
+    },
+    {
+      "id": 221,
+      "title": "",
+      "heading": "A12 Data Engineering",
+      "text": "### A12 Data Engineering\n\n| 术语 | 解释 |\n|------|------|\n| 埋点 | Tracking，采集用户行为与业务事件的数据上报代码 |\n| A/B 测试 | 通过随机对照实验评估改动效果的实验方法 |\n| 北极星指标 | North Star Metric，指引团队方向的核心单一指标 |\n| 漏斗分析 | Funnel Analysis，分析用户在多步流程中的逐级转化 |\n| 留存率 | Retention Rate，用户在首次使用后持续回访的比例 |\n| 归因分析 | Attribution，将转化结果归因到流量来源或触点 |\n| 事件模型 | Event Model，\"事件-属性-用户\"的行为数据抽象 |\n\n---",
+      "url": "/resources/glossary#a12-data-engineering"
+    },
+    {
+      "id": 223,
+      "title": "",
+      "heading": "L01 Business",
+      "text": "### L01 Business\n\n| 术语 | 解释 |\n|------|------|\n| 业务价值 | Business Value，技术对业务的贡献 |\n| ROI | Return on Investment，投资回报率 |\n| 用户旅程 | User Journey |\n| 转化率 | Conversion Rate |",
+      "url": "/resources/glossary#l01-business"
+    },
+    {
+      "id": 224,
+      "title": "",
+      "heading": "L02 Team",
+      "text": "### L02 Team\n\n| 术语 | 解释 |\n|------|------|\n| Code Review | 代码评审 |\n| 技术分享 | Tech Talk |\n| 导师制 | Mentorship |\n| 梯队建设 | Team Ladder |",
+      "url": "/resources/glossary#l02-team"
+    },
+    {
+      "id": 225,
+      "title": "",
+      "heading": "L03 Strategy",
+      "text": "### L03 Strategy\n\n| 术语 | 解释 |\n|------|------|\n| 技术路线图 | Technology Roadmap |\n| 技术雷达 | Technology Radar |\n| 创新技术评估 | Innovation Assessment |\n| 组织级体系 | Organization-level System |",
+      "url": "/resources/glossary#l03-strategy"
+    },
+    {
+      "id": 226,
+      "title": "",
+      "heading": "L04 Communication",
+      "text": "### L04 Communication\n\n| 术语 | 解释 |\n|------|------|\n| 向上管理 | Managing Up，主动管理与上级预期和信息的沟通方式 |\n| 技术写作 | Technical Writing，面向读者的结构化技术表达 |\n| 金字塔原理 | Minto Pyramid Principle，结论先行、以上统下的表达结构 |\n| 电梯演讲 | Elevator Pitch，在极短时间内讲清核心价值 |\n| 利益相关者 | Stakeholder，受决策影响或能影响决策的相关方 |\n| 冲突管理 | Conflict Resolution，识别并化解分歧的沟通方法 |\n| 非暴力沟通 | Nonviolent Communication，观察-感受-需要-请求的沟通框架 |",
+      "url": "/resources/glossary#l04-communication"
+    },
+    {
+      "id": 227,
+      "title": "",
+      "heading": "L05 Project Management",
+      "text": "### L05 Project Management\n\n| 术语 | 解释 |\n|------|------|\n| 敏捷开发 | Agile，以迭代和反馈应对不确定性的开发方式 |\n| Scrum | 以固定迭代（Sprint）为核心的敏捷框架 |\n| OKR | Objectives & Key Results，目标与关键结果管理方法 |\n| 里程碑 | Milestone，项目关键阶段的标志性节点 |\n| 风险管理 | Risk Management，识别、评估、应对项目风险 |\n| 关键路径 | Critical Path，决定项目最短工期的任务链 |\n| 燃尽图 | Burndown Chart，迭代剩余工作量随时间变化图 |",
+      "url": "/resources/glossary#l05-project-management"
+    },
+    {
+      "id": 228,
+      "title": "",
+      "heading": "L06 Hiring",
+      "text": "### L06 Hiring\n\n| 术语 | 解释 |\n|------|------|\n| 结构化面试 | Structured Interview，统一题库与评分标准的面试方法 |\n| STAR 法则 | Situation-Task-Action-Result，行为面试的提问框架 |\n| 绩效评估 | Performance Review，周期性的绩效反馈与评定 |\n| 职级体系 | Career Ladder，岗位能力等级与晋升通道设计 |\n| 心理安全感 | Psychological Safety，敢于表达而不惧惩罚的团队氛围 |\n| 胜任力模型 | Competency Model，岗位所需能力的结构化描述 |\n| 接班人计划 | Succession Planning，关键岗位的继任者培养机制 |",
+      "url": "/resources/glossary#l06-hiring"
+    },
+    {
+      "id": 229,
+      "title": "",
+      "heading": "L07 Tech Branding",
+      "text": "### L07 Tech Branding\n\n| 术语 | 解释 |\n|------|------|\n| 技术品牌 | Tech Branding，团队/个人在技术社区的认知与口碑 |\n| 雇主品牌 | Employer Branding，组织作为雇主的市场形象 |\n| 开源治理 | Open Source Governance，开源项目的许可、合规与运营 |\n| 技术布道 | Developer Advocacy，向社区传播技术理念与实践 |\n| CFP | Call for Papers/Proposals，技术会议的议题征集 |\n| 个人 IP | Personal Brand，个人在专业领域的辨识度与影响力 |\n| 社区运营 | Community Building，技术社群的组织与活跃运营 |",
+      "url": "/resources/glossary#l07-tech-branding"
+    },
+    {
+      "id": 230,
+      "title": "",
+      "heading": "L08 Tech Governance",
+      "text": "### L08 Tech Governance\n\n| 术语 | 解释 |\n|------|------|\n| 技术治理 | Tech Governance，对技术标准、架构与资产的组织级管控 |\n| 架构评审委员会 | Architecture Review Board，重大架构决策的评审机制 |\n| 变革管理 | Change Management，系统性推动组织变革落地的方法 |\n| Kotter 八步法 | John Kotter 提出的领导变革八个步骤 |\n| 康威定律 | Conway's Law，系统结构会映射组织的沟通结构 |\n| 破窗效应 | Broken Windows Theory，纵容小问题会导致质量持续滑坡 |\n| 技术标准 | Technical Standards，团队/组织统一遵循的技术规范 |\n\n---\n\n> **最后更新**：2026-10-10",
+      "url": "/resources/glossary#l08-tech-governance"
+    },
+    {
+      "id": 231,
+      "title": "前端架构师知识依赖图",
+      "heading": "",
+      "text": "# 前端架构师知识依赖图\n\n> 本文件用 Mermaid 图表展示 43 个知识领域之间的前置依赖关系，帮助学习者规划学习顺序。\n>\n> 想查看 HTML、CSS、JavaScript 等领域内部的知识点与关系，请访问[核心知识图谱](/knowledge-graph/)。\n\n---",
+      "url": "/guide/knowledge-map"
+    },
+    {
+      "id": 232,
+      "title": "",
+      "heading": "使用说明",
+      "text": "## 使用说明\n\n- **箭头方向**：`A --> B` 表示建议先学 A，再学 B。\n- **实线箭头**：强依赖，必须先掌握。\n- **虚线箭头**：弱依赖，有基础即可。\n- 同一层内的领域可以并行学习。\n\n---",
+      "url": "/guide/knowledge-map#使用说明"
+    },
+    {
+      "id": 233,
+      "title": "",
+      "heading": "一、全局四层依赖概览",
+      "text": "## 一、全局四层依赖概览\n\n```mermaid\ngraph TD\n    L1[Level 01 基础层<br/>F01-F09]\n    L2[Level 02 工程化层<br/>E01-E14]\n    L3[Level 03 架构层<br/>A01-A12]\n    L4[Level 04 领导力层<br/>L01-L08]\n\n    L1 --> L2\n    L2 --> L3\n    L3 --> L4\n    L1 -.-> L3\n    L2 -.-> L4\n```\n\n---",
+      "url": "/guide/knowledge-map#一-全局四层依赖概览"
+    },
+    {
+      "id": 234,
+      "title": "",
+      "heading": "二、Level 01 基础层内部依赖",
+      "text": "## 二、Level 01 基础层内部依赖\n\n```mermaid\ngraph LR\n    F01[F01 JavaScript] --> F02[F02 TypeScript]\n    F01 --> F03[F03 Browser]\n    F01 --> F04[F04 Network]\n    F01 --> F05[F05 Security]\n    F01 --> F06[F06 HTML/CSS]\n    F06 --> F07[F07 a11y]\n    F01 --> F08[F08 Algorithms]\n    F01 --> F09[F09 Design Patterns]\n    F03 --> F05\n    F04 --> F05\n    F04 --> F03\n    F03 --> F06\n```\n\n**学习建议**：\n- 先学 JavaScript，它是所有前端知识的根基。\n- TypeScript 在 JavaScript 之后学。\n- HTML/CSS 工程化与 Browser 相辅相成，可在 JavaScript 之后学习。\n- Web 无障碍建立在语义化 HTML/CSS 基础上。\n- 数据结构与算法和 JavaScript 紧密结合，可并行提升。\n- 设计模式需要在有项目经验后学习，能更好理解其价值。\n- Browser、Network、Security 可以并行学习，但 Security 需要 Network 和 Browser 的基础。\n\n---",
+      "url": "/guide/knowledge-map#二-level-01-基础层内部依赖"
+    },
+    {
+      "id": 235,
+      "title": "",
+      "heading": "三、Level 02 工程化层内部依赖",
+      "text": "## 三、Level 02 工程化层内部依赖\n\n```mermaid\ngraph TD\n    F01[F01 JavaScript] --> E01[E01 Build Tools]\n    F01 --> E06[E06 React]\n    F01 --> E07[E07 Vue]\n    F02[F02 TypeScript] --> E01\n    F02 --> E06\n    F02 --> E07\n    F06[F06 HTML/CSS] --> E05[E05 Design System]\n\n    E01 --> E02[E02 Monorepo]\n    E01 --> E03[E03 CI/CD]\n    E01 --> E04[E04 Code Quality]\n    E01 --> E05[E05 Design System]\n    E01 --> E12[E12 DX]\n    E11[E11 Git] --> E02\n    E11 --> E03\n    E11 --> E04\n\n    E06 --> E08[E08 Cross Platform]\n    E07 --> E08\n    E06 --> E09[E09 AI Engineering]\n    E07 --> E09\n\n    F04[F04 Network] --> E10[E10 Node.js/BFF]\n    E06 --> E10\n    E07 --> E10\n    E01 --> E10\n    E01 --> E13[E13 Frontend SRE]\n    E03 --> E13\n    E04 --> E13\n    E11 --> E13\n    E13 --> E14[E14 Package &amp; Supply Chain]\n    ",
+      "url": "/guide/knowledge-map#三-level-02-工程化层内部依赖"
+    },
+    {
+      "id": 236,
+      "title": "",
+      "heading": "三、Level 02 工程化层内部依赖",
+      "text": "E01 --> E14\n    E02 --> E14\n```\n\n**学习建议**：\n- Build Tools 是工程化的入口，建议先学。\n- React 和 Vue 可以二选一深入学习，另一个了解原理即可。\n- Cross Platform、AI Engineering、Node.js/BFF 需要框架基础。\n- Frontend SRE 需要 CI/CD、Code Quality、Build Tools 与 Git Workflow 基础。\n- Package & Supply Chain 建立在 Build Tools、Monorepo 和 SRE 基础上。\n\n---",
+      "url": "/guide/knowledge-map#三-level-02-工程化层内部依赖"
+    },
+    {
+      "id": 237,
+      "title": "",
+      "heading": "四、Level 03 架构层内部依赖",
+      "text": "## 四、Level 03 架构层内部依赖\n\n```mermaid\ngraph TD\n    E06[E06 React] --> A01[A01 System Architecture]\n    E07[E07 Vue] --> A01\n    E02[E02 Monorepo] --> A02[A02 Micro Frontend]\n    E05[E05 Design System] --> A02\n    E06 --> A02\n    E07 --> A02\n\n    F03[F03 Browser] --> A03[A03 Performance]\n    E01[E01 Build Tools] --> A03\n    E06 --> A03\n    E07 --> A03\n\n    E04[E04 Code Quality] --> A04[A04 Quality]\n    E03[E03 CI/CD] --> A04\n    A06[A06 Observability] --> A04\n    F05[F05 Security] --> A07[A07 Security Architecture]\n    E10 --> A07\n\n    E06 --> A05[A05 Data & State]\n    E07 --> A05\n    E10[E10 Node.js/BFF] --> A05\n\n    A03 --> A06[A06 Observability]\n    E03 --> A06\n    E10 --> A06\n\n    F04 --> A08[A08 Real-time]\n    E10 --> A08\n\n    F06 --> A09[A09 Internationalization]\n    E05 --> A09\n\n    F08 ",
+      "url": "/guide/knowledge-map#四-level-03-架构层内部依赖"
+    },
+    {
+      "id": 238,
+      "title": "",
+      "heading": "四、Level 03 架构层内部依赖",
+      "text": "--> A10[A10 Visualization &amp; Graphics]\n    F03 --> A10\n    F09 --> A10\n    E06 --> A10\n    E07 --> A10\n\n    E10 --> A11[A11 Serverless/Edge]\n    A01 --> A11\n\n    A06 --> A12[A12 Data Engineering]\n    L01 --> A12\n```\n\n**学习建议**：\n- System Architecture 是架构层的入口。\n- Performance 需要 Browser 和框架基础。\n- Quality 需要 Code Quality 和 CI/CD 基础。\n- Data & State 需要先理解框架状态和服务端交互。\n- Observability 需要 Performance 和 CI/CD 基础。\n- Security Architecture 需要 Web 安全与 Node.js/BFF 基础。\n- Real-time 需要网络协议与 BFF 基础。\n- Internationalization 需要 HTML/CSS 与设计体系基础。\n- Visualization & Graphics 需要 JavaScript、Browser 和设计模式基础。\n- Serverless/Edge 需要 Node.js/BFF 和系统架构基础。\n- Data Engineering 需要可观测性和业务理解基础。\n\n---",
+      "url": "/guide/knowledge-map#四-level-03-架构层内部依赖"
+    },
+    {
+      "id": 239,
+      "title": "",
+      "heading": "五、Level 04 领导力层内部依赖",
+      "text": "## 五、Level 04 领导力层内部依赖\n\n```mermaid\ngraph TD\n    A01[A01 System Architecture] --> L01[L01 Business]\n    A01 --> L02[L02 Team]\n    A01 --> L03[L03 Strategy]\n\n    A03[A03 Performance] --> L03\n    A04[A04 Quality] --> L02\n    A06[A06 Observability] --> L03\n\n    L01 --> L03\n    L02 --> L03\n    L04[L04 Communication] --> L01\n    L04 --> L02\n    L04 --> L05[L05 Project Management]\n    L05 --> L06[L06 Hiring]\n    L02 --> L06\n    L04 --> L07[L07 Tech Brand &amp; Community]\n    L01 --> L07\n    L03 --> L07\n    L02 --> L08[L08 Tech Governance]\n    L03 --> L08\n    L05 --> L08\n```\n\n**学习建议**：\n- 领导力层需要扎实的架构基础。\n- Business、Team、Communication 可以并行学习。\n- Project Management 是团队协作和交付的通用能力。\n- Hiring 建立在团队管理和组织发展基础上。\n- Tech Brand & Community 依赖沟通、业务和战略能力。\n- Tech Governance 是最高层管理能力，依赖战略、团队和项目管理。\n- Strategy 是最高层技术能",
+      "url": "/guide/knowledge-map#五-level-04-领导力层内部依赖"
+    },
+    {
+      "id": 240,
+      "title": "",
+      "heading": "五、Level 04 领导力层内部依赖",
+      "text": "力，需要综合 Business、Team、Communication 和架构能力。\n\n---",
+      "url": "/guide/knowledge-map#五-level-04-领导力层内部依赖"
+    },
+    {
+      "id": 241,
+      "title": "",
+      "heading": "六、关键跨层依赖",
+      "text": "## 六、关键跨层依赖\n\n| 依赖关系 | 说明 |\n|----------|------|\n| F01 JavaScript → E06/E07 React/Vue | 框架底层都是 JavaScript |\n| F03 Browser → A03 Performance | 性能优化需要理解浏览器渲染 |\n| F04 Network → E10 Node.js/BFF | BFF 需要网络协议基础 |\n| E01 Build Tools → A03 Performance | 构建优化是性能的一部分 |\n| E04 Code Quality → A04 Quality | 质量保障建立在代码质量基础上 |\n| F05 Security → A07 Security Architecture | 安全架构需要基础安全知识 |\n| F06 HTML/CSS → A09 Internationalization | 国际化需要理解 CSS 逻辑属性 |\n| A01 System Architecture → L03 Strategy | 技术战略需要架构思维 |\n| F08 Data Structures → A10 Visualization | 可视化需要算法和空间索引 |\n| A06 Observability → A12 Data Engineering | 数据工程需要可观测性数据 |\n| L01 Business → A12 Data Engineering | 数据工程服务于业务指标 |\n| L04 Communication → L07 Tech Branding | 技术品牌依赖沟通和表达 |\n\n---",
+      "url": "/guide/knowledge-map#六-关键跨层依赖"
+    },
+    {
+      "id": 242,
+      "title": "",
+      "heading": "七、推荐学习顺序（总体）",
+      "text": "## 七、推荐学习顺序（总体）\n\n```\n第一阶段（1-2 个月）：\nF01 JavaScript → F02 TypeScript\n（并行）F03 Browser、F04 Network、F05 Security、F06 HTML/CSS\nF06 HTML/CSS → F07 a11y\n\n第二阶段（2-3 个月）：\nE01 Build Tools → E02 Monorepo、E03 CI/CD、E04 Code Quality\nE11 Git Workflow → E02/E03/E04\nE01 → E12 Developer Experience\n（并行）E06 React 或 E07 Vue（选择一个深入）\nE05 Design System\n\n第三阶段（2-3 个月）：\nE10 Node.js/BFF、E08 Cross Platform、E09 AI Engineering\nA05 Data & State\n\n第四阶段（2-3 个月）：\nA01 System Architecture → A02 Micro Frontend、A03 Performance、A04 Quality、A06 Observability\nF05 Security → A07 Security Architecture\nF04 Network → A08 Real-time\nF06 HTML/CSS → A09 Internationalization\nF08 Data Structures → A10 Visualization\nE10 Node.js/BFF → A11 Serverless/Edge\nA06 Observability → A12 Data Engineering\n\n第五阶段（持续）：\nL01 Business、L02 Team、L03 Strategy、L04 ",
+      "url": "/guide/knowledge-map#七-推荐学习顺序-总体"
+    },
+    {
+      "id": 243,
+      "title": "",
+      "heading": "七、推荐学习顺序（总体）",
+      "text": "Communication、L05 Project Management、L06 Hiring、L07 Tech Brand & Community、L08 Tech Governance\n```\n\n---",
+      "url": "/guide/knowledge-map#七-推荐学习顺序-总体"
+    },
+    {
+      "id": 245,
+      "title": "",
+      "heading": "业务型前端架构师",
+      "text": "### 业务型前端架构师\n\n高优先级：L01 Business、A01 System Architecture、A05 Data & State、E05 Design System、E10 Node.js/BFF",
+      "url": "/guide/knowledge-map#业务型前端架构师"
+    },
+    {
+      "id": 246,
+      "title": "",
+      "heading": "工程型前端架构师",
+      "text": "### 工程型前端架构师\n\n高优先级：E01-E04、A03 Performance、A04 Quality、A06 Observability、E10 Node.js/BFF",
+      "url": "/guide/knowledge-map#工程型前端架构师"
+    },
+    {
+      "id": 247,
+      "title": "",
+      "heading": "平台型前端架构师",
+      "text": "### 平台型前端架构师\n\n高优先级：E05 Design System、E08 Cross Platform、A02 Micro Frontend、E09 AI Engineering、E02 Monorepo",
+      "url": "/guide/knowledge-map#平台型前端架构师"
+    },
+    {
+      "id": 248,
+      "title": "",
+      "heading": "管理型前端技术负责人",
+      "text": "### 管理型前端技术负责人\n\n高优先级：L02 Team、L03 Strategy、L01 Business、A01 System Architecture、A06 Observability\n\n---\n\n> **最后更新**：2026-06-25",
+      "url": "/guide/knowledge-map#管理型前端技术负责人"
+    },
+    {
+      "id": 249,
+      "title": "前端架构师能力自评表",
+      "heading": "",
+      "text": "# 前端架构师能力自评表\n\n> 用于量化评估个人在前端架构师各知识领域的掌握程度，帮助发现短板、制定学习计划。\n> 本自评表不仅给出等级定义，还为每个领域的每个等级提供**可观察行为证据**，让自评有据可依。\n\n---",
+      "url": "/guide/self-assessment"
+    },
+    {
+      "id": 250,
+      "title": "",
+      "heading": "能力等级通用定义",
+      "text": "## 能力等级通用定义\n\n| 等级 | 名称 | 通用行为证据 |\n|------|------|-------------|\n| L1 | 了解 | 听说过核心概念，能在面试中说出定义。 |\n| L2 | 理解 | 能向他人解释原理，能回答常见的\"为什么\"。 |\n| L3 | 应用 | 能在项目中独立使用，解决实际问题。 |\n| L4 | 分析 | 能对比多个方案，分析优缺点和适用场景。 |\n| L5 | 评估 | 能主导技术选型，输出 ADR 并推动落地。 |\n| L6 | 创造 | 能设计新方法论、制定团队标准、引领行业实践。 |\n\n---",
+      "url": "/guide/self-assessment#能力等级通用定义"
+    },
+    {
+      "id": 252,
+      "title": "",
+      "heading": "Level 01 基础层",
+      "text": "### Level 01 基础层\n\n#### F01 JavaScript\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说出事件循环、闭包、原型链的基本概念。 |\n| L2 | 能解释 Promise 状态流转、`this` 绑定规则、V8 垃圾回收原理。 |\n| L3 | 能手写防抖/节流/深拷贝/Promise.all，能在项目中避免闭包内存泄漏。 |\n| L4 | 能分析 JS 性能瓶颈（如强制同步布局、长任务），能用 Performance API 定位问题。 |\n| L5 | 能制定团队 JS 编码规范，推动 TypeScript 严格模式落地。 |\n| L6 | 能设计前端运行时框架或 DSL，或在团队中推广新的 JS 工程范式。 |\n\n#### F02 TypeScript\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 TypeScript 是 JavaScript 的超集，能写简单类型。 |\n| L2 | 理解 `interface` vs `type`、泛型约束、类型收窄。 |\n| L3 | 能为项目配置 `tsconfig.json`，能编写复杂类型和业务模型。 |\n| L4 | 能手写 `ReturnType`/`Omit` 等工具类型，能用 `satisfies`、Branded Type 提升类型安全。 |\n| L5 | 能制定团队 TS 规范，设计共享类型库，优化 TS 编译性能。 |\n| L6 | 能设计类型驱动的架构模式，推动类型安全在前端全链路落地。 |\n\n#### F03 Browser\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道浏览器有渲染引擎、JS 引擎、网络线程。 |\n| L2 | 能解释从 URL 到页面显",
+      "url": "/guide/self-assessment#level-01-基础层"
+    },
+    {
+      "id": 253,
+      "title": "",
+      "heading": "Level 01 基础层",
+      "text": "示的完整流程、重排重绘合成差异。 |\n| L3 | 能使用 Performance/DevTools 分析性能，能实现懒加载/虚拟列表。 |\n| L4 | 能优化 LCP/INP/CLS，能用 Web Vitals 建立监控基线。 |\n| L5 | 能制定浏览器兼容性策略，推动渲染性能治理体系建设。 |\n| L6 | 能主导浏览器内核/渲染新技术在团队的应用和标准化。 |\n\n#### F04 Network\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 HTTP 请求包含方法、URL、状态码。 |\n| L2 | 能解释 TCP 三次握手、HTTP/2 多路复用、HTTPS/TLS 握手。 |\n| L3 | 能设计请求超时/重试/去重策略，能配置合理的缓存头。 |\n| L4 | 能分析网络瓶颈，能设计 BFF 聚合和 CDN 策略。 |\n| L5 | 能制定团队网络优化规范，推动 HTTP/3、QUIC、DoH 落地。 |\n| L6 | 能设计大规模前端网络架构，制定跨团队网络协议标准。 |\n\n#### F05 Security\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 XSS、CSRF、HTTPS 等基本概念。 |\n| L2 | 能解释 XSS 三种类型、CSRF 防御原理、CSP 作用。 |\n| L3 | 能在项目中正确配置 CSP、Cookie 属性、输入输出过滤。 |\n| L4 | 能设计完整的前端安全方案，能进行安全代码审计。 |\n| L5 | 能建立团队安全开发规范，推动供应链安全、WebAuthn 落地。 |\n| L6 | 能制定组织级安全标准，主导安全架构设计和红队演练。 |\n\n#### F06 HTML/CSS\n\n| 等级 | 行为证据 |\n|------|-------",
+      "url": "/guide/self-assessment#level-01-基础层"
+    },
+    {
+      "id": 254,
+      "title": "",
+      "heading": "Level 01 基础层",
+      "text": "--|\n| L1 | 能写出基本 HTML 标签和 CSS 选择器。 |\n| L2 | 能解释语义化 HTML、盒模型、Flex/Grid 布局。 |\n| L3 | 能独立实现响应式页面，使用 CSS 变量组织样式。 |\n| L4 | 能设计 CSS 架构（BEM/ITCSS/Atomic CSS），优化性能。 |\n| L5 | 能制定团队样式规范，推动 Design Token 与主题化。 |\n| L6 | 能主导组织级样式体系演进，构建跨项目设计基础设施。 |\n\n#### F07 Web 无障碍\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道无障碍对用户体验的重要性。 |\n| L2 | 能解释 WCAG、ARIA、键盘导航等基础概念。 |\n| L3 | 能在项目中实现基本的可访问性修复。 |\n| L4 | 能进行无障碍审计并制定改进计划。 |\n| L5 | 能建立团队无障碍规范与测试流程。 |\n| L6 | 能推动组织级无障碍文化，影响产品设计与开发标准。 |\n\n#### F08 数据结构与算法\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说出常见数据结构的名字和基本用途。 |\n| L2 | 能分析简单算法的时间/空间复杂度。 |\n| L3 | 能使用栈、队列、哈希表等解决前端常见问题。 |\n| L4 | 能手写二叉树遍历、双指针、滑动窗口等算法。 |\n| L5 | 能根据业务场景选择最优数据结构并优化性能瓶颈。 |\n| L6 | 能设计高性能算法方案，指导团队算法能力提升。 |\n\n#### F09 设计模式与软件工程基础\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能列举几种常见设计模式。 |\n| L2 | 能解释 SOLID 原则和常见模式的应用场景",
+      "url": "/guide/self-assessment#level-01-基础层"
+    },
+    {
+      "id": 255,
+      "title": "",
+      "heading": "Level 01 基础层",
+      "text": "。 |\n| L3 | 能在代码中识别并使用观察者、策略、单例等模式。 |\n| L4 | 能运用设计模式重构代码，提升可维护性。 |\n| L5 | 能制定团队设计模式规范和代码审查标准。 |\n| L6 | 能设计面向未来的可扩展架构模式并推广到组织。 |",
+      "url": "/guide/self-assessment#level-01-基础层"
+    },
+    {
+      "id": 256,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "### Level 02 工程化层\n\n#### E01 Build Tools\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 Webpack/Vite 是构建工具。 |\n| L2 | 能理解 Loader/Plugin 作用、Tree Shaking、Code Splitting 原理。 |\n| L3 | 能独立配置 Webpack/Vite/Rollup，能写自定义 Loader/Plugin。 |\n| L4 | 能优化构建性能，能制定构建产物分析和优化方案。 |\n| L5 | 能主导构建工具选型和迁移（如 Webpack → Rspack）。 |\n| L6 | 能设计团队级构建平台，推动构建性能治理和标准化。 |\n\n#### E02 Monorepo\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 Monorepo 是单仓多包管理。 |\n| L2 | 理解 pnpm workspace、依赖提升、workspace 协议。 |\n| L3 | 能搭建 Monorepo，配置 Turborepo/Nx，管理多包版本。 |\n| L4 | 能设计 Monorepo 目录结构，解决循环依赖和远程缓存问题。 |\n| L5 | 能推动大型组织采用 Monorepo，制定代码所有权和发布策略。 |\n| L6 | 能设计企业级 Monorepo 平台，支持数百个包的高效协作。 |\n\n#### E03 CI/CD\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 CI/CD 能自动化测试和部署。 |\n| L2 | 能写简单的 GitHub Actions/GitLab CI 配置。 |\n| L3 | 能设计完整的 CI/CD 流水线，包含 lint/test/build/",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 257,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "deploy。 |\n| L4 | 能实现灰度发布、回滚策略、多环境管理。 |\n| L5 | 能制定团队 CI/CD 成熟度模型，推动 DevSecOps 落地。 |\n| L6 | 能设计组织级研发效能平台，持续提升交付速度和质量。 |\n\n#### E04 Code Quality\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 ESLint/Prettier 能检查代码格式。 |\n| L2 | 能配置 ESLint/Prettier/Husky，理解单元测试和覆盖率。 |\n| L3 | 能设计测试策略（单元/集成/E2E），能写高质量测试用例。 |\n| L4 | 能引入架构测试、属性测试、Codemod 等高级质量工具。 |\n| L5 | 能建立团队质量门禁和 Code Review 文化，推动质量度量。 |\n| L6 | 能设计组织级质量保障体系，定义质量标准和最佳实践。 |\n\n#### E05 Design System\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 Design Token 和组件库能提高一致性。 |\n| L2 | 能理解原子化设计、Design Token 三层结构、Storybook。 |\n| L3 | 能搭建组件库，配置构建、测试、文档站点。 |\n| L4 | 能设计主题化、多品牌适配、无障碍组件。 |\n| L5 | 能推动设计系统在多个产品线的应用，建立组件治理流程。 |\n| L6 | 能设计企业级 Design System 平台，连接设计与代码。 |\n\n#### E06 React\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能写简单 React 组件和 Hooks。 |\n| L2 | 理解 Virtual DOM、Fib",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 258,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "er、Hooks 原理。 |\n| L3 | 能优化 React 性能（memo/useMemo/useCallback），能写自定义 Hook。 |\n| L4 | 能理解并发特性、Server Components、React Compiler。 |\n| L5 | 能主导 React 技术栈选型和演进，设计复杂应用架构。 |\n| L6 | 能参与 React 生态建设，或在团队中制定 React 开发标准。 |\n\n#### E07 Vue\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能写简单 Vue 组件。 |\n| L2 | 理解响应式原理、虚拟 DOM、Composition API。 |\n| L3 | 能优化 Vue 应用性能，能设计 Composable。 |\n| L4 | 能理解编译优化、Vapor Mode、Vue Router Data Loaders。 |\n| L5 | 能主导 Vue 技术栈选型和演进，设计大型 Vue 应用架构。 |\n| L6 | 能参与 Vue 生态建设，或在团队中制定 Vue 开发标准。 |\n\n#### E08 Cross Platform\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 React Native/Flutter/小程序是跨端方案。 |\n| L2 | 能理解跨端方案分类（WebView/原生渲染/自绘引擎）。 |\n| L3 | 能开发小程序/RN/Flutter 应用，能处理平台差异。 |\n| L4 | 能设计跨端公共层，能评估鸿蒙/KMP 等新兴方案。 |\n| L5 | 能主导跨端技术选型和架构演进，制定多端一致性标准。 |\n| L6 | 能设计企业级跨端平台，支持新端快速接入。 |\n\n#### E09 AI Engineering\n\n| 等",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 259,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "级 | 行为证据 |\n|------|---------|\n| L1 | 知道 LLM、Prompt、RAG、Agent 等基本概念。 |\n| L2 | 能写有效 Prompt，能调用 LLM API 实现对话功能。 |\n| L3 | 能集成 RAG、Function Calling，能实现流式对话界面。 |\n| L4 | 能设计 MCP 接入、结构化输出、LLM 评估与可观测性方案。 |\n| L5 | 能主导 AI Native 产品架构设计，权衡成本、延迟、安全。 |\n| L6 | 能设计企业级 AI 应用平台，推动 AI 工程化标准落地。 |\n\n#### E10 Node.js/BFF\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 Node.js 能写服务端代码。 |\n| L2 | 理解 Express/Koa/NestJS 基本用法，能写简单 BFF。 |\n| L3 | 能设计接口聚合、鉴权、缓存、错误处理。 |\n| L4 | 能使用 NestJS 企业级特性、tRPC/gRPC、消息队列、ORM。 |\n| L5 | 能主导 BFF 架构选型和演进，设计高可用服务端方案。 |\n| L6 | 能设计组织级后端-for-前端平台，支撑多前端产品线。 |\n\n#### E11 Git 工作流\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能使用 Git 基本命令（add、commit、push）。 |\n| L2 | 能理解分支、合并、冲突解决等基本概念。 |\n| L3 | 能在团队中遵循既定分支策略开展工作。 |\n| L4 | 能设计适合团队的 Git 工作流与 Code Review 流程。 |\n| L5 | 能建立变更管理、发布节奏与大仓库治理规范。 |\n| L6 | 能推动组织级研发协作标准",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 260,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "，持续提升交付质量与效率。 |\n\n#### E12 Developer Experience\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说出开发体验的重要性。 |\n| L2 | 能解释脚手架、IDE、文档等对效率的影响。 |\n| L3 | 能配置本地开发环境并参与工具链优化。 |\n| L4 | 能设计开发者工具链、文档体系与内循环优化方案。 |\n| L5 | 能建立 DX 度量体系并持续改进研发效率。 |\n| L6 | 能主导组织级开发者平台与文化，显著提升团队幸福感与产出。 |\n\n#### E13 前端部署与运维（SRE）\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明前端部署的基本流程。 |\n| L2 | 能理解缓存策略和 CDN 基本原理。 |\n| L3 | 能配置灰度发布和基础监控。 |\n| L4 | 能设计完整的 CI/CD 和回滚方案。 |\n| L5 | 能建设前端 SRE 体系，保障高可用。 |\n| L6 | 能制定跨团队可靠性目标和灾备策略。 |\n\n#### E14 前端包管理与供应链安全\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明 npm install 的基本流程。 |\n| L2 | 能理解 package.json 和 lockfile 的作用。 |\n| L3 | 能进行依赖审计和漏洞修复。 |\n| L4 | 能设计依赖治理流程和私有 registry。 |\n| L5 | 能建立供应链安全体系和 SBOM。 |\n| L6 | 能制定行业级依赖安全标准和开源治理策略。 |",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 261,
+      "title": "",
+      "heading": "Level 03 架构层",
+      "text": "### Level 03 架构层\n\n#### A01 System Architecture\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 MVC/MVVM/BFF/DDD 等概念。 |\n| L2 | 能理解分层架构、模块化、依赖倒置。 |\n| L3 | 能在项目中应用 DDD/分层架构，写出可维护的代码结构。 |\n| L4 | 能对比微内核/插件化/低代码/SDUI/事件驱动/整洁架构。 |\n| L5 | 能主导系统架构设计，输出 ADR 并推动落地。 |\n| L6 | 能设计企业级前端架构标准，引领架构范式演进。 |\n\n#### A02 Micro Frontend\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道微前端能把大应用拆成小应用。 |\n| L2 | 理解 qiankun/single-spa/Module Federation 基本原理。 |\n| L3 | 能实现微前端基座和子应用接入，处理样式/JS 隔离。 |\n| L4 | 能设计微前端通信、公共依赖共享、性能优化方案。 |\n| L5 | 能主导微前端技术选型和治理，制定多团队协作规范。 |\n| L6 | 能设计企业级微前端平台，支持百级子应用接入。 |\n\n#### A03 Performance\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 LCP/FCP/CLS 等性能指标。 |\n| L2 | 能理解性能指标含义和常见优化手段。 |\n| L3 | 能独立完成一次 Lighthouse 优化并提升 15 分以上。 |\n| L4 | 能建立性能监控体系，设计性能预算和 CI 门禁。 |\n| L5 | 能制定团队性能治理规范，推动性能文化。 |\n| L6 | 能设计组织级性能平台，建立性",
+      "url": "/guide/self-assessment#level-03-架构层"
+    },
+    {
+      "id": 262,
+      "title": "",
+      "heading": "Level 03 架构层",
+      "text": "能考核体系。 |\n\n#### A04 Quality\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道测试能发现 Bug。 |\n| L2 | 能写单元测试，理解测试金字塔。 |\n| L3 | 能设计全链路质量保障方案（测试/Code Review/灰度）。 |\n| L4 | 能引入契约测试、视觉回归、Mutation Testing。 |\n| L5 | 能建立质量门禁和度量体系，推动团队质量文化。 |\n| L6 | 能设计组织级质量工程平台，定义质量标准和流程。 |\n\n#### A05 Data & State\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道 Redux/Vuex/Zustand 是状态管理工具。 |\n| L2 | 理解客户端状态和服务端状态的区别。 |\n| L3 | 能合理选择状态管理方案，设计数据流。 |\n| L4 | 能设计缓存策略、乐观更新、离线同步方案。 |\n| L5 | 能主导大型应用数据层架构设计。 |\n| L6 | 能设计企业级数据同步引擎或状态管理标准。 |\n\n#### A06 Observability\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 知道埋点、错误监控、性能监控。 |\n| L2 | 能接入 Sentry/web-vitals，理解 Logs/Metrics/Traces。 |\n| L3 | 能设计前端监控方案，配置告警规则。 |\n| L4 | 能建立可观测性体系（错误/性能/业务埋点/全链路追踪）。 |\n| L5 | 能制定 SLO/Error Budget，推动稳定性工程建设。 |\n| L6 | 能设计组织级可观测性平台，支撑大规模系统稳定性。 |\n\n#### A07 前端安全架构\n\n| 等级 | 行为证据 ",
+      "url": "/guide/self-assessment#level-03-架构层"
+    },
+    {
+      "id": 263,
+      "title": "",
+      "heading": "Level 03 架构层",
+      "text": "|\n|------|---------|\n| L1 | 能列举前端安全威胁类型。 |\n| L2 | 能解释威胁建模、SDL、供应链安全等基本概念。 |\n| L3 | 能在项目中应用安全扫描、依赖审计与基础防御。 |\n| L4 | 能设计前端安全架构并进行风险评估。 |\n| L5 | 能建立安全开发生命周期与合规治理体系。 |\n| L6 | 能主导企业级安全战略，推动零信任与隐私架构落地。 |\n\n#### A08 实时与协同架构\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说出实时通信的常见方式。 |\n| L2 | 能解释 WebSocket、SSE、长轮询的基本原理。 |\n| L3 | 能在项目中实现简单的实时功能。 |\n| L4 | 能设计长连接治理、消息可靠性与协同编辑方案。 |\n| L5 | 能建立实时系统架构与可观测体系。 |\n| L6 | 能主导大规模实时平台架构，支撑高并发与低延迟业务。 |\n\n#### A09 国际化与本地化架构\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说出国际化与本地化的区别。 |\n| L2 | 能解释 i18n、RTL、时区等基础概念。 |\n| L3 | 能在项目中实现多语言切换与基础本地化。 |\n| L4 | 能设计国际化架构、内容管理与本地化工作流。 |\n| L5 | 能建立跨地区合规与多语言治理规范。 |\n| L6 | 能主导全球化产品技术体系，支撑多市场快速扩张。 |\n\n#### A10 前端可视化与图形架构\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能区分 SVG、Canvas、WebGL 的适用场景。 |\n| L2 | 能使用 ECharts/D3 等库实现常见图表。 |\n| L3 | 能优化中等数据量下的",
+      "url": "/guide/self-assessment#level-03-架构层"
+    },
+    {
+      "id": 264,
+      "title": "",
+      "heading": "Level 03 架构层",
+      "text": "图表性能。 |\n| L4 | 能设计可视化组件架构和渲染抽象层。 |\n| L5 | 能主导大型可视化项目并解决性能瓶颈。 |\n| L6 | 能设计行业领先的可视化引擎或图表标准。 |\n\n#### A11 Serverless / Edge 架构\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明 Serverless 和 Edge 的基本概念。 |\n| L2 | 能使用一种平台编写简单的 Edge 函数。 |\n| L3 | 能在项目中引入边缘 SSR 或网关。 |\n| L4 | 能设计基于 Edge 的全球化架构。 |\n| L5 | 能权衡 Serverless/Edge 与传统架构的优劣。 |\n| L6 | 能制定企业级边缘计算战略和技术标准。 |\n\n#### A12 前端数据工程\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明埋点和指标的基本概念。 |\n| L2 | 能设计简单的埋点方案和数据报表。 |\n| L3 | 能独立完成 AB 实验设计和分析。 |\n| L4 | 能建立指标体系并推动数据驱动决策。 |\n| L5 | 能设计数据平台和增长实验体系。 |\n| L6 | 能构建企业级数据战略，推动产品持续增长。 |",
+      "url": "/guide/self-assessment#level-03-架构层"
+    },
+    {
+      "id": 265,
+      "title": "",
+      "heading": "Level 04 领导力层",
+      "text": "### Level 04 领导力层\n\n#### L01 Business\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能听懂业务需求，按需求实现功能。 |\n| L2 | 能追问需求背后的 Why，理解业务目标。 |\n| L3 | 能用技术方案解决业务痛点，量化技术价值。 |\n| L4 | 能参与产品决策，用 ROI 模型评估技术投入。 |\n| L5 | 能主导技术与业务战略对齐，推动技术赋能业务。 |\n| L6 | 能制定公司级技术商业战略，影响业务方向。 |\n\n#### L02 Team\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能完成个人任务，配合团队协作。 |\n| L2 | 能指导初级同学，参与 Code Review。 |\n| L3 | 能带领小团队完成项目，制定团队规范。 |\n| L4 | 能进行绩效管理、冲突调解、梯队建设。 |\n| L5 | 能设计团队组织架构，推动工程师成长体系。 |\n| L6 | 能管理多团队/部门，建立企业级技术文化。 |\n\n#### L03 Strategy\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能执行上级制定的技术方案。 |\n| L2 | 能理解技术选型背后的 trade-off。 |\n| L3 | 能参与技术选型，输出技术方案。 |\n| L4 | 能主导技术选型，输出 ADR 和评分卡。 |\n| L5 | 能制定 1-3 年技术演进路线图，获得业务方认可。 |\n| L6 | 能制定公司级技术战略，推动组织级技术变革。 |\n\n#### L04 沟通表达与影响力\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能清楚表达个人技术观点。 |\n| L2 | 能进行有效的技术文档写作与一对",
+      "url": "/guide/self-assessment#level-04-领导力层"
+    },
+    {
+      "id": 266,
+      "title": "",
+      "heading": "Level 04 领导力层",
+      "text": "一沟通。 |\n| L3 | 能在团队中主持技术讨论并推动共识。 |\n| L4 | 能进行跨部门沟通、向上管理与冲突调解。 |\n| L5 | 能通过公开演讲与写作建立技术影响力。 |\n| L6 | 能成为组织技术布道者，推动文化与战略共识。 |\n\n#### L05 项目管理与交付\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明项目管理的基本概念。 |\n| L2 | 能理解敏捷/Scrum、里程碑、风险管理等概念。 |\n| L3 | 能参与项目计划并跟踪个人任务进度。 |\n| L4 | 能主导中小型项目的排期、风险管控与交付。 |\n| L5 | 能管理多项目组合，平衡资源与优先级。 |\n| L6 | 能建立组织级项目治理体系，持续提升交付成功率。 |\n\n#### L06 招聘培养与组织发展\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能说明招聘对团队的重要性。 |\n| L2 | 能参与面试并给出基础评价。 |\n| L3 | 能独立进行技术面试并识别人才画像。 |\n| L4 | 能设计招聘流程、面试评估与培养体系。 |\n| L5 | 能建设团队梯队、晋升通道与绩效管理机制。 |\n| L6 | 能制定组织人才战略，塑造高绩效技术文化与雇主品牌。 |\n\n#### L07 技术品牌与社区影响力\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能意识到技术品牌对个人和团队的重要性。 |\n| L2 | 能撰写技术博客或在团队内部分享。 |\n| L3 | 能在部门或公司层面输出技术分享与案例。 |\n| L4 | 能建立团队技术品牌矩阵并推动对外发声。 |\n| L5 | 能策划技术大会、开源项目与社区运营。 |\n| L6 | 能成为行业意见领袖，引领技术趋势并吸引顶尖人才。 |\n\n",
+      "url": "/guide/self-assessment#level-04-领导力层"
+    },
+    {
+      "id": 267,
+      "title": "",
+      "heading": "Level 04 领导力层",
+      "text": "#### L08 技术治理与标准化\n\n| 等级 | 行为证据 |\n|------|---------|\n| L1 | 能遵守团队已有的技术规范。 |\n| L2 | 能参与技术规范的讨论与改进。 |\n| L3 | 能主导制定一个团队或项目的技术标准。 |\n| L4 | 能建立跨团队的技术治理框架。 |\n| L5 | 能推动全组织的技术标准化和合规落地。 |\n| L6 | 能制定行业级技术标准并引领生态。 |\n\n---",
+      "url": "/guide/self-assessment#level-04-领导力层"
+    },
+    {
+      "id": 269,
+      "title": "",
+      "heading": "Level 01 基础层",
+      "text": "### Level 01 基础层\n\n| 编号 | 领域 | L1 | L2 | L3 | L4 | L5 | L6 | 当前等级 | 目标等级 |\n|------|------|----|----|----|----|----|----|---------|---------|\n| F01 | JavaScript | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F02 | TypeScript | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F03 | Browser | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F04 | Network | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F05 | Security | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F06 | HTML/CSS | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F07 | a11y | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F08 | Data Structures & Algorithms | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| F09 | Design Patterns | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |",
+      "url": "/guide/self-assessment#level-01-基础层"
+    },
+    {
+      "id": 270,
+      "title": "",
+      "heading": "Level 02 工程化层",
+      "text": "### Level 02 工程化层\n\n| 编号 | 领域 | L1 | L2 | L3 | L4 | L5 | L6 | 当前等级 | 目标等级 |\n|------|------|----|----|----|----|----|----|---------|---------|\n| E01 | Build Tools | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E02 | Monorepo | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E03 | CI/CD | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E04 | Code Quality | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E05 | Design System | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E06 | React | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E07 | Vue | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E08 | Cross Platform | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E09 | AI Engineering | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E10 | Node.js/BFF | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E11 | Git Workflow | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E12 | DX | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E13 | Frontend SRE | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| E14 | Package & Supply Chain",
+      "url": "/guide/self-assessment#level-02-工程化层"
+    },
+    {
+      "id": 272,
+      "title": "",
+      "heading": "Level 03 架构层",
+      "text": "### Level 03 架构层\n\n| 编号 | 领域 | L1 | L2 | L3 | L4 | L5 | L6 | 当前等级 | 目标等级 |\n|------|------|----|----|----|----|----|----|---------|---------|\n| A01 | System Architecture | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A02 | Micro Frontend | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A03 | Performance | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A04 | Quality | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A05 | Data & State | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A06 | Observability | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A07 | Security Architecture | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A08 | Real-time | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A09 | Internationalization | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A10 | Visualization & Graphics | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A11 | Serverless & Edge | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| A12 | Data Engineering | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |",
+      "url": "/guide/self-assessment#level-03-架构层"
+    },
+    {
+      "id": 273,
+      "title": "",
+      "heading": "Level 04 领导力层",
+      "text": "### Level 04 领导力层\n\n| 编号 | 领域 | L1 | L2 | L3 | L4 | L5 | L6 | 当前等级 | 目标等级 |\n|------|------|----|----|----|----|----|----|---------|---------|\n| L01 | Business | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L02 | Team | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L03 | Strategy | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L04 | Communication | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L05 | Project Management | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L06 | Hiring | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L07 | Tech Brand & Community | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n| L08 | Tech Governance | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ | | |\n\n---",
+      "url": "/guide/self-assessment#level-04-领导力层"
+    },
+    {
+      "id": 274,
+      "title": "",
+      "heading": "阶段目标参考",
+      "text": "## 阶段目标参考\n\n| 职业阶段 | 基础层 | 工程化层 | 架构层 | 领导力层 |\n|----------|--------|---------|--------|---------|\n| 初级前端 | L2-L3 | L1-L2 | L1 | - |\n| 高级前端 | L3-L4 | L2-L3 | L2 | L1 |\n| 前端专家 | L4 | L3-L4 | L3-L4 | L2-L3 |\n| 前端架构师 | L4-L5 | L4-L5 | L4-L5 | L4-L5 |\n| 技术负责人 | L4+ | L4+ | L5-L6 | L5-L6 |\n\n---",
+      "url": "/guide/self-assessment#阶段目标参考"
+    },
+    {
+      "id": 275,
+      "title": "",
+      "heading": "自评后的行动",
+      "text": "## 自评后的行动\n\n1. **统计当前等级分布**：看看自己在哪些层级最薄弱。\n2. **对照行为证据**：选择最符合自己当前能力的等级，避免高估或低估。\n3. **设定目标等级**：根据职业方向，设定 3-6 个月的目标。\n4. **制定学习计划**：优先补齐影响当前工作的短板。\n5. **每季度复评一次**：跟踪成长进度。\n\n---",
+      "url": "/guide/self-assessment#自评后的行动"
+    },
+    {
+      "id": 276,
+      "title": "",
+      "heading": "示例",
+      "text": "## 示例\n\n| 编号 | 领域 | 当前等级 | 目标等级 | 行动计划 |\n|------|------|---------|---------|---------|\n| F01 | JavaScript | L3 | L4 | 精读 V8 博客，手写 Promise |\n| A03 | Performance | L2 | L3 | 完成一次项目性能优化并复盘 |\n| L03 | Strategy | L1 | L2 | 参与一次技术选型讨论，输出 ADR |\n\n---\n\n> **最后更新**：2026-06-24",
+      "url": "/guide/self-assessment#示例"
+    },
+    {
+      "id": 277,
+      "title": "前端架构师学习路线",
+      "heading": "",
+      "text": "# 前端架构师学习路线\n\n> 本文件提供四条差异化的学习路线，帮助不同职业方向的学习者聚焦重点、少走弯路。\n\n---",
+      "url": "/guide/learning-routes"
+    },
+    {
+      "id": 278,
+      "title": "",
+      "heading": "路线选择指南",
+      "text": "## 路线选择指南\n\n| 路线 | 适合人群 | 核心目标 |\n|------|---------|---------|\n| 业务型前端架构师 | 喜欢理解业务、做中台/低代码/复杂业务系统 | 用技术赋能业务，设计可扩展的业务架构 |\n| 工程型前端架构师 | 喜欢工程化、性能、质量、工具链 | 打造高效、稳定、可观测的前端工程体系 |\n| 平台型前端架构师 | 喜欢跨端、可视化、基础设施、组件生态 | 建设可复用的前端平台能力 |\n| 管理型前端技术负责人 | 喜欢带团队、做规划、推动组织变革 | 制定技术战略，建设团队和组织能力 |\n\n---",
+      "url": "/guide/learning-routes#路线选择指南"
+    },
+    {
+      "id": 280,
+      "title": "",
+      "heading": "核心能力",
+      "text": "### 核心能力\n\n- 深入理解业务领域（电商、金融、SaaS 等）。\n- 设计可扩展的业务架构（DDD、BFF、中台）。\n- 能主导复杂业务系统的技术方案。",
+      "url": "/guide/learning-routes#核心能力"
+    },
+    {
+      "id": 281,
+      "title": "",
+      "heading": "学习重点",
+      "text": "### 学习重点\n\n**基础层**：\n- F01 JavaScript（L4）\n- F02 TypeScript（L4）\n- F03 Browser（L3）\n- F04 Network（L3）\n- F05 Security（L3）\n- F06 HTML/CSS（L4）\n- F07 a11y（L3）\n- F08 Data Structures & Algorithms（L3）\n- F09 Design Patterns（L3）\n\n**工程化层**：\n- E05 Design System（L4）\n- E06 React 或 E07 Vue（L4）\n- E10 Node.js/BFF（L4）\n- E02 Monorepo（L3）\n- E09 AI Engineering（L3）\n- E13 Frontend SRE（L3）\n- E14 Package & Supply Chain（L3）\n\n**架构层**：\n- A01 System Architecture（L5）\n- A05 Data & State（L4）\n- A02 Micro Frontend（L3）\n- A04 Quality（L3）\n- A09 Internationalization（L3）\n- A10 Visualization & Graphics（L3）\n- A12 Data Engineering（L4）\n\n**领导力层**：\n- L01 Business（L5）\n- L03 Strategy（L4）\n- L02 Team（L3）\n- L04 Communication（L4）\n- L05 Project Management（L3）\n- L06 Hiring（L3）\n- L07 Tech Brand & Community（L3）\n- L08 Tech Governance（L3）",
+      "url": "/guide/learning-routes#学习重点"
+    },
+    {
+      "id": 282,
+      "title": "",
+      "heading": "通关项目",
+      "text": "### 通关项目\n\n1. 搭建一个可复用的业务组件库。\n2. 设计并实现一个复杂表单的低代码配置方案。\n3. 主导一个 BFF 架构升级项目。\n4. 输出一份业务领域模型设计文档。\n\n---",
+      "url": "/guide/learning-routes#通关项目"
+    },
+    {
+      "id": 284,
+      "title": "",
+      "heading": "核心能力",
+      "text": "### 核心能力\n\n- 精通构建、测试、CI/CD、性能优化。\n- 建立可观测性和质量保障体系。\n- 能显著提升研发效率和系统稳定性。",
+      "url": "/guide/learning-routes#核心能力"
+    },
+    {
+      "id": 285,
+      "title": "",
+      "heading": "学习重点",
+      "text": "### 学习重点\n\n**基础层**：\n- F01 JavaScript（L4）\n- F02 TypeScript（L4）\n- F03 Browser（L4）\n- F04 Network（L3）\n- F05 Security（L3）\n- F06 HTML/CSS（L4）\n- F07 a11y（L3）\n- F08 Data Structures & Algorithms（L3）\n- F09 Design Patterns（L3）\n\n**工程化层**：\n- E01 Build Tools（L5）\n- E02 Monorepo（L4）\n- E03 CI/CD（L4）\n- E04 Code Quality（L4）\n- E11 Git Workflow（L3）\n- E12 DX（L3）\n- E06 React 或 E07 Vue（L3）\n- E10 Node.js/BFF（L3）\n- E13 Frontend SRE（L4）\n- E14 Package & Supply Chain（L3）\n\n**架构层**：\n- A03 Performance（L5）\n- A04 Quality（L5）\n- A06 Observability（L5）\n- A01 System Architecture（L4）\n- A07 Security Architecture（L4）\n- A05 Data & State（L3）\n- A11 Serverless/Edge（L3）\n\n**领导力层**：\n- L02 Team（L4）\n- L03 Strategy（L4）\n- L01 Business（L3）\n- L04 Communication（L3）\n- L05 Project Management（L4）\n- L06 Hiring（L3）\n- L07 Tech Brand & Community（L3）\n- ",
+      "url": "/guide/learning-routes#学习重点"
+    },
+    {
+      "id": 287,
+      "title": "",
+      "heading": "通关项目",
+      "text": "### 通关项目\n\n1. 搭建一套完整的 Monorepo + CI/CD 工程体系。\n2. 把项目 Lighthouse 分数从 60 提升到 90+。\n3. 建立前端错误监控和性能监控体系。\n4. 设计并落地 Code Review 和测试规范。\n\n---",
+      "url": "/guide/learning-routes#通关项目"
+    },
+    {
+      "id": 289,
+      "title": "",
+      "heading": "核心能力",
+      "text": "### 核心能力\n\n- 建设跨端能力、组件生态、可视化能力。\n- 设计可复用的前端平台。\n- 支持多业务线高效开发。",
+      "url": "/guide/learning-routes#核心能力"
+    },
+    {
+      "id": 290,
+      "title": "",
+      "heading": "学习重点",
+      "text": "### 学习重点\n\n**基础层**：\n- F01 JavaScript（L4）\n- F02 TypeScript（L4）\n- F03 Browser（L3）\n- F04 Network（L3）\n- F05 Security（L2）\n- F06 HTML/CSS（L4）\n- F07 a11y（L3）\n- F08 Data Structures & Algorithms（L3）\n- F09 Design Patterns（L3）\n\n**工程化层**：\n- E05 Design System（L5）\n- E08 Cross Platform（L5）\n- E02 Monorepo（L4）\n- E06 React / E07 Vue（L3）\n- E09 AI Engineering（L3）\n- E01 Build Tools（L3）\n- E13 Frontend SRE（L3）\n- E14 Package & Supply Chain（L3）\n\n**架构层**：\n- A02 Micro Frontend（L5）\n- A01 System Architecture（L4）\n- A05 Data & State（L3）\n- A03 Performance（L3）\n- A08 Real-time（L3）\n- A09 Internationalization（L4）\n- A10 Visualization & Graphics（L4）\n- A11 Serverless/Edge（L3）\n\n**领导力层**：\n- L03 Strategy（L4）\n- L02 Team（L4）\n- L01 Business（L3）\n- L04 Communication（L4）\n- L06 Hiring（L3）\n- L07 Tech Brand & Community（L3）\n- L08 Tech Govern",
+      "url": "/guide/learning-routes#学习重点"
+    },
+    {
+      "id": 292,
+      "title": "",
+      "heading": "通关项目",
+      "text": "### 通关项目\n\n1. 搭建一套跨 React/Vue 的通用组件库。\n2. 设计并实现一个微前端基座。\n3. 建设一个跨端（H5 + 小程序）的统一开发框架。\n4. 搭建一个可视化页面搭建平台。\n\n---",
+      "url": "/guide/learning-routes#通关项目"
+    },
+    {
+      "id": 294,
+      "title": "",
+      "heading": "核心能力",
+      "text": "### 核心能力\n\n- 制定技术战略和演进路线图。\n- 建设团队、文化和梯队。\n- 具备跨职能影响力和业务洞察力。",
+      "url": "/guide/learning-routes#核心能力"
+    },
+    {
+      "id": 295,
+      "title": "",
+      "heading": "学习重点",
+      "text": "### 学习重点\n\n**基础层**：\n- F01 JavaScript（L3）\n- F02 TypeScript（L3）\n- F03 Browser（L3）\n- F04 Network（L3）\n- F05 Security（L3）\n- F06 HTML/CSS（L3）\n- F07 a11y（L3）\n- F08 Data Structures & Algorithms（L3）\n- F09 Design Patterns（L3）\n\n**工程化层**：\n- E01-E05 全面了解（L3-L4）\n- E06 React / E07 Vue（L3）\n- E10 Node.js/BFF（L3）\n- E11 Git Workflow（L4）\n- E12 DX（L4）\n- E13 Frontend SRE（L4）\n- E14 Package & Supply Chain（L4）\n\n**架构层**：\n- A01 System Architecture（L5）\n- A03 Performance（L4）\n- A04 Quality（L4）\n- A06 Observability（L4）\n- A07 Security Architecture（L4）\n- A05 Data & State（L3）\n- A02 Micro Frontend（L3）\n- A12 Data Engineering（L4）\n\n**领导力层**：\n- L03 Strategy（L6）\n- L02 Team（L6）\n- L01 Business（L5）\n- L04 Communication（L5）\n- L05 Project Management（L5）\n- L06 Hiring（L5）\n- L07 Tech Brand & Community（L5）\n- L08 Tech Governance（L5）",
+      "url": "/guide/learning-routes#学习重点"
+    },
+    {
+      "id": 296,
+      "title": "",
+      "heading": "通关项目",
+      "text": "### 通关项目\n\n1. 制定团队 1-3 年技术演进路线图。\n2. 主导一次重大技术选型，输出 ADR 并推动落地。\n3. 建立团队技术分享、Code Review、导师制度。\n4. 与业务方共同制定技术赋能业务的目标。\n\n---",
+      "url": "/guide/learning-routes#通关项目"
+    },
+    {
+      "id": 297,
+      "title": "",
+      "heading": "通用学习节奏建议",
+      "text": "## 通用学习节奏建议\n\n| 时间 | 行动 |\n|------|------|\n| 每周 | 精读一个领域的学习文档 |\n| 每月 | 完成对应练习册 + 面试题 |\n| 每季度 | 做一次自评，调整学习重点 |\n| 每半年 | 完成一个通关项目 |\n| 每年 | 参与或主导一个中大型项目 |\n\n---",
+      "url": "/guide/learning-routes#通用学习节奏建议"
+    },
+    {
+      "id": 298,
+      "title": "",
+      "heading": "学习路线与能力金字塔的关系",
+      "text": "## 学习路线与能力金字塔的关系\n\n无论选择哪条路线，都必须先夯实基础层，再逐步向上攀登。不同路线在工程化层、架构层、领导力层的侧重点不同，但都需要有一定广度。\n\n```\n        ┌─────────────────────────────┐\n        │     领导力层（路线差异化）      │\n        ├─────────────────────────────┤\n        │     架构层（路线差异化）        │\n        ├─────────────────────────────┤\n        │   工程化层（路线差异化）        │\n        ├─────────────────────────────┤\n        │   基础层（所有路线共用）        │\n        └─────────────────────────────┘\n```\n\n---\n\n> **最后更新**：2026-06-25",
+      "url": "/guide/learning-routes#学习路线与能力金字塔的关系"
+    },
+    {
+      "id": 299,
+      "title": "前端架构师通关项目实战手册",
+      "heading": "",
+      "text": "# 前端架构师通关项目实战手册\n\n> 把每个阶段的目标转化为可执行的实战项目，从初级到架构师，一步步完成蜕变。\n\n---",
+      "url": "/resources/project-handbook"
+    },
+    {
+      "id": 300,
+      "title": "",
+      "heading": "项目总览",
+      "text": "## 项目总览\n\n| 阶段 | 项目 | 目标 | 预计投入 |\n|------|------|------|---------|\n| 阶段一 | 搭建组件库 + 文档站点 | 掌握工程化基础 | 2-4 周 |\n| 阶段一 | 实现一个完整的前端应用 | 掌握框架和状态管理 | 2-4 周 |\n| 阶段二 | 搭建 Monorepo + CI/CD | 掌握团队协作工程化 | 3-4 周 |\n| 阶段二 | 性能优化实战 | 掌握性能度量与优化 | 2-3 周 |\n| 阶段二 | 设计并实现 BFF 服务 | 掌握服务端能力 | 3-4 周 |\n| 阶段三 | 主导一次技术选型 | 掌握架构决策能力 | 2-3 周 |\n| 阶段三 | 设计微前端基座 | 掌握复杂系统架构 | 4-6 周 |\n| 阶段三 | 建立可观测性体系 | 掌握稳定性工程 | 3-4 周 |\n| 阶段四 | 制定技术演进路线图 | 掌握技术战略 | 持续 |\n\n---",
+      "url": "/resources/project-handbook#项目总览"
+    },
+    {
+      "id": 302,
+      "title": "",
+      "heading": "目标",
+      "text": "### 目标\n\n- 掌握 TypeScript、组件设计、工程化配置。\n- 产出可复用的组件库和文档站点。",
+      "url": "/resources/project-handbook#目标"
+    },
+    {
+      "id": 303,
+      "title": "",
+      "heading": "技术栈",
+      "text": "### 技术栈\n\n- React + TypeScript\n- Rollup / Vite 构建\n- Storybook 文档\n- Vitest 测试\n- pnpm 包管理",
+      "url": "/resources/project-handbook#技术栈"
+    },
+    {
+      "id": 304,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **初始化项目**\n   ```bash\n   mkdir my-ui && cd my-ui\n   pnpm init\n   pnpm add react react-dom typescript @types/react -D\n   ```\n\n2. **配置 TypeScript**\n   - 创建 `tsconfig.json`。\n   - 配置严格的类型检查。\n\n3. **实现 5-10 个基础组件**\n   - Button、Input、Modal、Table、FormItem。\n   - 每个组件包含：组件代码、类型定义、样式、测试、文档。\n\n4. **配置 Rollup/Vite 构建**\n   - 输出 ES Module 和 CommonJS。\n   - 配置 TypeScript 声明文件生成。\n\n5. **接入 Storybook**\n   - 为每个组件编写 Stories。\n\n6. **编写测试**\n   - 每个组件至少 3 个测试用例。\n\n7. **发布到 npm（可选）**\n   - 配置 package.json、.npmignore。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 305,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 至少 5 个组件可用。\n- [ ] 测试覆盖率 > 80%。\n- [ ] Storybook 可正常启动并展示组件。\n- [ ] TypeScript 类型完整。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 307,
+      "title": "",
+      "heading": "目标",
+      "text": "### 目标\n\n- 掌握框架、状态管理、路由、接口调用。\n- 理解真实业务项目的开发流程。",
+      "url": "/resources/project-handbook#目标"
+    },
+    {
+      "id": 308,
+      "title": "",
+      "heading": "技术栈",
+      "text": "### 技术栈\n\n- React + TypeScript\n- React Router\n- TanStack Query\n- Zustand\n- React Hook Form",
+      "url": "/resources/project-handbook#技术栈"
+    },
+    {
+      "id": 309,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **需求分析**\n   - 选择一个简单业务：如 Todo、博客、电商商品管理。\n\n2. **设计数据模型**\n   - 用户、文章/商品、分类等。\n\n3. **搭建项目结构**\n   ```\n   src/\n   ├── components/    # 通用组件\n   ├── pages/         # 页面\n   ├── hooks/         # 自定义 Hooks\n   ├── services/      # API 封装\n   ├── stores/        # 状态管理\n   └── utils/         # 工具函数\n   ```\n\n4. **实现核心功能**\n   - 列表页（分页、筛选、排序）。\n   - 详情页。\n   - 表单页（新增/编辑）。\n\n5. **状态管理**\n   - 服务端状态用 TanStack Query。\n   - 全局客户端状态用 Zustand。\n\n6. **错误处理和加载状态**\n   - 统一的错误提示和 Loading。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 310,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 功能完整可用。\n- [ ] 代码结构清晰。\n- [ ] 状态管理合理。\n- [ ] 有基础的错误处理。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 313,
+      "title": "",
+      "heading": "技术栈",
+      "text": "### 技术栈\n\n- pnpm workspace\n- Turborepo\n- GitHub Actions\n- Changesets（版本管理）",
+      "url": "/resources/project-handbook#技术栈"
+    },
+    {
+      "id": 314,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **初始化 Monorepo**\n   ```bash\n   mkdir my-monorepo && cd my-monorepo\n   pnpm init\n   mkdir packages apps\n   ```\n\n2. **创建共享包**\n   - `packages/ui`：组件库\n   - `packages/utils`：工具函数\n   - `packages/types`：共享类型\n\n3. **创建应用**\n   - `apps/web`：前端应用\n   - `apps/docs`：文档站点\n\n4. **配置 Turborepo**\n   - 定义 `build`、`test`、`lint` 任务。\n   - 配置缓存策略。\n\n5. **接入 GitHub Actions**\n   - PR 时运行 lint、test、build。\n   - 合并到 main 后自动发布。\n\n6. **接入 Changesets**\n   - 管理版本号和 changelog。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 315,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 多个包可以独立构建和发布。\n- [ ] CI 流水线正常运行。\n- [ ] 修改一个包只触发相关包的构建。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 318,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **选择目标页面**\n   - 项目二中的应用或一个现有页面。\n\n2. **基线测量**\n   - 用 Lighthouse 跑 3 次取平均。\n   - 记录 LCP、INP、CLS、FCP。\n\n3. **瓶颈定位**\n   - Network 面板分析资源大小和请求数量。\n   - Performance 面板分析长任务和渲染阻塞。\n\n4. **实施优化**\n   - 图片格式转换（WebP/AVIF）。\n   - 代码分割和懒加载。\n   - 关键 CSS 内联。\n   - 减少重渲染。\n\n5. **验证效果**\n   - 再次跑 Lighthouse。\n   - 对比优化前后指标。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 319,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] Lighthouse 分数提升 > 15 分。\n- [ ] 至少实施 3 项有效优化。\n- [ ] 输出性能优化报告。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 321,
+      "title": "",
+      "heading": "目标",
+      "text": "### 目标\n\n- 掌握 Node.js、BFF 架构、接口聚合、错误处理。",
+      "url": "/resources/project-handbook#目标"
+    },
+    {
+      "id": 322,
+      "title": "",
+      "heading": "技术栈",
+      "text": "### 技术栈\n\n- Node.js + Express / Fastify\n- TypeScript\n- Redis（缓存）",
+      "url": "/resources/project-handbook#技术栈"
+    },
+    {
+      "id": 323,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **需求分析**\n   - 假设有用户服务、订单服务、商品服务。\n   - H5 端需要一个聚合接口：用户摘要 + 最近订单 + 推荐商品。\n\n2. **搭建 BFF 服务**\n   ```bash\n   mkdir my-bff && cd my-bff\n   pnpm init\n   pnpm add express typescript @types/express -D\n   ```\n\n3. **实现接口聚合**\n   - `/api/home-summary` 调用 3 个下游服务。\n   - 使用 `Promise.all` 并行请求。\n\n4. **数据适配**\n   - 把下游数据转成前端需要的格式。\n\n5. **添加缓存**\n   - 热点数据缓存到 Redis。\n\n6. **错误处理**\n   - 下游服务失败时返回降级数据。\n\n7. **部署**\n   - Docker 容器化。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 324,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 聚合接口响应时间 < 500ms（含下游调用）。\n- [ ] 有基本的错误降级。\n- [ ] 有缓存策略。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 327,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **明确问题**\n   - 例如：前端框架选型、状态管理选型、构建工具选型。\n\n2. **收集候选方案**\n   - 列出 2-3 个可行方案。\n\n3. **建立评估标准**\n   - 业务契合度、技术成熟度、团队能力、性能、成本等。\n\n4. **做 POC 验证**\n   - 每个方案实现一个原型。\n\n5. **组织评审会**\n   - 邀请相关同学讨论。\n\n6. **输出 ADR**\n   - 使用 `templates/ADR-TEMPLATE.md`。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 328,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 输出完整的 ADR。\n- [ ] 有评分卡和 POC 结果。\n- [ ] 获得团队共识。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 331,
+      "title": "",
+      "heading": "技术栈",
+      "text": "### 技术栈\n\n- qiankun / Module Federation\n- React",
+      "url": "/resources/project-handbook#技术栈"
+    },
+    {
+      "id": 332,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **设计架构**\n   - 基座应用负责菜单、路由、权限。\n   - 子应用负责具体业务。\n\n2. **实现基座**\n   - 动态加载子应用。\n   - 统一导航和布局。\n\n3. **实现 2 个子应用**\n   - 例如：订单管理、用户管理。\n\n4. **通信方案**\n   - 全局状态共享。\n   - 事件通信。\n\n5. **独立部署**\n   - 每个子应用独立构建部署。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 333,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 基座能正确加载子应用。\n- [ ] 子应用之间能通信。\n- [ ] 路由切换正常。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 336,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **接入 Sentry**\n   - 配置错误监控。\n   - 上传 Source Map。\n\n2. **采集 Core Web Vitals**\n   - 使用 `web-vitals` 库。\n\n3. **设计埋点方案**\n   - 页面浏览、按钮点击、核心转化事件。\n\n4. **搭建数据看板**\n   - 用 Grafana 或自建 Dashboard 展示指标。\n\n5. **配置告警**\n   - 错误率、性能指标超过阈值时通知。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 337,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 线上错误能被采集和定位。\n- [ ] 性能指标可监控。\n- [ ] 核心业务流程有埋点。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 340,
+      "title": "",
+      "heading": "Step-by-Step",
+      "text": "### Step-by-Step\n\n1. **现状评估**\n   - 梳理当前技术栈、架构、技术债、团队能力。\n\n2. **业务对齐**\n   - 理解未来 1-3 年业务战略。\n\n3. **识别关键能力**\n   - 根据业务目标确定需要建设的技术能力。\n\n4. **定义阶段目标**\n   - 拆分为季度目标。\n\n5. **输出路线图**\n   - 使用 `templates/` 中的工具。\n\n6. **沟通落地**\n   - 与团队和业务方对齐。",
+      "url": "/resources/project-handbook#step-by-step"
+    },
+    {
+      "id": 341,
+      "title": "",
+      "heading": "验收标准",
+      "text": "### 验收标准\n\n- [ ] 输出 1-3 年技术演进路线图。\n- [ ] 获得管理层认可。\n- [ ] 能拆解为可执行的任务。\n\n---",
+      "url": "/resources/project-handbook#验收标准"
+    },
+    {
+      "id": 342,
+      "title": "",
+      "heading": "如何选择项目？",
+      "text": "## 如何选择项目？\n\n| 当前阶段 | 推荐项目 |\n|---------|---------|\n| 初级前端 | 项目一、项目二 |\n| 高级前端 | 项目三、项目四、项目五 |\n| 前端专家 | 项目六、项目七、项目八 |\n| 前端架构师 | 项目九，同时持续优化前八个项目 |\n\n---\n\n> **最后更新**：2026-06-18",
+      "url": "/resources/project-handbook#如何选择项目"
+    },
+    {
+      "id": 343,
+      "title": "精选学习资源总览",
+      "heading": "",
+      "text": "# 精选学习资源总览\n\n> 本文件汇总前端架构师各知识领域的优质学习资源，按领域和难度分级。\n> 难度标签：🟢 入门 / 🟡 进阶 / 🔴 深入源码或论文\n\n---",
+      "url": "/resources/resources"
+    },
+    {
+      "id": 345,
+      "title": "",
+      "heading": "书籍",
+      "text": "### 书籍\n\n- 🟢 《JavaScript 高级程序设计》（红宝书）\n- 🟡 《你不知道的 JavaScript》\n- 🟡 《重构：改善既有代码的设计》\n- 🟡 《设计模式：可复用面向对象软件的基础》\n- 🔴 《领域驱动设计》\n- 🔴 《设计数据密集型应用》（Designing Data-Intensive Applications）\n- 🔴 《Site Reliability Engineering》",
+      "url": "/resources/resources#书籍"
+    },
+    {
+      "id": 346,
+      "title": "",
+      "heading": "网站与文档",
+      "text": "### 网站与文档\n\n- 🟢 [MDN Web Docs](https://developer.mozilla.org/)\n- 🟢 [Web.dev](https://web.dev/)\n- 🟡 [V8 博客](https://v8.dev/blog)\n- 🟡 [React 官方文档](https://react.dev/)\n- 🟡 [Vue 官方文档](https://vuejs.org/)\n\n---",
+      "url": "/resources/resources#网站与文档"
+    },
+    {
+      "id": 348,
+      "title": "",
+      "heading": "F01 JavaScript",
+      "text": "### F01 JavaScript\n\n- 🟢 [JavaScript.info](https://javascript.info/)\n- 🟡 《你不知道的 JavaScript》\n- 🔴 [ECMAScript 规范](https://tc39.es/ecma262/)\n- 🔴 [V8 博客](https://v8.dev/blog)",
+      "url": "/resources/resources#f01-javascript"
+    },
+    {
+      "id": 349,
+      "title": "",
+      "heading": "F02 TypeScript",
+      "text": "### F02 TypeScript\n\n- 🟢 [TypeScript 官方文档](https://www.typescriptlang.org/docs/)\n- 🟡 [TypeScript 类型体操](https://github.com/type-challenges/type-challenges)\n- 🔴 [TypeScript Compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API)",
+      "url": "/resources/resources#f02-typescript"
+    },
+    {
+      "id": 350,
+      "title": "",
+      "heading": "F03 Browser",
+      "text": "### F03 Browser\n\n- 🟢 [How Browsers Work](https://www.html5rocks.com/en/tutorials/internals/howbrowserswork/)\n- 🟡 [Inside look at modern web browser](https://developer.chrome.com/blog/inside-browser-part1/)\n- 🔴 [Chromium 源码](https://www.chromium.org/developers/how-tos/getting-around-the-chrome-source-code/)",
+      "url": "/resources/resources#f03-browser"
+    },
+    {
+      "id": 351,
+      "title": "",
+      "heading": "F04 Network",
+      "text": "### F04 Network\n\n- 🟢 [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP)\n- 🟡 《图解 HTTP》\n- 🔴 《TCP/IP 详解》",
+      "url": "/resources/resources#f04-network"
+    },
+    {
+      "id": 352,
+      "title": "",
+      "heading": "F05 Security",
+      "text": "### F05 Security\n\n- 🟢 [OWASP Top 10](https://owasp.org/www-project-top-ten/)\n- 🟡 [Web Security Fundamentals](https://web.dev/secure/)\n- 🔴 [The Tangled Web](https://lcamtuf.coredump.cx/tangled/)",
+      "url": "/resources/resources#f05-security"
+    },
+    {
+      "id": 353,
+      "title": "",
+      "heading": "F06 HTML/CSS",
+      "text": "### F06 HTML/CSS\n\n- 🟢 [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)\n- 🟢 [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)\n- 🟡 [web.dev Learn CSS](https://web.dev/learn/css)\n- 🟡 《CSS 世界》（张鑫旭）\n- 🔴 [CSS 规范（W3C）](https://www.w3.org/Style/CSS/)",
+      "url": "/resources/resources#f06-html-css"
+    },
+    {
+      "id": 354,
+      "title": "",
+      "heading": "F07 Accessibility",
+      "text": "### F07 Accessibility\n\n- 🟢 [MDN Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)\n- 🟢 [web.dev Learn Accessibility](https://web.dev/learn/accessibility)\n- 🟡 [WCAG 2.2（W3C）](https://www.w3.org/TR/WCAG22/)\n- 🟡 [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)\n- 🔴 [The A11Y Project](https://www.a11yproject.com/)",
+      "url": "/resources/resources#f07-accessibility"
+    },
+    {
+      "id": 355,
+      "title": "",
+      "heading": "F08 Data Structures & Algorithms",
+      "text": "### F08 Data Structures & Algorithms\n\n- 🟢 [VisuAlgo 算法可视化](https://visualgo.net/)\n- 🟡 《算法》（第 4 版，Sedgewick）\n- 🟡 [LeetCode](https://leetcode.cn/)\n- 🔴 《算法导论》（CLRS）",
+      "url": "/resources/resources#f08-data-structures-algorithms"
+    },
+    {
+      "id": 356,
+      "title": "",
+      "heading": "F09 Design Patterns",
+      "text": "### F09 Design Patterns\n\n- 🟢 [Refactoring Guru 设计模式](https://refactoringguru.cn/design-patterns)\n- 🟡 《Head First 设计模式》\n- 🟡 [patterns.dev](https://www.patterns.dev/)\n- 🔴 《设计模式：可复用面向对象软件的基础》（GoF）",
+      "url": "/resources/resources#f09-design-patterns"
+    },
+    {
+      "id": 357,
+      "title": "",
+      "heading": "E01 Build Tools",
+      "text": "### E01 Build Tools\n\n- 🟢 [Vite 官方文档](https://vitejs.dev/)\n- 🟡 [Webpack 官方文档](https://webpack.js.org/)\n- 🔴 [Rspack 源码](https://github.com/web-infra-dev/rspack)",
+      "url": "/resources/resources#e01-build-tools"
+    },
+    {
+      "id": 358,
+      "title": "",
+      "heading": "E02 Monorepo",
+      "text": "### E02 Monorepo\n\n- 🟢 [pnpm workspace 文档](https://pnpm.io/workspaces)\n- 🟡 [Turborepo 文档](https://turbo.build/repo/docs)\n- 🔴 [Nx 文档](https://nx.dev/)",
+      "url": "/resources/resources#e02-monorepo"
+    },
+    {
+      "id": 359,
+      "title": "",
+      "heading": "E03 CI/CD",
+      "text": "### E03 CI/CD\n\n- 🟢 [GitHub Actions 文档](https://docs.github.com/en/actions)\n- 🟡 《持续交付》\n- 🔴 [GitLab CI 最佳实践](https://docs.gitlab.com/ee/ci/best_practices/)",
+      "url": "/resources/resources#e03-ci-cd"
+    },
+    {
+      "id": 360,
+      "title": "",
+      "heading": "E04 Code Quality",
+      "text": "### E04 Code Quality\n\n- 🟢 [ESLint 文档](https://eslint.org/)\n- 🟡 [Testing JavaScript](https://testingjavascript.com/)\n- 🔴 [Testable JavaScript](https://www.oreilly.com/library/view/testable-javascript/9781449323394/)",
+      "url": "/resources/resources#e04-code-quality"
+    },
+    {
+      "id": 361,
+      "title": "",
+      "heading": "E05 Design System",
+      "text": "### E05 Design System\n\n- 🟢 [Atomic Design](https://atomicdesign.bradfrost.com/)\n- 🟡 [Design Systems](https://www.designsystems.com/)\n- 🔴 [Design Tokens W3C](https://www.w3.org/community/design-tokens/)",
+      "url": "/resources/resources#e05-design-system"
+    },
+    {
+      "id": 362,
+      "title": "",
+      "heading": "E06 React",
+      "text": "### E06 React\n\n- 🟢 [React 官方文档](https://react.dev/)\n- 🟡 [React 技术揭秘](https://react.iamkasong.com/)\n- 🔴 [React 源码](https://github.com/facebook/react)",
+      "url": "/resources/resources#e06-react"
+    },
+    {
+      "id": 363,
+      "title": "",
+      "heading": "E07 Vue",
+      "text": "### E07 Vue\n\n- 🟢 [Vue 官方文档](https://vuejs.org/)\n- 🟡 [Vue.js 设计与实现](https://book.douban.com/subject/35768338/)\n- 🔴 [Vue 源码](https://github.com/vuejs/core)",
+      "url": "/resources/resources#e07-vue"
+    },
+    {
+      "id": 364,
+      "title": "",
+      "heading": "E08 Cross Platform",
+      "text": "### E08 Cross Platform\n\n- 🟢 [React Native 文档](https://reactnative.dev/)\n- 🟡 [小程序官方文档](https://developers.weixin.qq.com/miniprogram/dev/framework/)\n- 🔴 [Flutter 文档](https://docs.flutter.dev/)",
+      "url": "/resources/resources#e08-cross-platform"
+    },
+    {
+      "id": 365,
+      "title": "",
+      "heading": "E09 AI Engineering",
+      "text": "### E09 AI Engineering\n\n- 🟢 [Prompt Engineering Guide](https://www.promptingguide.ai/)\n- 🟡 [Vercel AI SDK](https://sdk.vercel.ai/)\n- 🔴 [Building LLM Apps](https://www.oreilly.com/library/view/building-llm-apps/9781098158853/)",
+      "url": "/resources/resources#e09-ai-engineering"
+    },
+    {
+      "id": 366,
+      "title": "",
+      "heading": "E10 Node.js / BFF",
+      "text": "### E10 Node.js / BFF\n\n- 🟢 [Node.js 官方文档](https://nodejs.org/en/docs/)\n- 🟡 [Sam Newman: BFF](https://samnewman.io/patterns/architectural/bff/)\n- 🔴 《深入浅出 Node.js》",
+      "url": "/resources/resources#e10-node-js-bff"
+    },
+    {
+      "id": 367,
+      "title": "",
+      "heading": "E11 Git Workflow",
+      "text": "### E11 Git Workflow\n\n- 🟢 [Pro Git（中文版）](https://git-scm.com/book/zh/v2)\n- 🟢 [Learn Git Branching](https://learngitbranching.js.org/)\n- 🟡 [GitHub Flow 官方文档](https://docs.github.com/en/get-started/using-github/github-flow)\n- 🟡 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)",
+      "url": "/resources/resources#e11-git-workflow"
+    },
+    {
+      "id": 368,
+      "title": "",
+      "heading": "E12 Developer Experience",
+      "text": "### E12 Developer Experience\n\n- 🟢 《程序员修炼之道》（The Pragmatic Programmer）\n- 🟡 [Backstage 官方文档](https://backstage.io/docs/overview/what-is-backstage)\n- 🟡 [DORA（DevOps 研究与评估）](https://dora.dev/)\n- 🔴 《Software Engineering at Google》",
+      "url": "/resources/resources#e12-developer-experience"
+    },
+    {
+      "id": 369,
+      "title": "",
+      "heading": "E13 Deployment & SRE",
+      "text": "### E13 Deployment & SRE\n\n- 🟢 [Google SRE Book](https://sre.google/sre-book/table-of-contents/)\n- 🟡 [Google SRE Workbook](https://sre.google/workbook/table-of-contents/)\n- 🟡 [Cloudflare 开发者文档](https://developers.cloudflare.com/)\n- 🔴 《Site Reliability Engineering》",
+      "url": "/resources/resources#e13-deployment-sre"
+    },
+    {
+      "id": 370,
+      "title": "",
+      "heading": "E14 Package & Supply Chain",
+      "text": "### E14 Package & Supply Chain\n\n- 🟢 [npm 官方文档](https://docs.npmjs.com/)\n- 🟢 [pnpm 官方文档](https://pnpm.io/)\n- 🟡 [SLSA 供应链安全框架](https://slsa.dev/)\n- 🟡 [OpenSSF（开源安全基金会）](https://openssf.org/)\n- 🔴 [CycloneDX（SBOM 标准）](https://cyclonedx.org/)",
+      "url": "/resources/resources#e14-package-supply-chain"
+    },
+    {
+      "id": 371,
+      "title": "",
+      "heading": "A01 System Architecture",
+      "text": "### A01 System Architecture\n\n- 🟢 [Martin Fowler 架构文章](https://martinfowler.com/architecture/)\n- 🟡 《软件架构师的 12 项修炼》\n- 🔴 《领域驱动设计》\n- 🔴 《演进式架构》",
+      "url": "/resources/resources#a01-system-architecture"
+    },
+    {
+      "id": 372,
+      "title": "",
+      "heading": "A02 Micro Frontend",
+      "text": "### A02 Micro Frontend\n\n- 🟢 [Micro-frontends.org](https://micro-frontends.org/)\n- 🟡 [qiankun 文档](https://qiankun.umijs.org/)\n- 🔴 [Module Federation 文档](https://module-federation.io/)",
+      "url": "/resources/resources#a02-micro-frontend"
+    },
+    {
+      "id": 373,
+      "title": "",
+      "heading": "A03 Performance",
+      "text": "### A03 Performance\n\n- 🟢 [Web Vitals](https://web.dev/vitals/)\n- 🟡 [High Performance Browser Networking](https://hpbn.co/)\n- 🔴 [Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API)",
+      "url": "/resources/resources#a03-performance"
+    },
+    {
+      "id": 374,
+      "title": "",
+      "heading": "A04 Quality",
+      "text": "### A04 Quality\n\n- 🟢 [Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)\n- 🟡 《持续交付》\n- 🔴 [Google Testing Blog](https://testing.googleblog.com/)",
+      "url": "/resources/resources#a04-quality"
+    },
+    {
+      "id": 375,
+      "title": "",
+      "heading": "A05 Data & State",
+      "text": "### A05 Data & State\n\n- 🟢 [TanStack Query 文档](https://tanstack.com/query/latest)\n- 🟡 [React 状态管理指南](https://react.dev/learn/state-a-components-memory)\n- 🔴 [CRDT 论文](https://crdt.tech/)",
+      "url": "/resources/resources#a05-data-state"
+    },
+    {
+      "id": 376,
+      "title": "",
+      "heading": "A06 Observability",
+      "text": "### A06 Observability\n\n- 🟢 [Google SRE Book](https://sre.google/sre-book/table-of-contents/)\n- 🟡 [OpenTelemetry](https://opentelemetry.io/)\n- 🔴 [Distributed Systems Observability](https://www.oreilly.com/library/view/distributed-systems-observability/9781492033431/)",
+      "url": "/resources/resources#a06-observability"
+    },
+    {
+      "id": 377,
+      "title": "",
+      "heading": "A07 Security Architecture",
+      "text": "### A07 Security Architecture\n\n- 🟢 [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)\n- 🟡 [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/)\n- 🟡 《威胁建模：设计和交付更安全的软件》（Adam Shostack）\n- 🔴 [Security Engineering（Ross Anderson，官方在线版）](https://www.cl.cam.ac.uk/~rja14/book.html)",
+      "url": "/resources/resources#a07-security-architecture"
+    },
+    {
+      "id": 378,
+      "title": "",
+      "heading": "A08 Real-time",
+      "text": "### A08 Real-time\n\n- 🟢 [MDN WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)\n- 🟢 [MDN Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)\n- 🟡 [Yjs 官方文档（CRDT 协同）](https://docs.yjs.dev/)\n- 🔴 [CRDT 技术资料站](https://crdt.tech/)",
+      "url": "/resources/resources#a08-real-time"
+    },
+    {
+      "id": 379,
+      "title": "",
+      "heading": "A09 Internationalization",
+      "text": "### A09 Internationalization\n\n- 🟢 [MDN Intl](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)\n- 🟡 [W3C 国际化专题](https://www.w3.org/International/)\n- 🟡 [i18next 官方文档](https://www.i18next.com/)\n- 🔴 [Unicode CLDR](https://cldr.unicode.org/)",
+      "url": "/resources/resources#a09-internationalization"
+    },
+    {
+      "id": 380,
+      "title": "",
+      "heading": "A10 Visualization & Graphics",
+      "text": "### A10 Visualization & Graphics\n\n- 🟢 [D3.js 官方文档](https://d3js.org/)\n- 🟢 [Apache ECharts 官方文档](https://echarts.apache.org/)\n- 🟡 [MDN WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API)\n- 🟡 [three.js 官方文档](https://threejs.org/docs/)\n- 🔴 《Real-Time Rendering》",
+      "url": "/resources/resources#a10-visualization-graphics"
+    },
+    {
+      "id": 381,
+      "title": "",
+      "heading": "A11 Serverless / Edge",
+      "text": "### A11 Serverless / Edge\n\n- 🟢 [Cloudflare Workers 文档](https://developers.cloudflare.com/workers/)\n- 🟢 [Vercel 官方文档](https://vercel.com/docs)\n- 🟡 [AWS Lambda 文档](https://docs.aws.amazon.com/lambda/)\n- 🟡 [Serverless Framework](https://www.serverless.com/framework/docs)",
+      "url": "/resources/resources#a11-serverless-edge"
+    },
+    {
+      "id": 382,
+      "title": "",
+      "heading": "A12 Data Engineering",
+      "text": "### A12 Data Engineering\n\n- 🟢 [Google Analytics 开发者文档](https://developers.google.com/analytics)\n- 🟡 《精益数据分析》（Lean Analytics）\n- 🟡 [PostHog 产品分析文档](https://posthog.com/docs)\n- 🔴 《Measuring the User Experience》（Tullis & Albert）",
+      "url": "/resources/resources#a12-data-engineering"
+    },
+    {
+      "id": 383,
+      "title": "",
+      "heading": "L01 Business",
+      "text": "### L01 Business\n\n- 🟢 《精益创业》\n- 🟡 《用户体验要素》\n- 🔴 《商业模式新生代》",
+      "url": "/resources/resources#l01-business"
+    },
+    {
+      "id": 384,
+      "title": "",
+      "heading": "L02 Team",
+      "text": "### L02 Team\n\n- 🟢 《卓有成效的管理者》\n- 🟡 《技术领导力的要素》\n- 🔴 《第五项修炼》",
+      "url": "/resources/resources#l02-team"
+    },
+    {
+      "id": 385,
+      "title": "",
+      "heading": "L03 Strategy",
+      "text": "### L03 Strategy\n\n- 🟢 《人月神话》\n- 🟡 《演进式架构》\n- 🔴 《技术领导力的要素》",
+      "url": "/resources/resources#l03-strategy"
+    },
+    {
+      "id": 386,
+      "title": "",
+      "heading": "L04 Communication",
+      "text": "### L04 Communication\n\n- 🟢 《金字塔原理》（芭芭拉·明托）\n- 🟢 《非暴力沟通》（马歇尔·卢森堡）\n- 🟡 [Google 技术写作课程](https://developers.google.com/tech-writing)\n- 🟡 《关键对话》（Crucial Conversations）",
+      "url": "/resources/resources#l04-communication"
+    },
+    {
+      "id": 387,
+      "title": "",
+      "heading": "L05 Project Management",
+      "text": "### L05 Project Management\n\n- 🟢 [Scrum Guide 官方指南](https://scrumguides.org/)\n- 🟢 《凤凰项目》（The Phoenix Project）\n- 🟡 [Atlassian Agile Coach](https://www.atlassian.com/agile)\n- 🟡 《人件》（Peopleware）",
+      "url": "/resources/resources#l05-project-management"
+    },
+    {
+      "id": 388,
+      "title": "",
+      "heading": "L06 Hiring",
+      "text": "### L06 Hiring\n\n- 🟢 《聘谁》（Who: The A Method for Hiring）\n- 🟡 《重新定义团队：谷歌如何工作》（Work Rules!，Laszlo Bock）\n- 🟡 《领导力梯队》（The Leadership Pipeline）\n- 🔴 《奈飞文化手册》（Patty McCord）",
+      "url": "/resources/resources#l06-hiring"
+    },
+    {
+      "id": 389,
+      "title": "",
+      "heading": "L07 Tech Branding",
+      "text": "### L07 Tech Branding\n\n- 🟢 [GitHub 开源指南](https://opensource.guide/zh-hans/)\n- 🟢 《软技能：代码之外的生存指南》（John Sonmez）\n- 🟡 [大教堂与集市（Eric Raymond）](http://www.catb.org/~esr/writings/cathedral-bazaar/)\n- 🟡 《影响力》（罗伯特·西奥迪尼）",
+      "url": "/resources/resources#l07-tech-branding"
+    },
+    {
+      "id": 390,
+      "title": "",
+      "heading": "L08 Tech Governance",
+      "text": "### L08 Tech Governance\n\n- 🟢 《领导变革》（Leading Change，John Kotter）\n- 🟡 [ThoughtWorks 技术雷达](https://www.thoughtworks.com/radar)\n- 🟡 《演进式架构》（Building Evolutionary Architectures）\n- 🔴 [TOGAF 标准（The Open Group）](https://www.opengroup.org/togaf)\n\n---",
+      "url": "/resources/resources#l08-tech-governance"
+    },
+    {
+      "id": 392,
+      "title": "",
+      "heading": "初级阶段（0-2 年）",
+      "text": "### 初级阶段（0-2 年）\n\n1. F01 JavaScript + F02 TypeScript\n2. F03 Browser + F04 Network\n3. F06 HTML/CSS + F08 Data Structures & Algorithms\n4. E06 React 或 E07 Vue\n5. E01 Build Tools + E04 Code Quality + E11 Git Workflow",
+      "url": "/resources/resources#初级阶段-0-2-年"
+    },
+    {
+      "id": 393,
+      "title": "",
+      "heading": "中级阶段（2-5 年）",
+      "text": "### 中级阶段（2-5 年）\n\n1. E02 Monorepo + E03 CI/CD + E14 Package & Supply Chain\n2. E05 Design System + E10 Node.js/BFF\n3. F07 Accessibility + F09 Design Patterns\n4. A05 Data & State + A12 Data Engineering\n5. A03 Performance + A04 Quality + E13 Deployment & SRE",
+      "url": "/resources/resources#中级阶段-2-5-年"
+    },
+    {
+      "id": 394,
+      "title": "",
+      "heading": "高级阶段（5 年以上）",
+      "text": "### 高级阶段（5 年以上）\n\n1. A01 System Architecture + A02 Micro Frontend\n2. A06 Observability + A07 Security Architecture + E12 Developer Experience\n3. A08 Real-time + A09 Internationalization + A10 Visualization + A11 Serverless/Edge\n4. E09 AI Engineering\n5. L01 Business + L02 Team + L03 Strategy + L04 Communication + L05 Project Management\n6. L06 Hiring + L07 Tech Branding + L08 Tech Governance\n\n---",
+      "url": "/resources/resources#高级阶段-5-年以上"
+    },
+    {
+      "id": 395,
+      "title": "",
+      "heading": "贡献资源",
+      "text": "## 贡献资源\n\n如果你有优质资源推荐，请参考 `docs/CONTRIBUTING.md` 提交。\n\n---\n\n> **最后更新**：2026-10-10",
+      "url": "/resources/resources#贡献资源"
+    },
+    {
+      "id": 396,
+      "title": "前端架构师知识库 — 文档写作规范",
+      "heading": "",
+      "text": "# 前端架构师知识库 — 文档写作规范\n\n> 本文档规定本知识库所有 Markdown 文件的写作标准，确保风格一致、内容易读、便于维护。\n\n---",
+      "url": "/resources/style-guide"
+    },
+    {
+      "id": 397,
+      "title": "",
+      "heading": "一、文档目标读者",
+      "text": "## 一、文档目标读者\n\n本知识库面向**初级到高级前端工程师**，最终目标是培养前端架构师。因此文档写作应兼顾：\n\n- **初级学员**：能用通俗语言理解概念，有代码示例和类比。\n- **中高级学员**：能获取原理深度、选型思路和实战细节。\n- **自学者**：能按文档独立完成练习和面试准备。\n\n---",
+      "url": "/resources/style-guide#一-文档目标读者"
+    },
+    {
+      "id": 398,
+      "title": "",
+      "heading": "二、每篇学习文档的标准结构",
+      "text": "## 二、每篇学习文档的标准结构\n\n每篇 `01-学习文档.md` 建议按以下结构组织：\n\n```markdown",
+      "url": "/resources/style-guide#二-每篇学习文档的标准结构"
+    },
+    {
+      "id": 399,
+      "title": "领域标题：一句话定义",
+      "heading": "",
+      "text": "# 领域标题：一句话定义\n\n> 学习目标：读完本文后，你能……",
+      "url": "/resources/style-guide"
+    },
+    {
+      "id": 400,
+      "title": "",
+      "heading": "核心要点（TL;DR）",
+      "text": "## 核心要点（TL;DR）\n- 要点 1\n- 要点 2\n- 要点 3",
+      "url": "/resources/style-guide#核心要点-tl-dr"
+    },
+    {
+      "id": 401,
+      "title": "",
+      "heading": "学习时长与前置知识",
+      "text": "## 学习时长与前置知识\n- **建议学习时长**：X-X 周\n- **前置知识**：列出依赖的领域编号与基础知识",
+      "url": "/resources/style-guide#学习时长与前置知识"
+    },
+    {
+      "id": 408,
+      "title": "",
+      "heading": "七、相关领域",
+      "text": "## 七、相关领域\n- [F01 JavaScript](../foundation/javascript)\n- [A03 Performance](../architecture/performance)",
+      "url": "/resources/style-guide#七-相关领域"
+    },
+    {
+      "id": 410,
+      "title": "",
+      "heading": "九、延伸阅读与资源",
+      "text": "## 九、延伸阅读与资源\n\n> **最后更新**：YYYY-MM-DD\n```",
+      "url": "/resources/style-guide#九-延伸阅读与资源"
+    },
+    {
+      "id": 411,
+      "title": "",
+      "heading": "结构说明",
+      "text": "### 结构说明\n\n| 章节 | 必备 | 说明 |\n|------|------|------|\n| 一句话定义 | 是 | 帮助读者快速判断这篇文档讲什么。 |\n| 学习目标 | 是 | 明确学习产出。 |\n| 核心要点（TL;DR） | 是 | 3-7 条，方便复习和面试前快速回顾。 |\n| 学习时长与前置知识 | 是 | 便于学习者规划时间，明确依赖。 |\n| 为什么需要 | 是 | 回答“为什么学这个”，建立学习动机。 |\n| 核心概念与原理 | 是 | 系统讲解知识点。 |\n| 常见方案与对比 | 推荐 | 技术选型必须对比。 |\n| 实战案例 | 推荐 | 用真实或贴近真实的场景说明。 |\n| 常见误区与反模式 | 推荐 | 告诉读者“不要怎么做”。 |\n| 最佳实践 | 推荐 | 可直接落地的经验。 |\n| 相关领域 | 推荐 | 至少链接 3 个相关领域，构建知识网络。 |\n| 总结 | 是 | 归纳全文。 |\n| 延伸阅读 | 是 | 链接到书籍、文章、官方文档、源码。 |\n| 最后更新时间 | 是 | 标注 `> **最后更新**：YYYY-MM-DD`。 |\n\n---",
+      "url": "/resources/style-guide#结构说明"
+    },
+    {
+      "id": 414,
+      "title": "领域名称 — 练习册",
+      "heading": "",
+      "text": "# 领域名称 — 练习册\n\n> 目标：通过练习巩固核心概念，检验学习效果。",
+      "url": "/resources/style-guide"
+    },
+    {
+      "id": 415,
+      "title": "",
+      "heading": "难度分级",
+      "text": "## 难度分级\n- 🟢 基础：理解概念，能写出基础代码。\n- 🟡 进阶：能应用知识解决实际问题。\n- 🔴 深入：能分析源码或设计复杂方案。",
+      "url": "/resources/style-guide#难度分级"
+    },
+    {
+      "id": 417,
+      "title": "",
+      "heading": "基础题",
+      "text": "### 基础题\n\n#### 题目 1：xxx\n**考察点**：xxx\n**题目**：xxx\n**参考答案思路**：xxx\n```",
+      "url": "/resources/style-guide#基础题"
+    },
+    {
+      "id": 419,
+      "title": "领域名称 — 面试题",
+      "heading": "",
+      "text": "# 领域名称 — 面试题\n\n> 目标：模拟真实面试场景，训练表达与深度思考。",
+      "url": "/resources/style-guide"
+    },
+    {
+      "id": 421,
+      "title": "",
+      "heading": "1. xxx？",
+      "text": "### 1. xxx？\n**难度**：🟢 / 🟡 / 🔴\n**考察点**：xxx\n**参考答案**：\nxxx\n**评分维度**：\n- 概念准确（30%）\n- 原理深度（30%）\n- 实战经验（20%）\n- 表达清晰（20%）\n```\n\n---",
+      "url": "/resources/style-guide#1-xxx"
+    },
+    {
+      "id": 423,
+      "title": "",
+      "heading": "4.1 通俗易懂",
+      "text": "### 4.1 通俗易懂\n\n- 优先使用口语化表达，避免过度学术化。\n- 鼓励使用**生活化比喻**，但要确保比喻准确、不误导。\n\n**好的比喻**：\n> 事件循环像一家餐厅的服务流程：厨师（调用栈）做菜，顾客点单（任务队列），服务员按顺序上菜。\n\n**不好的比喻**：\n> 闭包像黑洞。（过于抽象，没有帮助理解）",
+      "url": "/resources/style-guide#4-1-通俗易懂"
+    },
+    {
+      "id": 424,
+      "title": "",
+      "heading": "4.2 避免绝对化表述",
+      "text": "### 4.2 避免绝对化表述\n\n避免使用“最好”“一定”“必须”等绝对化词汇，除非在明确的最佳实践中。\n\n| ❌ 不推荐 | ✅ 推荐 |\n|----------|---------|\n| React 是最好的框架。 | 在需要高度生态和社区支持时，React 通常是稳妥选择。 |\n| 你一定要用 TypeScript。 | 对于中大型团队和长期维护项目，TypeScript 能显著降低类型相关 Bug。 |",
+      "url": "/resources/style-guide#4-2-避免绝对化表述"
+    },
+    {
+      "id": 425,
+      "title": "",
+      "heading": "4.3 中英文混排",
+      "text": "### 4.3 中英文混排\n\n- 中文与英文、数字之间保留一个空格。\n- 英文专有名词首字母大写，如 React、Vue、Webpack。\n- 首次出现缩写时给出全称，如 前端架构师能力自评表（Frontend Architect Capability Assessment，FACA）。\n\n---",
+      "url": "/resources/style-guide#4-3-中英文混排"
+    },
+    {
+      "id": 427,
+      "title": "",
+      "heading": "5.1 代码块语言标记",
+      "text": "### 5.1 代码块语言标记\n\n统一使用以下语言标记：\n\n| 语言 | 标记 |\n|------|------|\n| JavaScript | `js` |\n| TypeScript | `ts` |\n| HTML | `html` |\n| CSS | `css` |\n| Bash/Shell | `bash` |\n| JSON | `json` |\n| Markdown | `md` |\n| Mermaid | `mermaid` |",
+      "url": "/resources/style-guide#5-1-代码块语言标记"
+    },
+    {
+      "id": 428,
+      "title": "",
+      "heading": "5.2 代码示例要求",
+      "text": "### 5.2 代码示例要求\n\n- 示例应可运行或接近可运行，避免明显错误。\n- 复杂示例需附带注释说明关键逻辑。\n- 避免使用已被废弃的 API。",
+      "url": "/resources/style-guide#5-2-代码示例要求"
+    },
+    {
+      "id": 429,
+      "title": "",
+      "heading": "5.3 代码长度控制",
+      "text": "### 5.3 代码长度控制\n\n- 单个代码块不宜超过 50 行。\n- 超过 50 行的代码建议拆分或只保留关键片段。\n\n---",
+      "url": "/resources/style-guide#5-3-代码长度控制"
+    },
+    {
+      "id": 431,
+      "title": "",
+      "heading": "6.1 标题层级",
+      "text": "### 6.1 标题层级\n\n- 一级标题 `#`：文档主标题，每篇文档只有一个。\n- 二级标题 `##`：主要章节。\n- 三级标题 `###`：小节。\n- 四级标题 `####`：细节点。\n- **不建议使用五级及以下标题**，如果内容过多，建议拆分子文档。",
+      "url": "/resources/style-guide#6-1-标题层级"
+    },
+    {
+      "id": 432,
+      "title": "",
+      "heading": "6.2 标题命名",
+      "text": "### 6.2 标题命名\n\n- 标题应简洁明确，避免过长。\n- 同一领域的多个文档标题风格应一致。\n\n---",
+      "url": "/resources/style-guide#6-2-标题命名"
+    },
+    {
+      "id": 434,
+      "title": "",
+      "heading": "7.1 鼓励使用图表",
+      "text": "### 7.1 鼓励使用图表\n\n- 流程图、架构图、对比表能显著提升理解效率。\n- 推荐使用 Mermaid 语法绘制图表，便于版本控制。",
+      "url": "/resources/style-guide#7-1-鼓励使用图表"
+    },
+    {
+      "id": 435,
+      "title": "",
+      "heading": "7.2 Mermaid 示例",
+      "text": "### 7.2 Mermaid 示例\n\n```mermaid\ngraph LR\n    A[用户输入] --> B[前端应用]\n    B --> C[BFF 层]\n    C --> D[后端服务]\n```",
+      "url": "/resources/style-guide#7-2-mermaid-示例"
+    },
+    {
+      "id": 436,
+      "title": "",
+      "heading": "7.3 表格使用场景",
+      "text": "### 7.3 表格使用场景\n\n- 技术方案对比\n- 概念对比\n- 最佳实践清单\n- 错误与正确做法对比\n\n---",
+      "url": "/resources/style-guide#7-3-表格使用场景"
+    },
+    {
+      "id": 439,
+      "title": "",
+      "heading": "延伸阅读",
+      "text": "## 延伸阅读\n\n- [官方文档：React 核心概念](https://react.dev/learn/thinking-in-react) — 推荐重点阅读“State 管理”章节。\n- 书籍：《JavaScript 高级程序设计》第 4 章“变量、作用域和内存问题”。\n- 文章：[前端性能优化指南](https://example.com) — 适合作为本文补充。\n```",
+      "url": "/resources/style-guide#延伸阅读"
+    },
+    {
+      "id": 440,
+      "title": "",
+      "heading": "8.2 资源分级",
+      "text": "### 8.2 资源分级\n\n使用标签区分资源难度：\n\n- 🟢 入门\n- 🟡 进阶\n- 🔴 深入源码/论文\n\n---",
+      "url": "/resources/style-guide#8-2-资源分级"
+    },
+    {
+      "id": 441,
+      "title": "",
+      "heading": "九、领域编号规范",
+      "text": "## 九、领域编号规范\n\n为便于引用和检索，每个领域使用唯一编号：\n\n| 层级 | 编号前缀 | 范围 | 示例 |\n|------|---------|------|------|\n| Level 01 基础层 | F | F01-F09 | F01 JavaScript |\n| Level 02 工程化层 | E | E01-E14 | E06 React |\n| Level 03 架构层 | A | A01-A12 | A03 Performance |\n| Level 04 领导力层 | L | L01-L08 | L03 Strategy |\n\n编号用于 README、进阶规划、文档内部引用。目录名采用 `编号-领域英文名` 的格式，如 `F06-html-css`。\n\n新增领域需按顺序分配编号，避免跳号或重复。\n\n---",
+      "url": "/resources/style-guide#九-领域编号规范"
+    },
+    {
+      "id": 442,
+      "title": "",
+      "heading": "十、评审清单",
+      "text": "## 十、评审清单\n\n新增或修改文档前，请自检以下项目：\n\n- [ ] 文档包含 TL;DR 和学习目标。\n- [ ] 概念讲解有代码示例或案例支撑。\n- [ ] 技术选型有对比分析。\n- [ ] 包含常见误区或反模式。\n- [ ] 代码示例可运行且使用正确语言标记。\n- [ ] 标题层级不超过四级。\n- [ ] 中英文混排规范。\n- [ ] 延伸阅读包含具体链接或书籍章节。\n- [ ] 文档末尾标注了领域编号和最后更新时间。\n- [ ] 包含\"相关领域\"章节，至少链接 3 个相关领域。\n- [ ] 文档末尾添加了统一标签。\n- [ ] 面试题包含开放题和 AI 评分维度。\n\n---",
+      "url": "/resources/style-guide#十-评审清单"
+    },
+    {
+      "id": 443,
+      "title": "",
+      "heading": "十一、示例文档",
+      "text": "## 十一、示例文档\n\n参考以下已存在的优质文档：\n\n- `level-01-foundation/F01-javascript/01-学习文档.md`\n- `level-03-architecture/A01-system-architecture/01-学习文档.md`\n- `level-04-leadership/L03-strategy/01-学习文档.md`\n\n---",
+      "url": "/resources/style-guide#十一-示例文档"
+    },
+    {
+      "id": 445,
+      "title": "",
+      "heading": "12.1 标签使用目的",
+      "text": "### 12.1 标签使用目的\n\n为每篇学习文档、练习册、面试题和题库题目标注统一标签，用于：\n- AI 学习助手精准推荐\n- 学习数据中心分析薄弱点\n- 构建机器可读知识图谱",
+      "url": "/resources/style-guide#12-1-标签使用目的"
+    },
+    {
+      "id": 446,
+      "title": "",
+      "heading": "12.2 标签来源",
+      "text": "### 12.2 标签来源\n\n标签应从 `docs/tags-taxonomy.md` 中选取，每个领域有预设标签词表。新增标签需同步更新词表。",
+      "url": "/resources/style-guide#12-2-标签来源"
+    },
+    {
+      "id": 447,
+      "title": "",
+      "heading": "12.3 标签标注位置",
+      "text": "### 12.3 标签标注位置\n\n**学习文档/练习册/面试题**：在文档末尾增加标签区：\n\n```markdown\n---\n\n**标签**：`#html` `#css` `#响应式设计` `#性能优化`\n```\n\n**题库 JSON**：使用 `tags` 字段：\n\n```json\n{\n  \"id\": \"F06-001\",\n  \"tags\": [\"html\", \"semantics\", \"a11y\"]\n}\n```",
+      "url": "/resources/style-guide#12-3-标签标注位置"
+    },
+    {
+      "id": 448,
+      "title": "",
+      "heading": "12.4 标签命名规范",
+      "text": "### 12.4 标签命名规范\n\n- 使用小写英文或中文，优先使用英文\n- 多个单词用连字符连接，如 `design-system`\n- 避免过于宽泛的标签，如 `frontend`\n- 每道题目标签 1-3 个，每篇文档标签 5-10 个\n\n---",
+      "url": "/resources/style-guide#12-4-标签命名规范"
+    },
+    {
+      "id": 450,
+      "title": "",
+      "heading": "13.1 开放题类型",
+      "text": "### 13.1 开放题类型\n\n| 类型 | 示例 |\n|------|------|\n| 方案设计题 | \"设计一个支持百万级并发的实时消息系统\" |\n| 案例分析题 | \"分析某电商首页性能瓶颈并给出优化方案\" |\n| 选型决策题 | \"为团队选择构建工具，输出 ADR\" |\n| 故障复盘题 | \"某项目上线后出现大量白屏，如何排查和复盘\" |",
+      "url": "/resources/style-guide#13-1-开放题类型"
+    },
+    {
+      "id": 452,
+      "title": "",
+      "heading": "设计题 1：设计一个 XXX 系统",
+      "text": "### 设计题 1：设计一个 XXX 系统\n\n**场景**：...\n**要求**：...\n**参考答案要点**：\n1. ...\n2. ...\n3. ...\n\n**AI 评分维度**：\n- 架构完整性（25%）\n- 技术选型合理性（25%）\n- 风险与可扩展性（25%）\n- 表达清晰度（25%）\n```",
+      "url": "/resources/style-guide#设计题-1-设计一个-xxx-系统"
+    },
+    {
+      "id": 453,
+      "title": "",
+      "heading": "13.3 AI 评分提示",
+      "text": "### 13.3 AI 评分提示\n\n开放题不设置唯一标准答案，由 AI 根据评分维度对学习者回答进行点评。评分时重点关注：\n- 是否覆盖关键架构决策点\n- 是否有明确的 trade-off 分析\n- 是否考虑可维护性和可观测性\n- 是否能用业务语言解释技术方案\n\n---",
+      "url": "/resources/style-guide#13-3-ai-评分提示"
+    },
+    {
+      "id": 454,
+      "title": "",
+      "heading": "十四、网站组件无障碍（a11y）规范",
+      "text": "## 十四、网站组件无障碍（a11y）规范\n\n本知识库的网站面向广泛的前端学习者，自定义 Vue 组件应遵循基本的无障碍实践：",
+      "url": "/resources/style-guide#十四-网站组件无障碍-a11y-规范"
+    },
+    {
+      "id": 455,
+      "title": "",
+      "heading": "12.1 交互元素",
+      "text": "### 12.1 交互元素\n\n- 所有可点击元素使用原生 `<button>` 或附带 `role=\"button\"`、`tabindex=\"0\"` 及键盘事件处理。\n- 按钮需具备清晰的 `aria-label` 或可见文本说明。\n- 切换类按钮使用 `aria-pressed` 表示状态。\n- 展开/折叠内容使用 `aria-expanded` 和 `aria-controls` 关联控制目标。",
+      "url": "/resources/style-guide#12-1-交互元素"
+    },
+    {
+      "id": 456,
+      "title": "",
+      "heading": "12.2 焦点管理",
+      "text": "### 12.2 焦点管理\n\n- 自定义组件需支持键盘聚焦，焦点顺序符合视觉顺序。\n- 为交互元素添加 `:focus-visible` 样式，确保键盘用户可见。",
+      "url": "/resources/style-guide#12-2-焦点管理"
+    },
+    {
+      "id": 457,
+      "title": "",
+      "heading": "12.3 语义化",
+      "text": "### 12.3 语义化\n\n- 使用语义化 HTML 标签（如 `table`、`nav`、`main`、`section`）。\n- 为复杂组件（如面试卡片）添加 `role` 和 `aria-label`，便于屏幕阅读器识别。",
+      "url": "/resources/style-guide#12-3-语义化"
+    },
+    {
+      "id": 458,
+      "title": "",
+      "heading": "12.4 颜色对比",
+      "text": "### 12.4 颜色对比\n\n- 文字与背景对比度至少满足 WCAG 2.1 AA 标准（4.5:1）。\n- 不要仅用颜色传达状态，应配合图标或文字。\n\n---\n\n> 规范不是束缚，而是为了让我们共同产出的内容更专业、更一致、更易学。如果你有改进建议，欢迎通过 PR 或 Issue 提出。",
+      "url": "/resources/style-guide#12-4-颜色对比"
+    },
+    {
+      "id": 459,
+      "title": "前端架构师知识库标签体系",
+      "heading": "",
+      "text": "# 前端架构师知识库标签体系\n\n> 本文档统一规定本知识库的标签词表，用于 AI 推荐、知识图谱构建和学习数据分析。\n\n---",
+      "url": ""
+    },
+    {
+      "id": 460,
+      "title": "",
+      "heading": "使用说明",
+      "text": "## 使用说明\n\n- 标签应优先从本词表中选取。\n- 每篇学习文档建议标注 5-10 个标签。\n- 每道客观题/面试题建议标注 1-3 个标签。\n- 新增标签需同步更新本文件，避免同义多词。\n\n---",
+      "url": "#使用说明"
+    },
+    {
+      "id": 462,
+      "title": "",
+      "heading": "F01 JavaScript",
+      "text": "### F01 JavaScript\n\n`js`, `event-loop`, `closure`, `prototype`, `this`, `async`, `promise`, `v8`, `es-next`, `memory-management`",
+      "url": "#f01-javascript"
+    },
+    {
+      "id": 463,
+      "title": "",
+      "heading": "F02 TypeScript",
+      "text": "### F02 TypeScript\n\n`typescript`, `type-system`, `generics`, `type-inference`, `type-guards`, `structural-typing`, `covariance`, `contravariance`, `tsconfig`",
+      "url": "#f02-typescript"
+    },
+    {
+      "id": 464,
+      "title": "",
+      "heading": "F03 Browser",
+      "text": "### F03 Browser\n\n`browser`, `rendering`, `dom`, `cssom`, `reflow`, `repaint`, `composite`, `event-propagation`, `storage`, `cache`, `web-vitals`",
+      "url": "#f03-browser"
+    },
+    {
+      "id": 465,
+      "title": "",
+      "heading": "F04 Network",
+      "text": "### F04 Network\n\n`http`, `https`, `tcp`, `udp`, `dns`, `cdn`, `websocket`, `rest`, `graphql`, `http2`, `http3`, `webrtc`",
+      "url": "#f04-network"
+    },
+    {
+      "id": 466,
+      "title": "",
+      "heading": "F05 Security",
+      "text": "### F05 Security\n\n`security`, `xss`, `csrf`, `csp`, `cors`, `oauth`, `mitm`, `supply-chain`, `webauthn`, `encryption`",
+      "url": "#f05-security"
+    },
+    {
+      "id": 467,
+      "title": "",
+      "heading": "F06 HTML/CSS 工程化（新增）",
+      "text": "### F06 HTML/CSS 工程化（新增）\n\n`html`, `css`, `semantic-html`, `bem`, `atomic-css`, `responsive-design`, `container-queries`, `css-variables`, `css-performance`, `modern-css`",
+      "url": "#f06-html-css-工程化-新增"
+    },
+    {
+      "id": 468,
+      "title": "",
+      "heading": "F07 Web 无障碍（新增）",
+      "text": "### F07 Web 无障碍（新增）\n\n`a11y`, `wcag`, `aria`, `keyboard-navigation`, `screen-reader`, `color-contrast`, `focus-management`, `inclusive-design`",
+      "url": "#f07-web-无障碍-新增"
+    },
+    {
+      "id": 469,
+      "title": "",
+      "heading": "F08 数据结构与算法（新增）",
+      "text": "### F08 数据结构与算法（新增）\n\n`algorithms`, `data-structures`, `complexity-analysis`, `big-o`, `leetcode`, `lru`, `tree`, `graph`, `dynamic-programming`",
+      "url": "#f08-数据结构与算法-新增"
+    },
+    {
+      "id": 470,
+      "title": "",
+      "heading": "F09 设计模式与软件工程基础（新增）",
+      "text": "### F09 设计模式与软件工程基础（新增）\n\n`design-patterns`, `solid`, `refactoring`, `software-engineering`, `hoc`, `composition`, `observer`, `strategy`\n\n---",
+      "url": "#f09-设计模式与软件工程基础-新增"
+    },
+    {
+      "id": 472,
+      "title": "",
+      "heading": "E01 Build Tools",
+      "text": "### E01 Build Tools\n\n`webpack`, `vite`, `rollup`, `esbuild`, `rspack`, `tree-shaking`, `code-splitting`, `hmr`, `module-federation`, `bundler`",
+      "url": "#e01-build-tools"
+    },
+    {
+      "id": 473,
+      "title": "",
+      "heading": "E02 Monorepo",
+      "text": "### E02 Monorepo\n\n`monorepo`, `pnpm-workspace`, `turborepo`, `nx`, `rush`, `dependency-management`, `remote-cache`, `changesets`",
+      "url": "#e02-monorepo"
+    },
+    {
+      "id": 474,
+      "title": "",
+      "heading": "E03 CI/CD",
+      "text": "### E03 CI/CD\n\n`ci-cd`, `github-actions`, `gitlab-ci`, `jenkins`, `docker`, `pipeline`, `deployment`, `canary-release`, `devsecops`",
+      "url": "#e03-ci-cd"
+    },
+    {
+      "id": 475,
+      "title": "",
+      "heading": "E04 Code Quality",
+      "text": "### E04 Code Quality\n\n`eslint`, `prettier`, `husky`, `jest`, `vitest`, `cypress`, `playwright`, `unit-test`, `e2e-test`, `mutation-testing`, `codemod`",
+      "url": "#e04-code-quality"
+    },
+    {
+      "id": 476,
+      "title": "",
+      "heading": "E05 Design System",
+      "text": "### E05 Design System\n\n`design-system`, `design-tokens`, `storybook`, `component-library`, `css-in-js`, `atomic-css`, `a11y`, `theming`, `multi-brand`",
+      "url": "#e05-design-system"
+    },
+    {
+      "id": 477,
+      "title": "",
+      "heading": "E06 React",
+      "text": "### E06 React\n\n`react`, `hooks`, `fiber`, `virtual-dom`, `concurrent-features`, `server-components`, `react-compiler`, `state-management`",
+      "url": "#e06-react"
+    },
+    {
+      "id": 478,
+      "title": "",
+      "heading": "E07 Vue",
+      "text": "### E07 Vue\n\n`vue`, `reactivity`, `composition-api`, `virtual-dom`, `vapor-mode`, `vue-router`, `pinia`",
+      "url": "#e07-vue"
+    },
+    {
+      "id": 479,
+      "title": "",
+      "heading": "E08 Cross Platform",
+      "text": "### E08 Cross Platform\n\n`cross-platform`, `react-native`, `flutter`, `mini-program`, `electron`, `taro`, `uniapp`, `harmonyos`, `arkts`, `kmp`",
+      "url": "#e08-cross-platform"
+    },
+    {
+      "id": 480,
+      "title": "",
+      "heading": "E09 AI Engineering",
+      "text": "### E09 AI Engineering\n\n`ai-engineering`, `llm`, `prompt-engineering`, `rag`, `agent`, `mcp`, `structured-output`, `function-calling`, `vibe-coding`, `edge-ai`",
+      "url": "#e09-ai-engineering"
+    },
+    {
+      "id": 481,
+      "title": "",
+      "heading": "E10 Node.js / BFF",
+      "text": "### E10 Node.js / BFF\n\n`nodejs`, `bff`, `nestjs`, `express`, `fastify`, `trpc`, `grpc`, `message-queue`, `orm`, `serverless`, `observability`",
+      "url": "#e10-node-js-bff"
+    },
+    {
+      "id": 482,
+      "title": "",
+      "heading": "E11 Git 工作流与版本控制（新增）",
+      "text": "### E11 Git 工作流与版本控制（新增）\n\n`git`, `version-control`, `branching-strategy`, `code-review`, `git-flow`, `trunk-based`, `changesets`, `large-repo`",
+      "url": "#e11-git-工作流与版本控制-新增"
+    },
+    {
+      "id": 483,
+      "title": "",
+      "heading": "E12 Developer Experience（新增）",
+      "text": "### E12 Developer Experience（新增）\n\n`dx`, `developer-experience`, `scaffold`, `local-dev`, `ide`, `documentation-engineering`, `inner-loop`, `developer-productivity`",
+      "url": "#e12-developer-experience-新增"
+    },
+    {
+      "id": 484,
+      "title": "",
+      "heading": "E13 前端部署与运维（SRE）（新增）",
+      "text": "### E13 前端部署与运维（SRE）（新增）\n\n`deployment`, `sre`, `cdn`, `canary-release`, `blue-green`, `rollback`, `observability`, `reliability`, `rto`, `rpo`",
+      "url": "#e13-前端部署与运维-sre-新增"
+    },
+    {
+      "id": 485,
+      "title": "",
+      "heading": "E14 前端包管理与供应链安全（新增）",
+      "text": "### E14 前端包管理与供应链安全（新增）\n\n`package-management`, `npm`, `pnpm`, `lockfile`, `supply-chain`, `sbom`, `dependency-audit`, `private-registry`\n\n---",
+      "url": "#e14-前端包管理与供应链安全-新增"
+    },
+    {
+      "id": 487,
+      "title": "",
+      "heading": "A01 System Architecture",
+      "text": "### A01 System Architecture\n\n`architecture`, `mvc`, `mvp`, `mvvm`, `bff`, `ddd`, `layered-architecture`, `hexagonal-architecture`, `clean-architecture`, `microkernel`, `plugin`, `low-code`, `sdui`, `cqrs`",
+      "url": "#a01-system-architecture"
+    },
+    {
+      "id": 488,
+      "title": "",
+      "heading": "A02 Micro Frontend",
+      "text": "### A02 Micro Frontend\n\n`micro-frontend`, `qiankun`, `single-spa`, `module-federation`, `web-components`, `isolation`, `communication`, `shared-dependencies`",
+      "url": "#a02-micro-frontend"
+    },
+    {
+      "id": 489,
+      "title": "",
+      "heading": "A03 Performance",
+      "text": "### A03 Performance\n\n`performance`, `lcp`, `inp`, `cls`, `fcp`, `ttfb`, `lazy-loading`, `preloading`, `code-splitting`, `ssr`, `ssg`, `performance-budget`",
+      "url": "#a03-performance"
+    },
+    {
+      "id": 490,
+      "title": "",
+      "heading": "A04 Quality",
+      "text": "### A04 Quality\n\n`quality`, `testing-pyramid`, `unit-test`, `integration-test`, `e2e-test`, `code-review`, `canary-release`, `contract-test`, `visual-regression`",
+      "url": "#a04-quality"
+    },
+    {
+      "id": 491,
+      "title": "",
+      "heading": "A05 Data & State",
+      "text": "### A05 Data & State\n\n`data-state`, `client-state`, `server-state`, `cache-strategy`, `optimistic-update`, `offline-sync`, `crdt`, `tanstack-query`",
+      "url": "#a05-data-state"
+    },
+    {
+      "id": 492,
+      "title": "",
+      "heading": "A06 Observability",
+      "text": "### A06 Observability\n\n`observability`, `logs`, `metrics`, `traces`, `sentry`, `web-vitals`, `logging`, `slo`, `sla`, `error-budget`, `opentelemetry`",
+      "url": "#a06-observability"
+    },
+    {
+      "id": 493,
+      "title": "",
+      "heading": "A07 前端安全架构（新增）",
+      "text": "### A07 前端安全架构（新增）\n\n`security-architecture`, `threat-modeling`, `sdl`, `supply-chain-security`, `privacy-by-design`, `gdpr`, `zero-trust`, `security-audit`",
+      "url": "#a07-前端安全架构-新增"
+    },
+    {
+      "id": 494,
+      "title": "",
+      "heading": "A08 实时与协同架构（新增）",
+      "text": "### A08 实时与协同架构（新增）\n\n`real-time`, `websocket`, `sse`, `long-polling`, `collaborative-editing`, `ot`, `crdt`, `connection-management`",
+      "url": "#a08-实时与协同架构-新增"
+    },
+    {
+      "id": 495,
+      "title": "",
+      "heading": "A09 国际化与本地化架构（新增）",
+      "text": "### A09 国际化与本地化架构（新增）\n\n`i18n`, `l10n`, `rtl`, `multi-language`, `localization`, `translation-workflow`, `timezone`, `currency`, `compliance`",
+      "url": "#a09-国际化与本地化架构-新增"
+    },
+    {
+      "id": 496,
+      "title": "",
+      "heading": "A10 前端可视化与图形架构（新增）",
+      "text": "### A10 前端可视化与图形架构（新增）\n\n`visualization`, `svg`, `canvas`, `webgl`, `echarts`, `d3`, `deck-gl`, `large-data-rendering`, `gpu`",
+      "url": "#a10-前端可视化与图形架构-新增"
+    },
+    {
+      "id": 497,
+      "title": "",
+      "heading": "A11 Serverless / Edge 架构（新增）",
+      "text": "### A11 Serverless / Edge 架构（新增）\n\n`serverless`, `edge`, `cloudflare-workers`, `vercel-edge`, `faas`, `cdn`, `cold-start`, `global-deployment`",
+      "url": "#a11-serverless-edge-架构-新增"
+    },
+    {
+      "id": 498,
+      "title": "",
+      "heading": "A12 前端数据工程（新增）",
+      "text": "### A12 前端数据工程（新增）\n\n`data-engineering`, `tracking`, `ab-testing`, `metrics`, `north-star-metric`, `dashboard`, `funnel`, `retention`\n\n---",
+      "url": "#a12-前端数据工程-新增"
+    },
+    {
+      "id": 500,
+      "title": "",
+      "heading": "L01 Business",
+      "text": "### L01 Business\n\n`business`, `product-thinking`, `roi`, `requirements-analysis`, `5-whys`, `data-driven`, `cross-functional`",
+      "url": "#l01-business"
+    },
+    {
+      "id": 501,
+      "title": "",
+      "heading": "L02 Team",
+      "text": "### L02 Team\n\n`team-leadership`, `code-review`, `mentorship`, `growth`, `team-culture`, `technical-standard`, `knowledge-sharing`",
+      "url": "#l02-team"
+    },
+    {
+      "id": 502,
+      "title": "",
+      "heading": "L03 Strategy",
+      "text": "### L03 Strategy\n\n`strategy`, `tech-roadmap`, `technical-debt`, `innovation`, `cost-control`, `organization`, `adr`",
+      "url": "#l03-strategy"
+    },
+    {
+      "id": 503,
+      "title": "",
+      "heading": "L04 沟通表达与影响力（新增）",
+      "text": "### L04 沟通表达与影响力（新增）\n\n`communication`, `technical-writing`, `public-speaking`, `upward-management`, `negotiation`, `conflict-resolution`, `influence`",
+      "url": "#l04-沟通表达与影响力-新增"
+    },
+    {
+      "id": 504,
+      "title": "",
+      "heading": "L05 项目管理与交付（新增）",
+      "text": "### L05 项目管理与交付（新增）\n\n`project-management`, `agile`, `scrum`, `okr`, `milestone`, `risk-management`, `delivery`",
+      "url": "#l05-项目管理与交付-新增"
+    },
+    {
+      "id": 505,
+      "title": "",
+      "heading": "L06 招聘培养与组织发展（新增）",
+      "text": "### L06 招聘培养与组织发展（新增）\n\n`hiring`, `interview`, `performance-review`, `promotion`, `team-culture`, `psychological-safety`, `talent-development`",
+      "url": "#l06-招聘培养与组织发展-新增"
+    },
+    {
+      "id": 506,
+      "title": "",
+      "heading": "L07 技术品牌与社区影响力（新增）",
+      "text": "### L07 技术品牌与社区影响力（新增）\n\n`tech-branding`, `open-source`, `community`, `tech-talk`, `blogging`, `employer-branding`, `influence`",
+      "url": "#l07-技术品牌与社区影响力-新增"
+    },
+    {
+      "id": 507,
+      "title": "",
+      "heading": "L08 技术治理与变革管理（新增）",
+      "text": "### L08 技术治理与变革管理（新增）\n\n`tech-governance`, `change-management`, `technical-debt`, `standards`, `architecture-review`, `komitee`, `kotter`\n\n---",
+      "url": "#l08-技术治理与变革管理-新增"
+    },
+    {
+      "id": 508,
+      "title": "",
+      "heading": "通用标签",
+      "text": "## 通用标签\n\n`architecture`, `engineering`, `best-practice`, `anti-pattern`, `trade-off`, `interview`, `case-study`\n\n---",
+      "url": "#通用标签"
+    },
+    {
+      "id": 509,
+      "title": "",
+      "heading": "标签命名规范",
+      "text": "## 标签命名规范\n\n1. 使用小写字母和连字符，如 `event-loop`。\n2. 中文标签仅在领域特有且英文难以表达时使用。\n3. 避免同义词重复，如 `performance` 和 `perf` 只保留一个。\n4. 标签应具备可聚合性，便于统计和推荐。\n\n---\n\n> **最后更新**：2026-06-25",
+      "url": "#标签命名规范"
+    },
+    {
+      "id": 510,
+      "title": "前端技术雷达",
+      "heading": "",
+      "text": "# 前端技术雷达\n\n> 本文件按 ThoughtWorks 技术雷达的“采纳 / 试验 / 评估 / 暂缓”四分法，定期跟踪前端领域技术趋势。\n> 建议每半年更新一次。\n\n---",
+      "url": "/resources/tech-radar"
+    },
+    {
+      "id": 511,
+      "title": "",
+      "heading": "雷达说明",
+      "text": "## 雷达说明\n\n| 象限 | 含义 | 行动建议 |\n|------|------|---------|\n| 采纳（Adopt） | 已经成熟，建议在新项目中默认使用 | 可以放心投入生产 |\n| 试验（Trial） | 有前景，值得在低风险项目中试点 | 选择合适场景尝试 |\n| 评估（Assess） | 值得关注，但尚未大规模验证 | 保持学习，小范围探索 |\n| 暂缓（Hold） | 成熟度不足或已被更好的方案替代 | 不主动引入新项目 |\n\n---",
+      "url": "/resources/tech-radar#雷达说明"
+    },
+    {
+      "id": 513,
+      "title": "",
+      "heading": "采纳 Adopt",
+      "text": "### 采纳 Adopt\n\n| 技术/工具 | 领域 | 说明 |\n|-----------|------|------|\n| TypeScript | 语言 | 大型项目标配，类型安全显著提升可维护性 |\n| React / Vue 3 | 框架 | 生态成熟，团队招聘成本低 |\n| Vite | 构建工具 | 启动快、配置简单，已成为主流 |\n| pnpm | 包管理 | 节省磁盘空间、依赖治理能力强 |\n| TanStack Query | 数据管理 | 服务端状态管理的事实标准 |\n| GitHub Actions | CI/CD | 与 GitHub 深度集成，社区生态丰富 |\n| ESLint + Prettier | 代码质量 | 基础配置成熟，几乎必备 |\n| Sentry | 可观测性 | 前端错误监控首选 |\n| Playwright | 测试 | 跨浏览器 E2E 测试能力强 |",
+      "url": "/resources/tech-radar#采纳-adopt"
+    },
+    {
+      "id": 514,
+      "title": "",
+      "heading": "试验 Trial",
+      "text": "### 试验 Trial\n\n| 技术/工具 | 领域 | 说明 |\n|-----------|------|------|\n| Rspack | 构建工具 | 基于 Rust 的 Webpack 替代品，性能提升明显 |\n| Module Federation 2.0 | 微前端 | 模块共享能力增强，适合大型微前端架构 |\n| Edge Function | 服务端 | Vercel / Cloudflare 边缘计算，适合轻量 BFF |\n| shadcn/ui | 组件库 | 无依赖、可定制的新兴组件库方案 |\n| Biome | 代码质量 | 旨在替代 ESLint + Prettier 的 Rust 工具 |\n| React Server Components | 框架 | Next.js App Router 核心，需评估学习成本 |",
+      "url": "/resources/tech-radar#试验-trial"
+    },
+    {
+      "id": 515,
+      "title": "",
+      "heading": "评估 Assess",
+      "text": "### 评估 Assess\n\n| 技术/工具 | 领域 | 说明 |\n|-----------|------|------|\n| WebAssembly | 运行时 | 适合高性能计算场景，但落地成本较高 |\n| AI Native 前端框架 | AI | 如 Vercel AI SDK、LangChain.js，正在快速发展 |\n| CRDT | 协作 | 离线协作编辑的基础技术，值得长期关注 |\n| Partytown | 性能 | 将第三方脚本移到 Web Worker，提升主线程性能 |\n| Islands Architecture | 架构 | Astro 代表的 Islands 架构，适合内容站 |\n| Rust 前端工具链 | 工程化 | 越来越多工具用 Rust 重写，关注长期收益 |",
+      "url": "/resources/tech-radar#评估-assess"
+    },
+    {
+      "id": 516,
+      "title": "",
+      "heading": "暂缓 Hold",
+      "text": "### 暂缓 Hold\n\n| 技术/工具 | 领域 | 说明 |\n|-----------|------|------|\n| jQuery | 框架 | 仅在遗留项目中维护，新项目不建议使用 |\n| RequireJS / SeaJS | 模块 | 已被 ES Module 和现代构建工具取代 |\n| Grunt / Gulp | 构建 | 现代项目优先使用 Vite / Webpack / Rspack |\n| Redux 全局状态管理 | 状态 | 新项目中服务端状态优先用 TanStack Query，客户端状态优先用 Zustand |\n| 自建组件库从头造轮子 | 设计系统 | 除非有强定制需求，否则优先基于成熟组件库二次封装 |\n\n---",
+      "url": "/resources/tech-radar#暂缓-hold"
+    },
+    {
+      "id": 518,
+      "title": "",
+      "heading": "构建工具",
+      "text": "### 构建工具\n\n- 采纳：Vite、pnpm\n- 试验：Rspack\n- 评估：Rust 工具链\n- 暂缓：Grunt、Gulp",
+      "url": "/resources/tech-radar#构建工具"
+    },
+    {
+      "id": 519,
+      "title": "",
+      "heading": "框架与运行时",
+      "text": "### 框架与运行时\n\n- 采纳：React、Vue 3、TypeScript\n- 试验：React Server Components\n- 评估：Islands Architecture、WebAssembly\n- 暂缓：jQuery",
+      "url": "/resources/tech-radar#框架与运行时"
+    },
+    {
+      "id": 520,
+      "title": "",
+      "heading": "数据与状态",
+      "text": "### 数据与状态\n\n- 采纳：TanStack Query\n- 试验：React Server Components\n- 评估：CRDT\n- 暂缓：Redux 全局状态管理（新项目中）",
+      "url": "/resources/tech-radar#数据与状态"
+    },
+    {
+      "id": 521,
+      "title": "",
+      "heading": "AI 工程化",
+      "text": "### AI 工程化\n\n- 试验：Vercel AI SDK、LangChain.js\n- 评估：AI Native 前端框架、AI 组件生成",
+      "url": "/resources/tech-radar#ai-工程化"
+    },
+    {
+      "id": 522,
+      "title": "",
+      "heading": "可观测性",
+      "text": "### 可观测性\n\n- 采纳：Sentry\n- 试验：OpenTelemetry 前端接入\n- 评估：RUM（真实用户监控）精细化\n\n---",
+      "url": "/resources/tech-radar#可观测性"
+    },
+    {
+      "id": 523,
+      "title": "",
+      "heading": "更新记录",
+      "text": "## 更新记录\n\n| 日期 | 更新内容 | 更新人 |\n|------|---------|--------|\n| 2026-06-18 | 初始版本 | Kimi Code CLI |\n\n---\n\n> **最后更新**：2026-06-18",
+      "url": "/resources/tech-radar#更新记录"
+    },
+    {
+      "id": 524,
+      "title": "ADR-XXX：决策标题",
+      "heading": "",
+      "text": "# ADR-XXX：决策标题\n\n> ADR（Architecture Decision Record，架构决策记录）用于记录重要的技术决策。\n> 本模板遵循 `docs/STYLE-GUIDE.md` 规范。\n> 📄 [查看已填写示例：Monorepo  Adoption](/templates/examples/adr-001-monorepo-adoption) | [AI SDK 选型](/templates/examples/adr-002-ai-sdk-selection)\n\n---",
+      "url": "/templates/adr"
+    },
+    {
+      "id": 526,
+      "title": "",
+      "heading": "背景",
+      "text": "## 背景\n\n描述当时面临的问题或需要做出的选择。\n\n> 示例：随着业务增长，前端项目从单仓库发展为多仓库，组件复用困难，构建和发布成本增加。",
+      "url": "/templates/adr#背景"
+    },
+    {
+      "id": 527,
+      "title": "",
+      "heading": "决策",
+      "text": "## 决策\n\n明确记录最终做出的决策。\n\n> 示例：采用 pnpm workspace + Turborepo 构建 Monorepo，统一管理组件库、工具库和业务应用。",
+      "url": "/templates/adr#决策"
+    },
+    {
+      "id": 528,
+      "title": "",
+      "heading": "备选方案",
+      "text": "## 备选方案\n\n列出所有认真考虑过的备选方案，并分析优缺点。\n\n| 方案 | 优点 | 缺点 |\n|------|------|------|\n| 方案 A | ... | ... |\n| 方案 B | ... | ... |\n| 方案 C | ... | ... |",
+      "url": "/templates/adr#备选方案"
+    },
+    {
+      "id": 529,
+      "title": "",
+      "heading": "权衡分析（Trade-off）",
+      "text": "## 权衡分析（Trade-off）\n\n| 维度 | 权重 | 方案 A | 方案 B | 方案 C |\n|------|------|--------|--------|--------|\n| 开发效率 | 30% | 8 | 7 | 6 |\n| 维护成本 | 25% | 7 | 8 | 5 |\n| 性能 | 20% | 6 | 7 | 8 |\n| 团队熟悉度 | 15% | 9 | 6 | 4 |\n| 生态成熟度 | 10% | 8 | 7 | 5 |\n| **加权总分** | | | | |\n\n> 注：权重和分数根据团队实际情况调整。",
+      "url": "/templates/adr#权衡分析-trade-off"
+    },
+    {
+      "id": 530,
+      "title": "",
+      "heading": "影响",
+      "text": "## 影响\n\n描述该决策对项目、团队、流程的影响。\n\n- 需要修改哪些代码或配置？\n- 需要哪些团队配合？\n- 对现有流程有什么改变？",
+      "url": "/templates/adr#影响"
+    },
+    {
+      "id": 531,
+      "title": "",
+      "heading": "风险与缓解措施",
+      "text": "## 风险与缓解措施\n\n| 风险 | 影响 | 可能性 | 缓解措施 |\n|------|------|--------|---------|\n| ... | 高/中/低 | 高/中/低 | ... |",
+      "url": "/templates/adr#风险与缓解措施"
+    },
+    {
+      "id": 532,
+      "title": "",
+      "heading": "相关文档",
+      "text": "## 相关文档\n\n- 相关 ADR：ADR-YYY\n- 设计文档：docs/design/xxx.md\n- 会议记录：meeting-notes/xxx.md",
+      "url": "/templates/adr#相关文档"
+    },
+    {
+      "id": 534,
+      "title": "",
+      "heading": "日期",
+      "text": "## 日期\n\n- 提出日期：YYYY-MM-DD\n- 生效日期：YYYY-MM-DD\n\n---\n\n> 使用说明：复制本模板到 `docs/adrs/` 或项目对应目录，替换 `XXX` 为编号，填写内容。",
+      "url": "/templates/adr#日期"
+    },
+    {
+      "id": 535,
+      "title": "Code Review 清单",
+      "heading": "",
+      "text": "# Code Review 清单\n\n> 用于规范代码审查流程，保证代码质量和团队一致性。\n> 📄 [查看完整 Review 记录示例](./examples/code-review-sample.md)\n\n---",
+      "url": "/templates/code-review"
+    },
+    {
+      "id": 536,
+      "title": "",
+      "heading": "基本信息",
+      "text": "## 基本信息\n\n- PR 标题：\n- 作者：\n- Reviewer：\n- 关联需求/Issue：",
+      "url": "/templates/code-review#基本信息"
+    },
+    {
+      "id": 537,
+      "title": "",
+      "heading": "一、功能性",
+      "text": "## 一、功能性\n\n- [ ] 代码是否满足需求？\n- [ ] 边界条件是否处理？\n- [ ] 错误路径是否有处理？\n- [ ] 是否有足够的单元测试覆盖？",
+      "url": "/templates/code-review#一-功能性"
+    },
+    {
+      "id": 538,
+      "title": "",
+      "heading": "二、可读性与可维护性",
+      "text": "## 二、可读性与可维护性\n\n- [ ] 命名是否清晰、一致？\n- [ ] 函数是否单一职责？\n- [ ] 是否有过长函数或过大文件？\n- [ ] 注释是否必要且清晰？\n- [ ] 是否避免了魔法数字和硬编码？",
+      "url": "/templates/code-review#二-可读性与可维护性"
+    },
+    {
+      "id": 539,
+      "title": "",
+      "heading": "三、性能",
+      "text": "## 三、性能\n\n- [ ] 是否有不必要的重新渲染？\n- [ ] 是否有可优化的循环或递归？\n- [ ] 图片/资源是否经过优化？\n- [ ] 是否有不必要的网络请求？\n- [ ] 大数据量场景是否有分页或虚拟滚动？",
+      "url": "/templates/code-review#三-性能"
+    },
+    {
+      "id": 540,
+      "title": "",
+      "heading": "四、安全性",
+      "text": "## 四、安全性\n\n- [ ] 用户输入是否经过校验和转义？\n- [ ] 是否避免了 XSS 风险？\n- [ ] 敏感信息是否未硬编码？\n- [ ] 权限控制是否正确？",
+      "url": "/templates/code-review#四-安全性"
+    },
+    {
+      "id": 541,
+      "title": "",
+      "heading": "五、类型与规范",
+      "text": "## 五、类型与规范\n\n- [ ] TypeScript 类型是否完整？\n- [ ] 是否通过 ESLint / Prettier 检查？\n- [ ] 是否遵循团队代码规范？",
+      "url": "/templates/code-review#五-类型与规范"
+    },
+    {
+      "id": 542,
+      "title": "",
+      "heading": "六、测试",
+      "text": "## 六、测试\n\n- [ ] 是否有新增或更新测试？\n- [ ] 测试是否覆盖了核心路径和边界情况？\n- [ ] 测试是否稳定、可重复？",
+      "url": "/templates/code-review#六-测试"
+    },
+    {
+      "id": 543,
+      "title": "",
+      "heading": "七、文档",
+      "text": "## 七、文档\n\n- [ ] 是否有必要的代码注释？\n- [ ] 复杂逻辑是否有说明？\n- [ ] 公共 API 是否有文档？",
+      "url": "/templates/code-review#七-文档"
+    },
+    {
+      "id": 544,
+      "title": "",
+      "heading": "八、可观测性",
+      "text": "## 八、可观测性\n\n- [ ] 关键路径是否有日志或埋点？\n- [ ] 错误是否有监控上报？\n- [ ] 性能关键点是否有指标采集？",
+      "url": "/templates/code-review#八-可观测性"
+    },
+    {
+      "id": 545,
+      "title": "",
+      "heading": "Review 结论",
+      "text": "## Review 结论\n\n- [ ] 批准（Approve）\n- [ ] 需要修改（Request Changes）\n- [ ] 仅评论（Comment）",
+      "url": "/templates/code-review#review-结论"
+    },
+    {
+      "id": 546,
+      "title": "",
+      "heading": "Reviewer 备注",
+      "text": "## Reviewer 备注\n\n---\n\n> 使用说明：在 PR Review 时复制本清单，逐项检查并记录问题。",
+      "url": "/templates/code-review#reviewer-备注"
+    },
+    {
+      "id": 549,
+      "title": "",
+      "heading": "背景",
+      "text": "## 背景\n\n公司目前有 8 条业务线，每条业务线都有自己的前端仓库（Polyrepo）。随着业务发展，出现以下问题：\n\n1. 相同组件（Button、Table、Form）在多个仓库重复开发，复用率低。\n2. 组件库版本管理混乱，不同业务线引用的组件库版本不一致。\n3. 跨仓库调试和联调成本高，一个问题可能涉及多个仓库修改。\n4. CI/CD 配置分散，维护成本高。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#背景"
+    },
+    {
+      "id": 550,
+      "title": "",
+      "heading": "决策目标",
+      "text": "## 决策目标\n\n- 提高组件和工具函数的复用率。\n- 统一技术栈和工程化配置。\n- 降低跨业务线协作成本。\n- 支持独立发布和灰度更新。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#决策目标"
+    },
+    {
+      "id": 552,
+      "title": "",
+      "heading": "方案 1：保持 Polyrepo",
+      "text": "### 方案 1：保持 Polyrepo\n\n- **优点**：仓库独立，权限管理简单，构建速度快。\n- **缺点**：复用困难，版本管理混乱，协作成本高。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#方案-1-保持-polyrepo"
+    },
+    {
+      "id": 553,
+      "title": "",
+      "heading": "方案 2：采用 Monorepo（pnpm workspace + Turborepo）",
+      "text": "### 方案 2：采用 Monorepo（pnpm workspace + Turborepo）\n\n- **优点**：便于复用、统一构建、统一 CI/CD、支持跨包重构。\n- **缺点**：仓库体积大，需要学习 Monorepo 工具链，权限管理稍复杂。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#方案-2-采用-monorepo-pnpm-workspace-turborepo"
+    },
+    {
+      "id": 554,
+      "title": "",
+      "heading": "方案 3：Git Submodules",
+      "text": "### 方案 3：Git Submodules\n\n- **优点**：保留独立仓库，又能引用共享代码。\n- **缺点**：管理复杂，容易出现版本不一致，体验不如 Monorepo。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#方案-3-git-submodules"
+    },
+    {
+      "id": 555,
+      "title": "",
+      "heading": "决策",
+      "text": "## 决策\n\n采用 **方案 2：Monorepo（pnpm workspace + Turborepo）**。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#决策"
+    },
+    {
+      "id": 556,
+      "title": "",
+      "heading": "权衡（Trade-off）",
+      "text": "## 权衡（Trade-off）\n\n| 维度 | 影响 | 说明 |\n|------|------|------|\n| 复用性 | ✅ 显著提升 | 共享组件库、工具函数、类型定义 |\n| 协作成本 | ✅ 降低 | 一个 PR 可以修改多个相关包 |\n| 构建复杂度 | ⚠️ 增加 | 需要 Turborepo 管理依赖图和缓存 |\n| 权限管理 | ⚠️ 需要适配 | 使用 CODEOWNERS 控制各包负责人 |\n| 学习成本 | ⚠️ 中 | 团队需要学习 pnpm workspace 和 Changesets |",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#权衡-trade-off"
+    },
+    {
+      "id": 557,
+      "title": "",
+      "heading": "实施计划",
+      "text": "## 实施计划\n\n1. 第 1 周：搭建 Monorepo 基础结构，迁移共享组件库。\n2. 第 2-4 周：逐步迁移各业务线应用。\n3. 第 5 周：接入 Turborepo 远程缓存和 Changesets 版本管理。\n4. 第 6 周：灰度切换，验证 CI/CD 流水线。",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#实施计划"
+    },
+    {
+      "id": 558,
+      "title": "",
+      "heading": "相关决策",
+      "text": "## 相关决策\n\n- ADR-002：组件库版本管理采用 Changesets\n- ADR-003：CI/CD 采用 GitHub Actions + Turborepo",
+      "url": "/templates/examples/ADR-001-monorepo-adoption#相关决策"
+    },
+    {
+      "id": 564,
+      "title": "",
+      "heading": "背景",
+      "text": "## 背景\n\n公司计划开发一个 AI 客服系统，需要在前端集成大模型能力。候选 SDK 包括：\n\n- Vercel AI SDK\n- LangChain.js\n- 直接调用 OpenAI API",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#背景"
+    },
+    {
+      "id": 565,
+      "title": "",
+      "heading": "决策目标",
+      "text": "## 决策目标\n\n- 快速实现流式对话界面。\n- 支持 Function Calling 和工具调用。\n- 便于切换不同模型供应商（OpenAI、Claude、Qwen）。\n- 降低前端与 LLM 交互的复杂度。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#决策目标"
+    },
+    {
+      "id": 567,
+      "title": "",
+      "heading": "方案 1：直接调用 OpenAI API",
+      "text": "### 方案 1：直接调用 OpenAI API\n\n- **优点**：最简单，无额外依赖。\n- **缺点**：需自行处理流式输出、错误重试、多供应商切换。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#方案-1-直接调用-openai-api"
+    },
+    {
+      "id": 568,
+      "title": "",
+      "heading": "方案 2：Vercel AI SDK",
+      "text": "### 方案 2：Vercel AI SDK\n\n- **优点**：专为前端流式 AI 交互设计，支持 React/Vue/Svelte，内置 SSE 处理。\n- **缺点**：生态相对较新，部分高级功能需要结合其他库。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#方案-2-vercel-ai-sdk"
+    },
+    {
+      "id": 569,
+      "title": "",
+      "heading": "方案 3：LangChain.js",
+      "text": "### 方案 3：LangChain.js\n\n- **优点**：功能丰富，支持 RAG、Agent、Prompt 管理。\n- **缺点**：学习曲线陡峭，前端 bundle 体积较大。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#方案-3-langchain-js"
+    },
+    {
+      "id": 570,
+      "title": "",
+      "heading": "决策",
+      "text": "## 决策\n\n采用 **方案 2：Vercel AI SDK**。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#决策"
+    },
+    {
+      "id": 571,
+      "title": "",
+      "heading": "权衡（Trade-off）",
+      "text": "## 权衡（Trade-off）\n\n| 维度 | 影响 | 说明 |\n|------|------|------|\n| 开发效率 | ✅ 高 | 内置流式渲染、hooks、错误处理 |\n| 供应商切换 | ✅ 易 | 统一接口适配多模型 |\n| 功能丰富度 | ⚠️ 中 | 复杂 RAG/Agent 需后端或 LangChain 补充 |\n| 学习成本 | ✅ 低 | API 简洁，文档清晰 |\n| Bundle 体积 | ✅ 小 | 相比 LangChain 更轻量 |",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#权衡-trade-off"
+    },
+    {
+      "id": 572,
+      "title": "",
+      "heading": "实施计划",
+      "text": "## 实施计划\n\n1. 第 1 周：用 Vercel AI SDK 实现基础聊天界面。\n2. 第 2 周：接入 Function Calling，实现订单查询工具。\n3. 第 3 周：支持多模型切换（OpenAI / Claude / Qwen）。\n4. 第 4 周：接入 RAG，支持基于知识库的回答。",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#实施计划"
+    },
+    {
+      "id": 573,
+      "title": "",
+      "heading": "决策人",
+      "text": "## 决策人\n\n- 前端架构师：张三\n- AI 项目负责人：王五",
+      "url": "/templates/examples/ADR-002-ai-sdk-selection#决策人"
+    },
+    {
+      "id": 576,
+      "title": "Code Review 记录示例",
+      "heading": "",
+      "text": "# Code Review 记录示例\n\n> 本文件展示一次完整的 PR Review 记录，供团队参考。",
+      "url": "/templates/examples/code-review-sample"
+    },
+    {
+      "id": 577,
+      "title": "",
+      "heading": "PR 信息",
+      "text": "## PR 信息\n\n- **PR 标题**：feat: 优化商品详情页图片加载\n- **PR 链接**：#1234\n- **作者**：李四\n- **Review 者**：张三\n- **分支**：`feature/pdp-image-optimization` → `main`",
+      "url": "/templates/examples/code-review-sample#pr-信息"
+    },
+    {
+      "id": 578,
+      "title": "",
+      "heading": "Review 结论",
+      "text": "## Review 结论\n\n✅ **通过，但需修改后合并（Approve with comments）**",
+      "url": "/templates/examples/code-review-sample#review-结论"
+    },
+    {
+      "id": 580,
+      "title": "",
+      "heading": "1. 性能问题：图片懒加载缺少占位符",
+      "text": "### 1. 性能问题：图片懒加载缺少占位符\n\n**位置**：`src/components/ProductImage/index.tsx:45`\n\n**问题描述**：\n图片懒加载时未设置占位符尺寸，导致图片进入视口前布局抖动（CLS 增加）。\n\n**建议修改**：\n```tsx\n// 修改前\n<img src={placeholder} data-src={src} loading=\"lazy\" />\n\n// 修改后\n<div style={{ aspectRatio: `${width}/${height}` }}>\n  <img src={placeholder} data-src={src} loading=\"lazy\" width={width} height={height} />\n</div>\n```\n\n**作者回复**：已修复，使用 aspect-ratio 容器包裹图片。",
+      "url": "/templates/examples/code-review-sample#1-性能问题-图片懒加载缺少占位符"
+    },
+    {
+      "id": 581,
+      "title": "",
+      "heading": "2. 可维护性问题：魔法数字未定义常量",
+      "text": "### 2. 可维护性问题：魔法数字未定义常量\n\n**位置**：`src/utils/image.ts:12`\n\n**问题描述**：\n图片压缩阈值使用硬编码 `500 * 1024`，建议提取为命名常量。\n\n**建议修改**：\n```typescript\nconst MAX_IMAGE_SIZE = 500 * 1024; // 500KB\n```\n\n**作者回复**：已提取常量。",
+      "url": "/templates/examples/code-review-sample#2-可维护性问题-魔法数字未定义常量"
+    },
+    {
+      "id": 582,
+      "title": "",
+      "heading": "3. 安全问题：URL 拼接未做校验",
+      "text": "### 3. 安全问题：URL 拼接未做校验\n\n**位置**：`src/utils/image.ts:28`\n\n**问题描述**：\n直接使用模板字符串拼接 CDN URL，如果 `imageId` 包含特殊字符可能导致安全问题。\n\n**建议修改**：\n```typescript\nconst encodedId = encodeURIComponent(imageId);\nreturn `https://cdn.example.com/${encodedId}`;\n```\n\n**作者回复**：已添加 `encodeURIComponent`。",
+      "url": "/templates/examples/code-review-sample#3-安全问题-url-拼接未做校验"
+    },
+    {
+      "id": 583,
+      "title": "",
+      "heading": "正面反馈",
+      "text": "## 正面反馈\n\n- 图片 AVIF 降级策略设计合理，兼容旧浏览器。\n- 使用 `srcset` 实现响应式图片，值得推广。\n- 单元测试覆盖了主要场景。",
+      "url": "/templates/examples/code-review-sample#正面反馈"
+    },
+    {
+      "id": 584,
+      "title": "",
+      "heading": "最终检查清单",
+      "text": "## 最终检查清单\n\n- [x] 功能正确\n- [x] 代码可读性良好\n- [x] 性能优化有效\n- [x] 安全问题已修复\n- [x] 测试覆盖充分\n- [x] 文档已更新",
+      "url": "/templates/examples/code-review-sample#最终检查清单"
+    },
+    {
+      "id": 585,
+      "title": "",
+      "heading": "合并时间",
+      "text": "## 合并时间\n\n2026-01-20 14:30\n\n---\n\n**Review 者**：张三  \n**最后更新**：2026-06-24",
+      "url": "/templates/examples/code-review-sample#合并时间"
+    },
+    {
+      "id": 586,
+      "title": "性能优化 SOP 示例：商品详情页性能治理",
+      "heading": "",
+      "text": "# 性能优化 SOP 示例：商品详情页性能治理\n\n> 本 SOP 记录一次真实的商品详情页性能优化过程，供后续类似项目参考。",
+      "url": "/templates/examples/performance-sop-sample"
+    },
+    {
+      "id": 587,
+      "title": "",
+      "heading": "一、问题发现",
+      "text": "## 一、问题发现\n\n- **发现时间**：2026-01-15\n- **发现方式**：Lighthouse CI 在 PR 阶段告警\n- **问题描述**：商品详情页 LCP 从 2.1s 退化到 3.8s\n- **影响范围**：全部商品详情页",
+      "url": "/templates/examples/performance-sop-sample#一-问题发现"
+    },
+    {
+      "id": 589,
+      "title": "",
+      "heading": "2.1 数据采集",
+      "text": "### 2.1 数据采集\n\n| 指标 | 优化前基线 | 退化后 |\n|------|-----------|--------|\n| LCP | 2.1s | 3.8s |\n| 首屏图片大小 | 180KB | 850KB |\n| 首屏请求数 | 28 | 45 |",
+      "url": "/templates/examples/performance-sop-sample#2-1-数据采集"
+    },
+    {
+      "id": 590,
+      "title": "",
+      "heading": "2.2 根因分析",
+      "text": "### 2.2 根因分析\n\n1. 运营上传了未压缩的商品主图（单张 2.1MB）。\n2. 新上线 A/B 测试 SDK 阻塞了主线程。\n3. 推荐模块在首屏同步加载，增加了 6 个请求。",
+      "url": "/templates/examples/performance-sop-sample#2-2-根因分析"
+    },
+    {
+      "id": 591,
+      "title": "",
+      "heading": "三、优化方案",
+      "text": "## 三、优化方案\n\n| 问题 | 优化措施 | 负责人 |\n|------|---------|--------|\n| 图片过大 | CDN 自动转码 AVIF/WebP，限制上传原图大小 | 张三 |\n| A/B SDK 阻塞 | 延迟到 `requestIdleCallback` 加载 | 李四 |\n| 推荐模块同步加载 | 改为 Intersection Observer 懒加载 | 王五 |",
+      "url": "/templates/examples/performance-sop-sample#三-优化方案"
+    },
+    {
+      "id": 593,
+      "title": "",
+      "heading": "4.1 图片处理",
+      "text": "### 4.1 图片处理\n\n- 在 CDN 增加 AVIF 自动转码规则。\n- 上传系统限制商品图原图不超过 2MB，自动压缩至 500KB 以下。",
+      "url": "/templates/examples/performance-sop-sample#4-1-图片处理"
+    },
+    {
+      "id": 594,
+      "title": "",
+      "heading": "4.2 SDK 延迟加载",
+      "text": "### 4.2 SDK 延迟加载\n\n```javascript\nrequestIdleCallback(() => {\n  loadABTestSDK();\n});\n```",
+      "url": "/templates/examples/performance-sop-sample#4-2-sdk-延迟加载"
+    },
+    {
+      "id": 595,
+      "title": "",
+      "heading": "4.3 推荐模块懒加载",
+      "text": "### 4.3 推荐模块懒加载\n\n```tsx\nconst Recommendations = lazy(() => import('./Recommendations'));\n\nfunction ProductPage() {\n  return (\n    <InView triggerOnce>\n      {({ ref, inView }) => (\n        <div ref={ref}>\n          {inView && <Recommendations />}\n        </div>\n      )}\n    </InView>\n  );\n}\n```",
+      "url": "/templates/examples/performance-sop-sample#4-3-推荐模块懒加载"
+    },
+    {
+      "id": 596,
+      "title": "",
+      "heading": "五、效果验证",
+      "text": "## 五、效果验证\n\n| 指标 | 优化前 | 优化后 |\n|------|--------|--------|\n| LCP | 3.8s | 2.0s |\n| 首屏图片大小 | 850KB | 200KB |\n| 首屏请求数 | 45 | 29 |\n| 转化率 | 3.5% | 3.9% |",
+      "url": "/templates/examples/performance-sop-sample#五-效果验证"
+    },
+    {
+      "id": 597,
+      "title": "",
+      "heading": "六、复盘与沉淀",
+      "text": "## 六、复盘与沉淀\n\n1. **图片规范**：建立商品图上传和压缩规范，纳入 CI 检查。\n2. **第三方脚本治理**：所有第三方脚本需评估对首屏的影响，默认延迟加载。\n3. **性能预算**：首屏图片 < 500KB，首屏请求 < 30 个。\n4. **监控告警**：LCP > 2.5s 自动触发告警。",
+      "url": "/templates/examples/performance-sop-sample#六-复盘与沉淀"
+    },
+    {
+      "id": 598,
+      "title": "",
+      "heading": "七、相关链接",
+      "text": "## 七、相关链接\n\n- 原始 PR：#1234\n- Lighthouse 报告：[链接]\n- 性能预算配置：[链接]\n\n---\n\n**记录人**：张三  \n**记录时间**：2026-02-01  \n**最后更新**：2026-06-24",
+      "url": "/templates/examples/performance-sop-sample#七-相关链接"
+    },
+    {
+      "id": 599,
+      "title": "技术债登记册示例",
+      "heading": "",
+      "text": "# 技术债登记册示例\n\n> 本文件展示如何记录和跟踪技术债。实际项目中应持续更新。",
+      "url": "/templates/examples/tech-debt-sample"
+    },
+    {
+      "id": 600,
+      "title": "",
+      "heading": "技术债列表",
+      "text": "## 技术债列表\n\n| 编号 | 位置 | 描述 | 类型 | 影响 | 发现日期 | 负责人 | 状态 | 计划偿还时间 |\n|------|------|------|------|------|---------|--------|------|-------------|\n| TD-001 | `apps/order-admin/src/utils/legacyRequest.ts` | 旧版请求封装未统一错误处理，导致各业务线重复实现 | 设计债 | 中 | 2026-01-10 | 张三 | 待处理 | 2026-Q2 |\n| TD-002 | `packages/shared-ui/src/Table` | Table 组件 Props 设计不合理，扩展困难 | 设计债 | 高 | 2026-02-05 | 李四 | 处理中 | 2026-Q2 |\n| TD-003 | 全局 | 项目未接入自动化 E2E 测试，回归成本高 | 测试债 | 高 | 2026-01-20 | 王五 | 待处理 | 2026-Q3 |\n| TD-004 | `apps/shell/src/router.ts` | 路由配置硬编码，新应用接入需要改基座代码 | 架构债 | 中 | 2026-03-01 | 张三 | 待处理 | 2026-Q3 |\n| TD-005 | `packages/auth-sdk` | 权限 SDK 缺少单元测试，核心逻辑依赖人工回归 | 测试债 | 高 | 2026-03-15 | 李四 | 处理中 | 2026-Q2 |\n| TD-006 | 全局 | 部分组件仍使用 CSS Modules，未迁移到 Design Token | 文档/规范债 | 低 | 2026-04-01 | 王五 | 待处理 | 2026-Q4 |",
+      "url": "/templates/examples/tech-debt-sample#技术债列表"
+    },
+    {
+      "id": 601,
+      "title": "",
+      "heading": "分类统计",
+      "text": "## 分类统计\n\n| 类型 | 数量 | 高影响 |\n|------|------|--------|\n| 设计债 | 2 | 1 |\n| 测试债 | 2 | 2 |\n| 架构债 | 1 | 0 |\n| 文档/规范债 | 1 | 0 |",
+      "url": "/templates/examples/tech-debt-sample#分类统计"
+    },
+    {
+      "id": 603,
+      "title": "",
+      "heading": "2026 Q2",
+      "text": "### 2026 Q2\n\n- TD-001：统一请求封装，接入错误处理和重试机制。\n- TD-002：重构 Table 组件 Props，保持向后兼容。\n- TD-005：为 auth-sdk 补充核心逻辑单元测试，覆盖率 > 80%。",
+      "url": "/templates/examples/tech-debt-sample#2026-q2"
+    },
+    {
+      "id": 604,
+      "title": "",
+      "heading": "2026 Q3",
+      "text": "### 2026 Q3\n\n- TD-003：引入 Playwright E2E 测试，覆盖核心交易流程。\n- TD-004：路由配置化，子应用通过配置文件自动注册。",
+      "url": "/templates/examples/tech-debt-sample#2026-q3"
+    },
+    {
+      "id": 605,
+      "title": "",
+      "heading": "2026 Q4",
+      "text": "### 2026 Q4\n\n- TD-006：逐步迁移 CSS Modules 到 Design Token。",
+      "url": "/templates/examples/tech-debt-sample#2026-q4"
+    },
+    {
+      "id": 606,
+      "title": "",
+      "heading": "说明",
+      "text": "## 说明\n\n- **类型**：设计债 / 代码债 / 测试债 / 架构债 / 文档债 / 规范债\n- **影响**：高 / 中 / 低\n- **状态**：待处理 / 处理中 / 已解决 / 已接受",
+      "url": "/templates/examples/tech-debt-sample#说明"
+    },
+    {
+      "id": 607,
+      "title": "前端性能优化 SOP",
+      "heading": "",
+      "text": "# 前端性能优化 SOP\n\n> 标准化的性能问题排查和优化流程。\n> 📄 [查看已填写示例](./examples/performance-sop-sample.md)\n\n---",
+      "url": "/templates/performance-sop"
+    },
+    {
+      "id": 609,
+      "title": "",
+      "heading": "1.1 用户反馈",
+      "text": "### 1.1 用户反馈\n\n- 页面加载慢\n- 操作卡顿\n- 动画不流畅\n- 白屏/长时间 loading",
+      "url": "/templates/performance-sop#1-1-用户反馈"
+    },
+    {
+      "id": 610,
+      "title": "",
+      "heading": "1.2 监控告警",
+      "text": "### 1.2 监控告警\n\n- LCP > 2.5s\n- INP > 200ms\n- CLS > 0.1\n- 接口成功率下降\n- 转化率下降",
+      "url": "/templates/performance-sop#1-2-监控告警"
+    },
+    {
+      "id": 611,
+      "title": "",
+      "heading": "1.3 主动测试",
+      "text": "### 1.3 主动测试\n\n- Lighthouse 跑分\n- WebPageTest\n- Chrome DevTools Performance Panel\n- 真实用户监控（RUM）\n\n---",
+      "url": "/templates/performance-sop#1-3-主动测试"
+    },
+    {
+      "id": 613,
+      "title": "",
+      "heading": "2.1 确定问题类型",
+      "text": "### 2.1 确定问题类型\n\n| 现象 | 可能原因 |\n|------|---------|\n| 首屏慢 | 资源大、请求多、渲染阻塞、服务端响应慢 |\n| 交互卡顿 | 长任务、频繁重渲染、主线程阻塞 |\n| 布局抖动 | 频繁读写 DOM、未使用 transform |\n| 内存泄漏 | 闭包、事件监听未清理、全局变量 |",
+      "url": "/templates/performance-sop#2-1-确定问题类型"
+    },
+    {
+      "id": 614,
+      "title": "",
+      "heading": "2.2 使用工具定位",
+      "text": "### 2.2 使用工具定位\n\n1. **Network 面板**：分析请求大小、数量、瀑布流。\n2. **Performance 面板**：分析长任务、主线程阻塞、渲染流程。\n3. **Lighthouse**：获取优化建议。\n4. **Memory 面板**：分析内存泄漏。\n5. **Coverage 面板**：分析未使用代码。\n\n---",
+      "url": "/templates/performance-sop#2-2-使用工具定位"
+    },
+    {
+      "id": 616,
+      "title": "",
+      "heading": "3.1 加载优化",
+      "text": "### 3.1 加载优化\n\n- [ ] 压缩和合并资源\n- [ ] 使用 CDN\n- [ ] 启用 HTTP/2 或 HTTP/3\n- [ ] 懒加载图片和组件\n- [ ] 代码分割（Code Splitting）\n- [ ] 预加载关键资源\n- [ ] 使用 Tree Shaking 移除未使用代码\n- [ ] 服务端渲染（SSR）或静态生成（SSG）",
+      "url": "/templates/performance-sop#3-1-加载优化"
+    },
+    {
+      "id": 617,
+      "title": "",
+      "heading": "3.2 渲染优化",
+      "text": "### 3.2 渲染优化\n\n- [ ] 减少 DOM 操作\n- [ ] 使用虚拟滚动处理长列表\n- [ ] 避免强制同步布局\n- [ ] 使用 CSS transform 代替位置变化\n- [ ] 使用 requestAnimationFrame 做动画\n- [ ] 组件级 memoization",
+      "url": "/templates/performance-sop#3-2-渲染优化"
+    },
+    {
+      "id": 618,
+      "title": "",
+      "heading": "3.3 网络优化",
+      "text": "### 3.3 网络优化\n\n- [ ] 接口聚合，减少请求次数\n- [ ] 合理设置缓存策略\n- [ ] 使用 HTTP 缓存头\n- [ ] 接口压缩（gzip/brotli）\n- [ ] 图片格式优化（WebP/AVIF）",
+      "url": "/templates/performance-sop#3-3-网络优化"
+    },
+    {
+      "id": 619,
+      "title": "",
+      "heading": "3.4 运行时优化",
+      "text": "### 3.4 运行时优化\n\n- [ ] 长任务拆分到 Web Worker\n- [ ] 防抖和节流\n- [ ] 避免内存泄漏\n- [ ] 及时清理定时器和事件监听\n\n---",
+      "url": "/templates/performance-sop#3-4-运行时优化"
+    },
+    {
+      "id": 620,
+      "title": "",
+      "heading": "四、验证优化效果",
+      "text": "## 四、验证优化效果\n\n- [ ] 本地复测 Lighthouse 分数\n- [ ] 在 Performance 面板确认瓶颈消除\n- [ ] 灰度发布后对比 Core Web Vitals\n- [ ] 监控真实用户数据（RUM）\n- [ ] 对比业务指标（转化率、跳出率）\n\n---",
+      "url": "/templates/performance-sop#四-验证优化效果"
+    },
+    {
+      "id": 621,
+      "title": "",
+      "heading": "五、文档与复盘",
+      "text": "## 五、文档与复盘\n\n- [ ] 记录优化前后数据\n- [ ] 记录采用的优化手段\n- [ ] 更新团队性能优化知识库\n- [ ] 分享经验给团队\n\n---\n\n> 使用说明：遇到性能问题时，按本 SOP 逐项排查和优化。",
+      "url": "/templates/performance-sop#五-文档与复盘"
+    },
+    {
+      "id": 622,
+      "title": "技术债登记册",
+      "heading": "",
+      "text": "# 技术债登记册\n\n> 用于可视化、分类和管理技术债，避免债务无限累积。\n> 📄 [查看已填写示例](./examples/tech-debt-sample.md)\n\n---",
+      "url": "/templates/tech-debt"
+    },
+    {
+      "id": 623,
+      "title": "",
+      "heading": "技术债条目",
+      "text": "## 技术债条目\n\n| 编号 | 位置 | 描述 | 类型 | 影响 | 发现日期 | 计划偿还日期 | 负责人 | 状态 |\n|------|------|------|------|------|---------|-------------|--------|------|\n| TD-001 | src/old-api.ts | 直接调用后端老接口，未走 BFF | 结构性 | 高 | 2026-06-01 | 2026-07-15 | 张三 | 待处理 |\n| TD-002 | tests/ | 核心模块测试覆盖率不足 30% | 增量性 | 中 | 2026-05-20 | 2026-06-30 | 李四 | 进行中 |",
+      "url": "/templates/tech-debt#技术债条目"
+    },
+    {
+      "id": 624,
+      "title": "",
+      "heading": "技术债分类",
+      "text": "## 技术债分类\n\n| 类型 | 特征 | 处理策略 |\n|------|------|----------|\n| 战略性债务 | 为快速验证业务而借的债 | 有计划地偿还 |\n| 盲目性债务 | 因为无知或疏忽产生的债 | 尽量避免，发现后及时偿还 |\n| 增量性债务 | 小改动累积成大问题 | 定期清理 |\n| 结构性债务 | 架构层面的根本问题 | 需要重大项目重构 |",
+      "url": "/templates/tech-debt#技术债分类"
+    },
+    {
+      "id": 625,
+      "title": "",
+      "heading": "影响评估标准",
+      "text": "## 影响评估标准\n\n| 影响 | 说明 |\n|------|------|\n| 高 | 严重影响开发效率、稳定性或安全性 |\n| 中 | 明显影响，但可控 |\n| 低 | 影响较小，可以延后 |",
+      "url": "/templates/tech-debt#影响评估标准"
+    },
+    {
+      "id": 626,
+      "title": "",
+      "heading": "偿还计划",
+      "text": "## 偿还计划\n\n- 每个迭代预留 10%-20% 时间偿还技术债。\n- 新功能实现时尽量不增加新的结构性债务。\n- 每季度 review 一次技术债登记册。\n\n---\n\n> 使用说明：复制本模板到项目 Wiki 或 `docs/tech-debt.md`，定期更新。",
+      "url": "/templates/tech-debt#偿还计划"
+    },
+    {
+      "id": 627,
+      "title": "技术选型评分卡",
+      "heading": "",
+      "text": "# 技术选型评分卡\n\n> 用于系统化评估多个技术方案，避免拍脑袋决策。\n\n---",
+      "url": "/templates/tech-selection"
+    },
+    {
+      "id": 628,
+      "title": "",
+      "heading": "决策问题",
+      "text": "## 决策问题\n\n清楚地描述需要解决什么问题。\n\n> 示例：前端框架应该选择 React 还是 Vue？",
+      "url": "/templates/tech-selection#决策问题"
+    },
+    {
+      "id": 629,
+      "title": "",
+      "heading": "候选方案",
+      "text": "## 候选方案\n\n- 方案 A：\n- 方案 B：\n- 方案 C：",
+      "url": "/templates/tech-selection#候选方案"
+    },
+    {
+      "id": 630,
+      "title": "",
+      "heading": "评估维度",
+      "text": "## 评估维度\n\n根据团队和业务特点，调整维度和权重。\n\n| 维度 | 权重 | 说明 |\n|------|------|------|\n| 业务契合度 | 20% | 是否有效解决当前和未来的业务问题？ |\n| 技术成熟度 | 15% | 是否稳定？是否有大规模生产验证？ |\n| 生态完善度 | 15% | 社区、文档、第三方库是否丰富？ |\n| 团队能力 | 15% | 团队是否具备学习和使用能力？ |\n| 性能与可扩展性 | 10% | 能否满足性能和业务增长要求？ |\n| 可维护性 | 10% | 是否易于长期维护？ |\n| 招聘成本 | 5% | 市场上是否容易招到相关人才？ |\n| 长期演进 | 5% | 是否符合行业趋势？ |\n| 风险与可逆性 | 5% | 如果失败，是否容易迁移或回退？ |",
+      "url": "/templates/tech-selection#评估维度"
+    },
+    {
+      "id": 631,
+      "title": "",
+      "heading": "评分",
+      "text": "## 评分\n\n每个方案在每个维度上按 1-10 分打分，乘以权重后求和。\n\n| 维度 | 权重 | 方案 A | 方案 B | 方案 C |\n|------|------|--------|--------|--------|\n| 业务契合度 | 20% | | | |\n| 技术成熟度 | 15% | | | |\n| 生态完善度 | 15% | | | |\n| 团队能力 | 15% | | | |\n| 性能与可扩展性 | 10% | | | |\n| 可维护性 | 10% | | | |\n| 招聘成本 | 5% | | | |\n| 长期演进 | 5% | | | |\n| 风险与可逆性 | 5% | | | |\n| **加权总分** | 100% | | | |",
+      "url": "/templates/tech-selection#评分"
+    },
+    {
+      "id": 632,
+      "title": "",
+      "heading": "POC 验证计划",
+      "text": "## POC 验证计划\n\n对得分最高的 1-2 个方案进行概念验证：\n\n| 验证项 | 成功标准 | 负责人 | 截止日期 |\n|--------|---------|--------|---------|\n| | | | |\n| | | | |",
+      "url": "/templates/tech-selection#poc-验证计划"
+    },
+    {
+      "id": 633,
+      "title": "",
+      "heading": "决策",
+      "text": "## 决策\n\n基于评分和 POC 结果，最终选择：\n\n> 方案 X",
+      "url": "/templates/tech-selection#决策"
+    },
+    {
+      "id": 634,
+      "title": "",
+      "heading": "备注",
+      "text": "## 备注\n\n- 评分是辅助决策工具，不是唯一依据。\n- 需要结合团队讨论和业务判断。\n\n---\n\n> 使用说明：复制本模板，根据实际场景调整维度和权重。",
+      "url": "/templates/tech-selection#备注"
+    }
+  ]
+}

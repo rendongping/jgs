@@ -52,7 +52,7 @@
 - **Q**：协变、逆变、双变、不变分别是什么？  
   **A**：描述复合类型间子类型关系的方向。协变：子类型关系保持（`Cat[]` 可赋给 `Animal[]`）；逆变：方向反转（函数参数位置，参数更**宽**才安全）；不变：完全不可互换（可变容器如数组写入时最严格）；双变：双向都允许（TS 方法参数默认双变，unsafe 的历史妥协，`strictFunctionTypes` 只收紧函数类型不影响方法语法）。[详细解析](../by-domain/02-typescript.md#FB-02-CO-P-007)
 - **Q**：TS 的类型兼容基于结构类型还是名义类型？  
-  **A**：**结构类型**（Structural Typing）：只要成员结构兼容即可赋值，与声明的名字无关（"鸭子类型"）。想模拟名义类型（Nominal，如区分 `UserId` 与 `OrderId` 两个 string）用 Branded Type：`type UserId = string & { __brand: 'UserId' }`，加一个不存在于运行时的标记属性。[详细解析](../by-domain/02-typescript.md#FB-02-CO-P-008)
+  **A**：**结构类型**（Structural Typing）：只要成员结构兼容即可赋值，与声明的名字无关（"鸭子类型"）。想模拟名义类型（Nominal，如区分 `UserId` 与 `OrderId` 两个 string）用 Branded Type：`type UserId = string & { __brand: 'UserId' }`，加一个不存在于运行时的标记属性。[详细解析](../by-domain/02-typescript.md#FB-02-CO-P-015)
 - **Q**：`strict: true` 开启哪些检查？项目如何取舍？  
   **A**：核心包括：`noImplicitAny`、`strictNullChecks`（null/undefined 不再默认可赋值）、`strictFunctionTypes`（参数逆变）、`strictBindCallApply`、`noImplicitThis`、`useUnknownInCatchVariables` 等。新项目一律开；老项目迁移可分批：先 `noImplicitAny` 再 `strictNullChecks`，逐文件 `@ts-strict` 或目录渐进。[详细解析](../by-domain/02-typescript.md#FB-02-CO-P-009)
 - **Q**：`.d.ts` 声明文件的作用？  

@@ -1,0 +1,1904 @@
+{
+  "domain": "51",
+  "domainName": "音视频前端",
+  "total": 56,
+  "questions": [
+    {
+      "id": "FB-51-CO-B-001",
+      "title": "视频编码和封装有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "视频编码",
+        "封装格式",
+        "音视频基础",
+        "MP4",
+        "H.264"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释视频编码（Codec）和封装（Container）的区别，并各举两个常见格式。",
+      "answer": "视频编码和封装是多媒体处理中的两个不同层次。\n\n- **编码（Codec）**：负责把原始音视频数据压缩成更小的码流。它决定视频的画质、码率和兼容性。\n  - 常见视频编码：H.264 / AVC、H.265 / HEVC、AV1、VP9。\n  - 常见音频编码：AAC、MP3、Opus。\n\n- **封装（Container）**：负责把编码后的音视频轨道、字幕、元数据等打包成一个文件。它决定文件结构和播放时的解复用方式。\n  - 常见封装格式：MP4、MKV、WebM、MOV、FLV、TS。\n\n以 MP4 文件为例：\n\n```text\nMP4 文件（容器）\n├── 视频轨道（H.264 编码）\n├── 音频轨道（AAC 编码）\n├── 字幕轨道（WebVTT / mov_text）\n└── 元数据（时长、分辨率、旋转角度等）\n```\n\n关系类比：\n\n| 维度 | 编码 | 封装 |\n|------|------|------|\n| 作用 | 压缩数据 | 组织数据 |\n| 类比 | 压缩算法（如 zip） | 文件夹 + 目录 |\n| 关注点 | 压缩率、画质、解码性能 | 轨道管理、兼容性、元数据 |\n\n最佳实践：\n- Web 场景优先使用 H.264 + AAC 封装为 MP4，兼容性最好。\n- 直播场景常用 H.264 + AAC 封装为 TS 分片，配合 HLS 播放。",
+      "scoring": "- 能区分编码和封装的作用（40%）\n- 能各举出至少 2 个常见格式（30%）\n- 能说明容器内可以包含多个轨道（30%）",
+      "mistakes": "- 把 MP4 当成视频编码格式。\n- 认为 H.264 是封装格式。\n- 忽略音频编码和字幕轨道也属于容器内容。",
+      "followUps": "- 为什么 HLS 直播常用 TS 而不是 MP4 作为分片？\n- WebM 和 MP4 在浏览器中的兼容性有什么差异？",
+      "related": "- [FB-51-CO-A-009 HLS 的 m3u8 文件结构](#FB-51-CO-A-009)\n- [FB-51-CP-P-024 MSE 在流媒体播放器中的作用](#FB-51-CP-P-024)",
+      "resources": "- [MDN - Web video codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Web_video_codecs_guide)\n- [MDN - Video file formats](https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Video_codecs)",
+      "oralAnswer": "> 编码和封装是两回事。编码负责把音视频原始数据压缩，比如 H.264、H.265、AAC、Opus 这些都是编码格式。封装则是把压缩后的音视频轨道、字幕、元数据打包成一个文件，比如 MP4、WebM、MKV、TS。MP4 不是编码格式，它是一个容器，里面可以放 H.264 视频和 AAC 音频。\n\n---\n\n<a id=\"FB-51-CO-B-002\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-001"
+    },
+    {
+      "id": "FB-51-CO-B-002",
+      "title": "HLS 和 DASH 流媒体协议的基本原理是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "HLS",
+        "DASH",
+        "流媒体",
+        "自适应码率",
+        "M3U8"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 HLS 和 DASH 两种流媒体协议的基本原理，并说明它们各自的特点。",
+      "answer": "HLS（HTTP Live Streaming）和 DASH（Dynamic Adaptive Streaming over HTTP）都是基于 HTTP 的自适应码率流媒体协议。\n\n**HLS**：\n- 由 Apple 提出，最初用于 iOS 生态。\n- 服务器把视频切分成多个小 TS 分片，生成一个索引文件 `.m3u8`。\n- 播放器下载 m3u8 后，根据带宽动态选择不同码率的分片播放。\n- 天然兼容 Safari、iOS，延迟通常在 10-30 秒。\n\n**DASH**：\n- 由 MPEG 制定的国际标准，也叫 MPEG-DASH。\n- 使用 `.mpd`（Media Presentation Description）作为索引文件。\n- 分片格式更灵活，常用 `.m4s`（fragmented MP4）。\n- 各浏览器支持较好，但 Safari 对 DASH 支持不如 HLS 原生。\n\n对比：\n\n| 维度 | HLS | DASH |\n|------|-----|------|\n| 索引文件 | .m3u8 | .mpd |\n| 分片格式 | TS / fMP4 | fMP4 为主 |\n| 发起方 | Apple | MPEG |\n| Safari 兼容性 | 原生支持 | 需 polyfill / 第三方库 |\n| 低延迟扩展 | LL-HLS | LL-DASH |\n| 标准开放性 | 相对封闭 | 开放标准 |\n\n最佳实践：\n- 如果目标用户主要是 iOS / Safari，优先使用 HLS。\n- 如果需要跨平台统一方案，可用 DASH 或双协议兼容。",
+      "scoring": "- 能说明 HLS 基于 m3u8 + TS 分片（35%）\n- 能说明 DASH 基于 mpd + fMP4 分片（35%）\n- 能对比两者在 Safari 兼容性和标准开放性上的差异（30%）",
+      "mistakes": "- 认为 HLS 和 DASH 都需要特殊流媒体服务器（实际上基于 HTTP 即可）。\n- 混淆索引文件和分片文件的作用。\n- 认为 HLS 只能在 Apple 设备上使用。",
+      "followUps": "- 为什么直播场景下 HLS 延迟比 WebRTC 高？\n- LL-HLS 通过哪些机制降低延迟？",
+      "related": "- [FB-51-CO-A-009 HLS 的 m3u8 文件结构](#FB-51-CO-A-009)\n- [FB-51-FS-P-017 HLS 直播低延迟优化方案](#FB-51-FS-P-017)",
+      "resources": "- [Apple - HTTP Live Streaming](https://developer.apple.com/streaming/)\n- [MDN - DASH Adaptive Streaming](https://developer.mozilla.org/en-US/docs/Web/Media/DASH)",
+      "oralAnswer": "> HLS 是苹果推出的流媒体协议，把视频切成很多小 TS 文件，用一个 m3u8 索引文件告诉播放器按顺序下载。DASH 是国际标准的 MPEG-DASH，用 mpd 文件做索引，分片通常是 fMP4。两者都能根据网速自动切换清晰度。HLS 在 Safari 和 iOS 上原生支持最好，DASH 更开放、跨平台更统一。\n\n---\n\n<a id=\"FB-51-CO-B-003\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-002"
+    },
+    {
+      "id": "FB-51-CO-B-003",
+      "title": "如何使用 getUserMedia 获取摄像头和麦克风？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "getUserMedia",
+        "MediaStream",
+        "摄像头",
+        "麦克风",
+        "权限"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请写出使用 `navigator.mediaDevices.getUserMedia` 获取摄像头和麦克风的基本代码，并说明需要注意的权限和兼容性问题。",
+      "answer": "`getUserMedia` 是 WebRTC 相关 API 的一部分，用于获取用户本地的音视频媒体流。\n\n基本用法：\n\n```javascript\nasync function getMedia() {\n  try {\n    const stream = await navigator.mediaDevices.getUserMedia({\n      video: true,\n      audio: true,\n    });\n    const videoElement = document.getElementById('localVideo');\n    videoElement.srcObject = stream;\n  } catch (err) {\n    console.error('获取媒体失败:', err.name, err.message);\n  }\n}\n```\n\n常用约束配置：\n\n```javascript\nconst constraints = {\n  video: {\n    width: { ideal: 1280 },\n    height: { ideal: 720 },\n    facingMode: 'user', // 前置摄像头\n  },\n  audio: {\n    echoCancellation: true,\n    noiseSuppression: true,\n  },\n};\n```\n\n注意事项：\n- **HTTPS 环境**：`getUserMedia` 必须在安全上下文（HTTPS 或 localhost）中使用。\n- **用户授权**：浏览器会弹出权限提示，用户拒绝后会抛出 `NotAllowedError`。\n- **设备枚举**：可通过 `navigator.mediaDevices.enumerateDevices()` 获取可用设备列表。\n- **释放资源**：停止使用时需要调用 `stream.getTracks().forEach(track => track.stop())` 释放摄像头和麦克风。\n\n最佳实践：\n- 在页面 unload 或组件卸载时停止轨道，避免摄像头指示灯常亮。\n- 使用 `ideal` 而非 `exact` 约束，提高获取成功率。",
+      "scoring": "- 能写出 getUserMedia 基本调用（40%）\n- 能说明 HTTPS 和用户授权要求（30%）\n- 能说明如何停止轨道释放资源（30%）",
+      "mistakes": "- 在 HTTP 环境下调用导致 API 不可用。\n- 用户拒绝后没有错误处理。\n- 忘记停止 track，导致摄像头麦克风持续占用。",
+      "followUps": "- 如何切换前置和后置摄像头？\n- getUserMedia 和 getDisplayMedia 有什么区别？",
+      "related": "- [FB-51-CO-A-011 WebRTC 建立连接的基本流程](#FB-51-CO-A-011)\n- [FB-51-SC-R-028 跨浏览器统一媒体录制方案](#FB-51-SC-R-028)",
+      "resources": "- [MDN - MediaDevices.getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)\n- [MDN - Constraints](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#parameters)",
+      "oralAnswer": "> getUserMedia 用来获取用户的摄像头和麦克风。调用时传一个约束对象，比如 `{ video: true, audio: true }`，返回的是一个 MediaStream。拿到 stream 后赋给 video 标签的 srcObject 就能预览。要注意必须在 HTTPS 或 localhost 下使用，还要用户授权。用完一定要调用 stream.getTracks().forEach(track => track.stop()) 释放设备，不然摄像头灯会一直亮。\n\n---\n\n<a id=\"FB-51-CO-B-004\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-003"
+    },
+    {
+      "id": "FB-51-CO-B-004",
+      "title": "Canvas 上绘制视频帧的基本步骤是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Canvas",
+        "video",
+        "drawImage",
+        "视频帧",
+        "图像处理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明如何在 HTMLCanvasElement 上绘制 `<video>` 标签当前帧的内容，并写出关键代码。",
+      "answer": "在 Canvas 上绘制视频帧的核心是使用 `CanvasRenderingContext2D.drawImage()`，把 video 元素作为图像源传入。\n\n基本步骤：\n\n1. 创建 `<video>` 和 `<canvas>` 元素。\n2. 加载视频并播放。\n3. 使用 `requestAnimationFrame` 循环调用 `ctx.drawImage(video, 0, 0, width, height)`。\n\n代码示例：\n\n```html\n<video id=\"video\" src=\"example.mp4\" crossOrigin=\"anonymous\" controls></video>\n<canvas id=\"canvas\" width=\"640\" height=\"360\"></canvas>\n```\n\n```javascript\nconst video = document.getElementById('video');\nconst canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\nfunction renderFrame() {\n  if (!video.paused && !video.ended) {\n    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);\n  }\n  requestAnimationFrame(renderFrame);\n}\n\nvideo.addEventListener('play', renderFrame);\n```\n\n关键说明：\n- `drawImage` 可以把 `<video>`、`<img>`、`<canvas>`、ImageBitmap 等作为源。\n- 如果视频是跨域资源，需要设置 `crossOrigin=\"anonymous\"`，否则调用 `toDataURL` 或 `getImageData` 会报错。\n- 在 `requestAnimationFrame` 中绘制，帧率和显示器刷新率同步，避免过度绘制。\n\n最佳实践：\n- 仅在视频播放时绘制，暂停时停止绘制以节省性能。\n- 如需截图，可调用 `canvas.toDataURL('image/png')`。",
+      "scoring": "- 能写出 drawImage 绘制 video 的核心代码（50%）\n- 能说明 requestAnimationFrame 的使用（30%）\n- 能提到跨域问题和 crossOrigin（20%）",
+      "mistakes": "- 在视频还没准备好时就调用 drawImage，导致绘制失败。\n- 忘记处理跨域，导致 toDataURL 抛出安全错误。\n- 不使用 requestAnimationFrame，导致不必要的重绘。",
+      "followUps": "- 如何用 Canvas 给视频添加水印？\n- Canvas 截图时如何保持原始视频分辨率？",
+      "related": "- [FB-51-CD-A-012 用 Canvas 实现视频截图](#FB-51-CD-A-012)\n- [FB-51-CD-P-020 requestVideoFrameCallback 精确帧处理](#FB-51-CD-P-020)",
+      "resources": "- [MDN - CanvasRenderingContext2D.drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage)\n- [MDN - HTMLVideoElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement)",
+      "oralAnswer": "> 在 Canvas 上画视频帧很简单，用 ctx.drawImage(video, 0, 0, width, height) 就行，video 元素可以直接作为图像源。通常放在 requestAnimationFrame 里循环绘制，这样和屏幕刷新率同步。要注意如果视频跨域，要给 video 标签加 crossOrigin=\"anonymous\"，不然截图或取像素会报安全错误。\n\n---\n\n<a id=\"FB-51-CO-B-005\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-004"
+    },
+    {
+      "id": "FB-51-CO-B-005",
+      "title": "Web Audio API 中的 AudioContext 是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Web Audio",
+        "AudioContext",
+        "音频图",
+        "音频节点"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 Web Audio API 中 `AudioContext` 的作用，并说明如何播放一个音频文件。",
+      "answer": "`AudioContext` 是 Web Audio API 的核心对象，代表一个音频处理图。所有音频操作都在这个上下文中进行。\n\n主要作用：\n- 管理音频节点的创建和连接。\n- 控制音频的播放、暂停、恢复。\n- 提供高精度的时间调度能力。\n- 作为音频渲染的终点（destination）。\n\n播放音频文件的基本流程：\n\n```javascript\nconst audioCtx = new (window.AudioContext || window.webkitAudioContext)();\n\nasync function playSound(url) {\n  const response = await fetch(url);\n  const arrayBuffer = await response.arrayBuffer();\n  const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);\n\n  const source = audioCtx.createBufferSource();\n  source.buffer = audioBuffer;\n  source.connect(audioCtx.destination);\n  source.start(0);\n}\n```\n\n音频图示意：\n\n```text\nAudioBufferSourceNode -> AudioContext.destination\n```\n\n关键说明：\n- `AudioContext` 创建后可能处于 `suspended` 状态，需要在用户交互后调用 `audioCtx.resume()`。\n- Safari 需要使用 `webkitAudioContext` 前缀。\n- 节点通过 `connect()` 方法连接，形成处理链。\n\n最佳实践：\n- 一个页面通常只创建一个 AudioContext，避免资源浪费。\n- 在页面可见性变化或用户离开时考虑 suspend / close。",
+      "scoring": "- 能说明 AudioContext 是音频处理上下文（40%）\n- 能写出加载、解码、播放音频的基本代码（40%）\n- 能提到用户交互后才能 resume 的约束（20%）",
+      "mistakes": "- 每次播放都创建新的 AudioContext。\n- 在 AudioContext 处于 suspended 状态时直接播放，导致没有声音。\n- 混淆 Web Audio API 和 HTMLAudioElement。",
+      "followUps": "- Web Audio API 和 HTMLAudioElement 有什么区别？\n- 如何实现音频的可视化？",
+      "related": "- [FB-51-CO-A-014 Web Audio 音频可视化](#FB-51-CO-A-014)\n- [FB-51-FS-P-023 AudioWorklet 与 ScriptProcessorNode](#FB-51-FS-P-023)",
+      "resources": "- [MDN - Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)\n- [MDN - AudioContext](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext)",
+      "oralAnswer": "> AudioContext 是 Web Audio API 的核心，相当于一个音频处理的环境。你要播放声音，就先创建一个 AudioContext，然后创建音频节点，比如 BufferSource，把音频数据解码成 AudioBuffer 赋给它，再连接到 destination 也就是扬声器。要注意的是，AudioContext 刚创建时可能是 suspended 状态，必须在用户点击等交互之后调用 resume 才能出声。\n\n---\n\n<a id=\"FB-51-PE-B-006\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-005"
+    },
+    {
+      "id": "FB-51-PE-B-006",
+      "title": "video 标签的 preload 和 autoplay 属性有什么作用？",
+      "type": "PE",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "video",
+        "preload",
+        "autoplay",
+        "首帧",
+        "性能优化"
+      ],
+      "frequency": "high",
+      "duration": "2-3 分钟",
+      "description": "请说明 `<video>` 标签的 `preload` 和 `autoplay` 属性的作用，以及它们对性能和用户体验的影响。",
+      "answer": "**preload**：\n- 控制浏览器在页面加载时预加载多少视频数据。\n- 取值：\n  - `none`：不预加载，点击播放后再加载。\n  - `metadata`：只加载元数据（时长、尺寸、首帧等）。\n  - `auto`：由浏览器决定是否预加载较多数据。\n\n**autoplay**：\n- 控制视频是否在加载后自动播放。\n- 现代浏览器通常只允许静音自动播放（`muted autoplay`），带声音的自动播放会被阻止。\n\n对性能和体验的影响：\n\n| 属性 | 优点 | 缺点 |\n|------|------|------|\n| preload=\"none\" | 节省带宽和内存 | 点击播放后可能需要等待缓冲 |\n| preload=\"metadata\" | 平衡，能显示首帧和时长 | 仍会有少量请求 |\n| preload=\"auto\" | 播放更流畅 | 消耗更多带宽，可能影响首屏 |\n| autoplay | 自动吸引注意力 | 带声音自动播放被浏览器阻止，且可能浪费流量 |\n\n最佳实践：\n- 首屏非核心视频使用 `preload=\"none\"` 或 `preload=\"metadata\"`。\n- 需要自动播放的静音视频使用 `autoplay muted playsinline`。\n- 移动端注意 `playsinline` 属性，避免视频全屏播放打断体验。",
+      "scoring": "- 能说明 preload 三个取值的含义（40%）\n- 能说明 autoplay 的浏览器限制（30%）\n- 能根据场景给出合理建议（30%）",
+      "mistakes": "- 认为 `preload=\"auto\"` 一定会预加载完整视频。\n- 认为设置 autoplay 就能在所有浏览器自动带声音播放。\n- 忽略移动端 playsinline 的使用。",
+      "followUps": "- 如何检测浏览器是否阻止了自动播放？\n- 预加载策略和 CDN 流量成本如何平衡？",
+      "related": "- [FB-51-PE-A-010 视频播放卡顿如何排查和优化](#FB-51-PE-A-010)\n- [FB-51-PE-P-021 图片和视频的前端压缩方案](#FB-51-PE-P-021)",
+      "resources": "- [MDN - HTMLMediaElement.preload](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preload)\n- [Google - Autoplay policy](https://developer.chrome.com/blog/autoplay/)",
+      "oralAnswer": "> preload 控制视频预加载多少数据，none 是不预加载，metadata 只加载元数据，auto 让浏览器自己决定。autoplay 是自动播放，但现代浏览器基本只允许静音自动播放。所以要做自动播放，通常要写 autoplay muted playsinline。首屏不重要的视频我建议 preload=\"metadata\"，能省带宽又能显示首帧。\n\n---\n\n<a id=\"FB-51-CO-B-007\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-B-006"
+    },
+    {
+      "id": "FB-51-CO-B-007",
+      "title": "字幕文件 WebVTT 和 SRT 有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "字幕",
+        "WebVTT",
+        "SRT",
+        "多语言",
+        "无障碍"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请对比 WebVTT 和 SRT 两种字幕文件格式，并说明前端如何为 video 标签添加字幕。",
+      "answer": "**SRT（SubRip Subtitle）**：\n- 最古老的纯文本字幕格式之一。\n- 结构简单：序号、时间码（`00:00:01,000 --> 00:00:03,000`）、字幕文本。\n- 不支持样式、定位和元数据扩展。\n- 浏览器原生不支持，需要前端解析后渲染。\n\n**WebVTT（Web Video Text Tracks）**：\n- W3C 标准，专为 Web 设计。\n- 时间码使用点号分隔毫秒（`00:00:01.000 --> 00:00:03.000`）。\n- 支持 `v` 标识说话人、`<c>` 样式类、`line` / `position` 定位、`region` 区域等。\n- 浏览器原生支持，可通过 `<track>` 标签直接加载。\n\n对比：\n\n| 维度 | SRT | WebVTT |\n|------|-----|--------|\n| 浏览器原生支持 | 不支持 | 支持 |\n| 样式与定位 | 不支持 | 支持 |\n| 时间码分隔符 | 逗号 | 点号 |\n| 适用场景 | 简单字幕、离线编辑 | Web 播放、复杂样式 |\n\n前端添加字幕：\n\n```html\n<video controls>\n  <source src=\"movie.mp4\" type=\"video/mp4\" />\n  <track kind=\"subtitles\" src=\"subtitle.vtt\" srclang=\"zh\" label=\"中文\" default />\n  <track kind=\"subtitles\" src=\"subtitle-en.vtt\" srclang=\"en\" label=\"English\" />\n</video>\n```\n\n最佳实践：\n- Web 场景优先使用 WebVTT，减少前端解析成本。\n- 提供多语言字幕时，通过 `srclang` 和 `label` 区分。\n- 使用 `kind=\"captions\"` 表示带音效说明的字幕，提升无障碍体验。",
+      "scoring": "- 能对比两种格式的时间码和样式支持（40%）\n- 能说明 WebVTT 是浏览器原生标准（30%）\n- 能写出 track 标签的基本用法（30%）",
+      "mistakes": "- 把 SRT 直接作为 track 标签的 src，期望浏览器原生渲染。\n- 混淆 `kind=\"subtitles\"` 和 `kind=\"captions\"`。\n- 忽略 `default` 属性的使用。",
+      "followUps": "- 如何自定义字幕样式？\n- 如何实现字幕的实时翻译或双语显示？",
+      "related": "- [FB-51-SC-P-022 支持多音轨切换的视频播放器](#FB-51-SC-P-022)\n- [FB-51-SD-R-029 支持 DRM 的商业视频播放器安全架构](#FB-51-SD-R-029)",
+      "resources": "- [MDN - WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)\n- [W3C - WebVTT](https://www.w3.org/TR/webvtt1/)",
+      "oralAnswer": "> SRT 和 WebVTT 都是字幕格式。SRT 结构简单，但浏览器不原生支持，也不支持样式和定位。WebVTT 是 W3C 标准，浏览器原生支持，能写样式、定位和区域。前端用 track 标签加载 WebVTT 就行，比如 `<track kind=\"subtitles\" src=\"subtitle.vtt\" srclang=\"zh\" label=\"中文\" default />`。\n\n---\n\n<a id=\"FB-51-CO-B-008\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-007"
+    },
+    {
+      "id": "FB-51-CO-B-008",
+      "title": "多媒体内容的无障碍访问需要注意什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "无障碍",
+        "a11y",
+        "字幕",
+        "键盘",
+        "屏幕阅读器"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明在网页中提供音视频内容时，应如何保障无障碍访问（Accessibility）。",
+      "answer": "多媒体无障碍的核心是让听障、视障、运动障碍用户都能感知和操作内容。\n\n主要注意点：\n\n1. **字幕（Captions）**：\n   - 为所有有意义的音频内容提供同步字幕。\n   - 使用 `<track kind=\"captions\">` 而非仅 `subtitles`，captions 包含音效说明。\n\n2. **键盘可操作**：\n   - 播放、暂停、音量、进度条等控件必须可用键盘操作。\n   - 自定义播放器要管理好 tabindex 和焦点状态。\n\n3. **屏幕阅读器支持**：\n   - 使用语义化标签和 ARIA 属性，如 `aria-label`、`aria-pressed`、`role=\"slider\"`。\n   - 视频状态变化时通过 `aria-live` 区域通知用户。\n\n4. **高对比度与可缩放**：\n   - 控件颜色对比度符合 WCAG 标准。\n   - 字幕和控件字体大小应支持缩放。\n\n5. **减少自动播放**：\n   - 避免带声音的自动播放，尊重用户偏好。\n   - 提供明显的播放/暂停控制。\n\n6. **手势替代**：\n   - 移动端触摸操作应提供键盘或语音替代方式。\n\n示例：\n\n```html\n<video controls crossOrigin=\"anonymous\">\n  <source src=\"movie.mp4\" type=\"video/mp4\" />\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"zh\" label=\"中文字幕\" default />\n</video>\n```\n\n最佳实践：\n- 优先使用浏览器原生 `<video controls>`，它自带无障碍支持。\n- 自定义播放器时，参考 WAI-ARIA 媒体播放器规范。",
+      "scoring": "- 能提到字幕和 track 的使用（30%）\n- 能提到键盘操作和焦点管理（30%）\n- 能提到屏幕阅读器和 ARIA（20%）\n- 能提到对比度和自动播放（20%）",
+      "mistakes": "- 只加 subtitles 不加 captions，忽略音效说明。\n- 自定义播放器完全不用键盘事件。\n- 认为原生 video 标签已经满足所有无障碍需求，忽略业务自定义控件的测试。",
+      "followUps": "- 如何测试自定义播放器的无障碍性？\n- 语音朗读视频内容有哪些方案？",
+      "related": "- [FB-51-CO-B-007 WebVTT 与 SRT 区别](#FB-51-CO-B-007)\n- [FB-51-SD-R-030 多媒体前端平台质量评估](#FB-51-SD-R-030)",
+      "resources": "- [MDN - Web accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility)\n- [W3C - Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/)",
+      "oralAnswer": "> 多媒体无障碍主要是让所有人都能用。要给视频加同步字幕，最好是用 kind=\"captions\" 这样还能描述音效；播放控件要能用键盘操作；自定义控件要加 ARIA 标签让屏幕阅读器能读；颜色对比度要够；不要自动播放带声音的视频。优先用浏览器原生 video controls，它自带很多无障碍支持。\n\n\n---",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-008"
+    },
+    {
+      "id": "FB-51-CO-A-009",
+      "title": "HLS 的 m3u8 文件结构是怎样的？TS 分片的优势是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "HLS",
+        "m3u8",
+        "TS",
+        "流媒体",
+        "自适应码率"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 HLS 中 m3u8 索引文件的基本结构，并解释为什么直播场景常用 TS 作为分片格式。",
+      "answer": "**m3u8 基本结构**：\n\n```text\n#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:10\n#EXT-X-MEDIA-SEQUENCE:0\n\n#EXTINF:9.009,\nsegment_0.ts\n#EXTINF:9.009,\nsegment_1.ts\n#EXTINF:9.009,\nsegment_2.ts\n#EXT-X-ENDLIST\n```\n\n关键标签说明：\n\n| 标签 | 含义 |\n|------|------|\n| `#EXTM3U` | 文件头，表明是 m3u8 文件 |\n| `#EXT-X-VERSION` | HLS 协议版本 |\n| `#EXT-X-TARGETDURATION` | 最大分片时长（秒） |\n| `#EXT-X-MEDIA-SEQUENCE` | 第一个分片的序号，直播时随时间递增 |\n| `#EXTINF` | 当前分片的精确时长 |\n| `#EXT-X-ENDLIST` | 点播文件结束标记，直播通常没有 |\n\n主播放列表（多码率）：\n\n```text\n#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2800000,RESOLUTION=1280x720\nhigh.m3u8\n```\n\n**TS 分片的优势**：\n\n1. **自包含**：每个 TS 分片都包含完整的 PES 包头和音视频数据，可以从任意分片开始独立解码。\n2. **容错性好**：某个分片损坏只影响该分片，不会导致后续无法播放。\n3. **与广播标准兼容**：TS（Transport Stream）是 DVB/ATSC 数字电视标准，生态成熟。\n4. **适合直播**：分片边界清晰，服务器可以边生成边下发。\n\n现代演进：\n- LL-HLS 开始使用 fMP4（fragmented MP4）分片以降低延迟。\n- HLS CMAF 规范允许同一分片同时服务 HLS 和 DASH。",
+      "scoring": "- 能说明 m3u8 基本标签含义（40%）\n- 能解释多码率主播放列表的作用（20%）\n- 能说明 TS 自包含、容错、适合直播的优势（40%）",
+      "mistakes": "- 认为 m3u8 本身包含视频数据（它只包含索引）。\n- 混淆 `#EXT-X-TARGETDURATION` 和实际分片时长。\n- 认为 HLS 只能用 TS，不知道 fMP4 也可以。",
+      "followUps": "- 直播 m3u8 和点播 m3u8 有什么区别？\n- CMAF 如何统一 HLS 和 DASH 的分片？",
+      "related": "- [FB-51-CO-B-002 HLS 和 DASH 基本原理](#FB-51-CO-B-002)\n- [FB-51-FS-P-017 HLS 直播低延迟优化方案](#FB-51-FS-P-017)",
+      "resources": "- [Apple - HLS Authoring Specification](https://developer.apple.com/documentation/http_live_streaming/hls_authoring_specification_for_apple_devices)\n- [RFC 8216 - HTTP Live Streaming](https://datatracker.ietf.org/doc/html/rfc8216)",
+      "oralAnswer": "> m3u8 是 HLS 的索引文件，里面用 #EXTM3U 开头，#EXT-X-TARGETDURATION 表示最大分片时长，#EXT-X-MEDIA-SEQUENCE 表示第一个分片序号，#EXTINF 是每个分片的时长，#EXT-X-ENDLIST 表示点播结束。多码率时还有一个主播放列表，用 #EXT-X-STREAM-INF 列出不同码率的 m3u8。TS 分片的好处是自包含，每个分片都能独立解码，某个分片坏了不影响后面，所以特别适合直播。\n\n---\n\n<a id=\"FB-51-PE-A-010\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-009"
+    },
+    {
+      "id": "FB-51-PE-A-010",
+      "title": "视频播放卡顿如何排查和优化？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "卡顿",
+        "缓冲",
+        "性能优化",
+        "CDN",
+        "码率",
+        "缓冲区"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请描述视频播放卡顿的常见原因，以及前端可以从哪些方面进行排查和优化。",
+      "answer": "视频卡顿通常发生在下载、解码或渲染三个阶段。\n\n**常见原因**：\n\n1. **网络带宽不足**：\n   - 码率超过可用带宽，导致下载速度跟不上播放速度。\n   - CDN 节点距离远或回源慢。\n\n2. **缓冲区耗尽**：\n   - `buffered` 区间不足以支撑后续播放。\n   - 首屏缓冲时间太短就强行播放。\n\n3. **解码性能不足**：\n   - 高分辨率或高码率视频在低端设备上软解压力大。\n   - 浏览器不支持硬解，占用 CPU。\n\n4. **渲染卡顿**：\n   - 页面 JS 执行阻塞主线程。\n   - 自定义播放器 UI 过度重绘。\n\n**排查方法**：\n\n```javascript\nconst video = document.querySelector('video');\n\n// 查看已缓冲区间\nconsole.log(video.buffered);\n\n// 查看当前播放位置\nconsole.log(video.currentTime);\n\n// 查看网络状态\nconsole.log(video.networkState);\nconsole.log(video.readyState);\n\n// 监听缓冲和等待事件\nvideo.addEventListener('waiting', () => console.log('缓冲中，即将卡顿'));\nvideo.addEventListener('stalled', () => console.log('下载停滞'));\nvideo.addEventListener('playing', () => console.log('恢复播放'));\n```\n\n**优化方案**：\n\n| 方向 | 措施 |\n|------|------|\n| 网络 | CDN 就近分发、P2P 加速、多码率自适应 |\n| 码率 | 根据带宽动态切换清晰度 |\n| 预加载 | 合理设置 preload，保证足够缓冲 |\n| 解码 | 提供多种编码格式，优先使用设备硬解支持的格式 |\n| 渲染 | 避免主线程阻塞，复杂 UI 用 requestAnimationFrame |\n| 监控 | 采集 waiting、stalled、error 事件做埋点 |\n\n最佳实践：\n- 对长视频采用自适应码率（ABR）策略，如 BOLA、Throughput-based。\n- 设置最小缓冲阈值，低于阈值时降级清晰度或暂停加载。",
+      "scoring": "- 能从网络、缓冲、解码、渲染四个维度分析原因（40%）\n- 能说出至少 3 种排查方法或事件（30%）\n- 能给出具体优化措施（30%）",
+      "mistakes": "- 只关注网络，忽略解码和渲染瓶颈。\n- 盲目提高预加载，导致首屏和流量成本增加。\n- 不采集用户端真实数据，只依赖本地测试。",
+      "followUps": "- 如何设计自适应码率切换策略？\n- 低端设备上如何降级视频清晰度？",
+      "related": "- [FB-51-PE-B-006 video 标签 preload 和 autoplay](#FB-51-PE-B-006)\n- [FB-51-SD-R-025 多协议播放器架构](#FB-51-SD-R-025)",
+      "resources": "- [MDN - HTMLMediaElement events](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement#events)\n- [Google - Media buffering and playback](https://developer.android.com/media/media3/ui/playerview)",
+      "oralAnswer": "> 视频卡顿一般有三个层面：网络下载慢、解码性能不够、渲染阻塞。排查时可以看 video.buffered 缓冲区、监听 waiting 和 stalled 事件。优化可以从 CDN 分发、多码率自适应、合理预加载、优先使用硬解格式、避免主线程阻塞这些方面入手。长视频最好用 ABR 自动根据带宽切换清晰度。\n\n---\n\n<a id=\"FB-51-CO-A-011\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-A-010"
+    },
+    {
+      "id": "FB-51-CO-A-011",
+      "title": "WebRTC 建立连接的基本流程是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "WebRTC",
+        "RTC",
+        "P2P",
+        "信令",
+        "ICE",
+        "SDP"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请简述 WebRTC 建立点对点连接的主要流程，并说明信令服务器的作用。",
+      "answer": "WebRTC 建立连接主要分为三个步骤：媒体协商、网络发现和连接建立、数据传输。\n\n**1. 获取本地媒体流**：\n\n```javascript\nconst localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });\nlocalStream.getTracks().forEach(track => pc.addTrack(track, localStream));\n```\n\n**2. 创建 RTCPeerConnection**：\n\n```javascript\nconst pc = new RTCPeerConnection({\n  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],\n});\n```\n\n**3. 交换 SDP（媒体协商）**：\n\n- 一方创建 Offer，设置本地描述（setLocalDescription）。\n- 通过信令服务器发送 Offer 给对方。\n- 对方设置远端描述（setRemoteDescription），创建 Answer。\n- Answer 通过信令服务器返回，双方完成 SDP 交换。\n\n**4. ICE 候选交换和网络穿透**：\n\n- 双方通过 ICE 框架收集候选地址（host、srflx、relay）。\n- STUN 用于获取公网地址，TURN 用于中继。\n- 候选地址交换后，选择最优路径建立连接。\n\n**5. 连接建立并传输数据**：\n\n- 完成连接后，音视频数据通过 RTP/RTCP 传输。\n- 数据通道（DataChannel）通过 SCTP 传输任意数据。\n\n信令服务器的作用：\n- 转发 Offer / Answer / ICE candidate。\n- 本身不传输媒体数据，只负责协商阶段的消息中转。\n- 常用 WebSocket 或 SSE 实现。\n\n连接流程图：\n\n```text\nA                     信令服务器                     B\n| createOffer          |                            |\n| setLocalDescription  |                            |\n|--------------------->|        offer               |\n|                      |--------------------------->|\n|                      |                            | setRemoteDescription\n|                      |                            | createAnswer\n|                      |        answer              |\n|                      |<---------------------------|\n| setRemoteDescription |                            |\n| ICE candidate        |                            |\n|--------------------->|      candidate             |\n|                      |--------------------------->|\n|                      |     candidate              |\n|                      |<---------------------------|\n|              建立 P2P 连接，直接传输媒体数据         |\n```\n\n最佳实践：\n- 生产环境部署 TURN 服务器，保证对称型 NAT 也能连通。\n- 使用 trickle ICE 实时交换候选，缩短连接建立时间。",
+      "scoring": "- 能说明 SDP Offer/Answer 交换流程（35%）\n- 能说明 ICE/STUN/TURN 的作用（35%）\n- 能说明信令服务器只负责协商不传输媒体（30%）",
+      "mistakes": "- 认为信令服务器也传输媒体数据。\n- 忽略 TURN 服务器在对称 NAT 下的必要性。\n- 混淆 SDP 和 ICE candidate 的作用。",
+      "followUps": "- Trickle ICE 和 Vanilla ICE 有什么区别？\n- WebRTC 如何保证音视频同步？",
+      "related": "- [FB-51-CO-B-003 getUserMedia 获取摄像头麦克风](#FB-51-CO-B-003)\n- [FB-51-PE-P-018 WebRTC 延迟抖动和拥塞控制](#FB-51-PE-P-018)",
+      "resources": "- [MDN - WebRTC API](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)\n- [WebRTC.org - Getting Started](https://webrtc.org/getting-started/)",
+      "oralAnswer": "> WebRTC 建立连接分几步：先 getUserMedia 拿到本地媒体流，加到 RTCPeerConnection 里；然后一方创建 Offer，通过信令服务器发给对方，对方回 Answer；同时双方收集 ICE candidate 也经信令交换。SDP 负责媒体协商，ICE 负责找网络通路，STUN 拿公网地址，TURN 做中继。最后媒体数据走 P2P 直连。信令服务器只传控制消息，不传媒体。\n\n---\n\n<a id=\"FB-51-CD-A-012\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-011"
+    },
+    {
+      "id": "FB-51-CD-A-012",
+      "title": "用 Canvas 实现视频截图功能",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Canvas",
+        "视频截图",
+        "drawImage",
+        "toDataURL",
+        "crossOrigin"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请手写一个函数，接收 video 元素和期望的输出格式，返回当前帧的 Base64 图片数据。注意处理跨域和分辨率问题。",
+      "answer": "```javascript\nfunction captureFrame(video, options = {}) {\n  const {\n    type = 'image/png',\n    quality = 0.92,\n    width = video.videoWidth,\n    height = video.videoHeight,\n  } = options;\n\n  // 创建离屏 canvas\n  const canvas = document.createElement('canvas');\n  canvas.width = width;\n  canvas.height = height;\n  const ctx = canvas.getContext('2d');\n\n  // 绘制当前帧\n  ctx.drawImage(video, 0, 0, width, height);\n\n  // 输出 Base64\n  return canvas.toDataURL(type, quality);\n}\n```\n\n使用示例：\n\n```javascript\nconst video = document.querySelector('video');\n\n// 按原始分辨率截图\nconst full = captureFrame(video);\n\n// 输出压缩后的 JPEG\nconst compressed = captureFrame(video, {\n  type: 'image/jpeg',\n  quality: 0.8,\n  width: 640,\n  height: 360,\n});\n```\n\n跨域处理：\n\n```html\n<video src=\"https://cdn.example.com/video.mp4\" crossOrigin=\"anonymous\" controls></video>\n```\n\n如果视频资源没有配置 CORS，`toDataURL` 会抛出安全错误：\n\n```text\nSecurityError: The operation is insecure.\n```\n\n增强版：支持下载和 Blob 输出\n\n```javascript\nasync function captureFrameAsBlob(video, options = {}) {\n  const dataUrl = captureFrame(video, options);\n  const res = await fetch(dataUrl);\n  return res.blob();\n}\n\nfunction downloadFrame(video, filename = 'screenshot.png') {\n  const dataUrl = captureFrame(video, { type: 'image/png' });\n  const a = document.createElement('a');\n  a.href = dataUrl;\n  a.download = filename;\n  a.click();\n}\n```\n\n最佳实践：\n- 截图前检查 `video.readyState >= 2`（HAVE_CURRENT_DATA），确保有可用帧。\n- 高清截图使用原始 `videoWidth/videoHeight`，避免被 CSS 尺寸影响。\n- 跨域视频务必配置 CORS 并使用 `crossOrigin=\"anonymous\"`。",
+      "scoring": "- 能写出 drawImage + toDataURL 核心逻辑（40%）\n- 能处理分辨率参数（20%）\n- 能说明跨域问题和解决方案（20%）\n- 能补充下载或 Blob 输出（20%）",
+      "mistakes": "- 使用 CSS 宽高设置 canvas，导致截图变形。\n- 忽略跨域，导致安全错误。\n- 在视频尚未加载完成时调用截图。",
+      "followUps": "- 如何截出不带控件和叠加层的纯净视频帧？\n- 如果需要批量截图，如何优化性能？",
+      "related": "- [FB-51-CO-B-004 Canvas 绘制视频帧](#FB-51-CO-B-004)\n- [FB-51-CD-P-020 requestVideoFrameCallback 精确帧处理](#FB-51-CD-P-020)",
+      "resources": "- [MDN - HTMLCanvasElement.toDataURL](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL)\n- [MDN - CORS settings attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin)",
+      "oralAnswer": "> 视频截图就是创建一个 canvas，把 video 当前帧 drawImage 上去，然后调用 canvas.toDataURL 拿到 Base64。要注意 canvas 的宽高用 video.videoWidth 和 video.videoHeight，保证分辨率正确。如果视频跨域，要给 video 标签加 crossOrigin=\"anonymous\"，并且 CDN 要配 CORS，否则 toDataURL 会报安全错误。还可以封装成下载功能。\n\n---\n\n<a id=\"FB-51-CO-A-013\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CD-A-012"
+    },
+    {
+      "id": "FB-51-CO-A-013",
+      "title": "MediaRecorder API 如何录制音视频？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "MediaRecorder",
+        "录制",
+        "Blob",
+        "MediaStream",
+        "WebM"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 MediaRecorder API 的基本用法，并写出从 MediaStream 录制音视频并导出 Blob 的代码。",
+      "answer": "`MediaRecorder` 用于将 `MediaStream` 录制成 Blob 数据，常用于前端录制摄像头、屏幕或音频。\n\n基本流程：\n\n```javascript\nlet mediaRecorder;\nlet recordedChunks = [];\n\nasync function startRecording() {\n  const stream = await navigator.mediaDevices.getUserMedia({\n    video: true,\n    audio: true,\n  });\n\n  mediaRecorder = new MediaRecorder(stream, {\n    mimeType: 'video/webm;codecs=vp9,opus',\n  });\n\n  mediaRecorder.ondataavailable = (event) => {\n    if (event.data.size > 0) {\n      recordedChunks.push(event.data);\n    }\n  };\n\n  mediaRecorder.onstop = () => {\n    const blob = new Blob(recordedChunks, { type: 'video/webm' });\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = 'recording.webm';\n    a.click();\n    URL.revokeObjectURL(url);\n  };\n\n  mediaRecorder.start(1000); // 每秒触发一次 ondataavailable\n}\n\nfunction stopRecording() {\n  mediaRecorder.stop();\n  mediaRecorder.stream.getTracks().forEach(track => track.stop());\n}\n```\n\n常用事件：\n\n| 事件 | 触发时机 |\n|------|---------|\n| `ondataavailable` | 有数据可用时触发 |\n| `onstop` | 录制停止时触发 |\n| `onpause` / `onresume` | 暂停/恢复录制 |\n| `onerror` | 录制出错 |\n\n常用 MIME Type：\n- `video/webm;codecs=vp9,opus`\n- `video/webm;codecs=vp8,opus`\n- `video/mp4`（部分浏览器支持）\n\n可通过 `MediaRecorder.isTypeSupported()` 检测支持情况：\n\n```javascript\nif (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')) {\n  // 使用 VP9\n}\n```\n\n最佳实践：\n- 录制前调用 `isTypeSupported` 做兼容性降级。\n- 根据场景选择合理的 `timeslice`，避免内存中堆积过多数据。\n- 停止录制后释放所有 track，关闭摄像头/麦克风。",
+      "scoring": "- 能写出 MediaRecorder 创建和事件处理（40%）\n- 能说明 ondataavailable 和 onstop 的作用（30%）\n- 能提到 mimeType 兼容性和 isTypeSupported（30%）",
+      "mistakes": "- 不释放 stream track，导致设备持续占用。\n- 使用浏览器不支持的 mimeType 直接 new MediaRecorder。\n- 把每次 ondataavailable 的数据都转成 Blob，导致性能问题。",
+      "followUps": "- 如何实现录制暂停和恢复？\n- MediaRecorder 和 Canvas 录制有什么区别？",
+      "related": "- [FB-51-CO-B-003 getUserMedia 获取摄像头麦克风](#FB-51-CO-B-003)\n- [FB-51-SD-R-027 浏览器端音视频剪辑工具架构](#FB-51-SD-R-027)",
+      "resources": "- [MDN - MediaRecorder](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder)\n- [MDN - MediaStream Recording API](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream_Recording_API)",
+      "oralAnswer": "> MediaRecorder 用来把 MediaStream 录成 Blob。用法是先拿到 getUserMedia 的 stream，然后 new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9,opus' })。监听 ondataavailable 收集数据块，onstop 时把所有块合并成 Blob，再用 URL.createObjectURL 生成下载链接。要注意浏览器支持哪些 mimeType，可以用 MediaRecorder.isTypeSupported 检测。录完一定要停止 track 释放设备。\n\n---\n\n<a id=\"FB-51-CO-A-014\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-013"
+    },
+    {
+      "id": "FB-51-CO-A-014",
+      "title": "Web Audio API 如何处理音频可视化？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Web Audio",
+        "可视化",
+        "AnalyserNode",
+        "FFT",
+        "频谱"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何使用 Web Audio API 获取音频的频率数据，并在 Canvas 上绘制频谱图。",
+      "answer": "音频可视化的核心是使用 `AnalyserNode` 提取时域或频域数据，然后在 Canvas 上绘制。\n\n基本流程：\n\n```javascript\nconst audioCtx = new (window.AudioContext || window.webkitAudioContext)();\nconst audioElement = document.querySelector('audio');\n\n// 创建源节点\nconst source = audioCtx.createMediaElementSource(audioElement);\n\n// 创建分析节点\nconst analyser = audioCtx.createAnalyser();\nanalyser.fftSize = 256;\n\n// 连接：源 -> 分析器 -> 输出\nsource.connect(analyser);\nanalyser.connect(audioCtx.destination);\n```\n\n绘制频谱：\n\n```javascript\nconst canvas = document.querySelector('canvas');\nconst ctx = canvas.getContext('2d');\nconst bufferLength = analyser.frequencyBinCount; // fftSize / 2\nconst dataArray = new Uint8Array(bufferLength);\n\nfunction draw() {\n  requestAnimationFrame(draw);\n\n  analyser.getByteFrequencyData(dataArray);\n\n  ctx.fillStyle = '#000';\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n  const barWidth = (canvas.width / bufferLength) * 2.5;\n  let barHeight;\n  let x = 0;\n\n  for (let i = 0; i < bufferLength; i++) {\n    barHeight = dataArray[i] / 255 * canvas.height;\n    ctx.fillStyle = `rgb(${barHeight + 100}, 50, 50)`;\n    ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);\n    x += barWidth + 1;\n  }\n}\n\naudioElement.addEventListener('play', () => {\n  audioCtx.resume();\n  draw();\n});\n```\n\n关键 API：\n\n| 方法 | 说明 |\n|------|------|\n| `getByteFrequencyData` | 获取频域数据，范围 0-255 |\n| `getFloatFrequencyData` | 获取频域数据，单位为 dB |\n| `getByteTimeDomainData` | 获取时域波形数据 |\n| `getFloatTimeDomainData` | 获取时域波形浮点数据 |\n\n`fftSize` 说明：\n- 值越大，频谱分辨率越高，但时间精度越低。\n- 必须是 2 的幂次方，如 256、512、1024、2048。\n- `frequencyBinCount = fftSize / 2`。\n\n最佳实践：\n- 在 `requestAnimationFrame` 中绘制，和屏幕刷新同步。\n- 音频播放前需要用户交互恢复 AudioContext。\n- 低频到高频的数据按 index 递增，可据此做分频色彩映射。",
+      "scoring": "- 能写出 AnalyserNode 创建和连接（40%）\n- 能用 getByteFrequencyData 获取数据（30%）\n- 能在 Canvas 上绘制频谱（30%）",
+      "mistakes": "- 忘记调用 audioCtx.resume()，导致没有声音。\n- fftSize 设置不是 2 的幂次方。\n- 没有连接 analyser 到 destination，导致只有可视化没有声音。",
+      "followUps": "- 如何实现波形图而不是频谱图？\n- 可视化性能差时如何优化？",
+      "related": "- [FB-51-CO-B-005 AudioContext 是什么](#FB-51-CO-B-005)\n- [FB-51-FS-P-023 AudioWorklet 与 ScriptProcessorNode](#FB-51-FS-P-023)",
+      "resources": "- [MDN - AnalyserNode](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode)\n- [MDN - Visualizations with Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Visualizations_with_Web_Audio_API)",
+      "oralAnswer": "> 音频可视化要用 AnalyserNode。先创建 AudioContext，把 audio 元素用 createMediaElementSource 接到分析节点上，再连到 destination。分析节点设置 fftSize 决定频谱精度，然后用 getByteFrequencyData 拿到 0 到 255 的频率数据，在 requestAnimationFrame 里用 Canvas 画成柱状图。记得用户交互后调用 audioCtx.resume()，不然没声音。\n\n---\n\n<a id=\"FB-51-CO-A-015\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-014"
+    },
+    {
+      "id": "FB-51-CO-A-015",
+      "title": "内容保护 DRM 在前端有哪些常见方案？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "DRM",
+        "内容保护",
+        "Widevine",
+        "FairPlay",
+        "PlayReady"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明前端视频内容保护中 DRM 的基本概念，以及常见的浏览器端 DRM 方案。",
+      "answer": "DRM（Digital Rights Management，数字版权管理）用于保护数字内容不被未授权复制、传播或播放。前端 DRM 的核心是加密视频流，并通过许可证服务器控制解密密钥的分发。\n\n浏览器端 DRM 标准：\n\n**EME（Encrypted Media Extensions）**：\n- W3C 标准 API，允许 Web 应用与内容解密模块（CDM）交互。\n- `navigator.requestMediaKeySystemAccess()` 用于检测和选择 CDM。\n- 不直接处理解密，由浏览器内置的 CDM 完成。\n\n常见 DRM 方案：\n\n| 方案 | 厂商 | 支持平台 | 关键系统 |\n|------|------|---------|---------|\n| Widevine | Google | Chrome、Firefox、Android | Widevine CDM |\n| FairPlay | Apple | Safari、iOS、tvOS | FairPlay Streaming |\n| PlayReady | Microsoft | Edge、Windows、Xbox | PlayReady CDM |\n\n前端基本流程：\n\n```javascript\nconst config = [{\n  initDataTypes: ['cenc'],\n  audioCapabilities: [{ contentType: 'audio/mp4;codecs=\"mp4a.40.2\"' }],\n  videoCapabilities: [{ contentType: 'video/mp4;codecs=\"avc1.42E01E\"' }],\n}];\n\nconst access = await navigator.requestMediaKeySystemAccess('com.widevine.alpha', config);\nconst keys = await access.createMediaKeys();\n```\n\n加密流程：\n\n```text\n原始视频 -> 加密打包（CENC/Common Encryption）-> 分发加密流\n播放器请求许可证 -> 许可证服务器验证用户权限 -> 返回解密密钥\nCDM 解密 -> 解码渲染\n```\n\n最佳实践：\n- 使用 DASH / HLS 配合 CENC 通用加密，实现一套内容多 DRM 分发。\n- 对许可证请求做用户身份校验和防止共享。\n- 结合 HTTPS、CORS、Token 验证增强安全性。",
+      "scoring": "- 能说明 DRM 通过加密和许可证保护内容（30%）\n- 能列举 Widevine/FairPlay/PlayReady 三种方案及平台（40%）\n- 能说明 EME API 的作用（30%）",
+      "mistakes": "- 认为前端 JS 直接持有解密密钥。\n- 混淆 DRM 和简单防盗链（Referer、Token）。\n- 认为一种 DRM 可以覆盖所有浏览器。",
+      "followUps": "- DRM 和 CENC 通用加密有什么关系？\n- 如何防止录屏和浏览器开发者工具抓取？",
+      "related": "- [FB-51-CO-P-019 Widevine/FairPlay/PlayReady 对比](#FB-51-CO-P-019)\n- [FB-51-SD-R-029 支持 DRM 的商业视频播放器安全架构](#FB-51-SD-R-029)",
+      "resources": "- [MDN - Encrypted Media Extensions](https://developer.mozilla.org/en-US/docs/Web/API/Encrypted_Media_Extensions_API)\n- [W3C - EME](https://www.w3.org/TR/encrypted-media/)",
+      "oralAnswer": "> DRM 就是数字版权管理，保护视频不被随便下载或传播。浏览器里通过 EME 标准和 CDM 内容解密模块来工作。常见的方案有 Google 的 Widevine 支持 Chrome 和 Android，Apple 的 FairPlay 支持 Safari 和 iOS，Microsoft 的 PlayReady 支持 Edge 和 Windows。视频流是加密的，播放器通过许可证服务器拿到密钥才能解密播放，密钥不会直接暴露给前端 JS。\n\n---\n\n<a id=\"FB-51-CO-A-016\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-015"
+    },
+    {
+      "id": "FB-51-CO-A-016",
+      "title": "Web Codecs API 解决了什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Web Codecs",
+        "编解码",
+        "VideoFrame",
+        "EncodedVideoChunk",
+        "低延迟"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释 Web Codecs API 的作用，以及它相比传统 video 标签和 MSE 的优势。",
+      "answer": "Web Codecs API 是一组浏览器底层 API，允许 Web 应用直接访问系统的音视频编解码器，进行编码、解码、图像格式转换等操作。\n\n核心接口：\n\n| 接口 | 作用 |\n|------|------|\n| `VideoDecoder` | 解码压缩视频帧为 `VideoFrame` |\n| `VideoEncoder` | 把 `VideoFrame` 编码为压缩数据 |\n| `AudioDecoder` / `AudioEncoder` | 音频编解码 |\n| `EncodedVideoChunk` / `EncodedAudioChunk` | 表示已编码的数据块 |\n| `VideoFrame` | 表示一帧解码后的图像，可绘制到 Canvas |\n\n相比 `<video>` 和 MSE 的优势：\n\n1. **低延迟**：\n   - 不经过播放器缓冲和 demuxer 的完整管线，可直接控制每一帧。\n   - 适合云游戏、视频编辑、实时处理。\n\n2. **细粒度控制**：\n   - 可以逐帧解码、编码、处理。\n   - 支持把 `VideoFrame` 直接传入 WebGL、Canvas、WebRTC。\n\n3. **灵活性**：\n   - 不依赖容器格式，可直接处理裸码流。\n   - 支持自定义协议和私有封装。\n\n基本解码示例：\n\n```javascript\nconst decoder = new VideoDecoder({\n  output: (frame) => {\n    ctx.drawImage(frame, 0, 0);\n    frame.close();\n  },\n  error: (e) => console.error(e),\n});\n\ndecoder.configure({ codec: 'avc1.42E01E' });\ndecoder.decode(new EncodedVideoChunk({\n  type: 'key',\n  timestamp: 0,\n  data: encodedData,\n}));\n```\n\n最佳实践：\n- 使用 `VideoFrame.close()` 及时释放资源，避免内存泄漏。\n- 生产环境注意浏览器支持度，Chrome 86+ 开始支持。\n- 结合 WebTransport 或 WebRTC 可实现超低延迟传输。",
+      "scoring": "- 能说明 Web Codecs 提供底层编解码能力（35%）\n- 能列举 VideoDecoder/VideoEncoder 等核心接口（35%）\n- 能对比 video/MSE 说明低延迟和细粒度控制优势（30%）",
+      "mistakes": "- 认为 Web Codecs 可以替代 video 标签的所有场景。\n- 忘记关闭 VideoFrame 导致内存泄漏。\n- 忽略浏览器兼容性和安全上下文要求。",
+      "followUps": "- Web Codecs 和 WebAssembly 软解相比有什么优劣？\n- Web Codecs 在云游戏场景如何配合 WebTransport 使用？",
+      "related": "- [FB-51-CD-P-020 requestVideoFrameCallback 精确帧处理](#FB-51-CD-P-020)\n- [FB-51-SD-R-026 低延迟直播系统前端方案](#FB-51-SD-R-026)",
+      "resources": "- [MDN - Web Codecs API](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API)\n- [W3C - WebCodecs](https://www.w3.org/TR/webcodecs/)",
+      "oralAnswer": "> Web Codecs API 让前端可以直接调用系统的音视频编解码器，比如 VideoDecoder、VideoEncoder。相比 video 标签和 MSE，它能逐帧控制解码和编码，延迟更低，适合云游戏、视频编辑这些场景。解码出来的 VideoFrame 可以直接画到 Canvas 或 WebGL 上。用完记得 close 释放，不然容易内存泄漏。\n\n\n---",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-016"
+    },
+    {
+      "id": "FB-51-FS-P-017",
+      "title": "HLS 直播低延迟优化方案（LL-HLS）的原理是什么？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "LL-HLS",
+        "低延迟直播",
+        "HLS",
+        "fMP4",
+        "CMAF"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请解释 HLS 直播延迟高的原因，以及 LL-HLS 如何通过协议优化降低延迟。",
+      "answer": "**传统 HLS 直播延迟高的原因**：\n\n1. **分片时长较大**：\n   - 传统 HLS 推荐分片时长 6-10 秒。\n   - 播放器通常需要缓存 3 个分片才开始播放，延迟可达 18-30 秒。\n\n2. **分片完全生成后才能下载**：\n   - 播放器必须等待整个 TS 分片生成并上传到 CDN 后才能下载。\n   - 这个等待时间直接累加到延迟中。\n\n3. **m3u8 更新频率低**：\n   - 播放器按固定间隔轮询 m3u8，新分片信息不能即时获取。\n\n**LL-HLS（Low-Latency HLS）优化原理**：\n\n1. **更短的分片 / 部分分片（Partial Segment）**：\n   - 分片可以继续细分为多个 Partial Segment，每个约 200ms-1s。\n   - 播放器无需等待完整分片生成，可以边生成边下载。\n\n2. **阻塞式 m3u8 加载（Blocking Playlist Reload）**：\n   - 播放器请求 m3u8 时，服务器保持连接阻塞，直到有新分片信息才返回。\n   - 减少轮询空转，更快拿到最新分片。\n\n3. **预加载提示（Preload Hints）**：\n   - m3u8 中通过 `#EXT-X-PRELOAD-HINT` 预告即将生成的分片。\n   - 播放器可以提前发起 HTTP 请求，分片一生成即可下载。\n\n4. **报道分片（Report）**：\n   - 服务器主动推送分片生成事件，减少轮询延迟。\n\n5. **使用 fMP4 替代 TS**：\n   - fMP4 更适合低延迟场景，与 CMAF 标准兼容，可同时服务 HLS 和 DASH。\n\nLL-HLS m3u8 示例片段：\n\n```text\n#EXTM3U\n#EXT-X-VERSION:10\n#EXT-X-TARGETDURATION:4\n#EXT-X-PART-INF:PART-TARGET=0.5\n\n#EXT-X-PART:DURATION=0.5,URI=\"segment0_part0.m4s\"\n#EXT-X-PART:DURATION=0.5,URI=\"segment0_part1.m4s\"\n#EXTINF:1.0,\nsegment0.m4s\n\n#EXT-X-PRELOAD-HINT:TYPE=PART,URI=\"segment0_part2.m4s\"\n```\n\n延迟对比：\n\n| 方案 | 典型延迟 |\n|------|---------|\n| 传统 HLS | 10-30 秒 |\n| LL-HLS | 2-8 秒 |\n| WebRTC / WebTransport | < 1 秒 |\n\n最佳实践：\n- 对端侧播放器使用支持 LL-HLS 的库，如 hls.js 1.0+、Video.js 7+。\n- 服务端需要支持阻塞加载和快速生成 Partial Segment。\n- 极低延迟场景考虑 WebRTC 或 WebTransport 替代 HLS。",
+      "scoring": "- 能分析传统 HLS 延迟高的原因（30%）\n- 能说明 Partial Segment、Blocking Reload、Preload Hint 三个核心机制（40%）\n- 能对比 LL-HLS 和其他低延迟方案的延迟量级（30%）",
+      "mistakes": "- 认为 LL-HLS 只是缩短分片时长。\n- 忽略服务端需要支持阻塞加载和新 m3u8 语义。\n- 认为 LL-HLS 可以替代 WebRTC 做超低延迟互动直播。",
+      "followUps": "- LL-HLS 和 LL-DASH 有什么异同？\n- 阻塞式 m3u8 加载对服务端连接数有什么影响？",
+      "related": "- [FB-51-CO-A-009 HLS 的 m3u8 文件结构](#FB-51-CO-A-009)\n- [FB-51-SD-R-026 低延迟直播系统前端方案](#FB-51-SD-R-026)",
+      "resources": "- [Apple - HLS Authoring Specification](https://developer.apple.com/documentation/http_live_streaming/hls_authoring_specification_for_apple_devices)\n- [hls.js - Low-Latency HLS](https://github.com/video-dev/hls.js/blob/master/docs/API.md#low-latency-mode)",
+      "oralAnswer": "> 传统 HLS 延迟高主要是因为分片长，播放器要等 3 个分片才开始播，而且必须等整个分片生成好才能下载。LL-HLS 把分片再切成 Partial Segment，大概几百毫秒一个，播放器不用等完整分片；同时用阻塞式 m3u8 加载，服务器有新分片再返回，减少轮询；还有 Preload Hint 让播放器提前请求。配合 fMP4 可以把延迟降到 2 到 8 秒。但要超低延迟，比如互动直播，还是 WebRTC 更合适。\n\n---\n\n<a id=\"FB-51-PE-P-018\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-FS-P-017"
+    },
+    {
+      "id": "FB-51-PE-P-018",
+      "title": "WebRTC 中的延迟、抖动和拥塞控制如何实现？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "WebRTC",
+        "延迟",
+        "抖动",
+        "拥塞控制",
+        "JitterBuffer",
+        "GCC"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请深入说明 WebRTC 中影响实时音视频质量的关键因素（延迟、抖动、丢包），以及前端/端侧如何配合进行拥塞控制和优化。",
+      "answer": "WebRTC 实时音视频质量主要受三个网络指标影响：\n\n1. **延迟（Latency）**：\n   - 端到端音频/视频传输时间。\n   - 目标通常 < 400ms，互动场景 < 200ms。\n\n2. **抖动（Jitter）**：\n   - 数据包到达时间的不稳定。\n   - 需要通过 Jitter Buffer 吸收抖动，平滑播放。\n\n3. **丢包（Packet Loss）**：\n   - 网络拥塞或链路质量差导致数据包丢失。\n   - WebRTC 使用 NACK、FEC、PLC 等机制恢复。\n\n**关键技术机制**：\n\n**Jitter Buffer（抖动缓冲区）**：\n- 接收端缓存一定数量的音频/视频包，等齐后再播放。\n- 缓冲越大，抗抖动能力越强，但延迟越大。\n- WebRTC 会动态调整 Jitter Buffer 大小。\n\n**拥塞控制（Congestion Control）**：\n- WebRTC 使用 GCC（Google Congestion Control）算法。\n- 结合延迟梯度（delay-based）和丢包（loss-based）两种信号估计带宽。\n- 根据带宽动态调整编码码率和分辨率。\n\n```text\n发送端 -> 探测网络 -> 接收端反馈 TMMBR/REMB/Transport-CC -> 发送端调整码率\n```\n\n**前向纠错 FEC 与丢包重传 NACK**：\n- FEC：发送冗余数据，少量丢包可自行恢复。\n- NACK：接收端发现丢包后请求重传。\n- PLC（Packet Loss Concealment）：音频丢包时插值补偿。\n\n**前端可做的优化**：\n\n| 方向 | 措施 |\n|------|------|\n| 采集 | 降低分辨率、帧率，减少上行码率 |\n| 编码 | 使用动态码率，配合拥塞控制反馈 |\n| 渲染 | 合理设置 Jitter Buffer，平衡延迟与流畅 |\n| 网络 | 部署边缘 TURN，优化路由 |\n| 体验 | 弱网时降级为音频优先、降低分辨率 |\n\n最佳实践：\n- 使用 `RTCRtpSender.setParameters` 动态调整编码参数。\n- 通过 `getStats()` 获取实时统计信息，监控延迟、抖动、丢包。\n\n```javascript\nconst stats = await pc.getStats();\nstats.forEach(report => {\n  if (report.type === 'inbound-rtp') {\n    console.log('packetLoss:', report.packetsLost / report.packetsReceived);\n    console.log('jitter:', report.jitter);\n  }\n});\n```",
+      "scoring": "- 能分析延迟、抖动、丢包的影响（30%）\n- 能说明 Jitter Buffer 和 GCC 拥塞控制原理（35%）\n- 能列举 FEC/NACK/PLC 等恢复机制（20%）\n- 能通过 getStats 做监控（15%）",
+      "mistakes": "- 认为 WebRTC 的延迟只由网络决定，忽略编解码和缓冲区延迟。\n- 把 Jitter Buffer 调得过大，导致延迟增加。\n- 弱网时不做任何降级，导致卡顿和花屏。",
+      "followUps": "- SVC（可伸缩视频编码）在 WebRTC 弱网中有什么作用？\n- Simulcast 和单流自适应有什么区别？",
+      "related": "- [FB-51-CO-A-011 WebRTC 建立连接的基本流程](#FB-51-CO-A-011)\n- [FB-51-SD-R-026 低延迟直播系统前端方案](#FB-51-SD-R-026)",
+      "resources": "- [WebRTC.org - Congestion Control](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/congestion_controller/)\n- [RFC 8698 - Test Cases for Evaluating RCC](https://datatracker.ietf.org/doc/html/rfc8698)",
+      "oralAnswer": "> WebRTC 里影响质量的主要有三个：延迟、抖动、丢包。延迟是端到端传输时间；抖动是包到达时间不稳定，需要用 Jitter Buffer 吸收；丢包要靠 FEC 冗余、NACK 重传、PLC 插值来恢复。拥塞控制主要用 GCC 算法，结合延迟变化和丢包情况估计带宽，然后动态调整码率。前端可以通过 getStats 监控这些指标，弱网时降分辨率、降帧率，甚至优先保音频。\n\n---\n\n<a id=\"FB-51-CO-P-019\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-P-018"
+    },
+    {
+      "id": "FB-51-CO-P-019",
+      "title": "Widevine、FairPlay、PlayReady 三种 DRM 方案有什么区别？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "DRM",
+        "Widevine",
+        "FairPlay",
+        "PlayReady",
+        "EME",
+        "CDM"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请对比 Widevine、FairPlay、PlayReady 三种主流 DRM 方案，包括支持平台、安全级别和前端接入方式。",
+      "answer": "三种 DRM 分别对应 Google、Apple、Microsoft 的生态系统，浏览器端都通过 EME 与 CDM 交互。\n\n| 维度 | Widevine | FairPlay | PlayReady |\n|------|----------|----------|-----------|\n| 厂商 | Google | Apple | Microsoft |\n| 主要平台 | Chrome、Firefox、Android、Android TV | Safari、iOS、macOS、tvOS | Edge、Windows、Xbox、部分 Smart TV |\n| EME Key System | `com.widevine.alpha` | `com.apple.fps.1_0` | `com.microsoft.playready` |\n| CDM | Widevine CDM | FairPlay Streaming | PlayReady CDM |\n| 安全级别 | L1（硬件解密）、L2（软件解密）、L3 | 硬件安全 + SPC 证书 | SL2000、SL3000 等 |\n| 流媒体格式 | DASH / HLS + CENC | HLS + SAMPLE-AES | DASH / HLS + CENC |\n| 许可证服务器 | 自建或第三方 | Apple FPS Server | 自建或 Azure |\n\n**安全级别说明**：\n\n- **Widevine L1**：解密和渲染都在 TEE（可信执行环境）中，安全性最高。\n- **Widevine L2**：解密在 TEE，渲染在普通环境。\n- **Widevine L3**：纯软件解密，安全性最低，但兼容性最好。\n\n**前端接入差异**：\n\n**Widevine**：\n- 使用标准 EME 流程。\n- 许可证请求直接发往许可证服务器。\n\n```javascript\nconst access = await navigator.requestMediaKeySystemAccess('com.widevine.alpha', config);\nconst keys = await access.createMediaKeys();\n```\n\n**FairPlay**：\n- 需要额外处理 SPC（Server Playback Context）和 CKC（Content Key Context）。\n- 需要向 Apple 申请 FPS 证书。\n- 通常配合 HLS + SAMPLE-AES。\n\n**PlayReady**：\n- Edge 原生支持 PlayReady。\n- 许可证请求格式为 PlayReady Object。\n- 常与 Windows / Xbox 生态结合。\n\n最佳实践：\n- 商业视频平台通常同时集成三种 DRM，根据浏览器选择对应方案。\n- 使用 Shaka Player、Bitmovin、THEOplayer 等播放器简化多 DRM 接入。\n- 对 L3 设备进行风险提示或限制高清内容播放。",
+      "scoring": "- 能对应三个方案到各自厂商和主要平台（30%）\n- 能说明 Key System 和安全级别差异（30%）\n- 能说明 FairPlay 需要额外证书和 SPC/CKC 流程（20%）\n- 能给出多 DRM 同时接入的建议（20%）",
+      "mistakes": "- 认为只要集成一种 DRM 就能覆盖所有浏览器。\n- 混淆 CENC 通用加密和各家 DRM 的关系。\n- 忽略不同安全级别对高清内容的限制。",
+      "followUps": "- 如何判断当前浏览器支持哪种 DRM？\n- DRM 和 ClearKey 有什么区别？",
+      "related": "- [FB-51-CO-A-015 前端 DRM 常见方案](#FB-51-CO-A-015)\n- [FB-51-SD-R-029 支持 DRM 的商业视频播放器安全架构](#FB-51-SD-R-029)",
+      "resources": "- [Google - Widevine](https://www.widevine.com/)\n- [Apple - FairPlay Streaming](https://developer.apple.com/streaming/fps/)\n- [Microsoft - PlayReady](https://learn.microsoft.com/en-us/playready/)",
+      "oralAnswer": "> 三种 DRM 分别对应三个大厂。Widevine 是 Google 的，支持 Chrome、Firefox、Android；FairPlay 是 Apple 的，支持 Safari、iOS、tvOS；PlayReady 是微软的，支持 Edge、Windows、Xbox。浏览器里都通过 EME 和各自的 CDM 交互。Widevine 分 L1、L2、L3 安全级别，L1 是硬件解密最安全。FairPlay 接入最麻烦，要向 Apple 申请证书，处理 SPC 和 CKC。商业平台一般要三种都接，根据浏览器自动选择。\n\n---\n\n<a id=\"FB-51-CD-P-020\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-P-019"
+    },
+    {
+      "id": "FB-51-CD-P-020",
+      "title": "如何用 requestVideoFrameCallback 实现精确的视频帧处理？",
+      "type": "CD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "requestVideoFrameCallback",
+        "RVFC",
+        "帧同步",
+        "Canvas",
+        "性能优化"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请说明 `requestVideoFrameCallback`（RVFC）的作用，并写出用它实现视频帧精准同步绘制的代码。",
+      "answer": "`requestVideoFrameCallback` 是 `<video>` 元素的专用回调，它在视频帧实际提交给合成器时触发，比 `requestAnimationFrame` 更准确。\n\n与 `requestAnimationFrame` 的区别：\n\n| 维度 | requestAnimationFrame | requestVideoFrameCallback |\n|------|----------------------|---------------------------|\n| 触发时机 | 显示器刷新 | 视频帧提交 |\n| 同步对象 | 显示器 | 视频帧率 |\n| 回调参数 | DOMHighResTimeStamp | metadata（含 mediaTime、presentedFrames 等） |\n| 丢帧感知 | 无 | 可获取 presentedFrames、expectedDisplayTime |\n| 适用场景 | 一般动画 | 视频帧处理、特效、字幕同步 |\n\n基本用法：\n\n```javascript\nconst video = document.querySelector('video');\nconst canvas = document.querySelector('canvas');\nconst ctx = canvas.getContext('2d');\n\nfunction drawFrame(now, metadata) {\n  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);\n\n  // 精准字幕同步：metadata.mediaTime 表示当前帧的媒体时间\n  renderSubtitle(metadata.mediaTime);\n\n  // 继续请求下一帧\n  video.requestVideoFrameCallback(drawFrame);\n}\n\nvideo.requestVideoFrameCallback(drawFrame);\n```\n\nmetadata 字段：\n\n```javascript\n{\n  mediaTime: 12.345,        // 当前帧媒体时间\n  presentedFrames: 370,     // 已呈现帧数\n  expectedDisplayTime: ..., // 预计显示时间\n  width: 1920,              // 帧宽\n  height: 1080,             // 帧高\n}\n```\n\n结合 Canvas 做滤镜处理：\n\n```javascript\nfunction processFrame(now, metadata) {\n  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);\n\n  // 获取像素数据做处理\n  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);\n  applyGrayscale(imageData.data);\n  ctx.putImageData(imageData, 0, 0);\n\n  video.requestVideoFrameCallback(processFrame);\n}\n```\n\n最佳实践：\n- 视频帧处理优先使用 RVFC，避免 rAF 和视频帧率不匹配导致的重复绘制或丢帧。\n- 对像素级处理使用 WebGL / WebGPU 比 2D Canvas getImageData 性能更好。\n- 注意浏览器支持度：Chrome 83+、Edge 83+、部分 Firefox。",
+      "scoring": "- 能说明 RVFC 相比 rAF 的帧同步优势（30%）\n- 能写出 requestVideoFrameCallback 循环绘制（40%）\n- 能利用 metadata.mediaTime 做同步处理（30%）",
+      "mistakes": "- 在 rAF 中做视频帧处理，导致和实际视频帧不同步。\n- 忽略 RVFC 的浏览器兼容性。\n- 在回调中做大量同步计算，阻塞下一帧。",
+      "followUps": "- RVFC 和 HTMLVideoElement.requestVideoFrameCallback 与 Web Codecs 的 VideoFrame 如何配合？\n- 如何检测和处理 RVFC 丢帧？",
+      "related": "- [FB-51-CO-B-004 Canvas 绘制视频帧](#FB-51-CO-B-004)\n- [FB-51-CO-A-016 Web Codecs API](#FB-51-CO-A-016)",
+      "resources": "- [W3C - requestVideoFrameCallback](https://wicg.github.io/video-rvfc/)\n- [Chrome Developers - requestVideoFrameCallback](https://developer.chrome.com/blog/requestvideoframecallback/)",
+      "oralAnswer": "> requestVideoFrameCallback 是 video 元素专用的回调，比 requestAnimationFrame 更准，因为它是在视频帧真正要显示的时候触发，回调里还能拿到 metadata，比如 mediaTime 当前帧时间、presentedFrames 已显示帧数。用它来做 Canvas 绘制、字幕同步、滤镜处理都很合适。用法就是 video.requestVideoFrameCallback(drawFrame)，在回调里继续请求下一帧。\n\n---\n\n<a id=\"FB-51-PE-P-021\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CD-P-020"
+    },
+    {
+      "id": "FB-51-PE-P-021",
+      "title": "图片和视频的前端压缩方案对比？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "图片压缩",
+        "视频压缩",
+        "Canvas",
+        "WebP",
+        "ffmpeg.wasm",
+        "上传优化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请对比前端图片压缩和视频压缩的常见方案，说明各自的实现方式、优缺点和适用场景。",
+      "answer": "**图片压缩方案**：\n\n| 方案 | 实现方式 | 优点 | 缺点 |\n|------|---------|------|------|\n| Canvas 压缩 | drawImage 后 toBlob/toDataURL | 浏览器原生，兼容好 | 格式受限，质量不可控 |\n| WebP 编码 | canvas.toBlob('image/webp') | 压缩率高 | 部分浏览器不支持 |\n| 第三方库 | compressorjs、browser-image-compression | 功能丰富 | 增加包体积 |\n| Web Worker | 在 Worker 中处理 | 不阻塞主线程 | 通信有开销 |\n\nCanvas 压缩示例：\n\n```javascript\nfunction compressImage(file, maxWidth = 1280, quality = 0.8) {\n  return new Promise((resolve) => {\n    const img = new Image();\n    img.onload = () => {\n      const canvas = document.createElement('canvas');\n      const scale = Math.min(1, maxWidth / img.width);\n      canvas.width = img.width * scale;\n      canvas.height = img.height * scale;\n      const ctx = canvas.getContext('2d');\n      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);\n      canvas.toBlob(resolve, 'image/jpeg', quality);\n    };\n    img.src = URL.createObjectURL(file);\n  });\n}\n```\n\n**视频压缩方案**：\n\n| 方案 | 实现方式 | 优点 | 缺点 |\n|------|---------|------|------|\n| Canvas + MediaRecorder | 抽帧后用 Canvas 绘制再录制 | 纯前端 | 画质损失大、速度慢 |\n| ffmpeg.wasm | WebAssembly 版 FFmpeg | 功能强大、格式多 | 包体积大、性能有限 |\n| 服务端压缩 | 上传到服务端转码 | 质量高、性能好 | 依赖后端、上传耗时 |\n| WebCodecs | 浏览器原生编解码 | 速度快 | 兼容性和功能有限 |\n\nffmpeg.wasm 压缩示例：\n\n```javascript\nconst { FFmpeg } = FFmpegWASM;\nconst ffmpeg = new FFmpeg();\nawait ffmpeg.load();\n\nawait ffmpeg.writeFile('input.mp4', await fetchFile(file));\nawait ffmpeg.exec(['-i', 'input.mp4', '-vcodec', 'libx264', '-crf', '28', 'output.mp4']);\nconst data = await ffmpeg.readFile('output.mp4');\n```\n\n对比总结：\n\n- **图片压缩**：前端方案成熟，Canvas 压缩足够应对大多数上传场景。\n- **视频压缩**：前端压缩能力有限，简单场景可用 Canvas + MediaRecorder，高质量压缩建议后端处理或 ffmpeg.wasm。\n- **通用原则**：压缩前尽量读取文件元数据，避免无效处理；大文件使用分片上传和断点续传。\n\n最佳实践：\n- 图片上传前先压缩和转换格式（如 JPEG、WebP）。\n- 视频压缩考虑服务端预转码 + 多码率自适应。\n- 压缩任务尽量放在 Web Worker 或 WASM 中，避免阻塞 UI。",
+      "scoring": "- 能对比图片压缩的 Canvas、WebP、第三方库方案（35%）\n- 能对比视频压缩的 Canvas+MediaRecorder、ffmpeg.wasm、服务端方案（35%）\n- 能根据场景给出选型建议（30%）",
+      "mistakes": "- 用 Canvas 压缩视频期望达到专业转码质量。\n- 不考虑 Web Worker，导致压缩时页面卡顿。\n- 对所有文件使用同一压缩参数，忽略文件大小和分辨率差异。",
+      "followUps": "- 如何在压缩过程中显示进度？\n- 如何在前端判断文件是否还需要压缩？",
+      "related": "- [FB-51-CD-A-012 用 Canvas 实现视频截图](#FB-51-CD-A-012)\n- [FB-51-SD-R-027 浏览器端音视频剪辑工具架构](#FB-51-SD-R-027)",
+      "resources": "- [MDN - HTMLCanvasElement.toBlob](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)\n- [ffmpeg.wasm 文档](https://ffmpegwasm.netlify.app/)",
+      "oralAnswer": "> 图片压缩前端比较成熟，常用 Canvas 画小之后 toBlob 输出 JPEG 或 WebP，也可以用 compressorjs 这类库。视频压缩就复杂一些，简单压缩可以抽帧到 Canvas 再 MediaRecorder 录制，但质量一般；专业一点用 ffmpeg.wasm，在浏览器里跑 FFmpeg，功能强但包大、慢；高质量还是建议传服务端转码。压缩任务最好放 Worker 里，别卡主线程。\n\n---\n\n<a id=\"FB-51-SC-P-022\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-P-021"
+    },
+    {
+      "id": "FB-51-SC-P-022",
+      "title": "如何实现一个支持多音轨切换的视频播放器？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "多音轨",
+        "音频切换",
+        "MSE",
+        "HLS",
+        "DASH",
+        "MediaSource"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计一个支持多音轨切换的网页视频播放器，说明前端如何实现音轨列表获取、切换和无缝衔接。",
+      "answer": "多音轨切换常见于多语言影视、导演评论、不同解说版本等场景。\n\n**整体方案**：\n\n1. **内容准备阶段**：\n   - 视频使用 HLS 或 DASH 封装，每个音轨作为独立 media playlist（HLS）或 Adaptation Set（DASH）。\n   - 或者使用 MSE 手动管理多个音频 SourceBuffer。\n\n2. **音轨列表获取**：\n   - 解析 m3u8 中的 `#EXT-X-MEDIA` 标签（HLS）。\n   - 解析 mpd 中的 `<AdaptationSet>`（DASH）。\n\nHLS 多音轨示例：\n\n```text\n#EXTM3U\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"中文\",DEFAULT=YES,URI=\"audio_cn.m3u8\"\n#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",NAME=\"English\",URI=\"audio_en.m3u8\"\n#EXT-X-STREAM-INF:BANDWIDTH=2800000,AUDIO=\"audio\"\nvideo.m3u8\n```\n\n3. **切换实现**：\n   - 使用播放器库（hls.js、shaka-player、dash.js）时，调用其音频 track API。\n   - 自定义 MSE 实现时，切换音频 SourceBuffer 的内容。\n\nhls.js 切换示例：\n\n```javascript\nhls.on(Hls.Events.MANIFEST_PARSED, (event, data) => {\n  const audioTracks = hls.audioTracks;\n  console.log(audioTracks); // [{ id, name, lang, default }, ...]\n});\n\n// 切换到第二个音轨\nhls.audioTrack = 1;\n```\n\n4. **无缝衔接**：\n   - 以当前视频时间戳为基准，从对应位置加载新音轨数据。\n   - 使用 MSE 的 `appendWindowStart` / `appendWindowEnd` 或 `timestampOffset` 对齐时间线。\n   - 保持旧音频 buffer 到当前播放位置，新音轨从下一分片开始填充。\n\n5. **UI 交互**：\n   - 提供音轨选择菜单，显示语言名称和当前选中状态。\n   - 切换时给出短暂 loading 提示，避免用户误以为卡顿。\n\n最佳实践：\n- 优先使用成熟播放器库处理多音轨，避免自己解析 m3u8 / mpd。\n- 切换音轨时保持视频连续播放，只替换音频轨道。\n- 考虑无障碍，给音轨菜单加 ARIA 属性和键盘操作。",
+      "scoring": "- 能说明 HLS/DASH 中多音轨的封装方式（30%）\n- 能说明如何获取和切换音轨（30%）\n- 能说明无缝衔接的时间对齐策略（25%）\n- 能考虑 UI 和无障碍（15%）",
+      "mistakes": "- 重新加载整个视频来切换音轨，导致播放中断。\n- 忽略音视频时间戳对齐，导致音画不同步。\n- 音轨切换后没有更新 UI 状态。",
+      "followUps": "- 多音轨和字幕轨道切换在实现上有什么异同？\n- 如果播放器使用 MSE，切换音轨时 SourceBuffer 怎么管理？",
+      "related": "- [FB-51-CO-B-007 WebVTT 与 SRT 区别](#FB-51-CO-B-007)\n- [FB-51-CP-P-024 MSE 在流媒体播放器中的作用](#FB-51-CP-P-024)",
+      "resources": "- [hls.js - audioTracks](https://github.com/video-dev/hls.js/blob/master/docs/API.md#audiotracks)\n- [DASH-IF - Multi-Track](https://dashif.org/docs/)",
+      "oralAnswer": "> 多音轨切换首先要内容层支持，比如 HLS 用 #EXT-X-MEDIA 声明多个音频，DASH 用多个 Adaptation Set。前端解析 manifest 拿到音轨列表，用户切换时只换音频轨道，不换视频。成熟播放器像 hls.js 有 audioTracks 和 audioTrack API 可以直接切。无缝衔接的关键是时间戳对齐，新音轨要从当前播放位置开始加载，可以用 MSE 的 timestampOffset 对齐。最好保持视频连续，只替换音频 buffer。\n\n---\n\n<a id=\"FB-51-FS-P-023\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SC-P-022"
+    },
+    {
+      "id": "FB-51-FS-P-023",
+      "title": "Web Audio 中的 AudioWorklet 和 ScriptProcessorNode 有什么区别？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Web Audio",
+        "AudioWorklet",
+        "ScriptProcessorNode",
+        "实时音频",
+        "Worker"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请对比 Web Audio API 中 AudioWorklet 和 ScriptProcessorNode 两种自定义音频处理节点，说明它们的优缺点和迁移建议。",
+      "answer": "两者都用于自定义音频处理，但实现机制有本质区别。\n\n| 维度 | ScriptProcessorNode | AudioWorklet |\n|------|---------------------|--------------|\n| 执行线程 | 主线程 | 独立的音频渲染线程（AudioWorkletGlobalScope） |\n| 延迟 | 高（128-2048 样本缓冲） | 低（固定 128 样本） |\n| 性能 | 主线程阻塞会导致爆音、卡顿 | 不阻塞主线程，更稳定 |\n| 现代性 | 已废弃，不推荐使用 | 现代标准推荐方案 |\n| 状态共享 | 可与主线程直接共享数据 | 通过 MessagePort 通信 |\n| 浏览器支持 | 广泛但已废弃 | Chrome 66+、Edge、Firefox 76+ |\n\n**ScriptProcessorNode 的问题**：\n- 运行在主线程，主线程繁忙时无法及时生成音频，导致爆音（glitch）。\n- 缓冲区大小不固定，延迟不可控。\n- Web Audio 规范已将其标记为 deprecated。\n\n**AudioWorklet 的优势**：\n- 在独立的音频渲染线程执行，和主线程解耦。\n- 固定 128 样本的处理块，保证低延迟。\n- 可以自定义 AudioParam、多输入输出、共享缓冲区。\n\nAudioWorklet 基本用法：\n\n```javascript\n// 注册 processor\nawait audioCtx.audioWorklet.addModule('noise-processor.js');\n\nconst noiseNode = new AudioWorkletNode(audioCtx, 'noise-processor');\nnoiseNode.connect(audioCtx.destination);\n```\n\n`noise-processor.js`：\n\n```javascript\nclass NoiseProcessor extends AudioWorkletProcessor {\n  process(inputs, outputs, parameters) {\n    const output = outputs[0];\n    for (let channel = 0; channel < output.length; channel++) {\n      const channelData = output[channel];\n      for (let i = 0; i < channelData.length; i++) {\n        channelData[i] = Math.random() * 2 - 1;\n      }\n    }\n    return true; // 保持节点活跃\n  }\n}\n\nregisterProcessor('noise-processor', NoiseProcessor);\n```\n\n迁移建议：\n- 新项目直接使用 AudioWorklet。\n- 旧项目中的 ScriptProcessorNode 应逐步迁移。\n- 需要与主线程通信时，使用 AudioWorkletNode.port.postMessage。",
+      "scoring": "- 能从线程模型对比两者（35%）\n- 能说明延迟和性能差异（30%）\n- 能写出 AudioWorklet 基本代码（20%）\n- 能给出迁移建议（15%）",
+      "mistakes": "- 在新项目中继续使用 ScriptProcessorNode。\n- 认为 AudioWorklet 也运行在主线程。\n- 在 process 方法中做耗时同步计算，导致音频线程阻塞。",
+      "followUps": "- AudioWorklet 如何与 WebAssembly 配合做高性能音频处理？\n- AudioWorklet 中如何处理 AudioParam 的参数渐变？",
+      "related": "- [FB-51-CO-B-005 AudioContext 是什么](#FB-51-CO-B-005)\n- [FB-51-CO-A-014 Web Audio 音频可视化](#FB-51-CO-A-014)",
+      "resources": "- [MDN - AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)\n- [Google - AudioWorklet](https://developers.google.com/web/updates/2017/12/audio-worklet)",
+      "oralAnswer": "> ScriptProcessorNode 是在主线程跑自定义音频处理的，主线程一卡就会爆音，已经被废弃了。AudioWorklet 是在独立的音频渲染线程里跑，延迟低、不卡主线程，是现在推荐的方式。用法是先用 audioCtx.audioWorklet.addModule 注册一个 processor 文件，然后创建 AudioWorkletNode。process 方法里处理 inputs 和 outputs，返回 true 表示保持活跃。新项目都应该用 AudioWorklet。\n\n---\n\n<a id=\"FB-51-CP-P-024\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-FS-P-023"
+    },
+    {
+      "id": "FB-51-CP-P-024",
+      "title": "MSE（Media Source Extensions）在流媒体播放器中的作用是什么？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "MSE",
+        "MediaSource",
+        "SourceBuffer",
+        "流媒体",
+        "HLS",
+        "DASH"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请深入说明 MSE 的作用和工作原理，并解释为什么 hls.js、dash.js 等播放器库需要依赖 MSE。",
+      "answer": "**MSE 的作用**：\n\nMSE（Media Source Extensions）是 W3C 标准，允许 JavaScript 动态构建媒体流并喂给 `<video>` 标签播放。它把传统 `<video src=\"...\">` 的被动播放模式，转变为由 JS 主动控制数据推送的模式。\n\n核心对象：\n\n| 对象 | 作用 |\n|------|------|\n| `MediaSource` | 媒体数据源，可以附加到 video 标签 |\n| `SourceBuffer` | 实际接收和解析媒体片段的缓冲区 |\n| `URL.createObjectURL(mediaSource)` | 生成 MediaSource 的 blob URL |\n\n基本流程：\n\n```javascript\nconst video = document.querySelector('video');\nconst mediaSource = new MediaSource();\nvideo.src = URL.createObjectURL(mediaSource);\n\nmediaSource.addEventListener('sourceopen', () => {\n  const sourceBuffer = mediaSource.addSourceBuffer('video/mp4; codecs=\"avc1.42E01E\"');\n\n  fetch('segment1.m4s')\n    .then(res => res.arrayBuffer())\n    .then(data => {\n      sourceBuffer.appendBuffer(data);\n    });\n});\n```\n\n**为什么 hls.js / dash.js 依赖 MSE**：\n\n1. **浏览器原生不支持 HLS/DASH**：\n   - 除了 Safari 原生支持 HLS，Chrome、Firefox、Edge 需要 JS 层解析 m3u8 / mpd。\n   - MSE 提供了把解析后的分片喂给 video 的入口。\n\n2. **自适应码率（ABR）**：\n   - MSE 允许 JS 根据网络状况动态切换不同码率的分片。\n   - 通过切换 SourceBuffer 中的数据实现无缝清晰度切换。\n\n3. **DRM 解密**：\n   - MSE 配合 EME，可以在 JS 层处理许可证请求后，把解密数据送入 SourceBuffer。\n\n4. **动态内容拼接**：\n   - 可以在播放过程中动态插入广告、精彩片段回看等内容。\n\nSourceBuffer 管理要点：\n\n| 操作 | 说明 |\n|------|------|\n| `addSourceBuffer(mimeType)` | 添加视频或音频 SourceBuffer |\n| `appendBuffer(data)` | 追加媒体数据 |\n| `remove(start, end)` | 移除已播放数据，控制内存 |\n| `timestampOffset` | 调整时间戳，实现拼接 |\n| `abort()` | 取消当前 append 操作 |\n\n最佳实践：\n- SourceBuffer 的 `update` 状态是异步的，append 和 remove 必须串行执行。\n- 定期 `remove` 已播放内容，避免内存无限增长。\n- 使用 `sourceBuffers[0].buffered` 监控当前缓冲区。",
+      "scoring": "- 能说明 MSE 让 JS 动态喂数据给 video（30%）\n- 能写出 MediaSource 和 SourceBuffer 基本用法（30%）\n- 能解释播放器库依赖 MSE 的原因（25%）\n- 能说明 SourceBuffer 状态管理和内存控制（15%）",
+      "mistakes": "- 在 sourceopen 事件外提前操作 SourceBuffer。\n- 并发调用 appendBuffer 导致错误。\n- 忘记 remove 旧数据，导致内存泄漏。",
+      "followUps": "- MSE 和 Web Codecs 有什么互补关系？\n- 多音轨切换时 SourceBuffer 如何管理？",
+      "related": "- [FB-51-CO-A-009 HLS 的 m3u8 文件结构](#FB-51-CO-A-009)\n- [FB-51-SC-P-022 支持多音轨切换的视频播放器](#FB-51-SC-P-022)\n- [FB-51-SD-R-025 多协议播放器架构](#FB-51-SD-R-025)",
+      "resources": "- [MDN - Media Source Extensions](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API)\n- [W3C - Media Source Extensions](https://www.w3.org/TR/media-source-2/)",
+      "oralAnswer": "> MSE 是浏览器标准，让 JavaScript 可以动态把媒体数据喂给 video 标签播放。核心是用 MediaSource 生成一个 blob URL 给 video.src，然后在 sourceopen 后用 addSourceBuffer 创建 SourceBuffer，用 appendBuffer 塞分片数据。hls.js、dash.js 这些库依赖 MSE 是因为除了 Safari，其他浏览器不原生支持 HLS/DASH，需要 JS 解析 m3u8/mpd 后再通过 MSE 播放。MSE 还能做 ABR 自适应码率、DRM 解密、动态插广告等。\n\n\n---",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-024"
+    },
+    {
+      "id": "FB-51-SD-R-025",
+      "title": "设计一个支持 HLS/DASH/WebRTC 的多协议播放器架构",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "播放器",
+        "HLS",
+        "DASH",
+        "WebRTC",
+        "MSE",
+        "架构设计"
+      ],
+      "frequency": "high",
+      "duration": "15-30 分钟",
+      "description": "请设计一个网页端视频播放器 SDK，要求同时支持 HLS、DASH、WebRTC 三种协议，并说明核心模块划分和协议切换策略。",
+      "answer": "**整体架构分层**：\n\n```text\n┌─────────────────────────────────────────┐\n│           Player UI / Controls          │\n├─────────────────────────────────────────┤\n│           Player Core API               │\n│  (load, play, pause, seek, switchStream)│\n├─────────────────────────────────────────┤\n│  Protocol Adapters  │  DRM / EME Module │\n│  HLS  DASH  WebRTC  │  Widevine/FairPlay│\n├─────────────────────────────────────────┤\n│      Buffer Manager  │  ABR Controller   │\n├─────────────────────────────────────────┤\n│      MSE Manager     │  MediaSource      │\n├─────────────────────────────────────────┤\n│      <video> Element / WebRTC Peer      │\n└─────────────────────────────────────────┘\n```\n\n**核心模块**：\n\n1. **Player Core API**：\n   - 统一对外接口：`load(url)`、`play()`、`pause()`、`seek(time)`、`destroy()`。\n   - 内部根据 URL 或配置选择对应 Protocol Adapter。\n\n2. **Protocol Adapter**：\n   - HLS Adapter：解析 m3u8，管理 TS/fMP4 分片下载。\n   - DASH Adapter：解析 mpd，管理 fMP4 分片下载。\n   - WebRTC Adapter：管理 RTCPeerConnection、信令、音视频轨。\n   - 每个 Adapter 实现统一的 `IMediaAdapter` 接口，返回标准化的媒体段和时间线。\n\n3. **MSE Manager**：\n   - 负责创建 MediaSource、SourceBuffer。\n   - 处理 append、remove、timestampOffset 等操作。\n   - WebRTC 不经过 MSE，直接渲染 MediaStream。\n\n4. **ABR Controller（自适应码率）**：\n   - 收集带宽、缓冲区、设备性能数据。\n   - 决策切换清晰度，HLS/DASH 生效。\n\n5. **Buffer Manager**：\n   - 维护当前缓冲区范围。\n   - 预加载策略、追帧策略、seek 后重新加载。\n\n6. **DRM / EME Module**：\n   - 根据平台和内容选择 Widevine / FairPlay / PlayReady。\n   - 处理许可证请求和密钥更新。\n\n7. **UI / Controls**：\n   - 自定义播放控件、字幕、音轨选择、画质菜单。\n   - 与 Core 通过事件通信，保持解耦。\n\n**协议切换策略**：\n\n| 协议 | 适用场景 | 延迟 |\n|------|---------|------|\n| HLS | 点播、直播、Safari/iOS | 10-30 秒 |\n| DASH | 点播、直播、跨平台 | 10-30 秒 |\n| WebRTC | 互动直播、连麦、超低延迟 | < 1 秒 |\n\n- 根据业务 URL scheme 自动选择：`webrtc://`、`.m3u8`、`.mpd`。\n- 允许业务通过配置强制指定协议。\n- WebRTC 失败时降级为 LL-HLS/DASH。\n\n最佳实践：\n- Adapter 层完全抽象，新增协议只需实现接口。\n- 核心状态机管理播放生命周期，避免多协议状态混乱。\n- 统一埋点，记录不同协议的播放成功率和质量指标。",
+      "scoring": "- 能合理划分核心模块（30%）\n- 能说明 Adapter 抽象和统一 API 设计（25%）\n- 能说明 MSE 和 WebRTC 的渲染差异（20%）\n- 能给出协议选型和降级策略（15%）\n- 能考虑埋点和可观测性（10%）",
+      "mistakes": "- 把三种协议的实现耦合在一个大文件里。\n- 忽略 WebRTC 和 HLS/DASH 在延迟和缓冲策略上的本质差异。\n- 不做协议降级，导致 WebRTC 失败时直接播放失败。",
+      "followUps": "- 如果业务要求同一播放器内从 WebRTC 平滑切换到 HLS，应如何设计？\n- 如何在 SDK 中支持插件化扩展？",
+      "related": "- [FB-51-CP-P-024 MSE 在流媒体播放器中的作用](#FB-51-CP-P-024)\n- [FB-51-SD-R-026 低延迟直播系统前端方案](#FB-51-SD-R-026)",
+      "resources": "- [hls.js 架构](https://github.com/video-dev/hls.js/blob/master/docs/design.md)\n- [dash.js 架构](https://github.com/Dash-Industry-Forum/dash.js/wiki/Low-Latency)",
+      "oralAnswer": "> 我会把播放器 SDK 分成几层：最上面是 UI 控件，中间是统一的核心 API 层，下面是协议适配器，每个协议一个 Adapter，比如 HLS Adapter 解析 m3u8，DASH Adapter 解析 mpd，WebRTC Adapter 管 RTCPeerConnection。HLS 和 DASH 通过 MSE 喂给 video 标签，WebRTC 直接渲染 MediaStream。还有 ABR 控制器、Buffer Manager、DRM 模块。协议切换可以根据 URL 自动判断，比如 .m3u8 走 HLS，.mpd 走 DASH，webrtc:// 走 WebRTC。WebRTC 失败可以降级到 LL-HLS。核心是用统一接口抽象，新增协议只加 Adapter 就行。\n\n---\n\n<a id=\"FB-51-SD-R-026\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SD-R-025"
+    },
+    {
+      "id": "FB-51-SD-R-026",
+      "title": "设计一个低延迟直播系统的前端方案",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "低延迟直播",
+        "WebRTC",
+        "LL-HLS",
+        "WebTransport",
+        "实时音视频"
+      ],
+      "frequency": "high",
+      "duration": "15-30 分钟",
+      "description": "请设计一个低延迟直播系统的前端方案，要求延迟在 1-3 秒内，支持万人以上同时观看，并说明技术选型和关键优化点。",
+      "answer": "**延迟与方案选型**：\n\n| 方案 | 典型延迟 | 适用规模 | 复杂度 |\n|------|---------|---------|--------|\n| 传统 HLS/DASH | 10-30s | 大规模 | 低 |\n| LL-HLS / LL-DASH | 2-8s | 大规模 | 中 |\n| WebRTC | <1s | 小房间 | 高 |\n| WebTransport + WebCodecs | <1s | 中等规模 | 高 |\n| SRT/RTMP + 边缘转 WebRTC | 1-3s | 大规模 | 高 |\n\n对于万人以上、1-3 秒延迟的场景，推荐 **分层混合方案**：\n\n**1. 主播端**：\n- 使用 OBS / 专业推流工具，RTMP/SRT 推流到 CDN 或直播服务器。\n- 或使用浏览器 WebRTC 直接推流。\n\n**2. 服务端**：\n- 边缘节点接收 RTMP/SRT，快速转封装为 WebRTC、LL-HLS、DASH。\n- 对首屏要求极高的用户走 WebRTC。\n- 对并发要求极高的用户走 LL-HLS / LL-DASH。\n\n**3. 前端播放器**：\n- 优先尝试 WebRTC，失败或超量时降级到 LL-HLS。\n- 播放器内部维护协议降级状态机。\n\n**前端关键模块**：\n\n```text\n┌────────────────────────────────────┐\n│         LowLatencyPlayer           │\n├────────────────────────────────────┤\n│  Connection Manager                │\n│  WebRTC -> LL-HLS -> HLS fallback  │\n├────────────────────────────────────┤\n│  Latency Controller                │\n│  目标延迟、追帧、倍速播放            │\n├────────────────────────────────────┤\n│  Jitter / Buffer Manager           │\n│  动态缓冲、卡顿预测                  │\n├────────────────────────────────────┤\n│  Metrics & Analytics               │\n│  端到端延迟、首帧、卡顿率            │\n└────────────────────────────────────┘\n```\n\n**关键优化点**：\n\n1. **目标延迟控制**：\n   - 根据当前缓冲和网速，动态控制目标延迟。\n   - 延迟过大时通过快进、跳帧追赶；过小时增加缓冲。\n\n2. **首帧优化**：\n   - 服务端缓存最新 GOP，播放器接入时直接下发关键帧。\n   - WebRTC 通过 ICE 快速建连，LL-HLS 使用 Preload Hint 快速起播。\n\n3. **弱网降级**：\n   - WebRTC 自动降码率、分辨率。\n   - LL-HLS 自动降清晰度。\n   - 极端弱网只保留音频。\n\n4. **大规模并发**：\n   - WebRTC 用 SFU/MCU 架构，观众多时切换到 LL-HLS。\n   - CDN 分发 LL-HLS 分片，支持海量并发。\n\n5. **延迟度量**：\n   - 播放器发送 UTC 时间戳，服务端回传接收时间，计算端到端延迟。\n   - 通过 `video.currentTime` 与 UTC 时间差估算播放延迟。\n\n最佳实践：\n- 采用多协议自动降级，避免单点失败。\n- 对实时互动场景用 WebRTC，对大规模观看用 LL-HLS。\n- 埋点监控端到端延迟、卡顿率、协议分布。",
+      "scoring": "- 能根据延迟和规模选择合理技术栈（25%）\n- 能设计协议降级和连接管理（25%）\n- 能说明延迟控制和首帧优化（20%）\n- 能说明弱网和大规模并发策略（20%）\n- 能说明延迟度量方案（10%）",
+      "mistakes": "- 想用单一协议同时满足超低延迟和超大规模。\n- 忽略 WebRTC 在万人场景下的服务器和带宽成本。\n- 只做播放器优化，不和服务端协同设计。",
+      "followUps": "- 如果要求延迟 < 500ms，方案会有什么变化？\n- 万人直播间如何保证音画同步？",
+      "related": "- [FB-51-FS-P-017 HLS 直播低延迟优化方案](#FB-51-FS-P-017)\n- [FB-51-PE-P-018 WebRTC 延迟抖动和拥塞控制](#FB-51-PE-P-018)",
+      "resources": "- [WebTransport 草案](https://www.w3.org/TR/webtransport/)\n- [Cloudflare - Low Latency HLS](https://www.cloudflare.com/stream/)",
+      "oralAnswer": "> 万人以上、1 到 3 秒延迟，我建议分层混合方案。主播推流用 RTMP 或 SRT 到服务端，服务端边缘转成 WebRTC、LL-HLS、DASH。前端播放器优先 WebRTC，失败或人太多就降级到 LL-HLS。关键要做一个连接管理器做协议降级，一个延迟控制器动态追帧，一个 Jitter Buffer 管理器动态调缓冲。还要和服务端一起做首帧优化，比如缓存最新 GOP。大规模并发主要靠 LL-HLS 走 CDN，WebRTC 只给首屏要求高的用户。延迟度量可以通过 UTC 时间戳对时。\n\n---\n\n<a id=\"FB-51-SD-R-027\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SD-R-026"
+    },
+    {
+      "id": "FB-51-SD-R-027",
+      "title": "设计一个浏览器端音视频剪辑工具的技术架构",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "音视频剪辑",
+        "WebCodecs",
+        "ffmpeg.wasm",
+        "时间线",
+        "Web Worker"
+      ],
+      "frequency": "medium",
+      "duration": "15-30 分钟",
+      "description": "请设计一个可在浏览器中运行的音视频剪辑工具，支持素材导入、时间线编辑、实时预览、导出渲染，说明核心技术选型和性能优化策略。",
+      "answer": "**功能模块划分**：\n\n```text\n┌─────────────────────────────────────────┐\n│         Timeline UI / 交互层             │\n│  轨道、剪辑、转场、特效、字幕              │\n├─────────────────────────────────────────┤\n│         Preview Engine 预览引擎          │\n│  Canvas / WebGL 实时合成                   │\n├─────────────────────────────────────────┤\n│         Composition Model 合成模型        │\n│  时间线、片段、属性、关键帧                 │\n├─────────────────────────────────────────┤\n│         Decoder 解码层                    │\n│  WebCodecs / VideoDecoder / AudioDecoder │\n├─────────────────────────────────────────┤\n│         Encoder 编码层                    │\n│  WebCodecs / ffmpeg.wasm                 │\n├─────────────────────────────────────────┤\n│         Storage 存储层                    │\n│  IndexedDB / OPFS / 服务端                │\n└─────────────────────────────────────────┘\n```\n\n**核心技术选型**：\n\n| 功能 | 推荐方案 | 备选方案 |\n|------|---------|---------|\n| 素材解码 | WebCodecs VideoDecoder/AudioDecoder | ffmpeg.wasm |\n| 预览渲染 | Canvas 2D / WebGL | 纯 CSS 不可行 |\n| 音频处理 | Web Audio API + AudioWorklet | ScriptProcessorNode |\n| 视频编码导出 | ffmpeg.wasm | WebCodecs VideoEncoder |\n| 存储 | Origin Private File System (OPFS) | IndexedDB |\n| 大文件上传 | 分片上传 + 断点续传 | 整文件上传 |\n\n**实时预览方案**：\n\n1. **解码**：\n   - 使用 WebCodecs 按时间线需要的片段逐帧解码。\n   - 预解码关键帧附近的数据，放入帧缓存池。\n\n2. **合成**：\n   - 在时间轴当前位置，根据所有可见轨道计算合成帧。\n   - 使用 WebGL 做多图层混合、缩放、旋转、滤镜。\n   - 音频用 Web Audio Graph 实时混音。\n\n3. **同步**：\n   - 以时间轴时钟驱动渲染，不依赖原视频播放。\n   - 拖动时间线时直接seek到对应帧。\n\n**导出渲染方案**：\n\n```text\nComposition Model\n      |\n      v\n逐帧合成 (Canvas/WebGL)\n      |\n      v\nVideoEncoder 编码 / ffmpeg.wasm 封装\n      |\n      v\nMP4/WebM 文件输出\n```\n\n性能优化策略：\n\n1. **Web Worker**：\n   - 解码、编码、文件读写放 Worker，不阻塞 UI。\n\n2. **帧缓存池**：\n   - 缓存关键帧和附近帧，避免频繁 seek 解码。\n   - 使用 LRU 策略管理内存。\n\n3. **代理剪辑（Proxy Editing）**：\n   - 编辑时使用低分辨率代理文件，导出时用原始高分辨率素材。\n\n4. **增量渲染**：\n   - 只渲染时间线变化的部分，静态片段可复用。\n\n5. **OPFS**：\n   - 大文件素材直接写入 Origin Private File System，避免内存占用。\n\n最佳实践：\n- 优先使用 WebCodecs 做解码，性能优于 ffmpeg.wasm。\n- 导出任务复杂或浏览器不支持时， fallback 到服务端渲染。\n- 自动保存时间线状态，防止崩溃丢失。",
+      "scoring": "- 能合理划分功能模块（25%）\n- 能给出解码、渲染、编码、存储的技术选型（30%）\n- 能说明实时预览和导出渲染流程（25%）\n- 能提出至少 3 项性能优化策略（20%）",
+      "mistakes": "- 试图用 video 标签播放多个片段来做剪辑预览，无法精确同步。\n- 所有处理放在主线程，导致 UI 卡顿。\n- 高清素材全部加载到内存，导致浏览器崩溃。",
+      "followUps": "- 如何实现多轨道音频的实时混音？\n- 如果浏览器不支持 WebCodecs，如何优雅降级？",
+      "related": "- [FB-51-PE-P-021 图片和视频的前端压缩方案](#FB-51-PE-P-021)\n- [FB-51-CO-A-013 MediaRecorder 录制音视频](#FB-51-CO-A-013)",
+      "resources": "- [W3C - WebCodecs](https://www.w3.org/TR/webcodecs/)\n- [OPFS 文档](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system)",
+      "oralAnswer": "> 浏览器端剪辑工具我会分成：时间线 UI 层、预览引擎、合成模型、解码层、编码层、存储层。解码用 WebCodecs 的 VideoDecoder/AudioDecoder，预览用 Canvas 或 WebGL 做实时合成，音频用 Web Audio 混音。导出时可以用 WebCodecs VideoEncoder 或 ffmpeg.wasm 编码封装。性能方面，解码和编码放 Web Worker，用帧缓存池避免反复 seek，大文件用 OPFS 存本地，编辑时先用低分辨率代理文件。这样能保证实时预览不卡，导出质量也高。\n\n---\n\n<a id=\"FB-51-SC-R-028\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SD-R-027"
+    },
+    {
+      "id": "FB-51-SC-R-028",
+      "title": "如何实现跨浏览器的统一媒体录制方案？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "MediaRecorder",
+        "跨浏览器",
+        "录制",
+        "兼容性",
+        "降级方案"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计一个跨浏览器统一的音视频录制方案，覆盖桌面端 Chrome/Edge/Firefox/Safari，说明如何检测能力、处理格式差异和保证录制质量。",
+      "answer": "**浏览器能力检测层**：\n\n```javascript\nfunction getSupportedMimeTypes() {\n  const types = [\n    'video/webm;codecs=vp9,opus',\n    'video/webm;codecs=vp8,opus',\n    'video/webm',\n    'video/mp4',\n  ];\n  return types.filter(type => MediaRecorder.isTypeSupported(type));\n}\n```\n\n主要浏览器录制支持：\n\n| 浏览器 | 推荐格式 | 备注 |\n|--------|---------|------|\n| Chrome / Edge | webm (VP8/VP9 + Opus) | 功能完整 |\n| Firefox | webm (VP8/VP9 + Opus) | 支持良好 |\n| Safari | mp4 (H.264 + AAC) | 对 webm 支持有限 |\n\n**统一录制 SDK 架构**：\n\n```text\n┌─────────────────────────────────────┐\n│         Record SDK API              │\n│  start / stop / pause / resume      │\n├─────────────────────────────────────┤\n│      Capability Detection           │\n│  isTypeSupported / feature test     │\n├─────────────────────────────────────┤\n│      Format Adapter                 │\n│  WebM Adapter  │  MP4 Adapter       │\n├─────────────────────────────────────┤\n│      MediaRecorder / CanvasRecord   │\n├─────────────────────────────────────┤\n│      Output Normalization           │\n│  统一输出 Blob + metadata            │\n└─────────────────────────────────────┘\n```\n\n**关键设计点**：\n\n1. **能力检测**：\n   - 使用 `MediaRecorder.isTypeSupported()` 检测浏览器支持的 MIME 类型。\n   - 对不支持 MediaRecorder 的旧浏览器，提示升级或使用插件。\n\n2. **格式选择策略**：\n   - Safari 优先选择 `video/mp4`。\n   - Chrome/Firefox 优先选择 `video/webm;codecs=vp9,opus`。\n   - 统一降级到最基础的支持格式。\n\n3. **Canvas 录制兜底**：\n   - 当需要录制复杂合成内容时，使用 `canvas.captureStream()` + MediaRecorder。\n   - 注意帧率限制和性能开销。\n\n4. **质量与性能平衡**：\n   - 根据设备性能动态选择分辨率、帧率、码率。\n   - 高端设备用 1080p 30fps，低端设备降级到 720p 15fps。\n\n5. **输出归一化**：\n   - 不同浏览器输出格式不同，但 SDK 对外返回统一的 `{ blob, mimeType, duration }` 结构。\n   - 后续服务端统一转码为 MP4/WebM。\n\n6. **异常处理**：\n   - 监听 `onerror`、`onwarning`。\n   - 录制失败时自动重试或降级格式。\n\n最佳实践：\n- 录制前做权限和设备检测，避免中途失败。\n- 长时间录制时定期触发 `ondataavailable`，分片保存数据。\n- 提供服务端转码兜底，统一最终输出格式。",
+      "scoring": "- 能检测浏览器录制能力并选择格式（30%）\n- 能说明不同浏览器格式差异（20%）\n- 能设计统一 SDK 架构和输出归一化（25%）\n- 能给出质量和异常处理策略（25%）",
+      "mistakes": "- 所有浏览器强制使用 webm，导致 Safari 无法播放或录制。\n- 不做能力检测，直接 new MediaRecorder。\n- 忽略 MediaRecorder 不同浏览器对 timeslice 和行为的支持差异。",
+      "followUps": "- 如何在录制过程中实时上传分片？\n- 录制失败后如何恢复未保存的数据？",
+      "related": "- [FB-51-CO-A-013 MediaRecorder API](#FB-51-CO-A-013)\n- [FB-51-SD-R-027 浏览器端音视频剪辑工具架构](#FB-51-SD-R-027)",
+      "resources": "- [MDN - MediaRecorder.isTypeSupported](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static)\n- [caniuse - MediaRecorder](https://caniuse.com/mediarecorder)",
+      "oralAnswer": "> 跨浏览器录制要先做能力检测，用 MediaRecorder.isTypeSupported 看支持哪些格式。Chrome 和 Firefox 支持 webm，Safari 更偏向 mp4。我会设计一个 SDK，里面有 Capability Detection、Format Adapter，根据浏览器自动选格式，对外统一返回 Blob 和 metadata。如果录制复杂内容，可以用 canvas.captureStream 兜底。还要注意不同设备的性能差异，动态降分辨率帧率。最后输出格式不统一的话，可以让服务端再转码一次。\n\n---\n\n<a id=\"FB-51-SD-R-029\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SC-R-028"
+    },
+    {
+      "id": "FB-51-SD-R-029",
+      "title": "设计一个支持 DRM 的商业视频播放器安全架构",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "DRM",
+        "安全架构",
+        "EME",
+        "许可证",
+        "防盗录",
+        "内容保护"
+      ],
+      "frequency": "medium",
+      "duration": "15-30 分钟",
+      "description": "请设计一个支持 DRM 的商业视频播放器安全架构，包括内容加密、许可证获取、播放解密、防盗录和防篡改等关键环节。",
+      "answer": "**整体安全架构**：\n\n```text\n                    内容分发网络 CDN\n                           │\n              加密视频流（CENC / SAMPLE-AES）\n                           │\n        ┌──────────────────┼──────────────────┐\n        │                  │                  │\n    许可证服务器        业务鉴权服务          播放器 SDK\n        │                  │                  │\n        └──────────────────┼──────────────────┘\n                           │\n                    用户设备 + CDM\n```\n\n**关键环节设计**：\n\n1. **内容加密**：\n   - 使用 CENC（Common Encryption）对视频进行通用加密。\n   - 同一加密内容可同时用于 Widevine、PlayReady、FairPlay。\n   - 密钥（Key）不随内容分发，只存在许可证服务器。\n\n2. **许可证服务器**：\n   - 接收播放器发起的许可证请求。\n   - 验证用户 Token、设备信息、权限。\n   - 返回仅对当前会话有效的解密密钥。\n   - 记录许可证发放日志，用于审计和风控。\n\n3. **播放器 SDK**：\n   - 通过 EME `requestMediaKeySystemAccess` 选择合适 CDM。\n   - 处理 license 请求，附加用户凭证和设备信息。\n   - 不直接持有密钥，解密由浏览器 CDM 完成。\n\n4. **业务鉴权**：\n   - 播放前校验用户登录态、会员权限、地域限制。\n   - 使用短期 Token，过期后需重新获取。\n   - 防止 Token 共享和重放攻击。\n\n5. **防盗录**：\n   - 使用 DRM 的 HDCP（High-bandwidth Digital Content Protection）输出保护。\n   - 检测到录屏软件时提示或停止播放（部分平台支持）。\n   - 在画面上叠加用户唯一水印，用于溯源。\n\n6. **防篡改**：\n   - 播放器 JS 做代码混淆和完整性校验。\n   - 关键 API 调用做签名验证。\n   - 检测到开发者工具或模拟器时降级或阻止播放。\n\n7. **HTTPS 与 CORS**：\n   - 所有请求走 HTTPS，防止中间人攻击。\n   - 许可证接口严格限制 CORS 来源。\n\n最佳实践：\n- 采用多 DRM 方案覆盖不同平台。\n- 许可证请求做限频和设备绑定。\n- 安全策略分层：内容加密 + 传输安全 + 客户端防护 + 业务风控。",
+      "scoring": "- 能说明 CENC 通用加密和多 DRM 分发（25%）\n- 能设计许可证服务器和鉴权流程（25%）\n- 能说明 EME/CDM 解密流程（20%）\n- 能提出防盗录和防篡改措施（20%）\n- 能考虑 HTTPS/CORS 等传输安全（10%）",
+      "mistakes": "- 认为前端 JS 可以直接拿到解密密钥。\n- 只做 DRM 加密，忽略业务鉴权和 Token 安全。\n- 过度依赖前端防录屏，忽略水印等溯源手段。",
+      "followUps": "- 如何防止用户通过浏览器开发者工具下载加密分片？\n- 多设备登录共享账号时，DRM 和业务层如何协同限制？",
+      "related": "- [FB-51-CO-A-015 前端 DRM 常见方案](#FB-51-CO-A-015)\n- [FB-51-CO-P-019 Widevine/FairPlay/PlayReady 对比](#FB-51-CO-P-019)",
+      "resources": "- [W3C - EME](https://www.w3.org/TR/encrypted-media/)\n- [Google - Widevine Security](https://www.widevine.com/solutions)",
+      "oralAnswer": "> 商业 DRM 播放器安全要分多层。内容层用 CENC 通用加密，一套加密内容可以分发到 Widevine、FairPlay、PlayReady。许可证服务器负责验证用户和设备，返回解密密钥，密钥不直接给前端 JS，解密在浏览器 CDM 里完成。播放前业务层要鉴权，发短期 Token。还要做防盗录，比如 HDCP、用户水印、检测到录屏提示；前端 JS 做混淆和完整性校验，防止篡改。所有请求走 HTTPS，许可证接口严格限制 CORS。\n\n---\n\n<a id=\"FB-51-SD-R-030\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SD-R-029"
+    },
+    {
+      "id": "FB-51-SD-R-030",
+      "title": "如何评估和监控一个多媒体前端平台的质量？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "多媒体监控",
+        "QoE",
+        "QoS",
+        "可观测性",
+        "埋点",
+        "质量评估"
+      ],
+      "frequency": "medium",
+      "duration": "15-30 分钟",
+      "description": "请设计一套多媒体前端平台的质量评估与监控体系，覆盖播放体验、性能、稳定性、无障碍等多个维度。",
+      "answer": "**质量指标体系**：\n\n```text\n┌─────────────────────────────────────────────────┐\n│              多媒体平台质量指标                  │\n├───────────────┬─────────────────────────────────┤\n│   QoS 指标     │  首帧时间、卡顿率、失败率、码率  │\n├───────────────┼─────────────────────────────────┤\n│   QoE 指标     │  清晰度、延迟、音画同步、交互响应 │\n├───────────────┼─────────────────────────────────┤\n│   稳定性指标   │  崩溃率、异常率、错误恢复成功率   │\n├───────────────┼─────────────────────────────────┤\n│   性能指标     │  CPU/GPU、内存、电量、网络消耗   │\n├───────────────┼─────────────────────────────────┤\n│   无障碍指标   │  字幕覆盖率、键盘可操作率         │\n└───────────────┴─────────────────────────────────┘\n```\n\n**核心监控项**：\n\n1. **播放质量（QoE/QoS）**：\n   - 首帧时间（TTFB、TTFP）。\n   - 卡顿次数、卡顿时长、卡顿率。\n   - 播放失败率、错误码分类。\n   - 清晰度分布和切换次数。\n   - 端到端延迟（直播场景）。\n\n2. **技术实现指标**：\n   - 协议分布：HLS/DASH/WebRTC 占比。\n   - DRM 触发率和许可证成功率。\n   - MSE Buffer 长度、SourceBuffer append 耗时。\n   - WebRTC 丢包、抖动、RTT。\n\n3. **性能与资源**：\n   - CPU / GPU 占用。\n   - 内存占用和增长趋势。\n   - 移动设备电量消耗和发热。\n   - 网络流量消耗。\n\n4. **稳定性**：\n   - JS 错误、Promise 异常。\n   - 播放器 SDK 崩溃和自动恢复。\n   - 浏览器兼容性分布。\n\n5. **无障碍**：\n   - 字幕开关率、字幕正确率。\n   - 键盘操作路径覆盖率。\n   - 屏幕阅读器兼容性。\n\n**监控架构**：\n\n```text\n播放器 SDK 埋点\n      │\n      v\n边缘日志网关 -> 消息队列 Kafka\n                    │\n        ┌───────────┼───────────┐\n        v           v           v\n    实时计算    离线数仓      告警平台\n        │           │           │\n        v           v           v\n    实时监控看板   质量报告     异常告警\n```\n\n**关键实现方式**：\n\n```javascript\n// 播放器事件埋点\nvideo.addEventListener('waiting', () => report('buffer_stall', { currentTime }));\nvideo.addEventListener('error', (e) => report('playback_error', { code: e.target.error.code }));\nvideo.addEventListener('loadeddata', () => report('first_frame', { ttfp }));\n\n// 定时采样性能\nsetInterval(() => {\n  report('performance', {\n    buffered: video.buffered.length,\n    currentTime: video.currentTime,\n    memory: performance.memory?.usedJSHeapSize,\n  });\n}, 5000);\n```\n\n**质量评估方法**：\n\n1. **健康分模型**：\n   - 综合首帧、卡顿、失败、延迟等指标，计算 0-100 的健康分。\n   - 按地区、运营商、设备、版本下钻分析。\n\n2. **A/B 实验**：\n   - 对比不同播放器版本、不同协议、不同缓冲策略的效果。\n\n3. **用户反馈闭环**：\n   - 收集用户上报的播放问题，与监控数据关联定位。\n\n最佳实践：\n- 埋点要轻量，避免影响播放性能。\n- 关键指标实时告警，如失败率突增、卡顿率异常。\n- 建立 SLA，如 99.9% 播放成功率、P99 首帧 < 2s。",
+      "scoring": "- 能建立 QoS/QoE/稳定性/性能/无障碍多维指标体系（30%）\n- 能说明关键监控项和采集方式（25%）\n- 能设计监控架构和数据链路（20%）\n- 能提出健康分模型和 SLA（15%）\n- 能考虑埋点性能开销（10%）",
+      "mistakes": "- 只关注播放成功率，忽略用户体验指标。\n- 埋点过多或采样不当，影响播放性能。\n- 监控数据没有按维度下钻，难以定位问题。",
+      "followUps": "- 如何区分网络问题和服务端问题导致的卡顿？\n- 如何建立播放器 SDK 的版本灰度监控？",
+      "related": "- [FB-51-PE-A-010 视频播放卡顿排查和优化](#FB-51-PE-A-010)\n- [FB-51-CO-B-008 多媒体内容无障碍访问](#FB-51-CO-B-008)",
+      "resources": "- [Google - Core Web Vitals](https://web.dev/vitals/)\n- [W3C - Media Playback Quality](https://www.w3.org/TR/media-playback-quality/)",
+      "oralAnswer": "> 多媒体平台质量监控要从几个维度建指标体系：QoS 看首帧、卡顿、失败率；QoE 看清晰度、延迟、音画同步；稳定性看崩溃和异常；性能看 CPU、内存、电量；还要看无障碍。播放器 SDK 里埋点采集这些事件和定时性能数据，经过日志网关到 Kafka，再做实时计算和离线分析。可以做一个健康分模型综合评估，按地区、运营商、版本下钻。关键指标要设 SLA 和实时告警，比如播放成功率 99.9%、P99 首帧小于 2 秒。埋点要轻量，别影响播放。\n\n---\n\n<a id=\"FB-51-CP-R-031\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SD-R-030"
+    },
+    {
+      "id": "FB-51-CP-R-031",
+      "title": "多媒体前端技术未来 3-5 年的演进趋势是什么？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "多媒体趋势",
+        "WebCodecs",
+        "WebTransport",
+        "AI",
+        "AV1",
+        "云游戏"
+      ],
+      "frequency": "low",
+      "duration": "8-15 分钟",
+      "description": "请谈谈你对多媒体前端技术未来 3-5 年演进趋势的看法，以及这些趋势对前端架构师的能力要求。",
+      "answer": "**主要演进趋势**：\n\n1. **浏览器原生多媒体能力增强**：\n   - WebCodecs 成熟，前端可直接编解码，推动云端渲染、云游戏、视频编辑。\n   - WebTransport 提供低延迟可靠/不可靠传输，替代 WebRTC DataChannel 部分场景。\n   - WebGPU 用于高性能视频处理和 AI 推理。\n\n2. **新编码格式普及**：\n   - AV1、H.266/VVC 逐渐落地，同等画质下码率更低。\n   - 浏览器对 AV1 硬解支持持续提升，前端需做 fallback 策略。\n\n3. **低延迟直播常态化**：\n   - WebRTC、LL-HLS、LL-DASH、WebTransport 多协议并存。\n   - 互动直播、电商直播、云游戏对延迟要求越来越高。\n\n4. **AI 与多媒体结合**：\n   - 实时字幕、翻译、智能剪辑、画质增强。\n   - WebNN / ONNX Runtime Web 让前端能跑轻量 AI 模型。\n   - AIGC 内容生成和审核需求增加。\n\n5. **沉浸式体验**：\n   - WebXR 与 360 视频、VR/AR 直播结合。\n   - 空间音频、光场视频等新技术逐步进入 Web。\n\n6. **隐私和安全强化**：\n   - DRM 方案更复杂，隐私计算与内容保护结合。\n   - 浏览器对指纹、摄像头、麦克风权限更严格。\n\n**对前端架构师的能力要求**：\n\n| 能力 | 说明 |\n|------|------|\n| 多媒体底层原理 | 深入理解编解码、流媒体协议、传输协议 |\n| 性能工程 | 能从端到端角度优化延迟、卡顿、功耗 |\n| 跨平台架构 | 设计 Web/小程序/桌面/移动端统一方案 |\n| AI 集成能力 | 了解模型部署、推理优化、AI 与媒体结合点 |\n| 安全合规 | DRM、隐私、内容审核、数据合规 |\n| 可观测性 | 建立多维质量监控和快速定位能力 |\n\n**前端架构师应对建议**：\n- 持续跟进 W3C 多媒体相关标准和 Chrome 实验性功能。\n- 在业务中逐步引入 WebCodecs、WebTransport 等新技术做 POC。\n- 建立多媒体技术中台，沉淀播放器、录制、剪辑、直播等能力。\n- 培养团队对 FFmpeg、GStreamer 等底层工具的理解。",
+      "scoring": "- 能提到 WebCodecs、WebTransport、AV1、AI 等至少 3 个趋势（40%）\n- 能分析趋势对业务的影响（25%）\n- 能说明对前端架构师的能力要求（25%）\n- 能给出具体落地建议（10%）",
+      "mistakes": "- 只谈技术概念，不谈业务价值和落地路径。\n- 过度追新，忽略浏览器兼容性和稳定性。\n- 忽视安全和隐私趋势。",
+      "followUps": "- 如何在现有业务中渐进式引入 WebCodecs？\n- 云游戏前端架构和普通视频播放器有什么本质区别？",
+      "related": "- [FB-51-CO-A-016 Web Codecs API](#FB-51-CO-A-016)\n- [FB-51-SD-R-025 多协议播放器架构](#FB-51-SD-R-025)",
+      "resources": "- [W3C - WebCodecs](https://www.w3.org/TR/webcodecs/)\n- [W3C - WebTransport](https://www.w3.org/TR/webtransport/)\n- [AOMedia - AV1](https://aomedia.org/av1/)",
+      "oralAnswer": "> 未来 3 到 5 年，多媒体前端会有几个明显趋势：一是浏览器原生能力越来越强，WebCodecs 让前端能直接编解码，WebTransport 提供更低延迟传输；二是 AV1 这些新编码格式会普及，同等画质更省码率；三是低延迟直播会变成常态，WebRTC、LL-HLS、WebTransport 并用；四是 AI 和多媒体结合更紧密，比如实时字幕、翻译、智能剪辑；五是 WebXR 带来沉浸式体验。对架构师来说，不能只懂前端框架，要懂编解码、协议、性能工程、AI 部署、安全合规，还要能建立多媒体中台和监控体系。\n\n\n<a id=\"FB-51-CO-A-017\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-R-031"
+    },
+    {
+      "id": "FB-51-CO-A-017",
+      "title": "HTML5 音频和视频标签有哪些常用属性？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "HTML5",
+        "audio",
+        "video",
+        "媒体属性"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 HTML5 `<audio>` 和 `<video>` 标签的常用属性。",
+      "answer": "**核心要点**：`<audio>` / `<video>` 共用 HTMLMediaElement 接口，属性控制加载与播放行为，JS API 控制播放状态，事件驱动自定义 UI；三者要配合理解。\n\n**常用属性**：\n\n| 属性 | 作用 | 备注 |\n|------|------|------|\n| `src` / `<source>` | 媒体地址；`<source>` 可提供多格式兜底 | 浏览器自上而下选第一个能播的 |\n| `controls` | 显示原生控件 | 自定义播放器时不写 |\n| `preload` | `none` / `metadata` / `auto` | 只是提示，浏览器可自行决定 |\n| `autoplay` | 自动播放 | 现代浏览器要求同时 `muted` 才生效 |\n| `muted` | 静音 | 静音自动播放的必备条件 |\n| `loop` | 循环播放 | |\n| `poster` | video 封面图 | 仅 video 有 |\n| `playsinline` | iOS Safari 内联播放 | 不加会强制全屏 |\n| `crossorigin` | CORS 模式 | 配合 Canvas 取帧必须设置 |\n| `width` / `height` | video 显示尺寸 | 只影响布局，不影响解码分辨率 |\n\n**常用 JS API（HTMLMediaElement）**：\n\n```javascript\nconst v = document.querySelector('video');\nv.play();            // 返回 Promise，自动播放被拒会 reject\nv.pause();\nv.currentTime = 30;  // seek（秒）\nv.volume = 0.5;      // 0~1\nv.playbackRate = 1.5;\nv.muted = true;\nconsole.log(v.duration, v.paused, v.ended, v.readyState);\nconsole.log(v.buffered.end(0)); // 已缓冲到的秒数\nconsole.log(v.videoWidth, v.videoHeight); // 真实分辨率\n```\n\n**常用事件**：`loadedmetadata`（拿到时长/尺寸）、`loadeddata`（首帧可用）、`canplay` / `canplaythrough`、`timeupdate`（约 4~66Hz，更新进度条）、`waiting` / `playing`（卡顿与恢复）、`stalled`、`seeking` / `seeked`、`ended`、`error`（读 `v.error.code` 区分 1 中止 / 2 网络 / 3 解码 / 4 源不支持）。\n\n**最佳实践**：\n- 自动播放统一写 `autoplay muted playsinline`，并用 `v.play().catch()` 兜底处理被拒的情况。\n- `timeupdate` 频率低且不稳定，精准帧同步用 `requestVideoFrameCallback`。\n- `duration` 在 `loadedmetadata` 前是 `NaN`，直播流是 `Infinity`。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 监听 `timeupdate` 驱动逐帧动画或字幕，实际它最低只有约 4Hz（Safari 甚至更低），应该用 `requestVideoFrameCallback` 或 `requestAnimationFrame`。\n- 在 `loadedmetadata` 之前读 `videoWidth` / `duration`，拿到 0 或 `NaN` 后误判视频损坏。\n- 只写 `autoplay` 不加 `muted`，在 Chrome/Safari 被自动播放策略拦截，又因为没有 catch `play()` 的 Promise rejection 而看不到原因。\n- 用 `width`/`height` 属性当\"压缩视频分辨率\"的手段，实际只改 CSS 布局尺寸，解码和带宽开销一点没省。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> HTML5 audio/video 常用属性有 src、controls、autoplay、loop、muted、preload、poster、playsinline 等。JS API 有 play/pause、currentTime、duration、volume、playbackRate，事件有 canplay、timeupdate、ended 等。\n\n---\n\n<a id=\"FB-51-CO-A-018\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-017"
+    },
+    {
+      "id": "FB-51-CO-A-018",
+      "title": "如何实现自定义视频播放器控件？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "视频播放器",
+        "自定义控件",
+        "HTML5",
+        "video"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明实现一个自定义视频播放器控件的关键步骤。",
+      "answer": "**核心要点**：自定义播放器 = 隐藏原生 controls + 自建 DOM 控件 + 用 HTMLMediaElement API/事件双向同步状态，重点是进度条拖拽、全屏、键盘与无障碍这些原生\"免费\"能力要自己补齐。\n\n**实现步骤**：\n\n1. **结构**：`<video>` 不写 `controls`，外面包一层容器放自定义控件条。\n\n```html\n<div class=\"player\">\n  <video id=\"v\" src=\"movie.mp4\" playsinline></video>\n  <div class=\"controls\">\n    <button id=\"btnPlay\" aria-label=\"播放\">▶</button>\n    <input id=\"seek\" type=\"range\" min=\"0\" max=\"100\" step=\"0.1\" value=\"0\" aria-label=\"进度\">\n    <span id=\"time\">00:00 / 00:00</span>\n    <button id=\"btnMute\" aria-label=\"静音\">🔊</button>\n    <button id=\"btnFull\" aria-label=\"全屏\">⛶</button>\n  </div>\n</div>\n```\n\n2. **状态同步**：媒体 → UI 用事件驱动，UI → 媒体用 API 调用。\n\n```javascript\nconst v = document.getElementById('v');\nconst seek = document.getElementById('seek');\n\nbtnPlay.onclick = () => (v.paused ? v.play() : v.pause());\nv.addEventListener('play', () => (btnPlay.textContent = '⏸'));\nv.addEventListener('pause', () => (btnPlay.textContent = '▶'));\nv.addEventListener('loadedmetadata', () => (seek.max = v.duration));\nv.addEventListener('timeupdate', () => {\n  if (!dragging) seek.value = v.currentTime; // 拖拽中不回写，避免进度条打架\n});\nbtnMute.onclick = () => (v.muted = !v.muted);\nbtnFull.onclick = () =>\n  document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();\n```\n\n3. **进度条拖拽**：`input` 事件里暂停 `timeupdate` 回写并实时预览时间，`change` 事件才真正 `v.currentTime = seek.value` 提交 seek；缓冲进度可用第二个轨道读 `v.buffered.end(v.buffered.length - 1)` 渲染。\n\n4. **全屏**：用 Fullscreen API（`requestFullscreen` / `document.fullscreenElement`），注意全屏的是**容器**不是 video 本身，否则自定义控件会消失；iPhone Safari 不支持元素全屏，只能回退 `v.webkitEnterFullscreen()` 用原生控件。\n\n5. **键盘与无障碍**：容器监听 `keydown`（空格播放/暂停、←/→ 快退快进 5s、↑/↓ 音量、M 静音、F 全屏）；按钮加 `aria-label`，进度条用原生 `<input type=\"range\">` 天然支持键盘和读屏，比 div 模拟省事得多。\n\n**最佳实践**：\n- 状态以 video 为单一事实源：UI 只响应事件，不自己维护\"播放中\"标志位，否则快速连点会状态错乱。\n- seek 到未缓冲区域会触发 `waiting`，控件要显示 loading，`playing` 时恢复。\n- 控制条自动隐藏：监听 `mousemove` 重置定时器，3 秒无操作且播放中才隐藏，暂停时不隐藏。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 拖拽进度条时仍让 `timeupdate` 回写 `seek.value`，导致滑块被\"抢回去\"、拖拽抖动，需要加 dragging 锁。\n- 对 `<video>` 本身调 `requestFullscreen()`，进入全屏后自定义控件不在全屏层里全部消失，应该全屏外层容器。\n- 用自定义 div + 鼠标事件模拟进度条，丢掉键盘操作和读屏支持，还要自己处理触摸，远不如 `<input type=\"range\">` 改造。\n- 把\"是否播放中\"存在自己的 state 里而不监听 `play`/`pause` 事件，遇到代码别处调 `video.pause()`（如切后台自动暂停）时按钮状态失真。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 自定义播放器要隐藏默认控件，做自定义 UI，绑定 play/pause/seek/volume/fullscreen 事件，同步 timeupdate 和状态，处理进度条交互、缓冲、响应式、可访问性。\n\n---\n\n<a id=\"FB-51-CO-A-019\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-018"
+    },
+    {
+      "id": "FB-51-CO-A-019",
+      "title": "浏览器中的 Media Source Extensions（MSE）是什么？有什么作用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "MSE",
+        "Media Source Extensions",
+        "流媒体",
+        "DASH",
+        "HLS"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释 MSE 的概念及其在流媒体播放中的作用。",
+      "answer": "**核心要点**：MSE 让 JavaScript 能把媒体分片\"喂\"给 `<video>` 播放，把\"浏览器下载整个文件再播\"变成\"JS 控制下载什么、何时追加\"，这是 hls.js / dash.js 等一切 JS 流媒体播放器的地基。\n\n**核心对象与机制**：\n\n| 对象 | 作用 |\n|------|------|\n| `MediaSource` | 媒体源，通过 `URL.createObjectURL` 挂到 video.src |\n| `SourceBuffer` | 按 MIME/编码接收分片数据的缓冲区，一个 MediaSource 可挂多个（视频 + 音频分开） |\n| `MediaSource.isTypeSupported()` | 静态方法，检测容器+codec 组合是否可播 |\n\n**最小可用流程**：\n\n```javascript\nconst video = document.querySelector('video');\nconst ms = new MediaSource();\nvideo.src = URL.createObjectURL(ms);\n\nms.addEventListener('sourceopen', async () => {\n  const mime = 'video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"';\n  if (!MediaSource.isTypeSupported(mime)) throw new Error('不支持该编码');\n  const sb = ms.addSourceBuffer(mime);\n\n  const append = (data) =>\n    new Promise((resolve) => {\n      sb.addEventListener('updateend', resolve, { once: true });\n      sb.appendBuffer(data); // 必须等上一次 updateend 后才能再 append\n    });\n\n  for (const url of ['seg1.m4s', 'seg2.m4s', 'seg3.m4s']) {\n    const buf = await (await fetch(url)).arrayBuffer();\n    await append(buf); // 串行追加，并发 append 会抛 InvalidStateError\n  }\n  ms.endOfStream(); // 点播结束时通知浏览器\n});\n```\n\n**必须知道的机制细节**：\n- `sb.updating` 为 true 期间不能 `appendBuffer`/`remove`，要用 `updateend` 事件串成队列。\n- 缓冲无限增长会触发 `QuotaExceededError`，要定期 `sb.remove(0, video.currentTime - 30)` 驱逐已播数据。\n- `sb.timestampOffset` 用于拼接时间线不连续的分片（广告插入、seek 后重新对齐）。\n- `MediaSource.isTypeSupported` 与 `video.canPlayType` 是两个独立检测：能点播不代表能走 MSE。\n- Safari 桌面/iOS 支持 MSE 但历史版本坑多（iOS 17 之前 iPhone 上需 ManagedMediaSource）。\n\n**作用总结**：ABR 自适应码率切换、自定义缓冲/预加载策略、直播追帧、广告拼接、配合 EME 播 DRM 内容——都建立在\"JS 掌握喂数据节奏\"这个前提上。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在 `sourceopen` 事件触发前就调 `addSourceBuffer`，直接抛 `InvalidStateError`；把 MediaSource 挂给 video 后忘了等事件。\n- 循环里 `await fetch` 后直接连续 `appendBuffer`，不等 `updateend`，第二个分片起就报 `InvalidStateError`；正确做法是维护 append 队列。\n- 从不调用 `remove()` 清理已播放的 buffer，长视频播几十分钟后触发 `QuotaExceededError` 或内存暴涨。\n- 只用 `video.canPlayType('video/mp4')` 判断就决定走 MSE 方案，没测 `MediaSource.isTypeSupported` 带完整 codecs 参数，在部分浏览器上首分片就失败。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> MSE 允许 JS 动态构建媒体流给 video/audio，用于自适应码率、自定义加载、DRM、低延迟直播。核心是 MediaSource 和 SourceBuffer，要处理 buffer 更新和 append 队列。\n\n---\n\n<a id=\"FB-51-CO-A-020\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-019"
+    },
+    {
+      "id": "FB-51-CO-A-020",
+      "title": "HLS 和 DASH 有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "HLS",
+        "DASH",
+        "流媒体",
+        "协议"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 HLS 和 DASH 两种流媒体协议的区别。",
+      "answer": "**核心要点**：两者都是\"HTTP 分片 + 索引文件 + 多码率自适应\"的流媒体方案，本质思路相同，差异在标准化组织、索引格式、生态绑定和工程选型上。\n\n**深度对比**：\n\n| 维度 | HLS | DASH (MPEG-DASH) |\n|------|-----|------------------|\n| 制定方 | Apple（RFC 8216  informational） | MPEG / ISO 国际标准 |\n| 索引文件 | m3u8（文本，主 playlist + 媒体 playlist 两级） | MPD（XML，单文件描述 Period/AdaptationSet/Representation） |\n| 分片格式 | TS（传统）/ fMP4（iOS 10+） | fMP4 为主 |\n| 编解码 | 官方规范围绕 H.264/H.265 + AAC | codec 中立，VP9/AV1 自由组合 |\n| 浏览器原生 | Safari/iOS 原生 `<video>` 直放 | 无浏览器原生支持，必须 MSE + dash.js/Shaka |\n| DRM 生态 | FairPlay | Widevine / PlayReady |\n| 低延迟扩展 | LL-HLS（Partial Segment + Blocking Reload + Preload Hint） | LL-DASH（ chunked CMAF 传输） |\n\n**工程选型视角**：\n\n1. **覆盖 iOS 必须有 HLS**：iPhone 上 MSE 能力受限，HLS 是唯一可靠通路；做\"全端一套\"时 HLS 是必选项，DASH 是可选项。\n2. **CMAF 收敛双协议**：分片统一成 fMP4 + CENC 后，同一批媒体文件同时被 m3u8 和 mpd 索引，存储和 CDN 缓存成本减半——现代方案已很少真的\"二选一\"。\n3. **ABR 灵活性**：DASH 的 MPD 把码率梯度和 SegmentTemplate 时间轴描述得更紧凑（一个文件描述全部），HLS 需要逐级请求主/子 playlist，起播多一次 RTT。\n4. **广告与多期内容**：DASH 的 Period 天然支持内容拼接（广告插入、正片分段），HLS 要靠 `#EXT-X-DISCONTINUITY` 处理，播放器实现更容易出音画同步 bug。\n\n**一句话结论**：不是\"谁替代谁\"，而是\"iOS 保底用 HLS，其余看生态；分片层用 CMAF 统一，索引层双发\"。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为\"HLS 是私有协议、DASH 是标准所以应该全面转 DASH\"，忽略 iOS Safari 不原生支持 DASH 且 iPhone 上 MSE 长期受限，转完直接丢掉移动端大盘。\n- 只说索引文件和分片格式不同，不知道 CMAF + fMP4 已经能让一套分片同时服务两种协议，还在按\"TS 一套、fMP4 一套\"估算存储成本。\n- 把 DRM 和协议混为一谈，以为\"用 HLS 就能上 Widevine\"——FairPlay 绑 HLS 生态、Widevine/PlayReady 绑 DASH 生态，跨生态组合（如 HLS + Widevine）基本走不通。\n- 认为 DASH 延迟天然比 HLS 低，实际两者经典延迟都是 10-30s，低延迟要看 LL-HLS / LL-DASH 这些扩展而不是协议本身。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> HLS 是苹果提出的，m3u8 索引，Safari 原生支持好；DASH 是 MPEG 标准，MPD XML 索引，更灵活跨平台，通常需 MSE。实际常同时提供两种。\n\n---\n\n<a id=\"FB-51-CO-A-021\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-020"
+    },
+    {
+      "id": "FB-51-CO-A-021",
+      "title": "WebRTC 的核心组件有哪些？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "WebRTC",
+        "RTCPeerConnection",
+        "RTCDataChannel",
+        "实时通信"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 WebRTC 的核心组件及其作用。",
+      "answer": "**核心要点**：WebRTC 由\"媒体采集、连接管理、数据传输、网络穿透\"四组组件构成，外加一个规范之外但工程上必需的信令通道。\n\n**核心组件**：\n\n1. **MediaDevices.getUserMedia**——采集层\n   - 获取摄像头/麦克风，产出 `MediaStream`（含 audio/video track）。\n   - 姊妹 API `getDisplayMedia` 采屏幕，`enumerateDevices` 枚举设备。\n\n2. **RTCPeerConnection**——核心枢纽\n   - 负责 SDP 协商（`createOffer`/`createAnswer`/`setLocalDescription`/`setRemoteDescription`）。\n   - 内部完成 ICE 建连、DTLS 加密握手、SRTP 媒体传输、拥塞控制（GCC）、抖动缓冲、NACK/FEC。\n   - `addTrack` 挂媒体轨，`ontrack` 收远端流，`getStats()` 暴露丢包/抖动/码率等监控数据。\n\n3. **RTCDataChannel**——任意数据通道\n   - 走 SCTP over DTLS，可配置可靠有序（TCP 式）或不可靠无序（UDP 式，`maxRetransmits`/`maxPacketLifeTime`）。\n   - 用于文字聊天、文件传输、游戏状态同步，与音视频复用同一条连接。\n\n4. **SDP（RTCSessionDescription）**——能力协商格式\n   - 描述编解码列表、码率、媒体方向、ICE 信息等；Offer/Answer 模型互换后双方才知道\"能用什么 codec 收发几路流\"。\n\n5. **ICE / STUN / TURN**——穿透层\n   - ICE 收集三类候选：host（局域网）、srflx（STUN 反射出的公网地址）、relay（TURN 中继）。\n   - STUN 只查地址，流量极小；TURN 真转发媒体流，是对称 NAT 下的兜底，成本最高。\n   - `onicecandidate` 里拿到候选要立刻发给对端（trickle ICE）。\n\n6. **信令服务器（规范外）**——交换 SDP 和 ICE candidate 的通道\n   - WebRTC 故意不定义信令，WebSocket / SSE / 轮询都行；它只传控制消息，不传媒体。\n\n**组件关系图**：\n\n```text\ngetUserMedia ──► MediaStream ──addTrack──► RTCPeerConnection ◄──► 信令服务器(SDP/ICE)\n                                              │        ▲            │\n                                          SRTP 媒体   RTCDataChannel│\n                                              │        │            │\n                                     STUN/TURN (ICE 穿透与建连) ────┘\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把信令服务器当成 WebRTC 规范的一部分，回答\"用 WebSocket 建立 WebRTC 连接\"——信令只是工程实现选择，规范刻意不约束。\n- 只配 STUN 不配 TURN 就上线，对称型 NAT（常见于企业网、部分 4G）下 srflx 候选打洞失败，通话直接连不通。\n- 认为 DataChannel 和音视频走两条连接，实际上同一条 RTCPeerConnection 里 SCTP 与 SRTP 复用同一 ICE/DTLS 通道。\n- 把 SDP 理解成\"连接地址\"，实际 SDP 描述的是媒体能力与参数，网络路径是 ICE candidate 负责交换的，两者都要经信令发给对端。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> WebRTC 核心有 getUserMedia 获取媒体、RTCPeerConnection 建立连接、RTCDataChannel 传数据、SDP 描述、ICE 穿透、信令服务器交换信息。连接通过 offer/answer/ICE 完成。\n\n---\n\n<a id=\"FB-51-CO-B-009\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-A-021"
+    },
+    {
+      "id": "FB-51-CO-B-009",
+      "title": "浏览器如何捕获屏幕或摄像头？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "屏幕捕获",
+        "getDisplayMedia",
+        "getUserMedia",
+        "MediaStream"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器中获取摄像头画面和屏幕共享的方法。",
+      "answer": "**核心要点**：摄像头/麦克风用 `getUserMedia`，屏幕共享用 `getDisplayMedia`，两者都返回 `MediaStream` 且都要求安全上下文 + 用户授权，但授权模型、约束参数和隐私提示完全不同。\n\n**1. 摄像头/麦克风——getUserMedia**：\n\n```javascript\nconst stream = await navigator.mediaDevices.getUserMedia({\n  video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },\n  audio: { echoCancellation: true, noiseSuppression: true },\n});\nvideoEl.srcObject = stream;\n```\n\n**2. 屏幕共享——getDisplayMedia**：\n\n```javascript\nconst stream = await navigator.mediaDevices.getDisplayMedia({\n  video: { frameRate: { ideal: 15 } },\n  audio: true, // 仅部分浏览器支持，Chrome 只能分享标签页/整个屏幕的系统声音\n});\n```\n\n**两者关键差异**：\n\n| 维度 | getUserMedia | getDisplayMedia |\n|------|--------------|-----------------|\n| 授权方式 | 权限弹窗，可记住选择 | 每次都弹系统级选择器，不能持久授权 |\n| 选择目标 | 代码用约束/deviceId 指定设备 | 由用户在弹窗里选屏幕/窗口/标签页 |\n| `deviceId` / `facingMode` 约束 | 支持 | 不支持 |\n| 系统音频 | 不涉及 | 仅 Chrome/Edge 部分场景支持，Safari/Firefox 基本不行 |\n| 移动端支持 | 好 | 基本不支持 |\n| 结束感知 | track.stop() 主动停 | 用户点浏览器\"停止共享\"条，需监听 `track.onended` |\n\n**3. 设备枚举与切换**：\n\n```javascript\nconst devices = await navigator.mediaDevices.enumerateDevices();\nconst cameras = devices.filter(d => d.kind === 'videoinput');\n// 切换摄像头：用 deviceId 精确约束重新 getUserMedia\nawait navigator.mediaDevices.getUserMedia({\n  video: { deviceId: { exact: cameras[1].deviceId } },\n});\n```\n\n注意：未授权前 `enumerateDevices` 返回的 `label` 是空字符串，要先 getUserMedia 拿到一次授权才能拿到设备名。\n\n**4. 资源释放**：`stream.getTracks().forEach(t => t.stop())`；组件卸载、弹窗关闭时都要调用，否则摄像头指示灯常亮。\n\n**最佳实践**：\n- 捕获 `NotAllowedError`（拒绝）、`NotFoundError`（无设备）、`NotReadableError`（被占用）分别提示。\n- 屏幕共享必须监听 `stream.getVideoTracks()[0].onended`，用户从系统条停止共享时同步更新 UI。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 试图给 `getDisplayMedia` 传 `deviceId` 或 `facingMode` 约束来\"自动选择主屏\"——规范不允许，选哪个画面只能由用户在系统弹窗里决定。\n- 用户点浏览器\"停止共享\"后 UI 还停在\"共享中\"，因为没监听 video track 的 `ended` 事件。\n- 在未授权状态下调 `enumerateDevices` 拿空 label 就当设备名展示，出现一排\"Camera 1/Camera 2\"无意义选项。\n- 用 `getUserMedia({ video: true })` 去\"截屏\"，它只能拿摄像头，屏幕内容必须走 `getDisplayMedia`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 浏览器用 getUserMedia 捕获摄像头麦克风，getDisplayMedia 屏幕共享，enumerateDevices 枚举设备，通过 deviceId 切换，记得 stop tracks。\n\n---\n\n<a id=\"FB-51-CO-B-010\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-009"
+    },
+    {
+      "id": "FB-51-CO-B-010",
+      "title": "Canvas 如何实现视频帧处理？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Canvas",
+        "video",
+        "帧处理",
+        "图像处理"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明如何使用 Canvas 对视频帧进行处理。",
+      "answer": "**核心要点**：视频帧处理的标准链路是 `drawImage(video)` 把当前帧画到 Canvas → `getImageData` 拿像素 → 逐像素计算 → `putImageData` 写回；CPU 像素遍历只适合低分辨率，生产上要考虑 WebGL/OffscreenCanvas。\n\n**最小可运行示例（灰度滤镜）**：\n\n```html\n<video id=\"v\" src=\"demo.mp4\" crossorigin=\"anonymous\" muted autoplay loop playsinline></video>\n<canvas id=\"c\" width=\"640\" height=\"360\"></canvas>\n<script>\n  const v = document.getElementById('v');\n  const c = document.getElementById('c');\n  const ctx = c.getContext('2d', { willReadFrequently: true }); // 提示浏览器别把它放 GPU\n\n  function process() {\n    ctx.drawImage(v, 0, 0, c.width, c.height);          // 1. 画当前帧\n    const frame = ctx.getImageData(0, 0, c.width, c.height); // 2. 拿像素 RGBA\n    const d = frame.data;\n    for (let i = 0; i < d.length; i += 4) {\n      const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; // 3. 逐像素处理\n      d[i] = d[i + 1] = d[i + 2] = gray;\n    }\n    ctx.putImageData(frame, 0, 0);                       // 4. 写回\n    requestAnimationFrame(process);\n  }\n  v.addEventListener('playing', process);\n</script>\n```\n\n**像素数据要点**：`ImageData.data` 是 `Uint8ClampedArray`，每像素 4 字节按 R、G、B、A 排列；`d.length = width × height × 4`，640×360 一帧约 92 万元素，1080p 一帧约 830 万——CPU 遍历毫秒级耗时，这就是性能瓶颈所在。\n\n**性能优化路线**（按投入排序）：\n1. **降采样**：把 1080p 画到 320×180 的小 canvas 上处理，很多场景（如取主色调、人脸预检测）精度足够。\n2. **`willReadFrequently: true`**：频繁 getImageData 时避免 GPU↔CPU 同步开销。\n3. **OffscreenCanvas + Web Worker**：像素计算搬到 Worker，主线程不掉帧。\n4. **WebGL/WebGPU shader**：滤镜本质是对每个像素的并行计算，GPU fragment shader 一次绘制完成，比 JS 循环快两个数量级。\n5. **帧率匹配**：逐帧处理用 `video.requestVideoFrameCallback` 而不是 rAF，避免视频 24fps 却按 60Hz 重复处理同一帧。\n\n**跨域限制**：视频不带 CORS 响应头时，只要 `drawImage` 过它，canvas 就被\"污染\"（tainted），`getImageData`/`toDataURL` 抛 `SecurityError`；需要服务端配 `Access-Control-Allow-Origin` 且 video 标签加 `crossorigin=\"anonymous\"`。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 视频跨域没配 CORS 也没加 `crossorigin=\"anonymous\"`，`drawImage` 看似正常，一调 `getImageData` 就抛 SecurityError 且画布此后永久污染，只能换新 canvas。\n- 对 1080p 视频在主线程逐帧 `getImageData` 跑滤镜，单帧 10ms+ 直接卡 UI；没做降采样或 WebGL 化。\n- 拿 `canvas.clientWidth`（CSS 尺寸）当像素尺寸去 getImageData，DPR>1 或 CSS 缩放时区域算错，应该用 `canvas.width/height`。\n- 用 `requestAnimationFrame` 驱动 24fps 视频的逐帧处理，60Hz 下近六成回调在处理同一帧，白白浪费 CPU，应改用 `requestVideoFrameCallback`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Canvas 处理视频帧：drawImage 绘制，getImageData 获取像素，修改 pixels，putImageData 写回。可放 Worker，或用 WebGL/WebGPU 加速，注意跨域限制。\n\n---\n\n<a id=\"FB-51-CO-B-011\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-010"
+    },
+    {
+      "id": "FB-51-CO-B-011",
+      "title": "什么是 Web Audio API？它有哪些应用场景？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "Web Audio API",
+        "音频处理",
+        "可视化",
+        "合成"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Web Audio API 的概念和常见应用场景。",
+      "answer": "**核心要点**：Web Audio API 是基于\"音频图（Audio Graph）\"模型的浏览器音频引擎——把音频看成在节点（Node）间流动的信号，通过连接节点完成播放、处理和输出，定位是**低延迟、可编程**的音频处理，而 `<audio>` 标签只是\"播放器\"。\n\n**音频图模型**：\n\n```text\n输入节点 (Source) → 处理节点 (Processing) → 输出 (destination)\nOscillatorNode       GainNode 音量            扬声器\nBufferSourceNode     BiquadFilterNode 滤波\nMediaElementSource   AnalyserNode 分析（不修改信号）\nMediaStreamSource    DynamicsCompressorNode 压限\n                     PannerNode 空间定位 / ConvolverNode 混响\n                     AudioWorkletNode 自定义 DSP\n```\n\n**最小示例（播放一个提示音并控制音量）**：\n\n```javascript\nconst ctx = new AudioContext();\nconst gain = ctx.createGain();\ngain.gain.value = 0.3;\ngain.connect(ctx.destination);\n\nconst res = await fetch('beep.mp3');\nconst buffer = await ctx.decodeAudioData(await res.arrayBuffer());\nconst src = ctx.createBufferSource();\nsrc.buffer = buffer;\nsrc.connect(gain);\nsrc.start();\n```\n\n**典型应用场景**：\n\n1. **音频可视化**：AnalyserNode 出频谱/波形数据，喂给 Canvas（播放器动效、KTV 应用）。\n2. **游戏音效**：多路短音效低延迟混音、PannerNode 做 3D 方位音（脚步声从左后方来）——`<audio>` 的并发和延迟都撑不住。\n3. **音乐工具**：在线节拍器、合成器（OscillatorNode）、调音器（时域数据算基频）、简易 DAW。\n4. **实时语音处理**：麦克风流接 AudioWorklet 做降噪/变声/VAD 静音检测，再把处理后的流送进 WebRTC。\n5. **无障碍与提示**：精确控制提示音的音量包络、淡入淡出（`gain.gain.linearRampToValueAtTime`），避免突兀爆音。\n\n**与 `<audio>` 的取舍**：只是\"播一首歌\"就用 `<audio>`（自带缓冲、流媒体、省电）；需要实时处理、可视化、精确调度（如音乐游戏按拍点触发）才上 Web Audio。\n\n**注意**：AudioContext 创建后常处于 `suspended`，必须在用户手势里 `ctx.resume()`；`decodeAudioData` 会把整段音频解码进内存，长音频（整首歌）不该走 BufferSource。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用 Web Audio 播放整首歌曲：把几分钟的音频 `decodeAudioData` 成 PCM，一首歌就占几十上百 MB 内存，长音频该用 `<audio>` 或 MediaElementSource 桥接。\n- 每次播一个音效都 `new AudioContext()`，Chrome 限制同时存活的 context 数量（约 6 个），超出后新建的没有声音；应全局复用一个。\n- 页面加载完就创建 AudioContext 并播放，忽略自动播放策略导致 context 卡在 suspended，全程无声也不报错。\n- 用 `setTimeout` 按节拍调度音符，JS 定时器误差几十毫秒导致节奏漂移，应该用 AudioContext 的采样级时钟 `ctx.currentTime` 提前排程（lookahead scheduling）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Web Audio API 基于音频图模型，核心节点有 AudioContext、Source、Gain、Analyser、Filter、Panner 等。应用包括音频可视化、实时处理、游戏音频、音乐应用、语音处理。\n\n---\n\n<a id=\"FB-51-CP-P-025\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-011"
+    },
+    {
+      "id": "FB-51-CP-P-025",
+      "title": "如何实现音频可视化效果？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "音频可视化",
+        "Web Audio API",
+        "Canvas",
+        "频谱"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明实现音频可视化（波形图/频谱图）的思路。",
+      "answer": "**核心要点**：可视化的数据通路是\"音频源 → AnalyserNode → 时域/频域数据 → 渲染\"，入门用 Canvas 柱状图，生产级要解决三个真问题：频谱线性分布不符合人耳、大量条形的渲染性能、以及数据平滑。\n\n**完整数据通路**：\n\n```javascript\nconst audioCtx = new AudioContext();\nconst source = audioCtx.createMediaElementSource(audioEl); // 或 createMediaStreamSource(麦克风)\nconst analyser = audioCtx.createAnalyser();\nanalyser.fftSize = 2048;\nanalyser.smoothingTimeConstant = 0.8; // 0~1，越大越平滑，默认 0.8\nsource.connect(analyser);\nanalyser.connect(audioCtx.destination); // 别忘接到输出，否则只分析不出声\n\nconst bins = new Uint8Array(analyser.frequencyBinCount); // fftSize/2 = 1024\n```\n\n- 频域：`analyser.getByteFrequencyData(bins)`（0-255），画频谱。\n- 时域：`analyser.getByteTimeDomainData(bins)`（128 为中心），画波形。\n\n**生产级的三个关键处理**：\n\n1. **对数频率映射**：`getByteFrequencyData` 的 bin 是线性分布的——fftSize 2048、采样率 48kHz 时，前 100 个 bin 只覆盖 0~1.2kHz（低频区细节爆棚），后面 900 多个 bin 挤在 12k~24kHz（人耳不敏感）。应按 `bin = floor(pow(f/ fmax, 1/log) * binCount)` 之类的对数刻度重采样到 32/64 根显示条，低频多给条数。\n\n2. **渲染性能**：64 根条用 Canvas 2D 没问题；上千粒子/波形点或全屏背景动效要上 WebGL（或把 bar 合成一张图用 transform 复用）。数据获取与渲染解耦：analyser 数据可以在每帧取，但布局计算（颜色、缓动）别重复分配对象。\n\n3. **动画平滑**：直接映射数据会\"跳\"，常用做法是每帧 `value = max(raw, lastValue * 0.85)`（快升慢降），配合 `smoothingTimeConstant` 得到专业感的律动。\n\n**麦克风实时可视化**：\n\n```javascript\nconst stream = await navigator.mediaDevices.getUserMedia({ audio: true });\nconst mic = audioCtx.createMediaStreamSource(stream);\nmic.connect(analyser); // 注意：不要再 connect destination，会自激啸叫\n```\n\n**延伸玩法**：用频域数据做节拍检测（低频段能量突增 = 鼓点）、用 `getFloatTimeDomainData` 算过零率/自相关做基频检测（调音器）。\n\n**性能注意**：AudioContext 在页面隐藏时继续跑会白耗电，监听 `visibilitychange` 调 `audioCtx.suspend()`；`fftSize` 越大频率分辨率越高但时间分辨率越差、单次计算越贵，音乐可视化 2048、语音检测 512 就够。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- `createMediaElementSource` 之后忘了把 analyser 接回 `destination`，频谱在动但扬声器没声；或者同一个 audio 元素被调了两次 `createMediaElementSource` 直接抛 InvalidStateError（一个元素只能被接一个 context 一次）。\n- 麦克风可视化把 `mic.connect(audioCtx.destination)` 也接上了，扬声器回授到麦克风形成啸叫；纯分析场景不该接输出。\n- 把线性 bin 数据一对一画成柱子，结果低频挤在左边一厘米、高频一大片平缓无变化，视觉效果死板，没做对数重采样。\n- 在 rAF 回调里每帧 `new Uint8Array` 和拼接模板字符串，GC 压力下动画掉帧；数组应在闭包里复用。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 音频可视化用 AudioContext + AnalyserNode 连接音频源，getByteFrequencyData 获取频域数据，在 requestAnimationFrame 中用 Canvas/WebGL 绘制频谱条或波形。\n\n---\n\n<a id=\"FB-51-CP-P-026\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-025"
+    },
+    {
+      "id": "FB-51-CP-P-026",
+      "title": "如何实现浏览器端录音并导出音频文件？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "录音",
+        "MediaRecorder",
+        "音频",
+        "导出"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器端录音并导出为音频文件的方案。",
+      "answer": "**核心要点**：快速方案是 `getUserMedia + MediaRecorder` 直接导出 webm/ogg；要求 WAV/MP3 或边录边传时，要自己拿 PCM——用 AudioWorklet 采集原始采样，编码封装由前端库或服务端完成。\n\n**方案一：MediaRecorder（最简单）**：\n\n```javascript\nconst stream = await navigator.mediaDevices.getUserMedia({ audio: true });\nconst mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg']\n  .find(t => MediaRecorder.isTypeSupported(t));\n\nconst recorder = new MediaRecorder(stream, { mimeType: mime });\nconst chunks = [];\nrecorder.ondataavailable = e => e.data.size && chunks.push(e.data);\nrecorder.onstop = () => {\n  const blob = new Blob(chunks, { type: mime });\n  const a = Object.assign(document.createElement('a'), {\n    href: URL.createObjectURL(blob),\n    download: 'recording.webm',\n  });\n  a.click();\n};\nrecorder.start(1000); // timeslice=1s：每秒给一块，可边录边传、防长时间录制丢数据\n```\n\n要点：`timeslice` 参数让 `ondataavailable` 分段触发，长录音时把 chunk 直接流式上传（配合分片上传协议），而不是全堆内存等 stop。Safari 14.1+ 支持 MediaRecorder 但偏好 `audio/mp4`。\n\n**方案二：AudioWorklet 采 PCM → 编码 WAV/MP3**：\n\nMediaRecorder 给不了 WAV/MP3，需要自己拿原始采样：\n\n```javascript\nconst source = audioCtx.createMediaStreamSource(stream);\nawait audioCtx.audioWorklet.addModule('recorder-worklet.js');\nconst node = new AudioWorkletNode(audioCtx, 'recorder-worklet');\nsource.connect(node); // 不接 destination，避免回放自激\nnode.port.onmessage = e => pcmChunks.push(e.data); // Float32Array 原始采样\n```\n\n- **WAV**：PCM 加 44 字节 RIFF 头即可，纯 JS 几十行搞定，无损但体积大（16bit/48kHz 单声道约 5.6MB/分钟）。\n- **MP3**：PCM 喂给 lamejs（LAME 的 JS 移植），有损压缩后体积小一个数量级。\n\n**方案三：服务端转码**：前端只传 MediaRecorder 的 webm/opus 原始流，服务端 FFmpeg 统一转 MP3/AAC。兼容性最好、前端零编码负担，是多数生产系统的选择。\n\n**工程要点**：\n- 时长与内存：1 小时以上录音必须分片落盘（IndexedDB）或流式上传，不能全存 `chunks` 数组。\n- 权限与设备：`NotAllowedError`（拒绝）/`NotFoundError`（无麦克风）/`NotReadableError`（被其他应用占用）分别提示。\n- 结束清理：`recorder.stop()` 后 `stream.getTracks().forEach(t => t.stop())`，否则麦克风指示灯常亮。\n- 采样率陷阱：AudioContext 默认采样率跟随设备（常见 48kHz），MP3 编码前注意 lamejs 需要 44.1kHz 时要重采样。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 不传 `timeslice` 调 `recorder.start()`，录了 40 分钟数据全在内存，页面崩溃或被 kill 后整段录音丢失；且 `ondataavailable` 只在 stop 时才触发一次。\n- 期望 MediaRecorder 直接产出 MP3/WAV，发现只有 webm/ogg/mp4 后束手无策——这两种格式要么走 PCM 自己编码，要么服务端转。\n- 用已废弃的 `ScriptProcessorNode` 采 PCM，主线程一卡音频就丢采样，录音出现规律的\"咔哒\"断点；应迁移到 AudioWorklet。\n- 录完只 `recorder.stop()` 不 `track.stop()`，系统麦克风占用标志不消失，用户以为还在被监听。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 浏览器录音用 getUserMedia 获取麦克风，MediaRecorder 录制数据，stop 后合成 Blob 导出。要导出 MP3/WAV 用额外库，可配合 Web Audio 做实时处理。\n\n---\n\n<a id=\"FB-51-CP-P-027\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-026"
+    },
+    {
+      "id": "FB-51-CP-P-027",
+      "title": "如何实现视频转码或格式转换？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "视频转码",
+        "ffmpeg",
+        "wasm",
+        "格式转换"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器端实现视频转码的方案。",
+      "answer": "**核心要点**：浏览器端转码有三条路线——ffmpeg.wasm（功能全但慢而重）、WebCodecs + muxer（原生编解码快但组装复杂）、Canvas + MediaRecorder（只能算\"重编码录制\"，输出受限）；选型按\"格式需求 × 文件大小 × 兼容性\"决定，大文件高画质一律回服务端。\n\n**路线一：ffmpeg.wasm（通用性最强）**：\n\nFFmpeg 编到 WebAssembly，在浏览器里跑完整 FFmpeg 命令：\n\n```javascript\nimport { FFmpeg } from '@ffmpeg/ffmpeg';\nimport { fetchFile } from '@ffmpeg/util';\n\nconst ffmpeg = new FFmpeg();\nffmpeg.on('progress', ({ progress }) => updateBar(progress));\nawait ffmpeg.load({ coreURL: '/wasm/ffmpeg-core.js' }); // 核心 wasm 约 30MB\n\nawait ffmpeg.writeFile('in.mov', await fetchFile(file));\nawait ffmpeg.exec([\n  '-i', 'in.mov',\n  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',\n  '-c:a', 'aac', '-movflags', '+faststart',\n  'out.mp4',\n]);\nconst data = await ffmpeg.readFile('out.mp4'); // Uint8Array → Blob 下载\n```\n\n代价：core 体积约 25~30MB、纯软编软解（wasm SIMD 加速有限），1 分钟 1080p 视频转码往往要数分钟，多线程版（SharedArrayBuffer）要求页面配 COOP/COEP 跨域隔离头。\n\n**路线二：WebCodecs + muxer（性能最好）**：\n\n```text\nEncodedVideoChunk → VideoDecoder → VideoFrame → (Canvas/WebGL 处理) → VideoEncoder → EncodedVideoChunk → muxer 封装\n```\n\n- 解码/编码走系统硬编硬解，速度比 ffmpeg.wasm 快一个数量级。\n- 需要自己解封装（mp4box.js 解 MP4）和封装（mp4-muxer / webm-muxer），API 底层、工程量大。\n- 兼容性：Chrome/Edge 94+，Safari 16.4+ 部分支持，需要特性检测和降级。\n\n**路线三：Canvas + MediaRecorder（伪转码）**：video 逐帧画到 canvas，`canvas.captureStream()` 录成 webm——只能实时速度跑一遍（1 分钟视频花 1 分钟），输出格式受限，只适合\"加个水印/滤镜重新导出\"这类轻需求。\n\n**选型决策**：\n\n| 场景 | 推荐 |\n|------|------|\n| 几十 MB 内、格式杂（MOV→MP4）、非高频 | ffmpeg.wasm |\n| 实时性要求高（剪辑导出、云游戏） | WebCodecs + muxer |\n| 加滤镜/水印重新导出 | Canvas + MediaRecorder |\n| 大文件、高画质、批量 | 服务端 FFmpeg（前端只做分片上传） |\n\n**通用优化**：转码放 Web Worker（ffmpeg.wasm 本身就是 Worker 架构）；给进度反馈；`URL.revokeObjectURL` 和 `ffmpeg.deleteFile` 及时释放内存，wasm 内存峰值很容易顶到浏览器单 tab 上限（约 2~4GB）。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把几百 MB 的视频交给 ffmpeg.wasm 转码，wasm 线性内存暴涨加上输入输出双份文件，直接 OOM 崩 tab；浏览器端转码只适合小文件。\n- 想用 WebCodecs 却忽略解封装/封装：WebCodecs 只吃编码后的裸码流（EncodedVideoChunk），不认识 MP4 容器，缺了 mp4box.js 解复用这步根本拿不到 chunk。\n- 引入多线程版 ffmpeg-core 但没给页面配 `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy`，SharedArrayBuffer 不可用，默默退化成单线程甚至直接报错。\n- 用 Canvas + MediaRecorder\"转码\"并期待比原片快进：它本质是实时播放重录，输出码率/格式不可控，时长 1:1 耗时。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 浏览器端转码可用 ffmpeg.wasm、WebCodecs API、MediaRecorder。ffmpeg.wasm 功能全但体积大，WebCodecs 性能高但底层。大文件建议服务端处理。\n\n---\n\n<a id=\"FB-51-CP-P-028\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-027"
+    },
+    {
+      "id": "FB-51-CP-P-028",
+      "title": "如何实现视频直播的低延迟播放？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "直播",
+        "低延迟",
+        "WebRTC",
+        "HLS",
+        "DASH"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明实现低延迟视频直播的技术方案。",
+      "answer": "**核心要点**：低延迟直播是\"协议选型 + 播放器缓冲策略 + 服务端 GOP/分片\"三方协作的结果；前端的核心决策是按延迟目标选协议，并在播放器侧做缓冲压缩与追帧。\n\n**协议选型矩阵**：\n\n| 方案 | 端到端延迟 | 并发能力 | 前端接入 | 典型场景 |\n|------|-----------|---------|---------|---------|\n| WebRTC | 200~500ms | 依赖 SFU，成本高 | RTCPeerConnection | 连麦、互动课、电商秒杀讲解 |\n| HTTP-FLV over WebSocket | 1~3s | 中（长连接） | flv.js → MSE | 秀场、游戏直播（国内主流） |\n| LL-HLS / LL-DASH | 2~5s | 高（CDN 分片） | hls.js 低延迟模式 | 大规模赛事、发布会 |\n| 传统 HLS | 10~30s | 最高 | hls.js / Safari 原生 | 对延迟不敏感的点播式直播 |\n\n**播放器侧降延迟手段（以 flv.js / hls.js 为例）**：\n\n1. **压缩缓冲**：hls.js 把 `maxBufferLength` 从默认 30s 压到 3~6s、`liveSyncDurationCount` 设为 1~2 个分片；缓冲即延迟，缓冲砍多少延迟降多少，但抗抖动能力同步下降。\n2. **追帧（catch-up）**：周期性比较 `video.buffered.end(0) - video.currentTime`（落后量），超过阈值（如 3s）时把 `playbackRate` 提到 1.05~1.2 悄悄追赶，接近边缘后恢复 1.0；差距过大（>10s）直接 seek 到直播边缘，别硬追。\n3. **卡住即重连**：`waiting` 持续 N 秒或 fetch 分片超时，销毁重建拉流会话并换 CDN 线路，比傻等恢复体验好。\n\n**服务端配合（面试加分项）**：GOP 从 2s 压到 1s（首帧和追帧都快）；LL-HLS 用 Partial Segment + Blocking Playlist Reload；边缘节点就近接入。\n\n**关键取舍**：延迟 ↔ 流畅 ↔ 成本不可兼得。WebRTC 延迟最低但每路成本最高；HLS 系延迟越高越稳越便宜。给面试官讲清\"为什么是 2s 而不是 0.5s\"比堆方案更加分。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用传统 HLS 硬扛低延迟需求，把分片从 6s 砍到 1s 却不改播放器缓冲逻辑，延迟没降多少，分片数暴涨导致 CDN 请求放大、m3u8 轮询开销和卡顿齐升。\n- 播放器追帧直接把 `playbackRate` 拉到 2 倍，观众明显听出声音变调；正确做法是 1.05~1.2 倍微速追，差距过大直接跳帧到直播边缘。\n- 给所有人一律上 WebRTC，没意识到 WebRTC 每路都要 SFU 转发带宽，万人房间成本爆炸；大规模分发应该用 LL-HLS/FLV，WebRTC 只留给需要上麦互动的用户。\n- 只优化播放器不管服务端 GOP：GOP 2 秒意味着新观众最多等 2 秒才有第一个关键帧，首帧和追帧的下限被服务端锁死，前端再调也突破不了。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 低延迟直播方案：WebRTC 延迟最低适合互动，LL-HLS/LL-DASH 延迟 2-3 秒兼容好，WebSocket FLV 也可。要减少 GOP、降低 buffer、用边缘节点，但低延迟可能牺牲流畅度。\n\n---\n\n<a id=\"FB-51-CP-P-029\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-028"
+    },
+    {
+      "id": "FB-51-CP-P-029",
+      "title": "浏览器端如何实现视频剪辑功能？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "视频剪辑",
+        "浏览器",
+        "Canvas",
+        "ffmpeg",
+        "时间轴"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器端实现基础视频剪辑功能的技术方案。",
+      "answer": "**核心要点**：轻量剪辑的关键认知是\"前端只做决策和预览，不动原始码流\"——用 EDL（编辑决策表）记录用户的裁剪/拼接意图，预览靠 video + Canvas，最终合成按复杂度分流到\"无损裁剪服务端做 / ffmpeg.wasm 浏览器做 / WebCodecs 做\"。\n\n**功能分层实现**：\n\n1. **预览**：`<video>` 加载原片播放；Canvas 负责帧级预览（拖动时间轴时 seek 到对应帧 `drawImage` 显示）和缩略图条（隔 N 秒截一张小图拼成胶片条）。\n\n2. **时间轴交互**：轨道条上拖出入点，数据层只记：\n\n```javascript\nconst edl = [\n  { src: 'a.mp4', in: 12.5, out: 45.0 },   // 第 1 段：12.5s~45s\n  { src: 'a.mp4', in: 60.0, out: 90.0 },   // 第 2 段\n  { src: 'b.mp4', in: 0,    out: 20.0, filter: 'grayscale' },\n];\n```\n\n3. **剪辑预览**：按 EDL 顺序播放——单个 video 元素监听 `timeupdate`，到 out 点跳到下一片段的 in 点；纯裁剪拼接预览足够流畅，跨片段转场/滤镜才需要 Canvas/WebGL 合成。\n\n4. **导出分流**：\n   - **纯裁剪拼接、单文件**：把 EDL 发给服务端 FFmpeg（`ffmpeg -ss 12.5 -to 45 -c copy` 无损切段再 concat），前端零算力消耗，秒级完成。\n   - **无服务端/隐私敏感**：ffmpeg.wasm 在浏览器端做同样的事，适合小文件。\n   - **带滤镜/转场/字幕**：需要逐帧解码→合成→重编码，走 WebCodecs + muxer（性能好）或 ffmpeg.wasm（兼容好），这是重工程。\n\n**性能与体验要点**：\n- 缩略图条生成放 Web Worker，或干脆服务端预生成雪碧图（storyboard）一次加载。\n- `-c copy` 无损裁剪的切口只能落在关键帧上，非关键帧入点会切到前一个关键帧导致偏差；要精确到帧必须重编码入点 GOP，这是音视频剪辑的经典坑。\n- 大视频分片加载/预加载当前片段，避免拖时间轴白屏。\n\n**边界**：浏览器端剪辑的定位是\"轻剪辑\"（裁剪、拼接、简单滤镜）；多轨道、调色级滤镜、长片导出仍是服务端或本地桌面方案的领地。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 试图在前端用 `-c copy` 式思路做\"无损精确裁剪\"，不知道关键帧对齐问题——入点不是关键帧时切口会偏到前一个 IDR，用户切的 12.5s 可能变成 11.8s，必须重编码入点所在 GOP 才能帧级精确。\n- 剪辑过程直接改写原始 ArrayBuffer 或频繁 `video.src` 切换 blob，预览卡且内存暴涨；正确模型是 EDL 记录意图、原文件只读。\n- 时间轴缩略图在主线程逐秒 seek 截图，整个页面冻住几十秒；应该放 Worker 或让服务端出雪碧图。\n- 所有效果都想在浏览器实时合成，没做\"简单任务分流给服务端\"的降级，结果几百 MB 素材在 ffmpeg.wasm 里 OOM。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 浏览器端视频剪辑用 video + Canvas 预览，时间轴管理片段，Canvas 截帧，记录入点出点，简单裁剪传服务端，复杂用 ffmpeg.wasm。注意性能，缩略图放 Worker。\n\n---\n\n<a id=\"FB-51-CP-P-030\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-029"
+    },
+    {
+      "id": "FB-51-CP-P-030",
+      "title": "如何实现 360 度全景视频播放？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "全景视频",
+        "VR",
+        "WebGL",
+        "Three.js",
+        "Equirectangular"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器端实现 360 度全景视频播放的方案。",
+      "answer": "**核心要点**：全景视频 = 等距圆柱投影（Equirectangular）视频贴到反向球体内表面 + 相机放球心 + 交互改相机朝向，用 Three.js 二十行就能跑起来；真正的难点在大码率流式加载和移动端性能。\n\n**最小实现（Three.js）**：\n\n```javascript\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(75, w / h, 0.1, 1000); // 相机在球心\nconst renderer = new THREE.WebGLRenderer();\n\nconst video = document.createElement('video');\nvideo.src = 'pano.mp4';\nvideo.crossOrigin = 'anonymous';\nvideo.loop = video.muted = true;\nvideo.playsInline = true;\nvideo.play();\n\nconst texture = new THREE.VideoTexture(video);\nconst geometry = new THREE.SphereGeometry(500, 60, 40);\ngeometry.scale(-1, 1, 1); // 关键：翻面，让贴图从球内可见\nconst sphere = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture }));\nscene.add(sphere);\n\n// 拖拽旋转：改 camera 朝向（用 OrbitControls 的 spherical 模式或手写 pointer 事件）\nrenderer.setAnimationLoop(() => {\n  camera.lookAt(targetFromYawPitch(yaw, pitch));\n  renderer.render(scene, camera);\n});\n```\n\n**要点拆解**：\n\n1. **片源格式**：主流是 2:1 的 Equirectangular（赤道圆柱投影），极区拉伸变形是固有的；高端方案用 Cubemap 或等角方块投影（EAC）减少极区浪费。\n2. **交互**：桌面鼠标拖拽 + 滚轮调 FOV（缩放）；移动端 `DeviceOrientationEvent`（iOS 13+ 需 `requestPermission`）做陀螺仪视角。\n3. **VR 模式**：WebXR 接管渲染，左右眼各一个 viewport 渲染立体；低端方案退化为 Cardboard 式双目分屏。\n4. **性能核心矛盾**：全景有效视野只有约 90°，但为了任意方向可看，整帧 4K/8K 都要解码，码率和解码压力远超普通视频。\n   - 分辨率分级：移动端 2K、桌面 4K 起步，按 `navigator.hardwareConcurrency` 和实测卡顿降级。\n   - 进阶方案是 viewport-adaptive streaming：按视角区域分 tile 编码，只给视野内 tile 传高码率（Facebook/YouTube 的做法），纯前端难以独立完成，需服务端配合。\n5. **流式加载**：全景片源普遍很大，必须 HLS/DASH 分片，不要整文件 MP4 直链。\n6. **移动端代价**：8K 全景解码 + WebGL 渲染发热耗电显著，要给\"省电影度降级\"开关。\n\n**现成方案**：不强求自研可选 Pannellum（轻量）、photo-sphere-viewer、A-Frame（声明式 WebXR）；自研价值在于和自家播放器/埋点/DRM 体系打通。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 球体不做 `geometry.scale(-1, 1, 1)` 翻面（或等价地把材质设为 `side: THREE.BackSide`），贴图在球体外表面，相机在球心看到一片黑/镜像画面。\n- 拿普通 16:9 视频直接贴球当\"全景\"，画面扭曲错位——片源必须是 2:1 的 Equirectangular 投影，两者坐标系不同。\n- 整文件 MP4 直链播放 8K 全景，首帧等几十秒、内存暴涨；全景必须走 HLS/DASH 分片流式加载。\n- iOS 上没处理 `DeviceOrientationEvent.requestPermission()`，陀螺仪静默失效，用户晃手机视角不动；也没回退到触摸拖拽。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 全景视频常用 Equirectangular 格式，用 WebGL/Three.js 将球体反向后贴视频纹理，相机在中心，支持鼠标拖拽和陀螺仪，VR 模式用 WebXR。注意大文件流式加载和移动端耗电。\n\n---\n\n<a id=\"FB-51-CP-P-031\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-030"
+    },
+    {
+      "id": "FB-51-CP-P-031",
+      "title": "多媒体前端开发中如何处理不同浏览器的格式兼容性？",
+      "type": "CP",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "多媒体",
+        "兼容性",
+        "格式",
+        "canPlayType",
+        "降级"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器中视频/音频格式兼容性的处理策略。",
+      "answer": "**核心要点**：格式兼容性的本质是\"能力检测 + 多格式供给 + 优雅降级\"：前端用 codec 级检测选路，服务端按转码矩阵备好主流格式，播放失败要有兜底链路和数据回流。\n\n**1. 检测——必须是 codec 级，不是容器级**：\n\n```javascript\nconst v = document.createElement('video');\n// 返回 '' / 'maybe' / 'probably'，只信 'probably'\nv.canPlayType('video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"'); // H.264 Baseline + AAC\nv.canPlayType('video/mp4; codecs=\"hev1.1.6.L93.B0\"');        // H.265\nv.canPlayType('video/webm; codecs=\"vp9, opus\"');\n\n// MSE 场景要用另一套检测\nMediaSource.isTypeSupported('video/mp4; codecs=\"avc1.640028\"');\n```\n\n`avc1.42E01E` 这类字符串编码了 codec + profile + level，只写 `'video/mp4'` 检测结果没有意义。`canPlayType` 和 `MediaSource.isTypeSupported` 是两套独立能力，点播能播不代表 MSE 能喂。\n\n**2. 供给——多 source 兜底 + 服务端转码矩阵**：\n\n```html\n<video controls>\n  <source src=\"a.hevc.mp4\" type='video/mp4; codecs=\"hev1.1.6.L93.B0\"'>\n  <source src=\"a.av1.webm\" type='video/webm; codecs=\"av01.0.04M.08\"'>\n  <source src=\"a.h264.mp4\" type='video/mp4; codecs=\"avc1.42E01E\"'>\n</video>\n```\n\n浏览器自上而下选第一个 `type` 能播的。服务端常备矩阵：H.264 MP4（全兼容保底）、HLS（iOS/直播）、WebM VP9/AV1（Chrome 系省带宽）。\n\n**3. 编码选型认知**：\n\n| Codec | 兼容性 | 压缩率 | 定位 |\n|-------|--------|--------|------|\n| H.264 | 通吃 | 基准 | 兜底必选 |\n| H.265/HEVC | Apple 全系 + 部分 Android/Edge | +30~50% | 苹果生态省带宽 |\n| VP9 | Chrome/Firefox/Android | +30% | YouTube 系 |\n| AV1 | 新版 Chrome/Firefox/Edge，硬解逐步普及 | +50% | 面向未来，软解耗电要防 |\n\n**4. 降级链路**：格式全不支持 → 降清晰度换编码重试 → 提示升级浏览器/跳转 App → 至少给封面图 + 文案。直播场景降级是\"换协议\"（WebRTC → FLV → HLS）。\n\n**5. 移动端与 DRM 特例**：iOS 对自动播放、全屏、MSE 均有特殊限制，单独测试矩阵；DRM 内容按平台选 Widevine/FairPlay/PlayReady，格式检测要带上 EME 的 `requestMediaKeySystemAccess` 一起探测。\n\n**6. 数据回流**：埋点收集 `error` 事件的 `video.error.code`、canPlayType 结果分布、实际播放的格式/码率，用真实用户分布反推转码矩阵要不要调整，而不是拍脑袋。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 检测时只传容器 `video.canPlayType('video/mp4')`，拿到 'maybe' 就当支持，结果同是 MP4 的 H.265 内容在不支持的设备上黑屏；必须带完整 codecs 参数且只信 'probably'。\n- 一份 H.264 MP4 打天下，没利用 HEVC/AV1，带宽成本白白高出 30~50%；或反过来只用 AV1，老设备全军覆没。\n- `<source>` 的顺序乱放，把保底 H.264 放第一个，支持 AV1 的浏览器也吃到 H.264——应该把压缩率高的放前面，浏览器自动选第一个能播的。\n- 用 `canPlayType` 的结论去决定 MSE 方案（或反之），两者能力独立，HLS.js 播放前必须测 `MediaSource.isTypeSupported`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 多媒体兼容性用 canPlayType 检测，提供多源格式，服务端转码多格式，选择合适 codec，做好降级，移动端特殊处理，特性检测，监控失败率。\n\n---\n\n<a id=\"FB-51-FS-P-024\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CP-P-031"
+    },
+    {
+      "id": "FB-51-FS-P-024",
+      "title": "如何实现图片/视频的懒加载和预加载策略？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "懒加载",
+        "预加载",
+        "图片",
+        "视频",
+        "性能"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明多媒体资源懒加载和预加载的实现方法。",
+      "answer": "**核心要点**：懒加载解决\"不该加载的别加载\"，预加载解决\"马上要用的提前拿\"；工程上是 IntersectionObserver 驱动 + 资源优先级分级 + 可取消三部分。\n\n**1. 图片懒加载**：\n\n```html\n<!-- 原生方案，覆盖绝大多数场景 -->\n<img src=\"real.jpg\" loading=\"lazy\" decoding=\"async\" alt=\"\">\n```\n\n```javascript\n// 需要自定义（占位动效、提前距离）时用 IntersectionObserver\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (!e.isIntersecting) continue;\n    const img = e.target;\n    img.src = img.dataset.src;\n    io.unobserve(img);\n  }\n}, { rootMargin: '300px 0px' }); // 提前 300px 开始加载，避免滚动露白\ndocument.querySelectorAll('img[data-src]').forEach(img => io.observe(img));\n```\n\n- `rootMargin` 是关键参数：等于 0 时快速滚动会看到加载过程。\n- 占位体验：LQIP（低清图占位 blur-up）或纯色/骨架，避免布局跳动记得给 `width/height` 或 `aspect-ratio`（占位尺寸缺失会造成 CLS）。\n\n**2. 视频懒加载**：视频没有 `loading=\"lazy\"`，要自己控制 src 的赋值时机：\n\n```javascript\nconst io = new IntersectionObserver(async ([e]) => {\n  if (!e.isIntersecting) return;\n  video.src = video.dataset.src;     // 进视口才挂真实地址\n  video.preload = 'metadata';        // 只取元数据和首帧\n  io.disconnect();\n}, { rootMargin: '200px' });\n```\n\n注意 `preload=\"none\"` 时浏览器连首帧都不渲染，要配 `poster` 撑视觉。\n\n**3. 预加载**：\n\n```html\n<link rel=\"preload\" as=\"image\" href=\"hero.avif\" fetchpriority=\"high\">\n<img src=\"hero.avif\" fetchpriority=\"high\"> <!-- LCP 图提速 -->\n```\n\n- LCP 图用 `fetchpriority=\"high\"`，非首屏图 `fetchpriority=\"low\"`，别全靠默认。\n- 预测式预加载：轮播图预取下一张、视频详情页预取下一集前几个分片、hover 列表项时预取详情封面。\n- 网络感知降级：`navigator.connection.saveData === true` 或 `effectiveType` 为 `2g/3g` 时关闭预测预加载，懒加载 rootMargin 也调小。\n\n**4. 可取消**：离开视口/路由切换时取消未完成的预取（`AbortController`），避免无意义带宽；MediaSource 场景则调 `abort()` + `remove()` 回收。\n\n**度量**：懒加载的收益用 LCP、CLS、图片请求数/流量验证；预加载的收益用\"点击到首帧时间\"验证，两者都要防过度（预取过多反噬首屏）。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- `rootMargin` 设为 0，用户快速滚动时图片区域先露白再加载；懒加载的意义是\"提前加载\"，应该给几百 px 的提前量。\n- 懒加载图不写尺寸占位，图片加载完成后页面布局整体下跳，CLS 指标恶化——懒加载反而伤害了核心体验指标。\n- 视频设了 `preload=\"none\"` 却不给 `poster`，视口内一块黑矩形；或者忘了视频没有原生 lazy，写了 `loading=\"lazy\"` 在 `<video>` 上以为生效。\n- 预测预加载不做取消和网络感知，用户在商品列表快速划过 50 个卡片就预取 50 个视频首分片，弱网用户流量被烧光还拖慢当前播放。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 多媒体懒加载用 loading=lazy、IntersectionObserver、延迟设置 src；预加载用 link preload、预测加载、响应式 srcset、合理设置 video preload，注意取消不再需要的加载。\n\n---\n\n<a id=\"FB-51-FS-P-025\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-FS-P-024"
+    },
+    {
+      "id": "FB-51-FS-P-025",
+      "title": "浏览器端如何处理大文件上传？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "大文件上传",
+        "分片",
+        "断点续传",
+        "Blob"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明浏览器端大文件（如视频）上传的方案。",
+      "answer": "**核心要点**：大文件上传 = 分片（Blob.slice）+ 并发控制 + 断点续传（服务端记录分片状态）+ 完整性校验（hash），外加秒传、暂停取消等体验增强；难点在状态管理和失败恢复，不在切片本身。\n\n**核心实现骨架**：\n\n```javascript\nconst CHUNK = 5 * 1024 * 1024; // 5MB/片\n\nasync function uploadBigFile(file, { concurrency = 3 } = {}) {\n  const hash = await sampleHash(file); // 抽样 hash，见下\n  // 1. 询问服务端：文件是否已存在（秒传）、已传哪些分片（续传）\n  const { uploaded = [], instant } = await api.init({ hash, size: file.size, name: file.name });\n  if (instant) return { url: instant }; // 秒传命中\n\n  const total = Math.ceil(file.size / CHUNK);\n  const todo = [];\n  for (let i = 0; i < total; i++) if (!uploaded.includes(i)) todo.push(i);\n\n  // 2. 并发池上传缺失分片\n  const pool = new Set();\n  for (const i of todo) {\n    const chunk = file.slice(i * CHUNK, (i + 1) * CHUNK);\n    const p = retry(() => api.uploadChunk({ hash, index: i, chunk }), 3)\n      .then(() => onProgress(++done / total))\n      .finally(() => pool.delete(p));\n    pool.add(p);\n    if (pool.size >= concurrency) await Promise.race(pool);\n  }\n  await Promise.all(pool);\n\n  // 3. 通知服务端合并\n  return api.merge({ hash, total });\n}\n```\n\n**关键设计点**：\n\n1. **分片大小**：1~10MB 权衡——太小请求数爆炸（2GB 按 64KB 切是 3 万多个请求），太大单分片失败重传成本高、进度粒度粗。国内网络环境 2~5MB 是常见甜点。\n2. **hash 策略**：全文件 MD5/SHA 对 2GB 文件要读全量 + 计算，主线程卡数秒。工程做法：\n   - 抽样 hash（首中尾各取 2MB + 文件 size + mtime），毫秒级，碰撞率可接受；\n   - 或放 Web Worker 用 spark-md5 增量算，不卡 UI。\n   - hash 的价值是\"秒传\"和\"分片去重\"，不是安全校验。\n3. **断点续传**：状态存服务端（`init` 接口返回已传分片列表），刷新页面、换设备都能续；纯前端 localStorage 记录只防误刷新。\n4. **并发与背压**：并发池 3~6 为宜，太高在弱网互相抢带宽全部变慢；每个分片独立重试（指数退避），失败分片不影响整体。\n5. **暂停/取消**：`AbortController` 逐请求 abort；暂停 = 中止池并保留已传状态，继续 = 重新 `init` 拿状态再走一遍。\n6. **协议备选**：不想自建就用 tus（开源断点续传协议，有现成客户端/服务端）或云厂商 SDK（OSS 分片 / S3 multipart）。\n\n**监控**：埋点记录分片失败率、重试次数、平均速率，大文件上传失败集中在网络切换（WiFi→4G）时段，重试和续传的价值要用数据验证。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 对 2GB 文件做全量 MD5 且在主线程同步算，页面冻结十几秒，用户以为死机；应抽样 hash 或放 Worker 增量计算。\n- 断点续传状态只存 localStorage，用户清缓存或换浏览器后 90% 的进度作废；续传状态必须以服务端记录为准。\n- 无并发控制地 `Promise.all` 同时发出几百个分片请求，浏览器连接数打满、弱网下全部超时连环重试；需要固定大小的并发池。\n- 分片上传成功就立即删本地引用，服务端 `merge` 失败时无法补救；应等 merge 返回成功才算完成，merge 接口要做幂等（重复调用不报错）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 大文件上传要分片、断点续传、并发控制、进度显示、hash 校验、服务端合并、支持取消暂停。用 Blob.slice 切分，AbortController 取消。\n\n---\n\n<a id=\"FB-51-PE-A-011\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-FS-P-025"
+    },
+    {
+      "id": "FB-51-PE-A-011",
+      "title": "多媒体前端开发中如何进行性能优化？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "多媒体",
+        "性能优化",
+        "加载",
+        "渲染",
+        "内存"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明多媒体前端应用的整体性能优化方向。",
+      "answer": "**核心要点**：多媒体性能优化围绕\"加载、解码、渲染、内存、电量\"五条线展开，原则是能用浏览器原生能力就不写 JS，能把活挪出主线程就挪出去，并且一切用真实用户数据驱动。\n\n**1. 加载优化**：\n- 编码分级：H.264 保底，HEVC/AV1 给支持的设备省 30~50% 带宽。\n- 自适应码率（HLS/DASH），不要用固定 1080p 打所有网络。\n- 图片用 AVIF/WebP + `srcset` 按 DPR 和视口给尺寸；首屏视频 `preload=\"metadata\"` 配 poster。\n- CDN 分发 + Range 请求支持，短视频可 P2P 加速。\n\n**2. 解码优化**：\n- 优先硬解：H.264 硬解全平台普及；AV1 在老设备上只有软解，电量和卡顿反而更差，要做设备分级。\n- 单页面同时解码的视频路数要有上限，后台 tab 的视频 `pause()`。\n\n**3. 渲染优化**：\n- 视频本身就是合成层，别在它上面叠 `box-shadow`/复杂滤镜/频繁重排的 DOM，会强制重新合成。\n- Canvas 帧处理用 `requestVideoFrameCallback` 而非 rAF 对齐真实帧率；像素级处理上 WebGL，别在主线程 `getImageData` 循环。\n- 控制条自动隐藏、弹幕等 UI 用 `transform`/`opacity` 动画，避免 layout。\n\n**4. 内存优化**：\n- `URL.revokeObjectURL`、MediaRecorder chunks、AudioContext 解码后的 buffer 都要及时释放。\n- MSE 场景定期 `SourceBuffer.remove()` 回收已播分片。\n- 长列表里的视频缩略图用雪碧图而不是每个 item 一个隐藏 video。\n\n**5. 电量/发热（移动端重点）**：\n- 高码率软解 = 发热掉帧恶性循环，按设备档位降级。\n- `visibilitychange` 时暂停播放、AudioContext 挂起。\n\n**6. 监控闭环**：首帧时间（TTFP）、卡顿率（waiting 次数/时长占比）、播放失败率（按 error.code 分布）、seek 耗时；按地区/运营商/设备/版本下钻，优化效果用 A/B 验证。\n\n**常见误区**：把优化等同于\"降码率\"——码率只影响加载，解码、渲染、内存问题降码率一个都解决不了。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 只会\"降码率\"一招：用户卡顿其实是主线程被自定义控件的重排阻塞，或设备在软解 AV1 发热降频，码率降到 480p 照样卡。\n- 在视频上叠半透明渐变、圆角 + overflow hidden、实时弹幕层，每层都触发额外合成，低端机动画直接掉帧；UI 层数和合成代价没人算过。\n- 后台 tab 的视频和 AudioContext 不暂停，用户切走半小时手机发烫，回来时电量掉了 20%。\n- 优化全靠本地高配机感受，没有按设备档位、运营商、地区下钻的监控数据，\"优化上线\"后大盘指标纹丝不动甚至回退。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 多媒体性能优化包括加载优化、渲染用硬件加速、内存及时释放、网络自适应码率、CPU 用 Worker/Wasm/GPU、注意移动端耗电、提升用户体验、监控关键指标。\n\n---\n\n<a id=\"FB-51-CO-B-012\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-A-011"
+    },
+    {
+      "id": "FB-51-CO-B-012",
+      "title": "HLS 和 DASH 两种流媒体协议有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "HLS",
+        "DASH",
+        "流媒体",
+        "协议"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请比较 HLS 和 DASH 两种自适应流媒体协议的异同。",
+      "answer": "**核心要点**：HLS 和 DASH 都是\"把视频切成小分片 + 用索引文件描述 + 客户端按带宽选码率\"的 HTTP 自适应流媒体协议，核心差异是出身和生态：HLS 是 Apple 的、iOS 原生必选项；DASH 是 MPEG 国际标准、codec 中立更灵活。\n\n**基础对比**：\n\n| 维度 | HLS | DASH |\n|------|-----|------|\n| 制定方 | Apple | MPEG（ISO 标准） |\n| 索引文件 | `.m3u8`（纯文本） | `.mpd`（XML） |\n| 经典分片 | TS（也支持 fMP4） | fMP4 |\n| 浏览器原生播放 | 仅 Safari / iOS | 无，必须借助 MSE（dash.js 等） |\n| 典型延迟 | 10~30s（LL-HLS 可到 2~5s） | 10~30s（LL-DASH 类似） |\n\n**相同点**：\n- 都跑在普通 HTTP 上，可直接用 CDN 分发，不需要专门的流媒体服务器。\n- 都支持多码率自适应（ABR）：客户端根据带宽在索引里切换不同清晰度的分片。\n- 都支持直播（滑动窗口更新索引）和点播。\n\n**记忆法**：`m3u8` 和 `.mpd` 都只是\"目录\"，里面没有视频数据；真正的视频在一个个分片文件里。面试时说清\"索引文件 vs 分片\"这一层，就超过了大多数只背名字的候选人。\n\n**选型一句话**：面向 iOS/移动端必须有 HLS；纯 Web 跨平台且要灵活 codec（VP9/AV1）可以 DASH；实际生产常两者同时提供，或用 CMAF 让一套 fMP4 分片同时服务两种索引。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为 `.m3u8` 文件里存的是视频数据，或把 HLS 说成\"视频格式\"——m3u8 只是文本索引，HLS 是协议不是编码格式。\n- 以为 HLS 只能在苹果设备上播：hls.js + MSE 让它在 Chrome/Firefox 也能播，只是 Safari/iOS 是原生支持。\n- 声称 DASH 延迟天然低于 HLS：经典配置下两者都是 10~30s 量级，低延迟取决于 LL-HLS/LL-DASH 扩展和分片时长配置，不是协议出身。\n- 说 HLS 只能用 TS 分片：iOS 10 起 HLS 已支持 fMP4，CMAF 场景下 fMP4 分片可以同时被 HLS 和 DASH 索引。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> HLS 是苹果出的，用 M3U8 索引，TS 或 fMP4 切片；DASH 是 MPEG 标准，用 MPD 索引，fMP4 切片，编解码更灵活。都支持自适应码率和 CDN。苹果生态用 HLS，跨平台用 DASH。\n\n---\n\n<a id=\"FB-51-PE-A-012\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-B-012"
+    },
+    {
+      "id": "FB-51-PE-A-012",
+      "title": "前端如何实现视频预加载策略？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "视频",
+        "预加载",
+        "性能",
+        "策略"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端视频预加载的常见策略及适用场景。",
+      "answer": "**核心要点**：视频预加载的本质是用带宽换起播速度，策略设计 = 决定\"预载多少（preload 档位）× 何时预载（时机触发）× 何时收手（取消/降级）\"，三者都要感知网络和业务场景。\n\n**1. 预载量控制（三档）**：\n\n| 档位 | 行为 | 适用 |\n|------|------|------|\n| `preload=\"none\"` | 什么都不取，连元数据都没有 | 信息流里大概率不会点的视频 |\n| `preload=\"metadata\"` | 只取时长/尺寸/首帧 | 默认甜点：能显示时长和封面，代价小 |\n| `preload=\"auto\"` | 浏览器尽量多缓冲 | 用户极可能播放（详情页主视频） |\n\n注意 preload 只是**提示**，移动端 Chrome/Safari 常无视 `auto`。\n\n**2. 首帧与海报**：`poster` 给静态封面；要求更高的场景让服务端预生成\"首帧图\"，或前端在 `loadeddata` 后用 Canvas 截首帧缓存。黑屏等到 `canplay` 是最差的起播体验。\n\n**3. 分段预载（流媒体场景）**：HLS/DASH 不要整片预载，播放器只提前拉当前清晰度前 2~3 个分片；短视频 App 的典型做法是当前视频播放时，后台预取下一条视频的**前 1~2 个分片**（几百 KB），下一条起播接近秒开，又不像整片预载那样烧流量。\n\n**4. 时机触发**：\n- IntersectionObserver（rootMargin 200~300px）：视频接近视口才把 `data-src` 挂到 `src`。\n- 行为预测：hover 封面超过 300ms 开始预载；剧集页预取下一集开头。\n- 空闲调度：`requestIdleCallback` 里做低优先级预载，不和首屏抢。\n\n**5. 网络感知与收手**：\n\n```javascript\nconst conn = navigator.connection;\nif (conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType)) {\n  video.preload = 'none';      // 省流模式：全部不预载\n} else if (conn?.effectiveType === '4g') {\n  preloadNextEpisode();\n}\n```\n\n- 用户划走/路由切换时用 `AbortController` 取消未完成的预取，MediaSource 场景停止 append 并释放 buffer。\n- 同一页面预载并发要限流，避免预载请求把正在播放的视频带宽挤掉。\n\n**度量**：预载策略的好坏看两个数——\"点击到首帧时间\"（收益）和\"预载流量 / 实际播放流量\"（成本），后者超过 2 说明预载太激进。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 全站视频统一 `preload=\"auto\"`，信息流页面 20 个视频同时缓冲，首屏带宽被抢光，正在播的那个反而卡；预载必须分优先级。\n- 以为写了 `preload=\"auto\"` 就真的会预载——移动端浏览器普遍忽略它，把起播优化全押在这个属性上没有意义。\n- 预测预载不取消：用户在短视频流里 1 秒划走，预取队列还在把后面 5 条各下几个分片，流量成本和正在播放的卡顿一起上升。\n- 只看\"起播变快了\"不看流量账单，预载流量/播放流量比失控后 CDN 成本翻倍，优化变成了成本事故。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 视频预加载有 preload 属性、首帧海报、分段预加载、可视区域检测、网络感知、预加载取消。移动端要谨慎，平衡体验和资源。\n\n---\n\n<a id=\"FB-51-CO-P-020\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-PE-A-012"
+    },
+    {
+      "id": "FB-51-CO-P-020",
+      "title": "什么是音视频同步（A/V Sync）？前端如何保证？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "音视频同步",
+        "A/V Sync",
+        "多媒体"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释音视频同步的概念及前端保证同步的方法。",
+      "answer": "**核心要点**：A/V Sync 是让音频帧和视频帧按各自的 PTS（Presentation Timestamp）在同一时间轴上呈现；工程实现普遍采用\"音频为主时钟\"，因为人对声音断续远比对画面丢帧敏感。\n\n**为什么会失同步**：\n- 音频和视频是两条独立的解码/渲染管线，解码耗时不同（一帧 1080p 视频解码远贵于一个音频帧）。\n- 流式传输中两路分片到达时间不同、缓冲区深度不同。\n- seek、码率切换、分片拼接时两路时间戳对齐出错。\n\n**同步机制（主从时钟模型）**：\n\n1. **选主时钟**：绝大多数播放器选音频时钟——音频必须连续播放（断了立刻可感知），视频通过\"丢帧或重复帧\"向音频对齐。备选是系统时钟（直播低延迟场景）或外部时钟（多屏同步）。\n2. **按 PTS 调度**：视频帧解码后放入队列，渲染线程每帧比较 `videoFrame.pts` 与 `audioClock`：\n   - 视频早到了 → 等到它的 PTS 再渲染；\n   - 视频晚到一点（几十 ms 内）→ 立即渲染；\n   - 视频严重落后（如 >100ms）→ 丢弃，直接渲染下一帧追进度。\n3. **可感知阈值**：音画差在 +15ms（声音超前）到 -45ms（声音滞后）内人基本无感（ITU-R BT.1359 建议 ±40ms 内），超过 100ms 明显不适，超过 200ms 不可接受。监控告警阈值一般设在 80~100ms。\n\n**前端各场景怎么保证**：\n\n| 场景 | 机制 |\n|------|------|\n| 单文件 MP4 / `<video>` | 浏览器内部管线自动处理，无需干预 |\n| MSE 分离音视频轨 | append 时保证两路 SourceBuffer 数据时间戳对齐，seek 后两路同时从同一时间点重新喂；`timestampOffset` 修正拼接偏移 |\n| WebRTC | RTP 时间戳 + RTCP SR（Sender Report）把两路 RTP 时钟映射到同一 NTP 时钟，接收端据此对齐 |\n| WebCodecs 自研播放器 | 自己实现主从时钟：AudioContext 输出进度作主时钟，VideoFrame 按 timestamp 丢帧/等待 |\n\n**监控**：播放器定期计算 `|videoBufferedAhead - audioBufferedAhead|` 或渲染侧的音画 PTS 差，超阈值上报；线上按机型/浏览器聚类，能定位\"某浏览器新版本解码变慢导致失同步\"这类问题。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 以视频时钟为主时钟去对齐音频：视频丢帧卡顿很常见，音频跟着断续，人耳对声音中断极其敏感，体验比画面卡糟糕得多——业界惯例永远是音频做主时钟。\n- 视频帧落后时不丢帧硬等，缓冲越积越多，直播场景延迟从 2s 滚雪球到 20s；正确策略是超阈值丢帧追赶。\n- MSE 自研播放器 seek 后只重置视频 SourceBuffer 的 timestampOffset，音频轨没对齐，seek 一次就永久音画错位。\n- 认为\"用了 `<video>` 标签就不会有音画同步问题\"，忽略自研 MSE/WebCodecs 播放器里音视频分轨缓冲深度不一致引入的失同步。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 音视频同步是音频视频 PTS 一致。前端可以音频时钟为主，按 PTS 对齐，动态缓冲，WebCodecs 精确控制，实时监控 A/V 差值。\n\n---\n\n<a id=\"FB-51-SC-A-001\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-P-020"
+    },
+    {
+      "id": "FB-51-SC-A-001",
+      "title": "如何处理直播中的网络抖动和卡顿？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "直播",
+        "网络抖动",
+        "卡顿",
+        "优化"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端如何处理直播流中的网络抖动和卡顿问题。",
+      "answer": "**核心要点**：直播抖动和卡顿的处置核心是\"缓冲与延迟的动态权衡\"——缓冲是吸收抖动的弹药但也是延迟的来源，播放器要做的是动态调缓冲、按带宽降码率、卡住果断重连，并把数据埋点回流指导调度。\n\n**分场景处置**：\n\n**1. HLS/FLV 直播（CDN 分发场景）**：\n- **动态缓冲**：网络平稳时把缓冲压到低水位（hls.js 的 `liveSyncDurationCount` 设 1~2 个分片）保延迟；抖动加剧时放宽缓冲换流畅。不要一个固定值打天下。\n- **ABR 降码率**：卡顿的本质是\"下载速度 < 播放消耗速度\"，降到更低码率档位让消耗匹配带宽，比硬扛缓冲更根本。起播时也可以\"先低清快起播，再逐档爬升\"（fast start）。\n- **追帧**：落后直播边缘太多时 1.05~1.2 倍速微追，差距过大（>10s）直接 seek 到直播边缘，防止延迟滚雪球。\n- **重连换线**：`waiting` 超过阈值（如 3s）或分片连续超时，销毁会话重拉并切换备用 CDN 线路/备用协议（FLV → HLS）。\n\n**2. WebRTC 直播（互动场景）**：\n- 靠底层机制：NACK 重传、FEC 冗余、PLI 请求关键帧，这些浏览器内置，前端主要做\"配合\"。\n- 主动降级：`RTCRtpSender.setParameters` 降码率/分辨率/帧率，极端弱网只保音频（关掉视频 track）。\n- 监控驱动：`getStats()` 轮询 `packetsLost`、`jitter`、`framesPerSecond`，连续 N 秒超阈值触发降级，恢复后逐步升回。\n\n**3. 通用工程**：\n- **卡顿判定与上报**：统一定义卡顿（`waiting` 触发且持续 >500ms 记一次），上报卡顿时长占比、次数、发生时的码率档位和网络类型。\n- **CDN/线路调度**：按地区+运营商维度统计卡顿率，差的线路在调度层切走，这是服务端协同的事，前端负责供数。\n- **用户感知兜底**：长时间恢复不了给明确提示（\"网络较差，已切换流畅画质\"）而不是无限 loading。\n\n**权衡话术**（面试加分）：缓冲调大抗抖但延迟高、调小延迟低但一抖就卡；ABR 降码率保流畅但牺牲画质——方案没有最优只有与业务目标的匹配（赛事直播保延迟、演唱会保画质）。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把缓冲区固定调大（如 30s）来\"抗抖\"，卡顿确实少了，但直播延迟从 5s 变成 30s+，弹幕互动完全对不上；缓冲和延迟是一体两面，必须动态调。\n- 卡顿时只在原地转圈等 `playing`，分片持续超时也不重连，用户实际已经断流，等再久也不会恢复。\n- ABR 只升不降或反应过慢：带宽掉了一半还在 4M 码率档硬撑，缓冲耗尽必然卡死；降档决策要比升档更激进。\n- 前端埋头调播放器参数，不把卡顿数据按地区/运营商上报给调度侧，某条烂线路持续坑同一批用户无人发现。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 处理直播抖动用缓冲吸收、码率自适应、FEC、快启动、卡顿降级、统计上报。WebRTC 用 NACK/PLC。延迟和流畅度要权衡。\n\n---\n\n<a id=\"FB-51-CD-A-013\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SC-A-001"
+    },
+    {
+      "id": "FB-51-CD-A-013",
+      "title": "前端如何生成视频缩略图（thumbnail）？",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "视频缩略图",
+        "Canvas",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端生成视频缩略图的方案。",
+      "answer": "**核心要点**：前端生成缩略图的主路径是\"video 元素 seek 到目标时刻 → `seeked` 事件后 drawImage → toDataURL/toBlob\"；批量场景要解决的关键坑是：必须等 `loadedmetadata` 再 seek、同一时刻只能 seek 一次、跨域要 CORS。\n\n**可用的基础实现**：\n\n```javascript\nfunction captureAt(video, time, { width = 320, type = 'image/jpeg', quality = 0.7 } = {}) {\n  return new Promise((resolve, reject) => {\n    const onSeeked = () => {\n      const canvas = document.createElement('canvas');\n      const scale = width / video.videoWidth;\n      canvas.width = width;\n      canvas.height = Math.round(video.videoHeight * scale);\n      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);\n      canvas.toBlob(resolve, type, quality);\n    };\n    video.addEventListener('seeked', onSeeked, { once: true });\n    video.currentTime = time; // 必须在 loadedmetadata 之后，否则时长未知 seek 无效\n  });\n}\n\nasync function makeThumbnails(url, times) {\n  const video = document.createElement('video');\n  video.muted = true;\n  video.preload = 'auto';\n  video.crossOrigin = 'anonymous'; // 跨域视频必须，否则 toBlob 抛 SecurityError\n  video.src = url;\n  await new Promise(r => video.addEventListener('loadedmetadata', r, { once: true }));\n\n  const thumbs = [];\n  for (const t of times) {\n    thumbs.push(await captureAt(video, t)); // 串行！同一个 video 不能并发 seek\n  }\n  video.src = '';\n  return thumbs;\n}\n```\n\n**原题代码的两个坑已修正**：一是 `videoWidth` 在 `loadedmetadata` 前是 0，直接算 `videoWidth/4` 会得到 0 宽 canvas；二是必须先等元数据再设 `currentTime`。\n\n**批量与性能**：\n- **串行队列**：一个 video 元素同时只有一个播放位置，批量截图必须串行复用同一元素；要快可以开多个离屏 video 并行（2~3 个，多了解码资源爆炸）。\n- **Web Worker**：像素后处理（缩放、拼图）可挪 Worker；但 video 元素只能在主线程，Worker 方案要走 WebCodecs 解码出 VideoFrame 再 transfer。\n- **WebCodecs 路线**：`VideoDecoder` 按 GOP 解码到目标帧附近，比反复 seek 精确且适合密集抽帧（进度条 hover 预览图），代价是要自己解封装（mp4box.js）。\n- **服务端雪碧图**：进度条预览这类固定场景，最优解是服务端 FFmpeg `-vf fps=1/5,scale=160:-1,tile=10x10` 预生成 storyboard 雪碧图 + vtt 索引，前端零解码成本，YouTube/B 站都是这条路。\n\n**清晰度与体积**：缩略图宽度 160~320px、JPEG quality 0.6~0.75 足够；别输出 PNG（同内容体积大 5~10 倍）。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在 `loadedmetadata` 之前设 `currentTime` 或读 `videoWidth`：seek 被忽略、尺寸算成 0，截图是空白或 0×0 canvas。\n- 循环里对同一个 video 并发发起多次 seek（不等上一次 `seeked`），后设的 currentTime 覆盖前一个，所有截图都是同一帧。\n- 跨域视频没加 `crossOrigin=\"anonymous\"` 且服务端没配 CORS，`drawImage` 成功但 `toBlob`/`toDataURL` 抛 SecurityError，画布永久污染。\n- 进度条 hover 预览也想靠前端正向 seek 截图实现，每秒拖一下 seek 一次，解码压力大且卡顿明显；这种场景应该服务端预生成雪碧图。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 前端可用 video 加 canvas 截图，或用 WebCodecs 精确解码。也可以服务端 FFmpeg 生成或预生成雪碧图。注意跨域、seek 耗时、尺寸压缩。\n\n---\n\n<a id=\"FB-51-CO-P-021\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CD-A-013"
+    },
+    {
+      "id": "FB-51-CO-P-021",
+      "title": "什么是 CMAF？它如何统一 HLS 和 DASH？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "CMAF",
+        "HLS",
+        "DASH",
+        "统一"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释 CMAF 的作用及其对前端的意义。",
+      "answer": "**核心要点**：CMAF（Common Media Application Format，ISO/IEC 23000-19）是 MPEG 与 Apple 共同推动的\"统一分片格式\"——用 fMP4 分片 + 一套媒体数据，让 HLS（m3u8 索引）和 DASH（mpd 索引）引用同一批文件，从而把\"双协议双份存储\"收敛成一份。\n\n**统一原理**：\n\n```text\n                 ┌─── index.m3u8 (HLS) ───► Safari/iOS\n同一批 fMP4 分片 ┤\n (.m4s + init.mp4) └─── index.mpd  (DASH) ───► Chrome/Firefox (MSE)\n```\n\n- HLS 从 2016 年起支持 fMP4 分片（此前只支持 TS），这是 CMAF 能落地的前提。\n- 索引文件各写各的，但 `#EXT-X-MAP`/`URI` 和 `<SegmentURL>` 指向同一批 `.m4s`。\n- 加密层面配 CENC（Common Encryption）：同一份加密分片，Widevine 和 FairPlay 各自发许可证解密，不用为不同 DRM 存两份密文。\n\n**带来的四个收益**：\n\n1. **存储与转码成本减半**：不再 TS 一套 + fMP4 一套，源站只需一份媒体数据。\n2. **CDN 缓存命中率提升**：HLS 用户和 DASH 用户请求同一个分片 URL，边缘缓存共用；此前双格式等于缓存容量砍半。\n3. **低延迟的地基**：CMAF 定义了 chunked encoding——一个分片内部再切小 chunk，配合 HTTP Chunked Transfer 边生产边传输，LL-HLS 和 LL-DASH 都建立在它之上。\n4. **前端播放器简化**：MSE 侧只需处理 fMP4 一种封装，播放器 buffer 管理和 SourceBuffer 配置统一。\n\n**落地注意**：\n- 老设备兼容：iOS 10 / macOS 10.12 之前的 HLS 只认 TS，存量老用户需要保留 TS 备份链路或放弃。\n- 字幕格式分歧：HLS 生态用 WebVTT，DASH 生态常用 TTML/IMSC，CMAF 统一了音视频没统一字幕，双发时字幕要准备两份。\n- 音频编码：CMAF 分片建议 AAC（HLS 侧兼容最好），用 Opus 则 HLS 老端可能无法解。\n\n**前端意义**：评估流媒体方案时，\"是否 CMAF 化\"直接影响存储账单、CDN 命中率和能否开低延迟模式，是架构选型而不是格式细节。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 以为 CMAF 是一种新的流媒体协议要\"替换\" HLS/DASH——它只是统一了**分片格式**，索引和协议层 HLS/DASH 照旧各自存在。\n- 宣称 CMAF 之后\"一套文件走天下\"，忽略 iOS 10 之前的老系统只支持 TS 分片的 HLS，存量设备直接无法播放。\n- 认为 CMAF 顺带统一了字幕和 DRM 许可证：CENC 只统一了加密方式，Widevine/FairPlay 的许可证服务器各建各的；字幕 WebVTT/TTML 分歧也没解决。\n- 把低延迟归功于 CMAF 本身：CMAF 的 chunked 分片只是地基，低延迟还要 LL-HLS 的 Blocking Reload/Preload Hint 或 LL-DASH 的 chunked transfer 配合，只改分片格式延迟纹丝不动。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> CMAF 用 fMP4 统一 HLS 和 DASH 的媒体片段，HLS 用 M3U8、DASH 用 MPD 索引同一套文件。好处是降低成本、提升缓存、支持低延迟、统一 DRM。\n\n---\n\n<a id=\"FB-51-SC-P-023\"></a>",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-CO-P-021"
+    },
+    {
+      "id": "FB-51-SC-P-023",
+      "title": "如何在 Web 端实现音视频剪辑功能？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "51",
+      "domainName": "音视频前端",
+      "domainIds": [
+        "51"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "音视频剪辑",
+        "WebCodecs",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计一个 Web 端音视频剪辑方案。",
+      "answer": "**核心要点**：Web 端剪辑的架构主线是\"解码 → 编辑模型 → 实时合成预览 → 重编码导出\"全链路浏览器化，核心难点在解码性能、帧级时间同步和导出管线；与\"轻量裁剪\"方案的分水岭是：是否需要逐帧解码和重编码。\n\n**工作流设计**：\n\n1. **导入与解析**：\n   - 解封装：mp4box.js 解析 MP4 拿到轨道信息（codec、时长、关键帧表）和 EncodedVideoChunk。\n   - 不要一上来全量解码——按需解码当前时间线窗口附近的 GOP。\n\n2. **编辑模型（EDL，编辑决策表）**：\n   - 用户操作不落原始文件，只记结构化指令：片段入出点、轨道层级、转场类型、滤镜参数、音量曲线。\n   - 这是撤销/重做、自动保存、云端协作的数据基础。\n\n3. **实时预览**：\n\n```text\n时间线时钟 (performance.now 驱动)\n    │ 每个 RAF/RVFC tick：求 t 时刻各轨道应显示的帧\n    ├─ 视频轨：WebCodecs VideoDecoder 解码出 VideoFrame → WebGL 合成（缩放/转场/滤镜）\n    └─ 音频轨：Web Audio Graph 按 EDL 调度 BufferSource，GainNode 做音量包络\n```\n\n   - 同步原则：以音频时钟为主，视频帧按 timestamp 丢帧/重复对齐，与播放器音画同步同一套理论。\n   - 帧缓存池：解码过的帧按 LRU 缓存，拖动时间线时附近帧秒出。\n\n4. **导出管线**（Worker 内跑，不卡 UI）：\n\n```text\nEDL → 逐帧合成 (OffscreenCanvas/WebGL) → VideoEncoder (H.264)\n                                      → muxer (mp4-muxer) → MP4 Blob\n音频：OfflineAudioContext 离线混音 → AudioEncoder / AAC\n```\n\n   - WebCodecs 硬编导出，1 分钟 1080p 视频可接近实时；兼容性不够时降级 ffmpeg.wasm（纯软件、慢数倍但全平台），再不行上传 EDL + 素材服务端渲染。\n\n5. **工程防线**：\n   - 解码/编码/合成全在 Web Worker，主线程只画 UI。\n   - 大素材走 OPFS 落盘，别堆内存；代理剪辑（编辑用 540p 代理，导出回源）是长素材流畅编辑的关键。\n   - WebCodecs 特性检测 + 分级降级路径必须在方案里讲清（Chrome/Edge 94+，Safari 16.4+ 部分支持）。\n\n**方案边界**：浏览器端能力上限约等于\"轻中量级剪辑\"（裁剪、拼接、转场、基础滤镜、字幕）；调色级处理和超长片渲染仍是服务端/桌面方案的领地，架构上要给\"导出任务可转移服务端\"留接口。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用一排 `<video>` 标签分别播放各片段来\"拼\"预览：多个 video 的时钟互相独立，轨道间无法帧级同步，转场处必然错位——必须用时间线统一驱动 + 逐帧解码合成。\n- 导入即全量解码：2 分钟 1080p 素材解码成帧后是 GB 级 RGBA 数据，直接 OOM；必须按时间线窗口按需解码 + LRU 帧缓存。\n- 编辑操作直接改原始文件或解码结果，导致撤销/重做、自动保存无从实现；剪辑意图应该持久化为 EDL，源素材只读。\n- 导出在主线程跑 VideoEncoder + 逐帧 WebGL 合成，UI 冻结几分钟用户以为崩溃；导出管线必须整体放 Worker，主线程只收进度事件。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Web 剪辑可上传解析、时间轴编辑、记录 EDL、实时预览、服务端或 WebCodecs 导出。优化用 Worker、缓存、分段处理。\n\n---",
+      "sourceFile": "by-domain/51-multimedia.md",
+      "url": "/interview-bank/by-domain/51-multimedia#FB-51-SC-P-023"
+    }
+  ]
+}

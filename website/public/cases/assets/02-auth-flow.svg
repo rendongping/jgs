@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">权限数据流时序图</title>
+  <desc id="desc">用户登录后，基座获取权限并向下游子应用下发，子应用按权限渲染</desc>
+  <style>.actor{fill:#646cff;fill-opacity:.1;stroke:#646cff;stroke-width:2}.text{font:600 20px sans-serif;fill:#222}.small{font:17px sans-serif;fill:#444}.line{stroke:#777;stroke-dasharray:5 4}.arrow{stroke:#444;stroke-width:2;marker-end:url(#arrow)}</style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#444"/></marker></defs>
+  <g class="small"><text x="65" y="40" class="text">用户</text><text x="285" y="40" class="text">认证服务</text><text x="515" y="40" class="text">基座</text><text x="730" y="40" class="text">权限 SDK</text><text x="955" y="40" class="text">子应用</text></g>
+  <g class="line"><path d="M105 70 L105 570"/><path d="M335 70 L335 570"/><path d="M565 70 L565 570"/><path d="M785 70 L785 570"/><path d="M1015 70 L1015 570"/></g>
+  <g class="small">
+    <text x="120" y="105">1. 登录并提交凭据</text><path d="M115 120 L325 120" class="arrow"/>
+    <text x="350" y="165">2. 返回用户身份与令牌</text><path d="M345 180 L555 180" class="arrow"/>
+    <text x="580" y="225">3. 请求用户权限</text><path d="M575 240 L775 240" class="arrow"/>
+    <text x="800" y="285">4. 返回权限码与角色</text><path d="M785 300 L575 300" class="arrow"/>
+    <text x="580" y="345">5. 保存用户和权限状态</text><path d="M565 360 L565 390" class="arrow"/>
+    <text x="580" y="420">6. 下发用户、权限与主题</text><path d="M575 435 L1005 435" class="arrow"/>
+    <text x="800" y="480">7. hasPermission(code)</text><path d="M1015 495 L1015 525" class="arrow"/>
+    <text x="580" y="555">8. 渲染菜单、按钮和路由；无权限则拦截</text>
+  </g>
+</svg>

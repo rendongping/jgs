@@ -1,0 +1,2266 @@
+{
+  "domain": "36",
+  "domainName": "前端数据工程",
+  "total": 65,
+  "questions": [
+    {
+      "id": "FB-36-CO-B-001",
+      "title": "前端埋点与数据采集有哪些方式？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "数据采集",
+        "代码埋点",
+        "全埋点",
+        "可视化埋点"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明前端常见的数据采集方式及其优缺点。",
+      "answer": "常见方式：\n- **代码埋点**：\n  - 开发者在关键位置手动插入埋点代码。\n  - 优点：数据精确、可控。\n  - 缺点：工作量大、容易遗漏、需随业务迭代维护。\n- **全埋点（无埋点）**：\n  - SDK 自动采集所有点击、页面浏览、输入等事件。\n  - 优点：快速上线、覆盖全面。\n  - 缺点：数据量大、噪声多、缺少业务语义。\n- **可视化埋点**：\n  - 运营/产品在页面上圈选元素配置埋点。\n  - 优点：降低开发依赖、快速配置。\n  - 缺点：对动态内容、SPA 支持有限，易失效。\n- **服务端埋点**：\n  - 后端记录请求、业务事件。\n  - 优点：准确、防篡改。\n  - 缺点：缺少前端交互细节。\n\n最佳实践：\n- 核心业务用代码埋点，保证准确。\n- 探索性分析用全埋点补充。\n- 可视化埋点用于简单页面运营需求。\n- 前后端埋点结合校验。",
+      "scoring": "- 方式覆盖（50%）：代码、全埋点、可视化、服务端\n- 优缺点（30%）：准确、成本、噪声\n- 选型（20%）：结合业务",
+      "mistakes": "- 全站只用全埋点，导致关键指标口径不一致。\n- 代码埋点与业务代码耦合严重，难以维护。",
+      "followUps": "- 如何防止埋点代码污染业务代码？\n- 埋点数据丢失常见原因有哪些？",
+      "related": "- [FB-36-CO-A-001 埋点方案选型](#FB-36-CO-A-001)\n- [FB-36-SD-R-002 设计埋点与采集系统](#FB-36-SD-R-002)",
+      "resources": "- [GrowingIO 埋点方案](https://www.growingio.com/)",
+      "oralAnswer": "> 前端埋点有代码埋点、全埋点、可视化埋点和服务端埋点。代码埋点精确但工作量大；全埋点覆盖广但噪声多；可视化埋点快速但易失效。核心指标用代码埋点，探索分析用全埋点，前后端结合校验。\n\n---\n\n<a id=\"FB-36-CO-B-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-001"
+    },
+    {
+      "id": "FB-36-CO-B-002",
+      "title": "数据清洗与格式化在前端数据工程中的作用是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据清洗",
+        "格式化",
+        "ETL",
+        "数据质量",
+        "校验"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明数据清洗与格式化的必要性，并列举常见操作。",
+      "answer": "必要性：\n- 原始数据可能存在缺失、错误、重复、格式不一致。\n- 清洗后数据才能用于分析、可视化和模型训练。\n- 保证指标口径一致，避免错误决策。\n\n常见操作：\n- **去重**：根据唯一标识去除重复事件。\n- **缺失值处理**：填充、丢弃或标记。\n- **类型转换**：字符串转数字、日期解析。\n- **标准化**：统一单位、格式、编码。\n- **异常检测**：剔除明显错误的数据（如负数金额）。\n- **字段映射**：把不同来源字段对齐。\n- **脱敏**：隐藏敏感字段。\n\n前端场景：\n- 埋点 SDK 上报前做字段校验和补全。\n- 数据可视化前做聚合和归一化。\n- 表单/导入数据做清洗提示。",
+      "scoring": "- 必要性（30%）：质量、口径、决策\n- 操作覆盖（50%）：去重、缺失、转换、标准化、异常\n- 前端场景（20%）：埋点、可视化、表单",
+      "mistakes": "- 直接使用原始数据做分析，导致指标失真。\n- 清洗规则没有文档，口径不一致。",
+      "followUps": "- 数据清洗应该在前端还是服务端做？\n- 如何处理实时流数据中的乱序？",
+      "related": "- [FB-36-CO-B-006 数据质量校验](#FB-36-CO-B-006)\n- [FB-36-CD-A-001 前端 ETL 设计](#FB-36-CD-A-001)",
+      "resources": "- [Apache Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/)",
+      "oralAnswer": "> 数据清洗格式化是为了处理缺失、错误、重复、格式不一致，保证指标口径。常见操作有去重、缺失处理、类型转换、标准化、异常检测、字段映射、脱敏。前端埋点、可视化、表单导入都需要。\n\n---\n\n<a id=\"FB-36-CO-B-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-002"
+    },
+    {
+      "id": "FB-36-CO-B-003",
+      "title": "前端 ETL/ELT 是什么？有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "ETL",
+        "ELT",
+        "数据管道",
+        "抽取",
+        "转换",
+        "加载"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释 ETL 和 ELT 的概念，并说明前端数据工程中的应用场景。",
+      "answer": "- **ETL（Extract-Transform-Load）**：\n  - 先抽取数据，再转换，最后加载到目标存储。\n  - 适合结构化程度高、转换规则明确的场景。\n  - 转换在前，目标存储负载小。\n- **ELT（Extract-Load-Transform）**：\n  - 先抽取并加载到目标存储，再利用目标存储计算能力转换。\n  - 适合大数据量、灵活探索分析。\n  - 利用数仓/数据湖算力，转换可复用。\n\n前端应用：\n- 前端埋点数据先经过 ETL 清洗后入仓。\n- 用户行为原始日志用 ELT 入湖，再在数仓中分析。\n- 前端实时数据处理可先做轻量 ETL，再发往消息队列。\n\n选择：\n- 数据量小、规则固定：ETL。\n- 数据量大、需灵活分析：ELT。",
+      "scoring": "- 概念区分（50%）：转换时机\n- 适用场景（30%）：规则固定 vs 灵活分析\n- 前端应用（20%）：埋点、实时处理",
+      "mistakes": "- 认为 ETL 一定比 ELT 好，忽略数据量和灵活性。\n- 在前端做大量转换，增加客户端负担。",
+      "followUps": "- 数据湖与数据仓库在 ELT 中分别扮演什么角色？\n- 前端如何做轻量级 ETL？",
+      "related": "- [FB-36-CO-B-002 数据清洗与格式化](#FB-36-CO-B-002)\n- [FB-36-SD-R-001 设计前端数据平台](#FB-36-SD-R-001)",
+      "resources": "- [AWS ETL vs ELT](https://aws.amazon.com/what-is/etl/)",
+      "oralAnswer": "> ETL 是先抽取转换再加载；ELT 是先加载到目标存储再转换。规则固定数据量小用 ETL，大数据灵活分析用 ELT。前端埋点可以轻量 ETL 后入仓，原始日志用 ELT 入湖再分析。\n\n---\n\n<a id=\"FB-36-CO-B-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-003"
+    },
+    {
+      "id": "FB-36-CO-B-004",
+      "title": "数据管道与消息队列在前端数据工程中的作用是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据管道",
+        "消息队列",
+        "Kafka",
+        "RocketMQ",
+        "解耦"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明数据管道和消息队列在前端数据采集、处理、消费中的作用。",
+      "answer": "数据管道：\n- 连接数据源（埋点、日志、业务事件）与数据目的地（数仓、数据库、BI）。\n- 负责数据的抽取、传输、转换、加载。\n- 保证数据有序、可靠、可扩展地流动。\n\n消息队列作用：\n- **解耦**：生产者和消费者独立扩展。\n- **削峰**：应对埋点流量突发，避免下游被压垮。\n- **异步**：前端埋点异步上报，不阻塞业务。\n- **可靠**：消息持久化，支持重试和回溯。\n- **多消费**：同一份数据可被分析、监控、推荐多个系统消费。\n\n常见队列：\n- Kafka、RocketMQ、Pulsar、RabbitMQ、AWS Kinesis。\n\n前端应用：\n- 埋点 SDK 将事件批量发送到网关，网关写入消息队列。\n- 实时看板消费队列做流处理。",
+      "scoring": "- 数据管道（30%）：连接源与目的地\n- 消息队列作用（50%）：解耦、削峰、异步、可靠、多消费\n- 前端应用（20%）：埋点、实时看板",
+      "mistakes": "- 埋点直接同步调用后端接口，影响性能和可靠性。\n- 忽略消息队列的消息顺序和重复问题。",
+      "followUps": "- 如何保证埋点消息不丢失？\n- 消息队列如何处理顺序和重复消费？",
+      "related": "- [FB-36-SD-R-002 设计埋点与采集系统](#FB-36-SD-R-002)\n- [FB-32-CO-A-005 实时消息队列设计](#FB-32-CO-A-005)",
+      "resources": "- [Kafka Documentation](https://kafka.apache.org/documentation/)",
+      "oralAnswer": "> 数据管道把埋点、日志等数据传输到数仓和 BI。消息队列解耦生产消费、削峰、异步、可靠、支持多消费。前端埋点异步批量发到网关，再写入队列。实时看板可以消费队列做流处理。\n\n---\n\n<a id=\"FB-36-CO-B-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-004"
+    },
+    {
+      "id": "FB-36-CO-B-005",
+      "title": "实时处理与批量处理有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "实时处理",
+        "批量处理",
+        "流处理",
+        "批处理",
+        "Lambda 架构"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请比较实时处理和批量处理的特点、适用场景，以及如何结合使用。",
+      "answer": "| 维度 | 批量处理 | 实时/流处理 |\n|------|----------|-------------|\n| 延迟 | 分钟到小时 | 毫秒到秒 |\n| 吞吐量 | 高 | 中高 |\n| 数据量 | 大 | 持续小批量 |\n| 适用 | 报表、T+1 分析、历史数据 | 监控、推荐、实时看板 |\n| 复杂度 | 相对低 | 高（乱序、状态、容错） |\n\n结合使用：\n- **Lambda 架构**：批量层（批处理全量）+ 速度层（流处理增量）+ 服务层（合并查询）。\n- **Kappa 架构**：统一用流处理，简化架构。\n\n前端应用：\n- 实时：在线人数、实时转化看板、异常监控。\n- 批量：日报、周留存、用户画像全量计算。",
+      "scoring": "- 对比（50%）：延迟、吞吐量、适用\n- 架构（30%）：Lambda、Kappa\n- 前端应用（20%）：实时看板、日报",
+      "mistakes": "- 所有分析都追求实时，增加不必要复杂度。\n- 批处理结果和实时结果口径不一致。",
+      "followUps": "- 流处理中的 watermark 和窗口是什么？\n- 前端如何展示批处理和实时处理的合并结果？",
+      "related": "- [FB-36-CO-A-003 前端实时数据处理](#FB-36-CO-A-003)\n- [FB-36-SD-R-004 设计实时数据看板](#FB-36-SD-R-004)",
+      "resources": "- [Streaming 101](https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/)",
+      "oralAnswer": "> 批量处理延迟高吞吐大，适合报表和 T+1；实时流处理延迟低，适合监控和实时看板。可以 Lambda 架构批处理加流处理，或 Kappa 统一用流。前端实时看板用流，日报用批。\n\n---\n\n<a id=\"FB-36-CO-B-006\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-005"
+    },
+    {
+      "id": "FB-36-CO-B-006",
+      "title": "数据质量校验有哪些方法？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据质量",
+        "校验",
+        "完整性",
+        "准确性",
+        "一致性"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明数据质量的维度以及前端数据工程中常用的校验方法。",
+      "answer": "数据质量维度：\n- **完整性**：必填字段是否缺失。\n- **准确性**：数据是否在合理范围内。\n- **一致性**：不同来源的数据口径是否一致。\n- **及时性**：数据是否按时到达。\n- **唯一性**：是否存在重复记录。\n\n校验方法：\n- **Schema 校验**：字段类型、必填、枚举值。\n- **规则校验**：范围、正则、业务逻辑。\n- **跨表/跨源校验**：埋点与后端日志对数。\n- **异常检测**：统计分布、同比环比、阈值。\n- **采样审计**：人工抽检数据。\n- **自动化测试**：对关键指标写断言。\n\n前端应用：\n- 埋点 SDK 上报前校验字段。\n- 数据看板中对异常值标红或告警。\n- 数据导入时实时提示错误。",
+      "scoring": "- 质量维度（30%）：完整、准确、一致、及时、唯一\n- 校验方法（50%）：Schema、规则、对数、异常检测\n- 前端应用（20%）：SDK、看板、导入",
+      "mistakes": "- 只校验格式，不校验业务逻辑。\n- 发现数据质量问题没有告警和修复流程。",
+      "followUps": "- 如何处理历史存量数据的质量问题？\n- 数据质量告警如何避免误报？",
+      "related": "- [FB-36-CO-B-002 数据清洗与格式化](#FB-36-CO-B-002)\n- [FB-36-SD-R-005 设计数据质量监控体系](#FB-36-SD-R-005)",
+      "resources": "- [Great Expectations](https://greatexpectations.io/)",
+      "oralAnswer": "> 数据质量包括完整性、准确性、一致性、及时性、唯一性。校验方法有 Schema 校验、规则校验、跨源对数、异常检测、采样审计、自动化测试。前端埋点 SDK 上报前要校验，看板里异常值要告警。\n\n---\n\n<a id=\"FB-36-CO-B-007\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-006"
+    },
+    {
+      "id": "FB-36-CO-B-007",
+      "title": "数据隐私与匿名化在前端如何处理？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据隐私",
+        "匿名化",
+        "脱敏",
+        "GDPR",
+        "个人信息保护法"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端数据采集和展示中的隐私保护措施。",
+      "answer": "保护措施：\n- **最小化采集**：只采集业务必需字段，避免收集敏感个人信息。\n- **用户同意**：在采集前获取用户同意，尤其是分析/广告埋点。\n- **数据脱敏**：\n  - 前端展示时对手机号、身份证、银行卡做掩码。\n  - 埋点上报前对敏感字段哈希或删除。\n- **匿名化**：\n  - 移除可直接识别个人的标识符。\n  - 使用假名化（pseudonymization）替代真实 ID。\n- **加密传输**：HTTPS/TLS。\n- **访问控制**：数据查询权限分级。\n- **日志脱敏**：日志中不打用户敏感信息。\n- **保留期限**：按合规要求定期清理数据。\n\n前端实践：\n- 埋点 SDK 内置脱敏规则。\n- 数据导出时自动脱敏。\n- 用户可查看和删除自己的数据。",
+      "scoring": "- 保护措施（60%）：最小化、同意、脱敏、匿名化、加密\n- 前端实践（40%）：SDK 脱敏、导出脱敏、用户权利",
+      "mistakes": "- 把用户 ID、手机号明文上报。\n- 认为前端只做展示，隐私保护是后端的事。",
+      "followUps": "- 如何在保证分析价值的同时匿名化？\n- 前端如何支持用户导出和删除个人数据？",
+      "related": "- [FB-31-CO-P-003 隐私合规技术要求](#FB-31-CO-P-003)\n- [FB-36-SD-R-001 设计前端数据平台](#FB-36-SD-R-001)",
+      "resources": "- [GDPR Official Text](https://gdpr-info.eu/)",
+      "oralAnswer": "> 前端数据隐私要最小化采集、获取同意、脱敏展示和上报、匿名化处理、HTTPS 传输、日志脱敏、设保留期限。埋点 SDK 内置脱敏规则，用户可导出删除自己的数据。\n\n---\n\n<a id=\"FB-36-CO-B-008\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-007"
+    },
+    {
+      "id": "FB-36-CO-B-008",
+      "title": "数据驱动决策在前端团队如何落地？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据驱动",
+        "决策",
+        "指标",
+        "AB 测试",
+        "增长"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端团队如何通过数据支持产品决策和优化。",
+      "answer": "落地步骤：\n- **定义目标**：明确业务目标（转化率、留存、性能）。\n- **指标体系**：建立北极星指标和辅助指标。\n- **埋点设计**：围绕用户路径设计事件和属性。\n- **数据采集**：保证数据完整、准确、及时。\n- **分析与洞察**：\n  - 漏斗分析、留存分析、路径分析。\n  - 性能指标与业务指标关联。\n- **实验验证**：A/B 测试验证假设。\n- **行动与迭代**：根据数据结果优化产品，持续监控。\n\n前端团队可关注：\n- 页面加载性能对转化的影响。\n- 交互路径中的流失点。\n- 新功能的使用率和满意度。\n\n文化建设：\n- 用数据说话，避免拍脑袋决策。\n- 建立数据 Review 机制。",
+      "scoring": "- 步骤完整（50%）：目标、指标、埋点、采集、分析、实验、迭代\n- 前端视角（30%）：性能、路径、功能使用\n- 文化（20%）：数据驱动",
+      "mistakes": "- 只关注 PV/UV，缺乏行为深度分析。\n- 数据采集后没有行动闭环。",
+      "followUps": "- 如何建立前端性能与业务指标的关联？\n- 数据驱动与用户体验如何平衡？",
+      "related": "- [FB-36-CO-A-002 用户行为分析](#FB-36-CO-A-002)\n- [FB-36-CD-A-001 设计 AB 实验](#FB-36-CD-A-001)",
+      "resources": "- [Lean Analytics](https://www.leananalyticsbook.com/)",
+      "oralAnswer": "> 数据驱动要定义目标、建指标体系、设计埋点、采集、分析洞察、做 A/B 实验、行动迭代。前端关注性能对转化影响、路径流失、功能使用率。要建立用数据说话的文化。\n\n---",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-008"
+    },
+    {
+      "id": "FB-36-CO-A-001",
+      "title": "埋点方案如何选型？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "埋点选型",
+        "代码埋点",
+        "全埋点",
+        "可视化埋点",
+        "自研 SDK"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请说明如何为项目选择合适的埋点方案，并分析自研与第三方的取舍。",
+      "answer": "选型维度：\n- **数据精确度**：代码埋点 > 可视化埋点 > 全埋点。\n- **维护成本**：全埋点/可视化埋点 < 代码埋点。\n- **业务语义**：代码埋点最能表达业务含义。\n- **覆盖速度**：全埋点最快。\n- **隐私合规**：自研更容易控制数据去向。\n\n方案组合：\n- 核心转化链路：代码埋点。\n- 探索性分析：全埋点。\n- 运营活动页：可视化埋点。\n\n自研 vs 第三方：\n| 维度 | 自研 | 第三方（神策/GrowingIO/GA） |\n|------|------|------------------------------|\n| 数据主权 | 完全可控 | 依赖服务商 |\n| 成本 | 开发维护成本高 | 按量付费 |\n| 灵活度 | 高 | 受产品能力限制 |\n| 功能 | 需自己实现 | 分析功能丰富 |\n| 安全合规 | 易满足 | 需评估 |\n\n选型建议：\n- 中小型项目：第三方成熟方案。\n- 大型/敏感数据：自研或混合。",
+      "scoring": "- 选型维度（40%）：精确度、成本、语义、合规\n- 自研 vs 第三方（40%）：对比清晰\n- 建议（20%）：场景化",
+      "mistakes": "- 一刀切使用全埋点或代码埋点。\n- 忽视数据安全和合规。",
+      "followUps": "- 如何评估第三方埋点 SDK 的性能影响？\n- 自研埋点 SDK 需要哪些核心能力？",
+      "related": "- [FB-36-CO-B-001 前端埋点方式](#FB-36-CO-B-001)\n- [FB-36-SD-R-002 设计埋点与采集系统](#FB-36-SD-R-002)",
+      "resources": "- [神策数据埋点方案](https://www.sensorsdata.cn/)",
+      "oralAnswer": "> 埋点选型看精确度、维护成本、业务语义和合规。核心链路用代码埋点，探索用全埋点，运营页用可视化埋点。自研可控但成本高，第三方功能丰富但要评估数据安全。中小项目用第三方，大型敏感业务自研或混合。\n\n---\n\n<a id=\"FB-36-CO-A-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-001"
+    },
+    {
+      "id": "FB-36-CO-A-002",
+      "title": "用户行为分析有哪些常用模型？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "用户行为分析",
+        "漏斗",
+        "留存",
+        "路径",
+        "归因"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请说明漏斗分析、留存分析、路径分析、归因分析的概念和应用。",
+      "answer": "- **漏斗分析**：\n  - 把用户完成目标的步骤拆解，看每步转化率。\n  - 应用：注册漏斗、购买漏斗、表单提交漏斗。\n- **留存分析**：\n  - 观察用户在首次行为后第 N 天是否回访。\n  - 应用：次日留存、7 日留存、30 日留存。\n- **路径分析**：\n  - 分析用户在页面/功能间的流转顺序。\n  - 应用：发现常见路径和流失路径。\n- **归因分析**：\n  - 把转化功劳分配给不同触点（首次、末次、线性、时间衰减）。\n  - 应用：评估渠道和活动效果。\n- **同期群分析（Cohort）**：\n  - 按相同特征或时间段分组，对比行为差异。\n\n实现要点：\n- 事件需带用户 ID、时间戳、设备/来源属性。\n- 会话（session）划分：通常 30 分钟无操作算新会话。",
+      "scoring": "- 模型覆盖（50%）：漏斗、留存、路径、归因\n- 应用理解（30%）：能解决什么问题\n- 实现要点（20%）：事件字段、会话划分",
+      "mistakes": "- 漏斗步骤不基于用户实际行为，导致转化率失真。\n- 留存计算口径不一致（活跃定义不同）。",
+      "followUps": "- 如何识别用户流失前的关键行为？\n- 归因模型中首次点击和末次点击各适合什么场景？",
+      "related": "- [FB-36-CO-B-008 数据驱动决策](#FB-36-CO-B-008)\n- [FB-36-SD-R-003 设计用户行为分析系统](#FB-36-SD-R-003)",
+      "resources": "- [Amplitude Behavioral Analytics](https://amplitude.com/behavioral-analytics)",
+      "oralAnswer": "> 用户行为分析常用漏斗看步骤转化、留存看回访、路径看流转、归因看触点功劳、同期群对比分组。实现要记录用户 ID、时间、来源，划分会话。漏斗步骤要基于真实行为。\n\n---\n\n<a id=\"FB-36-CD-A-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-002"
+    },
+    {
+      "id": "FB-36-CD-A-001",
+      "title": "如何设计一个前端 A/B 实验？",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "A/B 测试",
+        "实验",
+        "指标",
+        "分组",
+        "显著性"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请设计一个前端 A/B 实验，包括分组、埋点、指标计算和结果判断。",
+      "answer": "设计步骤：\n1. **确定目标与假设**：如“新按钮颜色提升点击率”。\n2. **选择指标**：\n   - 核心指标：点击率、转化率。\n   - 护栏指标：页面加载时间、错误率。\n3. **分组**：\n   - 按用户 ID 哈希分桶，保证同一用户稳定。\n   - 控制组与实验组流量比例（如 50/50）。\n4. **实验配置下发**：\n   - 通过远程配置或 Edge 函数下发分组。\n5. **前端实现**：\n   - 根据分组渲染不同 UI。\n   - 上报曝光和点击事件，带实验 ID、分组、用户 ID。\n6. **指标计算**：\n   - 按实验分组聚合指标。\n   - 使用统计检验（t-test、卡方检验）判断显著性。\n7. **结果决策**：\n   - 达到显著性且护栏指标无异常，才可全量。\n8. **收尾**：\n   - 全量后清理实验代码和配置。\n\n注意：\n- 避免多个实验相互干扰（正交分层）。\n- 确保样本量足够（power analysis）。\n- 不要 peeking（提前看结果）。",
+      "scoring": "- 实验设计（40%）：目标、指标、分组\n- 前端实现（30%）：配置、渲染、埋点\n- 统计分析（30%）：显著性、护栏、样本量",
+      "mistakes": "- 按设备或会话分组，导致用户体验不一致。\n- 只看核心指标，忽略护栏指标。",
+      "followUps": "- 多实验并行时如何保证分组正交？\n- 实验结果不显著怎么办？",
+      "related": "- [FB-36-CO-B-008 数据驱动决策](#FB-36-CO-B-008)\n- [FB-36-SD-R-004 设计 AB 实验平台](#FB-36-SD-R-004)",
+      "resources": "- [Netflix Experimentation](https://netflixtechblog.com/its-all-a-bout-testing-the-netflix-experimentation-platform-4e1ca458c15)",
+      "oralAnswer": "> A/B 实验先定目标和假设，选核心指标和护栏指标，按用户 ID 哈希稳定分组，远程配置下发，前端按分组渲染并上报曝光点击，最后统计显著性和护栏。要避免多实验干扰、确保样本量、不提前看结果。\n\n---\n\n<a id=\"FB-36-CO-A-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CD-A-001"
+    },
+    {
+      "id": "FB-36-CO-A-003",
+      "title": "前端实时数据处理有哪些方式？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "实时处理",
+        "WebSocket",
+        "SSE",
+        "流处理",
+        "Flink"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明前端实时数据处理的常见架构和技术选型。",
+      "answer": "实时数据流：\n- 数据源 -> 消息队列（Kafka/Kinesis）-> 流处理引擎（Flink/Spark Streaming）-> API/WebSocket -> 前端。\n\n前端接入：\n- **WebSocket/SSE**：实时推送更新。\n- **轮询**：简单但延迟高。\n- **长轮询**：折中方案。\n\n前端处理：\n- 数据缓冲与去重。\n- 增量更新图表/列表。\n- 背压处理：数据过快时采样或丢弃。\n- Web Worker：复杂计算不阻塞 UI。\n\n场景：\n- 实时在线人数、实时交易看板、实时监控告警。\n\n选型：\n- 低延迟推送：WebSocket/SSE。\n- 大数据量聚合：后端 Flink 聚合后推送结果。\n- 简单场景：轮询或 SSE。",
+      "scoring": "- 数据流（30%）：采集、队列、流处理、前端\n- 前端接入（30%）：WebSocket、SSE、轮询\n- 处理策略（40%）：缓冲、去重、背压、Worker",
+      "mistakes": "- 前端直接消费原始高频数据，导致卡顿。\n- 未处理消息乱序和重复。",
+      "followUps": "- 实时数据与离线数据口径不一致怎么办？\n- 流处理中的窗口类型有哪些？",
+      "related": "- [FB-32-CO-B-001 WebSocket SSE 长轮询](#FB-32-CO-B-001)\n- [FB-36-SD-R-004 设计实时数据看板](#FB-36-SD-R-004)",
+      "resources": "- [Apache Flink](https://flink.apache.org/)",
+      "oralAnswer": "> 前端实时处理通常后端用消息队列加 Flink 做流处理，再通过 WebSocket 或 SSE 推给前端。前端要做缓冲去重、增量更新、背压和 Web Worker。大数据量要在后端聚合后再推。\n\n---\n\n<a id=\"FB-36-CO-A-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-003"
+    },
+    {
+      "id": "FB-36-CO-A-004",
+      "title": "数据可视化报表如何设计？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据报表",
+        "可视化",
+        "BI",
+        "图表",
+        "交互"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明企业数据报表/看板的设计原则和前端实现要点。",
+      "answer": "设计原则：\n- **明确受众**：管理层看核心指标，运营看明细，分析师看多维下钻。\n- **指标清晰**：定义口径，避免歧义。\n- **突出重点**：用 KPI 卡、趋势图、对比图展示关键信息。\n- **交互友好**：支持筛选、下钻、联动、导出。\n- **响应式**：适配大屏、PC、移动端。\n\n前端实现：\n- 使用 ECharts/AntV/Tableau 等库。\n- 数据按维度聚合，避免前端处理海量明细。\n- 加载状态、空状态、错误状态处理。\n- 权限控制：不同角色看到不同报表和数据范围。\n- 缓存与性能：合理缓存、懒加载、分页。\n\n可扩展：\n- 拖拽式报表配置。\n- 自定义 SQL/数据集。",
+      "scoring": "- 设计原则（40%）：受众、指标、重点、交互\n- 前端实现（40%）：库、聚合、状态、权限\n- 扩展性（20%）：配置化、自定义",
+      "mistakes": "- 报表堆砌大量图表，信息过载。\n- 指标口径不统一，导致决策错误。",
+      "followUps": "- 如何设计自助式 BI 报表？\n- 报表权限如何做到行级控制？",
+      "related": "- [FB-34-SD-R-024 设计 BI 可视化平台](#FB-34-SD-R-024)\n- [FB-36-SD-R-004 设计实时数据看板](#FB-36-SD-R-004)",
+      "resources": "- [ECharts](https://echarts.apache.org/)",
+      "oralAnswer": "> 数据报表要明确受众、指标口径、突出重点、支持交互筛选下钻。前端用 ECharts 等库，后端聚合后返回，前端做加载空错误态、权限控制、缓存。可配置化支持自助 BI。\n\n---\n\n<a id=\"FB-36-PE-A-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-004"
+    },
+    {
+      "id": "FB-36-PE-A-001",
+      "title": "前端如何处理大数据量？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "大数据量",
+        "Web Worker",
+        "Wasm",
+        "虚拟滚动",
+        "采样"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明前端在面对大量数据时的处理策略。",
+      "answer": "处理策略：\n- **服务端聚合**：\n  - 不要让前端处理原始海量数据，后端按维度聚合。\n- **分页/分片**：\n  - 列表分页、滚动加载、表格虚拟滚动。\n- **采样与降维**：\n  - 图表显示采样点（如 LTTB 算法）。\n  - 聚合时间窗口减少数据点。\n- **Web Worker**：\n  - 把排序、过滤、统计计算放到 Worker。\n- **WebAssembly**：\n  - 对计算密集型任务（如复杂算法、解析）用 Rust/C 编译为 WASM。\n- **Canvas/WebGL**：\n  - 大量图形用 GPU 渲染。\n- **流式处理**：\n  - 数据分块到达，边接收边处理。\n\n避免：\n- 一次性加载百万条数据到内存。\n- 主线程做复杂计算导致页面卡顿。",
+      "scoring": "- 服务端策略（20%）：聚合\n- 前端策略（60%）：分页、采样、Worker、WASM、GPU\n- 性能意识（20%）：避免内存和主线程阻塞",
+      "mistakes": "- 把后端该做的聚合放到前端。\n- 虚拟滚动实现不当导致滚动卡顿。",
+      "followUps": "- Web Worker 与 WASM 如何选择？\n- 大文件解析（如 CSV）如何流式处理？",
+      "related": "- [FB-34-CO-B-006 大数据量渲染瓶颈](#FB-34-CO-B-006)\n- [FB-36-CO-A-003 前端实时数据处理](#FB-36-CO-A-003)",
+      "resources": "- [Web Workers MDN](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API)",
+      "oralAnswer": "> 前端处理大数据量要靠服务端聚合、分页虚拟滚动、采样降维、Web Worker 和 WASM 计算、Canvas/WebGL 渲染、流式处理。不要把海量原始数据放前端，避免主线程阻塞。\n\n---\n\n<a id=\"FB-36-CO-A-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-PE-A-001"
+    },
+    {
+      "id": "FB-36-CO-A-005",
+      "title": "数据湖/数仓概念如何与前端数据工程衔接？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据湖",
+        "数据仓库",
+        "ETL",
+        "BI",
+        "前端数据"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请解释数据湖、数据仓库的概念，并说明前端埋点数据如何进入这些系统。",
+      "answer": "- **数据仓库（Data Warehouse）**：\n  - 结构化、主题化、经过清洗的数据，面向 BI 和报表。\n  - 代表：Snowflake、BigQuery、Redshift、Hive。\n- **数据湖（Data Lake）**：\n  - 原始、半结构化、非结构化数据低成本存储。\n  - 面向数据科学、探索分析。\n  - 代表：S3、HDFS、Delta Lake、Iceberg。\n\n前端埋点数据入湖/仓流程：\n1. 前端埋点 SDK 采集事件。\n2. 事件经网关进入消息队列（Kafka）。\n3. 实时：Flink/Spark 清洗后写入数仓 ODS 层或数据湖。\n4. 离线：定时批量 ETL 到数仓 DWD/DWS/ADS 层。\n5. BI/报表查询数仓，数据科学从数据湖取数。\n\n前端角色：\n- 保证埋点字段规范、完整、及时上报。\n- 消费数仓/BI 输出的指标做看板。",
+      "scoring": "- 概念区分（30%）：数仓结构化 vs 数据湖原始\n- 数据流（40%）：埋点 -> 队列 -> 清洗 -> 湖/仓\n- 前端角色（30%）：埋点规范、消费指标",
+      "mistakes": "- 认为数据湖就是大数据仓库。\n- 前端埋点字段随意，导致入仓困难。",
+      "followUps": "- 数据湖三剑客 Delta Lake、Iceberg、Hudi 有什么区别？\n- 前端如何与数据团队约定埋点 Schema？",
+      "related": "- [FB-36-CO-B-003 ETL/ELT](#FB-36-CO-B-003)\n- [FB-36-SD-R-001 设计前端数据平台](#FB-36-SD-R-001)",
+      "resources": "- [AWS Data Lake](https://aws.amazon.com/big-data/datalakes-and-analytics/what-is-a-data-lake/)",
+      "oralAnswer": "> 数据仓库存储结构化清洗后数据，面向 BI；数据湖存原始半结构化数据，面向探索分析。前端埋点经 Kafka、Flink 清洗后入湖/仓。前端要保证埋点字段规范，再消费 BI 指标。\n\n---\n\n<a id=\"FB-36-CO-A-006\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-005"
+    },
+    {
+      "id": "FB-36-CO-A-006",
+      "title": "数据治理与元数据管理在前端如何体现？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据治理",
+        "元数据",
+        "数据字典",
+        "血缘",
+        "质量"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请说明数据治理和元数据管理的重要性，以及前端团队应如何参与。",
+      "answer": "数据治理：\n- 保证数据质量、安全、合规、可用。\n- 包括标准、流程、组织、技术工具。\n\n元数据管理：\n- **业务元数据**：指标定义、口径、负责人。\n- **技术元数据**：表结构、字段类型、ETL 任务。\n- **操作元数据**：数据生成时间、来源、质量状态。\n- **数据血缘**：数据从哪来、经过哪些处理、到哪去。\n\n前端参与：\n- 维护埋点事件和字段的数据字典。\n- 代码中埋点与元数据平台联动（如通过注解/配置）。\n- 参与指标口径定义，避免前端单独计算。\n- 对敏感字段做脱敏和访问控制。\n- 定期审计埋点完整性和准确性。\n\n工具：\n- Apache Atlas、DataHub、自研元数据平台。",
+      "scoring": "- 治理理解（30%）：质量、安全、合规\n- 元数据类型（30%）：业务、技术、操作、血缘\n- 前端参与（40%）：数据字典、口径、脱敏、审计",
+      "mistakes": "- 前端埋点字段没有文档，口径混乱。\n- 数据治理只由数据团队负责，前端不参与。",
+      "followUps": "- 如何实现埋点代码与元数据平台的联动？\n- 数据血缘如何影响前端埋点变更？",
+      "related": "- [FB-36-CO-B-006 数据质量校验](#FB-36-CO-B-006)\n- [FB-36-CP-R-002 跨团队数据治理](#FB-36-CP-R-002)",
+      "resources": "- [Apache Atlas](https://atlas.apache.org/)",
+      "oralAnswer": "> 数据治理保证数据质量、安全、合规。元数据包括业务定义、技术结构、操作信息和血缘。前端要维护埋点数据字典、参与指标口径、敏感字段脱敏、定期审计。可通过注解或配置与元数据平台联动。\n\n---",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-006"
+    },
+    {
+      "id": "FB-36-CD-P-001",
+      "title": "如何设计一个前端埋点 SDK？",
+      "type": "CD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "埋点 SDK",
+        "采集",
+        "上报",
+        "去重",
+        "队列"
+      ],
+      "frequency": "high",
+      "duration": "7-10 分钟",
+      "description": "请设计一个可复用的前端埋点 SDK，覆盖采集、存储、上报、去重、采样等能力。",
+      "answer": "核心模块：\n1. **采集器**：\n   - 代码埋点 API：`track(event, props)`。\n   - 全埋点：自动监听 click、pv、input 等。\n   - 页面上下文：URL、referrer、设备、用户 ID、会话 ID。\n2. **队列与缓冲**：\n   - 事件先入本地队列（内存 + localStorage/IndexedDB）。\n   - 批量上报，减少请求数。\n3. **上报策略**：\n   - 定时上报、达到阈值上报、页面卸载前上报（sendBeacon）。\n   - 失败重试，指数退避。\n4. **去重与采样**：\n   - 事件唯一 ID，服务端/客户端去重。\n   - 按用户/事件采样，降低流量。\n5. **隐私合规**：\n   - 根据 Consent 状态决定是否采集/上报。\n   - 敏感字段脱敏。\n6. **性能**：\n   - 异步执行，不阻塞主线程。\n   - 控制上报频率，避免耗电。\n7. **调试**：\n   - 开发模式打印日志，提供事件预览。\n\n接口示例：\n```js\nTracker.init({ appId, endpoint, sampleRate });\nTracker.track('button_click', { button_id: 'submit' });\nTracker.setUser({ userId });\n```",
+      "scoring": "- 模块设计（40%）：采集、队列、上报、去重、采样\n- 可靠性与性能（30%）：批量、Beacon、重试、异步\n- 隐私与调试（30%）：Consent、脱敏、日志",
+      "mistakes": "- 每次事件都立即发请求，影响性能。\n- 页面关闭时未发送队列中事件。",
+      "followUps": "- 如何保证埋点顺序和服务端一致？\n- 多端（Web/App/小程序）埋点 SDK 如何统一？",
+      "related": "- [FB-36-CO-A-001 埋点方案选型](#FB-36-CO-A-001)\n- [FB-36-SD-R-002 设计埋点与采集系统](#FB-36-SD-R-002)",
+      "resources": "- [Segment Analytics.js](https://segment.com/docs/connections/sources/catalog/libraries/website/javascript/)",
+      "oralAnswer": "> 埋点 SDK 要有采集 API 和全埋点、本地队列批量上报、定时和卸载前上报、失败重试、去重采样、按 Consent 开关、敏感字段脱敏、异步不阻塞主线程。页面关闭用 sendBeacon。\n\n---\n\n<a id=\"FB-36-CO-P-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CD-P-001"
+    },
+    {
+      "id": "FB-36-CO-P-001",
+      "title": "如何保证埋点数据的准确性与完整性？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "埋点准确性",
+        "完整性",
+        "对数",
+        "校验",
+        "监控"
+      ],
+      "frequency": "high",
+      "duration": "7-10 分钟",
+      "description": "请说明前端埋点数据常见的准确性、完整性问题及保障手段。",
+      "answer": "常见问题：\n- **漏报**：页面关闭前事件未发送、网络异常、SDK 未初始化。\n- **多报**：重复触发、刷新重发、SPA 路由重复上报。\n- **错报**：事件名/属性错误、时机不对。\n- **数据不一致**：前后端统计口径不同。\n\n保障手段：\n- **SDK 层面**：\n  - 页面卸载前 flush 队列（sendBeacon）。\n  - 本地持久化，失败重试。\n  - 事件唯一 ID 去重。\n- **代码层面**：\n  - 埋点与业务代码解耦，使用装饰器/Hook。\n  - 代码审查埋点变更。\n- **Schema 校验**：\n  - 上报前校验字段类型和必填。\n  - 服务端再次校验。\n- **对数机制**：\n  - 前后端关键事件对账（如订单创建）。\n  - 按小时/天对数，差异告警。\n- **监控**：\n  - 监控漏报率、重复率、延迟、异常。\n  - 灰度发布埋点，先验证再全量。",
+      "scoring": "- 问题识别（30%）：漏报、多报、错报、不一致\n- SDK 保障（30%）：flush、持久化、去重\n- 治理保障（40%）：Schema、对数、监控、灰度",
+      "mistakes": "- 只关注上报成功，不关注数据对数。\n- 埋点变更不经测试直接全量。",
+      "followUps": "- SPA 页面浏览事件如何避免重复上报？\n- 前后端对数口径不一致怎么办？",
+      "related": "- [FB-36-CD-P-001 设计埋点 SDK](#FB-36-CD-P-001)\n- [FB-36-SD-R-005 设计数据质量监控体系](#FB-36-SD-R-005)",
+      "resources": "- [Tracking Plan Best Practices](https://segment.com/academy/collecting-data/tracking-plan/)",
+      "oralAnswer": "> 保证埋点准确完整要解决漏报、多报、错报和口径不一致。SDK 要卸载前 flush、本地持久化、去重；代码层与业务解耦、Code Review；Schema 校验；前后端对数；监控漏报率和延迟；灰度发布。\n\n---\n\n<a id=\"FB-36-CO-P-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-001"
+    },
+    {
+      "id": "FB-36-CO-P-002",
+      "title": "时序数据与漏斗分析在前端如何实现？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "时序数据",
+        "漏斗分析",
+        "事件序列",
+        "路径分析"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请说明前端如何采集和分析时序事件数据，以及漏斗分析的实现思路。",
+      "answer": "时序数据采集：\n- 每个事件带 `event_time`、`user_id`、`session_id`、`event_name`、`properties`。\n- 保证客户端时间与服务端时间一致性（可用服务端到达时间或校正）。\n- 对事件排序时考虑乱序和延迟到达。\n\n漏斗分析实现：\n1. 定义漏斗步骤事件（如 `view_product`、`add_cart`、`checkout`、`pay`）。\n2. 按用户/会话分组，按时间排序事件序列。\n3. 计算从第 1 步到第 N 步的转化率，允许跳过步骤或严格顺序。\n4. 支持时间窗口（如 7 天内完成）。\n5. 支持维度拆分（渠道、设备、地区）。\n\n前端展示：\n- 用 ECharts 绘制漏斗图、趋势图。\n- 支持下钻查看每步流失用户。\n\n性能：\n- 漏斗计算通常在后端/数仓完成，前端只展示结果。\n- 小规模数据可在前端用 JS 计算。",
+      "scoring": "- 时序采集（30%）：时间戳、会话、排序\n- 漏斗计算（40%）：步骤、分组、窗口、维度\n- 前端展示（30%）：图表、下钻",
+      "mistakes": "- 漏斗步骤不按用户实际行为顺序，而是按全局事件计数。\n- 忽略时间窗口，把很久之前的事件也算入漏斗。",
+      "followUps": "- 如何处理漏斗中的循环步骤（如重复加购）？\n- 漏斗分析中如何定义“流失”？",
+      "related": "- [FB-36-CO-A-002 用户行为分析模型](#FB-36-CO-A-002)\n- [FB-36-SD-R-003 设计用户行为分析系统](#FB-36-SD-R-003)",
+      "resources": "- [Funnel Analysis](https://amplitude.com/blog/funnel-analysis)",
+      "oralAnswer": "> 时序数据采集要带 event_time、user_id、session_id。漏斗分析定义步骤事件，按用户分组排序，计算每步转化率，支持时间窗口和维度拆分。计算一般在后端做，前端展示漏斗图和下钻。\n\n---\n\n<a id=\"FB-36-CO-P-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-002"
+    },
+    {
+      "id": "FB-36-CO-P-003",
+      "title": "用户画像与标签体系如何设计？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "用户画像",
+        "标签体系",
+        "规则标签",
+        "模型标签",
+        "实时标签"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请说明用户画像标签体系的构建方法，以及前端如何利用标签。",
+      "answer": "标签分类：\n- **基础属性**：性别、年龄、地域、设备。\n- **行为标签**：浏览偏好、购买频次、活跃度。\n- **规则标签**：基于业务规则计算（如“高价值用户”）。\n- **模型标签**：通过算法预测（如流失概率、兴趣分）。\n- **实时标签**：基于最近行为即时更新（如“正在浏览手机”）。\n\n构建流程：\n1. 数据采集：埋点、业务数据、第三方数据。\n2. 数据清洗与 ID Mapping：统一用户 ID。\n3. 特征计算：批量离线 + 实时流计算。\n4. 标签存储：宽表、标签库、图数据库。\n5. 标签服务：提供 API 查询用户标签。\n6. 应用：个性化推荐、精准营销、A/B 分组。\n\n前端利用：\n- 调用标签服务获取用户画像。\n- 根据标签动态渲染内容、推荐、弹窗。\n- 注意隐私合规和性能（异步获取）。",
+      "scoring": "- 标签分类（30%）：基础、行为、规则、模型、实时\n- 构建流程（40%）：采集、ID Mapping、计算、存储、服务\n- 前端应用（30%）：个性化、合规、性能",
+      "mistakes": "- 标签口径不统一，不同业务各算各的。\n- 实时标签更新延迟高，影响体验。",
+      "followUps": "- 如何处理多设备同一用户的 ID Mapping？\n- 标签数据如何保护用户隐私？",
+      "related": "- [FB-36-CO-A-002 用户行为分析模型](#FB-36-CO-A-002)\n- [FB-36-SD-R-001 设计前端数据平台](#FB-36-SD-R-001)",
+      "resources": "- [User Profile Design](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/)",
+      "oralAnswer": "> 用户画像标签分基础属性、行为、规则、模型、实时标签。构建流程是采集数据、ID Mapping、特征计算、标签存储、标签服务。前端调用标签服务做个性化渲染，注意隐私和异步性能。\n\n---\n\n<a id=\"FB-36-SE-P-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-003"
+    },
+    {
+      "id": "FB-36-SE-P-001",
+      "title": "前端数据隐私合规有哪些深度措施？",
+      "type": "SE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "数据隐私",
+        "合规",
+        "匿名化",
+        "差分隐私",
+        "数据最小化"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请深入说明前端数据工程在 GDPR、个保法等合规要求下的技术措施。",
+      "answer": "深度措施：\n- **数据分类分级**：\n  - 识别敏感字段，制定不同保护级别。\n- **数据最小化**：\n  - 只采集必要字段，避免过度收集。\n- **同意管理（Consent）**：\n  - 分类管理必要/分析/营销埋点。\n  - 未同意前不加载第三方分析脚本。\n- **匿名化与假名化**：\n  - 去除直接标识符，使用哈希后的假名 ID。\n  - 差分隐私：对聚合结果加噪，防止个体推断。\n- **数据脱敏**：\n  - 展示和日志中掩码处理敏感信息。\n- **访问控制**：\n  - 行级/列级权限，最小可见原则。\n- **审计与追溯**：\n  - 记录数据采集、使用、导出日志。\n- **用户权利支持**：\n  - 提供导出、删除、更正入口。\n- **跨境传输**：\n  - 按法律评估数据出境，签署 SCC 等协议。",
+      "scoring": "- 分类与最小化（20%）\n- 同意与匿名化（30%）：Consent、假名化、差分隐私\n- 脱敏与权限（20%）\n- 审计与用户权利（30%）",
+      "mistakes": "- 认为只要后端合规，前端无所谓。\n- 差分隐私参数设置不当，导致数据失去分析价值。",
+      "followUps": "- 差分隐私的 ε 参数如何选择？\n- 前端如何实现用户一键撤回同意？",
+      "related": "- [FB-31-CO-P-003 隐私合规技术要求](#FB-31-CO-P-003)\n- [FB-36-CO-B-007 数据隐私与匿名化](#FB-36-CO-B-007)",
+      "resources": "- [GDPR Official Text](https://gdpr-info.eu/)",
+      "oralAnswer": "> 前端数据合规要做数据分类分级、最小化采集、Consent 管理、匿名化假名化、差分隐私、脱敏、访问控制、审计日志、支持用户导出删除。数据出境要评估。前端不能只靠后端。\n\n---\n\n<a id=\"FB-36-CO-P-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SE-P-001"
+    },
+    {
+      "id": "FB-36-CO-P-004",
+      "title": "实时与离线数据口径不一致怎么办？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "口径一致性",
+        "实时",
+        "离线",
+        "Lambda",
+        "Kappa"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请分析实时数据和离线报表结果不一致的原因，并给出解决方案。",
+      "answer": "不一致原因：\n- **数据来源不同**：实时读 Kafka，离线读数据库/日志。\n- **时间窗口不同**：实时按事件时间，离线按处理时间或分区时间。\n- **清洗规则不同**：离线有完整清洗，实时只做简单过滤。\n- **去重策略不同**：实时可能重复消费，离线按天去重。\n- **计算逻辑不同**：实时近似计算，离线精确计算。\n- **延迟到达**：实时窗口关闭后仍有数据到达。\n\n解决方案：\n- **统一数据源**：\n  - 使用同一原始日志，实时和离线分别处理。\n- **统一口径文档**：\n  - 定义指标口径、维度、时间窗口。\n- **统一计算逻辑**：\n  - Lambda 架构中批量结果修正实时结果。\n  - Kappa 架构统一用流处理，减少双套逻辑。\n- **对齐时间窗口**：\n  - 使用事件时间，设置 watermark。\n- **离线对账**：\n  - 定时对比实时与离线结果，差异告警。\n- **展示区分**：\n  - 看板明确标注“实时估算”与“离线确认”。",
+      "scoring": "- 原因分析（40%）：来源、窗口、清洗、去重、逻辑\n- 解决方案（50%）：统一口径、Kappa/Lambda、对账\n- 展示（10%）：标注差异",
+      "mistakes": "- 发现不一致后直接以离线为准，不查根因。\n- 实时和离线使用完全不同的埋点事件。",
+      "followUps": "- Kappa 架构真的能完全消除口径差异吗？\n- 如何向业务解释实时数据与日报的差异？",
+      "related": "- [FB-36-CO-B-005 实时与批量处理](#FB-36-CO-B-005)\n- [FB-36-SD-R-004 设计实时数据看板](#FB-36-SD-R-004)",
+      "resources": "- [Lambda Architecture](https://databricks.com/glossary/lambda-architecture)",
+      "oralAnswer": "> 实时离线不一致常因为数据来源、时间窗口、清洗去重、计算逻辑不同。解决要统一数据源和口径文档，Lambda 用离线修正实时，Kappa 统一流处理，对齐事件时间和 watermark，定期对账，看板标注差异。\n\n---\n\n<a id=\"FB-36-CO-P-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-004"
+    },
+    {
+      "id": "FB-36-CO-P-005",
+      "title": "数据血缘与影响分析在前端数据工程中的作用是什么？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "数据血缘",
+        "影响分析",
+        "元数据",
+        "埋点变更"
+      ],
+      "frequency": "low",
+      "duration": "7-10 分钟",
+      "description": "请解释数据血缘的概念，以及它如何帮助前端埋点和指标管理。",
+      "answer": "数据血缘：\n- 描述数据从源头到最终使用的完整链路。\n- 包括：数据从哪产生、经过哪些转换、被哪些报表/模型/产品使用。\n\n作用：\n- **变更影响分析**：\n  - 修改埋点字段前，自动找出受影响的报表和指标。\n- **问题定位**：\n  - 指标异常时，沿血缘向上追溯数据来源。\n- **合规审计**：\n  - 追踪敏感数据流向。\n- **资产梳理**：\n  - 识别无用报表和冗余埋点。\n\n前端应用：\n- 埋点事件 -> 数仓表 -> BI 报表/算法模型/前端看板。\n- 埋点 SDK 元数据与血缘平台对接。\n- 代码提交变更时触发血缘告警。\n\n工具：\n- Apache Atlas、DataHub、OpenLineage。",
+      "scoring": "- 概念（30%）：数据链路\n- 作用（40%）：影响分析、问题定位、合规、资产\n- 前端应用（30%）：埋点 -> 报表 -> 看板",
+      "mistakes": "- 埋点变更后不知道影响了哪些报表。\n- 血缘只覆盖后端表，不覆盖前端埋点。",
+      "followUps": "- 如何实现埋点事件级别的血缘？\n- 数据血缘如何保证实时更新？",
+      "related": "- [FB-36-CO-A-006 数据治理与元数据](#FB-36-CO-A-006)\n- [FB-36-CP-R-002 跨团队数据治理](#FB-36-CP-R-002)",
+      "resources": "- [OpenLineage](https://openlineage.io/)",
+      "oralAnswer": "> 数据血缘是数据从产生到使用的完整链路。它能做变更影响分析、问题定位、合规审计和资产梳理。前端埋点事件到数仓表再到报表和看板，SDK 元数据可与血缘平台对接，变更时告警。\n\n---",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-005"
+    },
+    {
+      "id": "FB-36-SD-R-001",
+      "title": "如何设计一个前端数据平台？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "前端数据平台",
+        "埋点",
+        "分析",
+        "BI",
+        "数据治理"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个支撑多业务的前端数据平台，覆盖采集、处理、分析、应用和治理。",
+      "answer": "平台架构：\n- **采集层**：\n  - 统一埋点 SDK（Web/App/小程序）。\n  - 支持代码埋点、全埋点、可视化埋点。\n- **传输层**：\n  - 埋点网关 -> 消息队列（Kafka）。\n  - 实时流与离线批量双通道。\n- **处理层**：\n  - 实时：Flink/Spark Streaming 清洗、 enrichment。\n  - 离线：Spark/Hive 做 T+1 计算。\n  - 数据入湖/仓。\n- **分析层**：\n  - 事件分析、漏斗、留存、路径、归因。\n  - 自助式 BI 报表。\n- **应用层**：\n  - 数据看板、A/B 实验、用户画像、个性化推荐。\n- **治理层**：\n  - 埋点管理、元数据、数据质量、权限、合规。\n\n关键能力：\n- 统一事件 Schema 和埋点规范。\n- 多租户、按业务隔离。\n- 实时 + 离线一体化。\n- 数据血缘和口径管理。",
+      "scoring": "- 分层完整（40%）：采集、传输、处理、分析、应用、治理\n- 关键能力（30%）：Schema、多租户、实时离线一体\n- 可扩展性（30%）：新事件、新业务接入",
+      "mistakes": "- 各业务独立埋点，无法统一分析。\n- 只建看板，不做数据治理。",
+      "followUps": "- 如何评估前端数据平台的 ROI？\n- 平台与业务团队的职责边界是什么？",
+      "related": "- [FB-36-SD-R-002 设计埋点与采集系统](#FB-36-SD-R-002)\n- [FB-36-SD-R-003 设计用户行为分析系统](#FB-36-SD-R-003)",
+      "resources": "- [Apache Kafka](https://kafka.apache.org/)",
+      "oralAnswer": "> 前端数据平台分采集层统一 SDK、传输层消息队列、处理层实时 Flink 和离线 Spark、分析层事件分析和 BI、应用层看板实验画像、治理层 Schema 质量权限。要统一事件规范、多租户、实时离线一体、数据血缘。\n\n---\n\n<a id=\"FB-36-SD-R-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-R-001"
+    },
+    {
+      "id": "FB-36-SD-R-002",
+      "title": "如何设计一个埋点与采集系统？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "埋点系统",
+        "采集",
+        "SDK",
+        "网关",
+        "消息队列"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个高可用、可扩展的前端埋点采集系统。",
+      "answer": "系统组成：\n- **SDK**：\n  - 统一 API、全埋点、代码埋点、上下文管理。\n  - 队列、批量、重试、去重、采样。\n- **采集网关**：\n  - 接收埋点请求，做鉴权、限流、格式校验。\n  - 写入消息队列，失败时降级。\n- **消息队列**：\n  - Kafka/RocketMQ，削峰解耦。\n- **处理层**：\n  - 实时清洗、ID Mapping、补全字段。\n  - 分发到数仓/数据湖/实时计算。\n- **埋点管理平台**：\n  - 事件注册、Schema 管理、审批、变更影响分析。\n- **监控**：\n  - 上报成功率、延迟、漏报率、队列积压。\n\n高可用：\n- 网关多节点、队列多副本。\n- SDK 本地缓存，网络恢复后重传。\n- 限流防止单业务拖垮系统。\n\n可扩展：\n- 按业务/事件 topic 分片。\n- SDK 插件化，支持新业务快速接入。",
+      "scoring": "- 系统组成（40%）：SDK、网关、队列、处理、平台\n- 高可用（30%）：缓存、重试、限流、多副本\n- 可扩展（30%）：分片、插件、新业务接入",
+      "mistakes": "- SDK 直接写数据库，无法扩展。\n- 没有埋点管理平台，事件口径混乱。",
+      "followUps": "- 如何应对埋点流量突发 10 倍？\n- 埋点 Schema 变更如何平滑升级？",
+      "related": "- [FB-36-CD-P-001 设计埋点 SDK](#FB-36-CD-P-001)\n- [FB-36-CO-P-001 埋点准确性完整性](#FB-36-CO-P-001)",
+      "resources": "- [Apache Kafka](https://kafka.apache.org/)",
+      "oralAnswer": "> 埋点采集系统包括统一 SDK、采集网关、消息队列、实时处理、埋点管理平台。网关做鉴权限流校验，队列削峰，处理层清洗和 ID Mapping。要高可用多副本、SDK 本地缓存重传、限流；可扩展按 topic 分片和插件化。\n\n---\n\n<a id=\"FB-36-SD-R-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-R-002"
+    },
+    {
+      "id": "FB-36-SD-R-003",
+      "title": "如何设计一个用户行为分析系统？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "用户行为分析",
+        "漏斗",
+        "留存",
+        "路径",
+        "事件分析"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个支持事件分析、漏斗、留存、路径分析的用户行为分析系统。",
+      "answer": "数据流：\n\n- 埋点数据 -> 消息队列 -> 实时清洗 -> 数仓 ODS/DWD/DWS 分层建模。\n- 预聚合表：按事件、用户、会话、常用维度预计算，查询时不再扫原始明细。\n\n事件分析：\n\n- 按事件名、属性、时间范围筛选，统计 PV/UV/人均次数。\n- 支持 group by 维度和时间粒度（小时/天/周）。\n\n漏斗分析：\n\n- 预定义漏斗步骤（如浏览 -> 加购 -> 下单 -> 支付）。\n- 按用户/会话分组、按时间排序事件序列，计算每步转化与流失。\n- 支持窗口期（如 7 天内完成）与严格/宽松顺序两种模式。\n\n留存分析：\n\n- Cohort 表：首次行为日期 x 后续回访日期的留存矩阵。\n- 预计算 N 日留存，避免实时扫明细。\n\n路径分析：\n\n- 构建用户行为序列，聚合相同前缀路径控制爆炸。\n- 使用桑基图或树图展示页面/功能间流转。\n\n前端设计：\n\n- 查询配置化：拖拽式 DSL 或表单生成查询条件，前端不手写 SQL。\n- 图表与表格结合，支持逐级下钻到流失用户列表与导出。\n\n性能保障：\n\n- 预聚合 + 物化视图加速高频查询；明细查询限制时间范围与返回行数。\n- 慢查询熔断与排队，保护 OLAP 引擎。",
+      "scoring": "- 数据流（30%）：ODS/DWD/DWS、预聚合\n- 分析模型（40%）：事件、漏斗、留存、路径\n- 前端与性能（30%）：查询配置、图表、预聚合",
+      "mistakes": "- 每次查询都直接扫描原始明细表，随着数据量增长查询从秒级退化到分钟级。\n- 漏斗步骤按全局事件计数而不是按用户内时间排序的序列计算，转化率严重失真。\n- 留存没有预计算 Cohort 矩阵，每次查询实时关联数月事件，报表打不开。\n- 路径分析不聚合相同前缀，路径组合爆炸，桑基图变成无法阅读的全连接图。",
+      "followUps": "- 如何支持自定义事件属性筛选？\n- 用户路径爆炸如何聚合？",
+      "related": "- [FB-36-CO-A-002 用户行为分析模型](#FB-36-CO-A-002)\n- [FB-36-CO-P-002 时序数据与漏斗](#FB-36-CO-P-002)",
+      "resources": "- [Amplitude Architecture](https://amplitude.com/)",
+      "oralAnswer": "> 用户行为分析系统埋点数据入仓后做 ODS/DWD/DWS 分层和预聚合。事件分析按维度统计；漏斗按用户分组计算转化；留存用 cohort 矩阵；路径用桑基图。前端支持拖拽配置和下钻，大数据用预聚合加速。\n\n---\n\n<a id=\"FB-36-SD-R-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-R-003"
+    },
+    {
+      "id": "FB-36-SD-R-004",
+      "title": "如何设计一个 A/B 实验平台？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "A/B 平台",
+        "实验",
+        "分组",
+        "指标",
+        "统计分析"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个支持多业务、多实验并行的 A/B 实验平台。",
+      "answer": "核心模块：\n\n- **实验管理**：创建实验、配置分组、流量比例、目标指标、护栏指标；实验状态机：草稿、运行中、暂停、全量、归档。\n- **分组服务**：按用户 ID + 实验 ID 哈希分桶，保证同一用户稳定同组；支持分层正交，多实验互不干扰、流量复用。\n- **配置下发**：远程配置中心或 Edge 函数下发分组，前端按分组渲染；配置带版本号，变更可回滚。\n- **埋点上报**：曝光/点击事件强制携带 expId 与 group，作为指标计算的关联键。\n- **指标计算**：实时看趋势、离线出结论；显著性检验、置信区间、MDE 与样本量校验；自动做 SRM 检测。\n- **报告与决策**：可视化各组指标与置信区间，推荐胜出版本；护栏指标异常自动告警并可配置自动停止负向实验。\n\n科学性保障：\n\n- 上线前 AA 实验验证分流机制；运行中禁止中途改流量比例。\n- 结果页默认隐藏\"实时显著性\"，达到预定样本量后才允许下结论，防 peeking。\n\n扩展性：\n\n- 多业务隔离与权限控制，实验 owner 责任制。\n- 与 Feature Flag、灰度发布共用分流基础设施。",
+      "scoring": "- 模块完整（40%）：实验管理、分组、配置、埋点、计算、报告\n- 统计科学性（30%）：显著性、样本量、护栏\n- 扩展与安全（30%）：正交分层、权限、灰度",
+      "mistakes": "- 分组按会话或设备而不是按用户，同一用户多端看到不同版本，组间相互污染。\n- 实验中途调整流量比例或加量，改变组构成，前后数据不可比。\n- 多实验直接共享同一流量层不做正交分层，实验互相干扰无法归因。\n- 只看核心指标的相对提升，不看置信区间、样本量是否达标与护栏指标，把噪声当结论。",
+      "followUps": "- 如何保证实验分组在跨端一致？\n- 实验指标不显著时如何决策？",
+      "related": "- [FB-36-CD-A-001 设计前端 A/B 实验](#FB-36-CD-A-001)\n- [FB-33-CP-P-001 多语言 A/B 测试](#FB-33-CP-P-001)",
+      "resources": "- [Twitter Experimentation Platform](https://blog.twitter.com/engineering/en_us/topics/insights/2016/twitter-experimentation-platform.html)",
+      "oralAnswer": "> A/B 平台包括实验管理、分组服务、配置下发、带实验 ID 的埋点、指标计算与统计检验、报告决策。分组要按用户 ID 哈希稳定，多实验正交分层。支持灰度和自动停止负向实验。\n\n---\n\n<a id=\"FB-36-SD-R-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-R-004"
+    },
+    {
+      "id": "FB-36-SD-R-005",
+      "title": "如何设计一个数据质量监控体系？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "数据质量",
+        "监控",
+        "告警",
+        "对数",
+        "血缘"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一套覆盖前端埋点到后端数仓的数据质量监控体系。",
+      "answer": "监控维度：\n- **完整性**：字段缺失率、事件丢失率。\n- **准确性**：异常值、类型错误、业务规则校验。\n- **一致性**：前后端对数、实时离线口径。\n- **及时性**：数据到达延迟、处理延迟。\n- **唯一性**：重复事件率。\n\n监控手段：\n- **Schema 校验**：入仓前自动校验字段。\n- **规则引擎**：配置业务规则，自动检测异常。\n- **对数平台**：关键事件前后端按小时/天对账。\n- **数据探查**：统计分布、同比环比。\n- **血缘追踪**：变更影响分析，快速定位问题。\n\n告警与响应：\n- 按严重程度分级，通知相关owner。\n- 自动降级或补数流程。\n- 数据质量 Dashboard 和趋势。\n\n前端参与：\n- SDK 上报质量指标。\n- 埋点 Schema 与质量平台联动。",
+      "scoring": "- 维度覆盖（30%）：完整、准确、一致、及时、唯一\n- 监控手段（40%）：Schema、规则、对数、探查、血缘\n- 响应机制（30%）：告警、降级、补数",
+      "mistakes": "- 只监控后端表，不监控前端埋点质量。\n- 告警过多导致团队麻木。",
+      "followUps": "- 数据质量异常时如何快速止血？\n- 如何量化数据质量对业务的影响？",
+      "related": "- [FB-36-CO-B-006 数据质量校验](#FB-36-CO-B-006)\n- [FB-36-CO-P-001 埋点准确性完整性](#FB-36-CO-P-001)",
+      "resources": "- [Great Expectations](https://greatexpectations.io/)",
+      "oralAnswer": "> 数据质量监控覆盖完整性、准确性、一致性、及时性、唯一性。手段有 Schema 校验、规则引擎、前后端对数、数据探查、血缘追踪。要分级告警、自动降级补数、Dashboard 趋势。前端 SDK 也要上报质量指标。\n\n---\n\n<a id=\"FB-36-CP-R-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-R-005"
+    },
+    {
+      "id": "FB-36-CP-R-001",
+      "title": "跨团队数据治理如何推进？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "数据治理",
+        "跨团队",
+        "规范",
+        "埋点",
+        "指标口径"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "作为前端数据工程负责人，你如何推动产品、运营、数据、前端多团队做好数据治理？",
+      "answer": "治理框架：\n- **统一规范**：\n  - 埋点事件命名、字段命名、数据类型、版本管理。\n  - 指标口径定义文档，明确计算方式。\n- **统一平台**：\n  - 埋点管理平台、指标平台、BI 平台、元数据平台。\n- **角色职责**：\n  - 产品/运营：定义业务指标和分析需求。\n  - 前端：埋点实现、SDK 维护、数据质量。\n  - 数据团队：数仓、ETL、口径校验。\n  - QA：埋点测试、对数。\n- **流程嵌入**：\n  - 需求评审加入埋点评审。\n  - 代码评审检查埋点变更。\n  - 上线前埋点验收。\n- **治理工具**：\n  - Schema 校验、对数平台、血缘分析、质量评分。\n- **培训与考核**：\n  - 埋点最佳实践培训。\n  - 将数据质量纳入团队 OKR。\n\n推动策略：\n- 从核心指标和痛点入手。\n- 用数据说话，展示治理带来的决策效率提升。\n- 建立数据质量红黑榜。",
+      "scoring": "- 治理框架（40%）：规范、平台、职责、流程\n- 工具与考核（30%）：Schema、对数、OKR\n- 推动策略（30%）：痛点、数据、红黑榜",
+      "mistakes": "- 数据治理仅由数据团队推动，前端和产品不参与。\n- 规范过于复杂，业务团队抵触。",
+      "followUps": "- 如何处理业务为赶进度跳过埋点评审？\n- 如何平衡治理规范与创新速度？",
+      "related": "- [FB-36-CO-A-006 数据治理与元数据](#FB-36-CO-A-006)\n- [FB-36-SD-R-001 设计前端数据平台](#FB-36-SD-R-001)",
+      "resources": "- [Data Governance Framework](https://datagovernance.com/)",
+      "oralAnswer": "> 跨团队数据治理要统一埋点和指标规范、统一平台、明确产品运营前端数据 QA 职责，把埋点评审嵌入需求代码评审和上线验收。用 Schema 校验、对数、血缘工具，培训并纳入 OKR。从核心指标痛点入手，用数据说话。\n\n---\n\n<a id=\"FB-36-CP-R-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CP-R-001"
+    },
+    {
+      "id": "FB-36-CP-R-002",
+      "title": "如何评估前端数据工程的 ROI？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "ROI",
+        "数据价值",
+        "成本",
+        "收益",
+        "度量"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请说明如何衡量前端数据工程投入（埋点、平台、分析）带来的业务价值。",
+      "answer": "收益维度：\n- **业务增长**：\n  - 通过 A/B 实验优化转化率、留存率。\n  - 用数据发现增长机会和流失点。\n- **效率提升**：\n  - 自助分析减少数据团队重复取数。\n  - 自动化报表替代人工统计。\n- **风险降低**：\n  - 数据质量监控减少错误决策。\n  - 合规数据治理降低法律风险。\n- **成本节约**：\n  - 精准营销降低获客成本。\n  - 发现并下线无用埋点和报表，降低存储和计算。\n\n成本维度：\n- 人力：数据开发、前端 SDK、分析师。\n- 基础设施：存储、计算、消息队列、BI 工具。\n- 维护：埋点迭代、对数、质量修复。\n\n评估方法：\n- 建立基线，对比治理/实验前后的关键指标。\n- 计算具体实验带来的增量收益。\n- 量化自助分析节省的人天。\n- 定期进行成本审计。",
+      "scoring": "- 收益识别（40%）：增长、效率、风险、成本\n- 成本识别（30%）：人力、基础设施、维护\n- 评估方法（30%）：基线、实验、审计",
+      "mistakes": "- 只算成本不算收益。\n- 把数据工程的收益全部归因到单一项目。",
+      "followUps": "- 如何向非技术管理层解释数据治理的长期价值？\n- 数据平台的建设和维护成本如何分摊？",
+      "related": "- [FB-36-CO-B-008 数据驱动决策](#FB-36-CO-B-008)\n- [FB-36-CP-R-001 跨团队数据治理](#FB-36-CP-R-001)",
+      "resources": "- [Lean Analytics](https://www.leananalyticsbook.com/)",
+      "oralAnswer": "> 评估前端数据工程 ROI 要看业务增长、效率提升、风险降低、成本节约。成本包括人力、基础设施、维护。通过基线对比、实验增量、自助分析人天节省、成本审计来量化。不能只算成本不算收益。\n\n---\n\n<a id=\"FB-36-CO-B-009\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CP-R-002"
+    },
+    {
+      "id": "FB-36-CO-B-009",
+      "title": "埋点有哪些类型？各举一个前端例子。",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "ETL",
+        "数据质量",
+        "校验",
+        "流处理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "埋点有哪些类型？各举一个前端例子。。",
+      "answer": "**核心要点**：埋点按触发时机与采集目的可分为页面浏览（PV/UV）、曝光、点击/交互、自定义业务事件、性能与异常监控五类，各自对应不同的前端实现方式。\n\n**详细解释**：\n\n| 类型 | 说明 | 前端例子 | 实现要点 |\n|------|------|---------|---------|\n| 页面埋点 | 统计页面浏览量与访客数 | 首页 PV/UV、落地页来源统计 | SPA 需在路由切换时手动上报，注意 hash 路由与同页 tab 切换 |\n| 曝光埋点 | 元素进入可视区时上报 | 信息流广告曝光、Banner 曝光 | 用 IntersectionObserver 而非 scroll 监听，需处理曝光比例（如 50%）与时长阈值，防止一闪而过虚报 |\n| 点击/交互埋点 | 用户主动操作时上报 | 提交按钮点击、Tab 切换 | 建议用 data-track 属性 + 事件代理，与业务逻辑解耦 |\n| 自定义业务事件 | 带业务语义的关键动作 | 加入购物车、提交订单、分享成功 | 需携带业务属性（商品 ID、金额），是漏斗和归因分析的基础 |\n| 性能/异常埋点 | 采集技术指标 | FCP/LCP 上报、JS 错误、接口耗时 | 用 PerformanceObserver、window.onerror、unhandledrejection |\n\n**最佳实践**：业务事件命名统一（如 `模块_页面_动作`），公共属性（用户、设备、会话、页面）由 SDK 自动附加，业务代码只关心自定义属性。",
+      "scoring": "- 类型覆盖（60%）\n- 例子恰当（40%）\n\n---",
+      "mistakes": "- 曝光埋点用\"元素渲染完成\"代替\"进入可视区\"，导致折叠面板、长列表底部元素从未被看到却被计为曝光。\n- SPA 只在首次 load 上报 PV，路由切换不产生页面浏览，PV 严重低于实际；或反过来在 hash/tab 切换时重复上报。\n- 点击埋点直接内联在 onClick 业务函数里，业务重构时埋点被顺带删除或遗漏。\n- 曝光不做去重与比例阈值，用户来回滚动一次产生几十条重复曝光。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 点击埋点：按钮点击。 - 曝光埋点：广告进入可视区。 - 页面埋点：页面 PV/UV。 - 自定义事件：加入购物车、提交订单。\n\n---\n\n<a id=\"FB-36-CO-B-010\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-009"
+    },
+    {
+      "id": "FB-36-CO-B-010",
+      "title": "AB 实验为什么要随机分流？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "ETL",
+        "数据质量",
+        "校验",
+        "流处理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "AB 实验为什么要随机分流。",
+      "answer": "**核心要点**：随机分流是为了让对照组和实验组在所有已知、未知特征上统计等价，从而把观测到的指标差异归因于实验改动本身，这是因果推断成立的前提。\n\n**详细解释**：\n\n1. **排除混杂因素**：如果按注册时间、渠道、活跃度等非随机方式分组，两组用户本身就不一样（比如新用户都在实验组），指标差异无法区分是\"改动有效\"还是\"用户本来就不同\"。随机化让两组在性别、活跃度、设备等任何维度上的期望分布一致。\n2. **统计检验有效**：t 检验、卡方检验的前提是两组样本独立同分布且可视为同一总体的随机抽样，只有随机分流才能保证观测差异服从检验假设的分布，p-value 才有意义。\n3. **工程实现**：生产中不是每次请求掷骰子，而是对用户 ID + 实验 ID 做确定性哈希（如 `hash(userId + expId) % 100`），保证同一用户在整个实验周期内稳定落在同一组，且不同实验可用不同盐实现正交。\n4. **配套校验**：随机不等于没问题，正式分析前通常做 SRM 检验（Sample Ratio Mismatch，实际分流比例与配置显著不符说明分流或埋点链路有 bug）和 AA 实验（两组同版本，检验分流机制本身无系统偏差）。\n\n**常见误区**：随机分流解决\"组间可比\"，不解决\"样本量不足\"和\"实验周期太短\"，这三件事要分别处理。",
+      "scoring": "- 随机性意义（50%）\n- 排除偏差（30%）\n- 统计显著性（20%）\n\n---",
+      "mistakes": "- 把\"随机\"理解成每次请求/每次进页面都掷骰子，同一用户会话内跨组横跳，既污染数据又破坏用户体验一致性。\n- 用用户自选（\"是否体验新版\"弹窗）或按尾号/时间段等非随机规则分组，引入强选择偏差，结果无法做因果推断。\n- 认为只要随机了就万事大吉，不做 SRM 校验；实际分流比例 52/48 显著偏离 50/50 时仍照常分析结论。\n- 分流粒度用错：按设备或会话分流，同一账号多端看到不同版本，实验组被对照组行为污染。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 随机分流保证对照组和实验组在统计学上可比，排除混杂因素影响，使实验结果具有因果推断效力。\n\n---\n\n<a id=\"FB-36-CO-B-011\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-010"
+    },
+    {
+      "id": "FB-36-CO-B-011",
+      "title": "什么是北极星指标？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "ETL",
+        "数据质量",
+        "校验",
+        "流处理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "什么是北极星指标。",
+      "answer": "**核心要点**：北极星指标（North Star Metric）是最能反映产品为用户创造核心价值、且能驱动长期增长的那一个指标，全公司的优化方向围绕它对齐。\n\n**详细解释**：\n\n合格北极星指标的四个特征：\n\n1. **反映用户价值**：衡量的是用户真正获得价值的时刻，而非公司直接收入。例如内容社区用\"周消费内容的用户数\"而不是 PV，协作工具用\"周活跃协作文档数\"而不是注册量。\n2. **可度量、可归因**：有明确口径，且能被团队动作影响。\n3. **是领先指标**：能预测长期留存和收入，而不是滞后结果（营收是结果，不是北极星）。\n4. **可拆解**：能向下拆成团队可执行的输入指标。\n\n**与相关概念的关系**：\n\n- 拆解示例：北极星\"周收听时长\" = 周活跃听众数 × 人均收听时长，活跃听众数再拆为新增激活、留存回访、流失召回，分别归属不同团队。\n- 对应**虚荣指标**（Vanity Metric）：累计注册量、总下载量这种只涨不跌、无法指导行动的指标。\n- 配套**护栏指标**：优化北极星时不能伤害的底线，如投诉率、页面性能。\n\n**前端团队关联**：前端通常不直接对北极星负责，而是承接拆解下来的输入指标——如核心页面 LCP、注册漏斗转化率、分享链路成功率——通过埋点验证每次优化对这些指标的贡献。",
+      "scoring": "- 定义（50%）\n- 作用（30%）\n- 举例（20%）\n\n---",
+      "mistakes": "- 把 GMV、累计注册量这类虚荣指标当北极星：只增不减、滞后且不可归因，无法指导日常迭代。\n- 定出三五个\"北极星\"，本质是没做取舍，团队仍然各干各的。\n- 北极星指标不向下拆解，一线团队感受不到自己工作与它的关系，最终沦为墙上的口号。\n- 优化北极星时不设护栏指标，用诱导弹窗把点击率刷上去、留存反而下降。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 北极星指标是最能反映产品核心价值和长期成功的单一指标，所有团队优化方向都应围绕它展开。\n\n---\n\n<a id=\"FB-36-SD-A-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-011"
+    },
+    {
+      "id": "FB-36-SD-A-001",
+      "title": "如何设计一个科学的 AB 实验？",
+      "type": "SD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "埋点",
+        "ETL",
+        "数据质量",
+        "校验",
+        "流处理"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "如何设计一个科学的 AB 实验。",
+      "answer": "**核心要点**：科学的 A/B 实验 = 明确假设 + 预先算好样本量 + 稳定的用户级随机分流 + 核心/护栏双指标 + 跑满周期后一次性检验，全流程避免\"边看边改\"。\n\n**设计流程**：\n\n1. **假设与指标**：写下可证伪假设（\"结算页按钮由蓝改红，支付转化率提升 ≥1%\"）；确定一个核心指标（支付转化率）和护栏指标（页面错误率、LCP、客诉率）。\n2. **样本量与周期**：由基线转化率、最小可检测效应（MDE）、显著性水平 α=0.05、检验功效 power=80% 计算每组所需样本量；实验周期至少覆盖 1-2 个完整业务周期（避开周中/周末结构差异），并据此反推需要的分流比例。\n3. **分流设计**：用户级哈希分桶（`hash(userId + expId)`），同一用户全程同组；多实验并行时用分层正交，互不抢占流量；上线前跑 AA 验证分流机制无系统偏差，上线后做 SRM 校验。\n4. **实验实施**：配置经实验平台下发，埋点事件必须携带 expId 与组名；灰度小流量先行验证埋点与 UI 无异常再放大。\n5. **结果分析**：跑满预定周期后才看核心指标；用卡方检验（转化率类）或 t 检验（人均值类）判断显著性；中途不看结果或采用序贯检验校正，避免 peeking 把假阳性率从 5% 放大到 20%+。\n6. **决策与收尾**：核心指标显著为正且护栏无恶化 → 全量；显著为负 → 回滚；不显著 → 判断是否样本不足或改动本身无感，而非硬上。全量后清理实验分支代码与配置。",
+      "scoring": "- 假设与指标（25%）\n- 样本量（20%）\n- 分流（20%）\n- 护栏指标（15%）\n- 决策（20%）\n\n---",
+      "mistakes": "- 不估算样本量，上线两天看到 p<0.05 就下结论（peeking 问题），假阳性率远超名义 5%。\n- 实验做到一半发现\"效果不好\"就改方案、改分流比例或加人群，破坏实验的随机性和可比性。\n- 只盯核心指标，护栏指标（性能、错误率、客诉）恶化没人看，全量后得不偿失。\n- 实验周期不足一周，用工作日数据推断包含周末的整体表现，结论被周期性结构扭曲。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 明确假设和核心指标。 - 确定样本量和实验时长。 - 随机分流，保证用户级一致。 - 运行实验并计算统计显著性。\n\n---\n\n<a id=\"FB-36-CO-A-007\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SD-A-001"
+    },
+    {
+      "id": "FB-36-CO-A-007",
+      "title": "埋点口径不一致会带来什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "埋点",
+        "ETL",
+        "数据质量",
+        "校验",
+        "流处理"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "埋点口径不一致会带来什么问题。",
+      "answer": "**核心要点**：口径不一致的直接后果是\"同名不同数\"——报表互相打架、决策依据失效；深层代价是信任崩塌与高昂的回溯修复成本。\n\n**具体问题**：\n\n1. **报表互相矛盾**：同一个\"日活\"，App 端埋点按\"启动应用\"算，Web 端按\"有核心行为\"算，两份周报数字对不上，会议上先吵半小时口径再谈业务。\n2. **决策依据不可靠**：A/B 实验中若实验组和对照组的曝光口径不同，转化率差异可能完全来自口径而非改动；增长团队按错误口径投放预算，钱花在无效渠道。\n3. **跨团队信任成本**：业务开始自己导数据用 Excel 算，形成\"数据影子系统\"，进一步加剧口径分裂。\n4. **修复成本高**：口径修正后历史数据与新口径不可比，要么回溯重算历史（涉及埋点原始日志的重新清洗，周期长），要么接受趋势断点；如果字段类型被改过，老数据甚至无法 JOIN。\n\n**常见根因**（比\"问题\"本身更值钱）：\n\n- 事件名统一了但**触发时机**不同：前端按\"接口返回成功\"算下单，后端按\"订单落库\"算，中间隔着支付回调。\n- **去重与时间口径**不同：客户端按事件时间、数仓按分区时间；一端去重一端不去重。\n- 埋点变更不走评审，字段含义悄悄漂移。\n\n**治理手段**：建立指标字典/埋点管理平台，口径定义、触发时机、负责人三方登记；埋点变更进需求评审；核心指标前后端定期对账。",
+      "scoring": "- 问题描述（50%）\n- 业务影响（30%）\n- 治理成本（20%）\n\n---",
+      "mistakes": "- 只统一事件命名，不统一触发时机、去重规则和时间窗口，名字对齐了数字还是对不上。\n- 出现不一致后简单宣布\"以后端为准\"或\"以数仓为准\"，不追查根因，前端口径问题持续产生新脏数据。\n- 修正口径后不回溯历史也不做断点标注，业务拿修正前后的数字直接做同比，得出完全错误的趋势结论。\n- 认为口径是数据团队的事，前端埋点随意实现，数仓只能在下游打补丁。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 不同团队对同一指标理解不同。 - 数据报表相互矛盾。 - 决策依据不可靠。 - 修复成本高，需要重新清洗历史数据。\n\n<a id=\"FB-36-CO-B-012\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-007"
+    },
+    {
+      "id": "FB-36-CO-B-012",
+      "title": "前端数据工程要解决什么问题",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据工程",
+        "ETL",
+        "数据质量",
+        "可视化",
+        "前端"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明前端视角下数据工程涉及的主要问题。",
+      "answer": "**核心要点**：前端数据工程要解决的是\"数据如何从用户端可靠、合规地产生，并最终变成可信决策依据\"的完整链路问题，而不只是\"接接口、画图表\"。\n\n**六大环节**：\n\n1. **数据采集**：埋点规范制定、SDK 设计与维护（曝光/点击/PV/自定义事件）、公共属性采集。\n2. **数据传输**：批量合并、压缩、失败重试、页面卸载前 flush，保证弱网与切页场景不丢数。\n3. **数据清洗与校验**：上报前 Schema 校验、类型转换、异常值与敏感字段过滤。\n4. **数据存储**：端侧队列持久化（localStorage/IndexedDB），以及理解数据入湖入仓后的分层（ODS/DWD/DWS/ADS）。\n5. **数据消费**：报表与可视化、漏斗/留存分析、A/B 实验、个性化推荐的前端落地。\n6. **数据治理**：指标口径统一、数据质量监控、血缘登记、隐私合规（最小化采集、Consent、脱敏）。\n\n**前端的独特责任**：埋点是整条数据链的源头，源头脏则下游全是补丁——所以口径定义、上报可靠性、端侧合规是前端不可推卸的部分。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据采集、数据清洗与转换 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把前端数据工程等同于\"调接口渲染图表\"，不参与埋点规范与指标口径定义，数据出问题才发现源头失控。\n- 采集端不做任何校验与持久化，脏数据直接入仓，下游清洗返工成本数倍于端侧拦截。\n- 采集无目的无取舍，全量采集所有行为，存储成本高企且关键事件被噪声淹没。\n- 只关心数据报上去，不关心合规：URL 里带手机号、自定义属性里塞身份证，造成隐私事故。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据采集；数据清洗与转换；数据存储；数据传输；数据消费；数据质量。同时要避免只关注展示不管数据质量。\n\n---\n\n<a id=\"FB-36-CO-A-008\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-012"
+    },
+    {
+      "id": "FB-36-CO-A-008",
+      "title": "ETL 与 ELT 的区别",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "ETL",
+        "ELT",
+        "数据仓库",
+        "转换",
+        "加载"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请比较 ETL 和 ELT 的适用场景。",
+      "answer": "**核心要点**：ETL 与 ELT 的区别在于\"转换\"发生在入库前还是入库后；云数仓时代 ELT 成为主流，但对治理和成本提出了更高要求。\n\n**对比**：\n\n| 维度 | ETL（抽取-转换-加载） | ELT（抽取-加载-转换） |\n|------|----------------------|----------------------|\n| 转换位置 | 进入目标存储之前 | 利用目标存储（数仓）算力在库内转换 |\n| Schema | 写入前定义（schema on write） | 读取/转换时定义（schema on read） |\n| 适用 | 数据量可控、规则固定、强合规 | 海量数据、探索性分析、灵活迭代 |\n| 成本结构 | 转换集群成本高，存储省 | 原始数据全量落地，存储成本高 |\n| 治理难度 | 入库即干净，易治理 | 原始数据先入仓，敏感数据落地即合规风险，需库内治理 |\n\n**背景**：ELT 的兴起是因为云数仓（Snowflake/BigQuery/MaxCompute）存储便宜、算力弹性，\"先落地再慢慢转换\"比维护独立 ETL 集群划算；dbt 这类工具把库内转换工程化。\n\n**前端关联**：\n\n- 埋点 SDK 只做**轻量 ETL**：字段校验、类型规整、脱敏，保证入仓的是合法数据。\n- 重的业务转换（会话切分、漏斗计算、指标聚合）交给数仓做 ELT，前端不背这个算力和口径负担。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：ETL、ELT 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 认为 ELT 是 ETL 的简单升级版：忽略原始数据先入仓带来的存储成本膨胀和敏感数据落地的合规风险。\n- 在前端或 BFF 做重型转换（如全量漏斗计算），客户端性能差且口径脱离数仓治理。\n- 选了 ELT 却不建库内转换层和文档，数仓里堆满没人敢删的临时表，沦为\"数据沼泽\"。\n- 只按\"公司用了 dbt\"判断走 ELT，不看数据规模——小数据量场景 ETL 更简单可控。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> ETL；ELT；前端应用；ELT 依赖目标端计算能力；选择。同时要避免前端做重型 ETL。\n\n---\n\n<a id=\"FB-36-SC-A-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-008"
+    },
+    {
+      "id": "FB-36-SC-A-001",
+      "title": "如何设计前端埋点数据模型",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "数据模型",
+        "事件",
+        "属性",
+        "规范"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计一个标准化的前端埋点事件模型。",
+      "answer": "**核心要点**：埋点数据模型 = 稳定的事件命名 + 分层属性设计（公共/事件/用户）+ 可演进的 Schema 管理，目标是\"任意事件拿到手就能直接用，不用问开发\"。\n\n**设计内容**：\n\n1. **事件命名**：`模块_页面_动作` 或 `对象_动作` 统一规范（如 `home_banner_click`、`order_submit`），蛇形小写，注册后才能使用，禁止随意起名。\n2. **公共属性（SDK 自动附加）**：user_id、device_id、session_id、app_version、os、网络、页面 URL/路由、事件时间戳、事件 ID（用于去重）。\n3. **事件属性**：与该动作强相关的业务字段（如 `order_submit` 携带 order_id、amount、sku_count），字段类型在 Schema 中声明。\n4. **用户属性**：登录态、会员等级、注册渠道等，与事件属性分离，避免每个事件重复携带。\n5. **预置事件 vs 自定义事件**：SDK 内置 PV/曝光/点击/启动等预置事件；业务事件走注册审批流程。\n6. **版本管理**：Schema 变更只允许加字段和加枚举值，禁止改类型、删字段；必须变更时新增字段 + 旧字段双写过渡。\n\n示例事件：\n\n```json\n{\n  \"event\": \"order_submit\",\n  \"event_id\": \"uuid\",\n  \"time\": 1718000000000,\n  \"common\": { \"user_id\": \"u123\", \"session_id\": \"s456\", \"app_version\": \"8.2.0\", \"page\": \"/checkout\" },\n  \"props\": { \"order_id\": \"o789\", \"amount\": 19900, \"sku_count\": 3 }\n}\n```",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：事件名、公共属性 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 事件名无规范（同一个动作三个业务方起三个名字），分析时无法聚合，只能逐个对齐。\n- 缺少公共属性，事后想按版本/渠道拆分发现事件里根本没有这些字段，只能重新发版埋点。\n- Schema 变更直接改字段类型（amount 从分改成元），新老数据混在同一列，历史数据无法 JOIN。\n- 把业务主键（手机号、身份证号）当用户标识直接上报，换设备即断链且有合规风险。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 事件名；公共属性；事件属性；用户属性；预置事件 vs 自定义事件；版本管理。同时要避免事件名随意无规范。\n\n---\n\n<a id=\"FB-36-CO-A-009\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-001"
+    },
+    {
+      "id": "FB-36-CO-A-009",
+      "title": "什么是数据血缘，前端如何应用",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数据血缘",
+        "溯源",
+        "影响分析",
+        "ETL",
+        "质量"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释数据血缘及其在前端数据工程中的价值。",
+      "answer": "**核心要点**：数据血缘记录数据\"从哪来、经过哪些加工、被谁消费\"的完整链路；对前端而言，它把埋点事件变成可追溯、可评估影响面的一等数据资产。\n\n**链路形态**：\n\n埋点事件（前端）-> Kafka Topic -> ODS 原始表 -> DWD 明细表 -> DWS 汇总表 -> ADS 指标 -> BI 报表/前端看板/算法特征。\n\n**价值**：\n\n1. **影响分析**：改埋点字段或下线事件前，自动列出受影响的下游表、报表和模型，避免\"上线即故障\"。\n2. **问题定位**：看板指标异常时沿血缘向上逐层排查——是源头埋点漏报、ETL 任务失败还是聚合逻辑变更。\n3. **合规审计**：追踪敏感字段（如脱敏前的 user_id）流向了哪些表和出口。\n4. **资产治理**：识别零消费的报表和冗余埋点，下线降本。\n\n**前端落地方式**：\n\n- 埋点注册时同步登记到元数据平台（事件 -> Topic -> ODS 表的映射）。\n- 前端 CI 中，埋点变更 diff 触发血缘查询，有影响面时要求 owner 确认。\n- 报表/看板侧边栏展示指标血缘与口径，让业务看得懂数字从哪来。\n\n**工具**：OpenLineage、DataHub、Apache Atlas、Marquez。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据血缘描述数据从产生到消费的链路、价值 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 血缘只建到数仓表级，不覆盖埋点事件和前端报表，源头的埋点变更依旧盲区。\n- 靠人工维护血缘文档，三个月后就与实际链路严重脱节，失去可信度。\n- 埋点字段变更前不查血缘，下游报表 silently 出错，直到业务投诉才发现。\n- 血缘平台与元数据平台割裂，事件定义和链路关系对不上，影响分析结果不完整。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据血缘描述数据从产生到消费的链路；价值；前端应用；记录字段来源和转换规则；变更时评估影响范围。同时要避免数据链路无文档。\n\n---\n\n<a id=\"FB-36-SC-P-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-009"
+    },
+    {
+      "id": "FB-36-SC-P-001",
+      "title": "前端如何做数据清洗与校验",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据清洗",
+        "校验",
+        "Schema",
+        "类型",
+        "脏数据"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明前端在数据采集和消费时的清洗校验策略。",
+      "answer": "**核心要点**：清洗校验要分层布置——越靠近源头成本越低，且所有清洗动作必须可观测，不能静默吞数据。\n\n**分层策略**：\n\n1. **采集端（SDK）**：上报前用 Schema（zod/yup 或自研校验器）校验事件名、字段类型、必填项；非法事件直接拦截并上报一条\"校验失败\"元事件，避免脏数据出端。\n2. **网关层**：再次校验 + 鉴权 + 限流，把恶意或异常格式的数据挡在数仓外。\n3. **入仓前**：流处理侧做类型转换、默认值填充、枚举对齐、脱敏。\n\n**常见清洗操作与策略**：\n\n- 类型转换：字符串数字、时间戳统一毫秒、时区归一。\n- 缺失值：核心字段缺失则丢弃并计数告警，非核心字段给默认值或置 null。\n- 异常值：范围校验（金额不为负）、枚举校验、长度截断。\n- 去重：按 event_id 幂等去重。\n\n**代码示例（zod）**：\n\n```ts\nconst OrderEvent = z.object({\n  event: z.literal('order_submit'),\n  props: z.object({\n    order_id: z.string().min(1),\n    amount: z.number().int().nonnegative(), // 单位：分\n    sku_count: z.number().int().positive().optional(),\n  }),\n});\nconst r = OrderEvent.safeParse(evt);\nif (!r.success) { reportInvalid(evt.event, r.error.issues); return; }\n```\n\n**可观测性**：清洗规则命中量、丢弃量、修复量都要上报成指标，配同比告警；清洗规则集中管理（配置中心下发），不要散落各业务代码。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：Schema 校验、类型转换 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 校验失败时静默 return，数据凭空消失且无监控，漏斗中间莫名断档却查不到原因。\n- 完全信任后端/埋点数据格式，接口字段类型一变前端解析连锁报错。\n- 清洗逻辑散落在几十个组件里，口径一变要全量发版，且各处实现不一致。\n- 把 null、0、空字符串混为一谈，聚合时均值和计数全部偏差。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> Schema 校验；类型转换；缺失值处理；异常值检测；清洗日志。同时要避免完全信任后端数据。\n\n---\n\n<a id=\"FB-36-CO-P-006\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-001"
+    },
+    {
+      "id": "FB-36-CO-P-006",
+      "title": "数据湖、数据仓库、数据库的区别",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据湖",
+        "数据仓库",
+        "数据库",
+        "结构化",
+        "非结构化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请比较三种数据存储方式。",
+      "answer": "**核心要点**：三者面向的负载不同——数据库面向事务（OLTP）、数仓面向结构化分析（OLAP）、数据湖面向低成本海量原始存储与探索；现代趋势是湖仓一体。\n\n**对比**：\n\n| 维度 | 数据库 | 数据仓库 | 数据湖 |\n|------|--------|---------|--------|\n| 负载 | 高并发小事务（下单、支付） | 大批量聚合分析 | 任意格式数据的存储与探索 |\n| 数据形态 | 结构化、强 Schema、行存 | 结构化、主题建模、列存 | 结构化/半结构化/非结构化原始数据 |\n| Schema 时机 | 写入前 | 写入前（或 ELT 转换时） | 读取时 |\n| 成本 | 高 | 中高 | 低（对象存储/HDFS） |\n| 代表 | MySQL、PostgreSQL | Snowflake、BigQuery、Hive | S3 + Iceberg/Delta/Hudi |\n\n**关键判断**：\n\n- 用业务库跑分析报表会把在线库拖垮——分析负载必须卸载到数仓/OLAP 引擎。\n- 数据湖没有元数据与质量治理就会沦为\"数据沼泽\"：存得多、找不到、不敢用。\n- 湖仓一体（Lakehouse）：开放表格式 + ACID + 统一元数据，同一份存储同时支撑 BI 和 AI。\n\n**前端的触点**：前端永远不直连这三者，而是消费数仓 ADS 层之上暴露的指标服务/API；理解分层的意义在于知道\"为什么我的看板数据是 T+1\"以及\"为什么不能让前端直查明细\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据库、数据仓库 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 图省事让报表直连业务从库，大促期间一个全表扫描把在线交易拖出故障。\n- 把数据湖当廉价垃圾桶，无元数据、无生命周期管理，两年后没人知道里面有什么。\n- 认为前端可以直接查数据湖/数仓明细层，绕过指标服务，口径与权限双双失控。\n- 混淆\"数据库读写分离的只读从库\"与\"数据仓库\"，从库仍是行存 OLTP 结构，扛不住分析查询。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据库；数据仓库；数据湖；前端直接接触的通常是数仓聚合后的结果；现代架构。同时要避免把数据库当数仓用。\n\n---\n\n<a id=\"FB-36-SC-A-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-006"
+    },
+    {
+      "id": "FB-36-SC-A-002",
+      "title": "如何设计前端实时数据看板",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数据看板",
+        "实时",
+        "ETL",
+        "缓存",
+        "可视化"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请设计一个业务数据实时看板的前端数据流程。",
+      "answer": "**核心要点**：实时看板的关键不是\"前端画得快\"，而是整条链路的分层：重聚合在后端流计算完成，前端只做增量渲染与状态管理。\n\n**数据链路**：\n\n1. **数据源**：业务库 binlog、埋点事件、日志。\n2. **采集与传输**：埋点 SDK / Canal 订阅 -> Kafka。\n3. **实时计算**：Flink 做窗口聚合（如 5 秒/1 分钟粒度），结果写入 Redis/时序库/OLAP（ClickHouse）。\n4. **推送通道**：聚合结果经 WebSocket/SSE 推给前端；简单场景可退化为前端定时轮询缓存接口。\n\n**前端设计要点**：\n\n- **增量渲染**：图表用 appendData/局部更新，避免全量 setOption 重建。\n- **节流合帧**：推送频率高于 1 次/秒时在 rAF 里合并帧，避免渲染风暴。\n- **断线重连与回补**：WebSocket 断线后自动重连，并按最后时间戳拉一次增量补齐缺口。\n- **降级**：实时链路故障时切到分钟级快照数据，并在页面上明确标注数据时间与口径（\"实时估算\"）。\n- **大卡片懒加载**：首屏只取可视区内图表的数据。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据源、采集 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把秒级原始明细直接推到前端聚合渲染，数据稍大就主线程卡死。\n- 断线重连后不做数据回补，图表曲线出现一段缺口，业务误以为指标暴跌。\n- 所有指标都要求秒级实时，T+1 就足够的报表也上流计算链路，成本翻倍。\n- 实时口径（去重、时间窗）与离线日报不一致且页面无标注，两个数字对不上时业务质疑整个看板。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据源；采集；处理；存储；前端；缓存与降级。同时要避免所有数据实时计算。\n\n---\n\n<a id=\"FB-36-CO-A-010\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-002"
+    },
+    {
+      "id": "FB-36-CO-A-010",
+      "title": "什么是数据治理，前端如何参与",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数据治理",
+        "口径",
+        "质量",
+        "安全",
+        "合规"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明数据治理的核心内容，前端应承担哪些责任。",
+      "answer": "**核心要点**：数据治理是通过标准、流程、平台和组织机制保证数据\"可信、可用、安全、合规\"；前端作为数据源头（埋点）和消费末端（看板），是治理链条的第一环和最后一环。\n\n**治理的核心内容**：\n\n1. **标准**：埋点命名规范、指标口径定义、字段类型约定。\n2. **质量**：完整性/准确性/一致性监控与 SLA。\n3. **安全与合规**：数据分级、脱敏、权限、留存期限。\n4. **成本与生命周期**：下线无用埋点与报表、存储计算成本治理。\n5. **元数据**：数据字典、血缘、负责人。\n\n**前端应承担的责任**：\n\n- 埋点需求走评审，事件先注册 Schema 再开发。\n- 埋点变更进 Code Review，CI 中做 Schema 校验与血缘影响分析。\n- 端侧脱敏与 Consent 管理：未授权不采集、敏感字段不出端。\n- 看板侧不私自发明指标：页面上的转化率、留存率一律取数仓口径，不在前端自算。\n- 参与指标口径评审，登记前端报表与指标的血缘关系。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据治理、前端责任 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 认为治理是数据团队的事，前端只管\"把点埋上\"，源头脏数据让下游治理成本倍增。\n- 前端页面临时自己算指标（比如拿两个接口数字相除算转化率），与 BI 口径打架，会议上各说各话。\n- 埋点变更不进评审、不同步元数据平台，半年后数据字典与实际代码完全脱节。\n- 治理规范一上来就求全求严，业务为赶版本绕过流程，规范名存实亡。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据治理；前端责任；避免前端随意定义业务指标；参与指标和事件模型评审；敏感数据脱敏和权限控制。同时要避免认为数据治理只是数据团队的事。\n\n---\n\n<a id=\"FB-36-SC-P-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-010"
+    },
+    {
+      "id": "FB-36-SC-P-002",
+      "title": "前端如何处理大数据表格",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "大数据",
+        "表格",
+        "分页",
+        "虚拟化",
+        "排序",
+        "筛选"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个展示百万级数据的表格方案。",
+      "answer": "**核心要点**：百万级表格的原则是\"数据不离开后端，前端只渲染可视窗口\"——分页/游标 + 虚拟滚动 + 计算下推。\n\n**方案**：\n\n1. **取数**：服务端分页；数据频繁变化时用游标（cursor）分页替代 offset，避免翻页漂移。\n2. **渲染**：虚拟滚动只渲染可视区 + 上下缓冲（overscan）行；不定高行用动态测量 + 预估高度；列很多时同步做列虚拟化。\n3. **排序/筛选/聚合**：全部下推后端，请求携带 sort/filter 参数；前端禁止全量排序。\n4. **编辑与选中**：跨页选中要在服务端记录选中规则（或排除清单），不能只记当前页 id。\n5. **导出**：走异步任务（服务端生成文件 -> 通知下载），不在前端拼数据。\n6. **细节体验**：固定表头/固定列用 sticky 而非双表格同步滚动；骨架屏 + 局部 loading；横向滚动条位置保持。\n\n**量级参考**：千级以下可前端全量 + 虚拟滚动；十万级以上必须服务端分页；纯展示明细的场景也可以评估 Canvas 表格（如 luckysheet 思路）。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：后端分页/游标，避免前端全量加载、前端虚拟滚动 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 一次拉全量十万行再在前端 slice 分页，首屏内存爆炸、接口超时。\n- 虚拟滚动不定高行不测量、不设 overscan，快速滚动时白屏、滚动条位置跳动。\n- 前端只对当前页排序，用户误以为整列有序，做出错误判断。\n- 跨页全选只记录当前页的 id，翻页后批量操作作用范围全错。\n- 固定列用两个表格监听 scroll 事件同步，快速滚动时左右错位明显。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 后端分页/游标，避免前端全量加载；前端虚拟滚动；排序筛选优先由后端处理；聚合统计；导出异步生成文件；大数据下前端只做展示。同时要避免前端加载全部数据。\n\n---\n\n<a id=\"FB-36-CO-P-007\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-002"
+    },
+    {
+      "id": "FB-36-CO-P-007",
+      "title": "什么是指标口径与维度",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "指标",
+        "口径",
+        "维度",
+        "OLAP",
+        "数据分析"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释数据分析中的指标、口径、维度。",
+      "answer": "**核心要点**：指标是\"算什么\"，口径是\"怎么算\"，维度是\"从哪些角度切着看\"；三者共同定义了一个数字的全部含义。\n\n**概念与例子**：\n\n1. **指标**：业务数值度量，如 DAU、GMV、转化率。\n2. **口径**：指标的完整计算规则——时间窗口、去重方式、过滤条件、分子分母定义。以 GMV 为例：按下单时间还是支付时间？含不含退款？含不含运费？每种答案都是一个不同口径。\n3. **维度**：观察切片，如时间、地区、渠道、设备；OLAP 操作即对维度做切片（slice）、下钻（drill down）、上卷（roll up）。\n\n**工程要点**：\n\n- 口径必须落到指标字典/指标平台，一处定义处处引用，禁止各页面自算。\n- 维度有基数（cardinality）问题：把 user_id、订单号当维度会产生亿级组合，查询直接打爆 OLAP 引擎，维度设计要限制基数。\n- 展示层责任：图表上标注口径说明（\"支付口径、剔除退款、数据截至 xx\"），数字旁给 tooltip 链接到指标定义。\n\n**判断标准**：两个团队拿着同一个指标名能对出同一个数，口径管理才算合格。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：指标、口径 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 同名指标多端口径不同：App 的\"活跃用户\"按启动算，Web 按登录算，大盘相加重复计数。\n- 只看数值不问口径，把\"下单口径 GMV\"和\"支付口径 GMV\"直接做环比。\n- 图表上不给口径说明，业务默认按自己理解解读，决策跑偏。\n- 维度不控基数，分析页把 user_id 拖进维度筛选，一次查询扫全表。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 指标；口径；维度；口径不一致导致数据打架；前端展示需明确口径说明。同时要避免不同页面同一指标口径不同。\n\n---\n\n<a id=\"FB-36-SC-A-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-007"
+    },
+    {
+      "id": "FB-36-SC-A-003",
+      "title": "如何设计埋点数据的质量校验",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "质量",
+        "校验",
+        "监控",
+        "事件"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明如何保证前端埋点数据的完整和准确。",
+      "answer": "**核心要点**：埋点质量保障要左移+全链路——开发期可调试、CI 自动化断言、灰度先验证、线上持续监控与对账。\n\n**五道防线**：\n\n1. **开发期**：SDK 调试模式实时预览事件（名称、属性、触发时机）；埋点平台提供\"扫码看事件流\"的联调工具。\n2. **Schema 静态校验**：事件必须先注册再上报；CI 中对埋点代码 diff 做校验，未注册事件直接构建失败。\n3. **自动化测试**：核心链路（注册、下单、支付）用 Puppeteer/Playwright 跑 E2E，断言事件序列与关键属性，纳入回归。\n4. **灰度与验收**：新版本先小流量，比对灰度组与对照组的事件量基线；上线前走埋点验收清单。\n5. **线上监控**：事件量级同比/环比告警、关键属性缺失率监控、前端埋点与后端订单按小时对账（如提交订单事件数 vs 实际订单数，差异 >2% 告警）。\n\n**闭环**：发现异常 -> 按血缘定位影响面 -> 修复 -> 补数或标注断点 -> 复盘更新校验规则。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：Schema 约束、自动化测试 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 埋点验证靠人肉点一遍看控制台，无自动化回归，后续版本改动悄悄破坏埋点无人发现。\n- 只监控事件总量，不监控属性分布：事件量正常但 amount 字段缺失率从 0 涨到 30%，下游指标全错。\n- 校验规则只在服务端维护，前端发版节奏与规则更新错位，新版 App 大量事件被网关拦截。\n- 对账差异长期挂告警无人认领，告警通道逐渐失效，真正的事故被淹没。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> Schema 约束；自动化测试；线上监控；采样抽查与人工校验；埋点版本管理与灰度。同时要避免埋点代码上线后不验证。\n\n---\n\n<a id=\"FB-36-CO-A-011\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-003"
+    },
+    {
+      "id": "FB-36-CO-A-011",
+      "title": "数据管道中的流处理与批处理",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "流处理",
+        "批处理",
+        "实时",
+        "离线",
+        "Flink"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请比较流处理和批处理的特点。",
+      "answer": "**核心要点**：批处理用高吞吐换高延迟，流处理用复杂度换低延迟；选择取决于业务对时效的真实需求，而非技术时髦度。\n\n**对比**：\n\n| 维度 | 批处理 | 流处理 |\n|------|--------|--------|\n| 延迟 | 分钟~小时（T+1 常见） | 毫秒~秒 |\n| 吞吐 | 极高，资源利用率高 | 持续中等吞吐 |\n| 复杂度 | 低，重跑全量即可纠错 | 高：乱序、窗口、状态、exactly-once |\n| 成本 | 集中调度，便宜 | 常驻资源，贵 |\n| 典型场景 | 日报、留存、画像全量计算 | 实时大屏、风控、异常告警 |\n\n**流处理的关键概念**（面试加分项）：\n\n- **事件时间 vs 处理时间**：埋点应按事件时间开窗口，否则弱网延迟到达的数据被归错窗口。\n- **Watermark**：声明\"早于某时刻的数据认为已到齐\"，决定窗口何时触发与迟到数据容忍度。\n- **Exactly-once**：不是天然免费，需要 source 可重放 + 状态 checkpoint + sink 幂等/两阶段提交配合；很多场景 at-least-once + 下游幂等去重更划算。\n\n**架构选择**：Lambda（批+流双链路，离线修正实时）口径难统一；Kappa（全流）逻辑一套但重算历史成本高。低频报表别上流。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：批处理、流处理 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 所有场景都上流处理，低频 T+1 报表也常驻一条流链路，运维和计算成本远超收益。\n- 忽略乱序与迟到数据：按处理时间开窗，弱网用户的行为被统计到错误时段。\n- 以为流处理天然 exactly-once，不做幂等，重试和重启后指标翻倍。\n- 前端直消费原始流数据做聚合，把流计算的复杂度错误地转移到浏览器。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 批处理；流处理；前端看板通常基于流处理或近实时预计算；批处理适合报表、T+1 分析；Lambda/Kappa 架构。同时要避免所有场景都流处理。\n\n---\n\n<a id=\"FB-36-SC-P-003\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-011"
+    },
+    {
+      "id": "FB-36-SC-P-003",
+      "title": "前端如何做数据导出与下载",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据导出",
+        "CSV",
+        "Excel",
+        "异步",
+        "大文件"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个大数据量导出功能。",
+      "answer": "**核心要点**：导出方案按数据量分档——小数据前端即时生成，大数据必须服务端异步任务化；全程要考虑权限与浏览器内存上限。\n\n**分档方案**：\n\n1. **小数据（< 1-5 万行）**：前端拉取当前查询结果，用 SheetJS 生成 xlsx 或直接拼 CSV Blob 下载；注意 CSV 加 UTF-8 BOM 防 Excel 乱码，转义逗号/换行/引号。\n2. **中大数据**：提交异步导出任务（带筛选条件）-> 服务端生成文件 -> 前端轮询任务状态或 WebSocket 推送完成通知 -> 给带过期时间的下载链接。页面展示进度与历史导出列表。\n3. **超大导出**：分片生成 + 分卷压缩；或引导到数据平台自助取数，不让报表系统背全量导出。\n\n**关键技术点**：\n\n- 流式下载：大文件用流式响应，前端 `fetch` + `ReadableStream` 写盘或直接用浏览器下载管理，不要整包读进内存。\n- 权限：导出接口必须重新鉴权 + 行列级过滤 + 记审计日志（谁、何时、导了什么条件的数据、多少行）。\n- 防重与限流：导出任务幂等（同条件任务合并）、单用户并发任务数限制，避免重复点击打爆导出服务。\n- 格式选择：大数据量用 CSV 不用 xlsx（xlsx 行数上限约 104 万且生成开销大）；内部数据交换可用 Parquet。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：小数据、大数据 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 前端一次拉百万行在浏览器里拼 Excel，主线程卡死甚至页面崩溃，还绕过行数限制生成损坏文件。\n- 下载链接无鉴权、无过期时间，链接转发给任何人都能下载敏感数据。\n- 异步导出无进度反馈，用户以为没点上反复提交，同一导出任务跑十几次。\n- 导出不做服务端行列级过滤，页面上看不到的敏感列在导出文件里全量出现。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 小数据；大数据；流式下载；数据权限校验；文件格式。同时要避免前端导出百万行数据。\n\n---\n\n<a id=\"FB-36-CO-P-008\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-003"
+    },
+    {
+      "id": "FB-36-CO-P-008",
+      "title": "什么是数据质量六性",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据质量",
+        "完整性",
+        "准确性",
+        "一致性",
+        "及时性"
+      ],
+      "frequency": "low",
+      "duration": "5-8 分钟",
+      "description": "请说明数据质量的六个维度。",
+      "answer": "**核心要点**：数据质量六性是完整性、准确性、一致性、及时性、唯一性、有效性；每一性都应对应可执行的监控手段，而不是口号。\n\n**六性及前端埋点实例**：\n\n| 维度 | 含义 | 埋点实例 | 监控手段 |\n|------|------|---------|---------|\n| 完整性 | 必填数据不缺失 | order_submit 事件缺 amount 字段 | 字段缺失率监控 |\n| 准确性 | 数值真实正确 | 金额为负、价格字段单位错乱 | 范围/规则校验 |\n| 一致性 | 多源同口径 | 前端下单事件数与后端订单数对不上 | 前后端对账 |\n| 及时性 | 按时产出 | 日报 9 点未产出；实时看板延迟飙升 | 产出时间基线告警 |\n| 唯一性 | 无重复记录 | 断网重试导致同一事件入库两次 | event_id 幂等去重率监控 |\n| 有效性 | 格式取值合规 | 渠道字段出现枚举外取值 | Schema 枚举校验 |\n\n**落地闭环**：定义每性的量化指标与阈值 -> 自动监控告警 -> 分级认领（核心指标 P0、长尾 P2）-> 修复与补数 -> 质量分趋势纳入团队例行复盘。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：完整性、准确性 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把\"有数据\"当\"数据好\"，只盯事件量级，不看属性分布和口径一致性。\n- 六性监控只在数仓层做，采集端（SDK 漏报、错报）失控，问题传导到下游才暴露。\n- 告警阈值一刀切：核心交易指标和长尾活动页同等级，告警轰炸后全员麻木。\n- 发现质量问题没有 owner 和处理 SLA，告警石沉大海，同一问题反复出现。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 完整性；准确性；一致性；及时性；唯一性；有效性。同时要避免只看数据量。\n\n---\n\n<a id=\"FB-36-SC-A-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-008"
+    },
+    {
+      "id": "FB-36-SC-A-004",
+      "title": "如何设计前端数据采集 SDK",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "采集 SDK",
+        "埋点",
+        "队列",
+        "上报",
+        "采样"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计一个前端数据采集 SDK。",
+      "answer": "**核心要点**：采集 SDK 的设计目标是\"对业务零侵入、对链路零丢数、对性能零感知\"，核心结构 = API 层 + 队列缓冲 + 上报调度 + 插件机制。\n\n**模块设计**：\n\n1. **事件模型与注册**：统一事件结构（event + common + props），事件先注册 Schema 再可用；提供 `track(event, props)`、`setUser`、`trackPageView` 等 API。\n2. **队列与持久化**：事件先写内存队列并同步到 localStorage/IndexedDB；队列设上限（如 1000 条）与 FIFO 淘汰，防内存膨胀。\n3. **上报调度**：批量触发（攒够 N 条）、定时触发（如 5s）、页面卸载前用 `navigator.sendBeacon` flush；上报体 gzip 压缩。\n4. **可靠重试**：失败指数退避重试，崩溃重启后从持久化队列恢复续传；每条事件带 event_id 供服务端幂等去重。\n5. **采样与限流**：按事件类型/用户维度采样；高频事件（如 scroll）客户端节流。\n6. **合规开关**：Consent 状态决定是否初始化与上报；敏感字段过滤规则可配置下发。\n7. **可调试**：debug 模式打印事件流、提供事件预览面板。\n\n**性能红线**：SDK 全部逻辑异步执行、上报不阻塞交互；包体积按需加载（核心 < 10KB，全埋点等能力插件化后加载）。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：事件定义与注册机制、队列 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 每个事件触发即同步发请求，高频操作下请求风暴，弱网卡顿、移动端耗电。\n- 队列只存内存且不设上限，页面崩溃丢全部待发数据，长时间停留内存膨胀。\n- beforeunload 里用普通 XHR/fetch 上报，浏览器直接取消，卸载前事件批量丢失（应用 sendBeacon）。\n- SDK 与业务代码版本强耦合，升级 SDK 要全量回归业务，导致 SDK 长期停留在旧版本。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 事件定义与注册机制；队列；上报策略；采样与去重；错误处理与重试；隐私合规。同时要避免所有事件实时上报。\n\n---\n\n<a id=\"FB-36-CO-A-012\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-004"
+    },
+    {
+      "id": "FB-36-CO-A-012",
+      "title": "数据仓库的分层模型",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数据仓库",
+        "ODS",
+        "DWD",
+        "DWS",
+        "ADS"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释数据仓库常见的 ODS、DWD、DWS、ADS 分层。",
+      "answer": "**核心要点**：数仓分层（ODS/DWD/DWS/ADS）通过\"越往上越贴近业务、越往下越贴近原始\"的逐层加工，换取复用、口径统一和变更隔离。\n\n**各层职责**：\n\n| 层 | 名称 | 职责 | 埋点例子 |\n|----|------|------|---------|\n| ODS | 原始数据层 | 原样落地，保留最全现场 | 埋点原始日志按天分区入表 |\n| DWD | 明细数据层 | 清洗、去重、维度退化、统一字段 | 清洗后的事件明细表（过滤测试流量、补全会话 ID） |\n| DWS | 汇总数据层 | 按主题轻度聚合，沉淀公共口径 | 用户-天粒度行为汇总表、页面流量汇总表 |\n| ADS | 应用数据层 | 面向具体场景的结果表/指标 | 运营日报表、转化漏斗结果表 |\n\n**为什么分层**：\n\n- **复用**：DWS 沉淀一次\"用户日活汇总\"，所有报表共用，不重复计算。\n- **口径统一**：指标在 DWS/ADS 定义一次，下游全部引用。\n- **隔离变更**：源头埋点 Schema 变更只需改 DWD 加工逻辑，上层无感。\n\n**反模式提醒**：分层不是越多越好——小团队三层（ODS/汇总/应用）即可；层间要允许必要的跨层查询，否则\"加个字段穿四层改一周\"，规范反而拖慢迭代。\n\n**前端关联**：前端看板/报表只消费 ADS 或指标服务，不直接查 ODS/DWD。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：ODS、DWD 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 报表直查 ODS 原始日志：性能差、口径各自为政，原始日志结构一变全部报表挂掉。\n- DWS 沉淀不足，十张报表各自从 DWD 算\"活跃用户\"，十个口径十个数。\n- 教条执行分层，任何查询都强制逐层加工，简单取数需求排期一周，业务绕开数仓自己导数据。\n- ADS 层指标不做版本管理，口径调整直接改表，历史趋势出现无说明的断点。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> ODS；DWD；DWS；ADS；分层好处。同时要避免前端直接用 ODS 数据。\n\n---\n\n<a id=\"FB-36-SC-P-004\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-012"
+    },
+    {
+      "id": "FB-36-SC-P-004",
+      "title": "前端如何支持多维分析（OLAP）",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "OLAP",
+        "多维分析",
+        "透视表",
+        "钻取",
+        "聚合"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计前端多维分析报表的交互与数据方案。",
+      "answer": "**核心要点**：多维分析 = 前端的交互模型（选维度、选指标、透视、下钻）+ 后端的查询加速（预聚合/OLAP 引擎）+ 查询治理（缓存、限流、基数控制）。\n\n**前端交互模型**：\n\n1. **维度/指标选择器**：从语义层拉取可用维度（时间、地区、渠道）与指标（GMV、订单量），而不是让用户面对裸字段。\n2. **透视表/交叉表**：行列拖拽配置，支持合计/小计。\n3. **下钻与上卷**：时间（年->月->日）、地区（省->市）沿预设层级钻取；点击图表元素联动过滤其他图表。\n4. **查询状态管理**：查询条件入 URL（可分享、可回退）；相同条件结果前端缓存，避免来回切换重复请求。\n\n**数据侧配合**：\n\n- 常用维度组合走预聚合（Cube/物化视图），秒级返回；长尾组合路由到即席查询引擎（ClickHouse/Doris）。\n- 聚合查询与明细查询分离：先看汇总，下钻到最细粒度才查明细，且明细强制分页。\n- 高基数维度（如 user_id）在选择器中禁选或截断 topN。\n\n**保护与降级**：查询成本预估 + 超时熔断；慢查询降级为\"返回已缓存的昨日结果 + 标注\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：维度选择器、指标选择器 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 维度任意组合全部实时查明细表，一个\"地区 x 渠道 x 商品 x 小时\"的拖拽就把 OLAP 集群打满。\n- 前端不做查询结果缓存，用户来回切换两个 Tab 就重复发起相同的大查询。\n- 聚合和明细混用同一接口，分页语义和性能特征混乱，超时频发。\n- 维度选择器不控基数，把订单号当维度开放给用户，查询直接超时。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 维度选择器；指标选择器；透视表或交叉表展示；下钻和上卷交互；后端预计算聚合结果；前端缓存查询条件。同时要避免前端聚合大数据。\n\n---\n\n<a id=\"FB-36-CO-P-009\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-004"
+    },
+    {
+      "id": "FB-36-CO-P-009",
+      "title": "什么是数据产品化",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据产品",
+        "自助分析",
+        "BI",
+        "指标",
+        "平台"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释数据产品化的概念及前端在其中的角色。",
+      "answer": "**核心要点**：数据产品化是把数据能力封装成业务人员可自助使用的产品（而不是提需求等数据同学取数），用产品的标准——易用性、稳定性、有 ROI 度量——来要求数据能力。\n\n**常见形态**：\n\n- 指标平台：统一指标定义、口径说明、负责人，业务可查可用。\n- 自助 BI：拖拽维度指标生成报表，业务自助完成 80% 的常规分析。\n- 实验平台：自助创建 A/B 实验、看报告。\n- 数据门户：资产目录 + 血缘 + 质量分，找得到、看得懂、敢使用。\n\n**前端的角色**：\n\n- 把复杂查询能力翻译成业务能懂的交互：语义层驱动的维度/指标选择器，而不是让用户写 SQL。\n- 图表智能推荐、查询配置可视化、结果可解释（口径 tooltip、血缘侧栏）。\n- 权限与安全的呈现层：行列级权限的界面反馈、导出水印。\n- 平台自身的使用埋点：度量自助率、查询成功率、耗时分布。\n\n**成功度量**：取数工单量下降、业务自助分析占比、核心报表周活跃——数据产品自己也要用数据证明价值。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据产品化、形式 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把\"开发了几张报表页面\"当数据产品化，口径仍靠人肉 SQL 维护，换个筛选条件就要提需求。\n- 功能求全求灵活，交互门槛高到只有分析师会用，业务依旧排队找数据同学取数。\n- 没有语义层/指标中心，自助平台里同名指标三个口径，自助等于自助出错。\n- 平台自己不埋点，投入产出无法量化，预算评审时说不清价值。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据产品化；形式；前端角色；指标中心；权限与数据安全。同时要避免把报表当数据产品。\n\n---\n\n<a id=\"FB-36-SC-A-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-009"
+    },
+    {
+      "id": "FB-36-SC-A-005",
+      "title": "如何保障报表数据的实时性",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "报表",
+        "实时",
+        "缓存",
+        "刷新",
+        "数据流"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明业务报表如何平衡实时性和性能。",
+      "answer": "**核心要点**：先按业务价值给指标分级时效（秒级/分钟级/T+1），再为每级匹配不同链路；实时性是有价格的，不该为不需要的实时买单。\n\n**时效分级与链路**：\n\n| 时效 | 链路 | 适用指标 |\n|------|------|---------|\n| 秒级 | 流计算（Flink）+ 结果缓存 + WebSocket 推送 | 大促实时大盘、在线人数、风控 |\n| 分钟级 | 微批（micro-batch）预计算 + 接口缓存（Redis 30-60s） | 业务看板核心指标 |\n| 小时/T+1 | 离线调度（Spark/Hive）+ 结果表 | 日报、周报、留存分析 |\n\n**保障手段**：\n\n- **缓存策略**：按指标热度分级 TTL，核心指标短 TTL + 主动刷新，长尾报表长 TTL；避免所有请求穿透到 OLAP。\n- **前端刷新策略**：可视区内图表才自动刷新；提供手动刷新与\"最后更新时间\"展示；标签页隐藏时停止轮询（Page Visibility API）。\n- **调度保障**：离线任务设产出基线告警（如日报 9 点未产出告警），上游延迟时前端展示上一周期数据并标注。\n- **降级**：实时链路故障降级到最近一次快照，页面明确标注\"数据截至 xx:xx\"。\n\n**沟通机制**：页面常驻数据延迟提示，让业务对\"这个数字有多新\"有预期，比盲目追求更快更重要。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：区分实时、近实时、离线指标、实时指标用流计算 + 缓存 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 不区分业务场景一律要求秒级实时，T+1 足够的历史报表也上流计算，成本翻倍收益为零。\n- 缓存 TTL 一刀切，核心交易指标和长尾报表同样频率刷新，数据库高峰被打爆。\n- 数据延迟无任何提示，业务拿着半小时前的\"实时\"数据做投放决策。\n- 自动刷新不做页面可见性判断，用户挂一晚上标签页，白白打了上万次查询。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 区分实时、近实时、离线指标；实时指标用流计算 + 缓存；离线指标预计算；前端设置刷新策略和手动刷新；数据延迟提示。同时要避免所有报表都要求秒级实时。\n\n---\n\n<a id=\"FB-36-CO-B-013\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-005"
+    },
+    {
+      "id": "FB-36-CO-B-013",
+      "title": "前端常见的数据格式与序列化",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "JSON",
+        "CSV",
+        "Parquet",
+        "Protocol Buffers",
+        "序列化"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请比较前端常用数据格式。",
+      "answer": "**核心要点**：选型看三个权衡：可读性 vs 体积 vs 解析成本；前端默认 JSON，高频/大数据量场景上二进制或列式格式。\n\n**对比**：\n\n| 格式 | 可读性 | 体积 | 解析成本 | Schema | 前端适用 |\n|------|--------|------|---------|--------|---------|\n| JSON | 高 | 大 | 低（原生） | 无 | 通用 API、配置 |\n| CSV | 高 | 小 | 低 | 无 | 表格导出（注意 BOM 与转义） |\n| Protobuf | 无（二进制） | 小 | 需生成代码 | 强（.proto） | 高频接口、移动端弱网 |\n| MessagePack | 无 | 较小 | 低 | 无 | 想保留 JSON 灵活性又要二进制 |\n| Parquet | 无（列式） | 小（压缩好） | 需库（duckdb-wasm） | 强 | 端侧大数据分析、文件交换 |\n\n**关键事实**：\n\n- JSON 的瓶颈不只是体积，还有解析：大 JSON 的 `JSON.parse` 是主线程同步阻塞，几十 MB 就会卡顿；流式解析（如 oboe.js）或挪到 Worker 可缓解。\n- Protobuf 需要前后端共享 schema，版本演进遵守\"只加字段、不改 tag 编号\"的兼容规则；前端要有解码失败的降级路径。\n- 传输层压缩（gzip/brotli）对文本格式收益巨大，开启后 JSON 与二进制的体积差距显著缩小——选型时应在\"压缩后\"对比。\n- Parquet 是分析场景的交换格式，配合 duckdb-wasm 可在浏览器端直接做 SQL 分析。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：JSON、CSV 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 所有场景一刀切用未压缩 JSON：高频埋点上报、大数据列表接口的带宽和解析成本双高。\n- 上 Protobuf 但前端不处理 schema 版本兼容与解码失败降级，后端字段一变线上白屏。\n- 导出 CSV 不加 UTF-8 BOM、不转义字段内逗号和换行，Excel 打开乱码错列。\n- 在浏览器里解析几十 MB 的 JSON 还不放 Worker，主线程长时间冻结。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> JSON；CSV；Parquet；Protobuf；前端展示多用 JSON，传输大数据可用 Protobuf。同时要避免所有场景都用 JSON。\n\n---\n\n<a id=\"FB-36-SC-P-005\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-013"
+    },
+    {
+      "id": "FB-36-SC-P-005",
+      "title": "如何设计数据权限在前端的体现",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据权限",
+        "报表",
+        "行级",
+        "列级",
+        "角色"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计报表系统的数据权限控制。",
+      "answer": "**核心要点**：权限的唯一可信判定方是服务端，前端只做\"呈现层裁剪\"；任何把权限逻辑放在浏览器里的方案都是防君子不防小人。\n\n**权限模型**：\n\n1. **功能权限**：能否访问某报表/某功能（菜单、按钮级）。\n2. **行级权限**：只能看自己区域/部门的数据（服务端在查询中自动注入过滤条件）。\n3. **列级权限**：敏感列（薪资、手机号）对无权限者不返回，而非返回后前端隐藏。\n4. **操作权限**：查看 vs 导出 vs 分享，导出单独授权并记审计。\n\n**前端职责**：\n\n- 权限点驱动渲染：菜单、Tab、按钮、图表字段根据后端下发的权限点动态渲染。\n- 无权限状态设计：整页无权限给引导页，单列无权限显示\"无权限查看\"占位而不是空白。\n- 导出入口二次确认 + 水印（用户 ID + 时间戳），截屏泄漏可追溯。\n- 越权行为上报：接口返回 403 时前端记录日志，辅助安全审计。\n\n**服务端配合**：接口层统一鉴权中间件；行级过滤在查询引擎/语义层注入；敏感列脱敏（如手机号中间四位掩码）在出网前完成。\n\n**测试**：越权用例进自动化回归（低权限账号直调高权限接口/直拼 URL）。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：行级权限、列级权限 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 前端把敏感列隐藏就当权限完成，接口响应里明文数据还在，F12 一览无余。\n- 权限规则硬编码在前端代码里，运营调整一次权限就要发版上线。\n- 只校验页面入口不校验接口：低权限用户直接调导出接口拿走全量数据。\n- 行列级权限由前端拼参数实现（`?region=xxx`），用户改参数即可越权查看其他区域。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 行级权限；列级权限；权限由服务端控制，前端仅展示；前端根据权限动态渲染菜单和字段；审计日志记录数据访问。同时要避免前端隐藏字段就以为安全。\n\n---\n\n<a id=\"FB-36-CO-A-013\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-005"
+    },
+    {
+      "id": "FB-36-CO-A-013",
+      "title": "什么是数据湖仓一体",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "湖仓一体",
+        "数据湖",
+        "数据仓库",
+        "分析"
+      ],
+      "frequency": "low",
+      "duration": "5-8 分钟",
+      "description": "请解释湖仓一体的概念。",
+      "answer": "**核心要点**：湖仓一体（Lakehouse）是在数据湖的低成本开放存储之上，用开放表格式补上数仓的 ACID、Schema 治理与查询性能，让 BI 和 AI 共享同一份数据，消灭\"湖一份、仓一份\"的双份存储与双口径。\n\n**演进逻辑**：\n\n1. **数仓时代**：结构化、治理好、性能强，但存不了非结构化数据，AI 场景要另搬一份。\n2. **数据湖时代**：什么都能存、便宜，但缺 ACID 与治理，容易变数据沼泽。\n3. **湖仓一体**：湖存储（S3/HDFS）+ 开放表格式（Iceberg/Delta Lake/Hudi）提供 ACID、Schema 演进、时间旅行 + 统一元数据与权限，一套存储同时支撑报表和机器学习。\n\n**技术支柱**：\n\n- 开放表格式：Iceberg（表快照 + 分区演进）、Delta（事务日志）、Hudi（流批 upsert）。\n- 统一元数据与权限层（如 Unity Catalog）。\n- 查询引擎直接查湖上表格（Trino/Spark/StarRocks），不再依赖搬数据进仓。\n\n**前端视角**：对前端是透明的收益——指标服务/BI 背后的数据源从\"湖+仓两套\"收敛为一套，口径分歧和同步延迟减少；前端依旧只消费指标服务，不直连湖仓引擎。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：结合数据湖的灵活性和数据仓库的治理能力、统一存储，支持结构化和非结构化分析 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 把\"采购了某湖仓产品\"当建成湖仓一体，实际数据仍双份存储、两套口径、两批维护。\n- 只统一存储不统一元数据与权限，湖侧和仓侧的表权限、血缘继续割裂。\n- 无治理地把所有数据堆进湖仓，垃圾进垃圾出，沼泽只是换了个名字。\n- 前端绕过指标服务直连湖仓引擎查明细，权限与口径控制全部失效。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 结合数据湖的灵活性和数据仓库的治理能力；统一存储，支持结构化和非结构化分析；降低数据孤岛；支持 AI/ML 和 BI 统一平台；前端消费层获取统一视图。同时要避免把概念当产品。\n\n---\n\n<a id=\"FB-36-SC-R-001\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-013"
+    },
+    {
+      "id": "FB-36-SC-R-001",
+      "title": "设计一个前端自助分析平台",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "自助分析",
+        "BI",
+        "拖拽",
+        "指标",
+        "可视化"
+      ],
+      "frequency": "low",
+      "duration": "15-30 分钟",
+      "description": "请设计一个让业务人员能拖拽生成报表的平台。",
+      "answer": "**核心要点**：自助分析平台的关键不是\"拖拽\"，而是拖拽背后的**语义层**——业务操作的是有口径保障的指标和维度，前端把配置翻译成查询，治理层保证查询不会打爆引擎。\n\n**分层架构**：\n\n1. **语义层**：注册数据集、维度、指标（含口径定义与负责人）；业务看到的只有\"销售额、下单用户、地区、日期\"，看不到表和字段。\n2. **搭建层（前端核心）**：拖拽画布（图表、过滤器、布局）、图表类型智能推荐、透视表、下钻联动；配置即 JSON Schema，可存、可分享、可版本化。\n3. **查询生成层**：配置 -> 查询 DSL -> SQL/引擎请求；生成逻辑收敛在服务端，前端不拼 SQL。\n4. **引擎路由**：常用组合命中预聚合/物化视图秒回；长尾组合走即席引擎（ClickHouse/Doris）；查询成本预估，超限拒绝或引导改条件。\n5. **治理层**：行列级权限注入、查询限流与排队、审计日志。\n6. **消费层**：看板分享、定时邮件/订阅、嵌入业务系统（iframe/SDK）、导出。\n\n**运营与度量**：模板市场降低冷启动；平台自身埋点度量自助率、查询成功率与 P95 耗时；定期清理无人访问的看板。\n\n**演进路径**：先固化高频场景模板 -> 开放维度指标自助组合 -> 最后开放自定义数据集，别一步做到\"什么都能拖\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据集管理、拖拽画布 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 没有语义层，让业务直接面对裸表裸字段，口径失控、SQL 生成不可靠，自助平台沦为翻车现场。\n- 不做查询成本预估与限流，一个\"用户 ID x 时间\"的高基数拖拽把 OLAP 集群打挂。\n- 自助查询绕过行列级权限，业务拖出一个字段就看到全公司薪资。\n- 一步追求全功能全灵活，学习成本太高业务不用，最后只剩分析师在用，自助率惨淡。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据集管理；拖拽画布；查询生成；权限；分享与调度；性能。同时要避免所有查询实时执行。\n\n---\n\n<a id=\"FB-36-CO-P-010\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-R-001"
+    },
+    {
+      "id": "FB-36-CO-P-010",
+      "title": "数据工程中的隐私与合规",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "隐私",
+        "合规",
+        "GDPR",
+        "数据脱敏",
+        "保留"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明前端数据工程中的隐私合规要求。",
+      "answer": "**核心要点**：合规的工程化落地 = 数据分级 + 最小化采集 + Consent 驱动采集开关 + 全链路可审计；前端是采集源头，是合规的第一道也是最容易失守的一道。\n\n**技术措施**：\n\n1. **PII 识别与分级**：建立字段级敏感清单（手机号、身份证、精确位置为高级别）；埋点 Schema 注册时标注敏感级别。\n2. **最小化采集**：每个字段要有业务理由；能不采就不采，能哈希就不明文，能粗粒度（城市）就不精确（GPS）。\n3. **Consent 管理**：按用途分级（必要/分析/营销），用户同意状态驱动 SDK 初始化与对应类别事件的采集；撤回同意后停止采集并停止已排队数据的上报。\n4. **传输与存储保护**：全链路 HTTPS；敏感字段出端前哈希或掩码；日志、错误监控（Sentry 面包屑、接口请求体）同样脱敏。\n5. **留存与删除权**：端侧缓存（localStorage 队列）有清理策略；支持用户注销后按 user_id 追溯删除链路上的数据。\n6. **跨境合规**：出境评估，数据本地化部署或走合规通道。\n7. **审计**：采集、查询、导出行为留痕，定期审计第三方 SDK 的数据外发。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：不上传 PII 明文、用户同意与授权 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 在 URL、页面标题、自定义属性里夹带手机号/身份证/订单明细，埋点和日志系统里 PII 明文泛滥。\n- 把\"用户点过同意弹窗\"当永久授权：撤回同意后 SDK 仍在采集，或本地队列里存量数据照常补发。\n- 只盯埋点，忽略错误监控和性能监控的 payload——接口请求体、页面 URL 里的 query 把 PII 送进了第三方平台。\n- 数据保留无期限，注销用户的端侧缓存与历史埋点永不清理，违反删除权要求。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 不上传 PII 明文；用户同意与授权；数据最小化原则；保留期限与删除；可审计与可追溯。同时要避免埋点采集敏感信息。\n\n---\n\n<a id=\"FB-36-PE-A-002\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-P-010"
+    },
+    {
+      "id": "FB-36-PE-A-002",
+      "title": "前端大数据可视化的性能策略",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "大数据",
+        "可视化",
+        "聚合",
+        "采样",
+        "性能"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明前端展示大数据图表时的性能策略。",
+      "answer": "**核心要点**：大数据可视化的性能策略 = 数据侧减量（预聚合、降采样）+ 渲染侧换引擎（Canvas/WebGL）+ 计算侧挪线程（Worker）+ 交互侧节流增量。\n\n**分层策略**：\n\n1. **数据侧**：\n   - 后端按展示粒度预聚合，前端不接收原始明细。\n   - 降采样：折线图点数超过像素宽度毫无意义（1080p 横向不足 2000 像素），用 LTTB 等保形算法采样，保留峰值谷值等关键形态；随缩放层级动态调整精度（zoom-in 再拉细节）。\n2. **渲染侧**：\n   - 大数据集用 Canvas（ECharts `large: true`）或 WebGL，避免 SVG 十万级 DOM 节点。\n   - 增量更新：流式数据用 appendData，不全量 setOption 重建。\n3. **计算侧**：排序、聚合、格式转换挪 Web Worker；端侧即席分析可用 duckdb-wasm 直查 Parquet。\n4. **交互侧**：缩放/筛选防抖；仅更新变化图表；可视区外图表懒加载、暂停刷新。\n5. **明细场景**：表格虚拟滚动 + 服务端分页，与图表场景分开处理。\n\n**验证**：用 6 倍 CPU 降速模拟中端机，以首帧时间、交互帧率、内存峰值做性能预算，纳入 CI 回归。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：后端预聚合，前端展示汇总、按缩放级别采样 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 用 SVG 渲染十万级数据点，DOM 节点爆炸，页面直接卡死。\n- 简单等间隔抽稀降采样，把尖峰（恰恰是业务最关心的异常点）采样掉，图表误导决策。\n- 每秒推送的数据全量 setOption 重绘，图表闪动且 GC 频繁，应用增量 append 模式。\n- 只看桌面高性能机效果，中端安卓机上首帧 10 秒以上，性能预算形同虚设。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 后端预聚合，前端展示汇总；按缩放级别采样；前端 Web Worker 处理数据；使用 Canvas/WebGL；分页/虚拟化展示明细。同时要避免前端接收原始明细。\n\n---\n\n<a id=\"FB-36-SC-A-006\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-PE-A-002"
+    },
+    {
+      "id": "FB-36-SC-A-006",
+      "title": "如何做埋点事件的归因分析",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "归因",
+        "埋点",
+        "漏斗",
+        "转化",
+        "分析"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计前端埋点支持用户行为归因分析。",
+      "answer": "**核心要点**：归因的前提是触点数据完整可关联——曝光、点击、转化事件必须用统一的用户/会话/链路标识串起来，否则再好的归因模型也无米下锅。\n\n**埋点设计**：\n\n1. **统一标识**：所有事件带 user_id（登录后）、device_id（匿名期）、session_id；跨端通过登录态做 ID Mapping 合并。\n2. **触点采集**：渠道参数（utm_source 等）在落地页解析并写入会话上下文；广告/内容位同时埋**曝光**和**点击**（只有点击没有曝光，CTR 和归因都算不出）。\n3. **链路关联**：关键路径事件携带 trace_id/下单后回传 order_id，前端行为与后端订单可对齐。\n4. **归因窗口**：明确定义（如点击后 7 天内、曝光后 1 天内），窗口期进配置而非写死。\n\n**归因模型与适用**：\n\n| 模型 | 规则 | 适用 |\n|------|------|------|\n| 末次点击 | 功劳全归最后触点 | 决策周期短的转化 |\n| 首次点击 | 功劳全归首个触点 | 评估拉新渠道 |\n| 线性 | 平均分摊 | 长决策周期、多触点并重 |\n| 时间衰减 | 越近转化权重越高 | 兼顾种草与收割 |\n| 位置（U 型） | 首尾各占大头 | 同时重视获客与收口 |\n\n**偏差意识**：自点击/自曝光污染、跨设备断链、iOS ATT 限制都会影响归因可信度，报告中应标注模型与窗口口径。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：事件携带 session_id、user_id、trace_id、关键路径埋点 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 只埋点击不埋曝光，无法区分\"没曝光\"和\"曝光了没点\"，渠道效果评估全错。\n- 跨设备用户不做 ID Mapping，手机种草、PC 下单的链路断裂，种草渠道功劳被抹掉。\n- 不设归因窗口或窗口过长（如 90 天），三个月前的一次浏览也算成功劳，模型失去意义。\n- 一种模型打天下：用末次点击评估品牌广告，系统性低估种草渠道，预算持续错配。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 事件携带 session_id、user_id、trace_id；关键路径埋点；归因窗口期定义；支持首次点击、末次点击、线性归因；与后端订单数据关联。同时要避免只有点击无曝光。\n\n---\n\n<a id=\"FB-36-CO-A-014\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-006"
+    },
+    {
+      "id": "FB-36-CO-A-014",
+      "title": "什么是数据目录",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数据目录",
+        "元数据",
+        "发现",
+        "治理",
+        "资产"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "请解释数据目录的作用。",
+      "answer": "**核心要点**：数据目录是数据资产的统一索引——让用户\"找得到、看得懂、敢使用\"数据，是元数据平台面向使用者的产品化呈现。\n\n**收录内容**：\n\n- **资产清单**：库表、字段、指标、报表、埋点事件、API。\n- **理解信息**：中文描述、业务口径、计算逻辑、样例值、更新频率。\n- **责任信息**：Owner、所属团队、SLA。\n- **关系信息**：血缘（上游来源、下游消费）。\n- **信任信息**：质量分、最近质量事件、使用热度。\n\n**价值**：\n\n1. **发现**：搜索 + 分类导航，新同学不用问\"这个数据在哪张表\"。\n2. **理解**：口径与血缘内联展示，避免用错数据。\n3. **信任**：质量分和负责人让人敢用、出问题知道找谁。\n4. **治理**：权限申请入口、敏感级别标注、无用资产识别下线。\n\n**前端关联**：\n\n- 埋点事件也应入目录，分析需求先查目录再提新埋点，减少重复埋点。\n- 前端报表/看板侧栏直接消费目录 API，展示所用指标的口径说明与血缘，数据疑问一键跳转责任人。\n\n**关键成功因素**：元数据自动采集（从引擎、调度、埋点平台同步）而非人工填报，否则必然过期。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据目录是数据资产的统一索引、记录表、字段、口径、Owner、血缘 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 目录靠人工登记，半年后与真实库表严重脱节，沦为\"数字档案馆\"，没人再信。\n- 只收录数仓表，不收录指标、报表和埋点事件，前端和消费侧资产依旧找不到。\n- 没有 Owner 与质量信息，找到数据也不敢用、出问题没人负责。\n- 目录与实际权限割裂：目录里能看到，申请权限要线下跑一周，目录沦为只读橱窗。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据目录是数据资产的统一索引；记录表、字段、口径、Owner、血缘；帮助用户发现和理解数据；支持权限和合规；前端可消费数据目录做指标说明。同时要避免数据目录与实际数据脱节。\n\n---\n\n<a id=\"FB-36-SC-P-006\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-A-014"
+    },
+    {
+      "id": "FB-36-SC-P-006",
+      "title": "前端数据异常如何自动发现",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据异常",
+        "监控",
+        "告警",
+        "波动",
+        "质量"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计前端数据异常检测机制。",
+      "answer": "**核心要点**：异常检测的核心不是算法多高级，而是\"监控对象选得对、阈值适配周期规律、告警有人认领、定位有下钻路径\"的完整闭环。\n\n**监控对象（前端数据视角）**：\n\n- 事件量级：核心事件 PV/UV 的同比、环比。\n- 属性分布：关键属性缺失率、枚举值分布漂移（如新版渠道值突增）。\n- 链路质量：上报成功率、端到端延迟、重复率。\n\n**检测方法（由简到繁）**：\n\n1. **固定阈值**：上报成功率 < 99% 之类硬底线，适合稳定性指标。\n2. **同比/环比 + 动态区间**：业务指标有周期（周末效应、大促），静态阈值必然误报；用历史同期 ±N 倍标准差或分位数区间。\n3. **统计算法**：3-sigma/ESD 适合近似正态指标；有季节性的用 STL 分解后再判残差；复杂场景再上孤立森林等 ML 方法。\n\n**告警治理**：\n\n- 分级：核心交易指标 P0 电话/短信，长尾 P2 进日报，避免告警轰炸。\n- 聚合抑制：同一根因的 50 个指标告警合并为一条事件。\n- 认领与 SLA：每条告警有 owner，超时升级。\n\n**根因辅助**：异常自动按维度（渠道、版本、地区）下钻，输出\"波动贡献 Top3 维度\"；关联发布记录与埋点变更记录，优先怀疑\"刚上线的东西\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：监控核心指标波动、同比环比阈值告警 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 静态阈值告警遇到大促/节假日全线误报，几次狼来了之后告警通道形同虚设。\n- 只盯总量不看维度：某 Android 版本事件量暴跌 80%，但被其他版本增长掩盖，总量风平浪静。\n- 上了 ML 异常检测却没有告警分级与认领机制，检测再准也没人处理。\n- 发现异常后没有下钻工具和变更关联，全靠人肉猜，定位以天计。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 监控核心指标波动；同比环比阈值告警；异常检测算法；事件量突降/突增告警；归因下钻。同时要避免阈值过严告警疲劳。\n\n---\n\n<a id=\"FB-36-CO-B-014\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-P-006"
+    },
+    {
+      "id": "FB-36-CO-B-014",
+      "title": "什么是数据管道",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数据管道",
+        "ETL",
+        "数据流",
+        "采集",
+        "处理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释数据管道的概念和作用。",
+      "answer": "**核心要点**：数据管道是把数据从源头可靠、可观测地移动到目的地的自动化流程，核心价值在于\"不用人肉搬运，且出了问题能发现、能重放\"。\n\n**组成阶段**：\n\n1. **采集/抽取**：埋点 SDK、业务库 binlog（CDC）、日志收集。\n2. **传输**：消息队列（Kafka）做缓冲与解耦，支撑削峰与多消费者。\n3. **处理/转换**：清洗、补全、关联（流式 Flink 或批量 Spark）。\n4. **加载**：写入数仓/数据湖/缓存/搜索引擎。\n5. **调度与编排**：任务依赖管理（Airflow/DolphinScheduler）、失败重跑。\n\n**关键工程属性**：\n\n- **可靠性语义**：at-least-once（可能重复，下游幂等去重）vs exactly-once（成本高）；埋点管道通常前者 + event_id 幂等。\n- **可观测**：管道各环节的延迟、积压、失败率有监控告警。\n- **可回溯重放**：原始数据保留，下游故障或口径修正后可重跑历史。\n- **可追溯**：记录数据在管道中的转换规则，口径不在管道里悄悄漂移。\n\n**前端关联**：前端埋点是大多数行为数据管道的源头；前端消费的是管道末端的 ADS/指标服务。理解管道语义能解释\"为什么看板数字会晚到、会修正\"。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：数据管道是把数据从源移动到目的地的流程、包含采集、处理、转换、加载 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 用定时脚本 + 手工导出 Excel 当管道，断点无法恢复、无人知道跑到哪一步。\n- 管道无监控无告警，数据断了三天靠业务发现报表没数才暴露。\n- 原始数据不留存、不支持重放，下游逻辑一改历史数据永远无法修正。\n- 在管道里隐式做口径转换（如悄悄过滤某渠道），上下游对数据含义理解不一致。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 数据管道是把数据从源移动到目的地的流程；包含采集、处理、转换、加载；前端埋点数据需要管道进入仓库；可批处理或流处理；保证数据质量和可追溯。同时要避免没有数据管道靠手动导出。\n\n---\n\n<a id=\"FB-36-SC-A-007\"></a>",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-CO-B-014"
+    },
+    {
+      "id": "FB-36-SC-A-007",
+      "title": "前端埋点数据采集设计",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "36",
+      "domainName": "前端数据工程",
+      "domainIds": [
+        "36"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "埋点",
+        "采集",
+        "SDK",
+        "队列",
+        "上报"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计前端埋点数据的采集和上报流程。",
+      "answer": "**核心要点**：采集上报流程的设计目标是在\"数据不丢\"和\"性能无感\"之间取平衡：本地队列缓冲 + 批量压缩上报 + 卸载前兜底 + 失败可恢复。\n\n**端到端流程**：\n\n1. **触发**：业务事件/全埋点监听触发，SDK 先合并公共属性（user、device、session、page）。\n2. **校验**：对照注册的 Schema 校验事件名与属性，非法事件拦截并上报校验失败元事件。\n3. **入队**：写入内存队列并同步持久化到 localStorage/IndexedDB；队列设上限，防内存与存储膨胀。\n4. **上报调度**：\n   - 批量：攒够 N 条或间隔 T 秒合并上报，body gzip 压缩；\n   - 页面卸载前：`navigator.sendBeacon` 兜底 flush（普通 XHR 在 unload 中会被浏览器取消）；\n   - 关键事件（如下单成功）可即时上报，牺牲批量换时效。\n5. **失败恢复**：失败指数退避重试；进程崩溃后重启从持久化队列恢复续传；每条事件带 event_id 供服务端幂等去重。\n6. **合规与采样**：Consent 未授权不采集；高频事件采样/节流；敏感字段出端前过滤。\n\n**SPA 与特殊场景**：路由切换手动触发 PV；曝光用 IntersectionObserver + 比例/时长阈值；停留时长用页面可见性 API 累计，而非 unload 减 load。",
+      "scoring": "- 问题理解与分析（35%）：是否抓住核心矛盾\n- 方案设计（45%）：事件触发后写入本地队列、批量压缩后上报 等关键点\n- 落地与优化（20%）：是否考虑监控、回滚、演进",
+      "mistakes": "- 每条事件实时单发请求，弱网下请求堆积、移动端耗电、服务端 QPS 被打高。\n- beforeunload/pagehide 里用普通 fetch/XHR 上报，浏览器直接取消，卸载前的事件批量丢失。\n- 队列只存内存、无持久化无上限，页面崩溃丢全部待发数据，长会话内存膨胀。\n- SPA 只在首次加载上报 PV，路由切换不算页面浏览，PV 数据严重失真。",
+      "followUps": "- 如果候选人答对了，可追问：能否举一个你实际项目中遇到的具体例子，并说明当时的取舍？\n- 如果候选人答错了，可引导：如果从“稳定性、可维护性、性能”三个维度再看，你还会补充哪些点？",
+      "related": "- 暂无",
+      "resources": "- [dbt Docs](https://docs.getdbt.com)\n- [Martin Fowler Data Mesh](https://martinfowler.com/articles/data-mesh-intro.html)",
+      "oralAnswer": "> 事件触发后写入本地队列；批量压缩后上报；页面卸载前 flush；失败重试与本地持久化；采样和隐私脱敏。同时要避免实时单条上报。\n\n---",
+      "sourceFile": "by-domain/36-data-engineering.md",
+      "url": "/interview-bank/by-domain/36-data-engineering#FB-36-SC-A-007"
+    }
+  ]
+}

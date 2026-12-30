@@ -32,8 +32,8 @@ docs/
     ├── 01-knowledge-dependency-map.md
     ├── 02-capability-self-assessment.md
     └── 03-learning-routes.md
-quizzes/                   # 客观题题库（43 领域，585 题）
-interview-bank/            # 面试题库（56 个领域，4652 题）
+quizzes/（43 领域，585 题）
+interview-bank/（56 个领域，4650 题）
 │   ├── by-domain/         # 主库（按领域）
 │   ├── by-type/           # 按题型视图
 │   ├── by-level/          # 按岗位层级视图
@@ -297,7 +297,7 @@ level-04-leadership/       # 第四层：业务洞察 / 团队领导力 / 技术
 - **练习册**：43 份
 - **面试题文档**：43 份（随学习模块配套）
 - **客观题测验**：43 卷，共 585 题（quizzes/）
-- **面试题库**：56 个领域，共 4652 题（interview-bank/）
+- **面试题库**：56 个领域，共 4650 题（interview-bank/）
 - **总文件数**：129 份学习资料 + 2 份规划索引 + 9 份规范/资源/手册文档 + 5 份工具模板 + 5 个综合案例 + 3 份学习路径文档 + 4 个 GitHub 模板
 
 ---
@@ -329,6 +329,8 @@ npm install
 npm run dev      # 启动本地开发服务器
 npm run build    # 构建生产站点
 npm run preview  # 预览构建产物
+npm run audit    # 文档、题库、代码示例与统计检查
+npm run ci       # 同步、审计与生产构建
 ```
 
 构建流程会先执行 `npm run sync`，将仓库根目录的学习资料自动同步到 `website/` 下，并生成侧边栏与站点地图。

@@ -5,38 +5,58 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '../../../');
-const publicDir = path.resolve(__dirname, '../../public');
-
-const sourceDirs = [
-  'docs',
-  'level-01-foundation',
-  'level-02-engineering',
-  'level-03-architecture',
-  'level-04-leadership',
-  'templates',
-];
-
+const publicDir = path.resolve(__dirname, '../../public/knowledge-index');
 const MAX_CHUNK_LENGTH = 800;
 
-function walk(dir) {
+const groups = [
+  {
+    id: 'foundation',
+    dirs: ['level-01-foundation'],
+    keywords: ['javascript', 'typescript', '闭包', '原型', '事件循环', '浏览器', '网络', '安全', 'html', 'css', '算法', '数据结构', '设计模式', 'this', 'promise', '响应式'],
+  },
+  {
+    id: 'engineering',
+    dirs: ['level-02-engineering'],
+    keywords: ['构建', 'monorepo', 'ci', 'cd', '测试', '组件库', 'react', 'vue', '跨端', 'ai', 'node', 'bff', 'git', '开发者体验', '部署', 'sre', '供应链', '包管理'],
+  },
+  {
+    id: 'architecture',
+    dirs: ['level-03-architecture'],
+    keywords: ['架构', '微前端', '性能', '质量', '状态', '可观测', '安全架构', '实时', '协同', '国际化', '可视化', 'serverless', 'edge', '数据工程'],
+  },
+  {
+    id: 'leadership',
+    dirs: ['level-04-leadership'],
+    keywords: ['业务', '团队', '领导', '战略', '沟通', '项目', '招聘', '品牌', '治理', '管理'],
+  },
+  {
+    id: 'resources',
+    dirs: ['docs', 'templates'],
+    keywords: ['案例', '选型', 'adr', '工作流', '学习路线', '自评', '项目实战', '模板', '术语', '资源'],
+  },
+];
+
+function walk(directory) {
   const files = [];
-  if (!fs.existsSync(dir)) return files;
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...walk(fullPath));
-    } else if (entry.name.endsWith('.md')) {
-      files.push(fullPath);
-    }
+  if (!fs.existsSync(directory)) return files;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...walk(fullPath));
+    else if (entry.name.endsWith('.md')) files.push(fullPath);
   }
   return files;
 }
 
+function headingSlug(value) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function normalizeUrl(filePath) {
-  const rel = path.relative(rootDir, filePath).replace(/\\/g, '/');
-  // docs/learning-path/xxx.md -> /guide/xxx or /resources/xxx etc.
-  // level-01-foundation/F01-javascript/01-学习文档.md -> /foundation/javascript
+  const relative = path.relative(rootDir, filePath).replace(/\\/g, '/');
   const contentMapping = {
     'docs/learning-path/01-knowledge-dependency-map.md': '/guide/knowledge-map',
     'docs/learning-path/02-capability-self-assessment.md': '/guide/self-assessment',
@@ -48,27 +68,19 @@ function normalizeUrl(filePath) {
     'docs/architect-workflow.md': '/resources/architect-workflow',
     'docs/CONTRIBUTING.md': '/resources/contributing',
     'docs/STYLE-GUIDE.md': '/resources/style-guide',
+    'templates/ADR-TEMPLATE.md': '/templates/adr',
+    'templates/TECH-SELECTION-SCORECARD.md': '/templates/tech-selection',
+    'templates/CODE-REVIEW-CHECKLIST.md': '/templates/code-review',
+    'templates/PERFORMANCE-OPTIMIZATION-SOP.md': '/templates/performance-sop',
+    'templates/TECH-DEBT-REGISTER.md': '/templates/tech-debt',
   };
-  if (contentMapping[rel]) return contentMapping[rel];
-
-  if (rel.startsWith('docs/case-studies/')) {
-    const name = path.basename(rel, '.md');
-    return `/cases/${name}`;
-  }
-  if (rel.startsWith('templates/examples/')) {
-    const name = path.basename(rel, '.md');
-    return `/templates/examples/${name}`;
-  }
-  if (rel.startsWith('templates/')) {
-    const name = path.basename(rel, '.md');
-    return `/templates/${name}`;
-  }
-  if (rel.startsWith('level-')) {
-    const parts = rel.split('/');
+  if (contentMapping[relative]) return contentMapping[relative];
+  if (relative.startsWith('docs/case-studies/')) return `/cases/${path.basename(relative, '.md').replace(/^\d+-/, '')}`;
+  if (relative.startsWith('templates/examples/')) return `/templates/examples/${path.basename(relative, '.md')}`;
+  if (relative.startsWith('level-')) {
+    const parts = relative.split('/');
     if (parts.length >= 3) {
-      const domainId = parts[1];
-      const domain = domainId.replace(/^F\d+-|^E\d+-|^A\d+-|^L\d+-/, '');
-      const fileName = parts[2];
+      const domain = parts[1].replace(/^F\d+-|^E\d+-|^A\d+-|^L\d+-/, '');
       const groupMap = {
         'level-01-foundation': 'foundation',
         'level-02-engineering': 'engineering',
@@ -76,20 +88,16 @@ function normalizeUrl(filePath) {
         'level-04-leadership': 'leadership',
       };
       const group = groupMap[parts[0]];
-      if (fileName.startsWith('01-')) {
-        return `/${group}/${domain}`;
-      } else if (fileName.startsWith('02-')) {
-        return `/${group}/${domain}-exercises`;
-      } else if (fileName.startsWith('03-')) {
-        return `/${group}/${domain}-interview`;
-      }
+      if (parts[2].startsWith('01-')) return `/${group}/${domain}`;
+      if (parts[2].startsWith('02-')) return `/${group}/${domain}-exercises`;
+      if (parts[2].startsWith('03-')) return `/${group}/${domain}-interview`;
     }
   }
   return '';
 }
 
 function extractChunks(filePath) {
-  const content = fs.readFileSync(filePath, 'utf-8').replace(/\r\n/g, '\n');
+  const content = fs.readFileSync(filePath, 'utf-8').replace(/\r\n?/g, '\n');
   const lines = content.split('\n');
   const chunks = [];
   let current = null;
@@ -97,15 +105,8 @@ function extractChunks(filePath) {
   function flush() {
     if (current && current.text.trim()) {
       const text = current.text.trim();
-      if (text.length > MAX_CHUNK_LENGTH) {
-        for (let i = 0; i < text.length; i += MAX_CHUNK_LENGTH) {
-          chunks.push({
-            ...current,
-            text: text.slice(i, i + MAX_CHUNK_LENGTH),
-          });
-        }
-      } else {
-        chunks.push(current);
+      for (let i = 0; i < text.length; i += MAX_CHUNK_LENGTH) {
+        chunks.push({ ...current, text: text.slice(i, i + MAX_CHUNK_LENGTH) });
       }
     }
     current = null;
@@ -122,52 +123,56 @@ function extractChunks(filePath) {
       };
     } else if (line.startsWith('## ') || line.startsWith('### ')) {
       flush();
+      const heading = line.replace(/^#+\s*/, '').trim();
       current = {
         title: current ? current.title : '',
-        heading: line.replace(/^#+\s*/, '').trim(),
+        heading,
         text: line + '\n',
-        url: normalizeUrl(filePath),
+        url: `${normalizeUrl(filePath)}#${headingSlug(heading)}`,
       };
     } else if (current) {
       current.text += line + '\n';
     }
   }
   flush();
-
   return chunks;
 }
 
 export function buildIndex() {
-  const chunks = [];
-  for (const dir of sourceDirs) {
-    const fullDir = path.join(rootDir, dir);
-    const files = walk(fullDir);
-    for (const file of files) {
-      const fileChunks = extractChunks(file);
-      chunks.push(...fileChunks);
+  fs.mkdirSync(publicDir, { recursive: true });
+  for (const file of fs.readdirSync(publicDir)) {
+    if (file.endsWith('.json')) fs.rmSync(path.join(publicDir, file));
+  }
+  const manifest = [];
+  for (const group of groups) {
+    const chunks = [];
+    for (const directory of group.dirs) {
+      for (const file of walk(path.join(rootDir, directory))) chunks.push(...extractChunks(file));
     }
+    const output = {
+      version: 1,
+      totalChunks: chunks.length,
+      chunks: chunks.map((chunk, index) => ({
+        id: index,
+        title: chunk.title,
+        heading: chunk.heading,
+        text: chunk.text.slice(0, 1200),
+        url: chunk.url,
+      })).filter(chunk => chunk.text.length > 30),
+    };
+    const fileName = `${group.id}.json`;
+    fs.writeFileSync(path.join(publicDir, fileName), JSON.stringify(output, null, 2));
+    manifest.push({
+      id: group.id,
+      file: `knowledge-index/${fileName}`,
+      totalChunks: output.chunks.length,
+      keywords: group.keywords,
+    });
   }
-
-  const index = {
-    version: 1,
-    generatedAt: new Date().toISOString(),
-    totalChunks: chunks.length,
-    chunks: chunks.map((c, i) => ({
-      id: i,
-      title: c.title,
-      heading: c.heading,
-      text: c.text.slice(0, 1200),
-      url: c.url,
-    })).filter(c => c.text.length > 30),
-  };
-
-  if (!fs.existsSync(publicDir)) {
-    fs.mkdirSync(publicDir, { recursive: true });
-  }
-  fs.writeFileSync(path.join(publicDir, 'knowledge-index.json'), JSON.stringify(index, null, 2));
-  console.log(`✅ 已生成知识库索引：${index.totalChunks} 个片段`);
+  fs.writeFileSync(path.join(publicDir, 'manifest.json'), JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), groups: manifest }, null, 2));
+  const legacyPath = path.resolve(publicDir, '../knowledge-index.json');
+  if (fs.existsSync(legacyPath)) fs.rmSync(legacyPath);
+  console.log(`✅ 已生成分领域知识库索引：${manifest.reduce((sum, group) => sum + group.totalChunks, 0)} 个片段`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  buildIndex();
-}
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) buildIndex();

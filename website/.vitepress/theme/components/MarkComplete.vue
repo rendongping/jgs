@@ -3,6 +3,7 @@
     <button
       class="mark-complete-btn"
       :class="{ completed: isCompleted }"
+      :aria-pressed="isCompleted"
       @click="toggleComplete"
     >
       {{ isCompleted ? '✓ 已完成本领域学习' : '标记本领域为已完成' }}
@@ -11,33 +12,25 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { computed } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
 
 const props = defineProps({
   domainId: {
     type: String,
-    required: true
-  }
+    required: true,
+  },
 });
 
 const { isDomainCompleted, setDomainCompleted } = useLearningData();
-const isCompleted = ref(false);
-
-function sync() {
-  isCompleted.value = isDomainCompleted(props.domainId);
-}
+const isCompleted = computed(() => isDomainCompleted(props.domainId));
 
 function toggleComplete() {
-  const next = !isCompleted.value;
-  setDomainCompleted(props.domainId, next);
-  isCompleted.value = next;
+  setDomainCompleted(props.domainId, !isCompleted.value);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('progress-updated'));
   }
 }
-
-watch(() => props.domainId, sync, { immediate: true });
 </script>
 
 <style scoped>
@@ -48,6 +41,7 @@ watch(() => props.domainId, sync, { immediate: true });
 }
 
 .mark-complete-btn {
+  min-height: 44px;
   padding: 8px 16px;
   border-radius: 6px;
   border: 1px solid var(--vp-c-brand-1);

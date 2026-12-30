@@ -1,24 +1,27 @@
 import DefaultTheme from 'vitepress/theme';
+import ThemeLayout from './ThemeLayout.vue';
 import type { Theme } from 'vitepress';
+import { defineAsyncComponent } from 'vue';
 import './style.css';
 
 // 导入自定义组件
-import KnowledgeGraph from './components/KnowledgeGraph.vue';
-import CoreKnowledgeGraph from './components/CoreKnowledgeGraph.vue';
-import SelfAssessment from './components/SelfAssessment.vue';
+const KnowledgeGraph = defineAsyncComponent(() => import('./components/KnowledgeGraph.vue'));
+const CoreKnowledgeGraph = defineAsyncComponent(() => import('./components/CoreKnowledgeGraph.vue'));
+const SelfAssessment = defineAsyncComponent(() => import('./components/SelfAssessment.vue'));
 import InterviewCard from './components/InterviewCard.vue';
 import ProgressTracker from './components/ProgressTracker.vue';
 import LearningPath from './components/LearningPath.vue';
 import MarkComplete from './components/MarkComplete.vue';
-import QuizPlayer from './components/QuizPlayer.vue';
-import CodingChallenge from './components/CodingChallenge.vue';
-import LearningDashboard from './components/LearningDashboard.vue';
-import AIAssistant from './components/AIAssistant.vue';
-import InterviewPractice from './components/InterviewPractice.vue';
+const QuizPlayer = defineAsyncComponent(() => import('./components/QuizPlayer.vue'));
+const CodingChallenge = defineAsyncComponent(() => import('./components/CodingChallenge.vue'));
+const LearningDashboard = defineAsyncComponent(() => import('./components/LearningDashboard.vue'));
+const AIAssistant = defineAsyncComponent(() => import('./components/AIAssistant.vue'));
+const InterviewPractice = defineAsyncComponent(() => import('./components/InterviewPractice.vue'));
 import ContentFeedback from './components/ContentFeedback.vue';
 
 export default {
   extends: DefaultTheme,
+  Layout: ThemeLayout,
   enhanceApp({ app }) {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       window.addEventListener('load', () => {

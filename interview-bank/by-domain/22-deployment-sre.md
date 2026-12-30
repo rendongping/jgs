@@ -1747,7 +1747,7 @@ const showNewSearch = useFlag('new-search'); // 内部完成求值 + 曝光打�
 > 检测层先纠正一个认知：资源加载错误不冒泡，必须在捕获阶段监听 error 事件才能收到，动态 import 的失败走 catch。三个场景分别处理：ChunkLoadError 自动刷新拉新 HTML，但 sessionStorage 计数最多两次防死循环，更根本的是发布平台保留最近几版旧 chunk；CDN 故障时运行时切换 publicPath 到备用 CDN 重试，关键 script 的备用地址内联在 HTML 里；非关键资源分级降级，图片给占位图，第三方 SDK 失败静默上报，监控 SDK 要走独立域名。最后资源失败按域名和版本聚合告警，降级动作本身也打点，形成闭环。
 ---
 
-## 深入题（8 道）{#proficient}
+## 深入题（5 道）{#proficient}
 
 <a id="FB-22-EN-P-017"></a>
 ### FB-22-EN-P-017：如何用容器化方式部署前端应用？

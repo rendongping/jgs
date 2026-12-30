@@ -1,0 +1,2700 @@
+{
+  "domain": "09",
+  "domainName": "设计模式",
+  "total": 80,
+  "questions": [
+    {
+      "id": "FB-09-CO-B-001",
+      "title": "什么是单例模式？请举一个前端应用场景。",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "单例模式",
+        "全局状态",
+        "实例控制"
+      ],
+      "frequency": "high",
+      "duration": "2-3 分钟",
+      "description": "请解释单例模式（Singleton Pattern）的核心思想，并举例说明一个前端开发中的实际应用场景。",
+      "answer": "单例模式确保一个类（或构造函数）在整个应用生命周期中只有一个实例，并提供一个全局访问点。\n\n核心要点：\n\n1. 唯一实例：多次创建返回同一个对象。\n2. 全局访问：通过统一入口访问该实例。\n3. 延迟创建：通常在首次使用时才初始化。\n\n前端应用场景：\n\n- 全局状态管理对象（如早期的 Store、配置中心）。\n- 日志收集器、埋点 SDK。\n- 弹窗管理器、消息提示组件。\n- 浏览器中的 `window` 对象、`document` 对象本身就是单例。\n\n```js\nclass Singleton {\n  static instance = null;\n  constructor() {\n    if (Singleton.instance) return Singleton.instance;\n    this.data = {};\n    Singleton.instance = this;\n  }\n}\nconst a = new Singleton();\nconst b = new Singleton();\nconsole.log(a === b); // true\n```",
+      "scoring": "- 定义准确性（40%）：是否说明唯一实例与全局访问点\n- 举例恰当性（40%）：能否举出前端真实场景\n- 代码示例（20%）：能否用简单代码说明",
+      "mistakes": "- 把单例简单等同于全局变量\n- 忽略单例的线程/并发安全问题（Node.js 中需额外考虑）",
+      "followUps": "- 单例模式和全局变量有什么区别？单例有哪些劣势？\n- 在 ES Module 中，`export default new Store()` 是否算单例？",
+      "related": "- [FB-09-CD-A-001 手写一个线程安全的单例模式](#FB-09-CD-A-001)",
+      "resources": "- [Refactoring Guru - Singleton](https://refactoringguru.cn/design-patterns/singleton)",
+      "oralAnswer": "> 单例模式确保一个类（或构造函数）在整个应用生命周期中只有一个实例，并提供一个全局访问点。 唯一实例：多次创建返回同一个对象。 全局访问：通过统一入口访问该实例。 延迟创建：通常在首次使用时才初始化。\n\n---\n\n<a id=\"FB-09-CO-B-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-001"
+    },
+    {
+      "id": "FB-09-CO-B-002",
+      "title": "工厂模式的作用是什么？与直接使用 new 创建对象有何区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "工厂模式",
+        "创建型模式",
+        "对象创建"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "解释工厂模式（Factory Pattern）的核心思想，并比较它与直接 `new` 创建对象的区别。",
+      "answer": "工厂模式是一种创建型设计模式，它将对象的创建逻辑封装起来，调用方只需关心接口而无需关心具体类的实例化细节。\n\n核心作用：\n\n1. 解耦创建与使用：调用方不直接依赖具体类。\n2. 集中管理：对象创建逻辑集中，便于维护和扩展。\n3. 易于扩展：新增产品时只需添加具体工厂或产品类，符合开闭原则。\n\n与 `new` 的区别：\n\n| 维度 | 直接 new | 工厂模式 |\n|------|---------|---------|\n| 依赖 | 强依赖具体类 | 依赖抽象接口 |\n| 扩展 | 修改调用方 | 新增工厂/产品类 |\n| 复杂度 | 简单直接 | 增加一层抽象 |\n\n前端应用场景：\n\n- 创建不同类型的图表组件（柱状图、折线图、饼图）。\n- 根据配置生成不同平台的 API 请求实例。\n- UI 组件库中根据 `type` 渲染不同子组件。\n\n```js\nclass DialogFactory {\n  static create(type) {\n    switch (type) {\n      case 'alert': return new AlertDialog();\n      case 'confirm': return new ConfirmDialog();\n      default: throw new Error('Unknown dialog type');\n    }\n  }\n}\n```",
+      "scoring": "- 说清工厂模式作用（40%）\n- 对比 `new` 的优缺点（30%）\n- 举出前端应用示例（30%）",
+      "mistakes": "- 把简单工厂、工厂方法、抽象工厂混为一谈\n- 认为所有创建对象的地方都应该用工厂",
+      "followUps": "- 简单工厂、工厂方法、抽象工厂三者有什么区别？\n- 工厂模式和策略模式看起来很相似，如何区分？",
+      "related": "- [FB-09-CD-A-003 手写一个工厂模式](#FB-09-CD-A-003)",
+      "resources": "- [Refactoring Guru - Factory Method](https://refactoringguru.cn/design-patterns/factory-method)",
+      "oralAnswer": "> 工厂模式是一种创建型设计模式，它将对象的创建逻辑封装起来，调用方只需关心接口而无需关心具体类的实例化细节。 解耦创建与使用：调用方不直接依赖具体类。 集中管理：对象创建逻辑集中，便于维护和扩展。 易于扩展：新增产品时只需添加具体工厂或产品类，符合开闭原则。\n\n---\n\n<a id=\"FB-09-CO-B-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-002"
+    },
+    {
+      "id": "FB-09-CO-B-003",
+      "title": "观察者模式与发布订阅模式有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "观察者模式",
+        "发布订阅",
+        "事件驱动",
+        "解耦"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请比较观察者模式（Observer Pattern）与发布订阅模式（Pub-Sub Pattern）的异同。",
+      "answer": "两者都是行为型模式，用于处理对象间的一对多依赖关系，但它们在耦合方式和通信机制上有明显区别。\n\n| 维度 | 观察者模式 | 发布订阅模式 |\n|------|-----------|-------------|\n| 耦合度 | 观察者直接订阅主题（Subject），耦合相对紧 | 发布者和订阅者通过事件总线/消息中间件解耦 |\n| 通信方式 | Subject 维护观察者列表，主动通知 | Pub-Sub 通过事件通道传递消息 |\n| 角色关系 | 观察者知道 Subject 的存在 | 发布者和订阅者互不知道对方存在 |\n\n示例：\n\n观察者模式：\n```js\nclass Subject {\n  constructor() { this.observers = []; }\n  add(observer) { this.observers.push(observer); }\n  notify(data) { this.observers.forEach(o => o.update(data)); }\n}\n```\n\n发布订阅模式：\n```js\nconst eventBus = {\n  events: {},\n  on(event, cb) { (this.events[event] ||= []).push(cb); },\n  emit(event, data) { (this.events[event] || []).forEach(cb => cb(data)); }\n};\n```\n\n前端应用：\n\n- 观察者模式：Vue 2 响应式系统（Dep/Watcher）。\n- 发布订阅模式：事件总线 EventBus、Redux 中间件、消息队列。",
+      "scoring": "- 说清两者定义（30%）\n- 准确对比耦合度与角色关系（40%）\n- 能给出前端示例（30%）",
+      "mistakes": "- 将两者完全等同\n- 认为观察者模式没有耦合",
+      "followUps": "- 发布订阅模式中的事件中心如果挂掉会怎样？如何设计高可用？\n- 观察者模式中的内存泄漏风险在哪里？",
+      "related": "- [FB-09-CD-A-002 手写一个发布订阅事件总线](#FB-09-CD-A-002)",
+      "resources": "- [Refactoring Guru - Observer](https://refactoringguru.cn/design-patterns/observer)",
+      "oralAnswer": "> 两者都是行为型模式，用于处理对象间的一对多依赖关系，但它们在耦合方式和通信机制上有明显区别。 | 维度 | 观察者模式 | 发布订阅模式 | |------|-----------|-------------| | 耦合度 | 观察者直接订阅主题（Subject），耦合相对紧 | 发布者和订阅者通过事件总线/消息中间件解耦 |\n\n---\n\n<a id=\"FB-09-CO-B-004\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-003"
+    },
+    {
+      "id": "FB-09-CO-B-004",
+      "title": "策略模式主要解决什么问题？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "策略模式",
+        "算法封装",
+        "条件分支消除"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释策略模式（Strategy Pattern）的核心思想，以及它主要解决什么代码问题。",
+      "answer": "策略模式定义一系列算法，把它们一个个封装起来，并且使它们可以互相替换。该模式让算法的变化独立于使用算法的客户。\n\n核心解决问题：\n\n1. 消除大量的 `if/else` 或 `switch` 分支。\n2. 将算法/行为与使用方解耦。\n3. 便于新增策略而无需修改原有代码（开闭原则）。\n\n典型结构：\n\n- Context（上下文）：维护对当前策略的引用。\n- Strategy（策略接口）：定义策略行为。\n- ConcreteStrategy（具体策略）：实现具体算法。\n\n前端应用场景：\n\n- 表单校验规则（邮箱、手机号、身份证号等）。\n- 电商促销计算（满减、折扣、秒杀）。\n- 图表数据格式化策略。\n\n```js\nconst strategies = {\n  email: value => /^\\S+@\\S+\\.\\S+$/.test(value),\n  phone: value => /^1[3-9]\\d{9}$/.test(value)\n};\nfunction validate(type, value) {\n  return strategies[type](value);\n}\n```",
+      "scoring": "- 说清核心思想（40%）\n- 说明解决的问题（30%）\n- 能举前端示例（30%）",
+      "mistakes": "- 把策略模式等同于简单对象映射\n- 忽略 Context 在策略模式中的作用",
+      "followUps": "- 策略模式和状态模式有什么区别？\n- 如果策略很多，如何管理和加载策略？",
+      "related": "- [FB-09-CD-A-003 手写一个策略模式](#FB-09-CD-A-003)",
+      "resources": "- [Refactoring Guru - Strategy](https://refactoringguru.cn/design-patterns/strategy)",
+      "oralAnswer": "> 策略模式定义一系列算法，把它们一个个封装起来，并且使它们可以互相替换。 该模式让算法的变化独立于使用算法的客户。 消除大量的 if/else 或 switch 分支。 将算法/行为与使用方解耦。\n\n---\n\n<a id=\"FB-09-CO-B-005\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-004"
+    },
+    {
+      "id": "FB-09-CO-B-005",
+      "title": "什么是模块模式？它如何实现私有变量？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "模块模式",
+        "闭包",
+        "私有变量",
+        "封装"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释模块模式（Module Pattern），并说明它是如何利用闭包实现私有变量封装的。",
+      "answer": "模块模式使用闭包将私有变量和函数封装在局部作用域内，只暴露有限的公共 API。它是 JavaScript 在 ES Module 出现之前最常用的模块化方案之一。\n\n核心思想：\n\n1. 立即执行函数（IIFE）创建私有作用域。\n2. 内部变量和函数不被外部访问。\n3. 返回一个对象，暴露需要公开的方法。\n\n```js\nconst myModule = (function() {\n  let privateVar = 0;\n  function privateMethod() { console.log('private'); }\n\n  return {\n    increment() { return ++privateVar; },\n    get() { return privateVar; }\n  };\n})();\n\nmyModule.increment();\nconsole.log(myModule.get()); // 1\nconsole.log(myModule.privateVar); // undefined\n```\n\n现代替代方案：\n\n- ES Module 的 `export` / `import`。\n- 类的 `#privateField` 私有字段。",
+      "scoring": "- 说清模块模式概念（30%）\n- 解释闭包封装机制（40%）\n- 提到现代替代方案（30%）",
+      "mistakes": "- 把模块模式等同于 ES Module\n- 认为返回的对象属性也是私有的",
+      "followUps": "- CommonJS 的模块实现与模块模式有什么关系？\n- ES Module 是否完全替代了模块模式？什么时候还需要 IIFE？",
+      "related": "",
+      "resources": "- [MDN - Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)",
+      "oralAnswer": "> 模块模式使用闭包将私有变量和函数封装在局部作用域内，只暴露有限的公共 API。 它是 JavaScript 在 ES Module 出现之前最常用的模块化方案之一。 立即执行函数（IIFE）创建私有作用域。 内部变量和函数不被外部访问。\n\n---\n\n<a id=\"FB-09-CO-B-006\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-005"
+    },
+    {
+      "id": "FB-09-CO-B-006",
+      "title": "MVC、MVP、MVVM 三者有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "MVC",
+        "MVP",
+        "MVVM",
+        "架构模式",
+        "数据绑定"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请比较 MVC、MVP、MVVM 三种架构模式的区别，并说明各自在前端框架中的体现。",
+      "answer": "三者都是 UI 架构模式，核心目标是将数据（Model）与视图（View）分离，但交互方式和职责划分不同。\n\n| 模式 | 核心关系 | 特点 | 前端代表 |\n|------|---------|------|---------|\n| MVC | Model ↔ View ↔ Controller | View 和 Model 可直接通信，Controller 处理用户输入 | Backbone.js |\n| MVP | Model ↔ Presenter ↔ View | View 和 Model 完全隔离，通过 Presenter 通信 | 早期 Android |\n| MVVM | Model ↔ ViewModel ↔ View | 通过双向数据绑定自动同步 View 和 ViewModel | Vue、Angular |\n\n关键区别：\n\n- MVC：View 可以直接观察 Model，耦合相对较高。\n- MVP：Presenter 臃肿，需要手动同步 View。\n- MVVM：引入 ViewModel 和数据绑定，View 自动响应数据变化。\n\n前端体现：\n\n- Vue：模板 + 响应式数据 + ViewModel。\n- React：可视为 View = f(State)，更偏函数式，不完全是传统 MVVM。\n- Angular：依赖注入 + 双向绑定，接近 MVVM。",
+      "scoring": "- 准确区分三种模式（50%）\n- 说明数据流向（30%）\n- 能关联前端框架（20%）",
+      "mistakes": "- 把 MVC 的 Controller 和 MVVM 的 ViewModel 等同\n- 认为 React 是严格的 MVVM",
+      "followUps": "- MVVM 的双向绑定在 Vue 2 和 Vue 3 中分别怎么实现？\n- MVP 模式中 Presenter 容易膨胀，如何优化？",
+      "related": "",
+      "resources": "- [MDN - MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC)",
+      "oralAnswer": "> 三者都是 UI 架构模式，核心目标是将数据（Model）与视图（View）分离，但交互方式和职责划分不同。 | 模式 | 核心关系 | 特点 | 前端代表 | |------|---------|------|---------| | MVC | Model ↔ View ↔ Controller | View 和 Model 可直接通信，Controller 处理用户输入 | Backbone.js |\n\n---\n\n<a id=\"FB-09-CO-B-007\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-006"
+    },
+    {
+      "id": "FB-09-CO-B-007",
+      "title": "什么是代理模式？举一个前端应用场景。",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "代理模式",
+        "ES6 Proxy",
+        "拦截",
+        "控制访问"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释代理模式（Proxy Pattern）的核心思想，并举例说明前端中的应用场景。",
+      "answer": "代理模式为某个对象提供一个代理对象，由代理对象控制对原对象的访问，可以在访问前后添加额外逻辑。\n\n核心作用：\n\n1. 访问控制：权限校验、延迟加载。\n2. 增强功能：缓存、日志、校验。\n3. 解耦：调用方无感知地使用代理对象。\n\n前端应用场景：\n\n- 使用 ES6 Proxy 实现响应式数据（Vue 3）。\n- 图片懒加载占位代理。\n- API 请求代理：统一处理鉴权、错误、缓存。\n- 表单数据校验代理。\n\n```js\nconst user = { name: 'Tom' };\nconst proxy = new Proxy(user, {\n  get(target, key) {\n    console.log('get', key);\n    return target[key];\n  },\n  set(target, key, value) {\n    if (key === 'age' && typeof value !== 'number') {\n      throw new Error('age must be a number');\n    }\n    target[key] = value;\n    return true;\n  }\n});\nproxy.age = 20;\n```",
+      "scoring": "- 说清代理模式概念（40%）\n- 举出前端场景（30%）\n- 能写 Proxy 示例（30%）",
+      "mistakes": "- 把代理模式和装饰器模式混淆\n- 不了解 Proxy 的 trap 机制",
+      "followUps": "- 代理模式和装饰器模式有什么区别？\n- Vue 3 的响应式系统为什么从 Object.defineProperty 改为 Proxy？",
+      "related": "- [FB-09-CD-P-002 用 Proxy 实现简易响应式系统](#FB-09-CD-P-002)",
+      "resources": "- [MDN - Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)",
+      "oralAnswer": "> 代理模式为某个对象提供一个代理对象，由代理对象控制对原对象的访问，可以在访问前后添加额外逻辑。 访问控制：权限校验、延迟加载。 增强功能：缓存、日志、校验。 解耦：调用方无感知地使用代理对象。\n\n---\n\n<a id=\"FB-09-CO-B-008\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-007"
+    },
+    {
+      "id": "FB-09-CO-B-008",
+      "title": "什么是装饰器模式？它有什么优势？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "装饰器模式",
+        "AOP",
+        "功能增强",
+        "ES Decorator"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释装饰器模式（Decorator Pattern）的核心思想，并说明相比继承它的优势。",
+      "answer": "装饰器模式允许在不改变原对象结构的情况下，动态地给对象添加额外职责。它是继承的一种灵活替代方案。\n\n核心优势：\n\n1. 扩展功能时无需修改原有类（开闭原则）。\n2. 比继承更灵活，可以组合多个装饰器。\n3. 运行时动态添加或移除功能。\n\n与继承的区别：\n\n- 继承：静态扩展，类层次容易膨胀。\n- 装饰器：动态组合，功能可叠加。\n\n前端应用场景：\n\n- 高阶组件（HOC）增强 React 组件。\n- AOP 日志、权限校验、性能监控。\n- ES 提案 Decorator 语法修饰类和方法。\n\n```js\nfunction withLogging(fn) {\n  return function(...args) {\n    console.log('call', fn.name, args);\n    return fn.apply(this, args);\n  };\n}\nconst add = (a, b) => a + b;\nconst loggedAdd = withLogging(add);\nloggedAdd(1, 2); // call add [1, 2]\n```",
+      "scoring": "- 说清装饰器模式概念（40%）\n- 对比继承优势（30%）\n- 能举前端示例（30%）",
+      "mistakes": "- 把装饰器模式等同于 ES 装饰器语法\n- 忽略装饰器需要保持原接口",
+      "followUps": "- 装饰器模式和代理模式有什么区别？\n- React 高阶组件有哪些缺点？ hooks 如何替代 HOC？",
+      "related": "- [FB-09-CD-P-001 手写装饰器模式实现日志和权限控制](#FB-09-CD-P-001)",
+      "resources": "- [Refactoring Guru - Decorator](https://refactoringguru.cn/design-patterns/decorator)",
+      "oralAnswer": "> 装饰器模式允许在不改变原对象结构的情况下，动态地给对象添加额外职责。 它是继承的一种灵活替代方案。 扩展功能时无需修改原有类（开闭原则）。 比继承更灵活，可以组合多个装饰器。\n\n---\n<a id=\"FB-09-CO-B-011\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-008"
+    },
+    {
+      "id": "FB-09-CO-B-011",
+      "title": "单例模式在前端有哪些应用场景？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "单例模式",
+        "全局状态",
+        "设计模式"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明单例模式的特点及前端典型应用。",
+      "answer": "一句话回答：单例适合\"全局天然只有一个、且需要统一协调\"的前端服务；但不适合承载大量业务状态。\n\n典型应用场景：\n\n1. 全局配置中心：运行时读取的环境配置、特性开关（feature flag）容器，全局一份、只读为主。\n2. 日志/埋点 SDK：内部维护缓冲队列、批量上报节流，必须全局唯一，否则队列被拆散、上报顺序错乱。\n3. 弹窗/消息管理器：全局 Message、Modal、Loading 实例，保证同一时间只有一套排队与层级（z-index）管理逻辑。\n4. 状态管理 Store：Redux 的单一 store、Pinia 的根实例，本质是\"单例 + 发布订阅\"的组合。\n5. 连接类资源：WebSocket 连接、音频播放器、IndexedDB 连接——重复创建代价高且会互相打架。\n\n值得点破的两个事实：\n\n- ES Module 本身就是天然单例：模块只会求值一次，`export const store = createStore()` 即获得单例语义，不需要再套 `Singleton` 类。\n- `window`、`document`、`localStorage` 也是单例的现实例子。\n\n使用边界：单例状态应少而稳定；业务状态塞进单例会造成跨模块隐性耦合、测试互相污染；SSR 场景下模块级单例会跨请求串数据，需要请求级作用域替代。",
+      "scoring": "- 唯一实例（40%）：控制实例数量\n- 全局访问（30%）：统一入口\n- 前端场景（30%）：配置、日志、状态管理",
+      "mistakes": "- 所有工具类都做成单例\n- 单例模块中持有大量可变全局状态\n- 测试时无法替换单例实例",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 单例模式适合全局配置、日志、状态管理等场景，但应避免滥用导致耦合。\n\n<a id=\"FB-09-CO-B-012\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-011"
+    },
+    {
+      "id": "FB-09-CO-B-012",
+      "title": "工厂模式解决了什么问题？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "工厂模式",
+        "创建型模式",
+        "封装",
+        "设计模式"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明简单工厂、工厂方法和抽象工厂的区别。",
+      "answer": "一句话回答：工厂模式把\"创建对象\"的逻辑从\"使用对象\"的代码中剥离，让调用方只依赖统一接口；简单工厂、工厂方法、抽象工厂是应对不同复杂度的三种形态。\n\n解决的问题：\n\n1. 解耦：调用方不再 `new` 具体类，新增/替换实现时不用改调用点。\n2. 收敛创建逻辑：参数校验、默认值、依赖组装集中在工厂里，不散落各处。\n3. 支持运行时决定类型：根据配置、接口返回值或环境变量决定创建哪种对象——`new` 做不到这一点。\n\n三种形态对比：\n\n| 形态 | 结构 | 扩展新产品 | 适用 |\n|------|------|-----------|------|\n| 简单工厂 | 一个工厂函数按参数分支创建 | 改工厂函数（违反开闭原则，但简单） | 产品种类少且稳定 |\n| 工厂方法 | 每个产品一个对应工厂子类，创建延迟到子类 | 新增工厂子类，不改旧代码 | 产品种类多、持续增加 |\n| 抽象工厂 | 工厂创建一族相关联的产品 | 新增\"一族\"产品 | 需要保证产品间配套（如整套主题组件） |\n\n前端示例：根据图表配置创建不同类型的图表实例，创建逻辑（尺寸、主题、事件绑定）收敛在工厂中：\n\n```js\nfunction createChart({ type, el, data }) {\n  const base = { el, data, theme: 'light' };\n  switch (type) {\n    case 'bar': return new BarChart(base);\n    case 'line': return new LineChart(base);\n    default: throw new Error(`unknown chart type: ${type}`);\n  }\n}\n```\n\n实践提醒：前端大量\"工厂\"其实只是对象映射表（`{ bar: BarChart, line: LineChart }`），复杂度低时比类工厂更合适；不要为只会 `new` 一次的对象建工厂。",
+      "scoring": "- 简单工厂（30%）：单一工厂函数\n- 工厂方法（30%）：子类决定创建\n- 抽象工厂（30%）：创建相关对象族\n- 解耦（10%）：调用方不依赖具体类",
+      "mistakes": "- 工厂类自身变得臃肿包含所有创建逻辑\n- 为每个简单对象都创建工厂增加复杂度\n- 工厂返回类型为 any 失去类型安全",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 工厂模式封装对象创建逻辑，简单工厂、工厂方法、抽象工厂适用于不同复杂度，调用方不依赖具体类。\n---\n<a id=\"FB-09-CO-B-013\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-012"
+    },
+    {
+      "id": "FB-09-CO-B-013",
+      "title": "工厂方法模式与简单工厂有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "工厂方法",
+        "简单工厂",
+        "创建型模式",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请比较工厂方法模式和简单工厂的结构与扩展性。",
+      "answer": "一句话回答：简单工厂用一个工厂函数的分支逻辑决定创建哪种产品；工厂方法把\"创建哪种产品\"推迟到子类决定，每种产品对应一个工厂子类，从而满足开闭原则。\n\n结构差异：\n\n```ts\n// 简单工厂：分支集中在一个函数里，新增产品要改它\nclass SimpleFactory {\n  static create(type: string): Chart {\n    switch (type) {\n      case 'bar': return new BarChart();\n      case 'line': return new LineChart();\n      default: throw new Error('unknown type');\n    }\n  }\n}\n\n// 工厂方法：新增产品 = 新增一对（产品类 + 工厂类），不改旧代码\nabstract class ChartFactory {\n  abstract createChart(): Chart;\n  render(el: HTMLElement) {\n    const chart = this.createChart(); // 骨架在父类，创建在子类\n    chart.mount(el);\n  }\n}\nclass BarChartFactory extends ChartFactory {\n  createChart() { return new BarChart(); }\n}\n```\n\n扩展性对比：\n\n- 简单工厂：新增产品必须修改工厂函数的 `switch`，违反开闭原则；产品多了工厂函数臃肿。\n- 工厂方法：新增产品只需新增子类，旧代码不动；代价是类数量翻倍（每个产品一个工厂）。\n\n选型建议（这也是面试加分点）：产品类型少且变化慢（三五种图表），简单工厂甚至一张对象映射表就足够——工厂方法的类膨胀是真实成本；当产品族由插件/第三方持续扩展（如编辑器插件体系），工厂方法的开闭原则收益才值回票价。",
+      "scoring": "- 简单工厂（40%）：单一工厂函数\n- 工厂方法（40%）：子类实现创建\n- 开闭原则（20%）：扩展性",
+      "mistakes": "- 把工厂方法和抽象工厂混淆\n- 简单工厂产品类型过多导致工厂类臃肿\n- 为每个简单对象都创建工厂方法",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 简单工厂用一个函数创建对象，工厂方法把创建延迟到子类，扩展性更好。\n---\n\n<a id=\"FB-09-CO-B-014\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-013"
+    },
+    {
+      "id": "FB-09-CO-B-014",
+      "title": "什么是原型模式？JavaScript 中如何实现\"以对象为原型创建新对象\"？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "原型模式",
+        "创建型模式",
+        "对象克隆",
+        "Object.create",
+        "深拷贝"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释原型模式（Prototype Pattern）的核心思想，并说明在 JavaScript 这种天然基于原型的语言里，它有哪些落地方式。",
+      "answer": "原型模式的核心思想是：不通过\"类 + new\"来创建对象，而是**以一个现成的对象为原型（模板），通过克隆/派生得到新对象**。当创建一个对象成本较高（配置复杂、初始化昂贵）时，克隆一个已有实例往往比从头构造更高效、更灵活。\n\nJavaScript 的落地方式：\n\n1. `Object.create(proto)`：以 `proto` 为原型创建新对象，新对象通过原型链共享原型的属性，自身属性覆盖原型属性。\n2. 对象克隆：浅拷贝用展开运算符 `{ ...obj }` 或 `Object.assign`；深拷贝用 `structuredClone`。\n3. 构造函数的 `prototype` 本身就是这一思想的体现：所有实例共享原型上的方法。\n\n```js\n// 以已有对象为模板派生新对象\nconst baseConfig = { theme: 'dark', lang: 'zh-CN', retry: 3 };\nconst userConfig = Object.create(baseConfig);\nuserConfig.lang = 'en-US';\nconsole.log(userConfig.theme); // 'dark'（来自原型）\nconsole.log(userConfig.lang);  // 'en-US'（自身覆盖）\n\n// 深拷贝一个复杂对象作为新起点\nconst snapshot = structuredClone(baseConfig);\n```\n\n注意事项：\n\n- 浅拷贝后嵌套对象仍是共享引用，改一处会影响另一份。\n- `structuredClone` 支持循环引用和 `Date`/`Map`/`Set`，但不能克隆函数、DOM 节点和 Proxy 对象。\n- `JSON.parse(JSON.stringify(obj))` 会丢失 `undefined`、函数、`Symbol`，把 `Date` 变成字符串，遇到循环引用直接抛错，不能当万能深拷贝用。",
+      "scoring": "- 概念准确性（40%）：是否说清\"以现有对象为模板克隆/派生\"，而非 new 一个类\n- 落地方式（35%）：能否给出 `Object.create`、浅/深拷贝等 JS 实现手段\n- 边界认知（25%）：是否了解浅拷贝共享引用、`structuredClone` 的限制",
+      "mistakes": "- 把原型模式和 JavaScript 的原型链继承完全等同，说不清\"克隆已有实例\"这一创建意图\n- 把 `JSON.parse(JSON.stringify())` 当作通用深拷贝方案，不知道它会丢失函数和 `undefined`、遇到循环引用抛错",
+      "followUps": "- 如果候选人答对了，可追问：`structuredClone` 和手写递归深拷贝在性能和能力上各有什么差异？\n- 如果候选人答错了，可引导：`Object.create(a)` 创建的对象和 `a` 是什么关系？修改新对象会影响 `a` 吗？",
+      "related": "- [FB-09-CO-B-005 什么是模块模式？它如何实现私有变量？](#FB-09-CO-B-005)\n- [FB-09-CO-B-001 什么是单例模式？请举一个前端应用场景。](#FB-09-CO-B-001)",
+      "resources": "- [MDN - Object.create()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create)\n- [MDN - structuredClone()](https://developer.mozilla.org/zh-CN/docs/Web/API/structuredClone)\n- [Refactoring Guru - Prototype](https://refactoringguru.cn/design-patterns/prototype)",
+      "oralAnswer": "> 原型模式就是拿一个现成对象当模板，通过克隆或派生得到新对象，适合创建成本高、配置复杂的场景。JS 里 `Object.create` 直接以某对象为原型创建新对象，浅拷贝用展开运算符，深拷贝用 `structuredClone`。要注意浅拷贝共享嵌套引用，`structuredClone` 不能克隆函数和 DOM，JSON 序列化深拷贝会丢函数和 undefined。\n\n---\n\n---\n\n<a id=\"FB-09-SC-B-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-014"
+    },
+    {
+      "id": "FB-09-SC-B-001",
+      "title": "用建造者模式设计一个链式调用的 HTTP 请求构造器。",
+      "type": "SC",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "建造者模式",
+        "链式调用",
+        "创建型模式",
+        "请求封装"
+      ],
+      "frequency": "medium",
+      "duration": "8-10 分钟",
+      "description": "业务中需要构造各种 HTTP 请求：URL、方法、请求头、查询参数、超时等配置项繁多且多为可选。请用建造者模式（Builder Pattern）设计一个支持链式调用的请求构造器，使调用方可以分步、可读地组装请求配置。",
+      "answer": "建造者模式将复杂对象的**构造过程分步化**，每一步返回构造器自身（`return this`）以支持链式调用，最后由 `build()` 产出最终对象。它适合\"参数多、大部分可选、组合方式灵活\"的场景。\n\n```js\nclass RequestBuilder {\n  constructor() {\n    this.config = { method: 'GET', headers: {}, query: {}, timeout: 10000 };\n  }\n  url(u) { this.config.url = u; return this; }\n  method(m) { this.config.method = m; return this; }\n  header(k, v) { this.config.headers[k] = v; return this; }\n  query(k, v) { this.config.query[k] = v; return this; }\n  timeout(ms) { this.config.timeout = ms; return this; }\n  build() {\n    const qs = new URLSearchParams(this.config.query).toString();\n    // 返回副本，避免外部修改影响构造器内部状态\n    return {\n      ...this.config,\n      headers: { ...this.config.headers },\n      url: qs ? `${this.config.url}?${qs}` : this.config.url\n    };\n  }\n}\n\nconst req = new RequestBuilder()\n  .url('/api/users')\n  .method('POST')\n  .header('Authorization', 'Bearer token')\n  .query('page', 1)\n  .timeout(5000)\n  .build();\n```\n\n设计要点：\n\n1. 每个链式方法必须 `return this`，否则链条中断。\n2. `build()` 返回副本而非内部引用，防止外部篡改。\n3. 默认值（如 `method: 'GET'`、`timeout`）在构造器初始化时给出，调用方只需覆盖差异项。\n\n实际项目中的对应物：Axios 的拦截器配置、不少 SDK 的链式 API（如 Supabase 的查询构造器）都体现了这一思想。",
+      "scoring": "- 模式落地（40%）：是否正确实现分步构造与链式调用（`return this`）\n- 健壮性（30%）：`build()` 是否返回副本、是否有默认值、查询参数拼接是否正确\n- 模式理解（30%）：能否说清建造者适用的场景（参数多、可选、组合灵活）与直接传大配置对象的取舍",
+      "mistakes": "- 链式方法忘记 `return this`，第二行链式调用就报 `undefined` 错误\n- `build()` 直接返回内部 `this.config` 引用，调用方拿到后继续修改，污染构造器状态",
+      "followUps": "- 如果候选人答对了，可追问：建造者模式和直接传一个大的 options 对象（如 Axios 的 config）相比，各自适合什么场景？\n- 如果候选人答错了，可引导：如果链式调用中某一环返回的不是 `this`，会发生什么？",
+      "related": "- [FB-09-CO-B-002 工厂模式的作用是什么？与直接使用 new 创建对象有何区别？](#FB-09-CO-B-002)\n- [FB-09-CO-B-014 什么是原型模式？JavaScript 中如何实现\"以对象为原型创建新对象\"？](#FB-09-CO-B-014)",
+      "resources": "- [Refactoring Guru - Builder](https://refactoringguru.cn/design-patterns/builder)",
+      "oralAnswer": "> 建造者模式把复杂对象的构造拆成一步步，每步返回 `this` 支持链式调用，最后 `build()` 产出结果，适合参数多且大多可选的场景。实现上每个方法修改内部配置后返回自身，`build()` 要做防御性拷贝并拼接好最终配置，比如把 query 对象序列化成查询字符串。Axios 配置、查询构造器都是这个思路。\n\n---\n\n---\n\n<a id=\"FB-09-CO-B-015\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-B-001"
+    },
+    {
+      "id": "FB-09-CO-B-015",
+      "title": "什么是外观模式？请举一个前端应用场景。",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "外观模式",
+        "结构型模式",
+        "统一入口",
+        "封装"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释外观模式（Facade Pattern）的核心思想，并举一个前端开发中的实际应用场景。",
+      "answer": "外观模式为一个复杂的子系统（多个模块、多个步骤、多个第三方 API）提供一个**统一、简化的高层入口**，调用方只需要面对一个简单接口，不需要了解子系统内部的协作细节。\n\n核心要点：\n\n1. 简化接口：把多步调用收敛成一个方法。\n2. 解耦：调用方只依赖外观层，子系统内部变化（换 SDK、调整流程）不影响上层。\n3. 不改变子系统能力：外观不做接口转换，只是更省事的\"前台\"。\n\n前端应用场景：\n\n- 封装埋点 SDK：内部要处理初始化、队列缓冲、批量上报、失败重试，对业务只暴露一个 `track(event, data)`。\n- 请求层封装：把 axios 实例配置、鉴权头注入、错误码归一化藏在 `request.get/post` 背后。\n- 跨端 API 统一：把 `wx.login` / 支付宝 `my.getAuthCode` 等平台差异封装成统一的 `login()`。\n\n```js\n// 内部子系统：队列、重试、批量发送\nconst tracker = (() => {\n  const queue = [];\n  function flush() { /* 批量上报 queue 并清空 */ }\n  function sendWithRetry(payload, times = 3) { /* 失败重试 */ }\n  return {\n    track(event, data) {\n      queue.push({ event, data, ts: Date.now() });\n      if (queue.length >= 10) flush();\n    }\n  };\n})();\n\n// 业务方只需一行\ntracker.track('click_buy', { skuId: 123 });\n```",
+      "scoring": "- 定义准确性（40%）：是否说明\"为复杂子系统提供简化统一入口\"\n- 举例恰当性（40%）：能否举出埋点封装、请求层封装等真实前端场景\n- 边界认知（20%）：是否知道外观只做简化、不做接口转换（与适配器区分）",
+      "mistakes": "- 把外观模式和适配器模式混为一谈：外观是\"简化\"接口，适配器是\"转换\"接口\n- 在外观层里塞入大量业务逻辑，把 Facade 写成新的上帝类，违背\"外观应保持单薄\"的初衷",
+      "followUps": "- 如果候选人答对了，可追问：外观层本身会不会变成新的耦合点？如何控制它的职责边界？\n- 如果候选人答错了，可引导：如果项目里调一个支付要先初始化 SDK、再签名、再下单、再唤起，你会怎么让业务方少写代码？",
+      "related": "- [FB-09-CO-A-001 适配器模式与外观模式有什么区别？](#FB-09-CO-A-001)\n- [FB-09-CO-A-016 代理、装饰器、适配器三种\"包装\"模式如何区分？](#FB-09-CO-A-016)",
+      "resources": "- [Refactoring Guru - Facade](https://refactoringguru.cn/design-patterns/facade)",
+      "oralAnswer": "> 外观模式就是给复杂子系统开一个简化的统一入口，调用方不用关心内部多步协作。前端最常见的例子是埋点 SDK 封装成 track 一个方法、请求层封装掉鉴权和错误码处理、跨端 API 统一成 login。注意外观只做简化不做接口转换，这是它和适配器的本质区别。\n\n---\n\n---\n\n<a id=\"FB-09-CA-B-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-015"
+    },
+    {
+      "id": "FB-09-CA-B-001",
+      "title": "分析下面 Proxy 代码的输出结果。",
+      "type": "CA",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "代理模式",
+        "ES6 Proxy",
+        "拦截器",
+        "代码分析"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "阅读以下代码，写出每一行的输出结果，并解释原因。\n\n```js\nconst target = { a: 1, b: 2 };\nconst p = new Proxy(target, {\n  get(t, key) {\n    console.log('get', key);\n    return key in t ? t[key] * 10 : undefined;\n  },\n  set(t, key, val) {\n    console.log('set', key, val);\n    t[key] = val * 2;\n    return true;\n  }\n});\n\nconsole.log(p.a);   // 第 1 处输出\nconsole.log(p.c);   // 第 2 处输出\np.b = 5;            // 第 3 处输出\nconsole.log(target.b); // 第 4 处输出\n```",
+      "answer": "输出依次为：\n\n```text\nget a\n10         // 即 console.log(p.a) 输出 10\nget c\nundefined\nset b 5\n10         // target.b 输出 10\n```\n\n逐行分析：\n\n1. `p.a`：触发 `get` 陷阱，先打印 `get a`；`'a' in t` 为真，返回 `1 * 10 = 10`。\n2. `p.c`：触发 `get`，打印 `get c`；`target` 上没有 `c`，返回 `undefined`。\n3. `p.b = 5`：触发 `set` 陷阱，打印 `set b 5`；实际写入 `t.b = 5 * 2 = 10`，并 `return true` 表示赋值成功。\n4. `target.b`：**代理的写操作落在了原对象上**，直接读 `target.b` 得到 `10`——说明 Proxy 不是副本，而是套在原对象外的拦截层。\n\n补充两个关键认知：\n\n- `set` 陷阱必须返回 truthy 值表示赋值成功；在严格模式（ES Module 默认）下返回 falsy 会抛 `TypeError`。\n- 对代理的所有读写都会经过陷阱，但直接操作 `target` 不经过——代理不\"保护\"原对象本身。",
+      "scoring": "- 输出正确（45%）：四处输出及陷阱日志顺序全部正确\n- 机制理解（35%）：是否理解 get/set 拦截、代理作用于原对象而非副本\n- 陷阱约定（20%）：是否知道 `set` 需返回 truthy，否则严格模式抛错",
+      "mistakes": "- 认为 `p.b = 5` 后 `target.b` 仍是 2，误以为代理是原对象的拷贝\n- 漏掉 `get c` 的日志输出，不知道读取不存在的属性同样会触发 get 陷阱",
+      "followUps": "- 如果候选人答对了，可追问：如果 `set` 里忘了 `return true`，在 ES Module 中会发生什么？\n- 如果候选人答错了，可引导：`new Proxy(target, ...)` 创建的是新对象还是 `target` 的包装？改代理会影响 `target` 吗？",
+      "related": "- [FB-09-CO-B-007 什么是代理模式？举一个前端应用场景。](#FB-09-CO-B-007)\n- [FB-09-CD-P-002 用 Proxy 实现一个简易的响应式系统。](#FB-09-CD-P-002)",
+      "resources": "- [MDN - Proxy](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Proxy)",
+      "oralAnswer": "> 输出是 `get a`、10、`get c`、undefined、`set b 5`、10。核心理解两点：一是读写代理对象都会触发对应陷阱，读不存在的属性也会触发 get；二是代理不是副本，陷阱里对 t 的写入落在原对象上，所以 target.b 变成 10。另外 set 陷阱要返回 truthy，否则严格模式下赋值会抛 TypeError。\n\n---\n\n---\n\n<a id=\"FB-09-CO-B-016\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CA-B-001"
+    },
+    {
+      "id": "FB-09-CO-B-016",
+      "title": "什么是中介者模式？它如何解决多对象之间的网状依赖？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "中介者模式",
+        "行为型模式",
+        "解耦",
+        "对象通信"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释中介者模式（Mediator Pattern）的核心思想：多个对象两两直接交互时会形成网状依赖，中介者模式如何改善这种结构？请举一个前端例子。",
+      "answer": "中介者模式引入一个**中介对象**，让原本互相直接引用的多个同事对象（Colleague）不再直接通信，而是各自只与中介者对话，由中介者集中协调交互逻辑。对象间的依赖关系从\"网状\"（N×N）变成\"星型\"（N×1）。\n\n经典类比：机场塔台——飞机之间不互相通话协调起降，全部听塔台调度。\n\n前端典型场景：**表单联动**。一个复杂表单里，\"是否开票\"勾选框影响发票类型、税号、发票抬头三个字段的显隐和校验规则；如果让每个字段互相监听，组件间会缠成一团。用中介者：\n\n```js\nclass FormMediator {\n  constructor() { this.fields = {}; }\n  register(name, field) {\n    this.fields[name] = field;\n    field.mediator = this;\n  }\n  notify(name, value) {\n    // 集中编排联动规则\n    if (name === 'needInvoice') {\n      const show = value === true;\n      ['invoiceType', 'taxNo', 'invoiceTitle'].forEach(k => {\n        this.fields[k].setVisible(show);\n        this.fields[k].setRequired(show);\n      });\n    }\n  }\n}\n```\n\n收益：每个字段组件只需 `this.mediator.notify('needInvoice', checked)`，不需要知道谁受影响；新增联动规则只改中介者一处。\n\n代价与边界：中介者集中了所有交互逻辑，联动规则多了之后中介者本身会膨胀成\"上帝对象\"，需要按业务域拆分中介者。发布订阅/EventBus 本质上也是一种广义的中介者。",
+      "scoring": "- 概念准确性（40%）：是否说清\"网状依赖 → 星型依赖、交互逻辑集中到中介者\"\n- 举例恰当性（35%）：表单联动、聊天室、塔台调度等例子是否贴切\n- 代价认知（25%）：是否提到中介者自身可能膨胀的风险",
+      "mistakes": "- 把中介者和观察者/发布订阅完全混为一谈，说不出\"中介者集中编排双向交互逻辑，而发布订阅只负责消息转发\"的差别\n- 认为引入中介者后同事对象\"完全解耦\"，忽略了所有对象仍然依赖中介者这一集中点",
+      "followUps": "- 如果候选人答对了，可追问：中介者模式和发布订阅模式有什么异同？\n- 如果候选人答错了，可引导：表单里 5 个字段两两联动，要维护多少条交互链路？引入中介者后变成多少条？",
+      "related": "- [FB-09-CO-B-003 观察者模式与发布订阅模式有什么区别？](#FB-09-CO-B-003)\n- [FB-09-CO-B-019 什么是上帝对象/上帝组件反模式？如何拆分？](#FB-09-CO-B-019)",
+      "resources": "- [Refactoring Guru - Mediator](https://refactoringguru.cn/design-patterns/mediator)",
+      "oralAnswer": "> 中介者模式引入一个中介对象，把多个对象之间的网状两两依赖收拢成星型结构，大家只跟中介者通信，由中介者集中编排交互逻辑，就像机场塔台调度飞机。前端典型场景是复杂表单联动：勾选\"开票\"影响多个字段的显隐和校验，规则全放中介者里，字段之间互不认识。代价是规则多了中介者本身会膨胀，需要按业务域拆分。\n\n---\n\n---\n\n<a id=\"FB-09-CA-B-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-016"
+    },
+    {
+      "id": "FB-09-CA-B-002",
+      "title": "指出下面代码的内存泄漏问题并修复。",
+      "type": "CA",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "观察者模式",
+        "内存泄漏",
+        "事件订阅",
+        "闭包"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "阅读以下代码。`mountPanel` 在每次路由进入页面时都会被调用，路由离开时没有任何额外处理。请指出其中存在的问题，并给出修复方案。\n\n```js\nclass DataStore {\n  constructor() { this.listeners = []; }\n  onChange(fn) { this.listeners.push(fn); }\n  emit(data) { this.listeners.forEach(fn => fn(data)); }\n}\nconst store = new DataStore();\n\nfunction mountPanel() {\n  const panel = { bigData: new Array(1e6).fill(0) };\n  store.onChange(() => {\n    console.log('panel 收到更新', panel.bigData.length);\n  });\n  return panel;\n}\n```",
+      "answer": "存在两个问题，根源相同：\n\n1. **内存泄漏**：`store` 是全局长生命周期对象，`onChange` 注册的回调通过闭包捕获了 `panel`（及其 100 万元素的 `bigData`）。路由离开后 `panel` 本应被回收，但 `store.listeners` 一直持有回调 → 回调持有 `panel`，每次进页面泄漏一份。\n2. **重复执行**：多次进入页面会注册多个回调，一次 `emit` 触发 N 次日志，且旧回调操作的是已卸载页面的数据（在真实场景中还伴随操作已卸载 DOM 的报错）。\n\n修复的核心是**提供注销机制，并在卸载时成对调用**：\n\n```js\nclass DataStore {\n  constructor() { this.listeners = new Set(); }\n  onChange(fn) {\n    this.listeners.add(fn);\n    return () => this.listeners.delete(fn); // 返回 off 函数\n  }\n  emit(data) { this.listeners.forEach(fn => fn(data)); }\n}\n\nfunction mountPanel() {\n  const panel = { bigData: new Array(1e6).fill(0) };\n  const off = store.onChange(() => {\n    console.log('panel 收到更新', panel.bigData.length);\n  });\n  return { panel, dispose: off }; // 路由离开时调用 dispose()\n}\n```\n\n工程实践中的等价手段：EventEmitter 的 `off/removeListener`；DOM 事件的 `AbortController`（`signal` 传入 `addEventListener`，卸载时 `abort()` 一次注销一批）；框架生命周期里成对书写 subscribe/unsubscribe（React `useEffect` 的清理函数、Vue `onUnmounted`）。判断口诀：**谁注册，谁注销；注册和注销要成对出现在同一处代码里**。",
+      "scoring": "- 问题定位（40%）：能否指出\"长生命周期对象持有回调 → 闭包捕获大对象 → 泄漏 + 重复执行\"这条因果链\n- 修复正确性（40%）：返回 off 函数/Set 存储/卸载时注销等方案正确可用\n- 工程迁移（20%）：能否联想到 AbortController、useEffect 清理函数等成对注销实践",
+      "mistakes": "- 只说\"有内存泄漏\"但归因为\"数组太大\"，没指出是 store 对回调的持有阻断了 GC\n- 修复时只暴露全局 `off()` 一次性清空所有监听，把其他页面/组件正常注册的监听也误删",
+      "followUps": "- 如果候选人答对了，可追问：WeakRef 能不能用于解决这个问题？它和显式注销各自的适用场景是什么？\n- 如果候选人答错了，可引导：路由离开后，`panel` 变量已经不在任何函数栈里了，为什么它占的内存还是释放不掉？",
+      "related": "- [FB-09-CO-B-003 观察者模式与发布订阅模式有什么区别？](#FB-09-CO-B-003)\n- [FB-09-CD-A-002 手写一个发布订阅事件总线（EventBus）。](#FB-09-CD-A-002)\n- [FB-09-SC-B-002 项目里 EventBus 被滥用，如何治理？](#FB-09-SC-B-002)",
+      "resources": "- [MDN - AbortController](https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController)\n- [MDN - 内存管理](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Memory_management)",
+      "oralAnswer": "> 问题是全局 store 一直持有注册的回调，回调闭包捕获了 panel 和大数组，路由离开后也无法回收，而且多次进页面会重复注册导致 emit 执行多次。修复关键是提供注销机制并成对调用：onChange 返回 off 函数，卸载时调用。工程上等价做法有 EventEmitter 的 off、AbortController 批量注销、useEffect 清理函数。口诀是谁注册谁注销。\n\n---\n\n---\n\n<a id=\"FB-09-CO-B-017\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CA-B-002"
+    },
+    {
+      "id": "FB-09-CO-B-017",
+      "title": "MVVM 中 ViewModel 的职责是什么？双向绑定有什么利与弊？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "MVVM",
+        "ViewModel",
+        "双向绑定",
+        "架构模式"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "MVVM 架构中 ViewModel 承担什么职责？它依赖的双向绑定机制给开发带来了什么便利，又有哪些代价？",
+      "answer": "MVVM 分为三层：Model（数据与业务逻辑）、View（界面）、**ViewModel（连接两者的桥梁）**。ViewModel 的职责：\n\n1. **暴露视图状态**：把 Model 加工成 View 可直接消费的数据形态（如把原始时间戳格式化成显示文本）。\n2. **接收视图指令**：把 View 的交互事件转成对 Model 的操作（如提交表单）。\n3. **维护同步**：通过数据绑定机制让 View 与 ViewModel 自动保持一致，开发者不再手动操作 DOM——这是它与 MVC 控制器最大的区别。\n\nVue 是最典型的体现：`data`/`ref` 是 ViewModel 状态，模板是 View，响应式系统 + `v-model` 完成双向同步。\n\n双向绑定的利：\n\n- 表单类场景开发效率极高，省去手动取值/赋值样板代码。\n- 视图与状态天然一致，杜绝\"改了数据忘了改 DOM\"这类 bug。\n\n双向绑定的弊：\n\n- **数据来源难追踪**：视图可以直接改数据，大型应用中一处数据变化可能来自多个入口，调试时链路不清晰。\n- **隐式依赖**：模板表达式里隐式依赖了很多状态，重构时难以评估影响面。\n- 滥用 `v-model` 层层穿透会让父子组件状态纠缠，破坏组件边界。\n\n实践建议：简单表单用双向绑定提效；跨层级、多入口的共享状态交给单向数据流（store）管理，双向绑定只留在叶子控件内。",
+      "scoring": "- ViewModel 职责（40%）：能否说清状态加工、指令转发、同步维护三项职责\n- 利弊分析（40%）：双向绑定的效率收益与可追踪性、隐式依赖代价\n- 框架映射（20%）：能否对应到 Vue 的响应式 + v-model 机制",
+      "mistakes": "- 认为 `v-model` 是\"数据真的双向流动\"，不知道它只是 `:value` + `@input` 的语法糖，数据流仍然是单向的（父传子、子通过事件通知父）\n- 把 ViewModel 说成\"替代 Controller 的胖逻辑层\"，把所有业务逻辑堆进组件的 setup 里",
+      "followUps": "- 如果候选人答对了，可追问：既然 Vue 支持双向绑定，为什么大型应用还要引入 Pinia 做单向数据流？\n- 如果候选人答错了，可引导：Vue 里子组件用 `v-model` 改了值，父组件的数据是怎么更新的？中间经过了谁？",
+      "related": "- [FB-09-CO-B-006 MVC、MVP、MVVM 三者有什么区别？](#FB-09-CO-B-006)\n- [FB-09-CO-A-018 Flux 单向数据流相比 MVVM 解决了什么问题？](#FB-09-CO-A-018)",
+      "resources": "- [Vue 官方文档 - 组件 v-model](https://cn.vuejs.org/guide/components/v-model.html)\n- [微软文档 - MVVM 模式](https://learn.microsoft.com/zh-cn/dotnet/architecture/maui/mvvm)",
+      "oralAnswer": "> ViewModel 是 View 和 Model 之间的桥梁：把 Model 加工成视图可用的状态、接收视图指令转给 Model、通过数据绑定自动保持同步，省去手动操作 DOM。双向绑定让表单开发极快、视图状态天然一致，但代价是数据来源难追踪、模板隐式依赖多。注意 v-model 只是 value 加 input 事件的语法糖，数据流本质仍是单向的。实践上双向绑定留在叶子控件，共享状态交给单向数据流。\n\n---\n\n---\n\n<a id=\"FB-09-CO-B-018\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-017"
+    },
+    {
+      "id": "FB-09-CO-B-018",
+      "title": "React 高阶组件（HOC）体现了哪种设计模式？使用时有哪些坑？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "React",
+        "高阶组件",
+        "装饰器模式",
+        "横切关注点"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "React 的高阶组件（Higher-Order Component）是什么？它体现了哪种设计模式的思想？使用时有哪些常见注意事项？",
+      "answer": "HOC 是一个**接收组件、返回增强后新组件的函数**：\n\n```jsx\nfunction withAuth(Wrapped) {\n  return function Enhanced(props) {\n    const { isLogin } = useUser();\n    if (!isLogin) return <Navigate to=\"/login\" />;\n    return <Wrapped {...props} />;\n  };\n}\nconst AdminPage = withAuth(AdminPageRaw);\n```\n\n模式归属：它主要体现**装饰器模式**——不修改原组件、保持组件接口（props 契约）不变，在外层动态附加职责（权限校验、日志、数据注入）；React 官方文档也明确说 HOC 是\"组合而非继承\"。由于它也拦截了对原组件的渲染时机（如不登录时直接重定向、不渲染原组件），带有一些**代理模式**控制访问的色彩。Redux 的 `connect`、React Router 曾经的 `withRouter` 都是经典 HOC。\n\n使用的坑：\n\n1. **不要在 render 函数内部创建 HOC**：`render() { const C = withLog(X); return <C/> }` 会导致每次渲染生成新组件类型，React 视为不同类型而**卸载重建整棵子树**，状态丢失且性能极差。\n2. **静态方法/属性丢失**：包装后原组件上的静态方法不会自动带到新组件上，需要手动拷贝（如 `hoist-non-react-statics`）。\n3. **ref 不穿透**：`ref` 默认指向包装组件而非被包装组件，需要 `forwardRef` 转发。\n4. **props 覆盖冲突**：多层 HOC 注入同名 props 会互相覆盖，嵌套过深形成\"wrapper hell\"。\n\n这些痛点（嵌套地狱、props 来源不清晰）正是 Hooks 兴起后 HOC 在新代码中逐渐减少的原因。",
+      "scoring": "- 定义与代码（35%）：能否准确定义并写出正确的 HOC\n- 模式归属（30%）：能否指出装饰器模式为主、保持接口、动态增强的对应关系\n- 坑位认知（35%）：render 内创建 HOC、ref 不穿透、静态属性丢失至少说出两个",
+      "mistakes": "- 在 render 内部调用 HOC 生成组件，导致子树反复卸载重挂载，还不理解为什么输入框每敲一个字就失焦\n- 认为 HOC 会修改原组件本身，说不出\"纯函数包装、不侵入原组件\"这一装饰器本质",
+      "followUps": "- 如果候选人答对了，可追问：HOC 和自定义 Hook 各自适合复用什么类型的逻辑？\n- 如果候选人答错了，可引导：`withAuth(A)(B)` 这种调用形式，和装饰器模式里\"装饰器包裹组件\"的结构对应得上吗？",
+      "related": "- [FB-09-CO-B-008 什么是装饰器模式？它有什么优势？](#FB-09-CO-B-008)\n- [FB-09-CA-A-003 分析下面 HOC 代码的 props 合并结果与执行顺序](#FB-09-CA-A-003)\n- [FB-09-SC-A-008 React/Vue 逻辑复用方案如何演进与选型？](#FB-09-SC-A-008)",
+      "resources": "- [React 官方文档 - 高阶组件](https://zh-hans.react.dev/reference/react/Component#alternatives)",
+      "oralAnswer": "> HOC 是接收组件返回新组件的函数，主要体现装饰器模式：不改原组件、保持 props 接口、动态附加职责，比如权限校验、日志、connect 注入数据。坑有四个：不能在 render 里创建 HOC，否则每次渲染生成新组件类型导致子树卸载重建；静态方法丢失需要 hoist；ref 不穿透要 forwardRef；多层嵌套会形成 wrapper hell。这些痛点也是 Hooks 兴起后 HOC 减少的原因。\n\n---\n\n---\n\n<a id=\"FB-09-SC-B-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-018"
+    },
+    {
+      "id": "FB-09-SC-B-002",
+      "title": "项目里全局事件总线（EventBus）被滥用，如何治理？",
+      "type": "SC",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "反模式",
+        "EventBus",
+        "事件总线",
+        "组件通信"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "接手一个项目，发现全局 EventBus 上有 200 多个事件名，组件间大量用 `bus.emit/on` 通信：数据流向完全无法从代码结构看出，改一个事件名全局搜不到引用（字符串拼接事件名），卸载组件忘了 `off` 导致重复执行。请给出治理方案。",
+      "answer": "先定性：EventBus 本身不是坏模式，**滥用**才是反模式——它绕过了组件层级和类型系统，把显式的数据流变成\"隔空通信\"，破坏了可追踪性。\n\n治理分四步：\n\n1. **划定合法使用范围**：EventBus 只用于真正跨模块、跨层级的低耦合通知（如\"登录态失效，全应用跳转登录页\"）。父子通信用 props/emit，跨层级共享状态用 store 或 provide/inject——先把**误用的场景迁回正规渠道**，通常能砍掉大半事件。\n2. **事件名收敛与类型化**：事件名集中定义为常量/枚举，用 TypeScript 给 EventBus 加类型映射，发错事件名、传错载荷直接编译报错：\n\n```ts\ntype Events = {\n  'user:logout': void;\n  'cart:changed': { count: number };\n};\n// emit('user:logout') 之外的调用无法通过编译\n```\n\n3. **生命周期托管**：封装带自动注销的订阅 API（如 Vue 的 `useEventBus` 在 `onUnmounted` 时自动 off；React 在 `useEffect` 返回清理函数），从机制上消灭\"忘 off\"。\n4. **防新增**：把存量事件登记造册，lint 规则或 Code Review 检查清单禁止新增未登记的事件名，让总量只减不增。\n\n预期效果：事件数量收敛到个位数、每个事件有明确的生产者/消费者文档、无泄漏。",
+      "scoring": "- 问题定性（25%）：能否说清滥用破坏了数据流可追踪性与类型安全\n- 渠道归位（30%）：是否提出把误用场景迁回 props/emit、store、provide/inject\n- 机制建设（30%）：事件名类型化、自动注销、防新增流程至少覆盖两项\n- 落地节奏（15%）：是否考虑存量收敛而非一刀切",
+      "mistakes": "- 激进地把 EventBus 整个删掉，跨模块通知改回后被迫引入更深的 prop drilling 或全局 store 污染\n- 只做事件名常量化就宣布治理完成，泄漏问题（未注销）和新增失控制度都没解决",
+      "followUps": "- 如果候选人答对了，可追问：哪些场景你认为 EventBus 是合理甚至必要的？\n- 如果候选人答错了，可引导：如果不用 EventBus，\"登录失效后通知全应用所有模块清理本地状态\"你会怎么实现？",
+      "related": "- [FB-09-CD-A-002 手写一个发布订阅事件总线（EventBus）。](#FB-09-CD-A-002)\n- [FB-09-CA-B-002 指出下面代码的内存泄漏问题并修复](#FB-09-CA-B-002)\n- [FB-09-CO-P-003 前端开发中有哪些常见的设计反模式？](#FB-09-CO-P-003)",
+      "resources": "- [Vue 官方文档 - 事件总线相关讨论（provide/inject）](https://cn.vuejs.org/guide/components/provide-inject.html)",
+      "oralAnswer": "> EventBus 本身不坏，滥用才坏——它绕过组件层级和类型系统，让数据流变成隔空通信。治理四步：一是划范围，只留真正跨模块的通知，误用的迁回 props/emit、store；二是事件名集中定义并用 TS 类型映射，发错名字编译报错；三是封装自动注销的订阅 API，从机制上消灭忘 off；四是存量登记、新增走评审，总量只减不增。切忌一刀切全删，跨模块通知还得有出路。\n\n---\n\n---\n\n<a id=\"FB-09-CO-B-019\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-B-002"
+    },
+    {
+      "id": "FB-09-CO-B-019",
+      "title": "什么是上帝对象/上帝组件反模式？如何拆分？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "反模式",
+        "上帝对象",
+        "单一职责",
+        "组件拆分"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "什么是\"上帝对象/上帝组件\"（God Object）反模式？它有哪些典型症状？拿到一个 2000 行的页面组件，你的拆分思路是什么？",
+      "answer": "上帝对象指一个类/组件**包揽了太多职责**：知道太多、做得太多，系统中大量逻辑都要经过它。它违反单一职责原则，是\"低内聚\"的极端形态。\n\n典型症状（前端组件版）：\n\n- 单文件上千行，state 几十个，props 一长串。\n- 一个组件同时负责取数、权限判断、表单校验、埋点上报、多种 UI 区块渲染。\n- 改任何小需求都要动这个文件，多人协作冲突不断；无法单独测试其中任何一块。\n\n拆分思路（按职责而非按行数切）：\n\n1. **逻辑抽离**：数据获取、校验规则、埋点逻辑抽成自定义 Hook / 独立函数（它们可以单独单测）。\n2. **UI 分区**：按视觉区块拆展示子组件，每个子组件只接收自己需要的 props。\n3. **状态归位**：只有子组件自己用的状态下放到子组件；跨区块共享的状态才留在父级或进 store，避免\"所有状态都堆在顶层\"。\n4. 参考容器/展示组件分层思想，让\"数据逻辑层\"与\"渲染层\"各司其职。\n\n要避免的极端：**碎片化拆分**——拆出几十个只有几行 JSX、彼此靠大量 props 隧道串联的组件，复杂度没有消失只是搬家。拆分的检验标准是\"每块能否独立理解、独立测试、独立修改\"，而不是文件行数。",
+      "scoring": "- 反模式识别（35%）：能否说清上帝对象违反单一职责、是低内聚的极端\n- 症状列举（30%）：行数、state 数量、多职责混合、协作冲突等症状是否具体\n- 拆分方法（35%）：逻辑抽 Hook、UI 分区、状态归位是否成体系，是否提到过度拆分的风险",
+      "mistakes": "- 只按\"文件太长\"机械切分，把 2000 行切成 20 个互相缠绕的小文件，职责边界没重新划分\n- 拆分时把所有子组件需要的状态全部保留在顶层，制造严重的 props drilling",
+      "followUps": "- 如果候选人答对了，可追问：拆分后子组件需要修改父组件的状态，你会用哪些方式传递，各自适用什么场景？\n- 如果候选人答错了，可引导：这个组件的单元测试为什么难写？难写的点往往就是职责混杂的点。",
+      "related": "- [FB-09-SC-A-006 在 React 项目中如何落地 Container/Presentational 分层？](#FB-09-SC-A-006)\n- [FB-09-CO-P-003 前端开发中有哪些常见的设计反模式？](#FB-09-CO-P-003)\n- [FB-09-CO-B-009 什么是 SOLID 原则？](#FB-09-CO-B-009)",
+      "resources": "- [Refactoring Guru - 大型类（Large Class）坏味道](https://refactoringguru.cn/refactoring/smells/large-class)",
+      "oralAnswer": "> 上帝对象就是一个组件知道太多、做得太多，违反单一职责。症状是单文件上千行、几十个 state、取数校验埋点渲染全包、改什么都得动它。拆分要按职责不是按行数：逻辑抽成自定义 Hook、UI 按区块拆展示组件、状态该下放的下放该共享的才留顶层。检验标准是每块能独立理解、测试、修改，警惕为了拆而拆造成 props 隧道的碎片化。\n\n---\n\n---",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-019"
+    },
+    {
+      "id": "FB-09-CD-A-001",
+      "title": "手写一个单例模式，并考虑延迟初始化与线程安全。",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "单例模式",
+        "懒加载",
+        "闭包",
+        "ES6 Class"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请用 JavaScript 手写一个单例模式，要求：\n1. 延迟初始化（首次使用时创建实例）。\n2. 多次创建返回同一个实例。\n3. 讨论前端场景下是否需要考虑线程安全。",
+      "answer": "方案一：闭包 + 立即执行函数\n\n```js\nconst Singleton = (function() {\n  let instance = null;\n  function createInstance() {\n    return { data: {} };\n  }\n  return function() {\n    if (!instance) instance = createInstance();\n    return instance;\n  };\n})();\n```\n\n方案二：ES6 Class + 静态属性\n\n```js\nclass Singleton {\n  static instance = null;\n  constructor() {\n    if (Singleton.instance) return Singleton.instance;\n    this.data = {};\n    Singleton.instance = this;\n  }\n}\n\nconst a = new Singleton();\nconst b = new Singleton();\nconsole.log(a === b); // true\n```\n\n方案三：getter 方式（更优雅）\n\n```js\nclass Singleton {\n  static getInstance() {\n    if (!Singleton.instance) {\n      Singleton.instance = new Singleton();\n    }\n    return Singleton.instance;\n  }\n}\n```\n\n线程安全：\n\n- 浏览器端 JavaScript 单线程执行，通常无需考虑线程安全。\n- Node.js 中若存在异步初始化（如读取配置文件、连接数据库），需用锁或 `Promise` 防止重复创建。\n\n```js\nclass Singleton {\n  static initPromise = null;\n  static async getInstanceAsync() {\n    if (Singleton.instance) return Singleton.instance;\n    if (!Singleton.initPromise) {\n      Singleton.initPromise = this.createAsync();\n    }\n    Singleton.instance = await Singleton.initPromise;\n    return Singleton.instance;\n  }\n}\n```",
+      "scoring": "- 写出基础单例实现（40%）\n- 体现延迟初始化（20%）\n- 讨论线程/异步安全（20%）\n- 代码风格与可维护性（20%）",
+      "mistakes": "- 未处理 `new Singleton()` 和 `Singleton.getInstance()` 混用\n- 忽略异步初始化时的竞态条件",
+      "followUps": "- 如何破坏单例？如何防止通过反射/序列化破坏？\n- 单例模式和 DI 容器中的单例作用域有什么区别？",
+      "related": "- [FB-09-CO-B-001 什么是单例模式](#FB-09-CO-B-001)",
+      "resources": "- [Refactoring Guru - Singleton](https://refactoringguru.cn/design-patterns/singleton)",
+      "oralAnswer": "> 方案一：闭包 + 立即执行函数 方案二：ES6 Class + 静态属性 方案三：getter 方式（更优雅） - 浏览器端 JavaScript 单线程执行，通常无需考虑线程安全。\n\n---\n\n<a id=\"FB-09-CD-A-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-A-001"
+    },
+    {
+      "id": "FB-09-CD-A-002",
+      "title": "手写一个发布订阅事件总线（EventBus）。",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "发布订阅",
+        "EventBus",
+        "事件总线",
+        "手写代码"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请实现一个发布订阅事件总线 `EventBus`，支持 `on`、`off`、`emit`、`once` 方法，并考虑内存泄漏问题。",
+      "answer": "```js\nclass EventBus {\n  constructor() {\n    this.events = new Map();\n  }\n\n  on(event, cb) {\n    if (!this.events.has(event)) this.events.set(event, new Set());\n    this.events.get(event).add(cb);\n    return () => this.off(event, cb); // 返回取消订阅函数\n  }\n\n  once(event, cb) {\n    const wrapper = (...args) => {\n      cb(...args);\n      this.off(event, wrapper);\n    };\n    this.on(event, wrapper);\n  }\n\n  off(event, cb) {\n    if (!this.events.has(event)) return;\n    const callbacks = this.events.get(event);\n    callbacks.delete(cb);\n    if (callbacks.size === 0) this.events.delete(event);\n  }\n\n  emit(event, ...args) {\n    if (!this.events.has(event)) return;\n    this.events.get(event).forEach(cb => cb(...args));\n  }\n}\n```\n\n使用示例：\n\n```js\nconst bus = new EventBus();\nconst unsubscribe = bus.on('login', user => console.log(user.name));\nbus.emit('login', { name: 'Tom' }); // Tom\nunsubscribe();\n```\n\n内存泄漏注意：\n\n1. 组件卸载时取消订阅。\n2. `once` 应确保回调执行后自动移除。\n3. 避免在闭包中持有对大对象的长期引用。",
+      "scoring": "- 实现 on/emit/off/once（50%）\n- 使用合适数据结构（Map/Set）（20%）\n- 考虑内存泄漏与取消订阅（30%）",
+      "mistakes": "- 用数组存储回调，off 时删除引用不一致的函数\n- `once` 实现中移除的是原函数而非 wrapper\n- 未返回取消订阅函数",
+      "followUps": "- 如何实现命名空间或通配符事件？\n- 如果事件回调抛出异常，如何不影响其他回调？",
+      "related": "- [FB-09-CO-B-003 观察者模式与发布订阅模式区别](#FB-09-CO-B-003)",
+      "resources": "- [Node.js Events](https://nodejs.org/api/events.html)",
+      "oralAnswer": "> 组件卸载时取消订阅。 once 应确保回调执行后自动移除。 避免在闭包中持有对大对象的长期引用。\n\n---\n\n<a id=\"FB-09-CD-A-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-A-002"
+    },
+    {
+      "id": "FB-09-CD-A-003",
+      "title": "用策略模式重构一段复杂条件判断代码。",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "策略模式",
+        "重构",
+        "条件分支",
+        "开闭原则"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "下面是一段根据会员等级计算折扣的代码，请用策略模式重构：\n\n```js\nfunction getDiscount(level, price) {\n  if (level === 'normal') return price * 0.95;\n  if (level === 'vip') return price * 0.8;\n  if (level === 'svip') return price * 0.7;\n  return price;\n}\n```",
+      "answer": "核心思路：将每种折扣算法封装为独立策略，由上下文选择策略。\n\n```js\nconst discountStrategies = {\n  normal: price => price * 0.95,\n  vip: price => price * 0.8,\n  svip: price => price * 0.7,\n  default: price => price\n};\n\nfunction getDiscount(level, price) {\n  const strategy = discountStrategies[level] || discountStrategies.default;\n  return strategy(price);\n}\n```\n\n更完整的面向对象实现：\n\n```js\nclass DiscountContext {\n  constructor(strategy) {\n    this.strategy = strategy;\n  }\n  setStrategy(strategy) { this.strategy = strategy; }\n  execute(price) { return this.strategy(price); }\n}\n\nconst strategies = {\n  normal: price => price * 0.95,\n  vip: price => price * 0.8,\n  svip: price => price * 0.7\n};\n\nconst ctx = new DiscountContext(strategies.normal);\nconsole.log(ctx.execute(100)); // 95\nctx.setStrategy(strategies.vip);\nconsole.log(ctx.execute(100)); // 80\n```\n\n收益：\n\n1. 新增等级只需添加策略，无需修改 `getDiscount`。\n2. 策略可独立测试。\n3. 消除冗长 `if/else`。",
+      "scoring": "- 正确分离策略与上下文（40%）\n- 体现开闭原则（30%）\n- 代码可扩展性（30%）",
+      "mistakes": "- 只是把 `if/else` 换成 `switch`\n- 策略函数签名不统一",
+      "followUps": "- 如果折扣策略需要额外的上下文（如商品类别、活动规则），如何设计？\n- 策略模式和状态模式有什么异同？",
+      "related": "- [FB-09-CO-B-004 策略模式主要解决什么问题](#FB-09-CO-B-004)",
+      "resources": "- [Refactoring Guru - Strategy](https://refactoringguru.cn/design-patterns/strategy)",
+      "oralAnswer": "> 核心思路：将每种折扣算法封装为独立策略，由上下文选择策略。 更完整的面向对象实现： 新增等级只需添加策略，无需修改 getDiscount。 消除冗长 if/else。\n\n---\n\n<a id=\"FB-09-CO-A-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-A-003"
+    },
+    {
+      "id": "FB-09-CO-A-001",
+      "title": "适配器模式与外观模式有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "适配器模式",
+        "外观模式",
+        "接口转换",
+        "简化接口"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请比较适配器模式（Adapter Pattern）与外观模式（Facade Pattern）的异同。",
+      "answer": "两者都是结构型模式，都涉及对现有接口的包装，但目的不同。\n\n| 维度 | 适配器模式 | 外观模式 |\n|------|-----------|---------|\n| 目的 | 转换接口，使不兼容的接口能协同工作 | 简化复杂子系统的接口 |\n| 关注点 | 接口兼容性 | 接口易用性 |\n| 是否改变原接口 | 是，进行转换 | 否，只是提供更高层抽象 |\n| 典型场景 | 第三方库接口统一、旧系统迁移 | 复杂 SDK 封装、子系统入口 |\n\n前端示例：\n\n适配器模式：\n```js\n// 旧 API 返回 snake_case，新组件期望 camelCase\nfunction userAdapter(oldUser) {\n  return {\n    userId: oldUser.user_id,\n    userName: oldUser.user_name\n  };\n}\n```\n\n外观模式：\n```js\n// 封装复杂的微信/支付宝/银联支付调用\nconst PaymentFacade = {\n  pay(type, order) {\n    if (type === 'wechat') WechatSDK.pay(order);\n    if (type === 'alipay') AlipaySDK.pay(order);\n  }\n};\n```",
+      "scoring": "- 准确说清两者目的（40%）\n- 对比接口转换 vs 简化接口（30%）\n- 能举前端示例（30%）",
+      "mistakes": "- 将两者混为一谈\n- 认为外观模式也做接口转换",
+      "followUps": "- 适配器模式和代理模式有什么区别？\n- 外观模式是否违反单一职责原则？",
+      "related": "",
+      "resources": "- [Refactoring Guru - Adapter](https://refactoringguru.cn/design-patterns/adapter)\n- [Refactoring Guru - Facade](https://refactoringguru.cn/design-patterns/facade)",
+      "oralAnswer": "> 两者都是结构型模式，都涉及对现有接口的包装，但目的不同。 | 维度 | 适配器模式 | 外观模式 | |------|-----------|---------| | 目的 | 转换接口，使不兼容的接口能协同工作 | 简化复杂子系统的接口 |\n\n---\n\n<a id=\"FB-09-CO-A-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-001"
+    },
+    {
+      "id": "FB-09-CO-A-002",
+      "title": "命令模式的核心思想是什么？适合什么场景？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "命令模式",
+        "撤销重做",
+        "请求封装",
+        "行为型模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释命令模式（Command Pattern）的核心思想，并说明它适合解决哪些前端场景问题。",
+      "answer": "命令模式将请求封装为一个对象，从而可以用不同的请求、队列或日志来参数化其他对象，同时支持可撤销操作。\n\n核心角色：\n\n1. Command（命令接口）：定义执行和撤销方法。\n2. ConcreteCommand（具体命令）：封装具体请求。\n3. Invoker（调用者）：负责执行命令。\n4. Receiver（接收者）：真正执行操作的实体。\n\n适合场景：\n\n1. 撤销/重做（Undo/Redo）。\n2. 宏命令（批量执行）。\n3. 请求队列与延迟执行。\n4. 操作日志与回放。\n\n前端应用：\n\n- 富文本编辑器撤销重做。\n- 图形编辑器操作历史。\n- 表单分步提交与回滚。\n\n```js\nclass Command {\n  execute() {}\n  undo() {}\n}\n\nclass AddCommand extends Command {\n  constructor(receiver, value) {\n    super();\n    this.receiver = receiver;\n    this.value = value;\n  }\n  execute() { this.receiver.add(this.value); }\n  undo() { this.receiver.sub(this.value); }\n}\n```",
+      "scoring": "- 说清命令模式核心思想（40%）\n- 说明角色划分（30%）\n- 举出前端场景（30%）",
+      "mistakes": "- 把命令模式简单理解为函数回调\n- 忽略 undo 能力",
+      "followUps": "- 如何实现无限撤销/重做历史栈？\n- 命令模式和策略模式有什么区别？",
+      "related": "- [FB-09-CD-A-004 手写一个支持撤销的命令模式](#FB-09-CD-A-004)",
+      "resources": "- [Refactoring Guru - Command](https://refactoringguru.cn/design-patterns/command)",
+      "oralAnswer": "> 命令模式将请求封装为一个对象，从而可以用不同的请求、队列或日志来参数化其他对象，同时支持可撤销操作。 Command（命令接口）：定义执行和撤销方法。 ConcreteCommand（具体命令）：封装具体请求。 Invoker（调用者）：负责执行命令。\n\n---\n\n<a id=\"FB-09-CD-A-004\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-002"
+    },
+    {
+      "id": "FB-09-CD-A-004",
+      "title": "手写一个迭代器模式，实现自定义集合遍历。",
+      "type": "CD",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "迭代器模式",
+        "Symbol.iterator",
+        "生成器",
+        "遍历"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请实现一个自定义集合 `BookShelf`，支持 `for...of` 遍历，并体现迭代器模式的核心思想。",
+      "answer": "迭代器模式提供一种方法顺序访问聚合对象中的各个元素，而无需暴露其内部表示。\n\n```js\nclass BookShelf {\n  constructor() {\n    this.books = [];\n  }\n  add(book) { this.books.push(book); }\n  get length() { return this.books.length; }\n  get(index) { return this.books[index]; }\n\n  *[Symbol.iterator]() {\n    for (let i = 0; i < this.books.length; i++) {\n      yield this.books[i];\n    }\n  }\n}\n\nconst shelf = new BookShelf();\nshelf.add('JavaScript');\nshelf.add('Design Patterns');\n\nfor (const book of shelf) {\n  console.log(book);\n}\n```\n\n不使用生成器的版本：\n\n```js\nclass BookShelf {\n  // ...\n  [Symbol.iterator]() {\n    let index = 0;\n    return {\n      next: () => ({\n        value: this.books[index],\n        done: index++ >= this.books.length\n      })\n    };\n  }\n}\n```\n\n核心收益：\n\n1. 遍历逻辑与集合内部结构解耦。\n2. 统一遍历接口。\n3. 支持多种遍历策略（正序、倒序、过滤）。",
+      "scoring": "- 实现 Symbol.iterator（40%）\n- 体现迭代器模式思想（30%）\n- 代码简洁可用（30%）",
+      "mistakes": "- 直接返回数组迭代器，未封装自定义逻辑\n- 生成器与普通迭代器对象混淆",
+      "followUps": "- 如何同时提供正序和倒序迭代器？\n- ES6 的 Map、Set 迭代器有什么区别？",
+      "related": "",
+      "resources": "- [MDN - Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)",
+      "oralAnswer": "> 迭代器模式提供一种方法顺序访问聚合对象中的各个元素，而无需暴露其内部表示。 不使用生成器的版本： 遍历逻辑与集合内部结构解耦。 支持多种遍历策略（正序、倒序、过滤）。\n\n---\n\n<a id=\"FB-09-CO-A-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-A-004"
+    },
+    {
+      "id": "FB-09-CO-A-003",
+      "title": "什么是依赖注入？它解决了什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "依赖注入",
+        "DI",
+        "IoC",
+        "控制反转",
+        "解耦"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释依赖注入（Dependency Injection, DI）的概念，以及它解决了什么问题。",
+      "answer": "依赖注入是实现控制反转（IoC）的一种具体方式。对象不自己创建依赖，而是由外部容器将依赖注入进来。\n\n核心思想：\n\n1. 依赖倒置：高层模块不应依赖低层模块，二者都应依赖抽象。\n2. 控制反转：将对象创建和组装的控制权交给容器/框架。\n3. 依赖注入：通过构造函数、属性或方法将依赖传入。\n\n解决的问题：\n\n1. 降低模块间耦合。\n2. 便于单元测试（可注入 Mock）。\n3. 提高代码可替换性和可扩展性。\n\n前端示例：\n\n```js\n// 不推荐\nclass UserService {\n  constructor() {\n    this.api = new HttpClient(); // 强耦合\n  }\n}\n\n// 推荐：依赖注入\nclass UserService {\n  constructor(api) {\n    this.api = api;\n  }\n}\n```\n\nAngular 内置 DI 系统；React 中通过 props 注入依赖或 Context 提供服务。",
+      "scoring": "- 说清 DI 与 IoC 关系（40%）\n- 说明解决的问题（30%）\n- 能举前端示例（30%）",
+      "mistakes": "- 把 DI 和 IoC 完全等同\n- 认为 DI 只存在于后端/Angular",
+      "followUps": "- 构造函数注入、Setter 注入、接口注入各有什么优缺点？\n- 依赖注入容器如何管理生命周期（singleton、transient、scoped）？",
+      "related": "",
+      "resources": "- [Angular - Dependency Injection](https://angular.io/guide/dependency-injection)",
+      "oralAnswer": "> 依赖注入是实现控制反转（IoC）的一种具体方式。 对象不自己创建依赖，而是由外部容器将依赖注入进来。 依赖倒置：高层模块不应依赖低层模块，二者都应依赖抽象。 控制反转：将对象创建和组装的控制权交给容器/框架。\n\n---\n\n<a id=\"FB-09-CO-A-004\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-003"
+    },
+    {
+      "id": "FB-09-CO-A-004",
+      "title": "为什么常说\"组合优于继承\"？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "组合",
+        "继承",
+        "HAS-A",
+        "IS-A",
+        "代码复用"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释\"组合优于继承\"（Composition over Inheritance）的含义，并说明在前端开发中如何实践。",
+      "answer": "\"组合优于继承\"是面向对象设计的重要原则。组合表示\"有一个\"（HAS-A）关系，继承表示\"是一个\"（IS-A）关系。当行为需要复用时，优先通过组合实现，而不是扩展继承链。\n\n继承的问题：\n\n1. 紧耦合：子类依赖父类实现细节。\n2. 脆弱基类：修改父类可能意外破坏子类。\n3. 组合爆炸：多重继承导致类层次复杂。\n4. 不灵活：运行时无法更改行为。\n\n组合的优势：\n\n1. 运行时动态替换行为（策略模式）。\n2. 类层次扁平，职责单一。\n3. 更容易测试和复用。\n\n前端实践：\n\n- React：优先使用 props 组合而非 HOC 嵌套过深。\n- Vue：使用组合式函数（Composables）复用逻辑。\n- 组件库：将按钮、图标、loading 状态等作为 props 组合，而非通过继承扩展。\n\n```js\n// 组合示例\nfunction FlyBehavior() { /* ... */ }\nfunction Duck(behavior) { this.behavior = behavior; }\nDuck.prototype.move = function() { this.behavior.fly(); };\n```",
+      "scoring": "- 说清 HAS-A vs IS-A（30%）\n- 列举继承的缺点（30%）\n- 结合前端框架说明实践（40%）",
+      "mistakes": "- 认为继承完全不能用\n- 把组合简单等同于\"传递 props\"",
+      "followUps": "- 什么场景下继承仍然更合适？\n- React 的 HOC、Render Props、Hooks 分别体现了哪种设计思想？",
+      "related": "- [FB-09-SC-R-002 重构继承过深的组件体系到组合](#FB-09-SC-R-002)",
+      "resources": "- [Refactoring Guru - Composition over Inheritance](https://refactoringguru.cn/design-patterns/composite)",
+      "oralAnswer": "> \"组合优于继承\"是面向对象设计的重要原则。 组合表示\"有一个\"（HAS-A）关系，继承表示\"是一个\"（IS-A）关系。 当行为需要复用时，优先通过组合实现，而不是扩展继承链。 紧耦合：子类依赖父类实现细节。\n\n---\n<a id=\"FB-09-CO-A-007\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-004"
+    },
+    {
+      "id": "FB-09-CO-A-007",
+      "title": "适配器模式在前端如何应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "适配器模式",
+        "接口适配",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请举一个前端使用适配器模式的例子。",
+      "answer": "一句话回答：适配器模式把一个接口转换成调用方期望的另一个接口，前端最典型的应用是统一请求层和第三方 SDK 的防腐层。\n\n典型应用场景：\n\n1. 统一请求层：业务代码只面向自定义 `HttpClient` 接口，底层可切换 axios / fetch / 小程序 `wx.request`，换库不改业务代码。\n\n```js\nclass AxiosAdapter {\n  async request({ url, method = 'GET', data }) {\n    const res = await axios({ url, method, data });\n    return res.data;\n  }\n}\nclass FetchAdapter {\n  async request({ url, method = 'GET', data }) {\n    const res = await fetch(url, {\n      method,\n      body: data ? JSON.stringify(data) : undefined\n    });\n    return res.json();\n  }\n}\n```\n\n2. 数据防腐层：老接口返回 `snake_case` 字段、新组件期望 `camelCase`，在边界层做一次转换，不让老接口的命名污染新代码。\n\n```js\nconst toUser = (raw) => ({\n  userId: raw.user_id,\n  userName: raw.user_name,\n  avatarUrl: raw.avatar_url ?? ''\n});\n```\n\n3. 第三方 SDK 统一：高德/百度/Google 地图、微信/支付宝支付、各统计平台的 API 形态各异，封装成统一的 `MapAdapter` / `PayAdapter` 接口，业务层只面向稳定接口编程。\n\n4. 跨端兼容：一套代码跑 H5 和小程序时，用适配器抹平 `localStorage` 与 `wx.setStorage` 等能力差异。\n\n实践要点：适配器只做\"接口翻译\"，不掺业务逻辑；转换规则集中在一层，散落各处的 `raw.user_id` 转换等于没有适配层。",
+      "scoring": "- 目的（40%）：接口转换\n- 前端场景（40%）：请求层、第三方 SDK\n- 解耦（20%）：调用方不依赖具体库",
+      "mistakes": "- 适配器中包含业务逻辑\n- 为每一个小差异都创建适配器\n- 适配后接口仍暴露底层细节",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 适配器模式用于转换接口，前端常用于统一请求层或第三方 SDK 适配。\n\n<a id=\"FB-09-CO-A-008\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-007"
+    },
+    {
+      "id": "FB-09-CO-A-008",
+      "title": "装饰器模式在前端有哪些应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "装饰器模式",
+        "AOP",
+        "设计模式",
+        "高阶组件"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明装饰器模式与继承的区别，并举例。",
+      "answer": "一句话回答：装饰器模式在不改动原对象的前提下动态叠加职责，前端的 HOC、拦截器、AOP 埋点/日志都是它的落地形态。\n\n与继承的对比：继承是静态扩展——在定义类时就固定了能力组合，能力多了产生类爆炸；装饰器是运行时包装——`withLog(withAuth(fn))` 按需叠加，原函数签名和职责不变，可随时拆掉某一层。\n\n前端应用场景：\n\n1. 高阶组件（HOC）：`withLoading`、`withAuth`、`withErrorBoundary` 包装业务组件，叠加通用能力。\n2. axios 拦截器：`interceptors.request/response.use()` 本质是官方提供的装饰器挂点，用于统一加 token、统一错误处理。\n3. AOP 横切逻辑：日志、埋点、性能统计、权限校验，用高阶函数包住原函数：\n\n```js\nfunction withLog(fn) {\n  return function (...args) {\n    const start = performance.now();\n    try {\n      return fn.apply(this, args);\n    } finally {\n      console.log(`${fn.name} cost ${(performance.now() - start).toFixed(1)}ms`);\n    }\n  };\n}\n```\n\n4. ES Decorator 语法：`@observable`（MobX）、Angular 的 `@Component`/`@Injectable`、Lit 的 `@property`，把元数据声明式地附加到类/方法上。\n\n实践注意：装饰器层数过多会导致调试栈变深、`displayName` 丢失（DevTools 里全是一层又一层的 WithX）；HOC 包装组件时要注意透传 ref（`forwardRef`）和静态属性；装饰器必须保持被装饰对象的对外接口不变，否则就是篡改而非装饰。",
+      "scoring": "- 动态扩展（40%）：不改变原对象\n- 继承对比（30%）：组合优于继承\n- 前端场景（30%）：HOC、拦截器",
+      "mistakes": "- 装饰器嵌套过深导致调试困难\n- 用装饰器修改原对象内部状态\n- 与代理模式场景混淆",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 装饰器模式动态扩展对象职责，前端常用于 HOC、拦截器和日志/权限装饰。\n\n<a id=\"FB-09-CO-A-009\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-008"
+    },
+    {
+      "id": "FB-09-CO-A-009",
+      "title": "代理模式在前端有哪些应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "代理模式",
+        "Proxy",
+        "拦截",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明代理模式的作用，并举前端例子。",
+      "answer": "一句话回答：代理模式给目标对象加一个\"替身\"，在访问目标前后插入控制逻辑；前端按用途可分为虚拟代理、缓存代理和保护代理三类。\n\n按用途分类的前端应用：\n\n1. 虚拟代理（延迟创建）：图片懒加载先用占位图，进入视口才加载真图；大型模块/编辑器按需初始化，把昂贵对象的创建推迟到真正使用时。\n2. 缓存代理：为纯函数或请求加缓存层——相同参数直接返回缓存结果（memoize），或同一接口在 TTL 内不重复请求。\n3. 保护代理：在访问前做权限校验、参数校验，非法访问直接拦截。\n\nES6 Proxy 让它成为语言级能力：\n\n```js\nfunction createValidator(target, rules) {\n  return new Proxy(target, {\n    set(obj, key, value) {\n      const rule = rules[key];\n      if (rule && !rule(value)) {\n        throw new Error(`invalid value for ${String(key)}`);\n      }\n      return Reflect.set(obj, key, value); // 配合 Reflect 保持默认行为\n    }\n  });\n}\nconst form = createValidator({}, { age: v => Number.isInteger(v) && v >= 0 });\nform.age = 18;   // OK\nform.age = -1;   // 抛错\n```\n\n最广为人知的应用是 Vue 3 的响应式系统：用 `Proxy` 拦截 get/set 做依赖收集和触发更新，替代了 Vue 2 的 `Object.defineProperty`。\n\n实践注意：`Proxy` 无法被 polyfill（决定了 Vue 3 不支持 IE11）；热路径上所有属性读写都过 trap 有性能开销；trap 内要用 `Reflect` 完成默认操作并正确处理 `this` 指向，直接操作 `target` 容易丢失接收者上下文。",
+      "scoring": "- 控制访问（40%）：代理对象拦截操作\n- 前端场景（40%）：响应式、懒加载、缓存\n- 与装饰器区别（20%）：侧重访问控制",
+      "mistakes": "- 代理对象中修改目标对象语义导致意外行为\n- 所有操作都走 Proxy 造成性能损耗\n- 把 Proxy 和 Reflect 职责混淆",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 代理模式通过代理对象控制访问，前端常用于响应式、懒加载和缓存代理。\n\n<a id=\"FB-09-CO-A-010\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-009"
+    },
+    {
+      "id": "FB-09-CO-A-010",
+      "title": "命令模式适合什么场景？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "命令模式",
+        "撤销重做",
+        "队列",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明命令模式的核心角色和前端应用。",
+      "answer": "一句话回答：命令模式把一次请求封装成对象（携带执行所需的全部信息），从而支持撤销/重做、排队、宏命令和操作回放。\n\n四个角色：\n\n- Command：声明 `execute()`（以及可选的 `undo()`）的统一接口。\n- ConcreteCommand：绑定接收者和参数，实现具体操作。\n- Invoker：持有并触发命令，不关心命令做什么。\n- Receiver：真正干活的对象（如编辑器文档、购物车状态）。\n\n适合的前端场景：\n\n1. 撤销/重做：每个命令实现 `execute`/`undo`，Invoker 维护两个栈——富文本编辑器、画板、低代码编辑器的标准做法。\n\n```js\nclass History {\n  constructor() { this.done = []; this.undone = []; }\n  execute(cmd) { cmd.execute(); this.done.push(cmd); this.undone = []; }\n  undo() { const c = this.done.pop(); if (c) { c.undo(); this.undone.push(c); } }\n  redo() { const c = this.undone.pop(); if (c) { c.execute(); this.done.push(c); } }\n}\n```\n\n2. 宏命令：一组命令组成一个 CompositeCommand，一次执行/一次撤销（如\"格式化全文\"= N 个局部命令）。\n3. 操作队列与回放：埋点指令排队批量发送；录屏回放、协同编辑中的 operation 序列。\n4. Redux 的变体：`dispatch(action)` 中的 action 就是命令对象（描述意图、携带参数），reducer 扮演 receiver，时间旅行调试正是建立在\"命令可回放\"之上。\n\n不适合的场景：一次性、无需撤销和排队的普通函数调用——全都封装成命令类只会增加样板代码。",
+      "scoring": "- 封装请求（40%）：命令对象\n- 支持撤销（30%）：execute/undo\n- 前端场景（30%）：编辑器、Redux action",
+      "mistakes": "- 命令对象持有过多状态导致内存占用大\n- 把所有函数调用都封装为命令\n- Invoker 直接调用 Receiver 方法绕过命令",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 命令模式封装请求为对象，支持撤销、队列和日志，前端常用于编辑器和 Redux action。\n\n<a id=\"FB-09-CO-A-011\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-010"
+    },
+    {
+      "id": "FB-09-CO-A-011",
+      "title": "模板方法模式是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "模板方法",
+        "骨架",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明模板方法模式的结构和适用场景。",
+      "answer": "一句话回答：模板方法模式在基类中固定算法的骨架（步骤和顺序），把其中可变的步骤留成抽象方法/钩子交给子类实现——\"好莱坞原则\"：别调用我们，我们会调用你。\n\n结构要素：\n\n1. 模板方法（通常声明为不可重写）：定义步骤顺序，如 `beforeFetch → request → afterFetch`。\n2. 抽象步骤：必须由子类实现（如 `request`）。\n3. 钩子（hook）：基类给出空实现或默认实现，子类按需覆盖（如 `beforeFetch`）。\n\n```ts\nabstract class DataFetcher<T> {\n  async fetch(): Promise<void> {\n    this.beforeFetch();                    // 钩子：可选覆盖\n    try {\n      const data = await this.request();   // 抽象步骤：必须实现\n      this.afterFetch(data);               // 钩子\n    } catch (e) {\n      this.onError(e);                     // 统一错误处理骨架\n    }\n  }\n  protected beforeFetch(): void {}\n  protected abstract request(): Promise<T>;\n  protected afterFetch(_data: T): void {}\n  protected onError(e: unknown): void { console.error(e); }\n}\n\nclass UserListFetcher extends DataFetcher<User[]> {\n  protected request() { return api.getUsers(); }\n  protected afterFetch(users: User[]) { renderUserList(users); }\n}\n```\n\n前端体现与适用场景：\n\n- 组件生命周期本身就是模板方法：框架定死 `mounted → updated → unmounted` 的顺序，开发者只填钩子。\n- 列表页骨架：loading → 请求 → 成功渲染/失败兜底，流程固定、数据源各异。\n- 表单提交流程：校验 → 序列化 → 提交 → 成功/失败处理。\n- 构建工具的插件机制：webpack 按固定编译阶段触发插件钩子。\n\n与策略模式的区别（高频追问）：两者都在封装\"可变的步骤\"，但模板方法用继承——骨架由基类控制、编译期确定；策略模式用组合——运行时整个算法可替换。前端工程里策略通常更灵活，模板方法适合\"流程非常稳定、只有个别点可变\"的框架层设计。",
+      "scoring": "- 算法骨架（40%）：基类定义流程\n- 延迟实现（30%）：子类实现步骤\n- 场景（30%）：生命周期、固定流程",
+      "mistakes": "- 基类包含过多具体逻辑导致子类难以扩展\n- 模板方法中步骤划分不清晰\n- 把模板方法和策略模式混淆",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 模板方法模式在基类定义算法骨架，子类实现可变步骤，适合流程固定但细节变化的场景。\n\n<a id=\"FB-09-CO-A-012\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-011"
+    },
+    {
+      "id": "FB-09-CO-A-012",
+      "title": "访问者模式解决了什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "访问者模式",
+        "双分派",
+        "设计模式"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "请说明访问者模式的适用场景和优缺点。",
+      "answer": "一句话回答：访问者模式把\"作用于一组元素上的操作\"从元素类中抽离出来，放进独立的访问者对象；它适合元素类型稳定、而操作种类不断增加的场景——前端最经典的应用是 AST 遍历。\n\n核心机制（双重分派）：元素提供 `accept(visitor)` 方法并回调 `visitor.visitXxx(this)`，操作的分派由\"元素类型 × 访问者\"共同决定，元素自身不需要包含任何操作逻辑。\n\n前端杀手级应用——Babel / ESLint 插件：AST 节点类型（ESTree 规范）极其稳定，而操作千变万化（编译转换、lint 检查、格式化、代码统计）。这正是访问者模式的理想场景：\n\n```js\n// 操作（访问者）独立演进，AST 节点结构不用改\nconst visitor = {\n  Identifier(node) { console.log('identifier:', node.name); },\n  CallExpression(node) { console.log('call:', node.callee.name); }\n};\n\nfunction walk(node, visitor) {\n  const handler = visitor[node.type];\n  if (handler) handler(node);\n  for (const key of Object.keys(node)) {\n    const child = node[key];\n    if (Array.isArray(child)) child.forEach(c => c && c.type && walk(c, visitor));\n    else if (child && child.type) walk(child, visitor);\n  }\n}\n```\n\n其他前端场景：同一棵业务数据树（如报表模型、表单 schema）需要支持多种输出——渲染 HTML、导出 Excel、生成 PDF，每种输出是一个访问者。\n\n缺点与边界：\n\n1. 新增元素类型代价高：每加一种节点，所有访问者都要补处理方法——所以它只适合元素结构稳定的场景。\n2. 破坏封装：访问者常需要访问元素的内部状态，可能迫使元素暴露过多细节。\n3. JS 没有方法重载：双重分派靠约定方法名（`visit + 类型`）或 visitor 对象查表实现，而非语言级支持。\n\n一句话选型判断：结构稳定 + 操作多变 → 访问者；结构多变 + 操作稳定 → 把操作内聚在元素里更合适。",
+      "scoring": "- 分离操作（40%）：数据结构与操作解耦\n- 适用场景（30%）：AST、报表\n- 缺点（30%）：新增元素困难",
+      "mistakes": "- 在对象结构频繁变化的场景使用访问者模式\n- 访问者暴露元素内部状态破坏封装\n- 把访问者模式和观察者模式混淆",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 访问者模式将数据结构与操作分离，适合 AST 遍历等对象结构稳定、操作多样的场景。\n\n<a id=\"FB-09-SC-A-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-012"
+    },
+    {
+      "id": "FB-09-SC-A-001",
+      "title": "用策略模式实现一个表单校验器",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "策略模式",
+        "表单校验",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个可扩展的表单校验器。",
+      "answer": "核心设计：每条校验规则是一个独立策略函数（接收字段值与参数，返回 `true` 或错误信息），校验器只负责遍历 schema、调度策略、收集错误——新增规则不改校验器本体。\n\n```js\n// 1. 策略表：规则即策略，可同步也可异步\nconst rules = {\n  required: (v) => (v !== undefined && v !== null && v !== '') || '必填',\n  minLength: (v, n) => String(v).length >= n || `至少 ${n} 个字符`,\n  email: (v) => /^\\S+@\\S+\\.\\S+$/.test(v) || '邮箱格式错误',\n  async: null // 占位说明：异步规则同样注册在这里\n};\n// 注册异步规则示例：校验用户名是否已被占用\nrules.unique = async (v) => (await checkUsernameFree(v)) || '用户名已存在';\n\n// 2. 校验器：只负责调度，不含任何具体规则\nasync function validate(values, schema) {\n  const errors = {};\n  await Promise.all(Object.entries(schema).map(async ([field, fieldRules]) => {\n    for (const { rule, params } of fieldRules) {\n      const result = await rules[rule](values[field], params);\n      if (result !== true) {\n        (errors[field] ||= []).push(result);\n        break; // 同一字段命中第一个错误即停止\n      }\n    }\n  }));\n  return { valid: Object.keys(errors).length === 0, errors };\n}\n\n// 3. 使用：schema 声明式配置\nconst schema = {\n  name: [{ rule: 'required' }, { rule: 'minLength', params: 2 }, { rule: 'unique' }],\n  email: [{ rule: 'required' }, { rule: 'email' }]\n};\nconst { valid, errors } = await validate({ name: 'ab', email: 'x@y' }, schema);\n// valid: false, errors.email: ['邮箱格式错误']\n```\n\n设计要点（面试展开方向）：\n\n1. 开闭原则：新增规则 = 往 `rules` 注册一个函数，校验器零改动；规则可独立单测。\n2. 同步/异步统一：统一 `await` 策略返回值，异步规则（服务端查重）与同步规则无差别接入。\n3. 错误收集：按字段聚合错误信息，便于表单组件就地展示；短路与全量校验可配置。\n4. 与 UI 解耦：校验器不依赖任何框架，React/Vue 表单组件只消费 schema 和 errors。\n\n进阶可提：支持字段间联动校验（如两次密码一致——策略接收整个 values）、错误信息模板化与 i18n、按 schema 生成 TS 类型。",
+      "scoring": "- 策略封装（40%）：每个规则独立\n- 可扩展（30%）：新增规则不修改核心\n- 错误收集（30%）：返回字段级错误",
+      "mistakes": "- 校验逻辑写死在 validate 函数中\n- 规则函数签名不一致\n- 没有支持异步校验",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 用策略模式实现表单校验器，将每条规则封装为策略，便于扩展和维护。\n\n<a id=\"FB-09-SC-A-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-001"
+    },
+    {
+      "id": "FB-09-SC-A-002",
+      "title": "用职责链模式实现一个审批流",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "职责链",
+        "审批流",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个根据金额自动流转到不同审批人的流程。",
+      "answer": "核心设计：每个审批人是一个处理节点，自己判断能否处理；不能处理就交给 `next`。新增审批级别只需插入新节点，不改已有节点。\n\n```js\nclass Approver {\n  constructor(name, limit) {\n    this.name = name;\n    this.limit = limit;   // 本人可审批的金额上限\n    this.next = null;\n  }\n  setNext(next) { this.next = next; return next; } // 返回 next 便于链式组装\n  handle(request) {\n    if (request.amount <= this.limit) {\n      return `${this.name} 审批通过（金额 ${request.amount}）`;\n    }\n    if (this.next) return this.next.handle(request);\n    return `金额 ${request.amount} 超出所有审批级别，转人工复核`; // 链尾兜底\n  }\n}\n\n// 组装链：直属经理(≤1000) → 部门经理(≤10000) → 总监(≤100000)\nconst manager = new Approver('直属经理', 1000);\nmanager.setNext(new Approver('部门经理', 10000))\n       .setNext(new Approver('总监', 100000));\n\nmanager.handle({ amount: 800 });    // 直属经理 审批通过\nmanager.handle({ amount: 5000 });   // 部门经理 审批通过\nmanager.handle({ amount: 200000 }); // 超出所有审批级别，转人工复核\n```\n\n相比 `if/else` 逐级判断的收益：\n\n1. 每个节点的判断逻辑自治，新增/调整级别只改组装处。\n2. 节点可独立测试、独立替换（如\"总监\"换成\"风控系统\"）。\n3. 链的组装可以配置化——由后台下发的审批流配置数组动态 `setNext` 构建，应对不同业务线的流程差异。\n\n落地注意事项：\n\n1. 链尾必须有兜底处理，否则超出级别的请求被静默吞掉。\n2. 节点顺序即业务规则，应配置化并可持久化，避免硬编码。\n3. 真实审批是异步的：`handle` 应返回 Promise，支持\"待审批挂起、人工操作后流转\"，链条节点可持久化当前进度。\n4. 同类方案对照：Koa 中间件、axios 拦截器也是责任链思想——请求沿链传递，每个节点决定处理还是放行。",
+      "scoring": "- 链节点（40%）：每个审批人作为处理者\n- 流转逻辑（30%）：不能处理则传递\n- 可扩展（30%）：新增审批级别",
+      "mistakes": "- 审批逻辑分散在 if/else 中\n- 链没有尾部处理导致请求丢失\n- 节点顺序硬编码无法配置",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 审批流可用职责链模式实现，每个审批节点判断能否处理，不能则传递给下一节点。\n---\n<a id=\"FB-09-CO-A-013\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-002"
+    },
+    {
+      "id": "FB-09-CO-A-013",
+      "title": "什么是享元模式？在前端有哪些应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "享元模式",
+        "Flyweight",
+        "共享对象",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明享元模式的意图和前端应用场景。",
+      "answer": "一句话回答：享元模式通过共享大量细粒度对象的公共部分（内部状态），只为每个对象保留差异部分（外部状态），从而把内存占用降低一个数量级。\n\n两个关键概念：\n\n- 内部状态：可共享、不随场景变化的部分，存储在享元对象中（如粒子的纹理、颜色模板）。\n- 外部状态：每个实例各不相同的部分，由调用方在使用时传入（如粒子的坐标、速度）。\n\n```js\n// 一万个粒子共享同一套渲染样式，而不是各自存一份\nclass ParticleStyle {\n  constructor(texture, size) { this.texture = texture; this.size = size; }\n  draw(x, y) { /* 用共享纹理在 (x, y) 绘制 */ }\n}\nconst stylePool = new Map();\nfunction getStyle(key) {\n  if (!stylePool.has(key)) {\n    const [texture, size] = key.split('|');\n    stylePool.set(key, new ParticleStyle(texture, Number(size)));\n  }\n  return stylePool.get(key);\n}\nconst style = getStyle('spark|4');\nstyle.draw(100, 200); // 坐标是外部状态，用时传入\n```\n\n前端应用场景：\n\n1. 虚拟列表：10 万行数据只维护约 30 个真实 DOM 节点，滚动时复用节点、替换内容——DOM 节点即享元，行数据是外部状态。\n2. Canvas 粒子/弹幕系统：上万个粒子共享纹理与绘制逻辑，只各自保存坐标。\n3. 富文本/代码编辑器：相同样式的文本区间共享样式对象（token、inline style node），而非每段文字存一份完整样式。\n4. 图标系统：icon font / SVG symbol 让所有引用共享同一份图形定义。\n\n量化意识（面试加分）：虚拟列表把 DOM 节点数从 O(n) 降到 O(可视行数)，10 万行场景内存与渲染耗时从不可用降到流畅——享元模式的收益要用这种量级语言描述。\n\n实践注意：对象数量少、状态几乎不重复时用享元是负优化（池化管理本身有成本）；享元工厂要控制缓存生命周期，长期持有不再使用的享元会造成内存泄漏。",
+      "scoring": "- 内部/外部状态（40%）：可共享与可变分离\n- 减少内存（30%）：对象复用\n- 前端场景（30%）：虚拟列表、粒子、样式节点",
+      "mistakes": "- 所有状态都放入享元对象导致无法复用\n- 忽略享元工厂的生命周期管理导致内存泄漏\n- 对象数量少时也强行使用享元模式",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 享元模式通过共享内部状态减少内存，前端可用于虚拟列表 DOM 复用、粒子系统等。\n---\n\n<a id=\"FB-09-CO-A-014\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-013"
+    },
+    {
+      "id": "FB-09-CO-A-014",
+      "title": "抽象工厂模式解决什么问题？与工厂方法模式有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "抽象工厂",
+        "工厂方法",
+        "创建型模式",
+        "产品族"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释抽象工厂模式（Abstract Factory Pattern）的核心思想，说明它与工厂方法模式的区别，并举一个前端场景。",
+      "answer": "工厂方法解决的是\"**创建一个产品**\"时把实例化延迟到子类/工厂函数；抽象工厂解决的是\"**创建一族相互关联的产品**\"，保证这一族产品彼此配套。\n\n| 维度 | 工厂方法 | 抽象工厂 |\n|------|---------|---------|\n| 关注粒度 | 单个产品 | 一组配套的产品族 |\n| 结构 | 一个创建方法 | 一组创建方法（createButton/createInput/...） |\n| 扩展方向 | 新增一种产品 | 新增一整套产品族（换整套\"皮肤\"） |\n\n前端典型场景——跨端/多主题组件库：一套组件需要同时提供 iOS 风格和 Material 风格两个\"产品族\"，同族内的 Button、Input、Dialog 风格必须一致：\n\n```js\nfunction iosUIFactory() {\n  return {\n    createButton: () => ({ render: () => 'iOS 风格按钮' }),\n    createDialog: () => ({ render: () => 'iOS 风格弹窗' })\n  };\n}\nfunction materialUIFactory() {\n  return {\n    createButton: () => ({ render: () => 'Material 按钮' }),\n    createDialog: () => ({ render: () => 'Material 弹窗' })\n  };\n}\n\nfunction renderForm(factory) {\n  // 调用方只依赖\"工厂接口\"，不关心具体风格族\n  return factory.createButton().render() + factory.createDialog().render();\n}\n```\n\n类似的还有图表库中 Canvas / SVG / WebGL 三套渲染器族：选定一套后端后，坐标轴、图元、文本渲染都要用同一套实现，不能混搭——这正是抽象工厂保证的\"族内一致性\"。",
+      "scoring": "- 核心概念（40%）：是否准确说出抽象工厂面向\"产品族\"、保证族内配套\n- 与工厂方法的区分（35%）：能否从粒度和扩展方向两个维度对比\n- 前端举例（25%）：能否给出多主题组件库、多端渲染后端等真实场景",
+      "mistakes": "- 认为抽象工厂就是\"工厂里面再套工厂\"，说不清产品族与单一产品的粒度差异\n- 举例时用\"根据 type 返回不同对象\"的简单工厂代码充当抽象工厂，混淆三者层次",
+      "followUps": "- 如果候选人答对了，可追问：抽象工厂新增\"一种产品\"（如给所有族加 Toast）时代价是什么？这暴露了它什么缺点？\n- 如果候选人答错了，可引导：如果组件库要保证深色主题下按钮和弹窗风格一定一致，你会怎么组织创建逻辑？",
+      "related": "- [FB-09-CO-B-013 工厂方法模式与简单工厂有什么区别？](#FB-09-CO-B-013)\n- [FB-09-CO-B-012 工厂模式解决了什么问题？](#FB-09-CO-B-012)",
+      "resources": "- [Refactoring Guru - Abstract Factory](https://refactoringguru.cn/design-patterns/abstract-factory)",
+      "oralAnswer": "> 工厂方法管创建\"一个产品\"，抽象工厂管创建\"一族配套产品\"，保证族内一致性。比如组件库要同时出 iOS 和 Material 两套风格，选定一套工厂后，Button、Dialog 都来自同一族，不会混搭。图表库的 Canvas/SVG/WebGL 渲染后端同理。它的缺点是新增一种产品时，所有工厂都要改，不符合开闭原则。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-014"
+    },
+    {
+      "id": "FB-09-SC-A-003",
+      "title": "用对象池模式设计一个可复用的弹窗/播放器实例池。",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "对象池",
+        "创建型模式",
+        "性能优化",
+        "实例复用"
+      ],
+      "frequency": "low",
+      "duration": "8-15 分钟",
+      "description": "信息流页面中每条卡片都可能弹出视频播放浮层，频繁创建/销毁播放器实例（含 DOM、解码器资源）造成明显卡顿和内存抖动。请用对象池模式（Object Pool Pattern）设计一个实例复用方案，说明获取、归还、容量控制与状态重置的策略。",
+      "answer": "对象池模式预先持有若干可复用实例，用\"借出（acquire）/ 归还（release）\"替代\"创建/销毁\"，摊薄昂贵资源的初始化成本。\n\n```js\nclass PlayerPool {\n  constructor(createPlayer, { max = 3 } = {}) {\n    this.createPlayer = createPlayer;\n    this.max = max;\n    this.idle = [];   // 空闲实例\n    this.inUse = new Set();\n  }\n  acquire() {\n    let player = this.idle.pop();\n    if (!player) {\n      if (this.inUse.size >= this.max) return null; // 池满，调用方降级处理\n      player = this.createPlayer();\n    }\n    this.inUse.add(player);\n    return player;\n  }\n  release(player) {\n    if (!this.inUse.has(player)) return;\n    player.reset(); // 关键：清空播放地址、进度、事件监听等状态\n    this.inUse.delete(player);\n    this.idle.push(player);\n  }\n}\n```\n\n设计要点：\n\n1. **状态重置是核心**：归还时必须把实例恢复到\"出厂状态\"（清空 source、取消订阅、复位进度），否则下一个使用者会看到上一个用户的脏数据——这是对象池最常见的 bug 来源。\n2. **容量上限**：池不是越大越好，播放器这类重资源无限复用会撑爆内存；池满时要给调用方降级路径（如排队、提示稍后再试或新建临时实例用完即毁）。\n3. **空闲回收**：可加空闲超时，长期不用的实例主动销毁释放资源。\n4. 前端同类应用：虚拟列表的 DOM 节点复用、canvas 粒子对象复用、Web Worker 池。",
+      "scoring": "- 池结构正确性（35%）：acquire/release 流程、空闲与在用集合管理是否正确\n- 状态重置意识（30%）：是否把\"归还时清理脏状态\"作为关键点提出\n- 容量与降级（20%）：是否有容量上限和池满时的降级策略\n- 场景迁移（15%）：能否联想到虚拟列表、Worker 池等同类应用",
+      "mistakes": "- `release` 时只做集合转移不重置状态，导致下个使用者看到上次的播放进度甚至残留的事件回调\n- 池不设上限，高峰期创建的实例全部常驻内存，把\"省创建开销\"变成\"内存泄漏\"",
+      "followUps": "- 如果候选人答对了，可追问：如果实例的初始化是异步的（如解码器 ready），acquire 该怎么设计？\n- 如果候选人答错了，可引导：如果用户 A 看过的视频进度出现在用户 B 打开的浮层里，问题可能出在哪一环？",
+      "related": "- [FB-09-CO-A-013 什么是享元模式？在前端有哪些应用？](#FB-09-CO-A-013)\n- [FB-09-CO-B-001 什么是单例模式？请举一个前端应用场景。](#FB-09-CO-B-001)",
+      "resources": "- [Refactoring Guru - Object Pool 相关讨论](https://refactoringguru.cn/design-patterns)\n- [MDN - Web Workers API](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API)",
+      "oralAnswer": "> 对象池就是预先持有若干实例，用借出/归还代替创建/销毁，摊薄播放器这类重资源的初始化成本。设计上有三个关键：归还时必须重置状态避免脏数据串用；池要有容量上限并给池满时的降级路径；空闲过久的实例要回收。虚拟列表的 DOM 复用、Worker 池都是同一思路。\n\n---\n\n---\n\n<a id=\"FB-09-CO-A-015\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-003"
+    },
+    {
+      "id": "FB-09-CO-A-015",
+      "title": "ES Module 单例在测试中为什么难搞？有哪些解法？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "单例模式",
+        "ES Module",
+        "可测试性",
+        "依赖注入"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "ES Module 有模块级缓存，`import store from './store'` 拿到的天然是单例。这在单元测试中会带来什么问题？有哪些工程化解法？",
+      "answer": "ESM 模块在首次加载后会被缓存，之后所有 `import` 拿到的是同一个模块命名空间——所以\"模块顶层 `export default new Store()`\"天然就是单例。这在生产环境是便利，在测试里却带来三个问题：\n\n1. **状态污染**：用例 A 改了单例内部状态，用例 B 在共享实例上继续跑，测试结果相互影响、顺序敏感。\n2. **依赖不可替换**：被测模块内部直接 `import` 单例，测试无法注入 mock 实现（如假的后端、假时钟）。\n3. **顶层副作用**：模块加载即执行初始化（发请求、订阅事件），测试环境一 import 就产生副作用。\n\n常见解法：\n\n- **导出工厂函数 + 惰性默认实例**：模块导出 `createStore()` 工厂和一个默认实例；业务代码用默认实例，测试用工厂创建全新实例，互不影响。\n- **依赖注入**：被测模块不直接 import 单例，而是接收依赖作为参数（构造函数、函数参数或 provide/inject），测试时传入替身。\n- **测试框架的模块 mock**：Vitest 的 `vi.mock` / Jest 的 `jest.mock` 在模块加载层替换实现；`vi.resetModules` + 动态 `import` 可让每个用例拿到全新模块实例。\n- **避免顶层副作用**：把初始化收敛到显式的 `init()` 函数，模块加载保持纯净。\n\n```js\n// store.js：工厂 + 默认实例\nexport function createStore() { return { state: {}, /* ... */ }; }\nexport const defaultStore = createStore();\n```",
+      "scoring": "- 问题诊断（40%）：能否说清状态污染、依赖不可替换、顶层副作用三类痛点\n- 解法覆盖面（40%）：工厂函数、DI、模块 mock 至少给出两种并说明适用场景\n- 机制理解（20%）：是否理解 ESM 缓存是\"单例性\"的来源",
+      "mistakes": "- 只会回答\"用 jest.mock\"，不理解状态污染来自模块缓存这一根因，换个测试框架就束手无策\n- 为了可测试性把单例改成每次 `new`，破坏了业务侧\"全局唯一状态源\"的语义",
+      "followUps": "- 如果候选人答对了，可追问：`vi.mock` 和 `vi.resetModules` + 动态 import 这两种手段分别适合什么场景？\n- 如果候选人答错了，可引导：为什么两个测试文件各自 `import store`，改的是同一个对象？这个\"同一个\"是谁保证的？",
+      "related": "- [FB-09-CO-B-001 什么是单例模式？请举一个前端应用场景。](#FB-09-CO-B-001)\n- [FB-09-CO-A-003 什么是依赖注入？它解决了什么问题？](#FB-09-CO-A-003)\n- [FB-09-CO-B-010 单例模式有什么优缺点？](#FB-09-CO-B-010)",
+      "resources": "- [Vitest - Mocking Modules](https://vitest.dev/guide/mocking.html#modules)\n- [MDN - JavaScript modules](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules)",
+      "oralAnswer": "> ESM 有模块缓存，模块顶层 new 出来的实例天然是全局单例。测试里的痛点是：用例间状态互相污染、被测代码硬 import 单例导致无法注入 mock、模块加载就有副作用。解法有四种：导出工厂函数让测试自建实例；用依赖注入把依赖变参数；用 vi.mock/jest.mock 在模块层替换；把初始化收敛到显式 init 函数保持模块纯净。根因上都要理解\"单例性来自模块缓存\"。\n\n---\n\n---\n\n<a id=\"FB-09-CO-A-016\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-015"
+    },
+    {
+      "id": "FB-09-CO-A-016",
+      "title": "代理、装饰器、适配器三种\"包装\"模式如何区分？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "代理模式",
+        "装饰器模式",
+        "适配器模式",
+        "结构型模式",
+        "模式辨析"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "代理模式、装饰器模式、适配器模式都是\"用一个包装对象包住原对象\"，三者的本质区别是什么？请各举一个前端例子。",
+      "answer": "三者结构相似（都持有原对象引用、对外暴露接口），区别在于**意图**：\n\n| 维度 | 代理模式 | 装饰器模式 | 适配器模式 |\n|------|---------|-----------|-----------|\n| 意图 | 控制访问（拦截、延迟、保护） | 增强行为（动态加职责） | 转换接口（兼容不匹配） |\n| 接口是否变化 | 不变，与原对象一致 | 不变，可叠加多个装饰 | 改变，转成调用方期望的接口 |\n| 是否关心原对象内容 | 不关心，只管\"过不过、何时过\" | 关心，在原行为前后追加行为 | 关心，做字段/签名映射 |\n\n记忆口诀：**代理管\"能不能/什么时候用\"，装饰器管\"多干点活\"，适配器管\"换个插头\"**。\n\n前端例子：\n\n- 代理：图片懒加载先放占位图、用 Proxy 做数据拦截、接口缓存代理。\n- 装饰器：`withAuth(Page)` 给组件加权限校验、给函数包一层日志/耗时统计、TypeScript 装饰器。\n- 适配器：把后端 snake_case 字段映射成组件需要的 camelCase、把旧版图表库 API 包装成新接口。\n\n一个组合例子：同一个 `fetch` 可以被适配器改掉签名、被装饰器加上日志、被代理加上缓存——三层包装意图互不重叠，这也是\"模式按意图分类\"的最好注脚。",
+      "scoring": "- 意图区分（45%）：能否从\"控制访问 / 增强行为 / 转换接口\"三个意图维度区分\n- 接口变化判断（30%）：是否注意到适配器改变接口、代理和装饰器保持接口\n- 举例质量（25%）：三个例子是否贴切且互不重复",
+      "mistakes": "- 只用\"都是包装一层\"来回答，说不清三者意图差异，遇到\"缓存代理算不算装饰器\"这类问题就无法自洽\n- 认为装饰器会改变原对象接口（如新增公开方法），把\"开新接口的继承/混搭\"错当装饰器",
+      "followUps": "- 如果候选人答对了，可追问：React 的 HOC 更像代理还是装饰器？为什么？\n- 如果候选人答错了，可引导：如果包装后调用的方法名和参数都变了，这还能叫代理吗？",
+      "related": "- [FB-09-CO-B-007 什么是代理模式？举一个前端应用场景。](#FB-09-CO-B-007)\n- [FB-09-CO-B-008 什么是装饰器模式？它有什么优势？](#FB-09-CO-B-008)\n- [FB-09-CO-A-001 适配器模式与外观模式有什么区别？](#FB-09-CO-A-001)",
+      "resources": "- [Refactoring Guru - Proxy](https://refactoringguru.cn/design-patterns/proxy)\n- [Refactoring Guru - Decorator](https://refactoringguru.cn/design-patterns/decorator)\n- [Refactoring Guru - Adapter](https://refactoringguru.cn/design-patterns/adapter)",
+      "oralAnswer": "> 三者都是包装，区别在意图：代理控制访问，接口不变，比如缓存代理、懒加载；装饰器增强行为，接口不变且可叠加，比如 withAuth、日志包裹；适配器转换接口，把不匹配的签名映射成调用方期望的样子，比如后端字段名转换。判断技巧是看包装之后接口变没变、加没加新行为。\n\n---\n\n---\n\n<a id=\"FB-09-CA-A-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-016"
+    },
+    {
+      "id": "FB-09-CA-A-001",
+      "title": "分析下面 TypeScript 装饰器代码的输出顺序。",
+      "type": "CA",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "装饰器模式",
+        "TypeScript",
+        "装饰器执行顺序",
+        "AOP"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "阅读以下 TypeScript 代码（实验性装饰器，legacy experimental decorators），写出 console 的完整输出顺序，并解释原因。\n\n```ts\nfunction ClassDec1(target: any) { console.log('ClassDec1'); }\nfunction ClassDec2(target: any) { console.log('ClassDec2'); }\nfunction MethodDec(label: string) {\n  return function (target: any, key: string) { console.log('MethodDec-' + label); };\n}\nfunction PropDec(label: string) {\n  return function (target: any, key: string) { console.log('PropDec-' + label); };\n}\n\n@ClassDec1\n@ClassDec2\nclass Foo {\n  @PropDec('a') propA: any;\n  @MethodDec('m1') method1() {}\n  @PropDec('b') propB: any;\n  @MethodDec('m2') method2() {}\n}\n```",
+      "answer": "输出顺序为：\n\n```text\nPropDec-a\nMethodDec-m1\nPropDec-b\nMethodDec-m2\nClassDec2\nClassDec1\n```\n\n原因分两条规则：\n\n1. **成员装饰器先于类装饰器执行，且成员装饰器按声明顺序从上到下执行**。`propA`、`method1`、`propB`、`method2` 的装饰器在类定义求值时依次应用，与成员类型（属性/方法）无关，只看声明位置。\n2. **类装饰器自下而上执行**。多个类装饰器堆叠时，离类最近（写在最下面）的先执行：`ClassDec2` 先于 `ClassDec1`。这与函数组合 `ClassDec1(ClassDec2(Foo))` 的求值方向一致——先求值内层。\n\n补充：装饰器表达式本身（如 `MethodDec('m1')` 的调用）是**自上而下**求值的，但求值得到的装饰器**应用**顺序遵循上述规则。本题中工厂调用只产生字符串参数、无日志，故不影响输出。另外注意这些是\"装饰器应用\"发生在**类定义时**，而不是实例化时——`new Foo()` 不会再打印任何内容。",
+      "scoring": "- 输出正确（45%）：完整输出六行且顺序完全正确\n- 规则解释（35%）：能否说出\"成员装饰器按声明序、类装饰器自下而上\"两条规则\n- 时机认知（20%）：是否知道装饰器在类定义时执行而非实例化时",
+      "mistakes": "- 认为类装饰器自上而下执行，输出 `ClassDec1` 在 `ClassDec2` 之前\n- 认为装饰器在 `new Foo()` 时才执行，或认为属性装饰器和方法装饰器分开各排一组（先全属性后全方法）",
+      "followUps": "- 如果候选人答对了，可追问：如果 `MethodDec('m1')` 的工厂调用里也有 `console.log`，它的输出位置会在哪里？\n- 如果候选人答错了，可引导：多个装饰器堆叠等价于怎样的函数嵌套调用？内外层谁先执行？",
+      "related": "- [FB-09-CO-B-008 什么是装饰器模式？它有什么优势？](#FB-09-CO-B-008)\n- [FB-09-CD-P-001 用装饰器模式实现日志记录和权限校验。](#FB-09-CD-P-001)\n- [FB-09-CO-A-008 装饰器模式在前端有哪些应用？](#FB-09-CO-A-008)",
+      "resources": "- [TypeScript 官方文档 - Decorators](https://www.typescriptlang.org/docs/handbook/decorators.html)",
+      "oralAnswer": "> 输出是 PropDec-a、MethodDec-m1、PropDec-b、MethodDec-m2、ClassDec2、ClassDec1。两条规则：成员装饰器按类中声明顺序从上到下先执行；类装饰器自下而上执行，因为它等价于函数组合，内层先求值。另外这些输出都发生在类定义时，实例化不会再触发。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-004\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CA-A-001"
+    },
+    {
+      "id": "FB-09-SC-A-004",
+      "title": "用代理模式为项目接口层加一个请求缓存。",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "代理模式",
+        "缓存",
+        "接口封装",
+        "防重复请求"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "项目中多个组件会重复请求同一个字典/配置类接口（如城市列表、权限枚举），数据短时间内不会变化。请用代理模式在接口层加一个透明缓存：调用方代码不变，重复请求直接命中缓存。要求考虑缓存键设计、过期策略和并发相同请求的处理。",
+      "answer": "用代理包住原始请求函数：签名不变（调用方无感知），内部在真实请求前查缓存。这是一个典型的**缓存代理（Cache Proxy）**。\n\n```js\nfunction withCache(requestFn, { ttl = 60_000 } = {}) {\n  const cache = new Map();     // key -> { data, expireAt }\n  const pending = new Map();   // key -> Promise（在途请求）\n\n  const keyOf = (args) => JSON.stringify(args);\n\n  return function proxiedRequest(...args) {\n    const key = keyOf(args);\n    const hit = cache.get(key);\n    if (hit && hit.expireAt > Date.now()) return Promise.resolve(hit.data);\n\n    // 并发去重：相同 key 的在途请求共享同一个 Promise\n    if (pending.has(key)) return pending.get(key);\n\n    const p = requestFn(...args)\n      .then(data => {\n        cache.set(key, { data, expireAt: Date.now() + ttl });\n        return data;\n      })\n      .finally(() => pending.delete(key));\n    pending.set(key, p);\n    return p;\n  };\n}\n\nconst getCities = withCache(rawGetCities, { ttl: 5 * 60_000 });\n```\n\n设计要点：\n\n1. **透明性**：返回的代理函数与原函数签名一致，这是代理模式区别于\"新写一个带缓存的 API\"的关键。\n2. **缓存键**：由函数参数序列化生成；参数含不可序列化内容（函数、Symbol）时要降级或自定义 key 生成器。\n3. **过期策略**：TTL 到期视为失效；还可加 `maxSize` + LRU 淘汰防止内存无限增长。\n4. **并发去重（请求合并）**：缓存未命中且同一 key 有在途请求时，复用该 Promise，避免\"缓存击穿\"瞬间打出 N 个相同请求。\n5. 失败不缓存：`then` 成功才写缓存，失败结果不能被缓存住，否则一次网络抖动污染整个 TTL 周期。",
+      "scoring": "- 代理结构（30%）：是否保持原函数签名、调用方透明\n- 缓存键与过期（30%）：key 由参数生成、有 TTL、失败不写缓存\n- 并发处理（25%）：是否处理相同 key 并发请求合并（防缓存击穿）\n- 边界意识（15%）：是否提到内存上限/LRU、不可序列化参数等边界",
+      "mistakes": "- 缓存键只用 URL 不含参数，不同入参的请求串数据（如所有用户看到同一份\"个人配置\"）\n- 不做在途请求合并，缓存过期瞬间多个组件同时发起相同请求，缓存形同虚设\n- 把 rejected 的 Promise 写进缓存或 pending 不清理，一次失败后该 key 永久不可用",
+      "followUps": "- 如果候选人答对了，可追问：如果接口数据被某个操作修改了（如更新了字典），如何主动失效对应缓存？\n- 如果候选人答错了，可引导：10 个组件在同一帧里都调 `getCities()` 且缓存为空，你的实现会发出几个请求？",
+      "related": "- [FB-09-CO-B-007 什么是代理模式？举一个前端应用场景。](#FB-09-CO-B-007)\n- [FB-09-CO-A-009 代理模式在前端有哪些应用？](#FB-09-CO-A-009)\n- [FB-09-CO-A-016 代理、装饰器、适配器三种\"包装\"模式如何区分？](#FB-09-CO-A-016)",
+      "resources": "- [Refactoring Guru - Proxy](https://refactoringguru.cn/design-patterns/proxy)\n- [MDN - Map](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map)",
+      "oralAnswer": "> 思路是写一个高阶函数包住原请求：签名不变对调用方透明，内部用 Map 做缓存。三个关键点：缓存键由入参序列化生成，防止不同参数串数据；加 TTL 过期，且失败结果不写缓存；用在途 Promise 表做并发去重，相同 key 的并发请求共享一个 Promise，避免缓存击穿。内存上还可以加 maxSize 配 LRU 淘汰。\n\n---\n\n---\n\n<a id=\"FB-09-CO-A-017\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-004"
+    },
+    {
+      "id": "FB-09-CO-A-017",
+      "title": "解释器模式在前端有哪些真实应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "解释器模式",
+        "行为型模式",
+        "DSL",
+        "AST",
+        "模板引擎"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "解释器模式（Interpreter Pattern）是 GoF 中较少被直接提起的模式。请说明它的核心思想，并列举前端领域中体现这一思想的真实应用。",
+      "answer": "解释器模式的核心思想：**为一种\"语言\"定义文法表示，并定义一个解释器来解释这种语言中的句子**。典型结构是把每条文法规则映射成一个表达式类（终结符/非终结符表达式），组合成抽象语法树（AST）后递归求值。\n\n前端真实应用（多为这一思想的体现，未必是教科书式类结构）：\n\n1. **模板引擎**：`{{ user.name }}`、`v-if=\"a && b\"` 这类模板表达式，先被解析成 AST，再求值渲染——Vue/Angular 的模板编译器本质上就是解释器（更准确说是\"编译 + 解释\"）。\n2. **低代码/规则引擎的表达式求值**：运营配置的 `price > 100 && user.vip` 这类规则串，被解析后按文法递归求值。\n3. **查询/搜索 DSL**：如 Elasticsearch 查询语法、Lucene 语法的解析器。\n4. **Babel / ESLint**：把源码解析成 AST 后遍历、转换，是解释器思想的规模化应用（配合访问者模式做节点处理）。\n\n使用边界：解释器模式适合文法**简单且稳定**的场景。文法一复杂，表达式类会爆炸式增长，此时应直接用现成的解析器生成工具（PEG.js、ANTLR）或状态机。简单的一次性格式匹配用正则就够了，不必上解释器。",
+      "scoring": "- 概念准确性（35%）：是否说清\"定义文法 + 解释句子\"、终结符/非终结符表达式与 AST 的结构\n- 应用举例（40%）：模板引擎、规则引擎、DSL 等至少两个真实例子，且能说清\"哪里在解释\"\n- 边界判断（25%）：是否知道该模式只适合文法简单稳定的场景，复杂文法应借助解析器工具",
+      "mistakes": "- 把\"任何字符串解析\"都叫解释器模式，说不出文法规则与表达式对象的对应结构\n- 认为业务开发应该手写解释器处理复杂文法，不了解 PEG.js/ANTLR 等生成工具的存在",
+      "followUps": "- 如果候选人答对了，可追问：解释器模式和访问者模式经常一起出现，它们各自负责什么？\n- 如果候选人答错了，可引导：Vue 模板里的 `v-if=\"a && b\"` 从字符串到最终控制渲染，中间经历了什么？",
+      "related": "- [FB-09-CO-A-012 访问者模式解决了什么问题？](#FB-09-CO-A-012)\n- [FB-09-CO-A-011 模板方法模式是什么？](#FB-09-CO-A-011)",
+      "resources": "- [Refactoring Guru - Interpreter](https://refactoringguru.cn/design-patterns/interpreter)\n- [Vue 模板编译相关源码](https://github.com/vuejs/core/tree/main/packages/compiler-core)",
+      "oralAnswer": "> 解释器模式是为一种语言定义文法表示，每条文法规则对应一个表达式类，组合成 AST 后递归求值。前端的真实应用有：模板引擎把 `{{ }}` 和指令解析成 AST 再渲染、低代码平台的规则表达式求值、搜索 DSL 解析，Babel 解析源码也是这个思路的规模化应用。边界是只适合文法简单稳定的场景，复杂文法该用 PEG.js、ANTLR 这类解析器生成工具。\n\n---\n\n---\n\n<a id=\"FB-09-CA-A-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-017"
+    },
+    {
+      "id": "FB-09-CA-A-002",
+      "title": "分析下面生成器代码的输出，并解释迭代器协议的工作过程。",
+      "type": "CA",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "迭代器模式",
+        "生成器",
+        "迭代协议",
+        "惰性求值"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "阅读以下代码，写出每一步的输出和返回值，并解释生成器与迭代器协议（Iterator Protocol）的关系。\n\n```js\nfunction* gen() {\n  console.log('start');\n  const a = yield 1;\n  console.log('a =', a);\n  const b = yield a + 1;\n  console.log('b =', b);\n  return a + b;\n}\n\nconst it = gen();\nconsole.log('X', it.next().value);\nconsole.log('Y', it.next(10).value);\nconsole.log('Z', it.next(20));\n```",
+      "answer": "输出：\n\n```text\nstart\nX 1\na = 10\nY 11\nb = 20\nZ { value: 30, done: true }\n```\n\n逐行分析：\n\n1. `const it = gen()`：**此时函数体一行都不会执行**——调用生成器函数只返回一个迭代器，执行是惰性的。这是最常错的点。\n2. 第一次 `it.next()`：从头执行到第一个 `yield 1`，先打印 `start`，产出 `1`，函数暂停在 `const a = yield 1` 的赋值完成之前（`a` 还没被赋值）。\n3. `it.next(10)`：传入的 `10` 成为上一个 `yield` 表达式的值，于是 `a = 10`，打印 `a = 10`，继续执行到 `yield a + 1`，产出 `11`。\n4. `it.next(20)`：`b = 20`，打印 `b = 20`，执行到 `return a + b` 即 `return 30`，迭代结束，返回 `{ value: 30, done: true }`。注意最后一行打印的是整个迭代结果对象，不是单纯的 `30`。\n\n生成器与迭代器协议的关系：生成器函数返回的对象同时实现了**迭代器协议**（有 `next()` 方法，返回 `{ value, done }`）和**可迭代协议**（有 `[Symbol.iterator]()` 返回自身），所以生成器可以直接被 `for...of`、展开运算符消费。它把\"手写迭代器要维护内部游标状态\"的样板代码变成了用 `yield` 声明暂停点，状态由引擎自动保存。此外 `yield` 是**双向通道**：向外产出值，向内接收 `next(v)` 传入的值——这是它支撑协程/异步流程控制（如 redux-saga）的基础。",
+      "scoring": "- 输出正确（45%）：三段输出及最终的迭代结果对象完全正确\n- 惰性执行认知（25%）：是否知道 `gen()` 调用本身不执行函数体\n- 协议理解（30%）：能否说清迭代器协议/可迭代协议，以及 `yield` 双向传值",
+      "mistakes": "- 认为 `const it = gen()` 就会打印 `start`，不理解生成器的惰性执行\n- 混淆 `next(v)` 参数的去向：它是**上一个** `yield` 表达式的返回值，而不是\"传给下一个 yield\"",
+      "followUps": "- 如果候选人答对了，可追问：`for...of` 消费生成器时，`return 30` 这个值会被拿到吗？为什么？\n- 如果候选人答错了，可引导：`yield 1` 作为一个\"表达式\"，它的值是从哪里来的？",
+      "related": "- [FB-09-CD-A-004 手写一个迭代器模式，实现自定义集合遍历。](#FB-09-CD-A-004)",
+      "resources": "- [MDN - function*](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*)\n- [MDN - 迭代协议](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols)",
+      "oralAnswer": "> 输出是 start、X 1、a = 10、Y 11、b = 20、Z { value: 30, done: true }。关键点：调用 gen() 不执行函数体，第一次 next 才跑到第一个 yield；next(10) 传入的值是上一个 yield 表达式的结果，所以 a 等于 10。生成器返回的对象同时实现了迭代器协议和可迭代协议，把手动维护游标的样板代码变成了 yield 暂停点，而且 yield 双向传值，这是 redux-saga 这类协程方案的基础。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-005\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CA-A-002"
+    },
+    {
+      "id": "FB-09-SC-A-005",
+      "title": "用状态模式管理视频播放器的状态流转。",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "状态模式",
+        "有限状态机",
+        "行为型模式",
+        "状态管理"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "视频播放器有\"未加载 / 缓冲中 / 播放中 / 已暂停 / 已结束\"五种状态，同一个\"点击播放按钮\"在不同状态下行为完全不同（未加载时先加载、缓冲时忽略、暂停时续播、结束时要从头播放）。当前代码用大量 `if (state === ...)` 分支，新增状态（如\"试看结束锁付费\"）要改动多处。请用状态模式重构，说明设计思路。",
+      "answer": "状态模式把**每个状态封装成对象**，上下文（播放器）持有当前状态对象，把所有依赖状态的行为**委托给当前状态对象处理**；状态对象内部决定行为以及是否切换上下文到下一个状态。新增状态 = 新增一个状态类，不用改已有代码，符合开闭原则。\n\n```js\nclass Player { // 上下文\n  constructor() {\n    this.state = new IdleState(this); // 初始状态\n  }\n  setState(state) { this.state = state; }\n  clickPlay() { this.state.handlePlay(); } // 委托给当前状态\n  load() { /* 真实加载逻辑 */ }\n  play() { /* 真实播放逻辑 */ }\n}\n\nclass IdleState {\n  constructor(player) { this.player = player; }\n  handlePlay() {\n    this.player.load();\n    this.player.setState(new BufferingState(this.player));\n  }\n}\nclass BufferingState {\n  constructor(player) { this.player = player; }\n  handlePlay() { /* 缓冲中忽略点击 */ }\n  onLoaded() {\n    this.player.play();\n    this.player.setState(new PlayingState(this.player));\n  }\n}\nclass PlayingState {\n  constructor(player) { this.player = player; }\n  handlePlay() { this.player.setState(new PausedState(this.player)); }\n}\nclass PausedState {\n  constructor(player) { this.player = player; }\n  handlePlay() {\n    this.player.play();\n    this.player.setState(new PlayingState(this.player));\n  }\n}\n```\n\n设计要点：\n\n1. 上下文只负责转发和 `setState`，业务分支消失，每个状态的行为内聚在自己的类里。\n2. 状态流转规则（哪个状态能去哪个状态）显式写在状态类中，**状态迁移表一目了然**，非法迁移（如\"已结束\"直接进\"播放中\"）天然不存在对应方法。\n3. 与状态机的关系：状态模式是状态机的一种面向对象实现；状态更多、流转更复杂时可引入 XState 这类显式状态机库，用配置声明迁移图并获得可视化能力。\n4. 状态无关的数据（音量、清晰度）应留在上下文里，不要塞进状态对象，否则切换状态时数据会丢。",
+      "scoring": "- 模式结构（40%）：上下文委托、状态类封装行为与迁移的结构是否正确\n- 可扩展性论证（25%）：能否说明新增状态为何不用改旧代码（开闭原则）\n- 工程细节（20%）：状态无关数据归属、非法流转防护是否考虑\n- 与状态机的边界（15%）：是否知道复杂场景该用显式状态机库",
+      "mistakes": "- 在上下文里仍保留 `if (state === 'playing')` 判断，状态类只存名字不存行为，等于没重构\n- 把音量、清晰度等与状态无关的数据放进状态对象，切换状态时数据丢失或需要手工搬运",
+      "followUps": "- 如果候选人答对了，可追问：状态模式和策略模式结构几乎一样，怎么区分？\n- 如果候选人答错了，可引导：新增\"试看结束锁付费\"状态时，你现在的 if-else 版本要改几个地方？状态模式版本要改几个？",
+      "related": "- [FB-09-CO-P-007 状态模式与状态机有什么区别？](#FB-09-CO-P-007)\n- [FB-09-CO-B-004 策略模式主要解决什么问题？](#FB-09-CO-B-004)\n- [FB-09-SC-A-002 用职责链模式实现一个审批流](#FB-09-SC-A-002)",
+      "resources": "- [Refactoring Guru - State](https://refactoringguru.cn/design-patterns/state)\n- [XState 官方文档](https://xstate.js.org/docs/)",
+      "oralAnswer": "> 状态模式把每种状态封装成对象，播放器上下文持有当前状态并把行为委托给它，状态类内部决定做什么以及切到哪个状态。这样点击播放的分支逻辑从一堆 if-else 变成各状态类里内聚的方法，新增状态只加一个类不改旧代码。注意状态无关的数据（音量、清晰度）要留在上下文里；状态更多、迁移更复杂时建议直接用 XState 这类显式状态机库。\n\n---\n\n---\n\n<a id=\"FB-09-CO-A-018\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-005"
+    },
+    {
+      "id": "FB-09-CO-A-018",
+      "title": "Flux 单向数据流相比 MVVM 解决了什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Flux",
+        "单向数据流",
+        "Redux",
+        "MVVM",
+        "状态管理"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "Facebook 提出 Flux 架构时声称 MVC/MVVM 在大型应用里\"失控\"。单向数据流到底解决了什么问题？代价是什么？",
+      "answer": "背景问题：在双向绑定盛行的 MV* 应用里，任何视图都能直接改任何数据，数据变化又触发其他视图更新，形成**级联更新**。应用大了之后，一次点击可能引发多米诺式的数据变更链，没人能预判\"改这个值最终会影响什么\"，调试时要在视图和模型之间来回跳跃。\n\nFlux 的核心约束：**数据只沿一个方向流动**——\n\n```text\nAction（发生了什么） → Dispatcher（分发） → Store（集中变更状态） → View（重新渲染） → 用户交互产生新 Action\n```\n\n带来的收益：\n\n1. **可预测**：状态只能在 Store 里、响应 Action 变更，任何状态变化都能定位到唯一的 Action 入口。\n2. **可追踪**：Action 是带类型的普通对象，可以记录、回放（Redux DevTools 的时间旅行调试即来源于此）。\n3. **易推理**：视图是状态的纯函数，给定同样的状态渲染结果必然相同。\n\n代价：\n\n- 样板代码增多：改一个值要定义 action type、action creator、reducer，小项目显得笨重。\n- 间接性提高：简单交互也要绕一圈 store，初学曲线更陡。\n\n演进脉络：Flux 是架构思想而非具体库；Redux 用单一 store + 纯函数 reducer 把它简化；MobX 走另一条路（响应式 + 可观察）；Pinia/Zustand 则保留单向数据流但砍掉大部分样板。值得强调的是：**单向数据流不等于不能用 v-model**——v-model 只是输入语法糖，只要状态变更仍收敛到唯一入口，数据流就是单向的。",
+      "scoring": "- 问题诊断（35%）：能否说清级联更新、数据来源不可追踪是 Flux 要解决的痛点\n- 流程准确性（35%）：Action → Dispatcher → Store → View 的闭环是否说对\n- 代价与演进（30%）：样板代码代价、Redux/Pinia 等演进脉络是否了解",
+      "mistakes": "- 认为单向数据流禁止使用 `v-model` 这类双向绑定语法，把\"语法糖\"和\"数据流架构\"混为一谈\n- 把 Flux 当成一个具体框架，说不出它是架构思想、Redux 才是其最流行的实现",
+      "followUps": "- 如果候选人答对了，可追问：Redux 相对原始 Flux 做了哪些简化？为什么单一 store 是可预测性的关键？\n- 如果候选人答错了，可引导：如果一个 bug 是\"数据不知被谁改了\"，单向数据流怎么帮你定位？",
+      "related": "- [FB-09-CO-B-006 MVC、MVP、MVVM 三者有什么区别？](#FB-09-CO-B-006)\n- [FB-09-CO-B-017 MVVM 中 ViewModel 的职责是什么？双向绑定有什么利与弊？](#FB-09-CO-B-017)",
+      "resources": "- [Flux 官方文档](https://facebookarchive.github.io/flux/docs/in-depth-overview)\n- [Redux 官方文档 - 数据流](https://cn.redux.js.org/tutorials/fundamentals/part-2-concepts-data-flow)",
+      "oralAnswer": "> Flux 要解决的是 MVVM 级联更新失控的问题：双向绑定下任何视图都能改数据，改一处引发连锁反应，无法追踪。它的答案是强制数据单向流动：用户交互产生 Action，经 Dispatcher 分发到 Store 集中变更，View 重新渲染。换来的是可预测、可追踪、能时间旅行调试；代价是样板代码多。Redux、Pinia 都是这个思想的演进。注意单向数据流不排斥 v-model，v-model 只是语法糖。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-006\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-018"
+    },
+    {
+      "id": "FB-09-SC-A-006",
+      "title": "在 React 项目中如何落地 Container/Presentational 分层？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "React",
+        "容器组件",
+        "展示组件",
+        "职责分离",
+        "MVC"
+      ],
+      "frequency": "medium",
+      "duration": "8-10 分钟",
+      "description": "一个用户列表页面，组件里同时混杂着接口请求、加载态处理、搜索筛选逻辑和大量 JSX 渲染，难以测试也难以复用。请用 Container/Presentational（容器/展示组件）模式重新划分职责，并说明 Hooks 时代这个模式是否还有意义。",
+      "answer": "分层思路源自 MVC 思想在前端的落地：把\"数据和逻辑\"与\"渲染\"分开。\n\n- **Container（容器/智能组件）**：负责取数、状态管理、事件处理、与 store 交互；几乎不含样式。\n- **Presentational（展示/哑组件）**：只接收 props 并渲染，无请求、无全局状态依赖，最好写成纯函数组件，可快照测试。\n\n```jsx\n// 容器：只管数据与逻辑\nfunction UserListContainer() {\n  const [keyword, setKeyword] = useState('');\n  const { data, loading } = useUsers(keyword);\n  return <UserList users={data} loading={loading} onSearch={setKeyword} />;\n}\n\n// 展示：纯渲染，props 进、UI 出\nfunction UserList({ users, loading, onSearch }) {\n  if (loading) return <Skeleton />;\n  return (\n    <>\n      <SearchInput onChange={onSearch} />\n      <ul>{users.map(u => <li key={u.id}>{u.name}</li>)}</ul>\n    </>\n  );\n}\n```\n\n收益：展示组件可以脱离业务独立开发、进 Storybook、做快照测试；同一展示组件可被不同容器复用。\n\nHooks 时代的演变：**Dan Abramov（该模式的提出者）自己声明 Hooks 在多数场景替代了这种拆分**——逻辑可以抽进自定义 Hook（`useUsers`），组件不必再物理拆成两层。但分层思想没过时：\n\n1. 自定义 Hook 承担\"逻辑层\"、组件承担\"渲染层\"，本质是同一职责分离，只是边界从组件间移到了组件内。\n2. 当展示部分需要独立复用/测试/走设计系统时，显式的展示组件仍然有价值。\n\n避免的极端：**教条主义拆分**——给每个只有三行 JSX 的小组件都硬配一个容器，反而制造文件碎片和 props 隧道。拆分标准应该是\"渲染部分是否有独立的复用/测试价值\"，而不是\"每个组件都必须拆\"。",
+      "scoring": "- 职责划分（35%）：容器管数据逻辑、展示管纯渲染的边界是否清晰正确\n- 代码示范（25%）：拆分后的组件结构是否合理，展示组件是否真正\"哑\"\n- Hooks 时代认知（25%）：是否知道自定义 Hook 承载了逻辑层、该模式边界已内移\n- 反教条意识（15%）：是否知道不该为拆而拆",
+      "mistakes": "- 展示组件里偷偷发起请求或读 store，\"哑组件\"不哑，测试仍需 mock 网络层\n- 机械地把每个组件都拆成两层，产生大量只转发 props 的空壳容器，增加维护成本",
+      "followUps": "- 如果候选人答对了，可追问：自定义 Hook 和容器组件各自适合承载什么粒度的逻辑？\n- 如果候选人答错了，可引导：如果设计团队想把这个列表的 UI 收进组件库，你希望它依赖接口请求吗？",
+      "related": "- [FB-09-SC-A-008 React/Vue 逻辑复用方案如何演进与选型？](#FB-09-SC-A-008)\n- [FB-09-CO-B-006 MVC、MVP、MVVM 三者有什么区别？](#FB-09-CO-B-006)",
+      "resources": "- [Dan Abramov - Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0)",
+      "oralAnswer": "> 容器组件管取数、状态、交互，展示组件只接 props 纯渲染。这样展示组件可以进 Storybook、做快照测试、被不同容器复用。Hooks 时代这个模式发生了内移：逻辑抽到自定义 Hook 里，多数场景不用再物理拆两层组件，Dan Abramov 本人也这么说过。但职责分离的思想没变，展示部分有独立复用价值时仍值得拆。要避免教条主义，给三行 JSX 的小组件硬配容器只会制造碎片。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-007\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-006"
+    },
+    {
+      "id": "FB-09-SC-A-007",
+      "title": "用 Compound Components 模式设计一个 Tabs 组件。",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "React",
+        "Compound Components",
+        "Context",
+        "组件设计"
+      ],
+      "frequency": "medium",
+      "duration": "8-10 分钟",
+      "description": "团队要做一个 Tabs 组件。配置式 API（`<Tabs items={[{label, content}]} />`）很快遇到瓶颈：有人要在标签上加徽标、有人要自定义标签栏位置、有人要懒加载面板内容。请用 Compound Components（组合组件）模式重新设计，并说明它相对配置式 API 的优势与实现要点。",
+      "answer": "Compound Components 把一个大组件拆成一组**协同工作的小组件**，通过共享的隐式状态（Context）配合，调用方以声明式嵌套自由组合：\n\n```jsx\n<Tabs defaultActive=\"a\">\n  <Tabs.List>\n    <Tabs.Tab value=\"a\">基本资料</Tabs.Tab>\n    <Tabs.Tab value=\"b\">订单 <Badge count={3} /></Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel value=\"a\">...</Tabs.Panel>\n  <Tabs.Panel value=\"b\"><LazyOrders /></Tabs.Panel>\n</Tabs>\n```\n\n实现骨架（React）：\n\n```jsx\nconst TabsContext = createContext(null);\n\nfunction Tabs({ defaultActive, children }) {\n  const [active, setActive] = useState(defaultActive);\n  // useMemo 避免每次渲染产生新 value 导致全部消费者重渲染\n  const value = useMemo(() => ({ active, setActive }), [active]);\n  return <TabsContext.Provider value={value}>{children}</TabsContext.Provider>;\n}\n\nfunction Tab({ value, children }) {\n  const { active, setActive } = useContext(TabsContext);\n  return (\n    <button className={active === value ? 'active' : ''} onClick={() => setActive(value)}>\n      {children}\n    </button>\n  );\n}\n\nfunction Panel({ value, children }) {\n  const { active } = useContext(TabsContext);\n  if (active !== value) return null;\n  return children;\n}\nTabs.List = TabList; Tabs.Tab = Tab; Tabs.Panel = Panel;\n```\n\n相对配置式 API 的优势：\n\n1. **布局自由**：标签栏放上面、侧面、插个徽标，都是调用方的 JSX 组合问题，不用给组件加 `tabPosition`、`tabRender` 等层层 props。\n2. **关注点内聚**：每个子组件职责单一；新增能力（如 `Tabs.Extra`）只加一个子组件。\n3. 这就是 HTML 原生 `<select><option>` 的模式——组合优于配置。\n\n实现要点与坑：\n\n- 用 Context 做父子间的隐式状态共享，而不是 `Children.map` + `cloneElement` 递归克隆——克隆方案无法处理 Tab 被包在其他元素里的情况，还会丢失 key 和 ref。\n- Context 的 value 要用 `useMemo` 缓存，否则父组件每次渲染都产生新对象，所有消费者被迫重渲染。\n- 配置式 API 并非一无是处：数据结构固定、无定制诉求的场景（如纯展示 Tabs）配置式更简洁，不少组件库两者都提供。",
+      "scoring": "- API 设计（35%）：子组件拆分与组合用法是否合理，能否覆盖题目中的定制诉求\n- 实现正确性（35%）：Context 共享状态、useMemo 缓存 value、Panel 条件渲染是否正确\n- 方案对比（30%）：能否说清相对配置式的优势与配置式仍适用的场景",
+      "mistakes": "- 用 `React.Children.map` + `cloneElement` 递归遍历所有后代注入 props，导致嵌套在其他元素里的 Tab 失效、key 丢失\n- Context value 每次渲染直接写 `{ active, setActive }` 新对象，引发整棵子树无意义重渲染",
+      "followUps": "- 如果候选人答对了，可追问：Vue 里没有 JSX 的组合习惯，等价模式是什么？（作用域插槽 + provide/inject）\n- 如果候选人答错了，可引导：如果调用方把 `Tabs.Tab` 包在自己封装的 `MyTab` 里，cloneElement 方案会发生什么？",
+      "related": "- [FB-09-CO-P-008 组合模式在前端组件树中如何应用？](#FB-09-CO-P-008)\n- [FB-09-CO-B-018 React 高阶组件（HOC）体现了哪种设计模式？](#FB-09-CO-B-018)",
+      "resources": "- [patterns.dev - Compound Pattern](https://www.patterns.dev/react/compound-pattern/)\n- [React 官方文档 - Context](https://zh-hans.react.dev/learn/passing-data-deeply-with-context)",
+      "oralAnswer": "> 组合组件把 Tabs 拆成 Tabs.List、Tabs.Tab、Tabs.Panel 一班子组件，通过 Context 隐式共享激活状态，调用方用 JSX 自由嵌套组合。优势是布局自由、定制点不用变成层层 props，类似原生 select/option。实现上用 Context 而不是 cloneElement 递归克隆——克隆搞不定 Tab 被包裹的情况还丢 key；Context value 记得 useMemo，否则每次渲染全部消费者重渲染。纯展示无定制诉求的场景，配置式 API 反而更简洁。\n\n---\n\n---\n\n<a id=\"FB-09-SC-A-008\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-007"
+    },
+    {
+      "id": "FB-09-SC-A-008",
+      "title": "React/Vue 逻辑复用方案如何演进与选型？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "逻辑复用",
+        "mixin",
+        "HOC",
+        "render props",
+        "Hooks",
+        "Composables"
+      ],
+      "frequency": "high",
+      "duration": "8-10 分钟",
+      "description": "项目里有\"跟踪元素可见性并上报埋点\"\"监听窗口尺寸\"\"数据轮询\"等多处可复用逻辑。请梳理 React/Vue 生态中逻辑复用方案的演进脉络，说明每代方案解决了什么痛点，并给出当下的选型建议。",
+      "answer": "演进脉络（每代方案都在治上一代的病）：\n\n1. **Mixin（React.createClass / Vue2 mixin）**：把可复用逻辑合并进组件。痛点：命名冲突（多个 mixin 撞属性）、数据来源隐式（不知道某个 data 字段来自哪个 mixin）、多个 mixin 互相依赖时顺序敏感。\n2. **HOC**：函数包裹组件注入 props，解决了 mixin 的隐式合并问题。痛点：嵌套地狱（`withA(withB(withC(X)))`）、props 命名冲突与来源不透明、ref 不穿透。\n3. **Render props / 作用域插槽**：通过函数 children 显式传递数据，数据来源清晰、动态组合灵活。痛点：JSX 嵌套层级深时形成\"回调金字塔\"，且复用的仍偏向\"渲染相关\"逻辑。\n4. **Hooks / Vue3 Composables**：把有状态的逻辑抽成普通函数（`useWindowSize`、`useIntersection`），扁平调用、无嵌套、TypeScript 类型推导友好、数据来源一目了然（返回值即来源）。\n\n```js\n// Composable / Hook：逻辑即函数\nfunction useWindowSize() {\n  const [size, setSize] = useState({ w: innerWidth, h: innerHeight });\n  useEffect(() => {\n    const onResize = () => setSize({ w: innerWidth, h: innerHeight });\n    addEventListener('resize', onResize);\n    return () => removeEventListener('resize', onResize);\n  }, []);\n  return size;\n}\n```\n\n选型建议：\n\n- 新项目默认用 Hooks/Composables 复用**纯逻辑**（监听、轮询、请求封装）。\n- 需要复用**渲染结构 + 逻辑**时，用 render props / 插槽，或拆展示组件。\n- Hooks 不是万能的：它不能复用\"渲染输出\"，也不能在类组件和 Options API 里使用；跨框架复用时把逻辑下沉为与框架无关的普通类/发布订阅服务，两端各自包薄适配层。",
+      "scoring": "- 演进脉络（40%）：mixin → HOC → render props → hooks 四代方案及各自痛点是否准确\n- 代码能力（25%）：能否写出一个正确的 Hook/Composable 示例\n- 选型判断（35%）：能否按\"逻辑 / 渲染结构 / 跨框架\"三个维度给出合理选型",
+      "mistakes": "- 认为 Hooks 出现后 HOC 和 render props 就是\"错误方案\"，说不出它们在复用渲染结构时仍有价值\n- 把 mixin 的问题归咎于\"Vue2 的设计缺陷\"，说不出命名冲突、隐式来源这些通用症结",
+      "followUps": "- 如果候选人答对了，可追问：Hooks 规则（不能条件调用）给逻辑复用带来了什么约束？为什么这个约束反而保证了复用的正确性？\n- 如果候选人答错了，可引导：如果三个 mixin 都定义了 `fetchData`，组件里调到的究竟是哪一个？",
+      "related": "- [FB-09-CO-B-018 React 高阶组件（HOC）体现了哪种设计模式？](#FB-09-CO-B-018)\n- [FB-09-SC-A-006 在 React 项目中如何落地 Container/Presentational 分层？](#FB-09-SC-A-006)\n- [FB-09-CO-A-004 为什么常说\"组合优于继承\"？](#FB-09-CO-A-004)",
+      "resources": "- [React 官方文档 - 自定义 Hook 复用逻辑](https://zh-hans.react.dev/learn/reusing-logic-with-custom-hooks)\n- [Vue 官方文档 - 组合式函数](https://cn.vuejs.org/guide/reusability/composables.html)",
+      "oralAnswer": "> 逻辑复用经历四代：mixin 直接合并但命名冲突、来源隐式；HOC 显式注入 props 但有嵌套地狱和 ref 不穿透；render props 来源清晰但 JSX 嵌套深；Hooks/Composables 把逻辑变成普通函数，扁平、类型友好、来源清晰，是当下默认选择。选型看复用什么：纯逻辑用 hooks，连渲染结构一起复用用 render props 或插槽，跨框架就把逻辑下沉成框架无关的服务层。hooks 不能复用渲染输出，这是它的边界。\n\n---\n\n---\n\n<a id=\"FB-09-CA-A-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-A-008"
+    },
+    {
+      "id": "FB-09-CA-A-003",
+      "title": "分析下面 HOC 代码的 props 合并结果与执行顺序。",
+      "type": "CA",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "React",
+        "高阶组件",
+        "装饰器模式",
+        "props 优先级"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "阅读以下 React 代码，回答两个问题：（1）两种用法下 `Button` 收到的 `type` 和 `size` 分别是什么？（2）组件 `C` 渲染时 console 的输出顺序是什么？\n\n```jsx\nfunction withDefaults(defaultProps) {\n  return function (Wrapped) {\n    return function Enhanced(props) {\n      return <Wrapped {...defaultProps} {...props} />;\n    };\n  };\n}\nfunction withLog(name) {\n  return (Wrapped) => (props) => {\n    console.log('render', name);\n    return <Wrapped {...props} />;\n  };\n}\n\nconst Button = (p) => `${p.type}-${p.size}`;\nconst PrimaryButton = withDefaults({ type: 'primary', size: 'md' })(Button);\n\n// 用法 1：<PrimaryButton />\n// 用法 2：<PrimaryButton type=\"link\" />\n\nconst C = withLog('A')(withLog('B')(Button));\n// 渲染 <C type=\"primary\" size=\"md\" />\n```",
+      "answer": "问题（1）：\n\n- 用法 1：`type` 为 `'primary'`，`size` 为 `'md'`，渲染结果 `'primary-md'`。\n- 用法 2：`type` 为 `'link'`，`size` 为 `'md'`，渲染结果 `'link-md'`。\n\n原因：JSX 展开属性**后写的覆盖先写的**。`{...defaultProps} {...props}` 中调用方传入的 `props` 在后，所以外部传入的 `type=\"link\"` 覆盖默认值 `'primary'`，而未传入的 `size` 保留默认 `'md'`。这是 HOC 注入 props 的通用约定：**外层调用方的显式传参优先级最高，HOC 注入的值作为兜底**。\n\n问题（2）：\n\n```text\nrender A\nrender B\n```\n\n原因：`withLog('B')(Button)` 先执行，产生内层包装组件；`withLog('A')` 再包一层，得到结构 `A(B(Button))`。渲染时从**最外层组件开始**：A 的函数体先执行（打印 `render A`），返回的元素渲染 B（打印 `render B`），最后渲染 Button。即**组合时内层先创建，渲染时外层先执行**——这与装饰器叠加的求值顺序规律一致。",
+      "scoring": "- 合并结果（40%）：两种用法的 type/size 结果正确，并说出\"后展开覆盖先展开\"\n- 执行顺序（35%）：输出 `render A` → `render B`，并解释\"组合内层先建、渲染外层先行\"\n- 约定认知（25%）：是否理解 HOC 注入 props 作为兜底、外部显式传参优先的通用约定",
+      "mistakes": "- 认为 `defaultProps` 会覆盖外部传入的 props，把展开顺序的优先级搞反\n- 认为渲染时内层 HOC 先执行（输出 render B 在前），混淆\"创建顺序\"与\"渲染顺序\"",
+      "followUps": "- 如果候选人答对了，可追问：如果想让默认值不能被外部覆盖（强制锁定 type），展开顺序该怎么调整？这样做通常合理吗？\n- 如果候选人答错了，可引导：`withLog('A')(withLog('B')(Button))` 展开成 JSX 嵌套后长什么样？React 渲染是从父到子还是从子到父？",
+      "related": "- [FB-09-CO-B-018 React 高阶组件（HOC）体现了哪种设计模式？](#FB-09-CO-B-018)\n- [FB-09-CA-A-001 分析下面 TypeScript 装饰器代码的输出顺序](#FB-09-CA-A-001)",
+      "resources": "- [React 官方文档 - JSX 展开属性](https://zh-hans.react.dev/learn/passing-props-to-a-component#forwarding-props-with-the-jsx-spread-syntax)",
+      "oralAnswer": "> 用法 1 渲染 primary-md，用法 2 渲染 link-md，因为 JSX 展开属性后写的覆盖先写的，调用方显式传入的 props 优先级最高，HOC 注入的只是兜底。第二问输出 render A 再 render B：组合时 withLog('B') 先执行创建内层组件，但渲染时从外层开始，A 的函数体先跑。规律就是\"组合内层先建、渲染外层先行\"，和装饰器叠加的求值顺序一致。\n\n---\n\n---\n\n<a id=\"FB-09-CO-A-019\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CA-A-003"
+    },
+    {
+      "id": "FB-09-CO-A-019",
+      "title": "\"utils.js 垃圾桶\"为什么是一种反模式？如何治理？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "反模式",
+        "代码组织",
+        "工具函数",
+        "模块化"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "很多项目都有一个不断膨胀的 `utils.js` / `helpers.js`，上千行、几百个互不相关的函数。它为什么是一种反模式？如何治理？",
+      "answer": "问题定性：`utils.js` 垃圾桶是**缺乏归属判断**的产物——\"不知道放哪就丢进 utils\"。它带来四类真实伤害：\n\n1. **内聚性崩塌**：格式化日期、解析 URL、计算价格、操作 DOM 混在一起，文件没有主题，没人能回答\"这个文件是干什么的\"。\n2. **可发现性差**：新人要找个功能先看 utils 里有没有，几百个函数里翻不到就再写一个，重复实现越滚越多。\n3. **不敢删除**：函数被谁引用无人知晓，死代码只增不减。\n4. **依赖混乱**：utils 里混进带业务语义、反向引用业务模块的函数，容易形成循环依赖。\n\n治理方案：\n\n1. **按归属分层**：纯函数、无业务语义的（如 `formatDate`、`clamp`）才进 `shared/utils`，且按主题拆文件（`date.ts`、`string.ts`、`number.ts`）；带业务语义的\"工具\"（如 `calcOrderDiscount`）**回到所属领域模块**（`order/utils.ts`）。\n2. **准入标准**：进共享 utils 需满足\"被两个以上领域使用 + 无业务语义 + 无副作用\"三条，否则就近放在使用方。\n3. **存量清理**：用静态分析（如 knip、ts-prune）找无引用导出逐步删除；按主题分批迁移，不必一次性重构。\n4. **制度兜底**：Code Review 清单加一条\"新增 utils 函数是否满足准入标准\"，防止回潮。\n\n核心理念：**\"util\" 描述的是代码的形态而不是归属**。组织代码应该按领域（它服务于什么业务），而不是按形态（它是个函数）。",
+      "scoring": "- 危害分析（35%）：内聚崩塌、可发现性差、死代码堆积、循环依赖能否说透\n- 治理方案（40%）：归属分层、准入标准、存量清理、制度兜底是否成体系\n- 理念高度（25%）：能否指出\"按领域组织而非按形态组织\"这一根因",
+      "mistakes": "- 把 `utils.js` 拆成 `utils1.js`、`utils2.js` 就算治理完成，只是按形态换了几个垃圾桶\n- 一刀切把所有工具函数视为\"必须共享\"，强迫只有单一使用方的函数也进 shared，造成跨模块不必要依赖",
+      "followUps": "- 如果候选人答对了，可追问：monorepo 下共享工具包（packages/utils）如何避免重蹈覆辙？\n- 如果候选人答错了，可引导：`calcOrderDiscount` 和 `formatDate` 放在同一个文件里，问题到底出在哪？",
+      "related": "- [FB-09-CO-P-003 前端开发中有哪些常见的设计反模式？](#FB-09-CO-P-003)\n- [FB-09-CO-P-002 如何理解 DRY、KISS、YAGNI 原则？](#FB-09-CO-P-002)\n- [FB-09-CO-B-019 什么是上帝对象/上帝组件反模式？如何拆分？](#FB-09-CO-B-019)",
+      "resources": "- [knip - 查找未使用的导出与依赖](https://knip.dev/)\n- [Refactoring Guru - 重构目录](https://refactoringguru.cn/refactoring)",
+      "oralAnswer": "> utils.js 垃圾桶是\"不知道放哪就丢进去\"的产物，伤害在于内聚崩塌、可发现性差导致重复造轮子、死代码没人敢删、业务函数混进去造成循环依赖。治理上：纯函数无业务语义的才进共享 utils 并按主题拆文件，带业务语义的回到领域模块；准入要满足多领域使用、无业务语义、无副作用三条；存量用 knip 这类工具找死代码分批清理；评审里加准入检查防回潮。核心理念是按领域组织代码，而不是按\"它是个工具函数\"这种形态组织。\n---",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-019"
+    },
+    {
+      "id": "FB-09-CO-P-001",
+      "title": "请详细解释 SOLID 原则，并说明如何在前端落地。",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "SOLID",
+        "单一职责",
+        "开闭原则",
+        "里氏替换",
+        "接口隔离",
+        "依赖倒置"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请解释 SOLID 原则的五项内容，并针对每一项给出前端开发中的落地示例或反例。",
+      "answer": "SOLID 是面向对象设计的五大原则：\n\n| 原则 | 含义 | 前端落地 |\n|------|------|---------|\n| S - 单一职责原则（SRP） | 一个类/模块只负责一件事 | 组件只负责渲染，逻辑抽成 Hooks/Composables |\n| O - 开闭原则（OCP） | 对扩展开放，对修改关闭 | 表单校验规则用策略模式扩展，不修改校验器 |\n| L - 里氏替换原则（LSP） | 子类应能替换父类而不影响正确性 | 组件 props 类型设计要兼容基类约束 |\n| I - 接口隔离原则（ISP） | 客户端不应依赖它不需要的接口 | 组件 props 拆分，避免一个超大 Props 对象 |\n| D - 依赖倒置原则（DIP） | 依赖抽象而非具体实现 | Service 依赖接口/抽象类型，便于 Mock 和替换 |\n\n反例与修正：\n\n- SRP 反例：一个组件同时处理 UI、请求、埋点、权限。\n- OCP 反例：每新增图表类型就修改渲染函数中的 switch。\n- LSP 反例：子组件 props 比父组件更严格，导致替换时报错。\n- ISP 反例：一个通用表单组件 props 多达 30+。\n- DIP 反例：组件内部直接调用 `axios` 实例。",
+      "scoring": "- 完整说出五项原则（40%）\n- 每项能给出前端示例（40%）\n- 能识别常见反例（20%）",
+      "mistakes": "- 只背缩写，不理解含义\n- 认为 SOLID 只适用于后端",
+      "followUps": "- React/Vue 组件是否违背 SRP？如何看待\"一个组件一个职责\"？\n- 前端 TypeScript 中如何用类型系统辅助 ISP 和 DIP？",
+      "related": "",
+      "resources": "- [SOLID Principles - MDN Glossary](https://developer.mozilla.org/en-US/docs/Glossary/SOLID)",
+      "oralAnswer": "> SOLID 是面向对象设计的五大原则： | 原则 | 含义 | 前端落地 | |------|------|---------| | S - 单一职责原则（SRP） | 一个类/模块只负责一件事 | 组件只负责渲染，逻辑抽成 Hooks/Composables |\n\n---\n\n<a id=\"FB-09-CO-P-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-001"
+    },
+    {
+      "id": "FB-09-CO-P-002",
+      "title": "如何理解 DRY、KISS、YAGNI 原则？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "DRY",
+        "KISS",
+        "YAGNI",
+        "代码简洁",
+        "过度设计"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释 DRY、KISS、YAGNI 三条原则，并说明它们之间的平衡关系。",
+      "answer": "| 原则 | 含义 | 实践要点 |\n|------|------|---------|\n| DRY - Don't Repeat Yourself | 不要重复自己 | 提取公共逻辑，但避免为了消除重复而强行抽象 |\n| KISS - Keep It Simple, Stupid | 保持简单 | 选择最简洁、可读的实现，避免过度设计 |\n| YAGNI - You Aren't Gonna Need It | 你不需要它 | 只实现当前需求，不预设未来功能 |\n\n平衡关系：\n\n1. DRY 不是消灭所有重复：有时适度的重复（如两个业务线相似的校验）比错误抽象更清晰。\n2. KISS 反对过度设计：不要为了使用设计模式而使用设计模式。\n3. YAGNI 防止镀金：不要提前实现可能用不到的功能。\n\n前端实践：\n\n- DRY：提取通用 Hooks、工具函数、组件。\n- KISS：优先使用简单组件和函数，避免不必要的抽象层。\n- YAGNI：不要为\"未来可能支持主题切换\"提前写 10 套主题系统。",
+      "scoring": "- 准确解释三条原则（50%）\n- 说明平衡与反模式（30%）\n- 能举前端实例（20%）",
+      "mistakes": "- 机械追求\"零重复\"，导致错误抽象\n- 以\"未来扩展\"为由过度设计",
+      "followUps": "- DRY 和\"偶然的重复\"有什么区别？\n- 如何在代码评审中判断一段代码是否过度设计？",
+      "related": "",
+      "resources": "- [The Pragmatic Programmer - DRY](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/)",
+      "oralAnswer": "> | 原则 | 含义 | 实践要点 | |------|------|---------| | DRY - Don't Repeat Yourself | 不要重复自己 | 提取公共逻辑，但避免为了消除重复而强行抽象 | | KISS - Keep It Simple, Stupid | 保持简单 | 选择最简洁、可读的实现，避免过度设计 |\n\n---\n\n<a id=\"FB-09-CD-P-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-002"
+    },
+    {
+      "id": "FB-09-CD-P-001",
+      "title": "用装饰器模式实现日志记录和权限校验。",
+      "type": "CD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "装饰器模式",
+        "AOP",
+        "高阶函数",
+        "权限控制"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请用装饰器模式实现两个通用装饰器：\n1. `withLog`：在函数执行前后打印日志。\n2. `withAuth`：在执行前校验用户权限，无权限则抛出错误。\n要求装饰器可以组合使用。",
+      "answer": "装饰器模式通过高阶函数动态增强原函数功能，同时保持原函数签名。\n\n```js\nfunction withLog(fn) {\n  return function(...args) {\n    console.log(`[LOG] call ${fn.name} with`, args);\n    const result = fn.apply(this, args);\n    console.log(`[LOG] ${fn.name} return`, result);\n    return result;\n  };\n}\n\nfunction withAuth(roles) {\n  return function(fn) {\n    return function(...args) {\n      // 假设从上下文中获取当前用户角色\n      const currentRole = getCurrentUserRole();\n      if (!roles.includes(currentRole)) {\n        throw new Error('Permission denied');\n      }\n      return fn.apply(this, args);\n    };\n  };\n}\n\n// 使用\nfunction getOrderList(userId) {\n  return [{ id: 1 }];\n}\n\nconst protectedGetOrderList = withLog(withAuth(['admin', 'editor'])(getOrderList));\nprotectedGetOrderList(100);\n```\n\n组合顺序注意：\n\n- 内层先执行 `withAuth`，外层再执行 `withLog`，可记录权限校验失败。\n- 顺序可调整，根据需求决定是记录原函数还是完整调用链。",
+      "scoring": "- 正确实现两个装饰器（40%）\n- 支持组合使用（30%）\n- 保持原函数签名与 this（30%）",
+      "mistakes": "- 装饰器丢失原函数名或 this 指向\n- 组合顺序错误导致权限校验未被日志记录",
+      "followUps": "- 如何用 ES Decorator 语法实现类方法装饰器？\n- 装饰器链过长时如何调试和追踪？",
+      "related": "- [FB-09-CO-B-008 什么是装饰器模式](#FB-09-CO-B-008)",
+      "resources": "- [Refactoring Guru - Decorator](https://refactoringguru.cn/design-patterns/decorator)",
+      "oralAnswer": "> 装饰器模式通过高阶函数动态增强原函数功能，同时保持原函数签名。 - 内层先执行 withAuth，外层再执行 withLog，可记录权限校验失败。 - 顺序可调整，根据需求决定是记录原函数还是完整调用链。\n\n---\n\n<a id=\"FB-09-CD-P-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-P-001"
+    },
+    {
+      "id": "FB-09-CD-P-002",
+      "title": "用 Proxy 实现一个简易的响应式系统。",
+      "type": "CD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "Proxy",
+        "响应式",
+        "依赖收集",
+        "发布订阅"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请用 ES6 Proxy 实现一个简易响应式系统 `reactive(obj)`，支持在数据变化时自动执行依赖函数，并说明与 Vue 3 响应式系统的异同。",
+      "answer": "核心思路：利用 Proxy 拦截 get/set，通过 Effect 收集依赖，数据变化时触发 Effect。\n\n```js\nlet activeEffect = null;\n\nfunction reactive(obj) {\n  return new Proxy(obj, {\n    get(target, key) {\n      track(target, key);\n      return target[key];\n    },\n    set(target, key, value) {\n      target[key] = value;\n      trigger(target, key);\n      return true;\n    }\n  });\n}\n\nconst targetMap = new WeakMap();\n\nfunction track(target, key) {\n  if (!activeEffect) return;\n  let depsMap = targetMap.get(target);\n  if (!depsMap) targetMap.set(target, (depsMap = new Map()));\n  let dep = depsMap.get(key);\n  if (!dep) depsMap.set(key, (dep = new Set()));\n  dep.add(activeEffect);\n}\n\nfunction trigger(target, key) {\n  const depsMap = targetMap.get(target);\n  if (!depsMap) return;\n  const dep = depsMap.get(key);\n  if (dep) dep.forEach(effect => effect());\n}\n\nfunction effect(fn) {\n  activeEffect = fn;\n  fn();\n  activeEffect = null;\n}\n\n// 使用\nconst state = reactive({ count: 0 });\neffect(() => console.log(state.count));\nstate.count++; // 输出 1\n```\n\n与 Vue 3 的差异：\n\n- Vue 3 使用 WeakMap + Map + Set 的依赖收集结构，并支持嵌套对象、数组、Map、Set。\n- Vue 3 通过 `effect` 调度器实现异步批量更新。\n- Vue 3 还处理了深度响应式、只读、shallow 等变体。",
+      "scoring": "- 正确实现 Proxy 拦截（30%）\n- 实现依赖收集与触发（40%）\n- 说明与 Vue 3 的差异（30%）",
+      "mistakes": "- 未处理嵌套对象（浅响应式）\n- 依赖收集时未判断 activeEffect 是否存在\n- 忽略数组、Map、Set 等特殊对象",
+      "followUps": "- 如何处理嵌套对象的响应式？\n- 如果同一个 effect 中多次读取同一属性，依赖会重复收集吗？如何避免？",
+      "related": "- [FB-09-CO-B-007 什么是代理模式](#FB-09-CO-B-007)",
+      "resources": "- [Vue.js - Reactivity in Depth](https://vuejs.org/guide/extras/reactivity-in-depth.html)",
+      "oralAnswer": "> 核心思路：利用 Proxy 拦截 get/set，通过 Effect 收集依赖，数据变化时触发 Effect。 与 Vue 3 的差异： - Vue 3 使用 WeakMap + Map + Set 的依赖收集结构，并支持嵌套对象、数组、Map、Set。 - Vue 3 通过 effect 调度器实现异步批量更新。\n\n---\n\n<a id=\"FB-09-CO-P-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CD-P-002"
+    },
+    {
+      "id": "FB-09-CO-P-003",
+      "title": "前端开发中有哪些常见的设计反模式？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "反模式",
+        "过度设计",
+        "上帝对象",
+        "面条代码"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请列举前端开发中常见的设计反模式（Anti-patterns），并说明它们的危害与改进方向。",
+      "answer": "常见前端反模式：\n\n| 反模式 | 表现 | 危害 | 改进方向 |\n|--------|------|------|---------|\n| 上帝对象/组件 | 一个对象/组件负责过多职责 | 难以维护、测试困难 | 拆分职责，遵循 SRP |\n| 面条代码 | 大量嵌套 if/else、回调地狱 | 可读性差、易出错 | 使用策略模式、Promise/async-await |\n| 过度设计 | 为简单问题引入复杂抽象 | 开发效率低、理解成本高 | YAGNI，保持简单 |\n| 过早抽象 | 只看到一次重复就强行抽象 | 抽象不稳定、修改成本高 | 等待三次重复法则 |\n| 巨型 Props | 组件依赖几十上百个 props | 接口臃肿、类型难以维护 | 拆分组件、使用 Context/组合 |\n| Prop Drilling | 通过多层 props 传递数据 | 中间组件被迫了解无关数据 | Context、状态管理、组合 |\n| 回调地狱 | 多层嵌套回调 | 可读性差、错误处理困难 | Promise、async/await |\n| 魔法字符串/数字 | 硬编码散落各处 | 维护困难、易出错 | 常量、枚举、配置中心 |\n\n危害总结：\n\n1. 降低可读性和可维护性。\n2. 增加 Bug 率和回归成本。\n3. 阻碍团队协作和新人上手。",
+      "scoring": "- 列举 4 种以上反模式（40%）\n- 说明危害（30%）\n- 给出改进方向（30%）",
+      "mistakes": "- 只背名词，说不出具体表现\n- 把合理的设计模式误认为是反模式",
+      "followUps": "- 你如何在代码评审中发现和预防反模式？\n- 什么时候\"复制粘贴\"比抽象更合理？",
+      "related": "",
+      "resources": "- [Refactoring Guru - AntiPatterns](https://refactoringguru.cn/design-patterns/antipatterns)",
+      "oralAnswer": "> | 反模式 | 表现 | 危害 | 改进方向 | |--------|------|------|---------| | 上帝对象/组件 | 一个对象/组件负责过多职责 | 难以维护、测试困难 | 拆分职责，遵循 SRP | | 面条代码 | 大量嵌套 if/else、回调地狱 | 可读性差、易出错 | 使用策略模式、Promise/async-await |\n\n---\n\n<a id=\"FB-09-CO-P-004\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-003"
+    },
+    {
+      "id": "FB-09-CO-P-004",
+      "title": "设计模式通常分为哪几类？每类列举 2-3 个常用模式。",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "创建型模式",
+        "结构型模式",
+        "行为型模式",
+        "模式分类"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明 GoF 设计模式的三大分类，并每类列举 2-3 个前端开发中常用的模式。",
+      "answer": "GoF 设计模式通常分为三类：\n\n1. **创建型模式（Creational Patterns）**：关注对象创建机制，提升代码灵活性和复用性。\n   - 单例模式（Singleton）\n   - 工厂方法模式（Factory Method）\n   - 抽象工厂模式（Abstract Factory）\n   - 建造者模式（Builder）\n   - 原型模式（Prototype）\n\n2. **结构型模式（Structural Patterns）**：关注类和对象的组合方式，形成更大的结构。\n   - 装饰器模式（Decorator）\n   - 代理模式（Proxy）\n   - 适配器模式（Adapter）\n   - 外观模式（Facade）\n   - 组合模式（Composite）\n   - 桥接模式（Bridge）\n   - 享元模式（Flyweight）\n\n3. **行为型模式（Behavioral Patterns）**：关注对象间的通信和职责分配。\n   - 观察者模式（Observer）\n   - 发布订阅模式（Pub-Sub）\n   - 策略模式（Strategy）\n   - 命令模式（Command）\n   - 迭代器模式（Iterator）\n   - 状态模式（State）\n   - 模板方法模式（Template Method）\n   - 责任链模式（Chain of Responsibility）\n\n前端常用模式：\n\n- 创建型：单例、工厂、建造者（复杂表单配置）。\n- 结构型：装饰器（HOC/AOP）、代理（Proxy 响应式）、适配器（接口兼容）。\n- 行为型：观察者/发布订阅（事件总线）、策略（校验/促销）、命令（撤销重做）、迭代器（遍历协议）。",
+      "scoring": "- 准确说出三大分类（30%）\n- 每类列举 2-3 个模式（40%）\n- 能关联前端应用（30%）",
+      "mistakes": "- 将模式分错类别\n- 只知道模式名称，说不出分类",
+      "followUps": "- 职责链模式在前端有哪些应用？\n- 享元模式如何优化大量相似对象的性能？",
+      "related": "",
+      "resources": "- [Refactoring Guru - Design Patterns Catalog](https://refactoringguru.cn/design-patterns/catalog)",
+      "oralAnswer": "> GoF 设计模式通常分为三类： 创建型模式（Creational Patterns）：关注对象创建机制，提升代码灵活性和复用性。 - 单例模式（Singleton） - 工厂方法模式（Factory Method）\n\n---\n\n<a id=\"FB-09-SC-P-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-004"
+    },
+    {
+      "id": "FB-09-SC-P-001",
+      "title": "如何设计一个可扩展的电商促销计算引擎？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "策略模式",
+        "工厂模式",
+        "规则引擎",
+        "电商",
+        "扩展性"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "某电商平台需要支持多种促销活动：满减、折扣、秒杀、拼团、会员价。促销规则可能叠加或互斥。请设计一个可扩展的促销计算引擎。",
+      "answer": "核心设计：策略模式 + 工厂模式 + 责任链/组合模式。\n\n1. **策略模式**：每种促销规则封装为独立策略。\n2. **工厂模式**：根据促销类型创建对应策略实例。\n3. **规则引擎**：定义优先级、互斥与叠加规则。\n4. **组合模式**：支持多个促销组合计算。\n\n```js\n// 策略接口\nclass PromotionStrategy {\n  isApplicable(order) { return false; }\n  calculate(order) { return order.amount; }\n}\n\nclass FullReductionStrategy extends PromotionStrategy {\n  constructor(threshold, reduction) {\n    super();\n    this.threshold = threshold;\n    this.reduction = reduction;\n  }\n  isApplicable(order) { return order.amount >= this.threshold; }\n  calculate(order) { return order.amount - this.reduction; }\n}\n\nclass DiscountStrategy extends PromotionStrategy {\n  constructor(rate) { super(); this.rate = rate; }\n  calculate(order) { return order.amount * this.rate; }\n}\n\n// 工厂\nclass PromotionFactory {\n  static create(config) {\n    switch (config.type) {\n      case 'fullReduction': return new FullReductionStrategy(config.threshold, config.reduction);\n      case 'discount': return new DiscountStrategy(config.rate);\n      default: throw new Error('Unknown promotion type');\n    }\n  }\n}\n\n// 引擎\nclass PromotionEngine {\n  constructor(rules) {\n    this.rules = rules.map(PromotionFactory.create);\n  }\n  execute(order) {\n    return this.rules\n      .filter(r => r.isApplicable(order))\n      .reduce((amount, rule) => rule.calculate({ ...order, amount }), order.amount);\n  }\n}\n```\n\n扩展性考虑：\n\n1. 新促销类型：新增策略类并在工厂注册。\n2. 互斥规则：在引擎中维护互斥表。\n3. 优先级：对规则排序后依次计算。\n4. 配置化：促销规则由运营后台配置 JSON。",
+      "scoring": "- 选择合适设计模式（30%）\n- 实现可扩展的策略结构（30%）\n- 处理叠加/互斥/优先级（30%）\n- 代码结构与可维护性（10%）",
+      "mistakes": "- 用大量 if/else 处理促销规则\n- 忽略规则的优先级和互斥关系\n- 引擎与策略职责划分不清",
+      "followUps": "- 如果促销规则需要访问用户画像、库存等外部数据，如何设计依赖？\n- 如何保证计算引擎的性能？",
+      "related": "",
+      "resources": "- [Refactoring Guru - Strategy](https://refactoringguru.cn/design-patterns/strategy)",
+      "oralAnswer": "> 核心设计：策略模式 + 工厂模式 + 责任链/组合模式。 策略模式：每种促销规则封装为独立策略。 工厂模式：根据促销类型创建对应策略实例。 规则引擎：定义优先级、互斥与叠加规则。\n\n---\n<a id=\"FB-09-CO-P-005\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-P-001"
+    },
+    {
+      "id": "FB-09-CO-P-005",
+      "title": "前端框架中体现了哪些设计模式？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "前端框架",
+        "设计模式",
+        "React",
+        "Vue"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请结合 React/Vue 说明常见设计模式的应用。",
+      "answer": "React 中的体现：\n\n1. 组合模式：组件树本身即组合结构，`children` / render props 用组合替代继承完成复用——React 官方明确表示在 Facebook 数千个组件中没遇到需要类继承的场景。\n2. 装饰器模式：HOC（`withRouter`、`connect`）、`React.memo`、`forwardRef` 都是在不改动原组件的前提下叠加能力。\n3. 策略模式：渲染器可替换（react-dom / react-native / react-three-fiber 共用 reconciler，宿主渲染策略不同）；Hooks 内不同 effect 的调度策略。\n4. 观察者模式：`useEffect` 订阅依赖变化、Context 的订阅-通知。\n5. 依赖注入：Context 把主题、用户信息等服务注入深层组件，免层层 props 透传。\n6. 享元/复用思想：Fiber 双缓存树复用上次的 workInProgress 节点，避免每帧重建。\n\nVue 中的体现：\n\n1. 观察者模式：Vue 2 的 Dep/Watcher 依赖收集与派发更新。\n2. 代理模式：Vue 3 用 `Proxy` 拦截响应式对象的 get/set。\n3. 发布订阅：`emit`/`on` 组件通信、Pinia 的 `$subscribe`。\n4. 模板方法：固定的生命周期钩子序列（`setup → mounted → updated → unmounted`），开发者只填钩子。\n5. 依赖注入：`provide`/`inject`，插件系统 `app.use()` 统一注入全局能力。\n6. 享元/缓存：`keep-alive` 缓存组件实例避免重建。\n\n分析深度（专家档加分项）：不只列名字，还要说出\"模式解决了框架的什么问题\"——如 Proxy 替代 `Object.defineProperty` 是因为后者无法监听新增属性和数组下标；Context/​provide-inject 解决的是跨层级依赖传递而非状态管理本身。",
+      "scoring": "- React（40%）：HOC/Hook/Context/组合\n- Vue（40%）：响应式/指令/插槽/provide-inject\n- 分析深度（20%）：能举例说明",
+      "mistakes": "- 只罗列模式名称没有结合框架\n- 把框架所有特性都说成是单例模式\n- 混淆观察者模式和发布订阅模式在前端的具体体现",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 前端框架中体现了组合、装饰器、观察者、代理、依赖注入等多种设计模式。\n\n<a id=\"FB-09-CO-P-006\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-005"
+    },
+    {
+      "id": "FB-09-CO-P-006",
+      "title": "什么是依赖注入与 IoC 容器？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "依赖注入",
+        "IoC",
+        "控制反转",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明依赖注入的作用和前端应用场景。",
+      "answer": "一句话回答：DI 把\"创建依赖\"的责任从对象内部移到外部；IoC 容器进一步把\"创建 + 组装 + 生命周期管理\"统一接管，调用方只声明需要什么，不关心怎么来。\n\n概念层次（从原则到实现）：依赖倒置（DIP，原则）→ 控制反转（IoC，思想：对象创建的控制权交给外部）→ 依赖注入（DI，实现手段：构造注入 / Setter 注入）→ IoC 容器（工程设施：注册、解析、缓存、生命周期）。\n\n一个最小可用的 IoC 容器：\n\n```js\nclass Container {\n  constructor() { this.factories = new Map(); this.singletons = new Map(); }\n  register(token, factory, { singleton = true } = {}) {\n    this.factories.set(token, { factory, singleton });\n  }\n  resolve(token) {\n    const entry = this.factories.get(token);\n    if (!entry) throw new Error(`unregistered: ${token}`);\n    if (entry.singleton) {\n      if (!this.singletons.has(token)) {\n        this.singletons.set(token, entry.factory(this));\n      }\n      return this.singletons.get(token);\n    }\n    return entry.factory(this);\n  }\n}\n\nconst c = new Container();\nc.register('http', () => createHttpClient());\nc.register('userService', (c) => new UserService(c.resolve('http'))); // 依赖由容器组装\nconst svc = c.resolve('userService');\n```\n\n容器管理的核心是生命周期：\n\n- singleton：全局一份（配置、连接）。\n- transient：每次解析新建（一次性任务对象）。\n- scoped：某个作用域内一份（SSR 的请求级作用域——避免跨请求串数据）。\n\n前端落地：Angular 的分层 Injector 是最完整的实现（模块级/组件级注入器树）；Vue 的 `provide/inject`、React 的 Context 是轻量 DI；TS 项目可用 tsyringe / InversifyJS 获得装饰器风格的容器。\n\n工程收益（这也是它存在的理由）：依赖关系显式化（看构造函数即知依赖）；测试时注入 mock 无需 hack 模块加载；替换实现（如切换请求库、灰度新 Service）只改注册处。",
+      "scoring": "- 依赖注入（40%）：外部传入依赖\n- IoC 容器（30%）：管理依赖生命周期\n- 前端应用（30%）：Angular/Vue/React DI",
+      "mistakes": "- 所有依赖都通过全局单例获取\n- DI 配置过于复杂导致可读性下降\n- 测试时不利用 DI 注入 mock",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 依赖注入将依赖外部化，降低耦合，IoC 容器管理依赖，前端框架如 Angular、Vue、React 都支持。\n\n<a id=\"FB-09-CO-P-007\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-006"
+    },
+    {
+      "id": "FB-09-CO-P-007",
+      "title": "状态模式与状态机有什么区别？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "状态模式",
+        "状态机",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明状态模式的结构和有限状态机的应用场景。",
+      "answer": "一句话回答：有限状态机（FSM）是一个数学模型——定义状态集合、事件和转移规则；状态模式是一种 OOP 实现手段——把每个状态封装成类、由 Context 委托行为。状态模式可以用来实现状态机，但状态机不依赖状态模式（一张转移表也行）。\n\n概念对比：\n\n| 维度 | 状态模式 | 有限状态机 |\n|------|---------|-----------|\n| 本质 | GoF 行为型设计模式 | 计算模型（状态、事件、转移、动作） |\n| 关注点 | 用多态消除状态相关的 if/else，行为随状态切换 | 显式声明\"什么状态 + 什么事件 → 什么新状态\" |\n| 非法转移 | 靠各状态类自己约定，容易漏 | 转移表白名单制，未声明的转移天然被拒绝 |\n| 前端形态 | 每状态一个类/对象，Context 持有当前状态 | XState、转移表对象 |\n\n为什么前端更需要\"状态机思维\"：UI 状态用布尔量组合表达时（`isLoading / isError / isEmpty`），2ⁿ 种组合里大量是非法态（loading 和 error 同时为 true）；FSM 把状态收敛为有限枚举（`idle | loading | success | failure`），非法组合在类型层面就不存在，转移路径可穷举、可测试、可视化（XState 的 statechart 图）。\n\n```js\n// 用转移表实现 FSM（不需要类层级，前端更常用）\nconst machine = {\n  state: 'idle',\n  transitions: {\n    idle:    { fetch: 'loading' },\n    loading: { resolve: 'success', reject: 'failure' },\n    success: { fetch: 'loading' },\n    failure: { retry: 'loading' }\n  },\n  send(event) {\n    const next = this.transitions[this.state]?.[event];\n    if (!next) throw new Error(`非法转移: ${this.state} + ${event}`);\n    this.state = next;\n    return this.state;\n  }\n};\nmachine.send('fetch');  // loading\nmachine.send('resolve'); // success\n```\n\n典型应用：订单/审批流转、播放器（播放/暂停/缓冲/结束）、表单分步向导、WebSocket 连接状态管理。\n\n选型建议：状态少（≤3）且转移简单时，状态模式的类层级是过度设计，一个枚举 + 转移表更划算；状态多、转移复杂、需要可视化和严格约束时上 XState。",
+      "scoring": "- 状态模式（40%）：状态类封装行为\n- 状态机（40%）：状态、事件、转移\n- 应用（20%）：订单、播放器",
+      "mistakes": "- 状态转移规则分散在业务代码中\n- 为每个小状态都创建类导致过度设计\n- 没有处理无效状态转移",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 状态模式将状态行为封装，状态机定义状态转移；前端常用于订单、播放器、表单等状态流转。\n\n<a id=\"FB-09-CO-P-008\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-007"
+    },
+    {
+      "id": "FB-09-CO-P-008",
+      "title": "组合模式在前端组件树中如何应用？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "组合模式",
+        "组件树",
+        "递归",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明组合模式如何统一处理单个对象和组合对象。",
+      "answer": "一句话回答：组合模式让叶子节点和容器节点实现同一接口，客户端无需区分\"单个对象\"还是\"一棵树\"，统一遍历/渲染——前端组件树是它的天然形态。\n\n在组件树中的体现：\n\n1. 统一接口：`Tree` 和 `TreeNode`、`Menu` 和 `MenuItem`、`Form` 和 `FormItem`，容器与叶子接收一致的 props，叶子可以出现在任何容器位置。\n2. 递归渲染：容器节点把 children 原样交给同一渲染逻辑，天然处理任意深度嵌套。\n\n```jsx\n// TreeNode 既是叶子也是容器：children 为空时是叶子，非空时递归渲染\nfunction TreeNode({ label, children }) {\n  return (\n    <li>\n      <span>{label}</span>\n      {children?.length > 0 && (\n        <ul>\n          {children.map(node => <TreeNode key={node.label} {...node} />)}\n        </ul>\n      )}\n    </li>\n  );\n}\n\nfunction Tree({ data }) {\n  return <ul>{data.map(node => <TreeNode key={node.label} {...node} />)}</ul>;\n}\n```\n\n数据驱动版本：JSON schema 渲染器是组合模式的极致——整棵 UI 树由一份递归的 JSON 描述，渲染器对叶子（Input）和容器（Card、Tabs）走同一套分发逻辑，低代码平台的核心机制即在于此。\n\n落地注意：\n\n1. 递归必须有明确的终止条件（children 为空），否则无限递归。\n2. 层级深 + 数据大时要注意渲染性能：节点级 `memo`、按需展开（虚拟化树）、key 稳定性。\n3. 组合模式适用于\"客户端要对整体与部分做一致操作\"的场景；如果叶子和容器的操作集完全不同，强套统一接口反而扭曲设计。",
+      "scoring": "- 统一接口（40%）：一致处理叶子和容器\n- 组件树（40%）：Menu/Tree 等递归组件\n- 递归渲染（20%）：children 递归",
+      "mistakes": "- 叶子组件和容器组件接口不一致\n- 递归没有终止条件\n- 在不需要统一操作的场景强行组合",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组合模式统一处理叶子和容器，前端组件树如 Menu、Tree 都体现了该模式。\n\n<a id=\"FB-09-CO-P-009\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-008"
+    },
+    {
+      "id": "FB-09-CO-P-009",
+      "title": "责任链模式适合什么场景？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "责任链",
+        "审批流",
+        "中间件",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明责任链模式的结构和前端应用。",
+      "answer": "一句话回答：责任链模式让多个处理者依次获得处理请求的机会，每个节点决定\"自己处理\"或\"传给下一个\"，发送方无需知道最终由谁处理。\n\n结构：Handler 持有 `next` 引用，暴露 `handle(request)`；请求沿链传递直到被处理或到达链尾。\n\n前端应用：\n\n1. Koa/Express 中间件：洋葱模型——请求依次穿过日志、鉴权、body 解析、路由，每个中间件可短路（如鉴权失败直接 401）或放行 `await next()`。\n2. axios 拦截器：请求/响应沿拦截器链传递，统一注入 token、统一错误转换。\n3. 审批/工单流转：按金额或级别逐级上抛（职责链最字面的应用）。\n4. 表单校验链：同步格式校验 → 异步服务端查重 → 业务规则校验，逐级深入、失败即停。\n5. DOM 事件流：事件冒泡本质是一条责任链——事件从 target 沿祖先链传递，任何节点可 `stopPropagation` 中断。\n\n```js\n// 链式处理：每个节点可处理、可传递、可短路\nfunction createChain(handlers) {\n  return function dispatch(request) {\n    let index = -1;\n    function next(i) {\n      if (i <= index) throw new Error('next() 被重复调用');\n      index = i;\n      const handler = handlers[i];\n      if (handler) handler(request, () => next(i + 1));\n    }\n    next(0);\n  };\n}\n```\n\n落地注意：链尾必须有兜底（未被任何节点处理的请求要有明确去向）；链过长会让一次请求的流向跨多个文件，调试成本高——需要日志标注每个节点的进出；节点之间应保持无状态或通过 request 上下文传数据，避免节点直接互相引用造成隐性依赖。",
+      "scoring": "- 链式传递（40%）：请求沿链传递\n- 解耦（30%）：发送方和处理方解耦\n- 前端场景（30%）：拦截器、中间件",
+      "mistakes": "- 链过长导致调试困难\n- 没有处理链尾未被处理的情况\n- 链中节点直接互相依赖",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 责任链模式让请求沿处理链传递，前端常用于请求拦截器、中间件和审批流。\n\n<a id=\"FB-09-CO-P-010\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-009"
+    },
+    {
+      "id": "FB-09-CO-P-010",
+      "title": "备忘录模式在前端有哪些应用？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "备忘录模式",
+        "快照",
+        "撤销",
+        "设计模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明备忘录模式的作用及前端应用。",
+      "answer": "一句话回答：备忘录模式在不破坏封装的前提下捕获并保存对象的内部状态，以便之后恢复——前端的撤销/重做、草稿保存、时间旅行调试都是它的应用。\n\n三个角色：\n\n- Originator（原发器）：拥有状态的对象，能创建备忘录（快照）并从中恢复。\n- Memento（备忘录）：状态的只读快照，外部不可修改，保护封装。\n- Caretaker（负责人）：保管快照栈，决定何时保存/回滚，但不查看快照内容。\n\n前端应用：\n\n1. 撤销/重做（快照式）：编辑器每次操作后存一份文档快照，undo 即恢复上一份。与命令模式对比：命令模式存\"操作 + 逆操作\"（增量、省内存，但要求每个操作可逆）；备忘录存\"完整状态\"（实现简单、恢复可靠，但占内存）。\n\n```js\nclass EditorHistory {\n  constructor(limit = 50) { this.snapshots = []; this.limit = limit; }\n  save(state) {\n    this.snapshots.push(structuredClone(state));\n    if (this.snapshots.length > this.limit) this.snapshots.shift(); // 控制内存\n  }\n  undo(current) {\n    if (this.snapshots.length === 0) return current;\n    return this.snapshots.pop();\n  }\n}\n```\n\n2. 表单草稿：定时把表单状态序列化到 `localStorage`，刷新/误关后恢复。\n3. 时间旅行调试：Redux DevTools 回放历史 state——严格说是\"备忘录 + 命令（action 日志）\"的混合体。\n4. 路由/向导回退：分步表单保存每步状态，支持回到任意一步。\n\n内存控制是实战关键：快照数量要设上限（LRU 淘汰）；大对象优先用结构共享的不可变数据（Immer 的 persistent data structure），让相邻快照共享未变化的子树，内存从 O(n×状态大小) 降到接近 O(n×变化量)——这也是 Redux 生态天然适合做时间旅行的原因。",
+      "scoring": "- 捕获状态（40%）：保存对象内部状态\n- 恢复（30%）：回滚到之前状态\n- 前端场景（30%）：撤销、草稿、时间旅行",
+      "mistakes": "- 保存整个应用状态导致内存爆炸\n- 备忘录暴露对象私有状态破坏封装\n- 没有限制快照数量",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 备忘录模式保存对象状态以便恢复，前端用于撤销、草稿和时间旅行，需注意内存控制。\n\n<a id=\"FB-09-CO-P-011\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-010"
+    },
+    {
+      "id": "FB-09-CO-P-011",
+      "title": "桥接模式解决了什么问题？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "桥接模式",
+        "抽象与实现",
+        "设计模式"
+      ],
+      "frequency": "low",
+      "duration": "3-5 分钟",
+      "description": "请说明桥接模式如何分离抽象和实现。",
+      "answer": "一句话回答：桥接模式把\"抽象\"和\"实现\"拆成两个独立变化的维度，通过组合（而非继承）连接，避免 m×n 的类爆炸——m 种抽象 × n 种实现，从 m×n 个子类变成 m+n 个类。\n\n问题来源：当一个概念有两个变化维度时，用继承表达会爆炸。例如图表有 3 种类型（柱状/折线/饼图）× 2 种渲染器（Canvas/SVG），继承要 6 个子类，加一个维度组合数翻倍；桥接后 `Chart` 持有 `Renderer` 引用，两个维度各自演化。\n\n```js\n// 实现维度：渲染器\nclass CanvasRenderer {\n  renderBar(data) { /* 用 Canvas 画柱状 */ }\n}\nclass SvgRenderer {\n  renderBar(data) { /* 用 SVG 画柱状 */ }\n}\n\n// 抽象维度：图表类型，持有渲染器引用\nclass BarChart {\n  constructor(renderer) { this.renderer = renderer; }\n  draw(data) { this.renderer.renderBar(data); }\n}\n\nnew BarChart(new CanvasRenderer()).draw([1, 2, 3]); // 两个维度自由组合\n```\n\n前端应用场景：\n\n1. 图表库：图表类型 × 渲染后端（Canvas/SVG/WebGL），ECharts 的 Canvas/SVG 双渲染器就是这个思路。\n2. 跨端组件库：组件 API（抽象）× 平台实现（DOM / React Native / 小程序），一套组件接口适配多端。\n3. 编辑器：文档模型 × 渲染层（DOM 渲染 / Canvas 渲染 / 导出 PDF）。\n\n与适配器模式的区别（高频追问）：桥接是事前设计——抽象和实现从设计之初就分离、各自演化；适配器是事后补救——两个已存在的不兼容接口之间做转换。简单说：桥接面向未来变化，适配器面向历史包袱。\n\n适用边界：只有一个变化维度时桥接是过度设计；两个维度且都在持续扩展时收益最大。",
+      "scoring": "- 抽象与实现分离（50%）：独立变化\n- 多维度（30%）：类型与渲染器组合\n- 前端场景（20%）：跨平台渲染",
+      "mistakes": "- 抽象和实现仍强耦合\n- 为每种组合创建子类导致类爆炸\n- 把桥接模式和适配器模式混淆",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 桥接模式分离抽象与实现，使它们独立变化，适合多维度变化的渲染器/平台适配。\n---",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-P-011"
+    },
+    {
+      "id": "FB-09-SD-R-001",
+      "title": "设计一个前端跨页面/跨 iframe 的事件总线。",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "发布订阅",
+        "事件总线",
+        "跨页面通信",
+        "BroadcastChannel",
+        "架构设计"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一个前端事件总线，支持：\n1. 同一页面内组件间通信。\n2. 跨页面/跨 iframe 通信。\n3. 支持命名空间、通配符订阅、消息持久化与离线重放。\n请说明核心模块、数据流和关键技术选型。",
+      "answer": "核心架构：\n\n```\nPublisher -> Local EventBus -> Transport Layer -> Remote EventBus -> Subscriber\n```\n\n核心模块：\n\n1. **EventBus（本地总线）**：内存中的发布订阅中心。\n2. **Transport（传输层）**：负责跨页面消息传递。\n   - 同源页面：`BroadcastChannel` / `window.postMessage`\n   - 跨域 iframe：`postMessage` + origin 校验\n3. **Namespace（命名空间）**：避免事件冲突，如 `app:module:event`。\n4. **Wildcard Matcher（通配符匹配）**：支持 `app:*:login` 订阅。\n5. **Persistence（持久化层）**：`localStorage` / `IndexedDB` 存储离线消息。\n6. **Replay Service（重放服务）**：订阅者重新上线时按时间窗口重放消息。\n\n关键技术选型：\n\n- 实时通信：`BroadcastChannel`（现代浏览器），兼容性 fallback 到 `storage` 事件。\n- 序列化：结构化克隆算法，避免循环引用；敏感数据加密。\n- 安全性：校验 `event.origin`，白名单机制，防止 CSRF/XSS。\n- 性能：消息去重、限流、订阅索引。\n\n数据流：\n\n1. 发布事件到本地总线。\n2. 本地订阅者立即响应。\n3. Transport 序列化事件并广播到远端。\n4. 远端总线接收后路由到对应订阅者。\n5. 若订阅者离线，事件写入持久化队列。\n\n```js\nclass CrossPageEventBus {\n  constructor(channelName) {\n    this.localBus = new EventBus();\n    this.channel = new BroadcastChannel(channelName);\n    this.channel.onmessage = (e) => this.localBus.emit(e.data.topic, e.data.payload);\n  }\n  emit(topic, payload) {\n    this.localBus.emit(topic, payload);\n    this.channel.postMessage({ topic, payload, ts: Date.now() });\n  }\n  on(topic, cb) { return this.localBus.on(topic, cb); }\n}\n```",
+      "scoring": "- 本地与远程通信分层设计（30%）\n- 命名空间、通配符、持久化设计（30%）\n- 安全性与兼容性考虑（25%）\n- 可扩展性与性能（15%）",
+      "mistakes": "- 只考虑同页面通信，忽略跨页面\n- 未做 origin 校验导致安全风险\n- 持久化消息无限增长",
+      "followUps": "- 如何保证跨页面消息的顺序性？\n- 如果页面关闭，未送达的消息如何处理？",
+      "related": "- [FB-09-CD-A-002 手写一个发布订阅事件总线](#FB-09-CD-A-002)",
+      "resources": "- [MDN - BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API)",
+      "oralAnswer": "> EventBus（本地总线）：内存中的发布订阅中心。 Transport（传输层）：负责跨页面消息传递。 - 同源页面：BroadcastChannel / window.postMessage - 跨域 iframe：postMessage + origin 校验\n\n---\n\n<a id=\"FB-09-SC-R-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SD-R-001"
+    },
+    {
+      "id": "FB-09-SC-R-001",
+      "title": "在设计大型前端组件库时，你会如何运用设计模式？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "组件库",
+        "设计模式",
+        "组合",
+        "插件化",
+        "可扩展性"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请结合设计模式，阐述如何设计一个大型前端组件库，使其具备良好的可扩展性、可维护性和一致性。",
+      "answer": "大型组件库中可运用的设计模式：\n\n1. **组合模式（Composite）**：\n   - 复杂组件由原子组件组合而成，如 Form = FormItem + Input + Button。\n   - 统一渲染接口，支持嵌套结构。\n\n2. **策略模式（Strategy）**：\n   - 校验规则、尺寸适配、主题计算。\n   - 不同平台（PC/Mobile）的交互策略切换。\n\n3. **观察者模式/发布订阅（Observer/Pub-Sub）**：\n   - 组件间事件通信。\n   - 表单字段联动。\n\n4. **装饰器模式（Decorator）**：\n   - 高阶组件增强功能（如 `withLoading`、`withLocale`）。\n   - AOP 实现埋点、日志、权限。\n\n5. **工厂模式（Factory）**：\n   - 根据配置生成不同变体组件。\n   - 图标库按需加载。\n\n6. **外观模式（Facade）**：\n   - 封装复杂 DOM 操作或动画库 API。\n   - 提供简洁的组件调用入口。\n\n7. **单例模式（Singleton）**：\n   - 全局配置、主题、消息通知实例。\n\n8. **依赖注入（DI）**：\n   - 通过 Context 注入主题、国际化、表单实例。\n\n一致性保障：\n\n- 设计令牌（Design Tokens）。\n- 统一的组件 API 规范。\n- 主题与变体系统。\n\n扩展性保障：\n\n- 插件化架构。\n- 插槽（slot）/ render props。\n- CSS-in-JS 或 CSS 变量主题系统。",
+      "scoring": "- 能选择 3 种以上合适模式（30%）\n- 结合组件库场景说明（30%）\n- 体现一致性与扩展性设计（25%）\n- 考虑工程化和维护成本（15%）",
+      "mistakes": "- 堆砌设计模式，不考虑实际场景\n- 忽略组件库的一致性和文档\n- 过度抽象导致使用门槛高",
+      "followUps": "- 如何平衡组件的通用性和易用性？\n- 组件库如何处理破坏性更新和版本兼容？",
+      "related": "",
+      "resources": "- [Ant Design - Design](https://ant.design/docs/spec/introduce)",
+      "oralAnswer": "> 大型组件库中可运用的设计模式： 组合模式（Composite）： - 复杂组件由原子组件组合而成，如 Form = FormItem + Input + Button。 - 统一渲染接口，支持嵌套结构。\n\n---\n\n<a id=\"FB-09-SD-R-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-R-001"
+    },
+    {
+      "id": "FB-09-SD-R-002",
+      "title": "设计一个前端权限控制系统。",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "权限控制",
+        "策略模式",
+        "装饰器",
+        "组合",
+        "RBAC",
+        "ABAC"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一个前端权限控制系统，支持按钮级、路由级、字段级权限，并能适应 RBAC 和 ABAC 两种模型。请说明如何运用设计模式实现。",
+      "answer": "核心架构：\n\n```\n权限配置 -> 权限引擎（策略模式） -> 权限装饰器/HOC -> UI 组件\n```\n\n权限模型：\n\n- **RBAC（基于角色）**：用户 -> 角色 -> 权限。\n- **ABAC（基于属性）**：根据用户属性、资源属性、环境属性动态判定。\n\n设计模式应用：\n\n1. **策略模式（Strategy）**：\n   - 定义 `RBACStrategy`、`ABACStrategy`、`CompositeStrategy`。\n   - 权限引擎根据配置选择策略。\n\n2. **装饰器模式（Decorator）**：\n   - `withPermission` HOC / 指令实现按钮/路由级控制。\n   - `PermissionGuard` 包裹组件，无权限时渲染空状态或隐藏。\n\n3. **组合模式（Composite）**：\n   - 权限表达式支持 `AND`、`OR`、`NOT` 组合。\n   - 如 `hasRole('admin') OR (hasRole('editor') AND ownResource())`。\n\n4. **适配器模式（Adapter）**：\n   - 适配后端不同权限接口格式。\n\n5. **单例模式（Singleton）**：\n   - 全局权限引擎实例。\n\n核心实现：\n\n```js\nclass PermissionEngine {\n  constructor(strategy) {\n    this.strategy = strategy;\n  }\n  check(ctx, permission) {\n    return this.strategy.evaluate(ctx, permission);\n  }\n}\n\n// 策略\nconst rbacStrategy = {\n  evaluate: (ctx, permission) => ctx.roles.includes(permission)\n};\n\n// 装饰器\nfunction withPermission(permission) {\n  return function(Component) {\n    return function(props) {\n      const allowed = usePermission(permission);\n      return allowed ? <Component {...props} /> : null;\n    };\n  };\n}\n```\n\n字段级权限：\n\n- 通过 schema 配置字段可见性/可编辑性。\n- 表单渲染前用权限引擎过滤字段。",
+      "scoring": "- 支持多权限模型（25%）\n- 策略模式设计合理（25%）\n- 多粒度权限控制（25%）\n- 安全性与可维护性（25%）",
+      "mistakes": "- 仅在前端做权限控制，忽视服务端校验\n- 权限判断逻辑散落在各组件中\n- 未处理权限异步加载与缓存",
+      "followUps": "- 前端权限被绕过怎么办？如何与服务端配合？\n- 权限表达式过于复杂时如何优化性能？",
+      "related": "",
+      "resources": "- [OWASP - Access Control](https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control)",
+      "oralAnswer": "> - RBAC（基于角色）：用户 -> 角色 -> 权限。 - ABAC（基于属性）：根据用户属性、资源属性、环境属性动态判定。 策略模式（Strategy）： - 定义 RBACStrategy、ABACStrategy、CompositeStrategy。\n\n---\n\n<a id=\"FB-09-CP-R-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SD-R-002"
+    },
+    {
+      "id": "FB-09-CP-R-001",
+      "title": "React 和 Vue 中体现了哪些设计模式？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "React",
+        "Vue",
+        "设计模式",
+        "组合",
+        "观察者",
+        "发布订阅"
+      ],
+      "frequency": "high",
+      "duration": "15-25 分钟",
+      "description": "请结合 React 和 Vue 的源码或 API，分析其中体现了哪些设计模式，并说明这些模式带来的收益。",
+      "answer": "React 中的设计模式：\n\n1. **组合模式（Composite）**：\n   - 组件树本身就是一种组合结构。\n   - `children`、render props、slots 都体现组合优于继承。\n\n2. **策略模式（Strategy）**：\n   - React Reconciler 支持不同宿主环境（DOM、Native、Canvas）的渲染策略。\n   - Hooks 内部不同 effect 的处理策略。\n\n3. **装饰器模式（Decorator）**：\n   - 高阶组件 HOC。\n   - React.memo、React.forwardRef 可视为组件装饰。\n\n4. **观察者模式（Observer）**：\n   - useEffect 订阅依赖变化。\n   - Context 的订阅/通知机制。\n\n5. **享元模式（Flyweight）**：\n   - 虚拟 DOM 复用、Fiber 节点池化思想。\n\nVue 中的设计模式：\n\n1. **观察者模式（Observer）**：\n   - Vue 2 的 Dep/Watcher。\n   - Vue 3 的 Effect/Dependency。\n\n2. **代理模式（Proxy）**：\n   - Vue 3 用 Proxy 拦截响应式对象。\n\n3. **发布订阅模式（Pub-Sub）**：\n   - `emit/on` 组件通信。\n   - Pinia/Vuex 的状态订阅。\n\n4. **组合模式（Composite）**：\n   - 组件树、递归组件。\n\n5. **依赖注入（DI）**：\n   - `provide/inject`。\n   - Vue 3 的 app.config.globalProperties 与插件系统。\n\n收益：\n\n- 提升框架扩展性（Renderer、插件）。\n- 降低组件耦合（组合、DI）。\n- 提高性能（享元、响应式依赖追踪）。",
+      "scoring": "- 能识别 3 种以上模式（30%）\n- 结合源码/API 说明（40%）\n- 分析模式收益（30%）",
+      "mistakes": "- 泛泛而谈，不结合具体 API\n- 错误归类模式\n- 把框架特性都当成设计模式",
+      "followUps": "- React 的 Hooks 是否违反了某些设计原则？\n- Vue 的 Composition API 与 React Hooks 在设计思想上有何异同？",
+      "related": "",
+      "resources": "- [React Design Principles](https://react.dev/community/thinking-in-react)\n- [Vue.js - Reactivity in Depth](https://vuejs.org/guide/extras/reactivity-in-depth.html)",
+      "oralAnswer": "> React 中的设计模式： 组合模式（Composite）： - 组件树本身就是一种组合结构。 - children、render props、slots 都体现组合优于继承。\n\n---\n\n<a id=\"FB-09-SC-R-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CP-R-001"
+    },
+    {
+      "id": "FB-09-SC-R-002",
+      "title": "如何将一个继承过深的组件体系重构为组合式架构？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "重构",
+        "组合优于继承",
+        "组件设计",
+        "架构演进"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "某项目存在一个继承过深的组件体系，例如 `BaseButton -> PrimaryButton -> IconPrimaryButton -> LoadingIconPrimaryButton`。请设计重构方案，将其改造为组合式架构。",
+      "answer": "问题分析：\n\n1. 继承链过长导致脆弱基类问题。\n2. 每个子类只增加少量行为，但组合爆炸。\n3. 难以复用单个行为（如 loading）到其他按钮变体。\n\n重构方案：\n\n1. **提取独立行为/属性**：\n   - `variant`：primary、default、danger。\n   - `size`：sm、md、lg。\n   - `icon`：前置/后置图标。\n   - `loading`：加载状态。\n   - `disabled`：禁用状态。\n\n2. **使用组合实现单一组件**：\n\n```jsx\nfunction Button({ variant, size, icon, loading, disabled, children }) {\n  return (\n    <button className={`btn btn-${variant} btn-${size}`} disabled={disabled || loading}>\n      {loading && <Spinner />}\n      {icon && <Icon name={icon} />}\n      {children}\n    </button>\n  );\n}\n\n// 使用\n<Button variant=\"primary\" size=\"lg\" icon=\"save\" loading>保存</Button>\n```\n\n3. **策略模式处理变体样式**：\n\n```js\nconst variantStyles = {\n  primary: 'bg-blue-500 text-white',\n  danger: 'bg-red-500 text-white'\n};\n```\n\n4. **装饰器/HOC 处理横切关注点**：\n   - `withLoading` 可提供统一的 loading 行为。\n   - 但优先使用 props 组合。\n\n5. **渐进式重构步骤**：\n   - 保留旧组件 API，内部转发到新组件。\n   - 逐步替换业务调用方。\n   - 补充测试和文档。",
+      "scoring": "- 识别继承过深问题（25%）\n- 设计合理的组合方案（35%）\n- 处理变体、状态、横切关注点（25%）\n- 给出渐进式重构路径（15%）",
+      "mistakes": "- 一次性全量替换，导致回归风险\n- 把组合变成巨型 props 对象\n- 忽略向后兼容",
+      "followUps": "- 如果按钮行为在不同业务线差异很大，如何进一步抽象？\n- 组合式组件的 props 过多时，如何进行分组和类型管理？",
+      "related": "- [FB-09-CO-A-004 为什么常说组合优于继承](#FB-09-CO-A-004)",
+      "resources": "- [React - Composition vs Inheritance](https://react.dev/learn/thinking-in-react)",
+      "oralAnswer": "> 继承链过长导致脆弱基类问题。 每个子类只增加少量行为，但组合爆炸。 难以复用单个行为（如 loading）到其他按钮变体。 提取独立行为/属性：\n\n---\n\n<a id=\"FB-09-CP-R-002\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-R-002"
+    },
+    {
+      "id": "FB-09-CP-R-002",
+      "title": "如何根据业务场景选择合适的设计模式？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "设计模式选型",
+        "架构决策",
+        "KISS",
+        "YAGNI"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "在真实项目中，设计模式种类繁多。请阐述你根据业务场景选择设计模式的思路，并举例说明哪些情况下不建议使用设计模式。",
+      "answer": "选型思路：\n\n1. **识别问题域**：\n   - 对象创建复杂？考虑创建型模式。\n   - 接口不兼容？考虑结构型模式。\n   - 对象间协作复杂？考虑行为型模式。\n\n2. **从具体症状出发**：\n   - 大量 if/else/switch → 策略模式、状态模式。\n   - 对象创建逻辑分散 → 工厂模式、建造者模式。\n   - 行为需要动态组合 → 装饰器模式、组合模式。\n   - 多对象依赖同一状态 → 观察者模式、发布订阅。\n   - 请求需要排队/撤销 → 命令模式。\n\n3. **评估成本收益**：\n   - 模式带来的抽象是否能解决当前痛点？\n   - 团队是否能理解和维护？\n   - 是否会增加不必要的复杂度？\n\n4. **遵循 KISS/YAGNI**：\n   - 不要为使用模式而使用模式。\n   - 简单函数能解决的问题不要引入类层次。\n   - 只有当变化确实发生时，才引入抽象。\n\n不建议使用设计模式的情况：\n\n- 一次性脚本、原型验证阶段。\n- 团队对模式理解不足，导致代码晦涩。\n- 过度抽象导致\"抽象泄露\"，增加心智负担。\n- 为\"未来可能的变化\"提前设计复杂架构（YAGNI 反模式）。\n\n示例决策：\n\n| 症状 | 推荐模式 | 不推荐 |\n|------|---------|--------|\n| 表单校验规则多变 | 策略模式 | 简单 if/else 硬编码 |\n| 全局状态同步 | 发布订阅/观察者 | 到处传 props |\n| 简单工具函数复用 | 普通函数 | 工厂 + 接口 |\n| UI 组件行为叠加 | 组合 + HOC | 多层继承 |",
+      "scoring": "- 选型思路系统化（40%）\n- 能结合症状推荐模式（30%）\n- 说明不使用模式的场景（30%）",
+      "mistakes": "- 面试背诵模式定义，不会根据症状选择\n- 认为设计模式越多越好\n- 忽略团队理解和维护成本",
+      "followUps": "- 你如何在一个新项目中引入设计模式？是提前设计还是重构时引入？\n- 如果团队成员反对引入某种模式，你如何沟通？",
+      "related": "",
+      "resources": "- [Refactoring Guru - When to use patterns](https://refactoringguru.cn/design-patterns/what-is-pattern)",
+      "oralAnswer": "> - 对象间协作复杂？ - 大量 if/else/switch → 策略模式、状态模式。 - 对象创建逻辑分散 → 工厂模式、建造者模式。 - 行为需要动态组合 → 装饰器模式、组合模式。\n\n---\n\n<a id=\"FB-09-CP-R-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CP-R-002"
+    },
+    {
+      "id": "FB-09-CP-R-003",
+      "title": "微前端架构中常用哪些设计模式？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "微前端",
+        "适配器",
+        "外观",
+        "组合",
+        "沙箱",
+        "模块联邦"
+      ],
+      "frequency": "low",
+      "duration": "10-15 分钟",
+      "description": "在微前端架构中，常常会用到一些设计模式来解决子应用集成、通信、样式隔离等问题。请列举并说明。",
+      "answer": "微前端中常用的设计模式：\n\n1. **外观模式（Facade）**：\n   - 基座应用提供统一的启动、注册、路由、通信 API。\n   - 子应用只需按约定接入，不感知底层实现。\n\n2. **适配器模式（Adapter）**：\n   - 兼容不同技术栈（React、Vue、Angular、jQuery）子应用的生命周期。\n   - 将不同框架的挂载/卸载接口适配为统一协议。\n\n3. **组合模式（Composite）**：\n   - 页面由多个子应用/微模块组合而成。\n   - 统一路由编排和布局组合。\n\n4. **代理模式（Proxy）**：\n   - JS 沙箱通过 Proxy 拦截 window 操作。\n   - CSS 隔离通过 Shadow DOM 或 scoped style 代理样式作用域。\n\n5. **观察者模式/发布订阅（Observer/Pub-Sub）**：\n   - 子应用间事件通信。\n   - 全局状态共享（如 qiankun 的 globalState）。\n\n6. **单例模式（Singleton）**：\n   - 全局配置中心、用户态、主题实例。\n\n7. **策略模式（Strategy）**：\n   - 根据浏览器兼容性选择沙箱策略（legacySandbox、proxySandbox、snapshotSandbox）。\n   - 加载策略：路由匹配、手动加载、依赖预加载。\n\n8. **依赖注入（DI）**：\n   - 基座向子应用注入共享依赖、工具库、权限上下文。\n\n设计目标：\n\n- 技术栈无关：适配器 + 统一协议。\n- 运行时隔离：代理沙箱 + 样式作用域。\n- 通信解耦：发布订阅 + DI。\n- 可扩展性：组合 + 策略。",
+      "scoring": "- 列举 4 种以上模式（30%）\n- 结合微前端场景说明（40%）\n- 体现隔离、通信、扩展等架构目标（30%）",
+      "mistakes": "- 只谈 qiankun，不抽象到设计模式\n- 忽略微前端特有的安全和隔离问题",
+      "followUps": "- 微前端中的全局状态共享有哪些方案？如何避免状态污染？\n- 子应用样式隔离有哪些实现方式？各自的优缺点是什么？",
+      "related": "",
+      "resources": "- [qiankun - Design](https://qiankun.umijs.org/)\n- [Micro Frontends](https://micro-frontends.org/)",
+      "oralAnswer": "> 微前端中常用的设计模式： 外观模式（Facade）： - 基座应用提供统一的启动、注册、路由、通信 API。 - 子应用只需按约定接入，不感知底层实现。\n\n---\n<a id=\"FB-09-CO-B-009\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CP-R-003"
+    },
+    {
+      "id": "FB-09-CO-B-009",
+      "title": "什么是 SOLID 原则？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "发布订阅",
+        "组合",
+        "策略模式",
+        "单例模式",
+        "工厂模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "什么是 SOLID 原则。",
+      "answer": "一句话回答：SOLID 是面向对象设计的五条原则的首字母缩写，目标是让代码更易扩展、更易测试、更易维护。\n\n- S — 单一职责原则（SRP）：一个类/模块/函数只负责一件事，只有一个引起它变化的原因。前端体现：一个组件只负责渲染，请求、埋点、权限等逻辑拆到 Hooks、Service 中。\n- O — 开闭原则（OCP）：对扩展开放，对修改关闭。新增行为通过新增代码（新策略、新插件）完成，而不是改动已有代码。前端体现：表单校验新增规则时只注册新策略，不改校验器本体。\n- L — 里氏替换原则（LSP）：子类（或实现）必须能替换父类（或接口）而不破坏程序正确性。前端体现：封装\"基础按钮\"的变体组件时，props 只能放宽不能收紧，否则替换后调用方会报错。\n- I — 接口隔离原则（ISP）：调用方不应被迫依赖它用不到的接口。前端体现：组件不要接收一个 30 个字段的巨型 props 对象，按职责拆成多个小组件或分组 props。\n- D — 依赖倒置原则（DIP）：高层模块依赖抽象而非具体实现。前端体现：Service 依赖\"请求客户端\"这个抽象，运行时注入 axios 实例，测试时注入 mock。\n\n记忆技巧：五条原则其实服务于两个目标——低耦合（SRP、ISP、DIP）和易扩展（OCP、LSP）。面试中每条配一个前端例子，比只背定义高一个档次。",
+      "scoring": "- 列出五项（60%）\n- 简要解释每项（40%）\n\n---",
+      "mistakes": "- 只背出五个英文缩写，追问 LSP 或 ISP 的具体含义时答不上来，或把 LSP 说成\"子类可以继承父类\"。\n- 把开闭原则理解成\"已有代码一行都不能改\"，不知道它是通过抽象扩展点（策略表、插件机制、配置）来容纳变化的。\n- 认为 SOLID 只适用于 Java/C# 等后端语言，举不出任何前端落地例子（组件拆分、Hooks 抽离逻辑、依赖注入 mock）。\n- 把依赖倒置（DIP）和依赖注入（DI）混为一谈：DIP 是\"依赖抽象\"的原则，DI 只是实现 DIP 的一种手段。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> SOLID 是五个面向对象设计原则的首字母缩写： - SRP 单一职责 - OCP 开闭原则 - LSP 里氏替换 - ISP 接口隔离 - DIP 依赖倒置\n\n---\n\n<a id=\"FB-09-CO-B-010\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-009"
+    },
+    {
+      "id": "FB-09-CO-B-010",
+      "title": "单例模式有什么优缺点？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "发布订阅",
+        "组合",
+        "策略模式",
+        "单例模式",
+        "工厂模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "单例模式有什么优缺点。",
+      "answer": "一句话回答：单例用\"全局唯一 + 统一入口\"换来便利，代价是隐藏依赖、难以测试和全局可变状态带来的隐性耦合。\n\n优点：\n\n1. 实例唯一：避免重复创建重量级对象（如 WebSocket 连接、音频播放器、大型 SDK 实例），节省资源。\n2. 统一访问入口：任意模块都能拿到同一个实例，适合全局配置、日志收集、埋点队列这类天然全局的服务。\n3. 可延迟初始化：首次使用时才创建，避免应用启动时的无效开销。\n4. 集中协调：全局只有一个协调点，方便做串行化（如全局 Loading、消息提示排队）。\n\n缺点：\n\n1. 隐藏依赖：调用方 `import` 单例就直接用，依赖关系不出现在构造函数或参数里，读代码时难以察觉耦合。\n2. 难以测试：单例携带状态，用例之间互相污染；想替换为 mock 必须额外留后门（如 `resetInstance()`）。\n3. 全局可变状态：任何模块都能改，排查问题时修改点遍布全工程，本质上是\"受控的全局变量\"。\n4. SSR/Node 场景有坑：Node 端模块只加载一次，模块级单例会跨请求共享，把用户 A 的状态泄露给用户 B——SSR 应用必须用请求级作用域替代模块级单例。\n\n实践建议：单例适合\"天然全局且状态少\"的服务（日志、配置、埋点）；业务状态优先用依赖注入或状态管理库，并保留可替换实例的测试口子。",
+      "scoring": "- 优点（40%）\n- 缺点（40%）\n- 前端示例（20%）\n\n---",
+      "mistakes": "- 只背\"节省内存、全局访问方便\"两句，说不出测试隔离和隐藏依赖这两个工程上的真实痛点。\n- 不知道 SSR/Node 场景下模块级单例会跨请求共享状态，答不出用户数据串号的风险。\n- 把单例完全等同于全局变量，说不出单例在创建时机（懒加载）和访问入口控制上的差异。\n- 认为\"单例保证线程安全\"：浏览器 JS 单线程没问题，但异步初始化（先 `await` 再赋值）会产生并发重复创建的竞态。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 优点：全局唯一实例，节省资源。 缺点：隐藏依赖，难以测试，可能引发并发问题。\n\n---\n\n<a id=\"FB-09-CP-B-001\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-B-010"
+    },
+    {
+      "id": "FB-09-CP-B-001",
+      "title": "观察者模式和发布订阅模式有什么区别？",
+      "type": "CP",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "发布订阅",
+        "组合",
+        "策略模式",
+        "单例模式",
+        "工厂模式"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "观察者模式和发布订阅模式有什么区别。",
+      "answer": "一句话回答：观察者模式中观察者直接订阅目标（Subject），彼此知道对方存在；发布订阅模式在中间加了一个事件中心，发布者和订阅者完全解耦。\n\n| 维度 | 观察者模式 | 发布订阅模式 |\n|------|-----------|-------------|\n| 角色 | Subject + Observer 两方 | Publisher + EventChannel + Subscriber 三方 |\n| 耦合 | 观察者直接注册到 Subject，Subject 持有观察者列表 | 双方只依赖事件中心，互不知晓 |\n| 通信 | Subject 主动遍历列表 `notify` | 通过事件名（topic）路由消息 |\n| 订阅粒度 | 通常订阅整个 Subject | 可按事件名/命名空间精细订阅 |\n| 前端代表 | Vue 2 响应式的 Dep/Watcher | EventBus、Node EventEmitter、Redux 订阅 |\n\n代码对比（观察者 vs 发布订阅的关键差异是\"有没有中间层\"）：\n\n```js\n// 观察者：observer 直接挂在 subject 上\nclass Subject {\n  constructor() { this.observers = []; }\n  add(o) { this.observers.push(o); }\n  notify(data) { this.observers.forEach(o => o.update(data)); }\n}\n\n// 发布订阅：发布者和订阅者只认识 eventBus\nconst eventBus = {\n  events: {},\n  on(event, cb) { (this.events[event] ||= []).push(cb); },\n  emit(event, data) { (this.events[event] || []).forEach(cb => cb(data)); }\n};\n```\n\n实践注意：发布订阅解耦更彻底，但代价是事件流向隐式化——订阅了一个没人发布的事件名不会报错，跨模块排查\"谁发的、谁收的\"成本高，大型项目应配合事件名常量化与类型约束（如 TS 定义事件表）。",
+      "scoring": "- 结构差异（50%）\n- 耦合度差异（30%）\n- 举例说明（20%）\n\n---",
+      "mistakes": "- 认为两者只是同一个模式的两种叫法，说不出\"事件中心\"这个结构性差异。\n- 举不出前端对应实现：Vue 2 的 Dep/Watcher 是观察者模式，EventBus / EventEmitter 才是发布订阅。\n- 只说发布订阅\"更解耦\"是优点，说不出它事件流向隐式、订阅了不存在的事件名不报错、调试困难这些代价。\n- 混淆通信方向：说成\"发布订阅中发布者持有订阅者列表\"，那其实是观察者模式的特征。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 观察者模式中观察者和目标直接通信；发布订阅模式通过事件中心解耦，发布者和订阅者不直接依赖。\n\n<a id=\"FB-09-SC-R-003\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CP-B-001"
+    },
+    {
+      "id": "FB-09-SC-R-003",
+      "title": "如何在大型前端项目中选择与应用设计模式？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "设计模式",
+        "选型",
+        "架构",
+        "前端"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请说明设计模式选型的原则、常见误区和落地步骤。",
+      "answer": "核心立场：设计模式是\"识别变化点之后的封装手段\"，不是编码起点——先有重复出现的痛点，再有模式；顺序反了就是过度设计。\n\n选型原则：\n\n1. 问题驱动：从代码症状出发——大量相似 if/else（策略）、创建逻辑散落（工厂）、多层继承脆弱（组合）、跨模块事件耦合（发布订阅）。症状 → 模式的映射比定义 → 套用可靠得多。\n2. 成本收益权衡：引入一层抽象，要让\"未来扩展 + 当前可读性\"的收益大于\"新增概念 + 调试深度\"的成本；团队多数人看不懂的模式，即使正确也是负资产。\n3. 简单优先（KISS/YAGNI）：能用函数解决就不用类层级；变化确实发生第二次、第三次时再抽象（Rule of Three）。\n4. 可测试性校验：好的模式引入应让单测更容易（策略可独立测、DI 可注入 mock）；如果引入模式后测试反而更难，方向多半错了。\n\n落地步骤：\n\n1. 识别：在 CR 和重构中记录反复出现的痛点与变化点。\n2. 最小引入：先在一个模块试点，验证收益再推广，避免全仓大改。\n3. 统一术语：在 ADR/技术文档中写明\"我们在什么场景用什么模式\"，统一团队语言。\n4. 代码评审把关：CR checklist 加入\"这层抽象解决了什么具体问题\"，挡住为模式而模式的提交。\n5. 保留演进空间：模式之间可演进（简单工厂 → 工厂方法 → 抽象工厂），不追求一步到位。\n\n常见误区：\n\n- 学习新模式后回头重构稳定代码——引入回归风险却没有对应收益。\n- 把模式当 KPI：代码里模式数量不等于设计质量，一段直白的 `if/else` 可能比错用的策略类更好。\n- 教条套用 GoF 类图：JS 有函数一等公民和对象字面量，很多 GoF 模式（策略、命令、工厂）在前端就是\"一个对象/函数\"，硬套类层级是 Java 思维惯性。\n\n度量方式：模式引入是否有效，看变化成本——新增一种促销/图表/审批级别，需要改几个文件、几处代码？从\"改 8 处\"降到\"加 1 个文件\"，就是模式价值的量化证明。",
+      "scoring": "- 问题驱动（30%）：先有问题再选模式\n- 避免过度设计（30%）：简单优先\n- 团队落地（40%）：统一术语、CR、重构",
+      "mistakes": "- 所有代码都强行套用设计模式\n- 为了使用新学到的模式而重构稳定代码\n- 团队成员对同一模式理解不一致",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 大型前端项目应问题驱动选择模式，避免过度设计，统一术语并在代码评审中检查。\n---\n\n---\n\n<a id=\"FB-09-CO-A-005\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-SC-R-003"
+    },
+    {
+      "id": "FB-09-CO-A-005",
+      "title": "什么时候应该使用策略模式？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "发布订阅",
+        "组合",
+        "策略模式",
+        "单例模式",
+        "工厂模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "什么时候应该使用策略模式。",
+      "answer": "一句话回答：当一组算法/行为可以互相替换、且选择逻辑会随业务持续增加分支时，用策略模式把每个分支封装成可插拔的策略。\n\n适用信号（出现越多越该用）：\n\n1. 一段 `if/else` 或 `switch` 分支超过 3 个，且每个分支是一段独立算法（不是一两个值的差异）。\n2. 分支会随业务频繁新增：如新促销类型、新支付方式、新校验规则——策略模式让新增只加代码不改代码（开闭原则）。\n3. 各分支需要独立测试、独立演进，甚至被不同团队维护。\n4. 运行时要根据条件动态切换算法：如主题渲染、AB 实验分流、不同端的交互策略。\n\n典型前端场景：\n\n- 表单校验规则集（required、email、自定义正则）。\n- 电商促销计算（满减、折扣、会员价）。\n- 图表/报表的多类型渲染分发。\n- 多端适配（H5/小程序/App 的差异行为）。\n\n```js\nconst strategies = {\n  percent: (price, rate) => price * rate,\n  minus: (price, amount) => Math.max(0, price - amount)\n};\nfunction calcPrice(type, price, arg) {\n  const strategy = strategies[type];\n  if (!strategy) throw new Error(`unknown strategy: ${type}`);\n  return strategy(price, arg);\n}\n```\n\n不适用的情况（避免过度设计）：分支只有两三个且长期稳定、每个分支只是一两行取值差异时，直接 `if` 或查表对象更直观；为\"未来可能的扩展\"提前上策略类层级违反 YAGNI。",
+      "scoring": "- 适用场景（50%）\n- 代码结构（30%）\n- 好处（20%）\n\n---",
+      "mistakes": "- 把任何 `if/else` 都当成策略模式的信号：两三个稳定分支也强行抽象出策略表和 Context，代码反而更难读。\n- 策略函数签名不统一（有的收 `value`、有的收整个 `form`），导致 Context 无法统一调度，调用方又退回分支判断。\n- 策略选择逻辑仍写成一串 `if/else` 散落在各个调用点，没有收敛到一张映射表或工厂里，等于只改了一半。\n- 忽略策略本身的粒度：把\"满 100 减 10\"和\"满 200 减 30\"做成两个策略类，而它们本应是一个策略的两份配置。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 当存在多种可互相替换的算法或行为，且需要根据运行时条件选择时。 例如表单校验、主题切换、支付方式。\n\n---\n\n<a id=\"FB-09-CO-A-006\"></a>",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-005"
+    },
+    {
+      "id": "FB-09-CO-A-006",
+      "title": "如何理解\"组合优于继承\"？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "09",
+      "domainName": "设计模式",
+      "domainIds": [
+        "09"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "发布订阅",
+        "组合",
+        "策略模式",
+        "单例模式",
+        "工厂模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "如何理解\"组合优于继承\"。",
+      "answer": "一句话回答：继承是白盒复用（子类暴露于父类实现细节），组合是黑盒复用（通过接口/委托协作），后者耦合更低、运行时更灵活，所以默认优先组合。\n\n继承的代价：\n\n1. 紧耦合：子类依赖父类的实现细节，父类一处改动可能静默破坏所有子类（脆弱基类问题）。\n2. 层级膨胀：行为按\"类\"维度叠加，要 `Loading + Icon + Primary` 就得再开一层子类，组合爆炸。\n3. 静态绑定：继承关系在编译期（定义时）固定，运行时无法替换行为。\n4. 复用粒度粗：想复用父类的一个能力，必须把整个父类继承下来。\n\n组合的优势：\n\n1. 运行时按需拼装：把 `loading`、`icon` 等能力作为 props / 参数传入，自由组合。\n2. 行为可替换：传入不同策略/组件即改变行为，无需改动调用方。\n3. 职责扁平：每个单元只做一个能力，易测试、易复用。\n\n前端实践：React 官方明确推荐组合——文档中表示在 Facebook 数千个组件中没遇到需要组件继承的场景。组合手段包括：\n\n- props / children：`<Button icon={<SaveIcon />} loading>保存</Button>`，一个 Button 通过 props 组合出所有变体，替代 `BaseButton → PrimaryButton → IconPrimaryButton` 的继承链。\n- render props / 插槽：把渲染片段作为参数注入，复用逻辑而不继承结构。\n- 自定义 Hooks / Vue Composables：复用状态逻辑的最小单元，彻底替代\"逻辑基类\"。\n\n例外：继承并非禁区。框架层定义稳定的扩展骨架（模板方法式的生命周期、错误边界基类）、且层级不超过两层时，继承依然清晰可用——关键是不要把继承当作业务代码复用的默认手段。",
+      "scoring": "- 解释差异（40%）\n- 优缺点对比（40%）\n- 前端示例（20%）\n\n---",
+      "mistakes": "- 把\"组合\"窄化为\"JSX 里父子组件嵌套\"，答不出 render props、children 透传、自定义 Hooks 这些逻辑复用手段。\n- 极端化为\"继承一律禁止\"，说不出框架基类、稳定模板骨架等继承仍然合理的场景。\n- 只会说组合\"更灵活\"，说不出继承的具体代价：脆弱基类、父类改动静默破坏子类、组合爆炸。\n- 把组合等同于\"传一堆 props\"，忽略了巨型 props 对象本身也是坏味道，应按职责拆分而非平铺。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 继承是白盒复用，耦合度高；组合通过接口/委托复用，更灵活。 React/Vue 都推荐组合。",
+      "sourceFile": "by-domain/09-design-patterns.md",
+      "url": "/interview-bank/by-domain/09-design-patterns#FB-09-CO-A-006"
+    }
+  ]
+}

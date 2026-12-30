@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">微前端混合架构图</title>
+  <desc id="desc">基座统一能力、Module Federation 新应用与 qiankun 旧应用接入方式</desc>
+  <style>.shell{fill:#646cff;fill-opacity:.12;stroke:#646cff;stroke-width:2}.mf{fill:#41d1ff;fill-opacity:.12;stroke:#41a3c6;stroke-width:2}.legacy{fill:#bd34fe;fill-opacity:.08;stroke:#a45cc8;stroke-width:2}.text{font:600 22px sans-serif;fill:#222}.small{font:17px sans-serif;fill:#444}.arrow{stroke:#555;stroke-width:2;marker-end:url(#arrow)}</style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#555"/></marker></defs>
+  <rect x="300" y="40" width="600" height="150" rx="18" class="shell"/>
+  <text x="350" y="82" class="text">shell / 基座应用</text>
+  <text x="350" y="118" class="small">统一菜单与路由 · 权限中心 · 主题与语言 · 通知</text>
+  <text x="350" y="150" class="small">用户、权限、URL 状态和事件总线</text>
+  <rect x="55" y="285" width="480" height="225" rx="18" class="mf"/>
+  <text x="90" y="330" class="text">新应用 / Module Federation</text>
+  <text x="90" y="368" class="small">order-admin · user-admin · finance-admin</text>
+  <text x="90" y="404" class="small">React + TypeScript · 共享框架依赖</text>
+  <text x="90" y="440" class="small">独立开发、独立构建、独立部署</text>
+  <rect x="665" y="285" width="480" height="225" rx="18" class="legacy"/>
+  <text x="700" y="330" class="text">旧应用 / qiankun</text>
+  <text x="700" y="368" class="small">legacy-vue-admin（Vue 2）</text>
+  <text x="700" y="404" class="small">JS 沙箱隔离 · 渐进式迁移</text>
+  <text x="700" y="440" class="small">保留高频功能，低频功能持续维护</text>
+  <path d="M500 190 L350 285" class="arrow"/>
+  <path d="M700 190 L850 285" class="arrow"/>
+  <rect x="180" y="560" width="840" height="75" rx="14" class="shell"/>
+  <text x="220" y="607" class="small">共享：认证信息 · 权限指令 · Design Token · 监控埋点 · 错误边界</text>
+</svg>

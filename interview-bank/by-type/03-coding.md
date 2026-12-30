@@ -117,7 +117,7 @@
 - [FB-01-CD-A-004 手写一个防抖（debounce）函数。](../by-domain/01-javascript.md#FB-01-CD-A-004)
 - [FB-01-CD-A-005 手写一个异步任务并发控制器。](../by-domain/01-javascript.md#FB-01-CD-A-005)
 - [FB-01-CD-A-006 实现函数柯里化（curry）和函数组合（compose）。](../by-domain/01-javascript.md#FB-01-CD-A-006)
-- [FB-01-CD-A-007 手写一个 `Promise.all`，并说明其特点。](../by-domain/01-javascript.md#FB-01-CD-A-007)
+- [FB-01-CD-A-003 手写一个 `Promise.all`，并说明其特点。](../by-domain/01-javascript.md#FB-01-CD-A-003)
 - [FB-01-CD-A-008 什么是函数柯里化（Currying）？手写实现。](../by-domain/01-javascript.md#FB-01-CD-A-008)
 - [FB-01-CD-A-009 手写 Promise.race](../by-domain/01-javascript.md#FB-01-CD-A-009)
 - [FB-01-CD-A-010 手写 Promise.any](../by-domain/01-javascript.md#FB-01-CD-A-010)

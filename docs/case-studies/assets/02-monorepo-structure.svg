@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">大型中后台 Monorepo 结构图</title>
+  <desc id="desc">基座应用、业务应用与共享包之间的依赖关系</desc>
+  <style>
+    .root{fill:#646cff;fill-opacity:.12;stroke:#646cff;stroke-width:2}.app{fill:#41d1ff;fill-opacity:.12;stroke:#41a3c6;stroke-width:2}.pkg{fill:#bd34fe;fill-opacity:.08;stroke:#a45cc8;stroke-width:2}.text{font:600 22px sans-serif;fill:#222}.small{font:17px sans-serif;fill:#444}.arrow{stroke:#555;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#555"/></marker></defs>
+  <text x="50" y="48" class="text">admin-platform / pnpm workspace + Turborepo</text>
+  <rect x="60" y="85" width="490" height="250" rx="16" class="root"/>
+  <text x="90" y="125" class="text">apps / 应用层</text>
+  <rect x="90" y="155" width="430" height="55" rx="10" class="app"/><text x="110" y="190" class="small">shell：菜单、路由、权限、主题</text>
+  <rect x="90" y="230" width="430" height="70" rx="10" class="app"/><text x="110" y="260" class="small">order-admin / user-admin / finance-admin</text><text x="110" y="285" class="small">legacy-vue-admin：渐进式迁移</text>
+  <rect x="650" y="85" width="490" height="420" rx="16" class="pkg"/>
+  <text x="680" y="125" class="text">packages / 共享能力层</text>
+  <rect x="680" y="155" width="430" height="50" rx="10" class="app"/><text x="700" y="188" class="small">shared-ui：基础与业务组件</text>
+  <rect x="680" y="220" width="430" height="50" rx="10" class="app"/><text x="700" y="253" class="small">design-tokens：品牌与组件语义变量</text>
+  <rect x="680" y="285" width="430" height="50" rx="10" class="app"/><text x="700" y="318" class="small">auth-sdk：用户、权限与鉴权状态</text>
+  <rect x="680" y="350" width="430" height="50" rx="10" class="app"/><text x="700" y="383" class="small">shared-utils / shared-types</text>
+  <path d="M550 240 L650 240" class="arrow"/>
+  <text x="558" y="222" class="small">按需依赖</text>
+  <rect x="60" y="390" width="490" height="115" rx="16" class="root"/>
+  <text x="90" y="430" class="text">工程约束</text>
+  <text x="90" y="465" class="small">Changesets 版本管理 · CODEOWNERS · 独立构建与发布</text>
+  <rect x="60" y="555" width="1080" height="105" rx="16" class="app"/>
+  <text x="90" y="595" class="text">CI/CD</text>
+  <text x="90" y="632" class="small">变更检测 → 依赖构建与缓存 → 测试 → 子应用独立部署 → 灰度与回滚</text>
+  <path d="M305 505 L305 555" class="arrow"/>
+</svg>

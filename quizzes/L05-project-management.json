@@ -35,9 +35,9 @@
         "WBS"
       ],
       "options": [
-        "Work Breakdown Structure",
         "Web Build System",
         "Workflow Based Schedule",
+        "Work Breakdown Structure",
         "Workload Balance Sheet"
       ]
     },
@@ -54,10 +54,10 @@
         "三点估算"
       ],
       "options": [
-        "乐观、最可能、悲观",
         "最大、最小、平均",
         "计划、执行、监控",
-        "需求、设计、测试"
+        "需求、设计、测试",
+        "乐观、最可能、悲观"
       ]
     },
     {
@@ -73,9 +73,9 @@
         "风险管理"
       ],
       "options": [
+        "减轻",
         "规避",
         "转移",
-        "减轻",
         "接受"
       ]
     },
@@ -116,11 +116,11 @@
         "过程组"
       ],
       "options": [
-        "启动",
-        "规划",
         "执行",
         "监控",
-        "收尾"
+        "收尾",
+        "启动",
+        "规划"
       ]
     },
     {
@@ -139,10 +139,10 @@
         "角色"
       ],
       "options": [
+        "Project Manager",
         "Product Owner",
         "Scrum Master",
-        "Development Team",
-        "Project Manager"
+        "Development Team"
       ]
     },
     {
@@ -160,10 +160,10 @@
         "质量门禁"
       ],
       "options": [
-        "代码风格检查",
-        "自动化测试",
         "代码评审",
-        "直接上线"
+        "直接上线",
+        "代码风格检查",
+        "自动化测试"
       ]
     },
     {
@@ -179,9 +179,9 @@
         "OKR"
       ],
       "options": [
-        "Objective",
         "Outcome",
         "Operation",
+        "Objective",
         "Optimization"
       ]
     },
@@ -199,9 +199,9 @@
       ],
       "options": [
         "追责",
-        "持续改进",
         "表扬优秀成员",
-        "完成文档"
+        "完成文档",
+        "持续改进"
       ]
     }
   ]

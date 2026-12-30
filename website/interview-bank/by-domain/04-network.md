@@ -4011,7 +4011,7 @@ async function upload(file) {
 > DDoS 通过大量流量或请求耗尽资源，防御依赖网络层清洗、CDN、WAF 和限流，前端可配合验证码和行为校验。
 ---
 
-## 架构题（26 道）{#architect}
+## 架构题（3 道）{#architect}
 
 <a id="FB-04-SD-R-001"></a>
 ### FB-04-SD-R-001：如何设计一个面向全球用户的 CDN + 多活静态资源分发架构？

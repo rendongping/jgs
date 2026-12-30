@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-30T04:43:52.863Z",
+  "groups": [
+    {
+      "id": "foundation",
+      "file": "knowledge-index/foundation.json",
+      "totalChunks": 1226,
+      "keywords": [
+        "javascript",
+        "typescript",
+        "闭包",
+        "原型",
+        "事件循环",
+        "浏览器",
+        "网络",
+        "安全",
+        "html",
+        "css",
+        "算法",
+        "数据结构",
+        "设计模式",
+        "this",
+        "promise",
+        "响应式"
+      ]
+    },
+    {
+      "id": "engineering",
+      "file": "knowledge-index/engineering.json",
+      "totalChunks": 2013,
+      "keywords": [
+        "构建",
+        "monorepo",
+        "ci",
+        "cd",
+        "测试",
+        "组件库",
+        "react",
+        "vue",
+        "跨端",
+        "ai",
+        "node",
+        "bff",
+        "git",
+        "开发者体验",
+        "部署",
+        "sre",
+        "供应链",
+        "包管理"
+      ]
+    },
+    {
+      "id": "architecture",
+      "file": "knowledge-index/architecture.json",
+      "totalChunks": 1385,
+      "keywords": [
+        "架构",
+        "微前端",
+        "性能",
+        "质量",
+        "状态",
+        "可观测",
+        "安全架构",
+        "实时",
+        "协同",
+        "国际化",
+        "可视化",
+        "serverless",
+        "edge",
+        "数据工程"
+      ]
+    },
+    {
+      "id": "leadership",
+      "file": "knowledge-index/leadership.json",
+      "totalChunks": 838,
+      "keywords": [
+        "业务",
+        "团队",
+        "领导",
+        "战略",
+        "沟通",
+        "项目",
+        "招聘",
+        "品牌",
+        "治理",
+        "管理"
+      ]
+    },
+    {
+      "id": "resources",
+      "file": "knowledge-index/resources.json",
+      "totalChunks": 515,
+      "keywords": [
+        "案例",
+        "选型",
+        "adr",
+        "工作流",
+        "学习路线",
+        "自评",
+        "项目实战",
+        "模板",
+        "术语",
+        "资源"
+      ]
+    }
+  ]
+}

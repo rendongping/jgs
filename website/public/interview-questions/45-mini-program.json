@@ -1,0 +1,1816 @@
+{
+  "domain": "45",
+  "domainName": "小程序",
+  "total": 55,
+  "questions": [
+    {
+      "id": "FB-45-CO-B-001",
+      "title": "什么是小程序？它与 H5 / WebView 应用有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "组件化"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释什么是小程序，并对比小程序与传统 H5 / WebView 应用在技术架构、运行环境、能力边界和分发方式上的主要区别。",
+      "answer": "小程序是一种不需要下载安装即可使用的轻量级应用，运行在超级 App（微信、支付宝、抖音等）提供的宿主环境中。它通过离线包 + 双线程模型运行，既能获得接近原生的体验，又具备即用即走、社交分发、平台能力调用等优势。\n\n与 H5 / WebView 应用的核心区别：\n\n| 维度 | 小程序 | H5 / WebView 应用 |\n|------|--------|------------------|\n| 运行环境 | 宿主 App 提供的独立渲染线程与逻辑线程 | 浏览器内核或普通 WebView |\n| 包管理 | 离线包，需上传、审核、下发 | 在线加载，无需审核 |\n| 能力边界 | 受平台 SDK 限制，可调用原生能力 | 受浏览器能力限制，部分能力需桥接 |\n| 渲染方式 | 自定义组件 + 原生视图混合渲染 | HTML + CSS + JS |\n| 开发框架 | WXML / WXSS / JS，或 Taro / UniApp 转译 | Vue / React / 原生 JS |\n| 分发方式 | 扫码、搜索、分享、附近的小程序 | 链接、二维码、浏览器 |\n| 更新机制 | 平台控制，支持热更新和灰度 | 服务端控制，灵活但缺少平台约束 |\n\n最佳实践：\n- 需要强平台能力、社交裂变、离线可用时优先考虑小程序。\n- 需要复杂动画、高频自定义交互时，可评估原生 App 或 Web 方案。",
+      "scoring": "- 能说明小程序是运行在宿主 App 中的轻应用（30%）\n- 能从运行环境、包管理、能力边界等维度对比 H5（40%）\n- 能说出分发方式和更新机制的差异（30%）",
+      "mistakes": "- 认为小程序就是 H5 套壳，忽略双线程和离线包差异。\n- 混淆小程序与快应用、PWA 的区别。\n- 认为小程序可以任意调用所有系统能力。",
+      "followUps": "- 小程序和快应用有什么本质区别？\n- 为什么小程序不直接用浏览器内核渲染？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-CO-A-003 各平台小程序架构对比](#FB-45-CO-A-003)",
+      "resources": "- [微信小程序官方文档 - 小程序简介](https://developers.weixin.qq.com/miniprogram/dev/framework/)\n- [支付宝小程序官方文档](https://opendocs.alipay.com/mini/introduce)",
+      "oralAnswer": "> 小程序是运行在超级 App 里的轻应用，不用下载安装，扫码或搜索就能打开。它和 H5 最大的区别是：小程序有独立的渲染线程和 JS 逻辑线程，用离线包运行；H5 是在浏览器或 WebView 里在线加载页面。小程序能更方便地调用微信、支付宝的平台能力，比如支付、扫码、分享，但能力受平台限制，更新也要走平台审核。\n\n---\n\n<a id=\"FB-45-CO-B-002\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-001"
+    },
+    {
+      "id": "FB-45-CO-B-002",
+      "title": "微信小程序的项目结构和主要文件类型有哪些？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "小程序",
+        "工程化",
+        "组件化"
+      ],
+      "frequency": "high",
+      "duration": "2-3 分钟",
+      "description": "请说明微信小程序的标准项目结构，并解释 `.json`、`.wxml`、`.wxss`、`.js` 四类文件的作用。",
+      "answer": "微信小程序的标准目录结构如下：\n\n```text\nproject/\n├── app.js              # 小程序逻辑入口\n├── app.json            # 全局配置\n├── app.wxss            # 全局样式\n├── project.config.json # 项目配置\n├── sitemap.json        # 搜索索引配置\n├── pages/\n│   ├── index/\n│   │   ├── index.wxml  # 页面结构\n│   │   ├── index.wxss  # 页面样式\n│   │   ├── index.js    # 页面逻辑\n│   │   └── index.json  # 页面配置\n│   └── logs/\n│       └── ...\n├── components/\n│   └── my-component/\n│       ├── my-component.wxml\n│       ├── my-component.wxss\n│       ├── my-component.js\n│       └── my-component.json\n└── utils/\n    └── util.js\n```\n\n四类核心文件：\n\n| 文件类型 | 作用 | 类比 |\n|----------|------|------|\n| `.wxml` | 描述页面结构，使用小程序标签和 Mustache 语法 | HTML / 模板 |\n| `.wxss` | 描述页面样式，支持 rpx、部分 CSS 选择器 | CSS |\n| `.js` | 页面或组件逻辑，包括 data、生命周期、事件处理 | JavaScript |\n| `.json` | 页面或全局配置，如导航栏、窗口表现、使用组件 | 配置文件 |\n\n注意：\n- `app.json` 中 `pages` 数组的第一项为首页。\n- 页面 `.json` 配置会覆盖 `app.json` 中的同名配置。\n- `.wxss` 不支持所有 CSS 特性，如部分伪类、属性选择器需谨慎使用。",
+      "scoring": "- 能说出四类文件的作用（50%）\n- 能描述标准项目结构（30%）\n- 能说明 app.json 与页面 json 的覆盖关系（20%）",
+      "mistakes": "- 把 `.wxss` 当成完全兼容 CSS 使用。\n- 忘记在页面 json 中注册自定义组件。\n- 在 app.json 中配错 pages 顺序导致首页不对。",
+      "followUps": "- `sitemap.json` 的作用是什么？\n- 全局样式和页面样式的优先级如何？",
+      "related": "- [FB-45-CO-B-006 小程序自定义组件](#FB-45-CO-B-006)\n- [FB-45-PE-A-005 小程序性能优化](#FB-45-PE-A-005)",
+      "resources": "- [微信小程序官方文档 - 代码构成](https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/code.html)",
+      "oralAnswer": "> 微信小程序主要由四类文件组成：wxml 是结构，相当于 HTML；wxss 是样式，相当于 CSS，但支持 rpx；js 是逻辑；json 是配置。全局有 app.js、app.json、app.wxss，页面一般在 pages 目录下，每个页面也各有这四个文件。app.json 里的 pages 第一项就是首页，页面 json 可以覆盖全局配置。\n\n---\n\n<a id=\"FB-45-CO-B-003\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-002"
+    },
+    {
+      "id": "FB-45-CO-B-003",
+      "title": "小程序的 MVVM 数据绑定原理是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "数据绑定",
+        "响应式"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释小程序中数据绑定的基本用法，并说明其背后的 MVVM 实现原理。",
+      "answer": "小程序采用类 MVVM 架构：视图层（View）和逻辑层（ViewModel）分离，开发者只需在逻辑层修改 `data`，框架会自动把变化同步到视图层。\n\n基本用法：\n\n```xml\n<!-- index.wxml -->\n<view class=\"container\">\n  <text>&#123;&#123;message&#125;&#125;</text>\n  <button bindtap=\"onTap\">修改文案</button>\n</view>\n```\n\n```javascript\n// index.js\nPage({\n  data: {\n    message: 'Hello Mini Program',\n  },\n  onTap() {\n    this.setData({\n      message: 'Hello World',\n    });\n  },\n});\n```\n\n实现原理：\n\n1. **数据劫持/观察**：小程序逻辑层维护一份 `data` 对象，框架在初始化时对其做响应式处理。\n2. **setData 驱动更新**：开发者调用 `this.setData(newData)` 时，框架会计算差异（diff）。\n3. **跨线程通信**：逻辑层通过 JSBridge 把 diff 数据序列化后发送到渲染线程。\n4. **视图更新**：渲染线程根据 diff 数据更新虚拟 DOM 树，最终映射到原生视图。\n\n注意：\n- 不要直接修改 `this.data`，应使用 `this.setData`。\n- `setData` 有单次数据量和频率限制，频繁大量调用会影响性能。\n- 建议只 setData 必要字段，避免一次性更新整个对象。",
+      "scoring": "- 能写出基本数据绑定示例（30%）\n- 能解释 View / ViewModel 分离和 setData 作用（40%）\n- 能说明数据通过 JSBridge 跨线程同步到视图（30%）",
+      "mistakes": "- 直接 `this.data.xxx = yyy` 后期待视图更新。\n- 在 setData 中一次性传入过大的数据对象。\n- 在循环中高频调用 setData。",
+      "followUps": "- setData 为什么不能直接修改深层对象？\n- 小程序数据绑定和 Vue 的响应式系统有什么异同？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-FS-P-001 小程序 Exparser 和虚拟 DOM](#FB-45-FS-P-001)",
+      "resources": "- [微信小程序官方文档 - WXML](https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxml/)\n- [微信小程序官方文档 - 响应的数据绑定](https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxml/)",
+      "oralAnswer": "> 小程序的数据绑定是 MVVM 模式，我们在 JS 里写 data，在 wxml 里用双花括号 {{}} 绑定。要更新视图必须调用 this.setData，框架会算出差异，通过 JSBridge 把变化发给渲染线程，再更新到原生视图。不能直接改 this.data，那样视图不会更新。还要注意 setData 不要传太多数据，性能会有影响。\n\n---\n\n<a id=\"FB-45-CO-B-004\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-003"
+    },
+    {
+      "id": "FB-45-CO-B-004",
+      "title": "小程序页面生命周期有哪些？执行顺序是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "生命周期",
+        "路由"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请列出微信小程序页面的主要生命周期函数，并说明它们的执行顺序和常见使用场景。",
+      "answer": "微信小程序页面生命周期：\n\n| 生命周期 | 触发时机 | 常见用途 |\n|----------|----------|----------|\n| `onLoad` | 页面加载时，只触发一次 | 获取页面参数、初始化数据 |\n| `onShow` | 页面显示/切入前台时 | 恢复状态、埋点上报 |\n| `onReady` | 页面初次渲染完成 | 获取节点信息、操作 DOM |\n| `onHide` | 页面隐藏/切入后台时 | 暂停计时器、保存草稿 |\n| `onUnload` | 页面卸载时 | 清理资源、取消订阅 |\n\n执行顺序：\n\n```text\nonLoad -> onShow -> onReady -> (onHide -> onShow 循环) -> onUnload\n```\n\n页面 A 跳转到页面 B 时的典型流程：\n\n```text\n页面 A: onHide\n页面 B: onLoad -> onShow -> onReady\n返回页面 A:\n  页面 B: onUnload\n  页面 A: onShow\n```\n\n示例：\n\n```javascript\nPage({\n  onLoad(options) {\n    console.log('页面参数:', options.id);\n  },\n  onShow() {\n    this.reportPageView();\n  },\n  onReady() {\n    const query = wx.createSelectorQuery();\n    query.select('#box').boundingClientRect();\n    query.exec(res => console.log(res));\n  },\n  onHide() {\n    clearInterval(this.timer);\n  },\n  onUnload() {\n    this.unsubscribe && this.unsubscribe();\n  },\n});\n```\n\n注意：\n- `onLoad` 中可获取打开页面时传入的参数。\n- `onShow` 会多次触发，不要在其中做一次性初始化。\n- `onReady` 后才能安全获取节点尺寸。",
+      "scoring": "- 能列出 5 个主要生命周期（40%）\n- 能正确描述执行顺序（30%）\n- 能说明每个生命周期的典型用途（30%）",
+      "mistakes": "- 在 `onShow` 中做只应执行一次的初始化。\n- 在 `onLoad` 中访问 DOM 节点。\n- 忘记在 `onUnload` 或 `onHide` 中清理副作用。",
+      "followUps": "- 页面生命周期和 App 生命周期有什么关系？\n- 自定义组件的生命周期和页面生命周期如何配合？",
+      "related": "- [FB-45-CO-B-006 小程序自定义组件](#FB-45-CO-B-006)\n- [FB-45-CO-A-006 自定义组件间通信](#FB-45-CO-A-006)",
+      "resources": "- [微信小程序官方文档 - 页面生命周期](https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/page-life-cycle.html)",
+      "oralAnswer": "> 小程序页面生命周期主要有 onLoad、onShow、onReady、onHide、onUnload。顺序是 onLoad 先执行，然后 onShow、onReady。页面隐藏时走 onHide，重新显示再走 onShow，卸载时走 onUnload。onLoad 一般拿页面参数和初始化，onShow 做恢复和埋点，onReady 后操作 DOM，onHide 和 onUnload 清理资源。\n\n---\n\n<a id=\"FB-45-CO-B-005\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-004"
+    },
+    {
+      "id": "FB-45-CO-B-005",
+      "title": "小程序路由跳转方式有哪些？各有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "路由",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请列举小程序中常用的页面跳转 API，并说明它们在页面栈行为、跳转方式、使用场景上的区别。",
+      "answer": "微信小程序主要路由 API：\n\n| API | 作用 | 页面栈行为 | 使用场景 |\n|-----|------|-----------|----------|\n| `wx.navigateTo` | 保留当前页，跳转到新页面 | 新页面入栈 | 普通页面跳转，可返回 |\n| `wx.redirectTo` | 关闭当前页，跳转到新页面 | 当前页出栈，新页入栈 | 登录后跳转首页，不需要返回 |\n| `wx.reLaunch` | 关闭所有页面，打开新页面 | 清空栈，新页入栈 | 切换 Tab、重启流程 |\n| `wx.switchTab` | 跳转到 TabBar 页面 | 清空非 Tab 页面栈 | Tab 切换 |\n| `wx.navigateBack` | 返回上一级或多级 | 页面出栈 | 返回上一页 |\n\n页面栈限制：\n- 小程序页面栈最多 10 层。\n- 超过 10 层后 `navigateTo` 会失败，应改用 `redirectTo` 或 `reLaunch`。\n\n示例：\n\n```javascript\n// 普通跳转\nwx.navigateTo({ url: '/pages/detail/detail?id=123' });\n\n// 不需要返回的跳转\nwx.redirectTo({ url: '/pages/home/home' });\n\n// 返回上一页\nwx.navigateBack({ delta: 1 });\n\n// 切换到 Tab 页\nwx.switchTab({ url: '/pages/index/index' });\n```\n\n带参数跳转：\n- URL 参数通过 `onLoad(options)` 接收。\n- 参数需 encode，复杂对象建议只传 id，到目标页再请求详情。\n\n最佳实践：\n- 避免页面栈过深，必要时做栈管理。\n- Tab 页之间切换用 `switchTab`，不能用 `navigateTo`。\n- 返回传参可通过全局状态、事件总线或页面实例方法。",
+      "scoring": "- 能说出 5 种主要路由 API（40%）\n- 能说明页面栈行为和栈深度限制（30%）\n- 能给出不同场景的选择建议（30%）",
+      "mistakes": "- 用 `navigateTo` 跳 TabBar 页面导致失败。\n- 页面栈超过 10 层后没有降级处理。\n- 在 `onLoad` 外直接读取页面参数。",
+      "followUps": "- 返回上一页时如何传递数据？\n- 小程序页面栈和浏览器 History 有什么异同？",
+      "related": "- [FB-45-CO-B-004 小程序页面生命周期](#FB-45-CO-B-004)\n- [FB-45-SC-P-007 小程序全局状态管理](#FB-45-SC-P-007)",
+      "resources": "- [微信小程序官方文档 - 路由](https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/route.html)",
+      "oralAnswer": "> 小程序主要有五种跳转方式：navigateTo 是保留当前页跳新页，普通场景最常用；redirectTo 是关闭当前页再跳，适合不需要返回的；reLaunch 是关掉所有页面重新打开；switchTab 是跳 TabBar 页；navigateBack 是返回。页面栈最多 10 层，超过要用 redirectTo。跳 Tab 必须用 switchTab，用 navigateTo 会失败。\n\n---\n\n<a id=\"FB-45-CO-B-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-005"
+    },
+    {
+      "id": "FB-45-CO-B-006",
+      "title": "小程序自定义组件的基本结构和生命周期是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "组件化",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明微信小程序自定义组件的目录结构、四个核心文件，以及组件生命周期的执行顺序。",
+      "answer": "自定义组件目录结构：\n\n```text\ncomponents/\n└── my-component/\n    ├── my-component.js   # 组件逻辑\n    ├── my-component.json # 组件配置\n    ├── my-component.wxml # 组件模板\n    └── my-component.wxss # 组件样式\n```\n\n组件 `json` 配置：\n\n```json\n{\n  \"component\": true,\n  \"usingComponents\": {}\n}\n```\n\n页面或父组件中注册使用：\n\n```json\n{\n  \"usingComponents\": {\n    \"my-component\": \"/components/my-component/my-component\"\n  }\n}\n```\n\n组件核心生命周期：\n\n| 生命周期 | 触发时机 | 用途 |\n|----------|----------|------|\n| `created` | 组件实例刚创建 | 不应用 setData，适合初始化纯数据 |\n| `attached` | 组件挂载到页面节点树 | 可访问 this.data，适合发起请求 |\n| `ready` | 组件布局完成 | 可获取节点信息 |\n| `moved` | 组件移动到另一节点 | 较少使用 |\n| `detached` | 组件被移除 | 清理副作用 |\n| `error` | 组件方法抛出错误 | 错误处理 |\n\n执行顺序：\n\n```text\ncreated -> attached -> ready -> (moved) -> detached\n```\n\n组件定义示例：\n\n```javascript\nComponent({\n  properties: {\n    title: {\n      type: String,\n      value: '默认标题',\n    },\n  },\n  data: {\n    count: 0,\n  },\n  lifetimes: {\n    attached() {\n      console.log('组件挂载', this.properties.title);\n    },\n    detached() {\n      console.log('组件卸载');\n    },\n  },\n  methods: {\n    onTap() {\n      this.setData({ count: this.data.count + 1 });\n      this.triggerEvent('change', { count: this.data.count });\n    },\n  },\n});\n```\n\n注意：\n- 组件 `data` 和 `properties` 都可以用于模板渲染，properties 由外部传入。\n- 组件样式默认隔离，可通过 `options.addGlobalClass` 或 `externalClasses` 做样式穿透。",
+      "scoring": "- 能说出自定义组件四个文件和 json 配置（30%）\n- 能列出主要生命周期及顺序（40%）\n- 能区分 properties 和 data，并写出基本组件（30%）",
+      "mistakes": "- 忘记在组件 json 中声明 `\"component\": true`。\n- 在 `created` 中调用 `setData`。\n- 混淆页面生命周期和组件生命周期。",
+      "followUps": "- 组件样式隔离是如何实现的？\n- 父组件如何监听子组件事件？",
+      "related": "- [FB-45-CO-A-006 自定义组件间通信](#FB-45-CO-A-006)\n- [FB-45-FS-P-004 组件 behaviors / relations / slot](#FB-45-FS-P-004)",
+      "resources": "- [微信小程序官方文档 - 自定义组件](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/)",
+      "oralAnswer": "> 小程序自定义组件和页面一样，也有 js、json、wxml、wxss 四个文件，但 json 里要声明 component: true。生命周期有 created、attached、ready、detached，顺序是 created 先，attached 挂载，ready 布局完成，detached 卸载。外部传数据用 properties，内部状态用 data，组件样式默认是隔离的。\n\n---\n\n<a id=\"FB-45-CO-B-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-006"
+    },
+    {
+      "id": "FB-45-CO-B-007",
+      "title": "小程序中 rpx 是什么？与 px / rem 有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "小程序",
+        "响应式",
+        "数据绑定"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请解释小程序中 rpx 的作用，并对比 rpx、px 和 rem 在小程序中的使用差异。",
+      "answer": "`rpx`（responsive pixel）是小程序定义的响应式长度单位。它以 750rpx 为屏幕总宽度进行等比缩放，开发者可以用固定数值适配不同屏幕宽度。\n\n换算规则：\n\n```text\n1rpx = 屏幕宽度 / 750 px\n```\n\n例如：\n- iPhone 6 屏幕宽度 375px，则 1rpx = 0.5px，750rpx = 375px。\n- iPhone 6 Plus 屏幕宽度 414px，则 1rpx ≈ 0.552px，750rpx = 414px。\n\n三者对比：\n\n| 单位 | 含义 | 小程序支持 | 使用建议 |\n|------|------|-----------|----------|\n| `px` | 物理像素或 CSS 像素 | 支持 | 边框、阴影等固定尺寸可用 |\n| `rpx` | 响应式像素，按 750 宽度缩放 | 支持 | 布局、宽高、间距首选 |\n| `rem` | 相对根元素字体大小 | 不支持 | 小程序无根字体概念，不可用 |\n\n示例：\n\n```css\n/* 设计稿宽度 750px，直接使用 rpx */\n.container {\n  width: 750rpx;\n  padding: 20rpx;\n}\n\n/* 1px 边框建议用 px，避免 rpx 换算出现小数 */\n.border {\n  border-bottom: 1px solid #eee;\n}\n```\n\n最佳实践：\n- 布局尺寸优先使用 rpx。\n- 边框、细线等可用 px 避免模糊。\n- 字体大小通常也使用 rpx 或 px，视设计规范而定。",
+      "scoring": "- 能说明 rpx 的换算规则（40%）\n- 能对比 rpx、px、rem（40%）\n- 能给出使用建议（20%）",
+      "mistakes": "- 认为 rpx 完全等价于 px。\n- 在所有场景都使用 rpx，导致 1px 边框变模糊。\n- 试图在小程序中使用 rem / vw / vh。",
+      "followUps": "- 小程序如何实现横屏适配？\n- 如果设计稿是 375px，应该如何使用 rpx？",
+      "related": "- [FB-45-CO-B-002 微信小程序项目结构](#FB-45-CO-B-002)\n- [FB-45-PE-A-005 小程序性能优化](#FB-45-PE-A-005)",
+      "resources": "- [微信小程序官方文档 - 尺寸单位](https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html#%E5%B0%BA%E5%AF%B8%E5%8D%95%E4%BD%8D)",
+      "oralAnswer": "> rpx 是小程序的响应式单位，规定屏幕宽度就是 750rpx，所以写一个固定数值可以自动适配不同屏幕。比如 iPhone 6 宽 375px，1rpx 就是 0.5px。px 是绝对单位，小程序里也支持；rem 不支持。布局、宽高、间距一般用 rpx，1px 边框建议用 px，避免 rpx 换算后变模糊。\n\n---\n\n<a id=\"FB-45-CO-B-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-007"
+    },
+    {
+      "id": "FB-45-CO-B-008",
+      "title": "小程序用户登录和获取用户信息的流程是怎样的？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "权限",
+        "安全"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请描述小程序中获取用户登录态和用户信息的标准流程，并说明 `wx.login`、`wx.getUserProfile` / `wx.getUserInfo`、服务端 session 的关系。",
+      "answer": "小程序登录流程基于 OAuth2 风格的 Code 换 Token 机制，核心步骤如下：\n\n```text\n1. 小程序前端调用 wx.login() 获取临时登录凭证 code\n2. 前端把 code 发送给业务服务端\n3. 服务端用 code + appid + secret 请求微信 auth.code2Session 接口\n4. 微信返回 openid、unionid（如有）、session_key\n5. 服务端生成自定义登录态（如 token / session）并返回给前端\n6. 前端保存 token，后续请求携带 token 进行身份识别\n```\n\n获取用户信息：\n\n- **wx.getUserProfile**：微信推荐的方式，每次调用都会弹窗授权，可获取加密数据。\n- **wx.getUserInfo**：旧接口，已不再推荐，基础库 2.27.1 起默认返回匿名数据。\n- **button open-type=\"chooseAvatar\" / \"getPhoneNumber\"**：获取头像、手机号等敏感信息。\n\n代码示例：\n\n```javascript\n// 登录\nasync function login() {\n  const { code } = await wx.login();\n  const res = await request('/api/login', { code });\n  wx.setStorageSync('token', res.token);\n}\n\n// 获取用户信息\nwx.getUserProfile({\n  desc: '用于完善会员资料',\n  success(res) {\n    console.log(res.userInfo);\n    // 如需手机号，需用 button 触发 getPhoneNumber\n  },\n});\n```\n\n安全注意：\n- `session_key` 必须保存在服务端，不能返回前端。\n- 用户敏感数据（如手机号）需用 `session_key` 解密。\n- 建议对登录接口做频率限制和风控校验。",
+      "scoring": "- 能描述 code -> session -> token 的登录流程（40%）\n- 能区分 wx.login 和 getUserProfile / getUserInfo（30%）\n- 能说明 session_key 的安全存储要求（30%）",
+      "mistakes": "- 认为 `wx.login` 直接返回 openid。\n- 把 `session_key` 存在前端。\n- 用旧版 `getUserInfo` 获取用户信息，不符合平台新规。",
+      "followUps": "- 如何实现登录态的无感刷新？\n- 多账号体系下 unionid 和 openid 怎么使用？",
+      "related": "- [FB-45-SE-A-007 小程序权限管理](#FB-45-SE-A-007)\n- [FB-45-SE-R-006 小程序安全架构](#FB-45-SE-R-006)",
+      "resources": "- [微信小程序官方文档 - 登录流程](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html)\n- [微信小程序官方文档 - 用户信息接口](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/userProfile.html)",
+      "oralAnswer": "> 小程序登录是前端调 wx.login 拿到一个临时 code，把 code 发给服务端，服务端用 code 去微信接口换 openid 和 session_key，然后生成自己的 token 返回给前端。前端保存 token，后面请求都带上。用户信息用 getUserProfile，会弹窗授权。session_key 必须放服务端，不能给前端，敏感数据要靠它解密。\n\n---",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-008"
+    },
+    {
+      "id": "FB-45-CO-A-001",
+      "title": "小程序的双线程模型是什么？为什么采用这种架构？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "数据绑定"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请详细解释小程序的双线程模型，包括渲染线程和逻辑线程的职责、通信方式，以及这种架构设计的优缺点。",
+      "answer": "小程序采用双线程架构：逻辑层（Logic Layer）和渲染层（Render Layer）分别运行在不同线程中，彼此隔离，通过 JSBridge 进行异步通信。\n\n架构示意：\n\n```text\n+---------------------+         +---------------------+\n|     渲染层           |         |      逻辑层          |\n|  (WebView / 原生视图) |         |    (JSCore / V8)     |\n|                     |         |                     |\n|  WXML / WXSS 渲染    |         |  JS 业务逻辑         |\n|  原生组件同层渲染     |         |  setData / 生命周期  |\n|                     |         |                     |\n+----------+----------+         +----------+----------+\n           |                              |\n           +----------- JSBridge ---------+\n```\n\n职责划分：\n\n| 线程 | 运行环境 | 职责 |\n|------|----------|------|\n| 渲染层 | WebView | 解析 WXML/WXSS，构建 DOM 树，响应用户事件 |\n| 逻辑层 | JSCore / V8 | 执行 JS，管理数据、生命周期、平台 API 调用 |\n\n通信机制：\n- 逻辑层通过 `setData` 把数据 diff 发送到渲染层。\n- 渲染层通过事件系统把用户交互传递到逻辑层。\n- 通信是异步、序列化的，数据需经过 JSON 化。\n\n采用双线程的原因：\n\n1. **安全隔离**：JS 逻辑无法直接操作 DOM，避免 XSS、恶意脚本破坏页面。\n2. **可控性**：平台可以限制和管控逻辑层能力，统一审核和灰度。\n3. **稳定性**：逻辑错误不会直接导致渲染层崩溃。\n4. **原生能力统一调度**：平台 API 由逻辑层统一转发到客户端原生能力。\n\n缺点：\n- `setData` 频繁调用或数据量过大时会产生性能瓶颈。\n- 跨线程通信有延迟，不适合高频实时交互。\n- 开发者无法直接操作 DOM，灵活性受限。\n\n最佳实践：\n- 减少 `setData` 调用次数，合并字段更新。\n- 避免一次性 setData 大量列表数据，使用分页或虚拟列表。\n- 复杂动画优先使用 CSS 动画或原生组件，而非 JS 逐帧驱动。",
+      "scoring": "- 能说明双线程分别是渲染层和逻辑层（30%）\n- 能解释 JSBridge 通信和 setData 机制（30%）\n- 能分析双线程架构的安全、性能优缺点（40%）",
+      "mistakes": "- 认为小程序和 H5 一样运行在同一个 WebView 线程。\n- 忽略跨线程通信带来的性能开销。\n- 认为逻辑层可以直接操作 DOM。",
+      "followUps": "- 双线程模型下如何实现原生组件同层渲染？\n- setData 的数据量上限是多少？如何规避？",
+      "related": "- [FB-45-CO-B-003 小程序 MVVM 数据绑定](#FB-45-CO-B-003)\n- [FB-45-FS-P-001 小程序 Exparser 和虚拟 DOM](#FB-45-FS-P-001)",
+      "resources": "- [微信小程序官方文档 - 小程序框架](https://developers.weixin.qq.com/miniprogram/dev/framework/MINA.html)",
+      "oralAnswer": "> 小程序是双线程模型，渲染层跑在 WebView 里负责界面，逻辑层跑在 JSCore 或 V8 里负责 JS 逻辑。两边通过 JSBridge 异步通信。逻辑层调用 setData，会把数据 diff 传给渲染层更新视图；用户点击等事件则从渲染层传回逻辑层。这样设计主要是为了安全和可控，JS 不能直接操作 DOM，平台也更好管控。缺点是跨线程通信有开销，setData 太频繁或数据量太大会卡。\n\n---\n\n<a id=\"FB-45-CO-A-002\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-001"
+    },
+    {
+      "id": "FB-45-CO-A-002",
+      "title": "JSBridge 在小程序中如何工作？有哪些通信方式？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "数据绑定"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释 JSBridge 在小程序中的作用、常见实现方式，并说明逻辑层与原生能力之间是如何通过 JSBridge 交互的。",
+      "answer": "JSBridge 是连接 JavaScript 运行环境与客户端原生能力的桥梁。在小程序中，它负责连接逻辑层 JS 与宿主 App 的原生能力（如扫码、支付、定位、蓝牙等），同时也负责逻辑层与渲染层之间的通信。\n\nJSBridge 主要通信场景：\n\n1. **JS 调用原生能力**：如 `wx.scanCode`、`wx.requestPayment`。\n2. **原生能力回调 JS**：如扫码结果、定位结果、网络状态变化。\n3. **逻辑层与渲染层通信**：如 `setData`、事件分发。\n\n常见实现方式：\n\n| 方式 | 原理 | 特点 |\n|------|------|------|\n| URL Scheme | JS 通过修改 `iframe.src` 或 `location.href` 携带协议，客户端拦截并解析 | 兼容性好，但有长度限制 |\n| 注入全局对象 | 客户端在 JS 上下文中注入 `wx` / `my` / `tt` 等对象 | 调用方便，性能较好 |\n| 原生方法注入 | 客户端把原生方法绑定到 JS 对象上，JS 直接调用 | 适合同步调用 |\n| 消息队列 | JS 把调用信息放入队列，客户端定时轮询或主动拉取 | 适合大量异步调用 |\n\n微信小程序调用示意：\n\n```javascript\n// JS 调用原生扫码能力\nwx.scanCode({\n  success(res) {\n    console.log(res.result);\n  },\n  fail(err) {\n    console.error(err);\n  },\n});\n```\n\n内部流程：\n\n```text\n1. JS 调用 wx.scanCode(options)\n2. JSBridge 把方法名和参数序列化\n3. 通过 JSCore / WebView 桥接协议发送到客户端\n4. 客户端调用原生扫码 SDK\n5. 扫码完成后，客户端把结果通过 JSBridge 回调给 JS\n6. JS 执行 success / fail / complete 回调\n```\n\n通信特点：\n- 异步为主，部分能力支持同步调用（如 `wx.getSystemInfoSync`）。\n- 参数和结果都需 JSON 序列化，复杂对象可能丢失类型信息。\n- 调用有频率和并发限制，过度调用会影响性能。\n\n最佳实践：\n- 调用原生能力前先做能力检测和版本兼容。\n- 避免在循环中高频调用 JSBridge 接口。\n- 对异步调用结果做超时和错误兜底。",
+      "scoring": "- 能说明 JSBridge 连接 JS 与原生能力的作用（30%）\n- 能列举至少 3 种实现方式（30%）\n- 能描述一次完整调用流程并指出异步特性（40%）",
+      "mistakes": "- 认为 JSBridge 只在小程序中使用，忽略 H5  hybrid 场景也有。\n- 认为所有 JSBridge 调用都是同步的。\n- 忽略版本兼容性，直接调用高版本 API。",
+      "followUps": "- 小程序中 setData 为什么不走同步 JSBridge？\n- 如何实现自定义 JSBridge 扩展宿主能力？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-SD-R-007 多平台小程序容器架构](#FB-45-SD-R-007)",
+      "resources": "- [微信小程序官方文档 - API](https://developers.weixin.qq.com/miniprogram/dev/api/)",
+      "oralAnswer": "> JSBridge 就是小程序里 JS 和原生能力之间的桥梁。我们调用 wx.scanCode、wx.request 这些 API，背后都是通过 JSBridge 把消息发给宿主 App 的原生层，原生层执行完再把结果回调给 JS。实现方式有 URL Scheme、注入全局对象、消息队列等。小程序里大多是异步调用，参数要序列化，调用太频繁会有性能问题。\n\n---\n\n<a id=\"FB-45-CO-A-003\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-002"
+    },
+    {
+      "id": "FB-45-CO-A-003",
+      "title": "微信、支付宝、抖音、百度小程序的架构有什么异同？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "组件化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请对比微信小程序、支付宝小程序、抖音小程序、百度小程序在运行架构、组件规范、API 命名、生态能力等方面的异同。",
+      "answer": "四大主流小程序平台都基于\"离线包 + 双线程 + JSBridge\"思想，但在技术细节、组件规范和生态能力上存在差异。\n\n架构对比：\n\n| 维度 | 微信小程序 | 支付宝小程序 | 抖音小程序 | 百度小程序 |\n|------|-----------|-------------|-----------|-----------|\n| 渲染层 | WebView + 原生组件同层 | UC WebView + 原生 | WebView | WebView |\n| 逻辑层 | JSCore / V8 | V8 | V8 | V8 |\n| 组件规范 | WXML / WXSS | AXML / ACSS | TTML / TTSS | SWAN / CSS |\n| 全局对象 | `wx` | `my` | `tt` | `swan` |\n| 包体积限制 | 主包 2MB，总包 20MB | 主包 2MB | 主包 2MB | 主包 2MB |\n| 分包加载 | 支持 | 支持 | 支持 | 支持 |\n| 核心优势 | 社交生态、支付 | 金融、生活服 | 内容、短视频 | 搜索、信息流 |\n\n共性：\n\n1. **双线程模型**：渲染与逻辑分离。\n2. **离线包机制**：代码包下载后本地运行。\n3. **平台审核与灰度**：上线需审核，支持热更新。\n4. **原生能力调用**：扫码、支付、定位、分享等。\n5. **自定义组件**：支持组件化开发。\n\n差异：\n\n- **微信小程序**：生态最成熟，组件和 API 最丰富，社交裂变能力最强。\n- **支付宝小程序**：强金融属性，会员、卡包、信用能力突出。\n- **抖音小程序**：内容分发能力强，短视频挂载和直播场景多。\n- **百度小程序**：搜索入口强，信息流推荐和自然流量获取有优势。\n\n跨端框架：\n- Taro、UniApp 等框架通过编译时/运行时抹平差异，一份代码输出多端产物。\n- 但平台特有 API 和组件仍需条件编译或运行时适配。",
+      "scoring": "- 能说明四大平台都基于双线程 + 离线包架构（30%）\n- 能对比渲染/逻辑层、组件规范、全局对象差异（40%）\n- 能分析各平台生态能力差异（30%）",
+      "mistakes": "- 认为所有小程序完全等价，可以零成本迁移。\n- 忽略各平台审核规范和开放能力的差异。\n- 认为跨端框架能 100% 抹平平台差异。",
+      "followUps": "- Taro 和 UniApp 是如何实现跨端编译的？\n- 如果某平台不支持某个组件，跨端框架会如何处理？",
+      "related": "- [FB-45-SD-R-001 跨端小程序框架设计](#FB-45-SD-R-001)\n- [FB-45-CO-A-002 JSBridge 在小程序中如何工作](#FB-45-CO-A-002)",
+      "resources": "- [微信小程序官方文档](https://developers.weixin.qq.com/miniprogram/dev/framework/)\n- [支付宝小程序官方文档](https://opendocs.alipay.com/mini/introduce)\n- [抖音小程序官方文档](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/introduction/overview/)\n- [百度智能小程序官方文档](https://smartprogram.baidu.com/docs/introduction/register/)",
+      "oralAnswer": "> 微信、支付宝、抖音、百度小程序底层都是双线程加离线包，但各自组件语法和全局对象不同：微信是 WXML/WXSS 和 wx，支付宝是 AXML/ACSS 和 my，抖音是 TTML/TTSS 和 tt，百度是 SWAN 和 swan。生态上微信社交强，支付宝金融强，抖音内容分发强，百度搜索入口强。跨端框架像 Taro、UniApp 能一套代码转多端，但平台特有 API 还是要做适配。\n\n---\n\n<a id=\"FB-45-PE-A-004\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-003"
+    },
+    {
+      "id": "FB-45-PE-A-004",
+      "title": "小程序分包加载的原理是什么？如何配置？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "性能优化",
+        "工程化"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释小程序分包加载的原理，说明普通分包和独立分包的区别，并给出配置示例。",
+      "answer": "小程序分包加载是为了解决主包体积限制和首屏启动速度问题。启动时只下载主包，用户进入分包页面时再按需下载对应分包。\n\n分包类型：\n\n| 类型 | 特点 | 使用场景 |\n|------|------|----------|\n| 普通分包 | 依赖主包运行，按需下载 | 按业务模块拆分 |\n| 独立分包 | 不依赖主包即可启动 | 活动页、广告投放页 |\n| 分包预下载 | 进入某页面时预加载其他分包 | 预测用户下一步路径 |\n\n配置示例：\n\n```json\n// app.json\n{\n  \"pages\": [\n    \"pages/index/index\",\n    \"pages/logs/logs\"\n  ],\n  \"subPackages\": [\n    {\n      \"root\": \"packageA\",\n      \"pages\": [\n        \"pages/cat\",\n        \"pages/dog\"\n      ]\n    },\n    {\n      \"root\": \"packageB\",\n      \"pages\": [\n        \"pages/apple\",\n        \"pages/banana\"\n      ],\n      \"independent\": true\n    }\n  ],\n  \"preloadRule\": {\n    \"pages/index/index\": {\n      \"network\": \"all\",\n      \"packages\": [\"packageA\"]\n    }\n  }\n}\n```\n\n分包加载流程：\n\n```text\n1. 用户打开小程序，下载主包\n2. 进入分包页面时，判断分包是否已下载\n3. 未下载则异步下载分包，下载完成后执行页面逻辑\n4. 独立分包可直接启动，不下载主包\n5. 预下载规则可在用户进入某页面时提前加载指定分包\n```\n\n分包限制（以微信为例）：\n- 主包体积不超过 2MB。\n- 整个小程序所有分包合计不超过 20MB。\n- 单个分包/独立分包不超过 2MB。\n\n最佳实践：\n- 按业务域拆分分包，如首页、商城、个人中心各自成包。\n- 独立分包适合广告投放、分享入口等活动页。\n- 利用分包预下载优化二级页面打开速度。\n- 公共模块抽到主包，避免分包重复打包。",
+      "scoring": "- 能解释分包加载按需下载的原理（30%）\n- 能区分普通分包、独立分包、分包预下载（30%）\n- 能写出 app.json 分包配置（20%）\n- 能说明体积限制和拆分原则（20%）",
+      "mistakes": "- 把主包页面放到 subPackages 中。\n- 独立分包引用了主包资源导致启动失败。\n- 公共代码没有抽到主包，导致多个分包重复。",
+      "followUps": "- 分包和主包之间如何共享组件和工具函数？\n- 分包加载失败如何降级处理？",
+      "related": "- [FB-45-PE-P-003 小程序包体积优化](#FB-45-PE-P-003)\n- [FB-45-EN-R-002 小程序工程化与 Monorepo](#FB-45-EN-R-002)",
+      "resources": "- [微信小程序官方文档 - 分包加载](https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages.html)",
+      "oralAnswer": "> 小程序分包是为了控制主包体积和加快启动。启动时只下主包，用户进分包页面时再按需下载。分包分普通分包和独立分包，普通分包依赖主包，独立分包可以不依赖主包直接启动。还有分包预下载，能在用户进某个页面时提前加载下一个分包。主包一般 2MB 上限，总分包 20MB。配置时在 app.json 里写 subPackages，还可以配 preloadRule 做预下载。\n\n---\n\n<a id=\"FB-45-PE-A-005\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-004"
+    },
+    {
+      "id": "FB-45-PE-A-005",
+      "title": "小程序性能优化有哪些常用手段？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "性能优化",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请列举小程序性能优化的常见手段，涵盖启动、渲染、网络、包体积等方面。",
+      "answer": "小程序性能优化可从启动、渲染、网络、包体积、运行时五个维度入手。\n\n一、启动优化：\n- 控制主包体积，优先使用分包。\n- 减少 `app.js` / 首页 `onLoad` 中的同步初始化。\n- 延迟加载非必要 SDK、插件和统计脚本。\n- 利用独立分包投放活动页，缩短广告落地页路径。\n\n二、渲染优化：\n- 减少 `setData` 调用次数，合并字段更新。\n- `setData` 只传必要字段，避免更新整个对象或长列表。\n- 长列表使用虚拟列表或分页加载，避免一次性渲染大量节点。\n- 复杂动画优先使用 CSS 动画或原生组件（如 `swiper`、`video`）。\n\n三、网络优化：\n- 合并请求，避免并发过多。\n- 图片使用 CDN 压缩、懒加载、占位图。\n- 合理使用缓存（storage、内存缓存）。\n- 接口失败重试和超时兜底。\n\n四、包体积优化：\n- 删除未引用代码和图片资源。\n- 使用 Terser 压缩、Tree Shaking。\n- 大型依赖按分包或按需加载。\n- 图标用字体图标或 SVG 替代 PNG。\n\n五、运行时优化：\n- 避免内存泄漏：页面卸载时清理定时器、事件监听。\n- 页面隐藏时暂停不必要的任务。\n- 使用 `wx.nextTick` 合并 DOM 操作。\n\n示例：合并 setData：\n\n```javascript\n// 不推荐：多次 setData\nthis.setData({ a: 1 });\nthis.setData({ b: 2 });\n\n// 推荐：合并为一次\nthis.setData({ a: 1, b: 2 });\n```\n\n最佳实践：\n- 使用小程序开发者工具的\"性能面板\"和\"Audits\"定期检测。\n- 建立包体积门禁，防止大文件合入。\n- 对关键页面做首屏时间监控。",
+      "scoring": "- 能从启动、渲染、网络、包体积、运行时五个维度展开（40%）\n- 能重点说明 setData 优化和长列表处理（30%）\n- 能给出具体代码示例和监控建议（30%）",
+      "mistakes": "- 只关注包体积，忽略 setData 和渲染性能。\n- 在 onLoad 中同步阻塞初始化大量逻辑。\n- 长列表一次性 setData 上千条数据。",
+      "followUps": "- 如何检测小程序首屏时间？\n- setData 数据量超过限制时怎么处理？",
+      "related": "- [FB-45-PE-P-002 小程序启动与白屏优化](#FB-45-PE-P-002)\n- [FB-45-PE-P-003 小程序包体积优化](#FB-45-PE-P-003)",
+      "resources": "- [微信小程序官方文档 - 性能优化](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/)",
+      "oralAnswer": "> 小程序性能优化可以从五个方面说：启动上控制主包体积、用分包、延迟加载 SDK；渲染上减少 setData 次数，只更新必要字段，长列表做虚拟列表或分页；网络上合并请求、图片懒加载、接口缓存；包体积上删无用资源、压缩、Tree Shaking；运行时上注意内存泄漏，页面卸载清理定时器。最核心的是 setData 要合并、要克制，不要一次传太多数据。\n\n---\n\n<a id=\"FB-45-CO-A-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-005"
+    },
+    {
+      "id": "FB-45-CO-A-006",
+      "title": "小程序自定义组件间的数据传递和事件通信方式有哪些？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "组件化",
+        "数据绑定",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明小程序中父子组件、兄弟组件、跨层级组件之间进行数据传递和事件通信的方式，并给出示例。",
+      "answer": "小程序组件通信方式：\n\n| 场景 | 方式 | 说明 |\n|------|------|------|\n| 父传子 | properties | 通过属性向下传递数据 |\n| 子传父 | triggerEvent | 子组件触发事件，父组件监听 |\n| 兄弟组件 | 父组件中转 / 全局状态 | 通过共同父组件或状态管理 |\n| 跨层级 | relations / 全局状态 | 父子关系组件用 relations，复杂场景用状态管理 |\n| 全局通信 | globalData / storage / 状态库 | 跨页面或深层组件共享数据 |\n\n父传子示例：\n\n```xml\n<!-- parent.wxml -->\n<my-component title=\"&#123;&#123;pageTitle&#125;&#125;\" count=\"&#123;&#123;3&#125;&#125;\" />\n```\n\n```javascript\n// my-component.js\nComponent({\n  properties: {\n    title: String,\n    count: {\n      type: Number,\n      value: 0,\n    },\n  },\n});\n```\n\n子传父示例：\n\n```xml\n<!-- my-component.wxml -->\n<button bindtap=\"handleTap\">点击</button>\n```\n\n```javascript\n// my-component.js\nComponent({\n  methods: {\n    handleTap() {\n      this.triggerEvent('onTap', { msg: 'hello' }, { bubbles: false });\n    },\n  },\n});\n```\n\n```xml\n<!-- parent.wxml -->\n<my-component bind:onTap=\"onChildTap\" />\n```\n\n```javascript\n// parent.js\nPage({\n  onChildTap(e) {\n    console.log(e.detail.msg);\n  },\n});\n```\n\n跨层级 relations 示例：\n\n```javascript\n// parent.js\nComponent({\n  relations: {\n    './child.js': {\n      type: 'child',\n      linked(target) {\n        this.children = this.children || [];\n        this.children.push(target);\n      },\n    },\n  },\n  methods: {\n    broadcast(msg) {\n      this.children.forEach(child => child.receive(msg));\n    },\n  },\n});\n```\n\n最佳实践：\n- 优先使用 properties + triggerEvent 做父子通信。\n- 兄弟组件避免直接通信，应通过父组件或状态管理中转。\n- 跨多层级且数据复杂时，使用 MobX、GlobalData 或自定义状态库。",
+      "scoring": "- 能说明父子组件 properties / triggerEvent 通信（40%）\n- 能说明兄弟和跨层级通信方案（30%）\n- 能写出基本通信代码示例（30%）",
+      "mistakes": "- 子组件直接修改 properties。\n- 事件名写错或大小写不匹配。\n- 滥用全局状态管理简单父子通信。",
+      "followUps": "- triggerEvent 的 bubbles 和 composed 有什么区别？\n- relations 适合什么场景？有什么限制？",
+      "related": "- [FB-45-CO-B-006 小程序自定义组件](#FB-45-CO-B-006)\n- [FB-45-FS-P-004 组件 behaviors / relations / slot](#FB-45-FS-P-004)",
+      "resources": "- [微信小程序官方文档 - 组件间通信](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/events.html)",
+      "oralAnswer": "> 小程序组件通信和 Vue、React 类似：父传子用 properties，子传父用 triggerEvent 触发事件。兄弟组件可以通过共同父组件中转，或者用全局状态。跨层级复杂场景可以用 relations 定义父子关系，也可以用 MobX、globalData 这些状态管理。最常用还是 properties 加 triggerEvent，不要乱用全局状态。\n\n---\n\n<a id=\"FB-45-SE-A-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-006"
+    },
+    {
+      "id": "FB-45-SE-A-007",
+      "title": "小程序的权限管理和用户授权如何处理？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "权限",
+        "安全"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明小程序中用户授权的机制，包括权限类型、授权流程、最佳实践，以及如何处理用户拒绝授权的情况。",
+      "answer": "小程序权限分为普通权限和敏感权限。普通权限无需用户授权即可调用；敏感权限需要用户主动授权，部分还需通过按钮组件触发。\n\n常见权限分类：\n\n| 类型 | 示例 | 授权方式 |\n|------|------|----------|\n| 普通权限 | 网络请求、获取系统信息 | 无需授权 |\n| 一次性敏感权限 | 获取手机号、选择头像 | 必须由 button 组件触发 |\n| 持久性敏感权限 | 地理位置、相册、摄像头 | 弹窗授权，可后续在设置页管理 |\n| 后台权限 | 后台定位、蓝牙 | 需在 app.json 声明并引导用户开启 |\n\n授权流程：\n\n```text\n1. 调用 wx.authorize 或相关 API\n2. 如果用户未授权，弹出授权弹窗\n3. 用户同意后获得权限\n4. 用户拒绝后，后续调用直接失败\n5. 可引导用户到设置页重新开启权限\n```\n\n地理位置授权示例：\n\n```javascript\nwx.getLocation({\n  type: 'wgs84',\n  success(res) {\n    console.log(res.latitude, res.longitude);\n  },\n  fail(err) {\n    if (err.errMsg.includes('auth deny')) {\n      wx.showModal({\n        title: '需要位置权限',\n        content: '请前往设置开启位置权限',\n        success(r) {\n          if (r.confirm) {\n            wx.openSetting();\n          }\n        },\n      });\n    }\n  },\n});\n```\n\n手机号授权示例：\n\n```xml\n<button open-type=\"getPhoneNumber\" bind:getphonenumber=\"getPhoneNumber\">获取手机号</button>\n```\n\n```javascript\nPage({\n  getPhoneNumber(e) {\n    if (e.detail.errMsg === 'getPhoneNumber:ok') {\n      // 把 encryptedData、iv 发给服务端解密\n      wx.request({\n        url: '/api/decrypt-phone',\n        data: {\n          encryptedData: e.detail.encryptedData,\n          iv: e.detail.iv,\n        },\n      });\n    }\n  },\n});\n```\n\n最佳实践：\n- 只在必要时请求权限，并提前说明用途。\n- 用户拒绝后不要反复弹窗，提供手动开启入口。\n- 敏感数据（如手机号）必须服务端解密，前端不保存。\n- 在 `app.json` 中声明需要的权限（如 `permission`、`requiredPrivateInfos`）。",
+      "scoring": "- 能区分普通权限和敏感权限（30%）\n- 能描述授权流程和拒绝后处理（30%）\n- 能写出地理位置或手机号授权示例（40%）",
+      "mistakes": "- 未授权就调用敏感 API 导致功能异常。\n- 用户拒绝后没有引导入口。\n- 前端直接解密敏感数据。",
+      "followUps": "- 用户关闭授权弹窗后再次进入，如何判断授权状态？\n- 小程序隐私协议如何配置？",
+      "related": "- [FB-45-CO-B-008 小程序登录流程](#FB-45-CO-B-008)\n- [FB-45-SE-R-006 小程序安全架构](#FB-45-SE-R-006)",
+      "resources": "- [微信小程序官方文档 - 授权](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/authorize.html)",
+      "oralAnswer": "> 小程序权限分普通权限和敏感权限。普通权限比如网络请求不用授权；敏感权限比如位置、相册、摄像头要弹窗授权，手机号、头像这种必须由 button 触发。用户拒绝后不能反复弹窗，要引导他去设置页手动开。调用 wx.getLocation 失败时判断是不是 auth deny，然后用 wx.openSetting 引导。手机号授权拿到 encryptedData 和 iv 后要发给服务端解密，前端不能自己解密。\n\n---\n\n<a id=\"FB-45-CO-A-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SE-A-007"
+    },
+    {
+      "id": "FB-45-CO-A-008",
+      "title": "小程序的版本更新机制是怎样的？如何做到强制更新？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "小程序",
+        "生命周期",
+        "工程化"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明小程序的版本更新机制，包括静默更新、启动时更新、强制更新的实现方式，以及开发中如何调试新版本。",
+      "answer": "小程序的版本更新由平台控制，分为以下几种情况：\n\n| 更新类型 | 触发时机 | 特点 |\n|----------|----------|------|\n| 冷启动更新 | 用户完全退出后重新打开 | 平台自动下载最新版本 |\n| 热启动更新 | 从后台切回前台 | 有一定时间间隔才会检查更新 |\n| 开发版 / 体验版 | 开发者或体验者扫码打开 | 直接加载最新预览版本 |\n\n微信提供了 `wx.getUpdateManager` API 让开发者感知更新：\n\n```javascript\nconst updateManager = wx.getUpdateManager();\n\nupdateManager.onCheckForUpdate(res => {\n  console.log('是否有新版本:', res.hasUpdate);\n});\n\nupdateManager.onUpdateReady(() => {\n  wx.showModal({\n    title: '更新提示',\n    content: '新版本已准备好，是否重启应用？',\n    success(res) {\n      if (res.confirm) {\n        updateManager.applyUpdate();\n      }\n    },\n  });\n});\n\nupdateManager.onUpdateFailed(() => {\n  wx.showModal({\n    title: '更新失败',\n    content: '新版本下载失败，请检查网络后重试',\n  });\n});\n```\n\n强制更新策略：\n- 服务端维护最低可用版本号。\n- 启动时调用接口获取当前最新版本和最低版本。\n- 如果本地版本低于最低版本，调用 `applyUpdate` 强制重启或引导用户。\n- 对于关键业务修复，可在页面内弹窗拦截，提示必须更新。\n\n调试新版本：\n- 开发工具中开启\"上传代码时自动更新\"或手动清缓存。\n- 真机预览使用\"开发版\"或\"体验版\"。\n- 线上版本可通过\"小程序助手\"查看版本号。",
+      "scoring": "- 能说明冷启动、热启动更新机制（30%）\n- 能使用 wx.getUpdateManager 写出更新监听代码（40%）\n- 能说明强制更新和调试方法（30%）",
+      "mistakes": "- 认为小程序会实时自动更新到最新版。\n- 忽略用户拒绝重启导致旧版本继续运行。\n- 没有在更新失败时做兜底提示。",
+      "followUps": "- 如果用户一直不更新，如何兼容旧版本接口？\n- 小程序版本号和业务版本号如何统一管理？",
+      "related": "- [FB-45-PE-P-002 小程序启动与白屏优化](#FB-45-PE-P-002)\n- [FB-45-SD-R-003 小程序监控埋点与灰度](#FB-45-SD-R-003)",
+      "resources": "- [微信小程序官方文档 - 更新机制](https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html)",
+      "oralAnswer": "> 小程序更新是平台控制的。冷启动时会自动下新版，热启动时过段时间才会检查。开发者可以用 wx.getUpdateManager 监听更新，onUpdateReady 时弹窗让用户重启，applyUpdate 是强制应用新版。如果要更强制，可以让服务端配一个最低版本，启动时比版本号，低于就强制更新。调试新版本用开发版、体验版，或者清缓存。\n\n---",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-008"
+    },
+    {
+      "id": "FB-45-FS-P-001",
+      "title": "小程序 Exparser 组件框架和虚拟 DOM 渲染原理是什么？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "组件化",
+        "容器",
+        "架构"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请深入分析微信小程序的 Exparser 组件框架，以及小程序从 WXML 到原生视图的渲染流程。",
+      "answer": "Exparser 是微信小程序的组件组织框架，负责管理自定义组件的生命周期、属性、事件、模板解析和 Shadow Tree 构建。它在概念上类似 Web Components，但底层实现针对小程序双线程架构做了大量定制。\n\n核心能力：\n\n1. **组件注册与实例化**：解析组件定义，管理 properties、data、methods、lifetimes。\n2. **Shadow Tree 构建**：每个组件有独立的 Shadow Tree，与页面节点树组合成完整渲染树。\n3. **模板解析**：把 WXML 编译为可执行的渲染函数。\n4. **数据响应与 diff**：监听 setData，生成最小差异集。\n5. **事件系统**：封装触摸、点击等事件，跨线程派发到逻辑层。\n\n渲染流程：\n\n```text\n1. 开发者编写 WXML / WXSS / JS\n2. 编译阶段：WXML 被编译为渲染函数，WXSS 解析为样式规则\n3. 运行阶段：逻辑层初始化 data，构建组件实例树\n4. setData 触发：逻辑层 diff 数据，生成 patch\n5. JSBridge 传输：patch 序列化后发送到渲染层\n6. 渲染层应用 patch，更新虚拟 DOM / Shadow Tree\n7. 渲染层把节点映射为原生视图（WebView DOM + 原生组件同层）\n```\n\n关键概念：\n\n- **Virtual DOM 差异更新**：小程序并非完全复用 React / Vue 的 VDOM，而是基于 Shadow Tree 做增量更新。\n- **Shadow Tree**：组件内部节点树，与 Composed Tree 组合后形成最终渲染树。\n- **原生组件同层渲染**：部分组件（如 video、map、canvas）通过原生视图直接渲染，插入到 WebView 的同一层级。\n\n示例：setData 的 diff 与更新\n\n```javascript\nPage({\n  data: {\n    list: [{ id: 1, name: 'A' }, { id: 2, name: 'B' }],\n  },\n  updateName() {\n    // 框架只把 list[1].name 的变化发送到渲染层\n    this.setData({\n      'list[1].name': 'C',\n    });\n  },\n});\n```\n\n最佳实践：\n- 避免过深的组件嵌套，减少 Shadow Tree 构建开销。\n- 列表渲染使用稳定 key，帮助框架做节点复用。\n- 减少不必要的 setData，避免跨线程通信压力。",
+      "scoring": "- 能说明 Exparser 管理组件生命周期和 Shadow Tree（30%）\n- 能描述从 WXML 到原生视图的完整渲染流程（40%）\n- 能解释同层渲染和数据 diff 机制（30%）",
+      "mistakes": "- 认为小程序完全使用浏览器原生 DOM。\n- 把小程序 VDOM 和 React VDOM 完全等同。\n- 忽略 Shadow Tree 与页面节点树的组合关系。",
+      "followUps": "- 同层渲染解决了什么问题？又有哪些限制？\n- 为什么小程序不使用真实 DOM 操作？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-FS-P-005 小程序同层渲染原理](#FB-45-FS-P-005)",
+      "resources": "- [微信小程序官方文档 - Exparser](https://developers.weixin.qq.com/miniprogram/dev/framework/view/exparser.html)\n- [微信小程序官方文档 - 自定义组件](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/)",
+      "oralAnswer": "> Exparser 是微信小程序的组件框架，负责组件的注册、生命周期、属性、事件和模板解析。每个组件有自己的 Shadow Tree，组合起来形成页面渲染树。WXML 会被编译成渲染函数，运行时在逻辑层初始化数据。setData 后框架会做 diff，把最小变化通过 JSBridge 发给渲染层，渲染层更新 Shadow Tree，再映射到原生视图。像 video、map 这些原生组件是同层渲染的，直接插到 WebView 里。\n\n---\n\n<a id=\"FB-45-PE-P-002\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-001"
+    },
+    {
+      "id": "FB-45-PE-P-002",
+      "title": "小程序启动性能优化和白屏优化有哪些方案？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "性能优化",
+        "生命周期"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请从启动流程分析小程序首屏和白屏产生的原因，并给出系统性的优化方案。",
+      "answer": "小程序启动流程：\n\n```text\n1. 用户点击图标或扫码\n2. 宿主 App 加载小程序运行时\n3. 下载或校验主包资源\n4. 初始化逻辑层（app.js）\n5. 渲染首页（page onLoad -> onShow -> onReady）\n6. 发起首页数据请求\n7. 请求返回后 setData 更新视图\n```\n\n白屏原因：\n\n- 主包过大导致下载和解析慢。\n- `app.js` 同步初始化阻塞。\n- 首页接口慢或串行请求多。\n- 首屏数据量大，setData 慢。\n- 模板复杂、节点多，渲染慢。\n\n优化方案：\n\n一、包层面：\n- 控制主包 2MB 以内，非核心页面放入分包。\n- 使用独立分包作为广告和活动落地页。\n- 删除冗余资源、未使用组件和图片。\n\n二、代码层面：\n- 把非必要初始化逻辑延迟到首页加载后或异步执行。\n- 首页 onLoad 中并行发起多个独立请求。\n- 使用骨架屏或默认数据占位，减少白屏时间。\n- 对首屏非关键资源做懒加载。\n\n三、数据层面：\n- 首页接口做缓存优先策略，先展示缓存再刷新。\n- 接口返回数据做精简，只渲染首屏必要字段。\n- 分页加载长列表，避免一次性 setData 大量数据。\n\n四、渲染层面：\n- 首屏模板节点控制在合理范围，避免过深嵌套。\n- 使用 CSS 动画替代 JS 动画。\n- 对复杂区域使用原生组件或 cover-view。\n\n骨架屏示例：\n\n```xml\n<!-- index.wxml -->\n<view wx:if=\"&#123;&#123;loading&#125;&#125;\" class=\"skeleton\">\n  <view class=\"skeleton-title\"></view>\n  <view class=\"skeleton-item\" wx:for=\"&#123;&#123;5&#125;&#125;\"></view>\n</view>\n\n<view wx:else class=\"content\">\n  <view wx:for=\"&#123;&#123;list&#125;&#125;\">&#123;&#123;item.name&#125;&#125;</view>\n</view>\n```\n\n```javascript\nPage({\n  data: {\n    loading: true,\n    list: [],\n  },\n  async onLoad() {\n    const cached = wx.getStorageSync('home_list');\n    if (cached) {\n      this.setData({ list: cached, loading: false });\n    }\n    const fresh = await fetchHomeList();\n    this.setData({ list: fresh, loading: false });\n    wx.setStorageSync('home_list', fresh);\n  },\n});\n```\n\n监控指标：\n- 启动总耗时、首屏渲染时间（FMP）。\n- 接口耗时、setData 耗时、节点数量。\n- 用户白屏率和退出率。",
+      "scoring": "- 能分析启动流程和白屏原因（30%）\n- 能从包、代码、数据、渲染四个层面给出方案（40%）\n- 能写出骨架屏或缓存优先代码示例（30%）",
+      "mistakes": "- 只优化包体积，忽略首屏接口和渲染性能。\n- 在 app.js 中同步初始化大量 SDK。\n- 首屏一次性请求过多串行接口。",
+      "followUps": "- 如何精确测量小程序首屏时间？\n- 独立分包对广告投放场景有什么价值？",
+      "related": "- [FB-45-PE-A-005 小程序性能优化](#FB-45-PE-A-005)\n- [FB-45-PE-P-003 小程序包体积优化](#FB-45-PE-P-003)",
+      "resources": "- [微信小程序官方文档 - 启动性能](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips/start.html)",
+      "oralAnswer": "> 小程序启动要经过加载运行时、下载主包、初始化 app.js、渲染首页、请求数据、setData 更新。白屏通常是因为主包大、app.js 阻塞、首屏接口慢、setData 数据多。优化可以从四个方面做：包层面控制主包、用分包；代码层面延迟初始化、并行请求；数据层面做缓存优先、分页加载；渲染层面用骨架屏、减少节点。最常用的是骨架屏加缓存先展示，接口回来再刷新。\n\n---\n\n<a id=\"FB-45-PE-P-003\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-P-002"
+    },
+    {
+      "id": "FB-45-PE-P-003",
+      "title": "小程序包体积优化有哪些手段？如何分析体积？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "性能优化",
+        "工程化"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明小程序包体积的限制和优化手段，并介绍如何分析包体积构成。",
+      "answer": "微信小程序包体积限制：\n\n| 类型 | 限制 |\n|------|------|\n| 主包 | 2MB |\n| 单个分包 | 2MB |\n| 所有包总计 | 20MB |\n\n超过主包限制会导致无法预览和上传，因此体积优化是小程序工程化的核心工作。\n\n常用优化手段：\n\n一、代码层面：\n- Tree Shaking：移除未引用的模块和函数。\n- 代码压缩：Terser / Uglify 压缩 JS。\n- 按需加载：大型库按功能分包或按需引入。\n- 图片资源：压缩、转 WebP、CDN 外联、使用字体图标。\n- 样式精简：删除无用 WXSS，避免全局样式污染。\n\n二、架构层面：\n- 分包加载：按业务域拆包。\n- 独立分包：活动页单独成包。\n- 组件复用：公共组件抽到主包，避免重复打包。\n\n三、平台能力：\n- 使用小程序插件替代内置代码。\n- 利用「分包异步化」能力延迟加载非必要模块。\n\n体积分析方法：\n\n1. **开发者工具**：\n   - 点击\"上传\"或\"详情\"查看主包、分包大小。\n   - 使用\"代码依赖分析\"查看文件体积。\n\n2. **构建产物分析**：\n   - Webpack Bundle Analyzer：分析 JS 依赖。\n   - 自定义脚本统计 wxml / wxss / js / 图片占比。\n\n3. **CI 门禁**：\n   - 在流水线中统计包体积，超过阈值阻断合并。\n\n示例：构建脚本统计体积\n\n```javascript\n// scripts/analyze-size.js\nconst fs = require('fs');\nconst path = require('path');\n\nfunction getDirSize(dir) {\n  let total = 0;\n  const files = fs.readdirSync(dir, { withFileTypes: true });\n  for (const file of files) {\n    const full = path.join(dir, file.name);\n    if (file.isDirectory()) {\n      total += getDirSize(full);\n    } else {\n      total += fs.statSync(full).size;\n    }\n  }\n  return total;\n}\n\nconst dist = path.join(__dirname, '../dist');\nconsole.log(`总包体积: ${(getDirSize(dist) / 1024 / 1024).toFixed(2)} MB`);\n```\n\n最佳实践：\n- 建立体积预算（Bundle Budget），主包控制在 1.5MB 以内留出余量。\n- 每次迭代前 review 新增依赖体积。\n- 对图片资源统一上 CDN，不在包内放原图。",
+      "scoring": "- 能说明主包 2MB / 总分包 20MB 的限制（20%）\n- 能从代码、架构、平台能力三个层面给出优化手段（40%）\n- 能介绍体积分析工具和 CI 门禁（40%）",
+      "mistakes": "- 只压缩 JS 不处理图片资源。\n- 分包拆分后公共代码没有抽到主包。\n- 等上传失败才关注体积。",
+      "followUps": "- 如何分析单个 npm 包对体积的贡献？\n- 分包异步化适合什么场景？",
+      "related": "- [FB-45-PE-A-004 小程序分包加载](#FB-45-PE-A-004)\n- [FB-45-EN-R-002 小程序工程化与 Monorepo](#FB-45-EN-R-002)",
+      "resources": "- [微信小程序官方文档 - 包大小优化](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips.html)",
+      "oralAnswer": "> 微信小程序主包不能超过 2MB，所有包加起来 20MB。优化手段很多：代码上做 Tree Shaking、压缩、按需引入；图片压缩、转 WebP、上 CDN；架构上按业务分包，公共组件和工具放主包；还可以用分包异步化。分析体积可以用开发者工具的代码依赖分析，也可以用 Webpack Bundle Analyzer，CI 里加个体积门禁，超阈值就阻断合并。主包最好控制在 1.5MB 以内留余量。\n\n---\n\n<a id=\"FB-45-FS-P-004\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-P-003"
+    },
+    {
+      "id": "FB-45-FS-P-004",
+      "title": "小程序自定义组件的 behaviors、relations 和 slot 实现机制是什么？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "组件化",
+        "生命周期",
+        "数据绑定"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请深入分析小程序自定义组件中的 behaviors、relations 和 slot 机制，说明它们解决了什么问题，以及使用时的注意事项。",
+      "answer": "一、behaviors：\n\n`behaviors` 是小程序的代码复用机制，类似于 Vue 的 mixin 或 React 的高阶组件。它可以把一组 properties、data、methods、生命周期注入到多个组件中。\n\n示例：\n\n```javascript\n// behaviors/share.js\nmodule.exports = Behavior({\n  properties: {\n    sharedProp: {\n      type: String,\n      value: 'default',\n    },\n  },\n  data: {\n    sharedData: 0,\n  },\n  methods: {\n    sharedMethod() {\n      console.log('来自 behavior');\n    },\n  },\n  attached() {\n    console.log('behavior attached');\n  },\n});\n```\n\n```javascript\n// components/my-comp/my-comp.js\nconst shareBehavior = require('../../behaviors/share');\n\nComponent({\n  behaviors: [shareBehavior],\n  methods: {\n    onTap() {\n      this.sharedMethod();\n    },\n  },\n});\n```\n\n注意事项：\n- 同名字段以组件自身为准，可用 `behaviorPriority` 控制优先级。\n- 多个 behavior 有同名字段时会覆盖或合并。\n- 适合抽离公共逻辑，但不宜滥用，避免来源不清晰。\n\n二、relations：\n\n`relations` 用于建立组件之间的父子/兄弟关系，常用于表单、列表、树形组件等场景。\n\n示例：\n\n```javascript\n// components/radio-group/radio-group.js\nComponent({\n  relations: {\n    '../radio/radio': {\n      type: 'child',\n      linked(target) {\n        this.children = this.children || [];\n        this.children.push(target);\n      },\n      unlinked(target) {\n        this.children = this.children.filter(c => c !== target);\n      },\n    },\n  },\n  methods: {\n    changeSelect(selected) {\n      this.children.forEach(child => {\n        child.setData({ checked: child.data.value === selected });\n      });\n    },\n  },\n});\n```\n\n```javascript\n// components/radio/radio.js\nComponent({\n  relations: {\n    '../radio-group/radio-group': {\n      type: 'parent',\n      linked(target) {\n        this.parent = target;\n      },\n    },\n  },\n  methods: {\n    onTap() {\n      this.parent.changeSelect(this.data.value);\n    },\n  },\n});\n```\n\n三、slot：\n\n小程序 slot 类似 Vue 插槽，支持默认插槽和命名插槽（基础库 2.1.0+）。\n\n```xml\n<!-- components/card/card.wxml -->\n<view class=\"card\">\n  <view class=\"header\">\n    <slot name=\"header\"></slot>\n  </view>\n  <view class=\"body\">\n    <slot></slot>\n  </view>\n</view>\n```\n\n```xml\n<!-- page.wxml -->\n<card>\n  <view slot=\"header\">标题</view>\n  <view>内容区域</view>\n</card>\n```\n\n注意：\n- slot 中传入的节点会渲染在组件的 Shadow Tree 中。\n- 可通过 `slot` 实现内容分发和布局复用。\n- 作用域插槽小程序支持有限，复杂场景建议用 properties 传递数据。",
+      "scoring": "- 能说明 behaviors 的复用机制和注意事项（30%）\n- 能说明 relations 的父子关系建立和应用场景（30%）\n- 能说明 slot 的内容分发机制（30%）\n- 能指出 Shadow Tree 对这些机制的影响（10%）",
+      "mistakes": "- behaviors 中定义与组件同名字段导致覆盖困惑。\n- relations 中没有处理 unlinked，导致组件卸载后状态残留。\n- 在 slot 里使用复杂作用域导致数据流混乱。",
+      "followUps": "- behaviors 和 Vue mixin 有什么异同？\n- relations 能否跨多层嵌套使用？",
+      "related": "- [FB-45-CO-B-006 小程序自定义组件](#FB-45-CO-B-006)\n- [FB-45-CO-A-006 自定义组件间通信](#FB-45-CO-A-006)",
+      "resources": "- [微信小程序官方文档 - behaviors](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/behaviors.html)\n- [微信小程序官方文档 - relations](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/relations.html)\n- [微信小程序官方文档 - slot](https://developers.weixin.qq.com/miniprogram/dev/framework/custom-component/wxml-wxss.html#%E7%BB%84%E4%BB%B6-slot)",
+      "oralAnswer": "> behaviors 是小程序的代码复用机制，像 mixin，可以把 properties、data、methods、生命周期注入多个组件，但要注意字段覆盖。relations 用来建立组件之间的父子关系，比如 radio-group 和 radio，父组件通过 type child 收集子组件，子组件通过 type parent 找到父组件，适合表单、树形组件。slot 就是插槽，支持默认插槽和命名插槽，可以在组件里留位置让外部填内容。这些机制都和 Shadow Tree 有关，要注意组件树和页面树的组合关系。\n\n---\n\n<a id=\"FB-45-FS-P-005\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-004"
+    },
+    {
+      "id": "FB-45-FS-P-005",
+      "title": "小程序的同层渲染原理是什么？解决了什么问题？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "组件化"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释小程序中\"同层渲染\"的概念、原理，以及它解决了什么问题。并举例说明哪些组件需要同层渲染。",
+      "answer": "小程序渲染层运行在 WebView 中，普通组件通过 HTML 节点渲染。但部分组件（如 `video`、`map`、`canvas`、`camera`）如果也用 HTML 实现，性能和体验会受限，因此平台用原生视图直接渲染这些组件。\n\n传统覆盖模式的问题：\n- 原生组件默认覆盖在 WebView 之上，层级最高。\n- 无法被普通 WXML 元素覆盖（如弹窗、遮罩层失效）。\n- 滚动时原生组件不会跟随 WebView 内容一起移动。\n\n同层渲染原理：\n\n```text\n1. WebView 渲染普通 WXML 节点\n2. 遇到原生组件标签时，在 WebView 中预留一个占位区域\n3. 客户端在占位区域对应位置插入原生视图\n4. 原生视图与 WebView 内容处于同一层级\n5. 普通 WXML 元素可以覆盖原生组件，滚动时原生组件跟随移动\n```\n\n同层渲染的优势：\n- 原生组件可以像普通组件一样被覆盖和定位。\n- 支持 CSS 动画、transform、overflow 等部分样式。\n- 解决了覆盖层级和滚动跟随问题。\n\n典型需要同层渲染的组件：\n\n| 组件 | 原因 |\n|------|------|\n| video | 视频解码和播放性能 |\n| map | 地图渲染需要原生 SDK |\n| canvas 2d | 高性能绘图 |\n| camera | 调用系统相机 |\n| live-player / live-pusher | 直播推拉流 |\n\n注意事项：\n- 同层渲染需要基础库版本支持，低版本会降级为覆盖模式。\n- 部分 CSS 属性在同层渲染下仍有限制。\n- 原生组件的层级关系仍需用 `cover-view` / `cover-image` 做兼容兜底。\n\n最佳实践：\n- 使用原生组件前检测基础库版本，必要时提示升级。\n- 弹窗覆盖 video 时优先使用同层渲染，低版本用 cover-view。\n- 避免在原生组件上叠加过多复杂交互。",
+      "scoring": "- 能解释同层渲染解决原生组件覆盖层级问题（30%）\n- 能说明同层渲染的占位 + 原生视图插入原理（40%）\n- 能列举典型同层渲染组件和兼容注意事项（30%）",
+      "mistakes": "- 认为所有组件都是同层渲染。\n- 在低版本基础库上依赖同层渲染效果。\n- 忽略 cover-view 的兼容兜底。",
+      "followUps": "- 同层渲染和 cover-view 有什么区别？\n- 为什么 canvas 传统 API 和同层渲染 API 有差异？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-FS-P-001 小程序 Exparser 和虚拟 DOM](#FB-45-FS-P-001)",
+      "resources": "- [微信小程序官方文档 - 原生组件说明](https://developers.weixin.qq.com/miniprogram/dev/component/native-component.html)\n- [微信小程序官方文档 - 同层渲染](https://developers.weixin.qq.com/miniprogram/dev/component/canvas.html#%E5%90%8C%E5%B1%82%E6%B8%B2%E6%9F%93)",
+      "oralAnswer": "> 小程序里 video、map、canvas 这些是原生组件，直接由客户端渲染，性能更好。早期它们是覆盖在 WebView 上面的，层级最高，普通元素盖不住，滚动还不跟随。同层渲染就是在 WebView 里给原生组件留个占位，然后把原生视图插到同一层，这样普通元素就能盖住它，滚动也能跟随。但同层渲染要基础库支持，低版本会降级，所以覆盖原生组件时还要准备 cover-view 兜底。\n\n---\n\n<a id=\"FB-45-PE-P-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-005"
+    },
+    {
+      "id": "FB-45-PE-P-006",
+      "title": "小程序 SSR、预渲染和骨架屏的实践方案是什么？",
+      "type": "PE",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "性能优化",
+        "生命周期",
+        "数据绑定"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请分析小程序中 SSR、预渲染和骨架屏三种首屏优化方案的原理、适用场景和实现方式，并说明它们的局限性。",
+      "answer": "小程序首屏优化方案对比：\n\n| 方案 | 原理 | 优点 | 局限性 |\n|------|------|------|--------|\n| 骨架屏 | 用占位 UI 模拟真实页面结构 | 实现简单，体验好 | 无真实数据，需配合接口请求 |\n| 预渲染 | 构建时生成页面静态快照 | 首屏快，SEO 友好 | 动态内容无法预渲染 |\n| SSR | 服务端实时渲染页面数据 | 首屏有真实数据 | 服务端成本高，小程序 SSR 生态弱 |\n\n一、骨架屏：\n\n最常用的小程序首屏优化方案。在数据返回前展示灰色占位块，减少白屏焦虑。\n\n实现方式：\n- 手动编写骨架屏 WXML / WXSS。\n- 使用构建插件自动生成骨架屏代码。\n- 首页数据加载完成前显示 skeleton，加载完成后切换真实内容。\n\n二、预渲染：\n\n在构建阶段针对部分页面生成静态 HTML 或 JSON 数据快照，启动时直接渲染。\n\n小程序预渲染实践：\n- 把不常变的页面数据（如分类、配置）打包进主包或分包。\n- 首页 onLoad 时先读本地静态数据渲染，再异步刷新。\n- 结合 CDN 预渲染页面 JSON，启动时直接 setData。\n\n三、SSR（服务端渲染）：\n\n传统 SSR 在小程序中应用较少，因为小程序本身运行在客户端离线包中。但可以通过以下方式模拟 SSR 效果：\n\n- 服务端提前组装首屏数据，接口一次性返回完整渲染数据。\n- 使用云函数或 BFF 层做首屏数据聚合。\n- 把首屏数据通过 URL 参数或 storage 预置到小程序中。\n\n混合方案示例：\n\n```javascript\nPage({\n  data: {\n    pageReady: false,\n    homeData: null,\n  },\n  async onLoad() {\n    // 1. 先展示骨架屏\n    // 2. 尝试读取本地缓存数据\n    const cached = wx.getStorageSync('home_data');\n    if (cached) {\n      this.setData({ homeData: cached, pageReady: true });\n    }\n    // 3. 请求最新数据\n    const fresh = await fetchHomeData();\n    this.setData({ homeData: fresh, pageReady: true });\n    wx.setStorageSync('home_data', fresh);\n  },\n});\n```\n\n最佳实践：\n- 骨架屏适合所有需要接口请求的页面。\n- 预渲染适合内容变化不频繁的展示型页面。\n- SSR 适合服务端能力强、对首屏 SEO 有要求的场景（如百度小程序）。\n- 三者可以组合使用：骨架屏 + 缓存/预渲染 + 接口刷新。",
+      "scoring": "- 能对比骨架屏、预渲染、SSR 的原理和适用场景（40%）\n- 能说明小程序 SSR 的特殊性和实现思路（30%）\n- 能给出混合方案和代码示例（30%）",
+      "mistakes": "- 把所有页面都做成 SSR，忽略小程序离线包特性。\n- 骨架屏和真实页面结构差异大，切换时闪烁明显。\n- 预渲染数据过期没有及时刷新。",
+      "followUps": "- 百度小程序的搜索收录和 SSR 有什么关系？\n- 骨架屏如何自动生成？有哪些工具？",
+      "related": "- [FB-45-PE-P-002 小程序启动与白屏优化](#FB-45-PE-P-002)\n- [FB-45-SC-R-004 小程序 SEO 与搜索优化](#FB-45-SC-R-004)",
+      "resources": "- [微信小程序官方文档 - 骨架屏](https://developers.weixin.qq.com/miniprogram/dev/framework/view/skeleton.html)",
+      "oralAnswer": "> 小程序首屏优化常用三种方案。骨架屏最简单，数据没回来前先显示占位块，减少白屏感。预渲染是构建时生成静态快照，启动直接渲染，适合内容不常变的页面。SSR 在小程序里用得少，因为小程序是离线包跑在客户端，但可以让服务端把首屏数据拼好一次性返回，或者用云函数聚合。实际项目中我一般是骨架屏加本地缓存，接口回来再刷新，三者可以组合用。\n\n---\n\n<a id=\"FB-45-SC-P-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-P-006"
+    },
+    {
+      "id": "FB-45-SC-P-007",
+      "title": "小程序全局状态管理有哪些方案？如何选择？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "小程序",
+        "数据绑定",
+        "组件化",
+        "架构"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请分析小程序中常见的全局状态管理方案，包括 App.globalData、storage、EventBus、MobX、Redux、自研 Store 等，并说明各自的适用场景和选型建议。",
+      "answer": "小程序全局状态管理方案对比：\n\n| 方案 | 特点 | 适用场景 |\n|------|------|----------|\n| App.globalData | 简单全局对象，页面通过 getApp() 访问 | 少量共享状态，如用户信息 |\n| wx.storage | 本地持久化存储 | 缓存数据、用户偏好 |\n| EventBus | 发布订阅模式 | 简单跨页面事件通知 |\n| MobX | 响应式状态管理，自动触发视图更新 | 中大型项目 |\n| Redux / Zustand |  predictable 状态流 | 复杂状态、需要调试工具 |\n| 自研 Store | 完全可控，轻量 | 对包体积敏感、有定制需求 |\n\n一、App.globalData：\n\n```javascript\n// app.js\nApp({\n  globalData: {\n    userInfo: null,\n  },\n});\n\n// page.js\nconst app = getApp();\nPage({\n  onLoad() {\n    console.log(app.globalData.userInfo);\n  },\n});\n```\n\n优点：简单，无需引入库。\n缺点：非响应式，修改后不会自动更新页面；数据在内存中，重启丢失。\n\n二、EventBus：\n\n```javascript\n// utils/eventBus.js\nclass EventBus {\n  constructor() {\n    this.events = {};\n  }\n  on(name, cb) {\n    (this.events[name] || (this.events[name] = [])).push(cb);\n  }\n  emit(name, data) {\n    (this.events[name] || []).forEach(cb => cb(data));\n  }\n}\nexport default new EventBus();\n```\n\n优点：轻量，适合跨页面事件。\n缺点：事件来源难以追踪，容易内存泄漏。\n\n三、MobX：\n\n小程序官方推荐的响应式状态管理库，通过 observable 自动触发 setData。\n\n```javascript\n// store.js\nimport { observable, action } from 'mobx-miniprogram';\n\nexport const store = observable({\n  count: 0,\n  add: action(function() {\n    this.count++;\n  }),\n});\n```\n\n优点：响应式，开发体验接近 Vue / React。\n缺点：引入额外依赖，增加包体积。\n\n选型建议：\n- 简单项目：App.globalData + storage 缓存。\n- 中等项目：MobX 或自研 Store。\n- 大型项目：MobX / Redux + 自研中间件 + 模块化。\n- 对包体积极度敏感：自研轻量 Store。\n\n最佳实践：\n- 状态尽量按领域模块拆分。\n- 持久化状态与内存状态分离。\n- 页面卸载时取消订阅，避免内存泄漏。",
+      "scoring": "- 能列举至少 4 种状态管理方案（30%）\n- 能对比各自优缺点和适用场景（40%）\n- 能给出选型建议和代码示例（30%）",
+      "mistakes": "- 所有状态都放 globalData，导致数据流混乱。\n- EventBus 不取消订阅，造成内存泄漏。\n- 在小型项目中引入重型状态库。",
+      "followUps": "- 如何实现 Store 的持久化和恢复？\n- 多分包之间如何共享状态？",
+      "related": "- [FB-45-CO-A-006 自定义组件间通信](#FB-45-CO-A-006)\n- [FB-45-SD-R-001 跨端小程序框架设计](#FB-45-SD-R-001)",
+      "resources": "- [微信小程序官方文档 - 全局状态管理](https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/app.html)\n- [mobx-miniprogram 文档](https://github.com/wechat-miniprogram/mobx-miniprogram)",
+      "oralAnswer": "> 小程序状态管理方案有好几种：简单场景用 App.globalData，修改后不会自动更新视图；缓存用 wx.storage；跨页面通知可以用 EventBus，但要注意取消订阅；中大型项目推荐 MobX，响应式，自动触发 setData；更复杂可以用 Redux 或自研 Store。我一般小项目 globalData 加 storage，中大项目用 MobX。状态要按模块拆分，页面卸载记得取消订阅。\n\n---",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-P-007"
+    },
+    {
+      "id": "FB-45-SD-R-001",
+      "title": "如何设计一个跨端小程序框架（如 Taro / UniApp 的思路）？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "架构",
+        "组件化",
+        "工程化"
+      ],
+      "frequency": "medium",
+      "duration": "15-30 分钟",
+      "description": "如果你要设计一个跨端小程序框架，让开发者用一套代码同时产出微信、支付宝、抖音、百度等多个平台的小程序，你会如何设计整体架构、编译流程和运行时适配层？",
+      "answer": "跨端小程序框架的核心目标是用统一的开发范式（通常是 React / Vue 语法）编译或运行出多个平台的小程序产物。典型代表有 Taro（以 React 语法为主）和 UniApp（以 Vue 语法为主）。\n\n整体架构分层：\n\n```text\n+---------------------------+\n|       开发者源码           |\n|  React / Vue 组件 + 业务逻辑 |\n+---------------------------+\n|       编译时层             |\n|  AST 解析、模板转译、组件映射  |\n+---------------------------+\n|       运行时层             |\n|  组件适配、API 适配、路由适配  |\n+---------------------------+\n|       目标平台             |\n|  微信 / 支付宝 / 抖音 / 百度  |\n+---------------------------+\n```\n\n一、编译时层：\n\n1. **AST 解析**：\n   - 用 Babel / SWC 解析 JSX / Vue SFC。\n   - 把 JSX 编译为目标平台的 WXML / AXML / TTML。\n\n2. **模板转译**：\n   - 把 `div` 映射为 `view`，`span` 映射为 `text`。\n   - 处理事件绑定：`onClick` -> `bindtap`。\n   - 处理条件渲染：`v-if` / JSX 条件表达式 -> `wx:if`。\n\n3. **样式处理**：\n   - CSS 转 WXSS / ACSS，处理 rpx、选择器兼容。\n\n4. **代码拆分**：\n   - 按平台配置生成 pages、subPackages、usingComponents。\n\n二、运行时层：\n\n1. **API 适配**：\n   - 统一封装 `request`、`navigateTo`、`getStorage` 等。\n   - 运行时判断平台，调用对应 `wx` / `my` / `tt` / `swan`。\n\n```javascript\n// 运行时适配示例\nconst api = {\n  request(options) {\n    if (typeof wx !== 'undefined') return wx.request(options);\n    if (typeof my !== 'undefined') return my.request(options);\n    // ...\n  },\n};\n```\n\n2. **组件适配**：\n   - 统一组件接口，平台差异用 props 或 slot 兜底。\n   - 对不支持的组件提供降级方案或警告。\n\n3. **生命周期适配**：\n   - 把 React / Vue 生命周期映射到小程序页面和组件生命周期。\n\n4. **状态与事件**：\n   - 实现跨平台的 setData、事件系统、ref 访问。\n\n三、平台差异处理：\n\n| 差异类型 | 处理方式 |\n|----------|----------|\n| 组件差异 | 条件编译 + 运行时组件映射 |\n| API 差异 | 运行时 polyfill + 能力检测 |\n| 样式差异 | 编译时转换 + 平台后缀文件 |\n| 生命周期差异 | 运行时封装统一生命周期 |\n| 包体积限制 | 按平台分包、Tree Shaking |\n\n最佳实践：\n- 优先用标准 API 和组件，平台特有功能通过条件编译隔离。\n- 建立平台能力矩阵，明确各平台支持度。\n- 运行时适配层保持轻量，复杂转换放编译时。\n- 提供良好的调试工具和错误提示。",
+      "scoring": "- 能画出编译时 + 运行时两层架构（30%）\n- 能说明 AST 转译、组件映射、API 适配核心机制（40%）\n- 能提出平台差异处理策略和最佳实践（30%）",
+      "mistakes": "- 认为跨端框架能 100% 抹平平台差异。\n- 把所有适配逻辑都放在运行时，导致包体积过大。\n- 忽略编译时错误提示和调试体验。",
+      "followUps": "- Taro 3 的编译时和运行时和 Taro 1/2 有什么区别？\n- 如何处理某个平台独有的组件或 API？",
+      "related": "- [FB-45-CO-A-003 各平台小程序架构对比](#FB-45-CO-A-003)\n- [FB-45-SD-R-007 多平台小程序容器架构](#FB-45-SD-R-007)",
+      "resources": "- [Taro 官方文档](https://docs.taro.zone/)\n- [UniApp 官方文档](https://uniapp.dcloud.net.cn/)",
+      "oralAnswer": "> 设计跨端小程序框架主要分两层：编译时和运行时。编译时用 AST 把 React 或 Vue 代码转成各平台的 WXML/AXML 这些模板，组件做映射，比如 div 转 view。运行时做 API 适配，统一封装 request、navigateTo 这些，运行时再判断是 wx、my、tt 还是 swan。平台差异用条件编译加运行时 polyfill 处理。要注意不是所有差异都能抹平，特有 API 要单独处理，复杂转换尽量放编译时，保持运行时轻量。\n\n---\n\n<a id=\"FB-45-EN-R-002\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SD-R-001"
+    },
+    {
+      "id": "FB-45-EN-R-002",
+      "title": "小程序团队的工程化建设和 Monorepo 多包管理方案是什么？",
+      "type": "EN",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "工程化",
+        "Monorepo",
+        "组件化"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计一套适合中大型小程序团队的工程化方案，包括目录结构、组件库管理、构建流程、CI/CD、Monorepo 组织方式，以及多环境发布策略。",
+      "answer": "中大型小程序团队工程化需要解决代码复用、多人协作、版本管理、多环境发布等问题。Monorepo 是常用组织方式。\n\n一、Monorepo 目录结构：\n\n```text\nmini-program-monorepo/\n├── apps/\n│   ├── main-app/            # 主小程序\n│   ├── activity-app/        # 活动小程序\n│   └── vendor-app/          # 商家端小程序\n├── packages/\n│   ├── ui-components/       # 组件库\n│   ├── utils/               # 工具函数\n│   ├── api-sdk/             # 接口 SDK\n│   ├── auth/                # 登录鉴权\n│   └── eslint-config/       # 共享 ESLint 配置\n├── scripts/\n│   └── build.js             # 构建脚本\n├── pnpm-workspace.yaml\n├── turbo.json\n└── package.json\n```\n\n二、包管理工具：\n- pnpm workspace：节省磁盘空间，依赖关系清晰。\n- Turborepo / Nx：任务调度、缓存、并行构建。\n- Changesets：版本管理和 CHANGELOG 生成。\n\n三、构建流程：\n\n```text\n1. lint / type-check\n2. 组件库 / SDK 构建\n3. 各小程序编译（微信 / 支付宝 / 抖音）\n4. 包体积检测\n5. 上传体验版 / 提交审核\n```\n\n四、CI/CD 流程：\n\n```yaml\n# .github/workflows/build.yml\nname: Mini Program CI\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pnpm/action-setup@v2\n      - run: pnpm install\n      - run: pnpm lint\n      - run: pnpm type-check\n      - run: pnpm build\n      - run: pnpm size-limit\n      - run: pnpm upload:preview --app=main-app\n```\n\n五、多环境发布策略：\n\n| 环境 | 用途 | 发布方式 |\n|------|------|----------|\n| 开发环境 | 本地调试 | 开发者工具真机预览 |\n| 测试环境 | QA 测试 | 上传体验版，扫码体验 |\n| 预发布 | 灰度验证 | 分阶段放量、白名单 |\n| 生产环境 | 全量用户 | 提交平台审核后发布 |\n\n六、组件库管理：\n- 组件库单独发包到私有 npm 或 workspace 引用。\n- 提供示例小程序和文档站点。\n- 使用 Storybook 或自研小程序组件文档工具。\n\n最佳实践：\n- 统一编码规范：ESLint、Prettier、commitlint。\n- 组件库和 SDK 独立版本号，避免一个改动全量发布。\n- 建立包体积门禁和性能基线。\n- 关键流程自动化：上传体验版、收集测试二维码。",
+      "scoring": "- 能设计 Monorepo 目录结构（30%）\n- 能说明构建、CI/CD、多环境发布流程（40%）\n- 能提出组件库管理和版本控制策略（30%）",
+      "mistakes": "- 所有小程序和组件都放在一个仓库但没有任何 workspace 管理。\n- 组件库版本混乱，导致各小程序依赖不一致。\n- 忽略多环境配置，生产测试混用。",
+      "followUps": "- 如何处理多个小程序之间的公共依赖版本冲突？\n- 小程序自动化测试有哪些方案？",
+      "related": "- [FB-45-PE-P-003 小程序包体积优化](#FB-45-PE-P-003)\n- [FB-45-SD-R-003 小程序监控埋点与灰度](#FB-45-SD-R-003)",
+      "resources": "- [Turborepo 官方文档](https://turbo.build/repo)\n- [pnpm workspace 文档](https://pnpm.io/workspaces)",
+      "oralAnswer": "> 中大型小程序团队我建议用 Monorepo，把 apps 和 packages 分开。apps 放各个小程序，packages 放组件库、工具、SDK。用 pnpm workspace 管理依赖，Turborepo 做任务调度和缓存。CI 流程里做 lint、类型检查、构建、包体积检测，然后自动上传体验版。多环境分开发、测试、预发布、生产。组件库独立发包、独立版本，避免一改全量发布。还要加包体积门禁和性能基线。\n\n---\n\n<a id=\"FB-45-SD-R-003\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-EN-R-002"
+    },
+    {
+      "id": "FB-45-SD-R-003",
+      "title": "如何构建小程序的监控、埋点与灰度发布体系？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "监控",
+        "埋点",
+        "灰度",
+        "架构"
+      ],
+      "frequency": "high",
+      "duration": "15-30 分钟",
+      "description": "请设计一套小程序的监控、埋点与灰度发布体系，包括技术架构、数据采集方案、核心指标、告警机制和灰度策略。",
+      "answer": "一、监控体系：\n\n监控分层：\n\n| 层级 | 监控内容 | 采集方式 |\n|------|----------|----------|\n| 性能监控 | 启动耗时、首屏时间、setData 耗时、包体积 | 小程序 Performance API、自定义打点 |\n| 错误监控 | JS 异常、API 失败、渲染异常 | try/catch、wx.onError、接口拦截 |\n| 业务监控 | 转化率、漏斗、关键路径 | 埋点 SDK |\n| 可用性监控 | 页面白屏、接口可用性 | 心跳探测、用户反馈 |\n\n性能监控示例：\n\n```javascript\n// utils/perf.js\nfunction reportPerformance(metric, value) {\n  wx.request({\n    url: '/log/perf',\n    method: 'POST',\n    data: { metric, value, page: getCurrentPageRoute(), timestamp: Date.now() },\n  });\n}\n\nPage({\n  onReady() {\n    const now = Date.now();\n    reportPerformance('page_ready', now - this.startTime);\n  },\n});\n```\n\n二、埋点体系：\n\n埋点类型：\n- 代码埋点：精确，但侵入性强。\n- 可视化埋点：运营可配置，适合活动页。\n- 全埋点：自动采集点击、页面浏览，数据量大。\n\n埋点 SDK 设计：\n\n```text\n1. 事件采集：page view、click、exposure\n2. 本地缓存：达到一定条数或时间窗口后批量上报\n3. 数据压缩：JSON 序列化，必要时压缩\n4. 失败重试：网络失败时落盘，下次启动补报\n5. 去重与采样：避免重复上报，支持采样率配置\n```\n\n三、灰度发布：\n\n灰度维度：\n- 用户维度：按 userId、openId、设备号分桶。\n- 地域维度：按城市、省份逐步放量。\n- 版本维度：按小程序版本号灰度。\n- 业务维度：按页面、功能开关控制。\n\n灰度架构：\n\n```text\n1. 配置中心维护灰度规则和功能开关\n2. 小程序启动时拉取配置\n3. 根据用户特征计算是否命中实验\n4. 命中则启用新逻辑 / 新页面 / 新接口\n5. 监控灰度组和对照组的核心指标差异\n```\n\n功能开关示例：\n\n```javascript\n// services/config.js\nasync function getFeatureFlags() {\n  const config = await fetch('/api/config');\n  return config.featureFlags;\n}\n\n// page.js\nPage({\n  async onLoad() {\n    const flags = await getFeatureFlags();\n    if (flags.newHomepage) {\n      this.setData({ useNewHomepage: true });\n    }\n  },\n});\n```\n\n四、告警机制：\n- 核心指标超过阈值时触发告警（如错误率 > 1%、首屏时间 > 3s）。\n- 告警分级：P0 电话、P1 企业微信、P2 邮件。\n- 告警收敛：同类型告警聚合，避免轰炸。\n\n最佳实践：\n- 埋点数据格式统一，便于分析。\n- 性能数据定期 review，建立性能基线。\n- 灰度发布要有回滚预案和监控对照组。\n- 遵守隐私合规，不上报敏感用户信息。",
+      "scoring": "- 能设计性能、错误、业务、可用性四层监控（30%）\n- 能说明埋点 SDK 的核心模块（30%）\n- 能设计灰度策略和功能开关机制（40%）",
+      "mistakes": "- 埋点上报过于频繁，影响性能。\n- 灰度没有对照组，无法判断效果。\n- 监控只关注错误，忽略性能和业务指标。",
+      "followUps": "- 如何保证埋点数据的准确性和完整性？\n- 小程序崩溃和 JS 错误如何区分和采集？",
+      "related": "- [FB-45-EN-R-002 小程序工程化与 Monorepo](#FB-45-EN-R-002)\n- [FB-45-SC-R-005 小程序留存与分享裂变](#FB-45-SC-R-005)",
+      "resources": "- [微信小程序官方文档 - 性能监控](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/report.html)",
+      "oralAnswer": "> 小程序监控体系我分四层：性能监控启动耗时、首屏时间、setData 耗时；错误监控 JS 异常和接口失败；业务监控转化漏斗；可用性监控白屏。埋点有代码埋点、可视化埋点和全埋点，SDK 要做本地缓存、批量上报、失败重试和采样。灰度发布靠配置中心和功能开关，可以按用户、地域、版本分桶，灰度组和对照组对比核心指标。还要有告警和回滚预案，注意隐私合规。\n\n---\n\n<a id=\"FB-45-SC-R-004\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SD-R-003"
+    },
+    {
+      "id": "FB-45-SC-R-004",
+      "title": "小程序 SEO / 搜索优化和内容索引方案如何设计？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "SEO",
+        "架构",
+        "生命周期"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计小程序的 SEO 和搜索优化方案，包括 sitemap 配置、页面内容可被搜索索引、关键词优化、内容预渲染，以及百度小程序和微信小程序的差异。",
+      "answer": "小程序 SEO 的目标是让平台搜索引擎能够抓取、理解并索引小程序页面，从而在自然搜索、信息流推荐中获得流量。\n\n一、基础配置：\n\n1. **sitemap.json**：\n   - 告诉搜索引擎哪些页面可以索引。\n   - 配置索引规则和优先级。\n\n```json\n{\n  \"desc\": \"关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html\",\n  \"rules\": [\n    {\n      \"action\": \"allow\",\n      \"page\": \"*\"\n    },\n    {\n      \"action\": \"disallow\",\n      \"page\": \"pages/secret/*\"\n    }\n  ]\n}\n```\n\n2. **页面标题和描述**：\n   - 每个页面配置清晰的 `navigationBarTitleText`。\n   - 页面内容包含核心关键词。\n\n二、内容可索引化：\n\n1. **页面参数语义化**：\n   - URL 参数使用有意义的字段名，如 `?id=123&keyword=手机`。\n   - 避免纯哈希或加密参数。\n\n2. **结构化数据**：\n   - 使用 JSON-LD 或平台定义的结构化数据标记页面内容。\n   - 便于搜索引擎理解商品、文章、视频等实体。\n\n3. **内容预渲染**：\n   - 对文章、商品详情等页面，服务端提前渲染内容数据。\n   - 搜索引擎抓取时返回完整 HTML 或结构化数据。\n\n三、关键词与内容优化：\n- 标题、摘要、正文围绕核心关键词展开。\n- 保持内容原创、更新频繁。\n- 图片加 alt 描述，视频加标题和标签。\n\n四、百度小程序 vs 微信小程序：\n\n| 维度 | 百度小程序 | 微信小程序 |\n|------|-----------|-----------|\n| 搜索入口 | 百度搜索、信息流 | 微信搜一搜、发现 |\n| SEO 权重 | 非常高，天然搜索基因 | 社交属性强，搜索权重相对较低 |\n| 内容收录 | 支持页面 URL 直接收录 | 依赖 sitemap 和页面质量 |\n| SSR 需求 | 强，建议服务端直出 | 相对弱，可用骨架屏 + 缓存 |\n\n五、数据监控：\n- 监控收录量、搜索曝光量、点击率。\n- 分析热搜词，调整内容策略。\n- A/B 测试标题和摘要，提升点击率。\n\n最佳实践：\n- 重点页面优先配置 sitemap。\n- 内容页 URL 稳定，避免频繁变化。\n- 服务端渲染或预渲染关键内容。\n- 定期提交页面到平台搜索资源平台。",
+      "scoring": "- 能说明 sitemap 和页面基础配置（25%）\n- 能设计内容可索引化和结构化数据方案（35%）\n- 能对比百度和微信小程序 SEO 差异（25%）\n- 能提出数据监控和优化策略（15%）",
+      "mistakes": "- 所有页面都 allow，导致低质量页面被索引。\n- URL 参数无意义，搜索引擎无法识别内容。\n- 忽略百度小程序的 SSR 优势。",
+      "followUps": "- 如何让搜索引擎抓取小程序中的动态内容？\n- 小程序页面 URL 和 H5 URL 如何统一做 SEO？",
+      "related": "- [FB-45-PE-P-006 小程序 SSR 与骨架屏](#FB-45-PE-P-006)\n- [FB-45-SD-R-003 小程序监控埋点与灰度](#FB-45-SD-R-003)",
+      "resources": "- [微信小程序官方文档 - sitemap](https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html)\n- [百度智能小程序 - 搜索优化](https://smartprogram.baidu.com/docs/operations/)",
+      "oralAnswer": "> 小程序 SEO 首先要配 sitemap.json，告诉搜索引擎哪些页面可以索引。页面标题要清晰，URL 参数要有意义，比如 ?id=123&keyword=手机，别用加密参数。内容页最好做预渲染或 SSR，方便搜索引擎抓取。还要加结构化数据标记商品、文章这些实体。百度小程序搜索权重更高，更建议服务端直出；微信小程序社交属性强，搜索权重相对低一些。最后要监控收录量、曝光、点击，定期优化标题和内容。\n\n---\n\n<a id=\"FB-45-SC-R-005\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-R-004"
+    },
+    {
+      "id": "FB-45-SC-R-005",
+      "title": "如何设计小程序的用户留存、分享裂变和运营增长方案？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "留存",
+        "架构",
+        "数据绑定"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请从技术和产品结合的角度，设计一套小程序用户留存、分享裂变和运营增长方案，包括触达渠道、数据指标、技术实现和风控策略。",
+      "answer": "一、留存策略：\n\n1. **消息触达**：\n   - 订阅消息：用户授权后可在服务场景下发。\n   - 公众号关联：通过公众号模板消息或图文触达。\n   - 服务通知：订单状态、物流提醒等。\n\n2. **首页个性化**：\n   - 根据用户历史行为推荐内容。\n   - 本地缓存用户偏好，减少二次进入加载时间。\n\n3. **会员与积分体系**：\n   - 签到、积分、等级、优惠券。\n   - 把用户资产数据同步到 storage 和服务端。\n\n二、分享裂变：\n\n1. **分享能力**：\n   - `onShareAppMessage` 自定义分享卡片。\n   - 分享参数带用户邀请码或商品 ID。\n\n```javascript\nPage({\n  onShareAppMessage() {\n    return {\n      title: '邀请你领取新人礼包',\n      path: '/pages/index/index?inviter=USER123',\n      imageUrl: '/images/share.png',\n    };\n  },\n});\n```\n\n2. **裂变玩法**：\n   - 拼团、砍价、助力、邀请返利。\n   - 分享后解锁内容或优惠券。\n\n3. **短链与二维码**：\n   - 生成带参数二维码，便于线下投放。\n   - URL Scheme 支持外部跳转回小程序。\n\n三、运营增长技术架构：\n\n```text\n1. 数据采集：埋点 SDK 采集用户行为\n2. 用户画像：标签体系、分群、RFM 模型\n3. 增长实验：A/B 测试、功能开关\n4. 触达引擎：订阅消息、PUSH、短信、公众号\n5. 效果分析：漏斗、留存、LTV、CAC\n```\n\n四、核心数据指标：\n\n| 指标 | 含义 |\n|------|------|\n| DAU / MAU | 日活 / 月活 |\n| 次日留存 / 7 日留存 | 用户回访比例 |\n| 分享率 | 分享用户数 / 总用户数 |\n| 裂变系数 K | 每个用户带来新用户数 |\n| 转化率 | 关键行为转化比例 |\n| LTV / CAC | 用户终身价值 / 获客成本 |\n\n五、风控策略：\n- 邀请关系反作弊：检测同一设备、同一 IP、异常时间集中的邀请。\n- 分享内容审核：避免诱导分享、虚假宣传。\n- 频率限制：限制单个用户分享和助力次数。\n- 数据对账：奖励发放与业务数据核对。\n\n最佳实践：\n- 留存和增长要基于数据，避免拍脑袋做活动。\n- 分享卡片要突出利益点，提高点击率。\n- 用户路径要短，减少转化流失。\n- 合规使用平台能力，避免被封禁。",
+      "scoring": "- 能设计留存触达和分享裂变玩法（30%）\n- 能画出增长技术架构（30%）\n- 能提出核心指标和风控策略（40%）",
+      "mistakes": "- 只关注拉新，不关注留存和转化。\n- 分享参数不带追踪标识，无法归因。\n- 裂变活动没有反作弊，被羊毛党薅垮。",
+      "followUps": "- 订阅消息触达率下降如何应对？\n- 如何衡量一次裂变活动的真实 ROI？",
+      "related": "- [FB-45-SD-R-003 小程序监控埋点与灰度](#FB-45-SD-R-003)\n- [FB-45-SE-R-006 小程序安全架构](#FB-45-SE-R-006)",
+      "resources": "- [微信小程序官方文档 - 订阅消息](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html)\n- [微信小程序官方文档 - 转发](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/share.html)",
+      "oralAnswer": "> 小程序留存主要靠消息触达，比如订阅消息、公众号关联，再加上首页个性化、会员积分体系。分享裂变用 onShareAppMessage 自定义分享卡片，带上邀请参数，做拼团、砍价、助力这些玩法。技术架构上要有埋点采集、用户画像、增长实验、触达引擎和效果分析。核心指标看 DAU、留存、分享率、裂变系数、转化率。风控要做好反作弊、内容审核和频率限制，别让羊毛党薅垮了。\n\n---\n\n<a id=\"FB-45-SE-R-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-R-005"
+    },
+    {
+      "id": "FB-45-SE-R-006",
+      "title": "小程序安全架构应考虑哪些方面？",
+      "type": "SE",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "安全",
+        "权限",
+        "架构"
+      ],
+      "frequency": "high",
+      "duration": "8-15 分钟",
+      "description": "请从数据安全、接口安全、代码安全、运行安全、合规安全等维度，设计小程序的整体安全架构。",
+      "answer": "小程序安全架构需要从客户端、服务端、通信链路和平台合规四个层面考虑。\n\n一、数据安全：\n\n1. **敏感数据加密**：\n   - 本地 storage 中 token、用户信息加密存储。\n   - 敏感字段传输使用 HTTPS + 业务层加密。\n\n2. **密钥管理**：\n   - AppSecret、API Key 不能写在前端。\n   - 使用服务端代理或 KMS 管理密钥。\n\n3. **隐私合规**：\n   - 获取用户信息前展示隐私协议。\n   - 仅采集业务必需的字段，遵循最小必要原则。\n\n二、接口安全：\n\n1. **身份鉴权**：\n   - 每次请求携带 token，服务端校验签名和有效期。\n   - 登录态失效后引导重新登录。\n\n2. **防重放与防篡改**：\n   - 请求加时间戳、nonce、签名。\n   - 关键接口做幂等处理。\n\n3. **频率限制**：\n   - 登录、验证码、助力等接口限制调用频率。\n   - 防止暴力破解和薅羊毛。\n\n三、代码安全：\n\n1. **代码混淆**：\n   - 小程序代码可被反编译，需做 JS 混淆和压缩。\n   - 关键逻辑放到服务端。\n\n2. **反调试**：\n   - 检测开发者工具、模拟器环境。\n   - 敏感页面增加风控校验。\n\n3. **安全扫描**：\n   - 平台上传代码时会做安全检测。\n   - CI 中集成静态安全扫描。\n\n四、运行安全：\n\n1. **输入校验**：\n   - 前端做基础校验，服务端做最终校验。\n   - 防止 XSS、SQL 注入等攻击。\n\n2. **跳转安全**：\n   - 外部链接使用 web-view 白名单。\n   - 避免被钓鱼页面劫持。\n\n3. **支付安全**：\n   - 支付签名在服务端生成，前端只负责调起。\n   - 支付结果以服务端回调为准。\n\n五、合规安全：\n- 小程序隐私保护指引配置。\n- 用户授权明确告知用途。\n- 未成年人保护、内容审核。\n\n安全架构示意：\n\n```text\n+------------------+\n|    小程序客户端   |\n|  加密存储 / 输入校验 |\n+------------------+\n         | HTTPS + 签名\n+------------------+\n|     API 网关      |\n|  鉴权 / 限流 / WAF |\n+------------------+\n         |\n+------------------+\n|     业务服务      |\n|  敏感逻辑 / 数据加密 |\n+------------------+\n```",
+      "scoring": "- 能从数据、接口、代码、运行、合规五个维度展开（40%）\n- 能说明登录鉴权、签名、限流等关键机制（30%）\n- 能给出安全架构图和代码示例（30%）",
+      "mistakes": "- 把 AppSecret 或支付密钥写在前端。\n- 只依赖前端校验，忽略服务端校验。\n- 认为小程序代码不可被反编译。",
+      "followUps": "- 如何防止小程序被反编译后泄露业务逻辑？\n- 小程序登录凭证 code 被截获有什么风险？",
+      "related": "- [FB-45-CO-B-008 小程序登录流程](#FB-45-CO-B-008)\n- [FB-45-SE-A-007 小程序权限管理](#FB-45-SE-A-007)",
+      "resources": "- [微信小程序官方文档 - 安全](https://developers.weixin.qq.com/miniprogram/dev/framework/security.html)",
+      "oralAnswer": "> 小程序安全要从五个维度考虑：数据安全上敏感信息加密存储，AppSecret 不能放前端；接口安全上做 token 鉴权、请求签名、防重放、频率限制；代码安全上做 JS 混淆，关键逻辑放服务端；运行安全上做输入校验、跳转白名单、支付签名服务端生成；合规安全上配隐私协议、最小必要采集。前端校验只是第一道防线，最终一定要服务端校验。小程序代码是可以被反编译的，所以核心逻辑不要放前端。\n\n---\n\n<a id=\"FB-45-SD-R-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SE-R-006"
+    },
+    {
+      "id": "FB-45-SD-R-007",
+      "title": "如何设计一个多平台小程序容器架构？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "小程序",
+        "容器",
+        "架构",
+        "组件化"
+      ],
+      "frequency": "low",
+      "duration": "15-30 分钟",
+      "description": "假设你要在一个超级 App 中设计一个小程序容器，支持运行多种小程序（类似微信、支付宝的宿主能力），请说明整体架构、运行时设计、安全沙箱、能力扩展和性能隔离方案。",
+      "answer": "多平台小程序容器是超级 App 运行第三方小程序的基础能力，需要兼顾安全、性能、扩展性和开发体验。\n\n一、整体架构：\n\n```text\n+-----------------------------+\n|         宿主 App             |\n|  账号 / 支付 / 推送 / 原生能力  |\n+-----------------------------+\n|        小程序容器            |\n|  包管理 / 运行时 / JSBridge   |\n+-----------------------------+\n|      沙箱隔离层              |\n|  进程隔离 / 权限控制 / 资源限制 |\n+-----------------------------+\n|    渲染引擎 + JS 引擎         |\n|  WebView / 原生视图 / JSCore   |\n+-----------------------------+\n|        小程序应用            |\n|  WXML / WXSS / JS / JSON      |\n+-----------------------------+\n```\n\n二、核心模块：\n\n1. **包管理器**：\n   - 下载、校验、解压、缓存小程序包。\n   - 版本管理、增量更新、灰度下发。\n\n2. **运行时**：\n   - 页面栈管理、路由调度。\n   - 组件系统（类似 Exparser）。\n   - 生命周期管理。\n\n3. **JSBridge**：\n   - 统一 API 网关，连接 JS 与宿主能力。\n   - 权限校验、调用频率限制、版本兼容。\n\n4. **渲染引擎**：\n   - WebView 负责普通组件渲染。\n   - 原生组件同层渲染。\n   - 可选自研渲染引擎替代 WebView。\n\n三、安全沙箱：\n\n| 层面 | 方案 |\n|------|------|\n| 进程隔离 | 小程序运行在独立进程，崩溃不影响主 App |\n| 文件隔离 | 每个小程序有独立存储空间，不能访问其他小程序 |\n| 网络隔离 | 域名白名单、请求签名、HTTPS 强制 |\n| 能力隔离 | API 按权限分级，敏感能力需用户授权 |\n| 代码隔离 | JS 运行在独立 JSCore，不能直接访问 DOM |\n\n四、能力扩展：\n\n1. **插件化**：\n   - 宿主提供基础插件，小程序按需引入。\n   - 第三方开发者可注册自定义能力。\n\n2. **JSBridge 扩展**：\n   - 定义标准扩展协议。\n   - 新能力通过注册表动态注入。\n\n3. **组件市场**：\n   - 提供审核后的公共组件库。\n   - 版本管理和安全扫描。\n\n五、性能隔离：\n\n- 每个小程序分配内存上限、CPU 使用限制。\n- 后台小程序暂停执行，释放资源。\n- 长时间未使用的小程序包可清理。\n- 异常小程序可快速降级或关闭。\n\n六、监控与治理：\n\n- 运行时性能监控：启动耗时、内存、CPU。\n- 异常监控：崩溃、JS 错误、API 违规调用。\n- 内容安全：图片、文字、视频审核。\n- 开发者信用体系：根据历史表现分配资源和权限。",
+      "scoring": "- 能画出容器整体架构（30%）\n- 能说明包管理、运行时、JSBridge、渲染引擎职责（30%）\n- 能设计安全沙箱和性能隔离方案（40%）",
+      "mistakes": "- 认为容器就是简单套一个 WebView。\n- 忽略进程隔离和文件隔离的重要性。\n- 能力扩展没有权限审核机制。",
+      "followUps": "- 小程序容器和 Flutter、RN 容器有什么异同？\n- 如何实现小程序之间的数据隔离和通信？",
+      "related": "- [FB-45-CO-A-001 小程序的双线程模型](#FB-45-CO-A-001)\n- [FB-45-SD-R-001 跨端小程序框架设计](#FB-45-SD-R-001)",
+      "resources": "- [微信小程序官方文档 - 小程序框架](https://developers.weixin.qq.com/miniprogram/dev/framework/MINA.html)",
+      "oralAnswer": "> 多平台小程序容器核心要分几层：最下面是小程序应用包，上面有渲染引擎和 JS 引擎，再上是小程序运行时负责页面栈、组件、生命周期，然后是 JSBridge 连接宿主能力，最外面是宿主 App。安全上要做进程隔离、文件隔离、网络白名单、能力分级授权。性能上要限制每个小程序的内存和 CPU，后台暂停，长时间不用清理。能力扩展通过插件化和 JSBridge 注册表实现，还要有监控、异常处理和内容审核。\n\n\n<a id=\"FB-45-CO-A-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SD-R-007"
+    },
+    {
+      "id": "FB-45-CO-A-009",
+      "title": "微信小程序的页面生命周期有哪些？与 App 生命周期有什么关系？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "生命周期",
+        "页面",
+        "App"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中 App 生命周期和页面生命周期的主要方法，以及它们之间的关系。",
+      "answer": "微信小程序生命周期：\n\n**App 生命周期**（在 app.js 中）：\n- `onLaunch`：小程序初始化完成，全局只触发一次。\n- `onShow`：小程序启动或从后台进入前台。\n- `onHide`：小程序从前台进入后台。\n- `onError`：小程序发生脚本错误或 API 调用失败。\n\n**页面生命周期**（在页面 js 中）：\n- `onLoad`：页面加载，可获取页面参数。\n- `onShow`：页面显示。\n- `onReady`：页面初次渲染完成。\n- `onHide`：页面隐藏（如 navigateTo 新页面）。\n- `onUnload`：页面卸载。\n\n**关系**：\n- App `onLaunch` 先于所有页面 `onLoad`。\n- 页面 `onShow`/`onHide` 受 App `onShow`/`onHide` 影响。\n- 小程序切后台时，当前页面先 `onHide`，再触发 App `onHide`。\n- 切回前台时，App `onShow` 先触发，再当前页面 `onShow`。\n\n开发注意：\n- 全局状态初始化放在 App `onLaunch`。\n- 页面数据请求可在 `onLoad` 或 `onShow`，根据业务决定。\n- 后台切回前台需要刷新数据的场景，在 `onShow` 处理。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 顺序说反：以为切回前台时页面 `onShow` 先于 App `onShow`，实际是 App `onShow` 先触发、当前页 `onShow` 后触发；切后台则相反。\n- 认为 `wx.navigateTo` 会触发当前页的 `onUnload`，实际只触发 `onHide`（页面仍留在栈内），`onUnload` 只在 `redirectTo`/`reLaunch`/`navigateBack` 弹栈时触发。\n- 把页面级数据初始化写进 App `onLaunch`，结果首页 `onLoad` 先执行拿不到数据，或每个页面都重复依赖全局初始化时序。\n- 只背五个页面钩子，漏掉 App 侧的 `onError` / `onUnhandledRejection` / `onPageNotFound`，被追问全局异常兜底时答不上来。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 微信小程序 App 生命周期有 onLaunch、onShow、onHide、onError；页面有 onLoad、onShow、onReady、onHide、onUnload。App onLaunch 先于页面 onLoad，切后台当前页先 onHide 再 App onHide，切回则相反。全局状态放 App onLaunch，需要后台切回刷新的逻辑放 onShow。\n\n---\n\n<a id=\"FB-45-CO-A-010\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-009"
+    },
+    {
+      "id": "FB-45-CO-A-010",
+      "title": "微信小程序的 setData 有什么特点和使用注意事项？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "setData",
+        "性能",
+        "数据绑定"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序 `setData` 的作用、原理和使用注意事项。",
+      "answer": "`setData` 是小程序框架提供的方法，用于将数据从逻辑层发送到视图层，实现数据绑定和界面更新。\n\n原理：\n- 逻辑层（JavaScriptCore）通过 setData 把数据序列化后传递到视图层（WebView）。\n- 每次 setData 都涉及跨线程通信，有性能开销。\n\n使用注意事项：\n\n1. **避免频繁调用**\n   - 多次连续 setData 应合并为一次。\n   - 例：用 `this.setData({ a: 1, b: 2 })` 而不是两次调用。\n\n2. **避免设置大数据**\n   - 不要一次性 setData 整个列表或大量无关数据。\n   - 只更新需要变化的字段。\n\n3. **列表更新优化**\n   - 长列表使用 `recycle-view` 或虚拟列表。\n   - 分页加载，避免一次性渲染大量节点。\n\n4. **注意数据路径**\n   - 可以用路径更新深层数据，如 `setData({ 'list[0].name': 'x' })`。\n\n5. **异步问题**\n   - setData 是同步调用，但视图更新是异步的。\n   - 需要获取更新后 DOM 信息可用 `wx.nextTick`。\n\n6. **避免在 scroll 等高频事件中 setData**\n   - 可使用节流或只更新必要状态。\n\n示例优化：\n```js\n// 不好\nthis.setData({ a: 1 });\nthis.setData({ b: 2 });\n\n// 好\nthis.setData({ a: 1, b: 2 });\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在 `onPageScroll`、`touchmove` 等高频回调里每帧 `setData`，JSBridge 被打满导致页面卡顿，应改用节流、WXS 或 CSS 方案。\n- 更新列表中一项时 `setData({ list: newList })` 全量替换，而不是用路径 `setData({ 'list[3].done': true })` 只传变化字段。\n- 以为 `setData` 返回后视图已更新，紧接着用 `wx.createSelectorQuery` 读节点拿到旧布局，正确做法是传 `setData` 回调或用 `wx.nextTick`。\n- 把不参与渲染的纯逻辑数据（接口原始报文、内部状态机）也塞进 `data`，每次 `setData` 都被无意义地序列化和传输，应挂到 `this` 上或用 `pureDataPattern`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> setData 把逻辑层数据传到视图层，涉及跨线程通信。要注意避免频繁调用、避免大数据、列表用虚拟列表、用路径更新深层数据、注意视图更新异步、高频事件节流。\n\n---\n\n<a id=\"FB-45-CO-A-011\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-010"
+    },
+    {
+      "id": "FB-45-CO-A-011",
+      "title": "微信小程序的组件化开发有哪些方式？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "组件化",
+        "自定义组件",
+        "开发"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中组件化开发的方式和自定义组件的基本概念。",
+      "answer": "微信小程序组件化开发方式：\n\n1. **自定义组件**\n   - 由 `Component` 构造器创建，包含 `properties`、`data`、`methods`、`lifetimes` 等。\n   - 组件文件包括：js、wxml、wxss、json。\n   - json 中声明 `\"component\": true`。\n\n2. **使用 Component 构造器**\n   - 支持组件生命周期：`created`、`attached`、`ready`、`moved`、`detached`。\n   - 支持 observers 监听数据变化。\n\n3. **behaviors**\n   - 类似 Vue 的 mixin 或 React 的高阶组件。\n   - 用于组件间共享代码。\n\n4. **模板 template**\n   - 轻量级复用 WXML 片段，不带 JS 逻辑。\n   - 适合简单 UI 复用。\n\n5. **npm 组件/第三方组件**\n   - 通过 npm 引入组件库，如 Vant Weapp、WeUI。\n   - 使用小程序 npm 构建。\n\n自定义组件关键概念：\n- `properties`：外部传入的属性。\n- `data`：组件内部数据。\n- `slot`：内容分发。\n- `triggerEvent`：向父组件传事件。\n- `relations`：组件间关系（父子、兄弟）。\n\n最佳实践：\n- 通用 UI 组件抽象成自定义组件。\n- 复杂业务组件保持独立数据和行为。\n- 合理使用 behaviors 避免过度复用导致难以维护。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 混淆 `template` 与自定义组件：`template` 只是 WXML 片段复用，没有独立的 JS 逻辑、数据和生命周期，带交互的复用必须用 `Component`。\n- 忘记在组件 json 中声明 `\"component\": true`，导致页面按普通 Page 处理，`properties`、生命周期全部不生效。\n- 把 behaviors 当全局状态管理用，多个组件通过 behavior 隐式共享和修改同一份数据，数据来源无法追踪；behavior 只适合复用无状态逻辑。\n- 以为组件内写的 wxss 会影响页面或其他组件，实际默认样式隔离（`isolated`），需要穿透时应显式配置 `styleIsolation` 或 `addGlobalClass`/`externalClasses`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序组件化有自定义组件、behaviors、模板、npm 组件。自定义组件用 Component 构造器，有 properties、data、slot、triggerEvent、relations。通用 UI 抽象成组件，复杂业务组件保持独立，合理使用 behaviors。\n\n---\n\n<a id=\"FB-45-CO-A-012\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-011"
+    },
+    {
+      "id": "FB-45-CO-A-012",
+      "title": "微信小程序的导航方式有哪些？各自适用场景是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "导航",
+        "路由",
+        "页面跳转"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中常用的页面导航 API 及其适用场景。",
+      "answer": "微信小程序导航 API：\n\n| API | 作用 | 适用场景 |\n|-----|------|---------|\n| `wx.navigateTo` | 保留当前页，打开新页面 | 进入详情页、表单页等需要返回的场景 |\n| `wx.redirectTo` | 关闭当前页，打开新页面 | 登录后跳转首页，不需要返回 |\n| `wx.reLaunch` | 关闭所有页面，打开新页面 | 切换主 tab、重新进入小程序 |\n| `wx.switchTab` | 跳转到 tabBar 页面 | 底部导航切换 |\n| `wx.navigateBack` | 返回上一页面或多级 | 完成操作后返回 |\n\n注意事项：\n- `navigateTo` 页面栈最多 10 层，超过需用 `redirectTo` 或 `reLaunch`。\n- tabBar 页面只能用 `switchTab` 跳转，不能用 `navigateTo`。\n- 返回时可通过 `getCurrentPages` 获取页面栈，向上一页传数据。\n- 页面参数通过 `onLoad` 的 options 获取。\n\n传参方式：\n- URL query：`/pages/detail?id=123`\n- 返回传参：通过 `getCurrentPages()` 获取上一页实例调用其方法或 eventChannel。\n- 全局状态：App globalData、Storage、状态管理库。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用 `wx.navigateTo` 跳 tabBar 页面，跳转直接失败且无报错提示，tab 页只能用 `wx.switchTab`。\n- 页面栈超过 10 层后仍 `navigateTo`，调用静默失败用户卡在原地，深链路场景应提前用 `redirectTo` 或 `reLaunch` 降级。\n- 给 `switchTab` 的 url 拼 query 传参（如 `/pages/index/index?id=1`），tab 页 `onLoad` 的 `options` 拿不到参数，需改用全局状态或 storage 传递。\n- 返回传参时通过 `getCurrentPages()` 拿到上一页实例后直接改 `prevPage.data.xxx`，视图不更新，应调用上一页的方法由其内部 `setData`，或使用 `eventChannel`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序导航 API：navigateTo 保留当前页开新页，redirectTo 关闭当前页，reLaunch 关闭所有页，switchTab 跳 tabBar，navigateBack 返回。注意页面栈最多 10 层，tabBar 只能用 switchTab。\n\n---\n\n<a id=\"FB-45-CO-A-013\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-012"
+    },
+    {
+      "id": "FB-45-CO-A-013",
+      "title": "微信小程序的 rpx 是什么？与 px、rem 有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "rpx",
+        "响应式",
+        "布局"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明小程序中 rpx 的原理，以及它与 px、rem 的区别。",
+      "answer": "`rpx`（responsive pixel）是小程序框架内置的响应式长度单位，核心规则是**任意设备的屏幕宽度恒定为 750rpx**，框架在渲染时按设备实际宽度把 rpx 换算成物理像素，开发者只需按 750 宽的设计稿标注写数值，即可自动适配不同屏幕。\n\n换算关系：\n\n```text\n1rpx = 设备屏幕宽度(px) / 750\n```\n\n| 设备 | 屏幕宽度 | 1rpx 换算 |\n|------|----------|-----------|\n| iPhone 6/7/8 | 375px | 0.5px |\n| iPhone Plus 系列 | 414px | 0.552px |\n| iPad（竖屏） | 768px | 1.024px |\n\n与 px、rem 的区别：\n\n| 单位 | 基准 | 小程序支持 | 特点 |\n|------|------|-----------|------|\n| `px` | 固定 CSS 像素 | 支持 | 不随屏幕缩放，不同设备视觉大小不一致 |\n| `rpx` | 屏幕宽度 / 750 | 原生支持 | 随屏宽等比缩放，免适配计算 |\n| `rem` | 根元素 font-size | 不支持（无 html 根节点概念） | H5 方案，需 JS 动态设根字体 |\n\n使用建议：\n\n1. **设计稿约定**：让设计师出 750 宽（或 375 宽 ×2）的稿子，标注值可直接写成 rpx；若拿到的是 375 稿，所有尺寸需 ×2。\n2. **布局、宽高、间距、字号**优先用 rpx；**1px 边框、发丝线**用 px，避免 rpx 在低分屏上换算成小数后发虚或被抹掉。\n3. **rpx 只按屏幕宽度换算**，不做高度方向等比；需要按高度适配的场景用 `vh`（小程序支持部分视口单位）或自行计算。\n4. **px 语境不要混用 rpx**：`wx.createSelectorQuery` 返回的节点尺寸、`canvas` 绘制坐标都是 px，与 rpx 换算需乘 `windowWidth / 750`（可用 `wx.getWindowInfo()` 获取）。\n\n换算工具函数示例：\n\n```javascript\nfunction rpx2px(rpx) {\n  const { windowWidth } = wx.getWindowInfo();\n  return (rpx * windowWidth) / 750;\n}\n```\n\n横屏 / iPad 场景注意：rpx 基准是当前方向的屏幕宽度，横屏后 750rpx 对应更长的宽度，依赖 rpx 定宽的两列布局可能被拉得过宽，必要时应改用 flex 比例或 max-width 限制。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 拿到 375px 宽的设计稿直接把标注值当 rpx 写，元素整体小一半；正确做法是标注值 ×2，或统一换成 750 宽设计稿。\n- 1px 边框写成 `border: 1rpx solid`，在 375 屏上换算成 0.5px，部分机型渲染发虚甚至不显示，发丝线应直接用 `1px`。\n- 误以为 rpx 在高度方向也等比缩放，用它控制全屏高度布局，导致矮屏手机内容被截断；rpx 只以屏宽为基准。\n- 在 `canvas` 绘图或 `createSelectorQuery` 返回值的语境里直接填 rpx 数值（这些 API 只认 px），未做 `rpx × windowWidth / 750` 换算，导致图形位置全错。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> rpx 是小程序自适应单位，屏幕宽度固定 750 rpx，自动适配不同设备。px 是绝对像素，rem 依赖根字体大小，rpx 由框架直接处理。布局用 rpx，边框用 px。\n\n---\n\n<a id=\"FB-45-CO-B-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-A-013"
+    },
+    {
+      "id": "FB-45-CO-B-009",
+      "title": "微信小程序的登录流程是怎样的？前端如何配合后端完成登录？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "微信小程序",
+        "登录",
+        "wx.login",
+        "openid",
+        "session"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序的登录流程，以及前端在其中扮演的角色。",
+      "answer": "微信小程序登录流程：\n\n1. **前端调用 wx.login**\n   - 获取临时登录凭证 `code`。\n   - code 有效期 5 分钟，只能使用一次。\n\n2. **前端将 code 传给后端**\n   - 通过 HTTPS 发送到自己的服务器。\n\n3. **后端用 code 换 openid/session_key**\n   - 后端调用微信接口 `jscode2session`。\n   - 获取 `openid`、`session_key`，可能还有 `unionid`。\n\n4. **后端生成自定义登录态**\n   - 用 openid 生成 token 或 session。\n   - 返回给前端保存。\n\n5. **前端保存登录态**\n   - 通常存在 storage 中，后续请求带上 token。\n\n6. **后续请求**\n   - 前端请求业务接口时带上 token。\n   - 后端校验 token 识别用户。\n\n安全注意：\n- `session_key` 不能返回给前端，必须放在后端。\n- 敏感接口前端调用前需校验登录态。\n- 使用 `wx.checkSession` 检查登录态是否过期。\n\n示例：\n```js\nwx.login({\n  success: res => {\n    wx.request({\n      url: 'https://api.example.com/login',\n      data: { code: res.code },\n      success: r => wx.setStorageSync('token', r.data.token)\n    });\n  }\n});\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在前端直接请求微信 `auth.code2Session` 接口换取 openid——这要求把 `AppSecret` 写进客户端代码，等于把密钥公开，该接口只能由服务端调用。\n- 把 `session_key` 甚至 openid 当作登录态直接下发给前端长期使用；正确做法是服务端用 openid 生成自有 token，前端只持有 token。\n- 每次进页面都调 `wx.login` 拿新 code 重新换登录态，不维护自有 token 的有效期和刷新机制，白白增加服务端压力与登录耗时。\n- 多端（公众号 H5、App、小程序）账号体系只用 openid 做用户标识，同一用户在不同端被识别成不同账号；跨端打通应以 unionid 为准（需绑定微信开放平台）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序登录：前端 wx.login 拿 code，传给后端，后端用 code 换 openid 和 session_key，生成 token 返回前端保存。session_key 不能给前端，用 wx.checkSession 检查登录态。\n\n---\n\n<a id=\"FB-45-CO-B-010\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-009"
+    },
+    {
+      "id": "FB-45-CO-B-010",
+      "title": "微信小程序的授权机制有哪些变化？如何做好用户授权？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "微信小程序",
+        "授权",
+        "隐私",
+        "getUserProfile"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序用户授权机制的变化，以及如何合理引导用户授权。",
+      "answer": "小程序授权机制经历了几轮收紧，核心变化是**从\"可静默弹窗获取用户信息\"转向\"必须用户主动触发 + 最小必要\"**。\n\n一、授权机制的演变：\n\n| 阶段 | 方式 | 现状 |\n|------|------|------|\n| 旧版 `wx.getUserInfo` | 调用即弹窗，可直接拿用户信息 | 已回收，基础库 2.27.1 起只返回匿名的灰色头像和\"微信用户\" |\n| `wx.getUserProfile` | 必须由用户点击按钮触发，每次调用弹窗 | 可用，但获取的昵称头像仍是临时资料 |\n| 头像昵称填写能力 | `button open-type=\"chooseAvatar\"` + 表单 type=\"nickname\" | 官方推荐的资料收集方式，用户自选头像、自填昵称 |\n| `button open-type=\"getPhoneNumber\"` | 用户点击后返回加密手机号数据 | 手机号获取的唯一方式，需服务端用 session_key 解密 |\n\n二、权限（scope）分类与处理流程：\n\n- 位置、相册、摄像头、麦克风、通讯录等通过 `wx.authorize` 申请，首次调用弹窗，用户的选择记录在 `wx.getSetting` 中。\n- 用户拒绝后，再次调用同名 API 会直接 fail 而**不再弹窗**（防骚扰限制），此时必须引导用户通过 `wx.openSetting` 到设置页手动开启。\n- 部分能力（如后台定位、获取微信运动步数）还需在 `app.json` 的 `permission` / `requiredPrivateInfos` 中声明，并配置隐私保护指引。\n\n拒绝兜底的标准写法：\n\n```javascript\nwx.getLocation({\n  success: (res) => { /* 使用位置 */ },\n  fail: () => {\n    wx.showModal({\n      title: '需要位置权限',\n      content: '用于推荐附近门店，请到设置中开启',\n      confirmText: '去开启',\n      success: (r) => {\n        if (r.confirm) wx.openSetting();\n      },\n    });\n  },\n});\n```\n\n三、合理引导授权的原则：\n\n1. **场景化申请**：在用户点击具体功能按钮时再申请对应权限，进入首页绝不弹授权。\n2. **先说明后弹窗**：申请前用业务文案说明用途（`getUserProfile` 的 `desc` 字段必填且会展示给用户）。\n3. **降级方案**：用户拒绝后功能应可降级使用（如手动选择城市代替定位），不要反复弹窗逼用户授权。\n4. **能不授权就不授权**：只需展示头像昵称的场景用 `<open-data>` 组件直接渲染，零授权成本。\n5. **合规底线**：采集范围与《隐私保护指引》一致，超范围采集会被平台审核驳回甚至下架。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 首页 `onLoad` 里立即调 `getUserProfile` 或 `getLocation`，用户还没理解产品就被弹窗，拒绝率极高，也容易被平台审核认定\"一进入小程序就索取权限\"而驳回。\n- 用户拒绝授权后在 fail 回调里再次调用同一 API，实际平台已限制不重复弹窗，调用只会静默失败，正确做法是 `wx.openSetting` 引导。\n- 还在用 `wx.getUserInfo` 的老代码期待拿到真实头像昵称，新基础库下拿到的是匿名数据，线上表现为所有用户都显示\"微信用户\"。\n- 获取手机号时企图用 `getUserProfile` 或表单收集，实际手机号只能走 `button open-type=\"getPhoneNumber\"`，且 `encryptedData` 必须发服务端用 session_key 解密，前端无法也不应自行解密。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序授权已从自动弹窗改为用户主动触发。要需要时再申请，说明用途，处理拒绝并提供替代方案，避免滥用，能用 open-data 展示就不授权。\n\n---\n\n<a id=\"FB-45-CO-B-011\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-010"
+    },
+    {
+      "id": "FB-45-CO-B-011",
+      "title": "微信小程序分包加载的作用和实现方式是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "微信小程序",
+        "分包",
+        "性能",
+        "加载"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序分包加载的作用，以及如何实现分包。",
+      "answer": "分包加载作用：\n- 减小小程序首次下载和启动时加载的包体积。\n- 将用户不常用的页面放到分包，按需加载。\n- 主包大小限制 2MB，总体大小限制 20MB（可能随平台变化）。\n\n分包类型：\n\n1. **普通分包**\n   - 在 app.json 中声明 subpackages。\n   - 用户进入分包页面时才下载。\n\n2. **独立分包**\n   - 不依赖主包即可运行。\n   - 适合活动页、推广页等独立入口。\n\n3. **分包预下载**\n   - 配置 preloadRule，在进入某些页面时预下载分包。\n   - 提升分包页面打开速度。\n\n实现方式：\n```json\n{\n  \"pages\": [\"pages/index/index\"],\n  \"subpackages\": [\n    {\n      \"root\": \"packageA\",\n      \"pages\": [\"pages/cat\", \"pages/dog\"]\n    }\n  ],\n  \"preloadRule\": {\n    \"pages/index/index\": {\n      \"network\": \"all\",\n      \"packages\": [\"packageA\"]\n    }\n  }\n}\n```\n\n最佳实践：\n- 按业务模块划分分包。\n- 主包只放启动必要页面和公共资源。\n- 对可能连续访问的分包配置预下载。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 独立分包里 `require` 主包的 js 工具或引用主包组件/图片，独立分包作为入口启动时主包未加载，资源找不到直接白屏——独立分包必须完全自包含。\n- 把 tabBar 页面配置进 `subPackages`，tab 页必须在主包，否则编译/运行直接报错。\n- 多个分包各自 `import` 同一份业务模块导致重复打包，总包体积不降反升；公共代码应上提到主包或用分包异步化共享。\n- 平时不规划，所有页面平铺在主包，直到上传时超 2MB 才被迫连夜拆包，拆分后还引入一堆循环依赖问题。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 分包加载减小了首次包体积，提升启动速度。有普通分包、独立分包、分包预下载。按业务模块划分，主包放必要页面和公共资源，对可能连续访问的分包预下载。\n\n---\n\n<a id=\"FB-45-CO-B-012\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-011"
+    },
+    {
+      "id": "FB-45-CO-B-012",
+      "title": "微信小程序的 storage 和 Web Storage 有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "微信小程序",
+        "storage",
+        "本地存储",
+        "区别"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序的 `wx.setStorage` 与 Web 端的 localStorage/sessionStorage 的区别。",
+      "answer": "小程序 Storage 与 Web Storage 区别：\n\n| 特性 | 小程序 wx.setStorage | Web localStorage |\n|------|---------------------|-----------------|\n| 存储位置 | 本地文件系统 | 浏览器本地 |\n| 容量 | 单个小程序 10MB 左右 | 一般 5-10MB |\n| 同步/异步 | 同步 `Sync` 和异步 API | 同步 API |\n| 数据类型 | 支持对象直接存储 | 只支持字符串 |\n| 跨页面 | 全局可用 | 同源可用 |\n| 清理策略 | 小程序卸载或用户主动清理 | 用户清理或过期策略 |\n\n小程序 Storage API：\n- `wx.setStorage` / `wx.setStorageSync`\n- `wx.getStorage` / `wx.getStorageSync`\n- `wx.removeStorage` / `wx.clearStorage`\n\n注意事项：\n- 不要存储敏感信息，如密码、token 长期有效建议配合后端校验。\n- 同步 API 会阻塞主线程，大数据量用异步。\n- 不同用户、不同小程序之间 storage 隔离。\n- 小程序更新不会自动清理 storage，需自己管理版本。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 照搬浏览器习惯手动 `JSON.stringify` 再存 storage——小程序 storage 原生支持对象存取（内部自动序列化），双重序列化后读出来还要自己解两层。\n- token、openid 等敏感数据明文长期放 storage 且不做过期校验，抓包或改包后可被直接复用；敏感态应配合服务端校验并设置过期时间。\n- 高频读写场景（如输入草稿逐字保存）使用 `setStorageSync`/`getStorageSync`，同步 IO 阻塞逻辑层造成卡顿，高频场景应用异步 API 或先写内存再节流落盘。\n- 忽略容量限制（单个 key 上限 1MB、总上限 10MB）且不设 `fail` 回调，缓存写满后写入静默失败，业务表现为\"缓存偶发丢失\"却排查不到原因。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序 storage 存本地文件系统，容量约 10MB，有同步异步 API，支持对象。Web localStorage 一般 5 到 10MB，只支持字符串。不要存敏感信息，大数据用异步，注意版本管理。\n\n---\n\n<a id=\"FB-45-FS-P-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-CO-B-012"
+    },
+    {
+      "id": "FB-45-FS-P-006",
+      "title": "微信小程序的双线程模型是什么？有什么影响？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "双线程",
+        "渲染",
+        "逻辑层"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释微信小程序的双线程模型，以及它对开发的影响。",
+      "answer": "微信小程序双线程模型：\n\n- **逻辑层**：运行在 JavaScriptCore 中，执行 JS 代码，管理数据、状态、业务逻辑。\n- **视图层**：运行在 WebView 中，负责 WXML/WXSS 渲染和事件响应。\n- 逻辑层和视图层通过 Native 层进行异步通信。\n\n影响：\n\n1. **setData 是跨线程通信**\n   - 每次 setData 都需要序列化和传输，有性能开销。\n   - 应避免频繁和大批量 setData。\n\n2. **DOM 操作受限**\n   - 不能直接操作 DOM，只能通过 setData 和 WXML 更新视图。\n   - 获取节点信息需用 `wx.createSelectorQuery`。\n\n3. **JS 运行环境隔离**\n   - 无法使用 window、document 等浏览器全局对象。\n   - 部分 npm 包依赖浏览器 API，需要适配。\n\n4. **数据安全**\n   - 逻辑层代码不在 WebView 中运行，降低被直接篡改的风险。\n\n5. **开发体验差异**\n   - 调试需要在开发者工具中分别查看逻辑层和视图层。\n   - 部分浏览器调试技巧不适用于小程序。\n\n优化方向：\n- 减少 setData 次数和数据量。\n- 避免在视图层执行复杂逻辑。\n- 使用自定义组件减少渲染范围。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为逻辑层跑在 WebView 里，在页面 js 中写 `document.getElementById` 或访问 `window`/`localStorage`，真机上直接报 undefined——逻辑层是独立的 JSCore/V8 环境，没有 DOM/BOM。\n- 把事件回调到视图更新当成同步链路处理，`setData` 之后立刻读节点或读上一帧的 data，忽略两层之间是异步消息通信。\n- 误以为\"双线程\"等于 JS 可以并行执行，把大数据量 diff/加解密等重计算放逻辑层主流程，实际上逻辑层是单线程，重计算照样阻塞渲染指令下发，应考虑分片或放 Worker。\n- 经 `setData` 传函数、DOM 引用、Date/Map 等不可 JSON 序列化的值，通信层序列化时报错或数据被静默丢弃/变形（如 Date 变字符串）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序双线程模型是逻辑层在 JSCore，视图层在 WebView，通过 Native 异步通信。影响是 setData 有跨线程开销，不能操作 DOM，无 window/document，更安全。优化要减少 setData，避免视图层复杂逻辑，用自定义组件。\n\n---\n\n<a id=\"FB-45-FS-P-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-006"
+    },
+    {
+      "id": "FB-45-FS-P-007",
+      "title": "微信小程序的自定义组件渲染机制是什么？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "自定义组件",
+        "渲染",
+        "机制"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序自定义组件的渲染机制和关键特性。",
+      "answer": "微信小程序自定义组件渲染机制：\n\n1. **Shadow DOM 类似隔离**\n   - 自定义组件有独立的模板、样式、逻辑。\n   - 组件内部样式默认不影响外部，外部样式也不影响内部（除特殊配置）。\n\n2. **组件树**\n   - 页面和组件构成组件树。\n   - 每个组件实例有独立的 data、properties、methods。\n\n3. **数据响应**\n   - 组件 data 变化触发组件内部重新渲染。\n   - properties 变化也会触发更新。\n\n4. **slot 机制**\n   - 支持默认 slot 和命名 slot。\n   - 用于内容分发。\n\n5. **样式隔离**\n   - 默认组件样式隔离。\n   - 可通过 `options.styleIsolation` 调整：isolated、apply-shared、shared。\n\n6. **组件生命周期**\n   - `created`、`attached`、`ready`、`moved`、`detached`。\n   - `lifetimes` 字段统一声明。\n\n7. **性能优化**\n   - 组件粒度细化可减少不必要的渲染范围。\n   - 但过度拆分会增加通信开销，需权衡。\n\n示例配置：\n```js\nComponent({\n  options: {\n    styleIsolation: 'isolated',\n    multipleSlots: true\n  },\n  properties: { title: String },\n  data: { count: 0 },\n  methods: { onTap() { ... } }\n});\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 以为页面 app.wxss 的样式能穿透进自定义组件——默认 `styleIsolation: isolated`，页面样式不作用于组件内部，组件样式也不外泄，需要继承时应显式配置 `apply-shared` 或用 `externalClasses`。\n- 在 `created` 阶段就 `setData` 或读取 `this.properties` 期望拿到外部传值，此时组件实例刚创建、尚未挂载，数据不可靠，应在 `attached` 之后操作。\n- wxml 里写了多个具名 slot 却忘了在 `options` 里开 `multipleSlots: true`，结果所有插槽内容挤进默认插槽，布局全乱。\n- 迷信\"组件拆得越细性能越好\"，拆出几十层嵌套后每次更新要沿 properties 逐层下发、observers 连锁触发，通信和 diff 成本反而超过重渲染省下的开销。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序自定义组件有独立模板样式逻辑，类似 Shadow DOM 隔离，有组件树、数据响应、slot、样式隔离配置、生命周期。合理拆分组件可优化渲染，但过度拆分增加开销。\n\n---\n\n<a id=\"FB-45-FS-P-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-007"
+    },
+    {
+      "id": "FB-45-FS-P-008",
+      "title": "微信小程序的启动性能优化有哪些手段？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "启动性能",
+        "优化",
+        "冷启动"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明优化微信小程序冷启动性能的主要手段。",
+      "answer": "小程序启动性能优化：\n\n1. **减小包体积**\n   - 分包加载，主包只保留必要页面。\n   - 压缩图片、JS、JSON。\n   - 删除无用代码和资源。\n\n2. **优化代码注入**\n   - 延迟加载非必要 JS。\n   - 使用按需注入 `lazyCodeLoading`。\n\n3. **减少首屏 setData**\n   - 首屏数据在 onLoad 前准备好。\n   - 避免多次 setData。\n\n4. **预加载数据**\n   - 使用 `wx.preloadPage` 或自定义预加载逻辑。\n   - 在用户可能进入页面前提前请求数据。\n\n5. **骨架屏**\n   - 首屏用骨架屏占位，提升 perceived performance。\n\n6. **缓存策略**\n   - 合理利用 storage 缓存首屏数据。\n   - 先展示缓存，再异步更新。\n\n7. **减少自定义组件数量**\n   - 首屏组件过多会增加渲染时间。\n   - 合理控制组件层级。\n\n8. **避免同步阻塞**\n   - 减少同步 Storage 和复杂计算。\n\n9. **利用官方能力**\n   - 使用 `初始渲染缓存`、`按需注入`、`分包预下载` 等官方优化能力。\n\n10. **性能分析**\n    - 用微信开发者工具性能面板分析启动耗时。\n    - 针对性优化。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在 `app.js` 的 `onLaunch` 里串行 await 登录、埋点 SDK、配置中心、AB 实验等一串初始化，首页 `onLoad` 被整体推迟；非首屏必需的初始化应异步化或延后。\n- 主包塞入全部页面和本地大图，冷启动先要下满 2MB 才能进首页，却始终没有启用分包和 `lazyCodeLoading` 按需注入。\n- 只在开发者工具 Wi-Fi 模拟器里看启动耗时，从不用真机 + 性能面板（Trace）验证，优化结论在弱网低端机上完全不成立。\n- 首页等所有接口都返回才一次性渲染，不做骨架屏和 storage 缓存先渲染，用户盯着白屏的感知时长远大于接口实际耗时。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序启动优化要减小包体积、分包、按需注入、减少首屏 setData、预加载数据、骨架屏、缓存、控制组件数量、避免同步阻塞、用官方能力、用开发者工具分析。\n\n---\n\n<a id=\"FB-45-FS-P-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-008"
+    },
+    {
+      "id": "FB-45-FS-P-009",
+      "title": "微信小程序的长列表优化方案有哪些？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "长列表",
+        "性能",
+        "虚拟列表"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中长列表场景的优化方案。",
+      "answer": "长列表优化方案：\n\n1. **分页加载**\n   - 不要一次性加载全部数据。\n   - 触底或滚动时加载更多。\n\n2. **recycle-view**\n   - 微信官方提供的可回收长列表组件。\n   - 只渲染可视区域节点，复用 item。\n\n3. **虚拟列表自研**\n   - 根据滚动位置计算渲染窗口。\n   - 只渲染可视区及缓冲区的 item。\n\n4. **图片懒加载**\n   - 使用 `lazy-load` 属性。\n   - 非可视区图片不加载。\n\n5. **减少 item 复杂度**\n   - 简化每个 item 的 WXML 结构和样式。\n   - 避免嵌套过深。\n\n6. **避免全量 setData**\n   - 新增数据时只 append，不重新 setData 整个列表。\n\n7. **使用 key**\n   - 列表项设置稳定唯一的 key，帮助框架 diff。\n\n8. **预加载图片**\n   - 对即将进入可视区的图片提前加载。\n\n9. **分页渲染**\n   - 一次渲染少量数据，避免一次性渲染大量节点导致卡顿。\n\n10. **避免复杂动画**\n    - 列表项内避免复杂 CSS 动画和频繁 setData。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 每次\"加载更多\"都 `setData({ list: newList })` 全量替换数组，框架重新 diff 整棵列表子树，应只增量追加（分批 setData 新增区间或用路径更新）。\n- 不等高的信息流 item 强行套用官方 `recycle-view`（它要求 item 等高或可预估高度），导致复用时布局错乱，不定高场景应自研窗口化渲染或分段分页。\n- `wx:for` 不写 `wx:key` 或用 index 当 key，列表中间插入/删除后节点复用错位，典型的表现是 item 内的输入框、勾选状态\"串行\"。\n- item 内图片不开 `lazy-load`，一屏渲染时并发拉起上百个图片请求，把 `wx.request`/download 并发和带宽打满，列表滚动白图、掉帧。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 长列表优化要分页加载，用 recycle-view 或自研虚拟列表，图片懒加载，减少 item 复杂度，避免全量 setData，用 key，预加载即将进入可视区的图片，避免复杂动画。\n\n---\n\n<a id=\"FB-45-FS-P-010\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-009"
+    },
+    {
+      "id": "FB-45-FS-P-010",
+      "title": "微信小程序的跨平台框架（如 Taro、uni-app）有哪些优缺点？",
+      "type": "FS",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "跨平台",
+        "Taro",
+        "uni-app",
+        "小程序"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明使用 Taro、uni-app 等跨平台框架开发小程序的优缺点，以及选择建议。",
+      "answer": "跨平台框架优缺点：\n\n**优点**：\n1. **一套代码多端运行**\n   - 可同时输出微信小程序、支付宝小程序、H5、App 等。\n   - 降低多平台开发和维护成本。\n\n2. **开发体验接近前端主流**\n   - 可用 React/Vue 语法、npm 生态、现代构建工具。\n   - 降低前端学习成本。\n\n3. **组件和工具丰富**\n   - 大量跨端 UI 组件库和插件。\n\n4. **工程化能力**\n   - 更好的 TypeScript 支持、代码规范、测试工具。\n\n**缺点**：\n1. **平台差异屏蔽不完全**\n   - 各小程序平台 API、组件、能力有差异。\n   - 复杂场景仍需写条件编译或平台特定代码。\n\n2. **性能损耗**\n   - 框架运行时有一定开销。\n   - 极端性能场景可能不如原生。\n\n3. **排错难度**\n   - 编译后代码调试困难。\n   - 框架 Bug 可能影响项目。\n\n4. **更新滞后**\n   - 新平台能力需要框架适配，可能有滞后。\n\n选择建议：\n- 多平台需求强、团队熟悉 React/Vue：选跨平台框架。\n- 单平台、极致性能、快速接入新能力：选原生或轻量框架。\n- 大型项目要评估框架成熟度和社区支持。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为跨端框架\"零成本抹平差异\"，直接调用平台特有 API（如微信的 `wx.requestSubscribeMessage`）不做条件编译，换到支付宝端编译报错或运行时 undefined。\n- 不锁定框架与 CLI 版本，团队/CI 各自装到不同小版本，同一源码构建产物行为不一致，线上问题无法稳定复现。\n- 把 H5 端的组件/库（依赖 document、window、cookie）直接复用到小程序端，编译能过但运行即挂，多端复用前提是代码不碰 DOM/BOM。\n- 选型只看语法和 Demo，不评估框架对目标平台新能力（如 Skyline 渲染、新版 canvas）的适配滞后，等业务要用时才发现框架还没跟进。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 跨平台框架优点是一套代码多端、接近主流前端体验、组件丰富；缺点是平台差异屏蔽不完全、性能开销、调试难、新能力滞后。多平台强选跨平台，单平台性能极致选原生。\n\n---\n\n<a id=\"FB-45-PE-A-006\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-FS-P-010"
+    },
+    {
+      "id": "FB-45-PE-A-006",
+      "title": "微信小程序首屏加载慢，如何系统排查？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "首屏",
+        "性能",
+        "排查"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序首屏加载慢时，你会如何系统排查和优化。",
+      "answer": "首屏加载慢排查步骤：\n\n1. **使用性能面板**\n   - 微信开发者工具 → 性能面板 → 查看启动耗时、渲染耗时、JS 执行耗时。\n\n2. **分析包体积**\n   - 用开发者工具代码依赖分析。\n   - 查看主包和分包大小，定位大文件。\n\n3. **检查网络请求**\n   - 首屏是否依赖多个串行请求？\n   - 能否并行、预加载或缓存？\n\n4. **检查 setData**\n   - 首屏 setData 次数和数据量是否过大？\n   - 能否合并或减少？\n\n5. **检查组件层级**\n   - 首屏 WXML 节点数是否过多？\n   - 能否简化结构？\n\n6. **检查图片资源**\n   - 图片是否过大、过多、未压缩？\n   - 是否使用了懒加载？\n\n7. **检查同步操作**\n   - 启动时是否有大量同步 Storage 或复杂计算阻塞？\n\n8. **优化方案**\n   - 分包、压缩、骨架屏、缓存、预加载、减少组件、合并 setData。\n\n9. **A/B 验证**\n   - 对比优化前后性能数据。\n   - 用真实用户数据验证效果。\n\n示例：某小程序首屏有 5 个接口串行请求，优化为 2 个并行 + 3 个延迟加载，首屏时间从 3.5 秒降到 1.8 秒。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 不看数据先动手：凭感觉压图片、拆分包，结果瓶颈其实在首页 5 个串行接口，优化完全打在空处——第一步必须是性能面板/真机 Trace 量化各环节耗时。\n- 只盯着包体积指标，忽略 JS 注入耗时、首屏 setData 数据量和接口瀑布，启动慢的原因是多维度的。\n- 全程在开发者工具模拟器 + 本地网络下测速，不用真机弱网（如 Android 低端机 4G）复测，优化结论对真实用户不成立。\n- 优化后直接全量上线，没有灰度和前后对照埋点，数据波动时无法归因是优化生效还是大盘自然波动。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 首屏慢用性能面板分析启动、渲染、JS 耗时，分析包体积，检查网络请求串并行，setData 次数，组件层级，图片资源，同步阻塞。然后分包、压缩、骨架屏、缓存、预加载、合并 setData，最后 A/B 验证。\n\n---\n\n<a id=\"FB-45-PE-A-007\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-006"
+    },
+    {
+      "id": "FB-45-PE-A-007",
+      "title": "微信小程序如何避免 setData 性能问题？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "setData",
+        "性能",
+        "优化"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明在小程序开发中，常见的 setData 性能问题及优化方法。",
+      "answer": "常见 setData 性能问题及优化：\n\n1. **频繁调用**\n   - 问题：多次连续 setData 增加通信次数。\n   - 优化：合并为一次 setData。\n\n2. **大数据量**\n   - 问题：一次性 setData 大量数据。\n   - 优化：只更新变化字段，分页/虚拟列表。\n\n3. **嵌套对象全量更新**\n   - 问题：`setData({ user: {...} })` 每次更新整个对象。\n   - 优化：用路径更新具体字段。\n\n4. **在滚动等高频事件中 setData**\n   - 问题：导致卡顿。\n   - 优化：节流、防抖，或用 CSS 变量替代。\n\n5. **setData 后立即读取 DOM**\n   - 问题：视图未更新，读取结果不准确。\n   - 优化：使用 `wx.nextTick`。\n\n6. **无关数据污染**\n   - 问题：把不需要渲染的数据也放入 data。\n   - 优化：纯逻辑数据放在 this 上或其他状态管理。\n\n7. **列表无 key**\n   - 问题：框架 diff 效率低。\n   - 优化：列表项设置唯一 key。\n\n示例：\n```js\n// 优化前\nthis.setData({ a: 1 });\nthis.setData({ b: 2 });\n\n// 优化后\nthis.setData({ a: 1, b: 2 });\n\n// 路径更新\nthis.setData({ 'list[0].name': 'new' });\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 在 `onPageScroll` / `touchmove` 回调里逐帧 `setData` 做吸顶、进度条或拖拽，每帧一次跨线程通信直接打满 JSBridge；这类场景应改用 WXS 响应事件、CSS `position: sticky` 或节流降频。\n- 把接口返回的整份原始报文塞进 `data`，其中 90% 字段不渲染，每次任意 `setData` 都连带序列化这份大对象，应将非渲染数据挂到 `this` 或配 `pureDataPattern`。\n- 每次输入框 `onInput` 都 `setData` 整个表单对象，长表单打字都卡；应只更新当前字段路径，或先写 `this` 在失焦/提交时一次性同步。\n- 在 `setData` 的完成回调里又触发新的 `setData` 形成链式调用，遇到 observers / 数据联动时容易放大成更新风暴，批量更新应合并成一次。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> setData 常见问题：频繁调用、大数据量、嵌套对象全量更新、高频事件 setData、读取 DOM 时机、无关数据污染、列表无 key。优化要合并、路径更新、分页虚拟列表、节流、nextTick、数据分离、用 key。\n\n---\n\n<a id=\"FB-45-PE-A-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-007"
+    },
+    {
+      "id": "FB-45-PE-A-008",
+      "title": "微信小程序的渲染层和逻辑层通信优化有哪些？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "通信",
+        "优化",
+        "双线程"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明如何优化小程序渲染层和逻辑层之间的通信性能。",
+      "answer": "通信优化方法：\n\n1. **减少 setData 次数**\n   - 合并数据更新，避免连续调用。\n\n2. **减少 setData 数据量**\n   - 只传视图需要的数据。\n   - 避免传递大对象和整个列表。\n\n3. **使用纯数据字段**\n   - `pureDataPattern` 让某些字段不触发视图更新。\n   - 适合纯逻辑数据。\n\n4. **使用 observers 谨慎**\n   - observers 可能引发连锁更新。\n   - 避免复杂计算和频繁触发。\n\n5. **合理使用自定义组件**\n   - 组件隔离渲染范围，减少全页面重渲染。\n   - 但组件过多会增加通信节点。\n\n6. **避免跨层通信**\n   - 父子组件通过 properties 和事件通信。\n   - 少用全局事件总线。\n\n7. **减少节点数量**\n   - 复杂 WXML 结构增加渲染和通信成本。\n   - 简化模板，减少嵌套。\n\n8. **使用 WXSS 变量**\n   - 部分动画和样式变化可用 CSS 变量或 transition，不通过 setData。\n\n9. **延迟非关键更新**\n   - 首屏关键数据优先，其他数据延迟更新。\n\n10. **利用 nextTick**\n    - 批量更新后在 nextTick 中读取最新视图状态。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 拿全局 EventBus 当父子组件通信的主方式，事件名冲突、组件 `detached` 后忘记 `off` 导致同一回调被重复注册、重复弹窗，且数据流向完全不可追踪；父子通信应优先 properties + triggerEvent。\n- 在 observers 里对被监听的字段再次 `setData`，形成\"变更→observer→setData→再变更\"的死循环或级联更新，页面直接卡死。\n- 能用 CSS transition / WXS 解决的动画，改成 JS 定时器逐帧 `setData` 驱动，把渲染压力全压到跨线程通信上。\n- `pureDataPattern` 正则写得太宽，把需要渲染的字段也标记成纯数据，结果视图永远不更新还以为是框架 bug。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 通信优化要减少 setData 次数和数据量，用纯数据字段，谨慎用 observers，合理拆分组件，避免跨层通信，减少节点，用 CSS 做动画，延迟非关键更新，用 nextTick。\n\n---\n\n<a id=\"FB-45-PE-A-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-008"
+    },
+    {
+      "id": "FB-45-PE-A-009",
+      "title": "微信小程序如何做图片资源优化？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "图片",
+        "优化",
+        "资源"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中图片资源的优化策略。",
+      "answer": "小程序图片优化策略：\n\n1. **压缩图片**\n   - 使用 TinyPNG、ImageOptim 等工具压缩。\n   - 平衡画质和体积。\n\n2. **使用合适格式**\n   - WebP 比 JPG/PNG 体积小很多。\n   - 小程序支持 WebP，优先使用。\n\n3. **CDN 加速**\n   - 图片放 CDN，就近分发。\n   - 配置合适的缓存策略。\n\n4. **懒加载**\n   - 使用 `image` 组件的 `lazy-load` 属性。\n   - 长列表和瀑布流必须懒加载。\n\n5. **响应式图片**\n   - 根据屏幕宽度加载不同尺寸图片。\n   - 使用图片服务裁剪参数生成合适尺寸。\n\n6. **占位图**\n   - 加载前显示占位图或骨架屏。\n   - 提升 perceived performance。\n\n7. **雪碧图/图标字体**\n   - 小图标合并为雪碧图或使用 iconfont。\n   - 减少请求数。\n\n8. **避免 base64**\n   - base64 图片会增加包体积和解析成本。\n   - 只在极小图标时考虑。\n\n9. **预加载关键图片**\n   - 对首屏关键图片提前加载。\n\n10. **回收不可见图片**\n    - 长列表中离开可视区的图片资源及时释放。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把几 MB 的本地大图直接打进代码包，主包迅速逼近 2MB 上限；除极小图标外图片应全部上 CDN，包内只留必要占位图。\n- 用 base64 内联大图到 wxml/wxss，体积膨胀约 33% 且阻塞 WXML 解析，base64 只适合 <1KB 的极小图标。\n- 长列表/瀑布流不开 `lazy-load`，一屏渲染瞬间并发拉起上百个图片下载，挤占接口请求并发并造成滚动白图。\n- CDN 图片域名忘记配置进 `downloadFile` 合法域名白名单（或工具里勾了\"不校验合法域名\"掩盖了问题），真机发布后图片全部加载失败。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 图片优化要压缩、用 WebP、放 CDN、懒加载、响应式尺寸、占位图、小图标合并、避免 base64、预加载关键图、长列表回收不可见图片。\n\n---\n\n<a id=\"FB-45-PE-A-010\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-009"
+    },
+    {
+      "id": "FB-45-PE-A-010",
+      "title": "微信小程序如何做网络请求优化？",
+      "type": "PE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "网络请求",
+        "优化",
+        "性能"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中网络请求的优化策略。",
+      "answer": "网络请求优化策略：\n\n1. **合并请求**\n   - 将多个小请求合并为一次批量请求。\n   - 减少 HTTP 连接和通信开销。\n\n2. **并行请求**\n   - 无依赖的请求同时发起，避免串行等待。\n   - 使用 Promise.all。\n\n3. **缓存策略**\n   - 合理利用 storage 缓存不常变数据。\n   - 配置 HTTP 缓存头。\n\n4. **数据压缩**\n   - 后端返回 JSON 开启 gzip/brotli 压缩。\n   - 减少传输体积。\n\n5. **请求去重**\n   - 相同请求在 pending 状态时复用结果。\n   - 避免重复请求。\n\n6. **预加载**\n   - 预测用户行为，提前请求可能需要的接口。\n\n7. **分页加载**\n   - 列表数据分页返回，避免一次性大数据。\n\n8. **接口精简**\n   - 后端接口只返回前端需要的数据字段。\n   - 避免 over-fetching。\n\n9. **失败重试**\n   - 弱网环境下合理重试，提升成功率。\n   - 注意重试次数和间隔。\n\n10. **监控**\n    - 监控接口耗时、成功率、错误率。\n    - 针对性优化慢接口。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- `onLoad` 里把五六个无依赖的接口串行 await，首屏耗时等于所有接口 RTT 之和；应并行（Promise.all）或按首屏优先级分层加载。\n- 失败重试不做退避和上限，弱网下每次失败立即重发形成重试风暴，叠加 `wx.request` 最多 10 个并发的限制，把正常请求全部堵在队列里。\n- 每次进页面都全量拉取不常变的数据（配置、分类、字典），不做 storage 缓存和 ETag/版本号增量，白白消耗带宽和首屏时间。\n- 把域名配进白名单后只在开发者工具勾选\"不校验合法域名\"下测试通过，发布后真机 HTTPS/证书问题爆发（如 TLS 版本、证书链不完整），上线前必须真机全量验证。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 网络请求优化要合并请求、并行无依赖请求、缓存、数据压缩、请求去重、预加载、分页、接口精简、失败重试、监控慢接口。\n\n---\n\n<a id=\"FB-45-SC-P-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-PE-A-010"
+    },
+    {
+      "id": "FB-45-SC-P-008",
+      "title": "微信小程序如何实现一个复杂的表单页面？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "表单",
+        "复杂",
+        "实现"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明在微信小程序中实现一个字段多、校验复杂、可动态增删的表单页面的方案。",
+      "answer": "复杂表单实现方案：\n\n1. **数据结构设计**\n   - 用对象存储表单数据，字段名与表单字段对应。\n   - 动态表单项用数组管理。\n\n2. **组件化**\n   - 将通用表单项封装为自定义组件。\n   - 如 FormInput、FormPicker、FormUploader。\n   - 组件内部处理展示和基础校验。\n\n3. **表单校验**\n   - 使用校验库（如 async-validator）或自研校验规则引擎。\n   - 支持字段级校验和表单级校验。\n   - 实时校验与提交校验结合。\n\n4. **动态增删**\n   - 动态项用数组 + 索引管理。\n   - 增删时更新数组并 setData。\n   - 注意 key 的唯一性。\n\n5. **性能优化**\n   - 表单项过多时考虑分页或分组展示。\n   - 避免每次输入都 setData 整个表单。\n   - 可用防抖或只更新当前字段。\n\n6. **数据持久化**\n   - 支持草稿自动保存到 storage。\n   - 防止用户误操作丢失数据。\n\n7. **提交处理**\n   - 提交前全量校验。\n   - 失败时滚动到第一个错误项。\n   - 提交中禁用按钮防止重复提交。\n\n8. **可复用架构**\n   - 抽象表单配置，用 JSON 描述字段、类型、校验规则。\n   - 渲染引擎根据配置生成表单。\n\n示例：\n```js\nformData: {\n  name: '',\n  contacts: [{ name: '', phone: '' }] // 动态数组\n}\n```",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 每个输入框 `onInput` 都 `setData` 整个 formData 对象，50+ 字段的表单打字明显掉帧；应只按路径更新当前字段（`setData({ 'form.name': v })`），或先写内存、失焦时同步。\n- 动态增删的表单项用 index 做 `wx:key`，删除中间一项后后续项被复用，输入内容和校验状态整体错位；必须为每项生成稳定唯一 id。\n- 所有校验堆到提交时一次性报十几个错，不逐项定位不滚动到首个错误项，用户在长表单里根本找不到错在哪；应实时校验 + 提交时聚焦第一个错误。\n- 不做草稿持久化，用户切到后台小程序被回收，重进后填了半小时的数据全丢；关键表单应节流写入 storage 并在 `onLoad` 时恢复。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 复杂表单要设计好数据结构，组件化表单项，用校验库，动态数组管理增删，性能上用防抖和字段级更新，草稿持久化，提交前全量校验并滚动到错误项，可抽象为配置驱动表单。\n\n---\n\n<a id=\"FB-45-SC-P-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-P-008"
+    },
+    {
+      "id": "FB-45-SC-P-009",
+      "title": "微信小程序如何做状态管理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "状态管理",
+        "全局",
+        "数据"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中常见的状态管理方案及其适用场景。",
+      "answer": "小程序状态管理方案：\n\n1. **全局变量 / App globalData**\n   - 适合简单全局状态，如用户信息、配置。\n   - 缺点：无响应式，需手动同步。\n\n2. **页面间传参**\n   - URL query、eventChannel、getCurrentPages。\n   - 适合简单跨页面通信。\n\n3. **Storage**\n   - 适合持久化数据，如登录态、用户偏好。\n   - 注意容量和敏感信息。\n\n4. **MobX / Redux 类库**\n   - 适合中大型应用。\n   - 提供响应式、可预测的状态管理。\n   - 如 mobx-miniprogram、redux-miniprogram。\n\n5. **自研状态管理**\n   - 基于发布订阅或 EventBus。\n   - 适合团队有特定需求时。\n\n6. **Hooks/Composition API**\n   - 跨端框架中可用响应式 API。\n   - 如 Taro 3 配合 React/Vue 的状态管理。\n\n选择建议：\n- 小型项目：globalData + Storage 足够。\n- 中大型项目：使用 MobX 等成熟方案或自研。\n- 跨端项目：根据框架选择 React/Vue 生态方案。\n\n注意事项：\n- 避免全局状态滥用，导致数据流混乱。\n- 状态变更要有明确来源和监听机制。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 `App.globalData` 当响应式状态库用：改了 globalData 期待各页面自动刷新，实际它完全无响应式，结果数据变了视图没变，只好在各个 `onShow` 里手动同步，维护成本爆炸。\n- EventBus 订阅后页面 `onUnload` 时忘记 `off`，同一监听器反复注册，出现\"弹窗弹两次、接口请求发两份\"的经典 bug。\n- 拿 storage 当运行态状态库，高频读写走同步 IO 阻塞逻辑层，还忽略了 storage 跨启动持久但不可做响应式订阅的定位。\n- 小项目一上来就引 Redux + 中间件全家桶，为一个用户信息字段付出几十 KB 包体积和一套模板代码；状态方案应随复杂度渐进升级。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序状态管理有 globalData、页面传参、Storage、MobX/Redux、自研、跨端框架方案。小项目用 globalData 加 Storage，中大型用 MobX 或自研。避免滥用全局状态。\n\n---\n\n<a id=\"FB-45-SC-P-010\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-P-009"
+    },
+    {
+      "id": "FB-45-SC-P-010",
+      "title": "微信小程序如何实现支付功能？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "支付",
+        "wx.requestPayment",
+        "安全"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序支付功能的完整流程和前端注意事项。",
+      "answer": "微信小程序支付流程：\n\n1. **用户下单**\n   - 前端将商品信息、数量等传给后端。\n\n2. **后端创建订单**\n   - 后端调用微信支付统一下单接口。\n   - 获取 prepay_id。\n\n3. **后端生成支付参数**\n   - 用 prepay_id 生成 `timeStamp`、`nonceStr`、`package`、`signType`、`paySign`。\n   - 返回给前端。\n\n4. **前端调起支付**\n   - 调用 `wx.requestPayment({...})`。\n   - 用户完成支付操作。\n\n5. **支付结果处理**\n   - `success`/`fail`/`complete` 回调。\n   - 最终支付结果以服务端异步通知为准。\n\n6. **后端校验并通知**\n   - 微信支付回调通知后端。\n   - 后端更新订单状态，通知前端。\n\n前端注意事项：\n- 支付参数必须由后端生成，前端不能自己签名。\n- `package` 值格式为 `prepay_id=xxx`。\n- 支付回调结果不可靠，需主动查询订单状态或等待服务端通知。\n- 注意处理用户取消支付、支付失败等情况。\n- 支付功能需先开通微信支付商户号并配置。\n\n安全：\n- 所有敏感操作在后端完成。\n- 前端只负责调起 SDK。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 前端拿到 prepay_id 后自己组装 `paySign` 签名——签名必须用商户 API 密钥在服务端生成，密钥进客户端等于向所有抓包者公开。\n- 把 `wx.requestPayment` 的 `success` 回调当作支付成功的最终依据直接发货；前端回调可被伪造，发货必须以微信支付的服务端异步通知（回调验签后）或主动查单结果为准。\n- 把用户取消支付（`errMsg` 含 `requestPayment:fail cancel`）当失败弹错误提示，正确做法是静默返回或引导回订单页，只有真正的失败才提示。\n- `package` 参数写成裸 prepay_id 或 JSON 对象，正确格式是字符串 `prepay_id=wx201410272009395522657a690399285100`；同时不做下单防抖，用户连点生成多笔待支付订单。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序支付：前端下单传后端，后端创建订单并调用微信统一下单，生成支付参数返回前端，前端 wx.requestPayment 调起，结果以服务端通知为准。参数必须由后端生成，前端只调 SDK。\n\n---\n\n<a id=\"FB-45-SC-P-011\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-P-010"
+    },
+    {
+      "id": "FB-45-SC-P-011",
+      "title": "微信小程序如何做版本更新处理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "专家"
+      ],
+      "tags": [
+        "微信小程序",
+        "版本更新",
+        "热更新",
+        "管理"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序的版本更新机制，以及前端如何处理新版本发布后的兼容和提示。",
+      "answer": "小程序版本更新机制：\n\n1. **微信自动更新**\n   - 微信客户端会在后台静默更新小程序代码包。\n   - 用户下次冷启动时使用新版本。\n\n2. **getUpdateManager**\n   - 小程序提供 `wx.getUpdateManager` API。\n   - 可监听新版本下载完成，提示用户重启。\n\n3. **强制更新**\n   - 新版本下载完成后，调用 `applyUpdate` 强制重启。\n   - 适合重要修复或协议变更。\n\n前端处理建议：\n\n1. **启动时检查更新**\n   ```js\n   const updateManager = wx.getUpdateManager();\n   updateManager.onCheckForUpdate(res => {\n     if (res.hasUpdate) { ... }\n   });\n   ```\n\n2. **下载完成提示**\n   - `onUpdateReady` 时提示用户重启应用。\n   - 或自动调用 `applyUpdate`。\n\n3. **更新失败处理**\n   - `onUpdateFailed` 时记录日志，提示用户稍后重试。\n\n4. **数据兼容**\n   - 新版本发布前要考虑旧版本 storage 数据兼容。\n   - 可加版本号字段，启动时做数据迁移。\n\n5. **灰度发布**\n   - 微信支持分阶段发布，先小范围验证。\n   - 发现问题及时撤回。\n\n6. **版本提示**\n   - 对不支持的新能力，低版本基础库需提示用户升级微信。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 以为新版本发布后所有用户立即生效：微信是后台静默下载、下次冷启动才切换，发布当天线上必然新旧版本并存，此时后端直接下线旧接口会造成大面积报错，接口必须做版本兼容。\n- `onUpdateReady` 后不加确认直接 `applyUpdate` 强制重启，用户填到一半的表单数据全部丢失；重要但非强制的更新应弹窗让用户选择时机。\n- 新版本改了 storage 数据结构（字段改名、格式变化）却没做版本迁移，老用户升级后读到旧格式直接崩溃；storage 应带版本号并在启动时迁移。\n- `onUpdateFailed` 没有任何兜底和日志，弱网用户反复下载失败永远停在旧版，且问题无从排查。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序微信会自动更新，前端可用 getUpdateManager 检查更新、提示重启或强制更新。启动时检查，下载完成提示，失败处理，注意 storage 数据兼容，用灰度发布，低版本基础库提示升级微信。\n\n---\n\n<a id=\"FB-45-SE-A-008\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SC-P-011"
+    },
+    {
+      "id": "FB-45-SE-A-008",
+      "title": "微信小程序有哪些常见安全漏洞及防护措施？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "安全",
+        "漏洞",
+        "防护"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序中常见的安全风险和前端防护措施。",
+      "answer": "小程序常见安全风险及防护：\n\n1. **XSS**\n   - 风险：渲染用户输入时执行恶意脚本。\n   - 防护：框架默认转义，避免使用 `rich-text` 渲染不可信 HTML；对用户输入做过滤。\n\n2. **敏感信息泄露**\n   - 风险：代码中硬编码 appid、secret、token。\n   - 防护：敏感信息放在后端，前端不存储长期有效 token。\n\n3. **接口未授权访问**\n   - 风险：接口缺乏身份校验。\n   - 防护：后端校验用户身份和权限，前端仅做体验层校验。\n\n4. **数据篡改**\n   - 风险：用户篡改本地数据影响业务。\n   - 防护：关键数据校验放在后端，前端数据不可信。\n\n5. **第三方依赖漏洞**\n   - 风险：npm 包或插件有安全漏洞。\n   - 防护：定期扫描依赖，审查第三方代码。\n\n6. **CSRF**\n   - 风险：跨站请求伪造。\n   - 防护：关键操作加 token 或二次验证，后端校验来源。\n\n7. **反编译风险**\n   - 风险：小程序代码可被反编译。\n   - 防护：核心逻辑放后端，前端只做展示和交互。\n\n8. **滥用权限**\n   - 风险：过度申请用户权限。\n   - 防护：按需申请，明确告知用途。\n\n安全原则：前端不可信，关键校验和逻辑放在后端。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用 `rich-text` 渲染服务端下发的未过滤富文本（含用户生成内容），其中夹带恶意节点或 `javascript:` 链接，富文本接入前必须在服务端做白名单过滤。\n- 把 `AppSecret`、支付商户密钥、加解密盐值硬编码进代码包，wxapkg 解包后直接泄露；任何密钥类信息只允许出现在服务端。\n- 价格、库存、优惠券门槛等关键业务校验只在前端做，抓包改参后 0 元下单、无限领券；前端校验只做体验，最终裁决必须在服务端。\n- 误以为小程序跑在沙箱里就\"天然安全\"，忽略代码可反编译、请求可抓包重放、storage 可被改写的现实，敏感接口照样需要签名、防重放和频控。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序常见安全风险有 XSS、敏感信息泄露、接口未授权、数据篡改、依赖漏洞、CSRF、反编译、滥用权限。防护措施包括框架转义、敏感信息放后端、后端校验权限、定期扫描依赖、按需申请权限。前端不可信，关键逻辑在后端。\n\n---\n\n<a id=\"FB-45-SE-A-009\"></a>",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SE-A-008"
+    },
+    {
+      "id": "FB-45-SE-A-009",
+      "title": "微信小程序如何防止代码被反编译后泄露业务逻辑？",
+      "type": "SE",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "45",
+      "domainName": "小程序",
+      "domainIds": [
+        "45"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "微信小程序",
+        "反编译",
+        "代码保护",
+        "安全"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明微信小程序代码反编译风险及前端防护策略。",
+      "answer": "小程序反编译风险：\n- 小程序代码包可被解压和反编译。\n- 业务逻辑、接口地址、密钥可能泄露。\n\n防护策略：\n\n1. **核心逻辑后移**\n   - 把核心算法、敏感逻辑放在服务端。\n   - 前端只负责展示和简单交互。\n\n2. **不硬编码敏感信息**\n   - appid、secret、token、加密 key 不要写在前端。\n   - 接口地址可配置，但关键校验在后端。\n\n3. **代码混淆**\n   - 使用 webpack 等构建工具进行代码混淆和压缩。\n   - 增加反编译后阅读难度。\n\n4. **接口安全**\n   - 接口请求签名、防重放、频率限制。\n   - 即使接口地址泄露，也无法直接调用。\n\n5. **加密敏感数据**\n   - 必须存储在本地的敏感数据加密。\n   - 如用户 token 可配合后端校验。\n\n6. **合法合规**\n   - 不存储用户敏感信息到本地。\n   - 遵守数据安全和隐私法规。\n\n7. **监控异常**\n   - 监控接口异常调用、爬虫行为。\n   - 及时发现和封禁。\n\n注意：没有绝对防反编译的方法，关键是让反编译后的代码价值最小化。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 以为构建时的压缩混淆就能\"防住\"反编译——wxapkg 解包工具可直接还原目录结构和可读源码，混淆只是提高阅读成本，不构成安全边界。\n- 把 AES/RSA 密钥、接口签名盐值写在前端代码里配合\"加密传输\"，攻击者解包后拿到同样的密钥和算法，加密形同虚设。\n- 把核心风控和业务规则（抽奖概率、优惠券门槛、价格计算）放在前端判断，改包后直接绕过；这类逻辑必须服务端裁决。\n- 依赖\"隐藏入口\"做安全（如不展示的管理页面、未公开的调试接口），接口本身无鉴权，解包后入口一览无遗；安全必须靠接口鉴权而非入口隐蔽。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 小程序代码可被反编译，防护策略是核心逻辑后移，不硬编码敏感信息，代码混淆，接口签名和频率限制，加密本地敏感数据，合规存储，监控异常。没有绝对防反编译，关键是降低泄露价值。\n\n---",
+      "sourceFile": "by-domain/45-mini-program.md",
+      "url": "/interview-bank/by-domain/45-mini-program#FB-45-SE-A-009"
+    }
+  ]
+}

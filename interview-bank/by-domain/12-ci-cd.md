@@ -3521,7 +3521,7 @@ AWS 信任策略中限制 `token.actions.githubusercontent.com` 的 subject 为�
 
 ---
 
-## 架构题（68 道）{#architect}
+## 架构题（23 道）{#architect}
 
 <a id="FB-12-SD-R-001"></a>
 ### FB-12-SD-R-001：如何设计基于 GitOps 的前端持续交付系统？

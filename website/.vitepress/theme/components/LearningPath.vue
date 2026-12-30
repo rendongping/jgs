@@ -40,6 +40,8 @@
       </div>
     </div>
 
+    <StudyPlan :domains="currentRouteDomains" />
+
     <div v-if="currentRoute" class="path-detail">
       <h4>{{ currentRoute.name }}</h4>
       <p>{{ currentRoute.description }}</p>
@@ -72,6 +74,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
+import StudyPlan from './StudyPlan.vue';
 
 const routes = [
   {
@@ -230,8 +233,12 @@ const ratedCount = computed(() => Object.keys(ratings.value).length);
 const quizHistory = computed(() => data.value?.quizHistory || []);
 
 const currentRoute = computed(() => {
-  return routes.find(r => r.id === selectedRoute.value);
+  return routes.find(route => route.id === selectedRoute.value);
 });
+const currentRouteDomains = computed(() =>
+  currentRoute.value?.levels.flatMap(level => level.domains) || []
+);
+
 
 const recommendations = computed(() => {
   const list = [];

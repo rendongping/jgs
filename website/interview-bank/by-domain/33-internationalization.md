@@ -2405,7 +2405,7 @@ i18next.use(HttpBackend).init({
   fallbackLng: { 'zh-Hant': ['zh-Hans', 'en'], default: ['en'] },
   ns: ['common'],               // 首屏只带 common
   defaultNS: 'common',
-  backend: { loadPath: '/locales/{{lng}}/{{ns}}.{{hash}}.json' },
+  backend: { loadPath: '/locales/&#123;&#123;lng&#125;&#125;/&#123;&#123;ns&#125;&#125;.&#123;&#123;hash&#125;&#125;.json' },
 });
 // 路由进入时再 i18next.loadNamespaces('checkout')
 ```
@@ -2602,7 +2602,7 @@ i18next.use(HttpBackend).init({
 {count, plural,
   =0 {没有未读消息}
   one {1 条未读消息}
-  other {# 条未读消息}}
+  other {# 条未读消息&#125;&#125;
 ```
 
   - 类别集合随 locale 变化：英语 `one/other`；俄语 `one/few/many/other`（1 条 / 2-4 条 / 5-20 条 / 其他）；阿拉伯语 6 类（`zero/one/two/few/many/other`）；日语、中文只有 `other`。
@@ -3317,10 +3317,10 @@ new Intl.NumberFormat('zh-CN', { style: 'percent' }).format(0.35);       // "35%
 // 翻译文件：'请阅读 <link>隐私政策</link> 后勾选'
 <FormattedMessage
   id="privacy.notice"
-  values={{
+  values=&#123;&#123;
     link: (chunks) => <a href="/privacy">{chunks}</a>,  // 标签语义由代码控制
     strong: (chunks) => <strong>{chunks}</strong>,
-  }}
+  &#125;&#125;
 />
 ```
 
@@ -4202,9 +4202,9 @@ const loader = () => Promise.all([
 
 ```text
 {name}                                          // 简单插值
-{count, plural, one {# item} other {# items}}   // 复数
-{count, selectordinal, one {#st} other {#th}}   // 序数（1st/2nd/3rd）
-{gender, select, female {她} other {TA}}        // 选择
+{count, plural, one {# item} other {# items&#125;&#125;   // 复数
+{count, selectordinal, one {#st} other {#th&#125;&#125;   // 序数（1st/2nd/3rd）
+{gender, select, female {她} other {TA&#125;&#125;        // 选择
 {price, number, ::currency/EUR}                 // 数字骨架（skeleton）
 {ts, date, medium} {ts, time, short}            // 日期/时间
 ```

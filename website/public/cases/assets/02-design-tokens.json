@@ -1,0 +1,55 @@
+{
+  "global": {
+    "color": {
+      "blue-500": "#1677ff",
+      "green-500": "#52c41a",
+      "red-500": "#ff4d4f",
+      "gray-50": "#fafafa",
+      "gray-900": "#1f1f1f"
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "16px"
+    }
+  },
+  "alias": {
+    "color": {
+      "primary": "{global.color.blue-500}",
+      "success": "{global.color.green-500}",
+      "danger": "{global.color.red-500}",
+      "surface": "{global.color.gray-50}",
+      "text": "{global.color.gray-900}"
+    },
+    "space": {
+      "control-gap": "{global.spacing.md}",
+      "page-padding": "{global.spacing.lg}"
+    }
+  },
+  "component": {
+    "button": {
+      "primary-bg": "{alias.color.primary}",
+      "primary-text": "#ffffff",
+      "danger-bg": "{alias.color.danger}",
+      "radius": "{global.radius.sm}",
+      "padding-inline": "{global.spacing.md}",
+      "padding-block": "{global.spacing.sm}"
+    },
+    "card": {
+      "background": "#ffffff",
+      "radius": "{global.radius.md}",
+      "padding": "{alias.space.page-padding}"
+    },
+    "table": {
+      "header-background": "{alias.color.surface}",
+      "row-gap": "{global.spacing.sm}"
+    }
+  }
+}

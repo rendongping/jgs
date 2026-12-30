@@ -3570,7 +3570,7 @@ turbo run dev --filter=@scope/web...
 **口头回答版**：
 把 Monorepo 分成 apps、features、ui、shared、config 几层，规定谁可以依赖谁。比如 apps 能依赖下面所有层，features 不能依赖 apps 和其他 features。用 Nx module boundaries 或自定义 CI 脚本自动校验。PR 里新增跨层依赖需要审批，每月做依赖审计，同时保留合理的例外机制。
 
-## 架构题（70 道）{#architect}
+## 架构题（15 道）{#architect}
 
 <a id="FB-11-SD-R-001"></a>
 ### FB-11-SD-R-001：设计一个大型前端 Monorepo 的整体架构。

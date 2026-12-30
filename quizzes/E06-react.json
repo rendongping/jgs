@@ -17,8 +17,8 @@
       ],
       "options": [
         "HTML 字符串",
-        "React.createElement 调用",
         "DOM 节点",
+        "React.createElement 调用",
         "CSS 样式"
       ]
     },
@@ -36,10 +36,10 @@
         "usestate"
       ],
       "options": [
-        "当前状态和一个用于更新状态的函数",
         "一个固定值",
         "DOM 引用",
-        "生命周期方法"
+        "生命周期方法",
+        "当前状态和一个用于更新状态的函数"
       ]
     },
     {
@@ -55,8 +55,8 @@
         "props"
       ],
       "options": [
-        "组件内部可变",
         "只读的，由父组件传入",
+        "组件内部可变",
         "全局状态",
         "直接修改后会触发渲染"
       ]
@@ -111,12 +111,12 @@
         "hooks"
       ],
       "options": [
-        "useState",
         "useEffect",
         "useContext",
         "useReducer",
         "useMemo",
-        "useComponent"
+        "useComponent",
+        "useState"
       ]
     },
     {
@@ -155,8 +155,8 @@
       "options": [
         "替代 useState",
         "缓存函数引用",
-        "当 props 未变化时跳过组件重渲染",
-        "处理副作用"
+        "处理副作用",
+        "当 props 未变化时跳过组件重渲染"
       ]
     },
     {
@@ -206,8 +206,8 @@
         "context"
       ],
       "options": [
-        "替代所有状态管理",
         "跨层级传递数据而无需逐层传递 props",
+        "替代所有状态管理",
         "直接操作 DOM",
         "实现服务端路由"
       ]
@@ -225,8 +225,8 @@
         "hooks"
       ],
       "options": [
-        "以 use 开头",
         "以 hook 开头",
+        "以 use 开头",
         "大写字母开头即可",
         "没有特殊约定"
       ]
@@ -245,8 +245,8 @@
       ],
       "options": [
         "阻塞主线程直到渲染完成",
-        "渲染工作可中断以提升响应性",
         "禁用所有副作用",
+        "渲染工作可中断以提升响应性",
         "一次性渲染整个应用"
       ]
     },
@@ -287,9 +287,9 @@
       ],
       "options": [
         "useLayoutEffect 在浏览器绘制之后异步执行",
-        "useLayoutEffect 在 DOM 变更后同步执行、在绘制前完成",
         "useLayoutEffect 只运行一次",
-        "useLayoutEffect 不能返回清理函数"
+        "useLayoutEffect 不能返回清理函数",
+        "useLayoutEffect 在 DOM 变更后同步执行、在绘制前完成"
       ]
     }
   ]

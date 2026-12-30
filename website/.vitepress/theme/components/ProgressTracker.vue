@@ -26,7 +26,7 @@ const props = defineProps({
   }
 });
 
-const { completedCount: dataCompletedCount, resetData } = useLearningData();
+const { completedCount: dataCompletedCount, resetCompletedDomains } = useLearningData();
 const localCompleted = ref(0);
 
 const completedCount = computed(() => dataCompletedCount.value || localCompleted.value);
@@ -49,7 +49,7 @@ function updateLocal() {
 }
 
 function resetProgress() {
-  resetData();
+  resetCompletedDomains();
   localCompleted.value = 0;
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('progress-updated'));

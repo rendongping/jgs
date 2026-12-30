@@ -796,6 +796,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://jgs.rendongping.com/resources/contributing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jgs.rendongping.com/resources/glossary</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -807,6 +812,11 @@
   </url>
   <url>
     <loc>https://jgs.rendongping.com/resources/resources</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jgs.rendongping.com/resources/style-guide</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

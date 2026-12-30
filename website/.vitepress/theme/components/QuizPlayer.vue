@@ -152,7 +152,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
 
 const domains = [
@@ -222,6 +222,14 @@ const quizState = ref({
   correctCount: 0,
 });
 
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search);
+  const domain = params.get('domain');
+  if (domain && domains.some(item => item.id === domain)) selectedDomain.value = domain;
+  const requestedCount = Number(params.get('count'));
+  if ([5, 10, 15, 20].includes(requestedCount)) questionCount.value = requestedCount;
+});
+
 const currentQuestion = computed(() => quizState.value.questions[currentIndex.value] || {});
 const progressPercent = computed(() => {
   if (!quizState.value.questions.length) return 0;
@@ -271,20 +279,23 @@ async function startQuiz() {
       const data = await res.json();
       allQuestions = (data.questions || []).map(q => ({ ...q, domainId: data.domainId, domainName: data.domainName }));
     } else {
-      const files = domains.map(d => `/quizzes/${d.id}.json`);
-      const results = await Promise.all(files.map(f => fetch(f).then(r => r.json()).catch(() => ({ questions: [] }))));
-      results.forEach(data => {
-        const qs = (data.questions || []).map(q => ({ ...q, domainId: data.domainId, domainName: data.domainName }));
-        const perDomain = Math.max(1, Math.floor(questionCount.value / domains.length));
-        allQuestions.push(...shuffle(qs).slice(0, perDomain));
-      });
+      const response = await fetch('/quizzes/index.json');
+      if (!response.ok) throw new Error('综合题库加载失败');
+      const data = await response.json();
+      allQuestions = data.questions || [];
+
     }
 
     if (!allQuestions.length) {
       throw new Error('未找到可用题目');
     }
 
-    const selected = shuffle(allQuestions).slice(0, questionCount.value);
+    const selected = shuffle(allQuestions)
+      .slice(0, questionCount.value)
+      .map(question => ({
+        ...question,
+        options: Array.isArray(question.options) ? shuffle(question.options) : question.options,
+      }));
     quizState.value = {
       started: true,
       finished: false,
@@ -381,6 +392,15 @@ function submitQuiz() {
     score,
     total: quizState.value.questions.length,
     correct,
+    attempts: quizState.value.questions.map(question => ({
+      id: question.id,
+      question: question.question,
+      domainId: question.domainId,
+      domainName: question.domainName,
+      tags: question.tags || [],
+      correct: isCorrect(question),
+      answer: userAnswer(question) ?? null,
+    })),
   };
   addQuizRecord(record);
 }

@@ -1,0 +1,1874 @@
+{
+  "domain": "53",
+  "domainName": "计算机基础",
+  "total": 55,
+  "questions": [
+    {
+      "id": "FB-53-CO-B-001",
+      "title": "什么是时间复杂度和空间复杂度？如何分析？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "时间复杂度",
+        "空间复杂度",
+        "算法分析",
+        "Big-O"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释时间复杂度和空间复杂度的概念，并说明如何分析一个算法。",
+      "answer": "时间复杂度：\n- 描述算法执行时间随输入规模增长的变化趋势。\n- 用大 O 表示法，如 O(1)、O(n)、O(n²)、O(log n)。\n\n空间复杂度：\n- 描述算法运行过程中额外占用内存随输入规模增长的变化趋势。\n- 也包括大 O 表示法。\n\n分析方法：\n\n1. **找出基本操作**\n   - 循环体、递归调用、比较操作等。\n\n2. **统计执行次数**\n   - 单层循环：O(n)。\n   - 双层嵌套循环：O(n²)。\n   - 二分查找：O(log n)。\n\n3. **忽略低阶项和常数**\n   - O(2n + 100) = O(n)。\n   - O(n² + n) = O(n²)。\n\n4. **空间分析**\n   - 变量、数组、递归栈、哈希表等。\n\n常见复杂度：\n| 复杂度 | 名称 | 示例 |\n|--------|------|------|\n| O(1) | 常数 | 数组索引访问 |\n| O(log n) | 对数 | 二分查找 |\n| O(n) | 线性 | 遍历数组 |\n| O(n log n) | 线性对数 | 快速排序平均 |\n| O(n²) | 平方 | 冒泡排序 |\n| O(2ⁿ) | 指数 | 递归穷举 |\n\n注意：\n- 时间复杂度看最坏情况或平均情况。\n- 空间复杂度关注额外空间，不包括输入本身。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把大 O 当成精确运行时间：认为 O(n) 算法在任何 n 下都比 O(n²) 快，忽略大 O 只描述增长趋势且隐去常数与低阶项，小数据量下结论可能相反。\n- 只数循环层数不看循环边界：把 `for (let i = 1; i < n; i *= 2)` 误判为 O(n)，实际是 O(log n)；把 `for (i < n) for (j < i)` 误判为 O(n²) 之外不做求和推导（实际仍是 O(n²)，但理由要会说）。\n- 分析递归时不会画递归树或用主定理，把归并排序 T(n)=2T(n/2)+O(n) 的递归误算成 O(n) 或 O(n²)。\n- 空间复杂度误把输入数据本身的占用算进去，或者漏算递归调用栈的深度（递归版二分是 O(log n) 空间而非 O(1)）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 时间复杂度看执行时间随输入增长，空间复杂度看额外内存。用大 O 表示，分析时找基本操作统计次数，忽略低阶和常数。常见 O(1)、O(log n)、O(n)、O(n²) 等。\n\n---\n\n<a id=\"FB-53-CO-B-002\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-001"
+    },
+    {
+      "id": "FB-53-CO-B-002",
+      "title": "数组和链表有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "数组",
+        "链表",
+        "顺序存储",
+        "链式存储"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请比较数组和链表在存储结构、访问、插入删除等方面的差异。",
+      "answer": "| 维度 | 数组 | 链表 |\n|------|------|------|\n| 存储 | 连续内存 | 离散节点，通过指针连接 |\n| 访问 | 随机访问 O(1) | 顺序访问 O(n) |\n| 插入/删除 | O(n)（需要移动元素） | O(1)（已知前驱） |\n| 扩容 | 通常需要重新分配 | 动态分配 |\n| 缓存友好 | 好 | 差 |\n| 适用 | 读多写少、已知长度 | 写多读少、动态增长 |\n\n链表类型：单链表、双向链表、循环链表。\n\n前端应用：\n- React/Vue 的虚拟 DOM diff 类似列表操作。\n- Promise 链、LRU 缓存使用双向链表。",
+      "scoring": "- 存储结构（30%）：连续 vs 离散\n- 操作复杂度（40%）：访问、插入、删除\n- 应用场景（30%）：读多 vs 写多",
+      "mistakes": "- 认为链表插入删除总是 O(1)，忽略查找前驱的时间。\n- 忽略数组的 CPU 缓存优势。",
+      "followUps": "- 如何实现一个 LRU 缓存？\n- 数组和链表在虚拟 DOM 中如何体现？",
+      "related": "- [FB-53-CO-P-001 红黑树与 B+树](#FB-53-CO-P-001)\n- [FB-53-SD-R-003 设计实时排行榜](#FB-53-SD-R-003)",
+      "resources": "- [MDN Array](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array)",
+      "oralAnswer": "> 数组是连续内存，随机访问 O(1)，插入删除 O(n)，缓存友好；链表是离散节点，访问 O(n)，插入删除 O(1)。读多写少用数组，写多读少或动态增长用链表。前端 LRU、Promise 链常用链表。\n\n---\n\n<a id=\"FB-53-CO-B-003\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-002"
+    },
+    {
+      "id": "FB-53-CO-B-003",
+      "title": "栈和队列有什么区别？前端有哪些应用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "栈",
+        "队列",
+        "LIFO",
+        "FIFO"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释栈和队列的特性，并举例说明它们在前端开发中的应用。",
+      "answer": "- **栈（Stack）**：后进先出 LIFO。\n  - 应用：函数调用栈、浏览器历史回退、撤销操作、括号匹配、DFS。\n- **队列（Queue）**：先进先出 FIFO。\n  - 应用：任务队列（Event Loop）、消息队列、BFS、缓冲流、打印队列。\n\n特殊队列：\n- **双端队列 Deque**：两端都可进出。\n- **优先队列 Priority Queue**：按优先级出队，通常用堆实现。\n\n前端应用：\n- JS 执行栈、宏任务/微任务队列。\n- React 的 Update Queue。\n- 路由历史栈管理。",
+      "scoring": "- 特性区分（40%）：LIFO vs FIFO\n- 应用场景（40%）：函数栈、任务队列、BFS/DFS\n- 前端联系（20%）：Event Loop、路由、React Update Queue",
+      "mistakes": "- 把栈和队列混用，导致逻辑错误。\n- 认为队列只能简单 FIFO，忽略优先队列。",
+      "followUps": "- 如何用栈实现队列？\n- Event Loop 中的任务队列为什么要分宏任务和微任务？",
+      "related": "- [FB-53-CO-A-002 图的基础 BFS/DFS](#FB-53-CO-A-002)\n- [FB-01-CO-B-001 JavaScript 事件循环](#FB-01-CO-B-001)",
+      "resources": "- [MDN Event Loop](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/EventLoop)",
+      "oralAnswer": "> 栈是后进先出 LIFO，队列是先进先出 FIFO。栈用于函数调用栈、撤销、DFS；队列用于任务队列、消息队列、BFS。前端中 JS 执行栈、Event Loop、React Update Queue、路由历史都用到它们。\n\n---\n\n<a id=\"FB-53-CO-B-004\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-003"
+    },
+    {
+      "id": "FB-53-CO-B-004",
+      "title": "哈希表的工作原理是什么？如何解决冲突？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "哈希表",
+        "哈希冲突",
+        "链地址法",
+        "开放寻址法"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明哈希表的基本原理、冲突产生原因以及常见解决方法。",
+      "answer": "哈希表通过哈希函数把 key 映射到数组下标，实现近似 O(1) 的查找、插入、删除。\n\n冲突：不同 key 经哈希函数得到相同下标。\n\n解决方法：\n- **链地址法（Separate Chaining）**：每个桶存链表/树，冲突元素链在一起。\n- **开放寻址法（Open Addressing）**：冲突后按规则找下一个空位，如线性探测、二次探测、双重哈希。\n\n负载因子：\n- 元素数/桶数。过高时冲突增多，需要扩容/再哈希。\n\n前端应用：\n- JavaScript 对象/Map 底层使用哈希表。\n- Vue/React 的 key 用于快速 diff。\n- 缓存实现。",
+      "scoring": "- 原理（30%）：哈希函数、数组下标\n- 冲突解决（40%）：链地址法、开放寻址法\n- 负载因子与应用（30%）：扩容、JS Map、缓存",
+      "mistakes": "- 认为哈希表所有操作都严格 O(1)，忽略冲突严重时会退化。\n- 混淆链地址法和开放寻址法。",
+      "followUps": "- JavaScript 的 Object 和 Map 在哈希实现上有什么区别？\n- 一致性哈希如何解决普通哈希扩容的问题？",
+      "related": "- [FB-53-CO-P-002 一致性哈希](#FB-53-CO-P-002)\n- [FB-01-CO-A-001 JS Map 与 Object 区别](#FB-01-CO-A-001)",
+      "resources": "- [Wikipedia Hash Table](https://en.wikipedia.org/wiki/Hash_table)",
+      "oralAnswer": "> 哈希表用哈希函数把 key 转成数组下标，实现 O(1) 查找。冲突是两个 key 映射到同一位置。解决有链地址法，桶里挂链表或树；开放寻址法，找下一个空位。负载因子高时要扩容。前端 JS Map、对象、缓存都用哈希表。\n\n---\n\n<a id=\"FB-53-CO-B-005\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-004"
+    },
+    {
+      "id": "FB-53-CO-B-005",
+      "title": "二叉树有哪些遍历方式？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "二叉树",
+        "遍历",
+        "前序",
+        "中序",
+        "后序",
+        "层序"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明二叉树的前序、中序、后序、层序遍历方式及其实现思路。",
+      "answer": "四种遍历方式（前/中/后序的\"序\"指根节点被访问的位置）：\n\n- **前序遍历**（根 → 左 → 右）：先访问根再递归左右子树。用于复制/序列化一棵树、表达式树输出前缀表达式。\n- **中序遍历**（左 → 根 → 右）：对二叉搜索树中序遍历得到升序序列，这是 BST 最常用的性质。\n- **后序遍历**（左 → 右 → 根）：先处理子树再处理根。用于删除/释放整棵树、统计目录大小、自底向上求树高。\n- **层序遍历**（BFS）：用队列按层从上到下、从左到右访问。用于按层输出、求树的最大宽度、找离根最近的满足条件节点。\n\n递归实现（以前序为例）：\n```js\nfunction preorder(root, out = []) {\n  if (!root) return out;\n  out.push(root.val);\n  preorder(root.left, out);\n  preorder(root.right, out);\n  return out;\n}\n```\n\n迭代实现（显式栈，避免深树递归栈溢出）：\n```js\nfunction preorderIter(root) {\n  if (!root) return [];\n  const out = [], stack = [root];\n  while (stack.length) {\n    const node = stack.pop();\n    out.push(node.val);\n    // 先压右再压左，弹出顺序才是先左后右\n    if (node.right) stack.push(node.right);\n    if (node.left) stack.push(node.left);\n  }\n  return out;\n}\n```\n\n层序遍历（队列）：\n```js\nfunction levelOrder(root) {\n  if (!root) return [];\n  const out = [], queue = [root];\n  for (let head = 0; head < queue.length; head++) {\n    const node = queue[head]; // 用下标代替 shift()，出队摊还 O(1)\n    out.push(node.val);\n    if (node.left) queue.push(node.left);\n    if (node.right) queue.push(node.right);\n  }\n  return out;\n}\n```\n\n复杂度与注意：\n- 四种遍历时间均为 O(n)，每个节点恰好访问一次。\n- 空间 O(h)，h 为树高：DFS（递归或显式栈）占栈深，最坏链式树 O(n)；层序遍历占队列宽度，满二叉树最后一层约 n/2 个节点，也是 O(n)。\n- 递归代码最短但深度不可控的树会栈溢出，生产环境遍历深层树建议迭代版。\n- 进阶：Morris 遍历利用空闲右指针做线索化，可把前/中/后序空间压到 O(1)，代价是临时修改树结构。",
+      "scoring": "- 四种遍历（50%）：顺序\n- 实现方式（30%）：递归、迭代\n- 应用（20%）：BST、复制、BFS",
+      "mistakes": "- 混淆前序和中序顺序。\n- 递归转迭代时栈操作顺序错误。",
+      "followUps": "- 如何根据前序和中序序列重建二叉树？\n- Morris 遍历如何实现 O(1) 空间？",
+      "related": "- [FB-53-CO-B-008 递归与迭代](#FB-53-CO-B-008)\n- [FB-53-CO-P-001 红黑树与 B+树](#FB-53-CO-P-001)",
+      "resources": "- [LeetCode Binary Tree](https://leetcode.cn/tag/binary-tree/)",
+      "oralAnswer": "> 二叉树前序是根左右，中序是左根右，后序是左右根，层序是按层用队列。递归实现简单，迭代用栈或队列。中序遍历 BST 得有序序列，层序用于 BFS。\n\n---\n\n<a id=\"FB-53-CO-B-006\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-005"
+    },
+    {
+      "id": "FB-53-CO-B-006",
+      "title": "常见排序算法有哪些？各自特点是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "排序算法",
+        "快排",
+        "归并",
+        "堆排",
+        "稳定性"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请比较常见排序算法的时间复杂度、空间复杂度和稳定性。",
+      "answer": "| 算法 | 平均时间 | 最坏时间 | 空间 | 稳定性 |\n|------|----------|----------|------|--------|\n| 冒泡/选择/插入 | O(n²) | O(n²) | O(1) | 插入稳定 |\n| 快速排序 | O(n log n) | O(n²) | O(log n) | 不稳定 |\n| 归并排序 | O(n log n) | O(n log n) | O(n) | 稳定 |\n| 堆排序 | O(n log n) | O(n log n) | O(1) | 不稳定 |\n| 计数/基数/桶排序 | O(n+k) | O(n+k) | O(k) | 稳定 |\n\n- **稳定性**：相等元素排序后相对顺序是否改变。\n- **内部排序/外部排序**：数据是否全部在内存中。\n\n前端应用：\n- 大多数语言内置 sort 使用快排或 Timsort（稳定）。\n- 大数据量排序可放后端或 Web Worker。",
+      "scoring": "- 算法对比（50%）：时间、空间、稳定性\n- 稳定性理解（20%）：相等元素顺序\n- 选型能力（30%）：根据场景选择",
+      "mistakes": "- 认为快排一定比归并快，忽略稳定性需求。\n- 对大数据量仍用 O(n²) 排序。",
+      "followUps": "- JavaScript Array.prototype.sort 使用什么算法？\n- 如何对 1000 万条数据排序？",
+      "related": "- [FB-53-CO-A-001 排序算法深入](#FB-53-CO-A-001)\n- [FB-36-PE-A-001 前端大数据处理](#FB-36-PE-A-001)",
+      "resources": "- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/)",
+      "oralAnswer": "> 常见排序：冒泡选择插入 O(n²)，快排平均 O(n log n) 最坏 O(n²) 不稳定，归并 O(n log n) 稳定但 O(n) 空间，堆排 O(n log n) 不稳定 O(1) 空间。计数/基数适合特定数据。稳定性看相等元素相对顺序是否不变。\n\n---\n\n<a id=\"FB-53-CO-B-007\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-006"
+    },
+    {
+      "id": "FB-53-CO-B-007",
+      "title": "二分查找的适用条件和实现要点是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "二分查找",
+        "有序数组",
+        "边界条件"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明二分查找的前提条件、时间复杂度，并写出基本实现思路。",
+      "answer": "适用条件：\n- 数据必须有序。\n- 支持随机访问（数组）。\n- 通常用于查找目标值或边界。\n\n时间复杂度：O(log n)。\n\n实现要点：\n- 初始化 `left = 0, right = n - 1`。\n- 循环条件 `left <= right`。\n- 计算中间位置避免溢出：`mid = left + Math.floor((right - left) / 2)`。\n- 根据比较结果调整 left/right。\n- 注意边界：查找左边界/右边界时循环条件和更新方式不同。\n\n变形：\n- 查找第一个/最后一个等于 target 的位置。\n- 查找旋转排序数组的最小值。",
+      "scoring": "- 前提条件（30%）：有序、随机访问\n- 复杂度（20%）：O(log n)\n- 实现细节（30%）：循环条件、mid 计算、边界\n- 变形（20%）：左/右边界",
+      "mistakes": "- 在链表上使用二分查找。\n- 循环条件和边界更新不匹配，导致死循环或遗漏。",
+      "followUps": "- 如何用二分查找求平方根？\n- 旋转数组的二分查找怎么做？",
+      "related": "- [FB-53-CO-B-001 时间复杂度](#FB-53-CO-B-001)\n- [FB-53-CO-A-003 位运算技巧](#FB-53-CO-A-003)",
+      "resources": "- [LeetCode Binary Search](https://leetcode.cn/tag/binary-search/)",
+      "oralAnswer": "> 二分查找要求数据有序且能随机访问，时间 O(log n)。实现要定好左右指针，循环条件 left <= right，mid 用 left + (right-left)/2 防溢出。注意边界，左边界和右边界更新方式不同。\n\n---\n\n<a id=\"FB-53-CO-B-008\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-007"
+    },
+    {
+      "id": "FB-53-CO-B-008",
+      "title": "递归和迭代有什么区别？如何防止递归问题？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "递归",
+        "迭代",
+        "栈溢出",
+        "尾递归"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请比较递归和迭代，并说明递归可能带来的问题及优化方法。",
+      "answer": "- **递归**：函数调用自身，把问题分解为更小的子问题。\n  - 优点：代码简洁，自然适合树、分治。\n  - 缺点：调用栈开销大，深度过大导致栈溢出。\n- **迭代**：用循环和显式数据结构（栈/队列）模拟过程。\n  - 优点：空间可控，通常更高效。\n  - 缺点：代码可能更复杂。\n\n递归问题及优化：\n- **重复计算**：用记忆化（Memoization）保存子问题结果。\n- **栈溢出**：\n  - 限制递归深度。\n  - 转换为迭代。\n  - 尾递归优化（部分引擎支持）。\n- **时间复杂度高**：动态规划将递归改为自底向上。\n\n前端应用：\n- 递归：树形组件渲染、JSON 深层遍历。\n- 迭代：虚拟 DOM diff、广度优先搜索。",
+      "scoring": "- 概念区别（40%）：递归 vs 迭代\n- 递归问题（30%）：栈溢出、重复计算\n- 优化方法（30%）：记忆化、迭代、尾递归",
+      "mistakes": "- 递归没有终止条件导致死循环/栈溢出。\n- 忽略递归的重复计算问题。",
+      "followUps": "- 尾递归优化是什么？JS 引擎支持吗？\n- 递归深度过大时如何转为迭代？",
+      "related": "- [FB-53-CO-B-005 二叉树遍历](#FB-53-CO-B-005)\n- [FB-53-CO-A-004 动态规划基础](#FB-53-CO-A-004)",
+      "resources": "- [MDN Recursion](https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion)",
+      "oralAnswer": "> 递归是函数调用自身，代码简洁但可能栈溢出；迭代用循环，空间可控。递归要防止重复计算用记忆化，防止栈溢出可以转迭代或用尾递归。前端树形组件常用递归，虚拟 DOM diff 常用迭代。\n\n---",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-008"
+    },
+    {
+      "id": "FB-53-CO-A-001",
+      "title": "快速排序、归并排序、堆排序各有什么特点和适用场景？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "快排",
+        "归并",
+        "堆排",
+        "排序",
+        "分治"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请深入比较快速排序、归并排序、堆排序的原理、稳定性、适用场景。",
+      "answer": "**快速排序**：\n- 原理：选基准，把数组分为小于基准和大于基准两部分，递归排序。\n- 平均 O(n log n)，最坏 O(n²)（数组已有序）。\n- 空间 O(log n)（递归栈）。\n- 不稳定。\n- 适用：通用排序，平均性能好，cache 友好。\n- 优化：三数取中、随机 pivot、尾递归优化、小数组插入排序。\n\n**归并排序**：\n- 原理：分治法，先分成两半排序，再合并。\n- 稳定，时间 O(n log n)。\n- 空间 O(n)。\n- 适用：需要稳定性、链表排序、外部排序。\n\n**堆排序**：\n- 原理：建最大堆，每次把堆顶放到末尾，调整堆。\n- 时间 O(n log n)，空间 O(1)。\n- 不稳定。\n- 适用：内存受限、Top K 问题。\n\n选型：\n- 通用、追求平均速度：快排。\n- 需要稳定：归并。\n- 内存敏感/Top K：堆排。",
+      "scoring": "- 原理理解（30%）：分治、堆、合并\n- 复杂度与稳定性（30%）：时间、空间、稳定\n- 适用场景（30%）：通用、稳定、内存\n- 优化（10%）：快排优化",
+      "mistakes": "- 快排最坏情况未做优化。\n- 需要稳定排序时误用快排。",
+      "followUps": "- 如何用快排思想找第 K 大元素？\n- 为什么归并排序更适合链表？",
+      "related": "- [FB-53-CO-B-006 常见排序算法](#FB-53-CO-B-006)\n- [FB-53-CO-A-005 堆与优先队列](#FB-53-CO-A-005)",
+      "resources": "- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/)",
+      "oralAnswer": "> 快排选基准分治，平均 O(n log n) 不稳定，适合通用；归并分治合并，稳定但 O(n) 空间，适合链表和外部排序；堆排序建堆调整，O(1) 空间，适合内存敏感和 Top K。需要稳定用归并。\n\n---\n\n<a id=\"FB-53-CO-A-002\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-001"
+    },
+    {
+      "id": "FB-53-CO-A-002",
+      "title": "图的基础遍历 BFS 与 DFS 有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "图",
+        "BFS",
+        "DFS",
+        "广度优先",
+        "深度优先"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请比较图的 BFS 和 DFS 遍历，说明实现方式、时间复杂度和应用场景。",
+      "answer": "| 维度 | BFS | DFS |\n|------|-----|-----|\n| 数据结构 | 队列 | 栈（递归或显式栈） |\n| 遍历顺序 | 按层扩展 | 一条路走到黑再回溯 |\n| 空间复杂度 | O(V) 或 O(w)（w 为最大宽度） | O(h)（h 为深度） |\n| 适用 | 最短路径、层级关系 | 连通性、拓扑排序、全排列 |\n\n实现：\n- BFS：从起点入队，访问邻居并入队，标记已访问。\n- DFS：递归访问未访问邻居，或显式栈模拟。\n\n时间复杂度：O(V + E)。\n\n应用场景：\n- BFS：无权图最短路径、社交网络一度/二度关系、层级遍历。\n- DFS：迷宫、连通分量、拓扑排序、检测环。\n\n前端应用：\n- 依赖图解析（Webpack 模块依赖）。\n- 组件树遍历。\n- 权限菜单层级展开。",
+      "scoring": "- 数据结构（30%）：队列 vs 栈\n- 遍历顺序（30%）：层 vs 深度\n- 复杂度（20%）：O(V+E)\n- 应用（20%）：最短路径、连通性",
+      "mistakes": "- BFS/DFS 未标记已访问导致死循环。\n- 认为 DFS 一定比 BFS 省空间。",
+      "followUps": "- 如何用 DFS 检测有向图中的环？\n- BFS 在二叉树和图中实现有什么区别？",
+      "related": "- [FB-53-CO-B-003 栈和队列](#FB-53-CO-B-003)\n- [FB-53-SD-R-001 设计短链服务](#FB-53-SD-R-001)",
+      "resources": "- [LeetCode Graph](https://leetcode.cn/tag/graph/)",
+      "oralAnswer": "> BFS 用队列按层遍历，适合最短路径和层级关系；DFS 用栈或递归一路走到底再回溯，适合连通性、拓扑排序。时间都是 O(V+E)。前端依赖图解析、组件树遍历常用。\n\n---\n\n<a id=\"FB-53-CO-A-003\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-002"
+    },
+    {
+      "id": "FB-53-CO-A-003",
+      "title": "动态规划基础思想是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "动态规划",
+        "DP",
+        "最优子结构",
+        "重叠子问题"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请解释动态规划的核心思想，并说明与递归/贪心的区别。",
+      "answer": "动态规划（DP）核心：\n- **最优子结构**：大问题最优解包含子问题最优解。\n- **重叠子问题**：不同大问题会重复用到相同子问题的解。\n- **状态转移方程**：定义状态并推导转移关系。\n- **记忆化/自底向上**：避免重复计算。\n\n与递归：\n- 递归可能重复计算，DP 用表记录子问题结果。\n\n与贪心：\n- 贪心每步局部最优，不回退；DP 全局最优，会考虑所有选择。\n\n解题步骤：\n1. 定义状态。\n2. 找状态转移方程。\n3. 初始化边界。\n4. 确定遍历顺序。\n5. 可选空间优化。\n\n常见题型：\n- 背包、最长公共子序列、最长递增子序列、编辑距离、股票问题。",
+      "scoring": "- 核心思想（40%）：最优子结构、重叠子问题\n- 与递归/贪心区别（30%）：记忆化、全局最优\n- 解题步骤（30%）：状态、转移、初始化",
+      "mistakes": "- 状态定义不清晰导致转移方程写不出。\n- 混淆 DP 和贪心。",
+      "followUps": "- 0/1 背包和完全背包的状态转移有什么区别？\n- 如何对 DP 进行空间优化？",
+      "related": "- [FB-53-CO-B-008 递归与迭代](#FB-53-CO-B-008)\n- [FB-53-CO-A-006 字符串匹配](#FB-53-CO-A-006)",
+      "resources": "- [Dynamic Programming Patterns](https://leetcode.cn/discuss/general-discussion/662866/)",
+      "oralAnswer": "> 动态规划核心是最优子结构和重叠子问题。把大问题拆成子问题，子问题结果复用。与递归比它记忆化避免重复；与贪心比它追求全局最优。解题先定义状态，找转移方程，初始化边界，再确定遍历顺序。\n\n---\n\n<a id=\"FB-53-CO-A-004\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-003"
+    },
+    {
+      "id": "FB-53-CO-A-004",
+      "title": "常见的字符串匹配算法有哪些？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "字符串匹配",
+        "KMP",
+        "Rabin-Karp",
+        "BF"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请比较暴力匹配、KMP、Rabin-Karp 等字符串匹配算法的原理和复杂度。",
+      "answer": "- **暴力匹配（BF）**：\n  - 逐位比较，不匹配时主串回溯一位。\n  - 时间 O(m×n)。\n- **KMP**：\n  - 利用已匹配部分的最长相同前后缀（next 数组），避免主串回溯。\n  - 时间 O(m + n)。\n  - 适合单模式串匹配。\n- **Rabin-Karp**：\n  - 用哈希比较子串，哈希冲突时逐位验证。\n  - 平均 O(m + n)，最坏 O(m×n)。\n  - 适合多模式串匹配。\n- **Boyer-Moore / Sunday**：\n  - 从右向左比较，利用坏字符/好后缀规则跳跃。\n  - 实际文本搜索中效率很高。\n\n前端应用：\n- 文本编辑器搜索、富文本关键词高亮。\n- 路由匹配、正则表达式引擎。",
+      "scoring": "- 算法原理（40%）：BF、KMP、Rabin-Karp\n- 复杂度（30%）：时间、空间\n- 应用（30%）：单模式/多模式、文本搜索",
+      "mistakes": "- KMP 的 next 数组构建错误。\n- 忽视 Rabin-Karp 的哈希冲突处理。",
+      "followUps": "- KMP 的 next 数组和 nextval 数组有什么区别？\n- 如何实现一个文本编辑器的查找替换？",
+      "related": "- [FB-53-CO-A-003 动态规划基础](#FB-53-CO-A-003)\n- [FB-53-CO-A-006 数据库索引](#FB-53-CO-A-006)",
+      "resources": "- [KMP Algorithm](https://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm)",
+      "oralAnswer": "> 暴力匹配逐位比，O(mn)。KMP 用 next 数组避免主串回溯，O(m+n)。Rabin-Karp 用哈希，平均快但最坏 O(mn)，适合多模式。实际编辑器搜索常用 Boyer-Moore。前端用于文本高亮、路由匹配。\n\n---\n\n<a id=\"FB-53-CO-A-005\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-004"
+    },
+    {
+      "id": "FB-53-CO-A-005",
+      "title": "堆和优先队列有什么关系？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "堆",
+        "优先队列",
+        "完全二叉树",
+        "Top K"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请解释堆的数据结构，以及如何用堆实现优先队列，并举例应用。",
+      "answer": "堆：\n- 特殊的完全二叉树。\n- 大顶堆：父节点 ≥ 子节点；小顶堆：父节点 ≤ 子节点。\n- 可用数组实现，索引 i 的左右子节点为 2i+1、2i+2。\n\n优先队列：\n- 元素带有优先级，出队顺序按优先级。\n- 底层通常用堆实现，插入和弹出都是 O(log n)。\n\n操作：\n- 插入：放到末尾，向上调整（heapify-up）。\n- 弹出堆顶：交换首尾，删除尾，向下调整（heapify-down）。\n\n应用：\n- Top K 问题（维护大小为 K 的小顶堆）。\n- 合并 K 个有序数组。\n- 任务调度（优先级队列）。\n- Dijkstra 最短路径算法。",
+      "scoring": "- 堆结构（30%）：完全二叉树、数组表示\n- 优先队列实现（30%）：插入、弹出 O(log n)\n- 应用（40%）：Top K、任务调度、Dijkstra",
+      "mistakes": "- 认为堆只能找最大/最小，忽略可以动态插入删除。\n- Top K 问题选错堆类型。",
+      "followUps": "- 如何用堆找海量数据中的中位数？\n- 堆排序为什么不稳定？",
+      "related": "- [FB-53-CO-A-001 排序算法深入](#FB-53-CO-A-001)\n- [FB-53-SD-R-003 设计实时排行榜](#FB-53-SD-R-003)",
+      "resources": "- [Wikipedia Heap](https://en.wikipedia.org/wiki/Heap_(data_structure))",
+      "oralAnswer": "> 堆是完全二叉树，大顶堆父节点大于子节点，可用数组实现。优先队列通常用堆实现，插入和弹出 O(log n)。应用有 Top K、合并 K 个有序数组、任务调度、Dijkstra。Top K 问题用大小为 K 的小顶堆。\n\n---\n\n<a id=\"FB-53-CO-A-006\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-005"
+    },
+    {
+      "id": "FB-53-CO-A-006",
+      "title": "数据库索引和事务是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "数据库",
+        "索引",
+        "B+树",
+        "事务",
+        "ACID"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请说明数据库索引的作用和常见结构，以及事务的 ACID 特性。",
+      "answer": "索引：\n- 作用：加速查询，类似书的目录。\n- 常见结构：\n  - **B+ 树**：平衡树，适合范围查询和等值查询，磁盘友好。\n  - **哈希索引**：等值查询 O(1)，不支持范围查询。\n  - **全文索引**：搜索引擎场景。\n- 代价：占用存储，写操作变慢，需要维护。\n\n事务：\n- 一组操作要么全成功要么全失败。\n- **ACID**：\n  - Atomicity（原子性）：要么全做，要么全不做。\n  - Consistency（一致性）：数据完整性约束不被破坏。\n  - Isolation（隔离性）：并发事务互不干扰。\n  - Durability（持久性）：提交后数据不丢失。\n\n隔离级别：读未提交、读已提交、可重复读、串行化。\n\n前端联系：\n- 理解索引有助于优化 API 查询、避免 N+1 查询。\n- 事务保证业务操作一致性。",
+      "scoring": "- 索引（40%）：作用、B+树、哈希\n- 事务 ACID（40%）：四个特性\n- 隔离级别（20%）：读未提交到串行化",
+      "mistakes": "- 认为索引越多越好，忽略写性能。\n- 把一致性和隔离性混淆。",
+      "followUps": "- 什么情况下索引会失效？\n- 乐观锁和悲观锁有什么区别？",
+      "related": "- [FB-53-CO-P-001 红黑树与 B+树](#FB-53-CO-P-001)\n- [FB-19-CO-P-023 Node.js 数据库操作](#FB-19-CO-P-023)",
+      "resources": "- [MySQL Indexing](https://dev.mysql.com/doc/refman/8.0/en/mysql-indexes.html)",
+      "oralAnswer": "> 数据库索引加速查询，常用 B+ 树适合范围查询，哈希索引适合等值查询。事务有 ACID：原子性、一致性、隔离性、持久性。隔离级别从读未提交到串行化。索引不是越多越好，写会变慢。\n\n---\n\n<a id=\"FB-53-CO-A-007\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-006"
+    },
+    {
+      "id": "FB-53-CO-A-007",
+      "title": "位运算有哪些常见技巧？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "位运算",
+        "位掩码",
+        "异或",
+        "权限设计"
+      ],
+      "frequency": "medium",
+      "duration": "5-7 分钟",
+      "description": "请列举位运算的常见操作和应用场景。",
+      "answer": "常见位运算：\n- `&`（与）：清零特定位、判断奇偶 `(n & 1)`。\n- `|`（或）：设置标志位。\n- `^`（异或）：交换两数、找唯一出现奇数次的数。\n- `~`（取反）。\n- `<<` / `>>`：左移右移，相当于乘除 2。\n\n应用场景：\n- **权限系统**：用位掩码表示多个权限，如 `READ=1, WRITE=2, EXEC=4`。\n- **状态压缩**：用整数表示集合状态。\n- **布隆过滤器**：多个哈希函数映射到位数组。\n- **图形处理**：像素颜色通道操作。\n- **算法优化**：快速判断 2 的幂 `(n & (n-1)) === 0`。\n\n注意：\n- JavaScript 数字是 64 位浮点，位运算按 32 位有符号整数处理。\n- 有符号右移 `>>` 和无符号右移 `>>>` 区别。",
+      "scoring": "- 位运算操作（40%）：与或非异或移位\n- 应用场景（40%）：权限、状态压缩、布隆过滤器\n- 语言特性（20%）：JS 32 位处理",
+      "mistakes": "- 位运算优先级错误导致结果异常。\n- 在 JS 中对超过 32 位的数做位运算。",
+      "followUps": "- 如何用位运算实现权限的增删查？\n- 布隆过滤器的误判如何处理？",
+      "related": "- [FB-53-CO-A-003 动态规划基础](#FB-53-CO-A-003)\n- [FB-31-CO-A-005 CSP nonce 与 hash](#FB-31-CO-A-005)",
+      "resources": "- [MDN Bitwise Operators](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Bitwise_Operators)",
+      "oralAnswer": "> 位运算有与或非异或移位。应用包括权限位掩码、状态压缩、布隆过滤器、判断 2 的幂。JS 位运算按 32 位有符号整数处理。注意优先级和位数限制。\n\n---\n\n<a id=\"FB-53-CO-A-008\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-007"
+    },
+    {
+      "id": "FB-53-CO-A-008",
+      "title": "进程和线程有什么区别？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "进程",
+        "线程",
+        "并发",
+        "并行",
+        "上下文切换"
+      ],
+      "frequency": "high",
+      "duration": "5-7 分钟",
+      "description": "请比较进程和线程，包括资源分配、通信方式、切换开销等。",
+      "answer": "| 维度 | 进程 | 线程 |\n|------|------|------|\n| 资源 | 独立地址空间、代码、数据、堆栈 | 共享进程资源，独立栈和寄存器 |\n| 切换开销 | 大（需要切换页表） | 小 |\n| 通信 | IPC（管道、消息队列、共享内存、Socket） | 直接读写共享变量，需同步 |\n| 崩溃影响 | 不影响其他进程 | 可能导致整个进程崩溃 |\n| 调度单位 | 资源分配的基本单位 | CPU 调度的基本单位 |\n\n并发 vs 并行：\n- 并发：多个任务交替执行，宏观同时。\n- 并行：多个任务真正同时执行（多核）。\n\n前端联系：\n- 浏览器多进程架构（渲染进程、GPU 进程、插件进程）。\n- Web Worker 是独立线程，不阻塞主线程。\n- Node.js 单线程事件循环，可通过 cluster/worker_threads 多线程。",
+      "scoring": "- 资源与切换（30%）：地址空间、切换开销\n- 通信（30%）：IPC、共享变量\n- 并发并行（20%）：概念区分\n- 前端联系（20%）：浏览器、Worker",
+      "mistakes": "- 认为线程完全独立，忽略共享内存带来的同步问题。\n- 混淆并发和并行。",
+      "followUps": "- 浏览器为什么用多进程而不是多线程渲染？\n- Web Worker 和 SharedArrayBuffer 有什么风险？",
+      "related": "- [FB-03-CO-B-001 浏览器进程模型](#FB-03-CO-B-001)\n- [FB-36-PE-A-001 前端大数据处理](#FB-36-PE-A-001)",
+      "resources": "- [MDN Web Workers](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API)",
+      "oralAnswer": "> 进程有独立地址空间，切换开销大，通信用 IPC；线程共享进程资源，切换小，通信直接读写共享变量需同步。进程是资源分配单位，线程是调度单位。前端浏览器多进程，Web Worker 是独立线程。\n\n---",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-008"
+    },
+    {
+      "id": "FB-53-CO-P-001",
+      "title": "红黑树和 B+树各自有什么特点？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "红黑树",
+        "B+树",
+        "平衡树",
+        "数据库索引"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请比较红黑树和 B+树的结构特点、操作复杂度和应用场景。",
+      "answer": "**红黑树**：\n- 自平衡二叉搜索树，通过颜色约束保证树高 O(log n)。\n- 插入、删除、查找都是 O(log n)。\n- 实现相对复杂，但内存中效率很高。\n- 应用：Java TreeMap、C++ map、Linux 完全公平调度器。\n\n**B+树**：\n- 多路平衡搜索树，所有数据存在叶子节点，叶子节点通过指针相连。\n- 非叶子节点只存索引，降低磁盘 I/O。\n- 适合磁盘存储和范围查询。\n- 应用：数据库索引、文件系统。\n\n对比：\n| 维度 | 红黑树 | B+树 |\n|------|--------|------|\n| 节点孩子数 | 2 | 多 |\n| 存储介质 | 内存 | 磁盘 |\n| 范围查询 | 需中序遍历 | 叶子链表直接遍历 |\n| 磁盘友好 | 一般 | 优秀 |",
+      "scoring": "- 红黑树（30%）：自平衡、颜色约束、内存\n- B+树（30%）：多路、叶子链表、磁盘\n- 对比（40%）：范围查询、磁盘友好",
+      "mistakes": "- 认为红黑树适合数据库索引。\n- 混淆 B 树和 B+树（B 树数据也可在非叶子节点）。",
+      "followUps": "- 为什么数据库索引不用红黑树而用 B+树？\n- B+树在写入频繁时有什么劣势？",
+      "related": "- [FB-53-CO-A-006 数据库索引与事务](#FB-53-CO-A-006)\n- [FB-53-CO-B-004 哈希表](#FB-53-CO-B-004)",
+      "resources": "- [Wikipedia B+ Tree](https://en.wikipedia.org/wiki/B%2B_tree)",
+      "oralAnswer": "> 红黑树是自平衡二叉搜索树，内存中 O(log n) 操作，实现复杂。B+树是多路平衡树，数据全在叶子并通过链表相连，适合磁盘和范围查询。数据库索引用 B+树因为它磁盘友好、范围查询快。\n\n---\n\n<a id=\"FB-53-CO-P-002\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-001"
+    },
+    {
+      "id": "FB-53-CO-P-002",
+      "title": "一致性哈希是什么？解决了什么问题？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "一致性哈希",
+        "分布式",
+        "缓存",
+        "负载均衡"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请解释一致性哈希的原理，以及它在分布式系统中的作用。",
+      "answer": "普通取模哈希的问题：\n- 用 `hash(key) % N` 定位节点，N 一旦变化，几乎所有 key 的映射都会改变：缓存集群从 3 台扩到 4 台，约 75%（1 − 3/4）的 key 需要迁移，瞬间引发大面积缓存失效、请求全部打到后端，形成\"缓存雪崩\"式冲击。\n\n一致性哈希原理：\n- 把哈希函数的输出空间首尾相接构成一个环（如 0 ~ 2³²−1）。\n- 节点按 hash(IP/节点 ID) 映射到环上；key 同样哈希到环上，沿顺时针找到的第一个节点即为其归属节点。\n- 增加或删除一个节点只影响环上相邻区间内的 key：平均仅约 1/N 的 key 需要重新映射，其余全部保持不变，扩缩容的迁移成本从\"全量\"降为\"局部\"。\n\n数据倾斜与虚拟节点：\n- 节点较少时，节点在环上的落点不均匀，可能出现某一个节点承担大半 key 的倾斜。\n- 解法是为每个物理节点派生多个虚拟节点（如对 \"node1#1\" ~ \"node1#150\" 分别哈希），打散到环上使统计分布趋于均匀；虚拟节点越多越均匀，但路由表元数据与维护成本随之上升。\n\n工程实例与边界：\n- 典型应用：Memcached 客户端 ketama 算法、Dynamo/Cassandra 的数据分区、Nginx upstream 的 consistent hash 负载均衡。\n- 注意 Redis Cluster 用的不是一致性哈希，而是 16384 个哈希槽（hash slot）的预分片：`CRC16(key) mod 16384` 定位槽，扩容以槽为单位在节点间迁移——这是与一致性哈希并列的另一种\"减少迁移\"思路，面试中常被混淆。\n- 与范围分片对比：一致性哈希扩缩容迁移量小、路由 O(log N)，但不保序、不支持范围扫描；范围分片保序、便于区间查询，但容易因自增 ID/时间戳产生热点，需要手动再均衡。",
+      "scoring": "- 问题理解（30%）：普通哈希扩容问题\n- 原理（40%）：哈希环、顺时针映射\n- 虚拟节点与应用（30%）：数据倾斜、缓存、负载均衡",
+      "mistakes": "- 认为一致性哈希完全不需要数据迁移。\n- 不使用虚拟节点导致数据倾斜。",
+      "followUps": "- 一致性哈希和范围分片各适合什么场景？\n- 虚拟节点数量如何选择？",
+      "related": "- [FB-53-CO-B-004 哈希表](#FB-53-CO-B-004)\n- [FB-53-SD-R-002 设计秒杀系统](#FB-53-SD-R-002)",
+      "resources": "- [Consistent Hashing](https://en.wikipedia.org/wiki/Consistent_hashing)",
+      "oralAnswer": "> 一致性哈希把节点和 key 放到一个哈希环上，key 顺时针找第一个节点。这样增删节点只影响附近 key，大部分缓存不失效。用虚拟节点解决数据倾斜。常用于分布式缓存、负载均衡和分片。\n\n---\n\n<a id=\"FB-53-CO-P-003\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-002"
+    },
+    {
+      "id": "FB-53-CO-P-003",
+      "title": "垃圾回收机制有哪些常见策略？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "垃圾回收",
+        "GC",
+        "引用计数",
+        "标记清除",
+        "分代回收"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请说明常见的垃圾回收算法，以及它们的优缺点。",
+      "answer": "常见策略：\n- **引用计数**：对象被引用次数为 0 时回收。\n  - 优点：实时回收。\n  - 缺点：循环引用无法回收，计数维护有开销。\n- **标记-清除（Mark-Sweep）**：从根对象出发标记可达对象，清除未标记对象。\n  - 优点：处理循环引用。\n  - 缺点：产生内存碎片，停顿时间长。\n- **标记-整理（Mark-Compact）**：标记后将存活对象整理到一端，消除碎片。\n  - 优点：无碎片。\n  - 缺点：移动对象开销大。\n- **复制（Copying）**：将存活对象复制到另一半空间，清空原空间。\n  - 优点：无碎片。\n  - 缺点：内存利用率 50%。\n- **分代回收**：对象按存活时间分为新生代、老年代，采用不同算法。\n  - 新生代：复制算法（存活率低）。\n  - 老年代：标记-清除/整理。\n\n前端联系：\n- V8 引擎使用分代回收 + 增量标记 + 并发标记。\n- 避免内存泄漏：移除事件监听、清理定时器、避免闭包引用大对象。",
+      "scoring": "- 算法覆盖（50%）：引用计数、标记清除、复制、分代\n- 优缺点（30%）：碎片、循环引用、停顿\n- 前端联系（20%）：V8、内存泄漏",
+      "mistakes": "- 认为引用计数能处理循环引用。\n- 忽略 GC 停顿对实时应用的影响。",
+      "followUps": "- V8 的 Orinoco 垃圾回收器有哪些优化？\n- 如何排查前端内存泄漏？",
+      "related": "- [FB-03-CO-P-001 V8 垃圾回收](#FB-03-CO-P-001)\n- [FB-27-PE-P-003 前端内存优化](#FB-27-PE-P-003)",
+      "resources": "- [V8 Garbage Collection](https://v8.dev/blog/trash-talk)",
+      "oralAnswer": "> 垃圾回收策略有引用计数、标记清除、标记整理、复制、分代回收。引用计数不能处理循环引用；标记清除会产生碎片；复制无碎片但内存利用率低；分代回收按存活时间用不同算法。V8 用分代加增量标记，前端要避免内存泄漏。\n\n---\n\n<a id=\"FB-53-CO-P-004\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-003"
+    },
+    {
+      "id": "FB-53-CO-P-004",
+      "title": "事件驱动与 IO 模型有哪些？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "IO 模型",
+        "阻塞",
+        "非阻塞",
+        "多路复用",
+        "异步 IO"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请比较阻塞 IO、非阻塞 IO、IO 多路复用、信号驱动 IO、异步 IO 的特点。",
+      "answer": "IO 模型（UNIX 5 种）：\n- **阻塞 IO**：调用后一直等待数据就绪并复制完成。\n- **非阻塞 IO**：调用立即返回，需轮询数据是否就绪。\n- **IO 多路复用**：一个线程监听多个文件描述符，如 select/poll/epoll/kqueue。\n- **信号驱动 IO**：数据就绪时内核发信号通知。\n- **异步 IO**：内核完成数据复制后再通知应用，全程不阻塞。\n\n对比：\n| 模型 | 等待数据 | 数据复制 | 代表 |\n|------|----------|----------|------|\n| 阻塞 | 阻塞 | 阻塞 | 传统 socket |\n| 非阻塞 | 轮询 | 阻塞 | 少量连接 |\n| 多路复用 | 阻塞在 selector | 阻塞 | epoll、Node.js |\n| 异步 | 不阻塞 | 不阻塞 | Windows IOCP、io_uring |\n\n前端联系：\n- Node.js 事件循环基于 epoll/kqueue 多路复用。\n- 浏览器事件循环处理网络、用户事件。",
+      "scoring": "- 五种模型（50%）：阻塞、非阻塞、多路复用、信号、异步\n- 对比（30%）：等待与复制阶段\n- 前端联系（20%）：Node.js、浏览器",
+      "mistakes": "- 认为非阻塞 IO 就是异步 IO。\n- 混淆 IO 多路复用和异步 IO。",
+      "followUps": "- epoll 相比 select 的优势是什么？\n- Node.js 的异步 IO 是否真正完全异步？",
+      "related": "- [FB-19-CO-B-001 Node.js 事件循环](#FB-19-CO-B-001)\n- [FB-04-CO-A-001 HTTP 长连接](#FB-04-CO-A-001)",
+      "resources": "- [UNIX IO Models](https://notes.shichao.io/unp/ch6/)",
+      "oralAnswer": "> IO 模型分阻塞、非阻塞、IO 多路复用、信号驱动、异步。阻塞全程等；非阻塞轮询；多路复用一个线程监听多个 fd；异步全程不阻塞。Node.js 基于 epoll/kqueue 多路复用。非阻塞不等于异步。\n\n---\n\n<a id=\"FB-53-CO-P-005\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-004"
+    },
+    {
+      "id": "FB-53-CO-P-005",
+      "title": "编译原理基础对前端开发有什么帮助？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "编译原理",
+        "AST",
+        "词法分析",
+        "语法分析",
+        "Babel"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请简述编译原理中的词法分析、语法分析、AST，并说明在前端工程化中的应用。",
+      "answer": "编译过程：\n- **词法分析（Lexing）**：源代码 -> Token 流。\n- **语法分析（Parsing）**：Token 流 -> AST（抽象语法树）。\n- **语义分析**：类型检查、作用域分析。\n- **转换/优化**：遍历 AST 做变换。\n- **代码生成**：AST -> 目标代码。\n\n前端应用：\n- **Babel**：把新语法 AST 转换为兼容语法。\n- **ESLint**：基于 AST 做静态分析。TSLint 已于 2019 年宣布废弃并整体并入 ESLint（@typescript-eslint），当前 TypeScript 项目同样使用 ESLint，不应再把 TSLint 当作现役工具与 ESLint 并列。\n- **Webpack/Rollup**：AST 用于 tree-shaking、代码压缩。\n- **Prettier**：基于 AST 格式化代码。\n- **Vue/React 编译器**：模板/JSX 编译为渲染函数。\n\nAST 遍历：\n- 访问者模式（visitor），进入/离开节点时执行操作。",
+      "scoring": "- 编译过程（40%）：词法、语法、语义、生成\n- 前端应用（40%）：Babel、ESLint、打包、编译器\n- AST 遍历（20%）：访问者模式",
+      "mistakes": "- 认为编译原理只是写编译器，忽略在工程化中的广泛应用。\n- 混淆词法分析和语法分析。",
+      "followUps": "- 如何写一个简单的 Babel 插件？\n- AST 和 CST 有什么区别？",
+      "related": "- [FB-10-CO-A-001 Babel 工作原理](#FB-10-CO-A-001)\n- [FB-16-FS-B-004 Vue 编译器](#FB-16-FS-B-004)",
+      "resources": "- [Babel Plugin Handbook](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/zh-Hans/plugin-handbook.md)",
+      "oralAnswer": "> 编译原理包括词法分析生成 Token、语法分析生成 AST、语义分析、转换优化、代码生成。前端中 Babel、ESLint、Webpack、Prettier、Vue/React 编译器都用 AST。遍历 AST 常用访问者模式。\n\n---\n\n<a id=\"FB-53-CO-P-006\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-005"
+    },
+    {
+      "id": "FB-53-CO-P-006",
+      "title": "设计模式在前端有哪些常见应用？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "设计模式",
+        "单例",
+        "观察者",
+        "工厂",
+        "策略",
+        "适配器"
+      ],
+      "frequency": "medium",
+      "duration": "7-10 分钟",
+      "description": "请列举前端开发中常见的设计模式，并说明各自的应用场景。",
+      "answer": "常见模式：\n- **单例模式**：全局唯一实例，如 Redux store、Vuex store、日志对象。\n- **观察者模式/发布订阅**：事件总线、Redux 订阅、Vue 响应式系统。\n- **工厂模式**：创建组件/对象，如 React.createElement、组件库按需创建。\n- **策略模式**：不同算法可替换，如表单校验规则、图表类型切换。\n- **装饰器模式**：增强对象功能，如高阶组件 HOC、ES 装饰器。\n- **适配器模式**：统一接口，如 API 适配层、数据格式转换。\n- **代理模式**：控制对象访问，如 Vue3 Proxy、ES Proxy 缓存。\n- **命令模式**：撤销/重做、队列任务。\n- **组合模式**：树形结构，如文件系统、组件树。\n\n应用价值：\n- 提高代码复用、可维护性、可扩展性。\n- 但不要为了用模式而用模式。",
+      "scoring": "- 模式覆盖（50%）：能列举并解释 5 种以上\n- 前端应用（30%）：Redux、Vue、React、组件库\n- 选型意识（20%）：避免过度设计",
+      "mistakes": "- 只背模式定义，不会结合前端实例。\n- 过度使用设计模式导致代码复杂。",
+      "followUps": "- Vue 的响应式系统用了哪些设计模式？\n- 高阶组件和装饰器模式的关系？",
+      "related": "- [FB-09-CO-A-001 前端设计模式](#FB-09-CO-A-001)\n- [FB-16-FS-P-018 Vue 响应式原理](#FB-16-FS-P-018)",
+      "resources": "- [JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book/)",
+      "oralAnswer": "> 前端常用设计模式有单例、观察者、工厂、策略、装饰器、适配器、代理、命令、组合。Redux store 是单例，事件总线是观察者，HOC 是装饰器，Vue3 Proxy 是代理。不要为了用模式而过度设计。\n\n---\n\n<a id=\"FB-53-CO-P-007\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-006"
+    },
+    {
+      "id": "FB-53-CO-P-007",
+      "title": "TCP 和 UDP 有什么区别？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "TCP",
+        "UDP",
+        "可靠传输",
+        "连接",
+        "网络"
+      ],
+      "frequency": "high",
+      "duration": "7-10 分钟",
+      "description": "请比较 TCP 和 UDP 的特性，并说明前端场景中的应用。",
+      "answer": "| 维度 | TCP | UDP |\n|------|-----|-----|\n| 连接 | 面向连接 | 无连接 |\n| 可靠性 | 可靠，有序，重传 | 不可靠，无序 |\n| 流量控制 | 有 | 无 |\n| 拥塞控制 | 有 | 无 |\n| 头部开销 | 大 | 小 |\n| 传输效率 | 相对较低 | 高 |\n| 适用 | 文件、网页、邮件 | 音视频、实时游戏、DNS |\n\nTCP 机制：\n- 三次握手建立连接，四次挥手断开。\n- 序号与确认、超时重传、滑动窗口、拥塞控制。\n\n前端应用：\n- HTTP/HTTPS 基于 TCP。\n- WebSocket 握手基于 TCP，之后全双工。\n- WebRTC 媒体传输基于 UDP，信令可用 TCP/WebSocket。\n- DNS 查询默认 UDP。",
+      "scoring": "- TCP 特性（40%）：连接、可靠、重传、窗口\n- UDP 特性（30%）：无连接、高效\n- 前端应用（30%）：HTTP、WebSocket、WebRTC、DNS",
+      "mistakes": "- 认为 UDP 完全不能用，忽略实时场景优势。\n- 认为 TCP 一定比 UDP 慢，忽略可靠性需求。",
+      "followUps": "- 为什么 TCP 握手是三次而不是两次？\n- WebRTC 中 UDP 如何保证音视频质量？",
+      "related": "- [FB-04-CO-B-001 TCP 三次握手](#FB-04-CO-B-001)\n- [FB-32-CO-B-001 WebSocket SSE 长轮询](#FB-32-CO-B-001)",
+      "resources": "- [MDN TCP](https://developer.mozilla.org/en-US/docs/Glossary/TCP)",
+      "oralAnswer": "> TCP 面向连接、可靠有序、有流量和拥塞控制，适合网页文件；UDP 无连接、不可靠但开销小、效率高，适合音视频、实时游戏、DNS。前端 HTTP 和 WebSocket 基于 TCP，WebRTC 媒体用 UDP。\n\n---",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-P-007"
+    },
+    {
+      "id": "FB-53-SD-R-001",
+      "title": "如何设计一个短链服务？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "短链",
+        "哈希",
+        "发号器",
+        "分布式",
+        "数据库"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个短链生成与解析服务，要求高性能、低冲突、可扩展。",
+      "answer": "核心功能：\n- 长 URL -> 短码；短码 -> 长 URL 重定向。\n\n短码生成方案：\n- **哈希法**：对长 URL 做 MD5/SHA 取前 7 位，冲突时加 salt 重试。\n- **发号器**：全局自增 ID，转 62 进制（a-zA-Z0-9）生成短码。\n- **预生成**：批量生成短码放入池子，避免高并发冲突。\n\n存储：\n- 关系型数据库 + 短码唯一索引。\n- 缓存：Redis 存储热点短码，加速解析。\n- 读写分离，解析为主读场景。\n\n性能：\n- 读多写少，CDN 缓存 302 重定向。\n- 布隆过滤器防止缓存穿透。\n- 解析时先查缓存，未命中再查库。\n\n安全：\n- 短码长度足够，防止遍历。\n- 链接审核，防止钓鱼/恶意跳转。\n- 访问限频、过期清理。",
+      "scoring": "- 短码生成（30%）：哈希、发号器、预生成\n- 存储与缓存（30%）：数据库、Redis、CDN\n- 性能（20%）：读优化、布隆过滤器\n- 安全（20%）：防遍历、审核",
+      "mistakes": "- 直接用数据库自增 ID 导致短码可预测。\n- 忽略缓存穿透和恶意遍历。",
+      "followUps": "- 短链服务如何实现自定义短码？\n- 统计短链点击量如何设计？",
+      "related": "- [FB-53-CO-B-004 哈希表](#FB-53-CO-B-004)\n- [FB-53-CO-P-002 一致性哈希](#FB-53-CO-P-002)",
+      "resources": "- [Designing a URL Shortener](https://www.educative.io/courses/grokking-the-system-design-interview/m2ygV4E81AR)",
+      "oralAnswer": "> 短链服务把长 URL 转成短码。生成可用哈希取前几位冲突重试，或发号器自增 ID 转 62 进制，或预生成短码池。存储用数据库加唯一索引，Redis 缓存热点，CDN 缓存重定向。要防遍历和恶意链接。\n\n---\n\n<a id=\"FB-53-SD-R-002\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-001"
+    },
+    {
+      "id": "FB-53-SD-R-002",
+      "title": "从系统架构角度如何设计一个秒杀系统？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "秒杀",
+        "高并发",
+        "限流",
+        "库存",
+        "队列"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个秒杀系统，重点说明前端、网关、库存、订单等关键环节的设计。",
+      "answer": "前端：\n- 静态化活动页，CDN 加速。\n- 验证码/答题防刷。\n- 按钮防抖、倒计时错峰。\n- 降级预案：排队中、已售罄页面。\n\n网关/接入层：\n- Nginx 限流、黑名单、WAF。\n- 请求校验：用户登录、资格、时间段。\n- 削峰：令牌桶/漏桶。\n\n业务层：\n- 库存扣减前置到 Redis，使用 Lua 脚本保证原子性。\n- 异步下单：扣减成功后发消息队列，订单服务异步处理。\n- 数据库最终一致性，避免直接扛高并发写。\n\n库存：\n- 预热库存到 Redis。\n- 扣减采用 decrement，归零后加布隆过滤器或标记，直接返回售罄。\n- 允许少量超卖或采用预扣 + 回补。\n\n订单：\n- 消息队列削峰，按用户 ID 分片消费。\n- 幂等控制，防止重复下单。\n- 超时未支付释放库存。\n\n监控：\n- 实时 QPS、库存、下单成功率、错误率。\n- 自动熔断降级。",
+      "scoring": "- 前端设计（20%）：静态化、防刷、降级\n- 网关限流（20%）：限流、校验、削峰\n- 库存处理（30%）：Redis、Lua、异步\n- 订单与监控（30%）：队列、幂等、熔断",
+      "mistakes": "- 直接让数据库扛秒杀流量。\n- 库存扣减不做原子性保护。",
+      "followUps": "- 如何防止超卖？\n- 秒杀结束后如何对账？",
+      "related": "- [FB-27-SD-R-001 高并发性能架构](#FB-27-SD-R-001)\n- [FB-25-SD-R-001 企业架构设计](#FB-25-SD-R-001)",
+      "resources": "- [Designing a Flash Sale System](https://www.alibabacloud.com/blog/how-to-design-a-flash-sale-system_597821)",
+      "oralAnswer": "> 秒杀系统前端要静态化加 CDN、验证码防刷、按钮防抖；网关做限流校验和削峰；库存放 Redis 用 Lua 原子扣减，成功后异步发队列下单；订单服务幂等、超时释放库存；全链路监控和熔断。不要让数据库直接扛流量。\n\n---\n\n<a id=\"FB-53-SD-R-003\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-002"
+    },
+    {
+      "id": "FB-53-SD-R-003",
+      "title": "如何设计一个实时排行榜？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "排行榜",
+        "Redis",
+        "Sorted Set",
+        "实时",
+        "Top K"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一个支持实时更新的排行榜系统，支持全服榜、好友榜、周榜等。",
+      "answer": "数据模型：\n- 用户 ID -> 分数，支持同分按时间排序。\n\n存储方案：\n- **Redis Sorted Set**：\n  - `ZADD` 更新分数，`ZREVRANGE` 取 Top N。\n  - 时间复杂度 O(log n) 更新，O(log n + k) 查询 Top K。\n- 持久化：定时或增量同步到数据库。\n\n排行榜类型：\n- 全服榜：一个全局 Sorted Set。\n- 好友榜：用户 ID 集合与全局分数取交集（`ZINTERSTORE`）。\n- 周榜/月榜：按周期新建 key，过期后归档。\n\n实时性：\n- 事件触发更新（如得分后调用 ZADD）。\n- 批量更新降低 Redis 压力。\n- 对非关键榜单可定时聚合。\n\n缓存与降级：\n- 前端缓存排行榜快照，减少请求。\n- 榜单过大时只展示前 N 名，支持分页。\n- Redis 故障时降级为静态榜或空榜。\n\n扩展：\n- 分片：按用户 ID 或分数区间分片。\n- 多数据中心：异步复制榜单数据。",
+      "scoring": "- 存储选型（30%）：Sorted Set\n- 榜单类型（20%）：全服、好友、周期榜\n- 实时性（20%）：事件触发、批量\n- 缓存与扩展（30%）：分页、分片、降级",
+      "mistakes": "- 用数据库 ORDER BY 实时计算全服榜。\n- 排行榜 key 无过期策略，导致内存无限增长。",
+      "followUps": "- 如何处理同分用户的排名？\n- 亿级用户排行榜如何分片？",
+      "related": "- [FB-53-CO-A-005 堆与优先队列](#FB-53-CO-A-005)\n- [FB-32-CD-A-001 如何设计一个实时数据看板？](32-real-time.md#FB-32-CD-A-001)",
+      "resources": "- [Redis Sorted Sets](https://redis.io/docs/data-types/sorted-sets/)",
+      "oralAnswer": "> 实时排行榜可用 Redis Sorted Set，ZADD 更新分数，ZREVRANGE 取 Top N。全服榜一个 key，好友榜用集合交集，周榜按月分 key。事件触发更新，批量降低压力，前端缓存快照，过大分页。Redis 故障降级。\n\n---\n\n<a id=\"FB-53-SD-R-004\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-003"
+    },
+    {
+      "id": "FB-53-SD-R-004",
+      "title": "高并发下的限流与降级策略如何设计？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "限流",
+        "降级",
+        "熔断",
+        "高并发",
+        "稳定性"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请设计一套高并发场景下的限流、熔断、降级方案，保障核心功能可用。",
+      "answer": "限流：\n- **计数器**：固定窗口，简单但有临界突发。\n- **滑动窗口**：更平滑，但实现复杂。\n- **漏桶**：恒定速率处理，平滑突发。\n- **令牌桶**：允许一定突发，平均速率可控。\n- 维度：全局、用户、IP、接口、业务。\n- 实现：网关层（Nginx/OpenResty/Envoy）、应用层（Guava/Redis + Lua）。\n\n熔断：\n- 监测错误率/慢请求比例，超过阈值后快速失败。\n- 半开状态探测恢复。\n- 工具：Hystrix、Sentinel、Resilience4j。\n\n降级：\n- 非核心功能关闭或简化（如关闭推荐、返回静态数据）。\n- 异步化非关键操作。\n- 页面静态化、CDN 兜底。\n\n协同：\n- 限流防流量突增，熔断隔离故障，降级保核心。\n- 监控告警 + 自动/手动触发。",
+      "scoring": "- 限流算法（30%）：计数器、滑动窗口、漏桶、令牌桶\n- 熔断机制（30%）：错误率、半开、恢复\n- 降级策略（30%）：核心功能、静态化、异步\n- 协同与监控（10%）：自动触发、告警",
+      "mistakes": "- 只做限流不做熔断，故障仍会拖垮系统。\n- 降级策略影响核心功能。",
+      "followUps": "- 限流阈值如何设定？\n- 熔断半开状态如何避免抖动？",
+      "related": "- [FB-30-SD-P-017 可观测性体系设计](#FB-30-SD-P-017)\n- [FB-53-SD-R-002 设计秒杀系统](#FB-53-SD-R-002)",
+      "resources": "- [Rate Limiting Patterns](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)",
+      "oralAnswer": "> 高并发下用限流、熔断、降级保稳定。限流有计数器、滑动窗口、漏桶、令牌桶，可在网关或应用层做。熔断看错误率，超阈值快速失败，半开探测恢复。降级关闭非核心功能，返回静态数据。三者协同，加监控告警。\n\n---\n\n<a id=\"FB-53-SD-R-005\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-004"
+    },
+    {
+      "id": "FB-53-SD-R-005",
+      "title": "分布式一致性基础有哪些？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "分布式一致性",
+        "CAP",
+        "BASE",
+        "共识算法"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请说明分布式系统中的一致性级别，以及 CAP/BASE 定理和常见共识算法。",
+      "answer": "一致性级别：\n- **强一致性**：任何时刻所有节点数据一致。\n- **最终一致性**：不保证实时一致，但保证在一定时间后一致。\n- **因果一致性**：有因果关系的事件按顺序一致。\n- **会话一致性**：同一会话内一致。\n\nCAP：\n- Consistency、Availability、Partition Tolerance，三者最多取其二。\n- 分布式系统通常优先 AP 或 CP。\n\nBASE：\n- Basically Available（基本可用）、Soft state（软状态）、Eventually consistent（最终一致）。\n- 是 AP 系统的实践理论。\n\n共识算法：\n- **Paxos/Raft**：强一致，用于 etcd、ZooKeeper、Consul。\n- **Gossip**：最终一致，用于 Cassandra、Redis Cluster。\n- **Quorum NWR**：读写副本数权衡一致性。\n\n前端影响：\n- 数据同步延迟、冲突解决、离线编辑。",
+      "scoring": "- 一致性级别（30%）：强一致、最终一致、因果\n- CAP/BASE（30%）：取舍、实践\n- 共识算法（30%）：Paxos/Raft、Gossip、Quorum\n- 前端联系（10%）：延迟、冲突",
+      "mistakes": "- 认为 CAP 是三选二，实际上 P 必须满足，所以是 CA 中二选一。\n- 所有系统都追求强一致，忽略可用性。",
+      "followUps": "- Raft 相比 Paxos 为什么更易理解？\n- 前端如何实现最终一致的数据同步？",
+      "related": "- [FB-32-CO-A-007 网络分区处理](#FB-32-CO-A-007)\n- [FB-29-CO-P-021 冲突解决](#FB-29-CO-P-021)",
+      "resources": "- [CAP Theorem](https://en.wikipedia.org/wiki/CAP_theorem)",
+      "oralAnswer": "> 分布式一致性分强一致、最终一致、因果一致等。CAP 说一致性、可用性、分区容错最多取其二，通常优先 AP 或 CP。BASE 是基本可用、软状态、最终一致。共识算法有 Paxos/Raft 强一致，Gossip 最终一致。前端要注意同步延迟和冲突。\n\n---\n\n<a id=\"FB-53-CP-R-001\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-005"
+    },
+    {
+      "id": "FB-53-CP-R-001",
+      "title": "技术选型中如何权衡算法与数据结构？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "技术选型",
+        "算法",
+        "数据结构",
+        "性能",
+        "可维护性"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请结合实际项目，说明在架构设计中如何根据业务需求选择合适的算法和数据结构。",
+      "answer": "权衡维度：\n- **数据规模**：小数据简单结构即可；大数据需考虑时间/空间复杂度。\n- **访问模式**：读多写少（数组/哈希）、写多读少（链表/日志结构）、范围查询（B+树/Skip List）。\n- **操作频率**：高频路径用 O(1) 或 O(log n)，低频可接受 O(n)。\n- **一致性要求**：强一致需要复杂同步，最终一致可简化。\n- **可维护性**：避免过度优化，代码应易读易测试。\n- **团队能力**：选择团队熟悉、生态成熟的方案。\n\n案例：\n- 用户会话缓存：哈希表 + TTL。\n- 实时排行榜：Redis Sorted Set。\n- 消息队列：数组/链表 + 持久化。\n- 全文搜索：倒排索引。\n- 路由匹配：Trie 树或正则。\n\n反模式：\n- 为极致性能引入复杂算法，导致难以维护。\n- 忽视数据增长，初期选型后期无法满足。",
+      "scoring": "- 权衡维度（40%）：规模、访问模式、一致性、可维护性\n- 案例分析（40%）：能结合场景选型\n- 反模式（20%）：避免过度设计",
+      "mistakes": "- 只看时间复杂度，忽略实现复杂度和团队成本。\n- 盲目使用高级数据结构。",
+      "followUps": "- 如何评估一个新算法是否值得引入？\n- 当业务变化导致原选型不再适合时如何迁移？",
+      "related": "- [FB-25-CO-B-005 技术选型方法论](#FB-25-CO-B-005)\n- [FB-53-SD-R-001 设计短链服务](#FB-53-SD-R-001)",
+      "resources": "- [Designing Data-Intensive Applications](https://dataintensive.net/)",
+      "oralAnswer": "> 技术选型要根据数据规模、访问模式、操作频率、一致性、可维护性和团队能力。用户会话用哈希表，排行榜用 Sorted Set，全文搜索用倒排索引。不要为极致性能过度设计，要平衡性能和可维护性。\n\n---\n\n<a id=\"FB-53-CP-R-002\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-001"
+    },
+    {
+      "id": "FB-53-CP-R-002",
+      "title": "如何评估一个系统的可扩展性？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "可扩展性",
+        "水平扩展",
+        "垂直扩展",
+        "容量规划"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请说明评估系统可扩展性的方法，以及如何设计一个可水平扩展的系统。",
+      "answer": "可扩展性维度：\n- **水平扩展（Scale-out）**：加机器，适合无状态服务。\n- **垂直扩展（Scale-up）**：升级单机配置，有上限。\n- **功能扩展**：新功能对现有系统影响小。\n- **数据扩展**：分库分表、分片。\n\n评估方法：\n- 压力测试，找到 QPS/TPS 上限。\n- 容量规划，预测资源增长。\n- 识别单点瓶颈（CPU、内存、IO、网络、数据库）。\n- 混沌测试，验证故障下扩展能力。\n\n设计原则：\n- **无状态**：业务逻辑不依赖本地状态。\n- **分片**：按用户/订单 ID 分片，避免热点。\n- **负载均衡**：均匀分发请求。\n- **缓存**：减少后端压力。\n- **异步**：削峰填谷。\n- **服务解耦**：微服务/模块化，独立扩展。\n\n度量指标：\n- 吞吐量、延迟 P99、错误率、资源利用率。\n- 扩容后性能是否线性增长。",
+      "scoring": "- 扩展维度（30%）：水平、垂直、功能、数据\n- 评估方法（30%）：压测、容量规划、瓶颈识别\n- 设计原则（30%）：无状态、分片、缓存、异步\n- 度量（10%）：指标",
+      "mistakes": "- 只加机器不拆分瓶颈，扩展效果差。\n- 忽视数据分片后的跨分片查询问题。",
+      "followUps": "- 如何识别系统中的热点数据？\n- 分库分表后如何分页排序？",
+      "related": "- [FB-25-SD-R-001 企业架构设计](#FB-25-SD-R-001)\n- [FB-32-PE-P-001 实时系统水平扩展](#FB-32-PE-P-001)",
+      "resources": "- [Scalability Rules](https://www.amazon.com/Scalability-Rules-Principles-Scaling-Sites/dp/0321753887)",
+      "oralAnswer": "> 可扩展性分水平扩展加机器、垂直扩展升级单机、功能扩展和数据分片。评估要做压测、容量规划、找瓶颈。设计要无状态、分片、负载均衡、缓存、异步、服务解耦。度量吞吐量、延迟、错误率和扩容线性度。\n\n\n\n\n<a id=\"FB-53-CO-A-009\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-002"
+    },
+    {
+      "id": "FB-53-CO-A-009",
+      "title": "数组和链表有什么区别？各自适用什么场景？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "数组",
+        "链表",
+        "数据结构",
+        "区别"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明数组和链表的区别及适用场景。",
+      "answer": "数组 vs 链表：\n\n| 特性 | 数组 | 链表 |\n|------|------|------|\n| 内存布局 | 连续 | 不连续 |\n| 访问 | 随机访问 O(1) | 顺序访问 O(n) |\n| 插入/删除 | O(n)，需要移动元素 | O(1)，已知节点位置 |\n| 扩容 | 需要重新分配内存 | 动态分配 |\n| 缓存友好性 | 好 | 差 |\n| 额外空间 | 少 | 需要指针空间 |\n\n适用场景：\n- 数组：频繁随机访问、大小固定、需要缓存友好。\n- 链表：频繁插入删除、大小不确定、实现队列/栈。\n\n变体：\n- 链表：单链表、双链表、循环链表。\n- 数组：动态数组（如 JS Array、Java ArrayList）。\n\n示例：\n- 数组实现二分查找。\n- 链表实现 LRU Cache。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为链表插入删除总是 O(1)：只有已知前驱节点时才是 O(1)，\"先找到位置再删\"整体仍是 O(n)。\n- 忽略数组的 CPU 缓存局部性：节点离散分配的链表遍历缓存命中率低，中小规模数据下实测常慢于动态数组。\n- 把 JS 的 Array 当成定长连续数组，不知道它是动态扩容的对象（摊还 O(1) push），也不知道稀疏数组会退化为字典模式。\n- 选型只说\"增删多用链表\"的套话，给不出具体落地例子（LRU 用哈希表+双向链表、React Fiber 用 child/sibling/return 链表串联组件）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 数组连续内存，随机访问 O(1)，插入删除 O(n)，缓存好。链表不连续，插入删除 O(1)，访问 O(n)，缓存差。数组适合随机访问，链表适合频繁增删。\n\n---\n\n<a id=\"FB-53-CO-A-010\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-009"
+    },
+    {
+      "id": "FB-53-CO-A-010",
+      "title": "栈和队列有什么区别？有哪些应用？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "栈",
+        "队列",
+        "数据结构",
+        "LIFO",
+        "FIFO"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明栈和队列的区别及典型应用。",
+      "answer": "栈（Stack）：\n- LIFO（Last In First Out，后进先出）。\n- 操作：push、pop、peek。\n- 应用：函数调用栈、表达式求值、括号匹配、DFS、撤销操作。\n\n队列（Queue）：\n- FIFO（First In First Out，先进先出）。\n- 操作：enqueue、dequeue、front。\n- 应用：BFS、任务调度、消息队列、缓冲、打印队列。\n\n扩展：\n- 双端队列（Deque）：两端都可以入队出队。\n- 优先队列（Priority Queue）：按优先级出队，常用堆实现。\n\n示例：\n- 浏览器前进后退：栈。\n- 异步任务队列：队列。\n- 滑动窗口最大值：双端队列。\n- Top K 问题：优先队列。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 操作语义张冠李戴：把队列说成 push/pop，或把栈当成先进先出；被追问 peek/front 的空结构行为时答不上来。\n- 不会经典变形：用两个栈实现队列（入队栈+出队栈，摊还 O(1)），或用两个队列实现栈。\n- 认为优先队列是\"插入后再排序的数组\"，不知道底层用堆实现、插入和弹出都是 O(log n)，也说不清 Top K 该用大顶堆还是小顶堆。\n- 举应用只会背\"函数调用栈\"，举不出事件循环的任务队列、编辑器撤销重做栈、单调栈求下一个更大元素、滑动窗口最大值用双端队列等具体场景。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 栈是 LIFO，用于函数调用、DFS、括号匹配；队列是 FIFO，用于 BFS、任务调度、消息队列。扩展有双端队列和优先队列。\n\n---\n\n<a id=\"FB-53-CO-A-011\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-010"
+    },
+    {
+      "id": "FB-53-CO-A-011",
+      "title": "哈希表（Hash Table）的原理是什么？如何解决冲突？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "哈希表",
+        "冲突",
+        "拉链法",
+        "开放寻址法"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明哈希表的工作原理及常见冲突解决方法。",
+      "answer": "哈希表原理：\n\n1. **哈希函数**\n   - 将 key 映射为数组下标。\n   - 好的哈希函数应均匀分布、计算快。\n\n2. **存储**\n   - 根据哈希值将数据存入对应桶。\n\n3. **查找**\n   - 计算 key 的哈希值，直接定位桶。\n   - 理想情况 O(1)。\n\n冲突（Collision）：\n- 不同 key 映射到同一位置。\n\n解决方法：\n\n1. **拉链法（Separate Chaining）**\n   - 每个桶维护一个链表或其他结构。\n   - 冲突元素加入链表。\n\n2. **开放寻址法（Open Addressing）**\n   - 冲突时按某种探测策略找下一个空桶。\n   - 线性探测、二次探测、双重哈希。\n\n3. **再哈希（Rehashing）**\n   - 冲突严重时扩容并重新计算哈希。\n\n4. **公共溢出区**\n   - 冲突元素放到单独区域。\n\n注意：\n- 负载因子（元素数/桶数）影响性能。\n- 负载因子过高时需扩容。\n- JS 的 Object/Map 底层使用哈希表。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为哈希表所有操作严格 O(1)：冲突严重时拉链法会退化为 O(n)，Java 8 的 HashMap 在链表长度超过 8（且容量 ≥ 64）时转红黑树把退化压到 O(log n)。\n- 混淆两种冲突解法的删除逻辑：开放寻址法直接清空槽位会截断后续探测链，必须放墓碑（tombstone）标记或重建探测序列。\n- 说不清负载因子的作用与扩容时机，也不知道扩容再哈希是均摊成本、单次插入可能触发 O(n) 搬迁。\n- 完全不知道哈希碰撞攻击（HashDoS）：恶意构造大量同哈希 key 可把服务端哈希表拖成链表，这也是很多语言引入随机化哈希种子/树化的原因。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 哈希表用哈希函数把 key 映射为下标，理想 O(1)。冲突可用拉链法、开放寻址法、再哈希。负载因子高时要扩容。\n\n---\n\n<a id=\"FB-53-CO-A-012\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-011"
+    },
+    {
+      "id": "FB-53-CO-A-012",
+      "title": "什么是二叉树、BST、AVL 树、红黑树？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "二叉树",
+        "BST",
+        "AVL",
+        "红黑树",
+        "数据结构"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明二叉树、二叉搜索树、AVL 树、红黑树的概念和区别。",
+      "answer": "概念：\n\n1. **二叉树（Binary Tree）**\n   - 每个节点最多两个子节点。\n   - 常见遍历：前序、中序、后序、层序。\n\n2. **二叉搜索树（BST）**\n   - 左子树所有节点 < 根节点 < 右子树所有节点。\n   - 查找、插入、删除平均 O(log n)，最坏 O(n)。\n\n3. **AVL 树**\n   - 自平衡 BST。\n   - 任意节点左右子树高度差不超过 1。\n   - 查找快，但旋转操作多，插入删除较慢。\n\n4. **红黑树**\n   - 近似平衡 BST。\n   - 通过五条颜色规则保持平衡。\n   - 插入删除旋转少，综合性能好。\n   - Java HashMap、C++ map、Linux 内核大量使用。\n\n对比：\n\n| 特性 | BST | AVL | 红黑树 |\n|------|-----|-----|--------|\n| 平衡性 | 不一定 | 严格 | 近似 |\n| 查找 | 平均 O(log n) | O(log n) | O(log n) |\n| 插入删除 | 平均 O(log n) | O(log n)，旋转多 | O(log n)，旋转少 |\n| 实现复杂度 | 简单 | 复杂 | 较复杂 |\n\n应用：\n- BST：简单有序数据。\n- AVL：查找频繁的场景。\n- 红黑树：综合操作频繁的场景。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 BST 的查找说成稳定的 O(log n)：不平衡的 BST 会退化成链表，最坏 O(n)，这正是需要 AVL/红黑树的原因。\n- 认为 AVL 全面优于红黑树：AVL 严格平衡使查找略快，但插入删除旋转更频繁，写多读少的综合场景（如 C++ map、Java TreeMap）选红黑树。\n- 把红黑树说成\"严格平衡\"，背不出核心约束（根黑、红节点的子节点必黑、任一叶路径黑高相同、新插入节点为红），说不清\"最长路径不超过最短路径 2 倍\"的近似平衡结论。\n- 工程选型答错：数据库索引不用内存二叉平衡树而用 B+ 树（多路、矮胖、磁盘页友好），内存有序映射才用红黑树或跳表（Redis zset 用跳表+哈希）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 二叉树每个节点最多两个子节点；BST 左小右大；AVL 严格自平衡；红黑树近似平衡，旋转少。查找都 O(log n)，AVL 查找快，红黑树综合好。\n\n---\n\n<a id=\"FB-53-CO-B-009\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-012"
+    },
+    {
+      "id": "FB-53-CO-B-009",
+      "title": "排序算法有哪些？各自的时间复杂度是多少？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "排序",
+        "算法",
+        "时间复杂度",
+        "稳定排序"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请列举常见排序算法及其时间复杂度和稳定性。",
+      "answer": "常见排序算法：\n\n| 算法 | 平均时间 | 最坏时间 | 空间 | 稳定性 |\n|------|---------|---------|------|--------|\n| 冒泡排序 | O(n²) | O(n²) | O(1) | 稳定 |\n| 选择排序 | O(n²) | O(n²) | O(1) | 不稳定 |\n| 插入排序 | O(n²) | O(n²) | O(1) | 稳定 |\n| 希尔排序 | O(n log n) ~ O(n²) | O(n²) | O(1) | 不稳定 |\n| 归并排序 | O(n log n) | O(n log n) | O(n) | 稳定 |\n| 快速排序 | O(n log n) | O(n²) | O(log n) | 不稳定 |\n| 堆排序 | O(n log n) | O(n log n) | O(1) | 不稳定 |\n| 计数排序 | O(n + k) | O(n + k) | O(k) | 稳定 |\n| 桶排序 | O(n + k) | O(n²) | O(n + k) | 稳定 |\n| 基数排序 | O(d(n + k)) | O(d(n + k)) | O(n + k) | 稳定 |\n\n选择建议：\n- 数据规模小：插入排序。\n- 需要稳定：归并排序。\n- 平均性能最好：快速排序。\n- 内存受限：堆排序。\n- 数据范围小：计数排序/基数排序。\n\n稳定性：\n- 稳定排序保证相等元素相对顺序不变。\n- 对象排序时常需要稳定。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把快排说成\"稳定的 O(n log n)\"：快排不稳定且最坏 O(n²)（已排序数组配固定 pivot），工程上用随机 pivot 或三数取中规避。\n- 认为计数/基数排序普遍优于比较排序：它们要求键范围小或可整数化，k 很大时 O(n+k) 反而退化，且不能排任意可比较对象。\n- 把\"稳定性\"误解成\"运行时间稳定\"：稳定指的是相等元素的相对顺序在排序后保持不变，典型需求是按多字段排序（先按次要字段排，再按主要字段稳定排）。\n- 不知道 JS `Array.prototype.sort` 的两个实情：V8 用的是 TimSort（稳定）；不传比较函数时按字符串字典序排，`[10, 9, 80].sort()` 得到 `[10, 80, 9]`。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 常见排序：冒泡、选择、插入是 O(n²)；归并、快排、堆排是 O(n log n)；计数、桶、基数是线性。归并稳定，快排平均好，堆排空间少。\n\n---\n\n<a id=\"FB-53-CO-B-010\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-009"
+    },
+    {
+      "id": "FB-53-CO-B-010",
+      "title": "深拷贝和浅拷贝有什么区别？前端如何实现？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "深拷贝",
+        "浅拷贝",
+        "JavaScript",
+        "对象复制"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明深拷贝和浅拷贝的区别，以及前端实现深拷贝的方法。",
+      "answer": "浅拷贝：\n- 只复制对象的第一层属性。\n- 嵌套对象仍然共享引用。\n- 修改副本的嵌套对象会影响原对象。\n\n深拷贝：\n- 递归复制所有层级。\n- 副本和原对象完全独立。\n\n前端实现方式：\n\n1. **JSON 方法**\n   ```js\n   const copy = JSON.parse(JSON.stringify(obj));\n   ```\n   - 简单但无法处理函数、undefined、Date、RegExp、Map、Set、循环引用。\n\n2. **递归实现**\n   ```js\n   function deepClone(obj, map = new WeakMap()) {\n     if (obj === null || typeof obj !== 'object') return obj;\n     if (obj instanceof Date) return new Date(obj);\n     if (obj instanceof RegExp) return new RegExp(obj);\n     if (map.has(obj)) return map.get(obj);\n     const clone = Array.isArray(obj) ? [] : {};\n     map.set(obj, clone);\n     for (let key in obj) {\n       if (obj.hasOwnProperty(key)) {\n         clone[key] = deepClone(obj[key], map);\n       }\n     }\n     return clone;\n   }\n   ```\n\n3. **structuredClone**\n   - 浏览器原生 API。\n   - 支持更多类型，但不支持函数。\n\n4. **lodash.cloneDeep**\n   - 成熟库，处理各种边界情况。\n\n选择：\n- 简单对象：JSON 或 structuredClone。\n- 复杂对象：递归实现或 lodash。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 `Object.assign({}, obj)` 或展开运算符 `{...obj}` 当深拷贝：它们只复制第一层，嵌套对象仍共享引用，改副本会联动改原对象。\n- 用 `JSON.parse(JSON.stringify(obj))` 处理任意对象：丢失 undefined、函数、Symbol 键，Date 变字符串、NaN/Infinity 变 null，遇到循环引用直接抛 TypeError。\n- 手写递归深拷贝不处理循环引用，遇到自引用对象栈溢出；正解是用 WeakMap 记录\"原对象 -> 副本\"映射，命中即返回。\n- 不了解原生 `structuredClone` 的边界：它支持 Date/Map/Set/ArrayBuffer 且处理循环引用，但不能克隆函数、DOM 节点、Proxy 实例，也不保留原型链与 getter/setter。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 浅拷贝只复制第一层，嵌套共享引用；深拷贝递归复制完全独立。前端可用 JSON.parse/stringify、递归、structuredClone、lodash.cloneDeep。\n\n---\n\n<a id=\"FB-53-CO-B-011\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-010"
+    },
+    {
+      "id": "FB-53-CO-B-011",
+      "title": "什么是闭包？有什么应用和注意事项？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "闭包",
+        "JavaScript",
+        "作用域",
+        "内存"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释闭包的概念，并说明其应用场景和注意事项。",
+      "answer": "闭包：\n- 函数能够记住并访问其词法作用域，即使函数在其词法作用域之外执行。\n- 闭包 = 函数 + 引用环境。\n\n示例：\n```js\nfunction createCounter() {\n  let count = 0;\n  return function() {\n    return ++count;\n  };\n}\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\n```\n\n应用场景：\n1. **数据封装/私有变量**\n   - 模拟类和私有属性。\n\n2. **函数工厂**\n   - 创建配置化函数。\n\n3. **回调和异步**\n   - 保持对创建时状态的引用。\n\n4. **柯里化**\n   - 多参数函数转换为单参数链式调用。\n\n5. **防抖节流**\n   - 保持计时器状态。\n\n注意事项：\n- 内存泄漏：闭包持有不再需要的引用。\n- 循环中的闭包：注意变量共享问题（用 let 或 IIFE）。\n- 调试困难：过多闭包使作用域链复杂。\n\n最佳实践：\n- 只在需要时使用闭包。\n- 避免意外持有大对象。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把闭包定义成\"函数里套函数\"：闭包的本质是函数持有对其词法作用域的引用，即使外层函数已返回，该作用域因仍被引用而不被回收；嵌套但不被带出或引用外层变量的函数不构成通常意义上的闭包考点。\n- 循环里用 `var` 注册回调，所有回调共享同一个变量，输出全是终值（经典 `for` + `setTimeout` 输出一串相同数字）；不会用 `let` 块级作用域、IIFE 或 `setTimeout` 第三参数修复。\n- 认为\"闭包必然内存泄漏\"：只有当长生命周期闭包意外持有大对象/DOM 引用时才泄漏（如缓存了已卸载组件的 DOM），正常使用的闭包随引用解除即可回收。\n- 举应用只会背\"防抖节流\"，答不出模块模式私有变量、柯里化、memoize，以及 React Hooks 的 stale closure（effect 里读到旧的 state/props，需补依赖数组或用 ref 规避）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 闭包是函数记住并访问其词法作用域的能力。用于数据封装、函数工厂、回调、柯里化、防抖节流。注意内存泄漏和循环中的变量共享。\n\n---\n\n<a id=\"FB-53-CO-B-012\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-011"
+    },
+    {
+      "id": "FB-53-CO-B-012",
+      "title": "什么是事件循环（Event Loop）？宏任务和微任务有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "事件循环",
+        "Event Loop",
+        "宏任务",
+        "微任务",
+        "JavaScript"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释 JavaScript 的事件循环机制，以及宏任务和微任务的区别。",
+      "answer": "事件循环：\n- JavaScript 是单线程语言，通过事件循环实现异步非阻塞。\n- 事件循环不断检查调用栈和任务队列，将任务放入调用栈执行。\n\n任务类型：\n\n1. **同步任务**\n   - 直接放入调用栈执行。\n\n2. **宏任务（Macrotask）**\n   - setTimeout、setInterval、setImmediate（Node）、I/O、UI 渲染。\n   - 每个事件循环周期执行一个宏任务。\n\n3. **微任务（Microtask）**\n   - Promise.then/catch/finally、MutationObserver、queueMicrotask。\n   - 当前宏任务执行完后，立即执行所有微任务。\n\n执行顺序：\n1. 执行同步代码。\n2. 执行所有微任务。\n3. 执行一个宏任务。\n4. 重复 2-3。\n\n示例：\n```js\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n// 输出：1 4 3 2\n```\n\n注意：\n- 微任务优先级高于宏任务。\n- 大量微任务可能阻塞渲染。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为 `setTimeout(fn, 0)` 会立即执行或精确按延迟执行：它要等调用栈清空且微任务队列排空后才轮到，且 HTML 规范规定嵌套定时器超过 5 层后最小延迟被钳制为 4ms。\n- 答错经典输出顺序：不知道每执行完一个宏任务会清空整个微任务队列——链式 `Promise.then` 产生的新微任务也在本轮继续执行，而不是排到下一轮。\n- 混淆 Node 专属细节：`process.nextTick` 优先于 Promise 微任务执行，`setImmediate` 与 `setTimeout(0)` 的顺序在 I/O 回调内外表现不同；浏览器环境没有这两个 API。\n- 不知道微任务与渲染的关系：渲染发生在\"宏任务之间、微任务队列清空之后\"，微任务里递归派发微任务会永远阻塞渲染（与 `setTimeout` 递归不同，后者每轮让出主线程）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 事件循环让 JS 单线程异步执行。同步代码先执行，然后所有微任务，然后一个宏任务循环。微任务有 Promise.then，宏任务有 setTimeout。微任务优先级更高。\n\n---\n\n<a id=\"FB-53-CO-B-013\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-012"
+    },
+    {
+      "id": "FB-53-CO-B-013",
+      "title": "什么是原型链？JavaScript 的继承如何实现？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "原型链",
+        "继承",
+        "JavaScript",
+        "prototype",
+        "class"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 JavaScript 原型链的概念及继承实现方式。",
+      "answer": "原型链：\n- 每个对象都有 `__proto__` 属性，指向其原型对象。\n- 原型对象又有自己的原型，形成链式结构。\n- 查找属性时沿原型链向上查找。\n\n构造函数与原型：\n- 函数有 `prototype` 属性，指向原型对象。\n- 实例的 `__proto__` 指向构造函数的 `prototype`。\n\n继承方式：\n\n1. **原型链继承**\n   ```js\n   Child.prototype = new Parent();\n   ```\n   - 缺点：共享引用类型属性。\n\n2. **构造函数继承**\n   ```js\n   function Child() { Parent.call(this); }\n   ```\n   - 缺点：无法继承原型方法。\n\n3. **组合继承**\n   - 构造函数继承 + 原型链继承。\n\n4. **寄生组合继承**\n   - 最优方案：用 Object.create 连接原型。\n\n5. **ES6 Class**\n   ```js\n   class Child extends Parent {\n     constructor() { super(); }\n   }\n   ```\n   - 语法糖，底层仍是原型链。\n\n注意：\n- `instanceof` 检查原型链。\n- `Object.getPrototypeOf` 获取原型。\n- ES6 class 中 `super()` 必须在 `this` 之前调用。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 混淆 `__proto__`、`prototype`、`constructor`：实例没有 `prototype` 属性，只有函数有；实例的 `__proto__` 指向其构造函数的 `prototype`，`Fn.prototype.constructor === Fn`。\n- 用 `Child.prototype = new Parent()` 做原型链继承：所有实例共享父类引用类型属性（一个实例改数组，全员遭殃），且无法在实例化时向父类构造函数传参。\n- 认为 ES6 `class extends` 是独立于原型的新继承模型：它是寄生组合继承的语法糖；在派生类构造函数里 `super()` 之前访问 `this` 会抛 ReferenceError，因为 `this` 由父类构造创建。\n- 误判原型链终点：`Object.prototype.__proto__ === null` 是链尾；`Object.create(null)` 的对象没有原型，调用 `hasOwnProperty` 直接报错（这也是\"裸字典\"对象的用途与代价）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 原型链是对象通过 __proto__ 链接到原型对象的链。继承可用原型链、构造函数、组合、寄生组合、ES6 class。class 是语法糖，底层仍是原型链。\n\n---\n\n<a id=\"FB-53-CO-B-014\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-013"
+    },
+    {
+      "id": "FB-53-CO-B-014",
+      "title": "什么是防抖（debounce）和节流（throttle）？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "防抖",
+        "节流",
+        "debounce",
+        "throttle",
+        "性能"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释防抖和节流的概念及适用场景。",
+      "answer": "防抖（Debounce）：\n- 在事件触发后等待一段时间，如果这段时间内没有再次触发，才执行函数。\n- 如果连续触发，只执行最后一次。\n- 适用：搜索输入、窗口 resize、表单验证。\n\n节流（Throttle）：\n- 规定时间内只执行一次函数。\n- 即使连续触发，也按固定频率执行。\n- 适用：滚动加载、mousemove、按钮点击防重复。\n\n对比：\n\n| 特性 | Debounce | Throttle |\n|------|----------|----------|\n| 触发方式 | 停止触发后执行 | 按固定频率执行 |\n| 执行次数 | 可能一次 | 多次 |\n| 场景 | 输入搜索 | 滚动监听 |\n\n实现：\n```js\nfunction debounce(fn, delay) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}\n\nfunction throttle(fn, interval) {\n  let last = 0;\n  return function(...args) {\n    const now = Date.now();\n    if (now - last >= interval) {\n      last = now;\n      fn.apply(this, args);\n    }\n  };\n}\n```\n\n注意：\n- 要保留 this 和参数。\n- 可考虑 leading/trailing 选项。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 手写实现丢失 `this` 与参数：定时器里直接 `fn()` 而不 `fn.apply(this, args)`，绑到事件监听或对象方法上时上下文错乱、事件对象丢失。\n- 边缘触发语义搞反：时间戳版节流天然 leading（首次立即执行）但丢失 trailing 尾调用；纯定时器版防抖不支持 immediate 立即执行选项——面试官追问 leading/trailing 组合时说不出来。\n- 忘记提供取消能力：组件卸载时未 `cancel` 挂起的定时器，导致卸载后回调触发 setState（React 报警告）或操作已销毁 DOM。\n- 场景错配：搜索联想用节流且中间请求不做竞态处理（后到先回的旧响应覆盖新结果）；滚动加载用防抖导致用户不停滚动就永远不触发加载。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 防抖是停止触发后执行，只执行最后一次；节流是固定频率执行。防抖适合搜索输入，节流适合滚动监听。实现用 setTimeout 或时间戳。\n\n---\n\n<a id=\"FB-53-CP-R-003\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-014"
+    },
+    {
+      "id": "FB-53-CP-R-003",
+      "title": "前端如何实现 LRU Cache？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "LRU",
+        "缓存",
+        "Map",
+        "算法",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 LRU Cache 的原理，并给出前端实现。",
+      "answer": "LRU（Least Recently Used）缓存：\n- 最近最少使用淘汰策略。\n- 容量满时淘汰最久未访问的数据。\n\n实现思路：\n- 使用 Map 维护键值对，利用 Map 按插入顺序迭代的特性。\n- get 时先删除再重新 set，使其变为最新。\n- put 时若存在则更新，若超过容量则删除最老的（Map 第一个）。\n\n示例：\n```js\nclass LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n  }\n\n  get(key) {\n    if (!this.cache.has(key)) return -1;\n    const value = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, value);\n    return value;\n  }\n\n  put(key, value) {\n    if (this.cache.has(key)) {\n      this.cache.delete(key);\n    } else if (this.cache.size >= this.capacity) {\n      const firstKey = this.cache.keys().next().value;\n      this.cache.delete(firstKey);\n    }\n    this.cache.set(key, value);\n  }\n}\n```\n\n复杂度：\n- get 和 put 都是 O(1)。\n\n应用场景：\n- 图片缓存、API 响应缓存、路由缓存。\n\n注意：\n- Map 的 keys() 顺序即访问顺序。\n- 也可用 Object + 双向链表实现。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- get 命中后不把 key 提升为最新：容量满时把刚刚访问过的热数据淘汰掉，LRU 语义直接错误（这是本题最核心的扣分点）。\n- 不会利用 JS Map 按插入序迭代的特性，`cache.keys().next().value` 即最久未使用项；却另开数组维护访问顺序，把 get/put 搞成 O(n)。\n- 更新已存在 key 时的顺序写错：先判容量再删旧 key，导致误淘汰一个无辜 key，或容量判断少算一种分支。\n- 被追问 O(1) 的底层原理时答不出\"哈希表 + 双向链表\"的经典结构（Map 版只是语言内置结构的语法糖），也不会手写节点 unlink/append 操作。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> LRU 是最近最少使用淘汰。前端可用 Map 实现，get 时删除再 set 使其最新，put 时超容量删除 Map 第一个。get/put 都是 O(1)。\n\n---\n\n<a id=\"FB-53-CP-R-004\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-003"
+    },
+    {
+      "id": "FB-53-CP-R-004",
+      "title": "什么是虚拟 DOM？它的优缺点是什么？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "虚拟 DOM",
+        "Virtual DOM",
+        "Diff",
+        "React"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释虚拟 DOM 的概念及其优缺点。",
+      "answer": "虚拟 DOM：\n- 是对真实 DOM 的轻量 JavaScript 对象表示。\n- 描述 UI 结构和属性。\n- 框架通过比较新旧虚拟 DOM（Diff），最小化真实 DOM 操作。\n\n工作流程：\n1. 状态变化生成新虚拟 DOM。\n2. 与旧虚拟 DOM Diff。\n3. 计算出最小变更集（patch）。\n4. 批量更新真实 DOM。\n\n优点：\n- 跨平台（虚拟 DOM 可映射到不同渲染目标）。\n- 减少直接操作 DOM 的复杂度。\n- 批量更新提升性能。\n- 便于实现声明式 UI。\n\n缺点：\n- 额外的内存开销。\n- Diff 计算本身有成本。\n- 简单更新可能不如直接操作 DOM 快。\n- 大型列表/复杂场景仍需优化（key、shouldComponentUpdate、memo）。\n\n对比：\n- 虚拟 DOM：React、Vue。\n- 编译时优化：Svelte（无虚拟 DOM）。\n- 脏检查：Angular。\n\n注意：\n- 虚拟 DOM 不是银弹，框架会针对不同场景优化。\n- 现代框架趋向编译时优化减少运行时开销。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为\"虚拟 DOM 一定比直接操作 DOM 快\"：Diff 与 patch 本身有开销，首次渲染也不省成本；它真正的价值是声明式编程模型、批量更新带来的性能下限保障，以及跨平台渲染能力，而不是绝对速度。\n- 夸大 Diff 复杂度：说\"虚拟 DOM diff 是全树逐节点对比 O(n³)\"，不知道 React 的启发式策略——同层比较（不跨层移动子树）、组件类型不同直接卸载重建、靠 key 识别列表项，把复杂度压到 O(n)。\n- 对 key 的理解缺失：key 用数组 index，列表重排或头部插入时组件状态错乱、输入框内容串行，还产生大量本可避免的 DOM 移动。\n- 答不出替代方案对比：不知道 Svelte/Solid 这类编译时（细粒度响应）方案根本不维护虚拟 DOM，把\"虚拟 DOM\"当成现代框架的必备同义词。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 虚拟 DOM 是真实 DOM 的 JS 对象表示，通过 Diff 最小化真实 DOM 更新。优点跨平台、减少直接 DOM 操作、批量更新；缺点有内存和 Diff 开销。React/Vue 用虚拟 DOM，Svelte 不用。\n\n---\n\n<a id=\"FB-53-CP-R-005\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-004"
+    },
+    {
+      "id": "FB-53-CP-R-005",
+      "title": "前端如何实现大文件分片上传？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "大文件",
+        "分片上传",
+        "断点续传",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端实现大文件分片上传和断点续传的方案。",
+      "answer": "大文件分片上传方案：\n\n1. **文件分片**\n   ```js\n   const chunkSize = 1024 * 1024; // 1MB\n   const chunks = [];\n   for (let i = 0; i < file.size; i += chunkSize) {\n     chunks.push(file.slice(i, i + chunkSize));\n   }\n   ```\n\n2. **并发上传**\n   - 控制并发数，避免占用过多连接。\n   - 使用 Promise 池或 async-pool。\n\n3. **断点续传**\n   - 上传前向服务端查询已上传分片。\n   - 只上传未上传的分片。\n\n4. **校验**\n   - 每个分片计算 MD5 或 hash。\n   - 服务端校验完整性。\n\n5. **进度显示**\n   - 统计已上传字节数。\n   - 实时更新进度条。\n\n6. **合并请求**\n   - 所有分片上传完成后，通知服务端合并。\n\n7. **取消/暂停**\n   - 使用 AbortController 取消上传。\n\n示例核心逻辑：\n```js\nasync function uploadFile(file) {\n  const chunks = createChunks(file);\n  const uploaded = await getUploadedChunks(file.hash);\n  for (let i = 0; i < chunks.length; i++) {\n    if (uploaded.includes(i)) continue;\n    await uploadChunk(chunks[i], i, file.hash);\n  }\n  await mergeChunks(file.hash, chunks.length);\n}\n```\n\n注意：\n- 大文件 hash 计算耗时，可抽样计算。\n- 网络波动要有重试机制。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 用 `FileReader.readAsDataURL/readAsArrayBuffer` 把整个文件读进内存再切割，GB 级文件直接把页面打崩；`Blob.slice` 本身只是创建引用视图、零拷贝，分片不需要先整体读入。\n- 在主线程对整文件算 MD5/SparkMD5 求 hash，页面卡死十几秒；应放到 Web Worker 增量计算，或抽样 hash（首中尾分片+文件大小）换速度。\n- 无并发控制地 `Promise.all` 全部切片，瞬时几百上千个请求打满浏览器每域连接数并被服务端限流；需要并发池（如 3-6 路）+ 失败重试。\n- 断点续传与秒传缺少服务端契约设计：上传前不查已传分片列表、合并接口不做幂等，重复合并产生脏数据；分片标识（fileHash+index）约定不清导致串文件。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 大文件上传用 Blob.slice 分片，控制并发，查询已上传分片实现断点续传，分片 hash 校验，实时进度，完成后合并。用 AbortController 取消。\n\n---\n\n<a id=\"FB-53-CP-R-006\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-005"
+    },
+    {
+      "id": "FB-53-CP-R-006",
+      "title": "如何设计一个前端路由系统？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "前端路由",
+        "Hash",
+        "History API",
+        "SPA"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明前端路由的实现原理及 Hash 和 History 两种模式的区别。",
+      "answer": "前端路由实现原理：\n\n1. **监听 URL 变化**\n   - Hash 模式：监听 `hashchange` 事件。\n   - History 模式：监听 `popstate` 事件。\n\n2. **解析路径**\n   - 根据 URL 路径匹配路由配置。\n\n3. **渲染对应组件**\n   - 找到匹配的组件并渲染到指定容器。\n\nHash 模式：\n- URL 中 `#` 后面的部分。\n- 不会触发页面刷新。\n- 兼容性好，包括老 IE。\n- URL 不够美观。\n\nHistory 模式：\n- 使用 HTML5 History API（pushState/replaceState）。\n- URL 更自然，无 `#`。\n- 需要服务端配置，防止刷新 404。\n\n示例：\n```js\nwindow.addEventListener('hashchange', () => {\n  render(location.hash.slice(1));\n});\n\nwindow.addEventListener('popstate', () => {\n  render(location.pathname);\n});\n```\n\n路由系统还要支持：\n- 嵌套路由、动态路由、路由守卫、懒加载、404 处理。\n\n注意：\n- History 模式服务端必须返回 index.html。\n- Hash 模式不利于 SEO。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 认为 `history.pushState` 会触发 `popstate`：实际只有浏览器前进/后退（以及 hash 变化）才触发，代码里主动 pushState 后必须手动触发渲染或自行派发事件，这是手写路由最常见的 bug。\n- History 模式不配服务端回退：nginx 不加 `try_files $uri /index.html`，用户刷新或直接访问 `/user/123` 深层路由就 404。\n- 只在 `hashchange/popstate` 回调里做渲染，忘了首屏进入时主动解析一次当前 URL，导致刷新后页面空白。\n- 路由匹配只做字符串全等：不支持动态段（`/user/:id`）、嵌套路由与查询参数解析；被追问路由守卫（登录拦截、权限校验）、懒加载分包和滚动位置恢复时完全没有设计。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 前端路由监听 URL 变化，解析路径渲染组件。Hash 模式监听 hashchange，兼容好但 URL 有 #；History 模式用 pushState，URL 美观但需服务端配置。\n\n---\n\n<a id=\"FB-53-CP-R-007\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-006"
+    },
+    {
+      "id": "FB-53-CP-R-007",
+      "title": "如何实现一个 Promise.all？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "Promise",
+        "Promise.all",
+        "手写实现",
+        "异步"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请手写实现一个类似 Promise.all 的函数。",
+      "answer": "Promise.all 实现：\n\n```js\nfunction myPromiseAll(iterable) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let count = 0;\n    const total = iterable.length;\n\n    if (total === 0) {\n      resolve(results);\n      return;\n    }\n\n    iterable.forEach((item, index) => {\n      Promise.resolve(item).then(\n        value => {\n          results[index] = value;\n          count++;\n          if (count === total) {\n            resolve(results);\n          }\n        },\n        reason => {\n          reject(reason);\n        }\n      );\n    });\n  });\n}\n```\n\n关键点：\n- 所有 promise 并行执行。\n- 结果按原顺序返回。\n- 任一失败立即 reject。\n- 输入可包含非 promise 值，用 Promise.resolve 包装。\n\nPromise.allSettled 区别：\n- 等待所有 promise 完成，无论成功失败。\n- 返回每个 promise 的状态和结果。\n\nPromise.race：\n- 返回最先完成（无论成功失败）的 promise。\n\n应用场景：\n- 并行发起多个独立请求，等待全部完成。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 结果用 `results.push(value)` 收集：完成顺序即入组顺序，结果数组与输入顺序不一致；必须按 `results[index] = value` 原位写入。\n- 漏掉空数组边界：`[]` 传入时循环体不执行、计数永远到不了总数，Promise 永远 pending；应开头判断 `length === 0` 直接 resolve `[]`。\n- 不对元素做 `Promise.resolve` 包装：传入普通值或 thenable 时直接 `.then` 调用报错或行为不符——Promise.all 的入参本来就允许混合非 Promise 值。\n- 用 `results.length === total` 判断全部完成：按 index 稀疏赋值时 length 不可靠（跳过的空洞也会撑大 length），必须用独立计数器。\n- 答不出语义边界：Promise.all 任一失败立即 reject，但已发出的请求/计时器并不会被取消；与 allSettled（等全部落定）、race（首个落定）、any（首个成功，全拒才 AggregateError）的差异说不清。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Promise.all 并行执行所有 promise，结果按顺序返回，任一失败 reject。实现时用 Promise.resolve 包装每个 item，维护 count 和 results 数组。\n\n---\n\n<a id=\"FB-53-SD-R-007\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-R-007"
+    },
+    {
+      "id": "FB-53-SD-R-007",
+      "title": "设计一个前端缓存策略系统。",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "缓存",
+        "策略",
+        "LRU",
+        "前端",
+        "设计"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计一个前端缓存系统，支持不同缓存策略。",
+      "answer": "前端缓存系统设计：\n\n1. **缓存层级**\n   - Memory Cache：内存，最快但页面关闭丢失。\n   - Storage Cache：localStorage、IndexedDB、sessionStorage。\n   - HTTP Cache：浏览器网络缓存。\n   - Service Worker Cache：离线缓存。\n\n2. **缓存策略**\n   - Cache First：优先缓存，无缓存再网络。\n   - Network First：优先网络，失败用缓存。\n   - Stale While Revalidate：先用缓存，同时后台更新。\n   - Cache Only：只用缓存。\n   - Network Only：只用网络。\n\n3. **过期机制**\n   - TTL（Time To Live）。\n   - LRU/LFU 淘汰。\n\n4. **数据一致性**\n   - 版本号控制。\n   - 写操作失效缓存。\n\n5. **接口设计**\n   ```js\n   cache.get(key);\n   cache.set(key, value, { ttl: 60000, strategy: 'memory' });\n   cache.remove(key);\n   cache.clear();\n   ```\n\n6. **错误处理**\n   - 缓存读写失败降级到网络或默认行为。\n\n7. **监控**\n   - 缓存命中率、过期率。\n\n示例场景：\n- API 响应用 Memory + IndexedDB 二级缓存。\n- 静态资源用 Service Worker Cache。\n- 用户配置用 localStorage。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 所有数据一刀切同一种策略：静态资源（带内容 hash，应 immutable 长缓存）、API 数据（SWR 或短 TTL）、用户隐私数据（no-store/仅存内存）必须区别对待。\n- 把 localStorage 当万能缓存：往里塞敏感 token、不处理 5MB 配额的 QuotaExceededError，也不提它是同步 API 会阻塞主线程（大数据读写应考虑 IndexedDB）。\n- 只设计读路径不管失效与一致性：写操作后旧缓存不主动失效、多标签页之间不用 BroadcastChannel/storage 事件广播、应用版本升级不清理旧 schema 缓存，用户长期看到脏数据。\n- 没有降级路径：Service Worker 注册失败、隐私模式下 IndexedDB 不可用时缓存层直接抛异常导致白屏，而不是静默回退到网络直连。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 前端缓存系统分 memory、storage、HTTP、SW 层级，支持 cache first、network first、stale-while-revalidate 等策略，有过期机制和一致性控制，提供统一 API。\n\n---\n\n<a id=\"FB-53-SD-R-008\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-007"
+    },
+    {
+      "id": "FB-53-SD-R-008",
+      "title": "前端如何实现一个简单的前端框架（类 React/Vue）？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "前端框架",
+        "响应式",
+        "VDOM",
+        "设计"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请设计一个最简前端框架的核心机制。",
+      "answer": "最简前端框架核心：\n\n1. **响应式系统**\n   - 使用 Proxy 或 defineProperty 监听数据变化。\n   - 数据变化时通知依赖更新。\n\n2. **模板编译/渲染函数**\n   - 将模板编译为渲染函数。\n   - 渲染函数返回虚拟 DOM。\n\n3. **虚拟 DOM 与 Diff**\n   - 用 JS 对象表示 DOM。\n   - 比较新旧虚拟 DOM，生成 patch。\n\n4. **DOM 更新**\n   - 根据 patch 最小化更新真实 DOM。\n\n5. **生命周期**\n   - mounted、updated、destroyed。\n\n6. **事件绑定**\n   - 在虚拟 DOM 层面绑定事件，委托到真实 DOM。\n\n7. **组件系统**\n   - 支持组件定义、props、事件通信。\n\n最简实现思路：\n```js\n// 响应式\nconst state = reactive({ count: 0 });\n\n// 渲染\nfunction render() {\n  return h('div', {}, [state.count]);\n}\n\n// 更新\neffect(() => {\n  patch(oldVNode, render());\n});\n```\n\n挑战：\n- 完整框架还需处理 keyed diff、异步更新、组件嵌套、插槽、Teleport 等。\n- 但作为理解核心原理已足够。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把响应式简化成\"数据变了调 setState\"：讲不清依赖收集（渲染/effect 执行时注册 getter 依赖）与派发更新（setter 触发关联 effect）的完整链路，也说不出 defineProperty（无法监听新增属性、需递归遍历）与 Proxy 的差异。\n- Diff 只会说\"对比新旧虚拟 DOM\"：答不出同层比较、组件类型不同直接重建、key 定位列表项这三条启发式规则，也不知道为什么跨层移动被放弃（把 O(n³) 压到 O(n) 的代价）。\n- 每次状态变更都同步全量重渲染：没有批量更新与调度意识——同一微任务内的多次变更应合并为一次渲染（React 18 的自动批处理），更谈不上并发优先级（lane/时间片）。\n- 忽略卸载与副作用清理：effect 不返回销毁函数，定时器、事件订阅、请求回调在组件销毁后仍然触发，造成内存泄漏与\"已卸载组件 setState\"类问题。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 最简前端框架核心：响应式系统监听数据变化，模板编译为渲染函数生成 VDOM，Diff 生成 patch，更新真实 DOM，加生命周期、事件、组件系统。\n\n---\n\n<a id=\"FB-53-CO-B-015\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-SD-R-008"
+    },
+    {
+      "id": "FB-53-CO-B-015",
+      "title": "什么是递归？递归和迭代的区别是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "递归",
+        "迭代",
+        "算法"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释递归的概念，并说明递归和迭代的区别。",
+      "answer": "递归：\n- 函数直接或间接调用自身。\n- 必须有终止条件（base case），否则无限递归。\n- 适合解决具有重复子结构的问题。\n\n示例：\n```js\nfunction factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n```\n\n迭代：\n- 使用循环重复执行代码块。\n- 通常更节省内存，因为没有调用栈开销。\n\n区别：\n\n| 特性 | 递归 | 迭代 |\n|------|------|------|\n| 实现 | 函数自调用 | 循环 |\n| 可读性 | 代码简洁，思路自然 | 有时更冗长 |\n| 性能 | 有栈开销，可能栈溢出 | 通常更高效 |\n| 适用 | 树、图、分治 | 线性遍历 |\n\n注意：\n- 递归过深会导致栈溢出。\n- 尾递归在某些引擎可优化，但 JS 引擎支持不一。\n- 递归可转换为迭代，常用栈模拟。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 递归忘写终止条件，或终止条件不可达（分治时子问题规模没有严格缩小，如对空区间仍继续二分递归），直接 RangeError 栈溢出。\n- 迷信尾递归优化：ES6 规范虽定义了 Proper Tail Calls，但主流引擎中只有旧版 JavaScriptCore（Safari）实现过，V8/SpiderMonkey 均未支持且 V8 已明确放弃——浏览器里的深递归必须手动改迭代或显式栈。\n- 递归斐波那契不做记忆化，把 O(2ⁿ) 的重复计算当成正常实现，n=50 就跑到天荒地老。\n- 不知道何时必须转迭代：深度不可控的数据（深层嵌套 JSON、DOM 树、菜单树）在浏览器里几千层就溢出，生产代码应默认用显式栈的迭代写法。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 递归是函数调用自身，要有终止条件。迭代是循环。递归代码简洁但可能有栈溢出，迭代通常更高效。树、图、分治适合递归，线性遍历适合迭代。\n\n---\n\n<a id=\"FB-53-CO-B-016\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-015"
+    },
+    {
+      "id": "FB-53-CO-B-016",
+      "title": "什么是二分查找？时间复杂度是多少？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "二分查找",
+        "算法",
+        "时间复杂度"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释二分查找的原理和时间复杂度。",
+      "answer": "二分查找：\n- 在有序数组中查找目标值。\n- 每次比较中间元素，将搜索范围缩小一半。\n\n步骤：\n1. 确定左右边界 left、right。\n2. 计算中间 mid = Math.floor((left + right) / 2)。\n3. 比较 target 与 arr[mid]。\n   - 相等：返回 mid。\n   - target < arr[mid]：right = mid - 1。\n   - target > arr[mid]：left = mid + 1。\n4. 重复直到找到或 left > right。\n\n时间复杂度：O(log n)\n空间复杂度：O(1) 迭代版，O(log n) 递归版。\n\n示例：\n```js\nfunction binarySearch(arr, target) {\n  let left = 0, right = arr.length - 1;\n  while (left <= right) {\n    const mid = Math.floor((left + right) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}\n```\n\n注意：\n- 数组必须有序。\n- 注意边界条件，避免死循环。\n- 可用于查找第一个/最后一个满足条件的元素。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 循环条件与边界更新不匹配：`while (left <= right)` 却写 `right = mid`（或 `left = mid`），区间不再缩小，直接死循环。\n- 忘记前提条件：在无序数组上直接二分，或者不知道二分的本质是\"每次能排除一半不可能解\"，可推广到任何单调判定（求平方根、寻找首个满足条件的版本号）。\n- 不会写边界变体：查找\"第一个 ≥ target\"或\"最后一个 ≤ target\"时收缩方向写反、返回 left 还是 right 搞混，这类题（lower_bound/upper_bound）才是面试真实考法。\n- 链表里套二分：链表不支持 O(1) 随机访问，\"二分\"查找中点本身要 O(n)，整体退化——二分依赖随机访问结构或隐式答案空间。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 二分查找在有序数组中每次缩小一半范围，时间 O(log n)。注意数组必须有序，边界条件要写对。\n\n---\n\n<a id=\"FB-53-CO-A-013\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-016"
+    },
+    {
+      "id": "FB-53-CO-A-013",
+      "title": "什么是动态规划（DP）？请举一个前端中的例子。",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "动态规划",
+        "DP",
+        "算法",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释动态规划的思想，并给出前端应用示例。",
+      "answer": "动态规划：\n- 将复杂问题分解为子问题。\n- 保存子问题结果，避免重复计算。\n- 适用于最优子结构和重叠子问题。\n\n核心思想：\n1. **状态定义**：dp[i] 表示什么。\n2. **状态转移**：dp[i] 如何从 dp[i-1] 等推导。\n3. **初始条件**：dp[0] 等。\n4. **返回值**：最终答案。\n\n前端示例：\n1. **最长公共子序列（LCS）**\n   - 对比两段文本差异（diff 算法）。\n\n2. **斐波那契数列**\n   - 缓存中间结果。\n\n3. **背包问题**\n   - 资源分配、预算优化。\n\n4. **编辑距离**\n   - 自动补全、拼写检查。\n\n5. **React 的 diff 算法**\n   - 虽然不完全等同于经典 DP，但用了类似的子问题复用思想。\n\n示例：斐波那契\n```js\nfunction fib(n) {\n  if (n <= 1) return n;\n  const dp = [0, 1];\n  for (let i = 2; i <= n; i++) {\n    dp[i] = dp[i - 1] + dp[i - 2];\n  }\n  return dp[n];\n}\n```\n\n注意：\n- DP 可以用滚动数组优化空间。\n- 不是所有问题都适合 DP。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 DP 等同于\"递归加备忘录\"：只会自顶向下，不会自底向上递推，更不知道滚动数组把 O(n) 空间压到 O(1)（斐波那契只需两个变量）。\n- 状态定义含糊：`dp[i]` 到底\"包含第 i 个元素\"还是\"到第 i 个为止\"不说清，转移方程自然写不出来，边界初始化（dp[0]、空串/空背包情形）随之出错。\n- 遍历顺序错误：0/1 背包对容量正序遍历，同一物品被重复选取（0/1 背包容量必须倒序，完全背包才正序），这是最经典的 DP 实现陷阱。\n- 举例失实：硬说\"React 的 diff 是动态规划\"——React 是同层比较+key 的启发式贪心 O(n)；真正用 DP 思想的是基于 LCS/Myers 的文本 diff（Git diff）与编辑距离类功能（拼写检查、模糊搜索）。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 动态规划把问题分解为子问题并缓存结果。前端可用于 diff、自动补全、编辑距离等。核心是状态定义、状态转移、初始条件。\n\n---\n\n<a id=\"FB-53-CO-A-014\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-013"
+    },
+    {
+      "id": "FB-53-CO-A-014",
+      "title": "什么是 BFS 和 DFS？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "BFS",
+        "DFS",
+        "图",
+        "树",
+        "遍历"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释 BFS 和 DFS 的区别及适用场景。",
+      "answer": "BFS（广度优先搜索）：\n- 先访问当前节点的所有邻居，再访问邻居的邻居。\n- 使用队列实现。\n- 适合找最短路径（无权图）。\n\nDFS（深度优先搜索）：\n- 沿着一条路径走到尽头，再回溯。\n- 使用栈（递归或显式栈）实现。\n- 适合连通性检测、拓扑排序、全排列。\n\n对比：\n\n| 特性 | BFS | DFS |\n|------|-----|-----|\n| 数据结构 | 队列 | 栈/递归 |\n| 空间 | 较宽时大 | 较深时大 |\n| 最短路径 | 无权图可找到 | 不一定 |\n| 实现 | 迭代 | 递归或迭代 |\n\n前端应用：\n- DOM 树遍历：BFS 找层级，DFS 找子孙。\n- 依赖分析：DFS 检测循环依赖。\n- 路由匹配：DFS 遍历路由树。\n\n示例：\n```js\nfunction bfs(root) {\n  const queue = [root];\n  while (queue.length) {\n    const node = queue.shift();\n    console.log(node.value);\n    queue.push(...node.children);\n  }\n}\n```\n\n注意：\n- 图遍历要记录 visited，避免循环。\n- 递归 DFS 注意栈深度。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 图遍历不维护 visited 集合：有环图（或把树写成有回边的结构）直接死循环，递归 DFS 则栈溢出。\n- 认为 DFS 找到的路径是最短的：无权图最短路径是 BFS 的层级扩展性质保证的，DFS 先撞见的路径往往更长。\n- JS 里用 `queue.shift()` 模拟队列：shift 是 O(n) 重排，大规模 BFS 直接退化一个量级；应用头指针下标（`queue[head++]`）或环形缓冲实现真正 O(1) 出队。\n- 递归 DFS 不评估深度：遍历深层 DOM/组件树或目录树时栈溢出，不知道改成显式栈的迭代版，也说不出 BFS 省栈深但费宽度、DFS 省宽度但费栈深的权衡。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> BFS 用队列一层层访问，适合最短路径；DFS 用栈一条路走到黑再回溯，适合连通性、拓扑排序。前端用于 DOM 遍历、依赖分析、路由匹配。\n\n---\n\n<a id=\"FB-53-CP-A-001\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-014"
+    },
+    {
+      "id": "FB-53-CP-A-001",
+      "title": "前端如何实现一个 Trie 树（前缀树）？",
+      "type": "CP",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "Trie",
+        "前缀树",
+        "自动补全",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 Trie 树的原理及前端应用场景。",
+      "answer": "Trie 树：\n- 用于高效存储和查找字符串集合。\n- 每个节点代表一个字符，从根到叶子的路径构成一个字符串。\n- 查找、插入时间复杂度 O(L)，L 为字符串长度。\n\n前端应用：\n- 自动补全/搜索建议。\n- 前缀匹配。\n- 拼写检查。\n- IP 路由最长前缀匹配。\n\n实现：\n```js\nclass TrieNode {\n  constructor() {\n    this.children = {};\n    this.isEnd = false;\n  }\n}\n\nclass Trie {\n  constructor() {\n    this.root = new TrieNode();\n  }\n  insert(word) {\n    let node = this.root;\n    for (const ch of word) {\n      if (!node.children[ch]) node.children[ch] = new TrieNode();\n      node = node.children[ch];\n    }\n    node.isEnd = true;\n  }\n  search(word) {\n    let node = this.root;\n    for (const ch of word) {\n      if (!node.children[ch]) return false;\n      node = node.children[ch];\n    }\n    return node.isEnd;\n  }\n  startsWith(prefix) {\n    let node = this.root;\n    for (const ch of prefix) {\n      if (!node.children[ch]) return false;\n      node = node.children[ch];\n    }\n    return true;\n  }\n}\n```\n\n优化：\n- 压缩 Trie（Radix Tree）减少节点数。\n- 双数组 Trie 节省内存。\n\n注意：\n- Trie 空间换时间。\n- 字符集大时空间开销高。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- search 只顺着字符走到末尾就返回 true，忘了检查 `isEnd` 标记：词库只有 \"apple\" 时把 \"app\" 误判为已收录单词（前缀与完整词的区分是 Trie 实现的核心考点）。\n- 认为 Trie 一定省内存：字符集大、词条稀疏时每个节点的子节点指针/对象开销远超哈希表；Trie 的价值是 O(L) 前缀枚举能力（查出所有以 P 开头的词），哈希表做不到这一点。\n- 自动补全场景不做工程裁剪：全量词库塞一棵树、首屏全量加载，内存和体积双爆；应做 Top-K 截断（节点上预存热词）、词库分片/远程补全，中文场景还要决定按字、按拼音还是双建树。\n- 不知道空间优化方向：答不出压缩路径的 Radix Tree、双数组 Trie（DAT）这类工业级方案，被追问十万级词条如何瘦身时只能说\"换语言\"。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Trie 树是按字符组织的树，用于高效字符串查找。前端用于自动补全、前缀匹配。插入查找都是 O(L)。可用压缩 Trie 优化空间。\n\n---\n\n<a id=\"FB-53-CO-A-015\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CP-A-001"
+    },
+    {
+      "id": "FB-53-CO-A-015",
+      "title": "解释一下 HTTP 缓存机制。",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "高级"
+      ],
+      "tags": [
+        "HTTP",
+        "缓存",
+        "Cache-Control",
+        "ETag"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明 HTTP 缓存的相关头部和机制。",
+      "answer": "HTTP 缓存：\n\n1. **强缓存**\n   - 浏览器直接从本地缓存读取，不发请求。\n   - 响应头：\n     - `Cache-Control: max-age=3600`（秒）\n     - `Expires`（过期时间，已较少用）\n\n2. **协商缓存**\n   - 缓存过期后，浏览器向服务器确认是否可用。\n   - 响应头：\n     - `Last-Modified` + 请求头 `If-Modified-Since`\n     - `ETag` + 请求头 `If-None-Match`\n   - 服务器返回 304 表示缓存可用。\n\n3. **Cache-Control 常用值**\n   - `no-cache`：每次协商缓存。\n   - `no-store`：不缓存。\n   - `private`：仅客户端缓存。\n   - `public`：可被中间代理缓存。\n   - `max-age`：缓存最大时间。\n\n4. **前端应用**\n   - 静态资源加 hash 文件名，配合 `max-age=31536000`。\n   - HTML 文件不缓存或短缓存。\n   - API 响应根据业务设置缓存策略。\n\n5. **缓存位置**\n   - Service Worker、Memory Cache、Disk Cache、Push Cache。\n\n注意：\n- 强缓存和协商缓存可配合使用。\n- 更新资源时改文件名或版本号。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把 `Cache-Control: no-cache` 理解成\"不缓存\"：它是\"先存起来、每次用前必须协商\"，真正完全不存是 `no-store`，二者混淆是最高频错误。\n- 静态资源策略配反：带内容 hash 指纹的 JS/CSS 只配协商缓存，白白多发一轮 304 请求；应配 `max-age=31536000, immutable`，内容变了文件名自然变。反过来给 HTML 入口配长 max-age，发版后用户拿不到新的资源引用。\n- 优先级与精度盲区：不知道 `If-None-Match`（ETag）优先于 `If-Modified-Since`，也不知道 Last-Modified 只有秒级精度、1 秒内多次变更识别不了；强 ETag 与弱 ETag（W/ 前缀）的区别更说不出。\n- 不知道启发式缓存的存在：响应头没有任何缓存字段时，浏览器会按 `(Date - Last-Modified) × 10%` 自作主张缓存，很多\"明明没配缓存却不更新\"的线上玄学问题源于此。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> HTTP 缓存分强缓存和协商缓存。强缓存用 Cache-Control max-age，协商缓存用 Last-Modified/ETag。前端静态资源加 hash 长缓存，HTML 短缓存。\n\n---\n\n<a id=\"FB-53-CO-B-017\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-A-015"
+    },
+    {
+      "id": "FB-53-CO-B-017",
+      "title": "什么是进程和线程？前端中如何理解？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "进程",
+        "线程",
+        "浏览器",
+        "并发"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请解释进程和线程的区别，以及浏览器中的进程模型。",
+      "answer": "进程（Process）：\n- 操作系统资源分配的基本单位。\n- 拥有独立的内存空间。\n- 进程间通信需要 IPC。\n\n线程（Thread）：\n- CPU 调度的基本单位。\n- 同一进程内的线程共享内存。\n- 线程切换开销小于进程。\n\n浏览器进程模型：\n\n1. **多进程架构**\n   - 浏览器主进程、GPU 进程、渲染进程、插件进程、网络进程等。\n   - 每个标签页通常是独立渲染进程（站点隔离后可能更细）。\n\n2. **渲染进程**\n   - 包含主线程、合成线程、IO 线程、工作线程等。\n   - 主线程执行 JS、样式计算、布局、绘制。\n\n3. **Web Worker**\n   - 在独立线程运行 JS，不阻塞主线程。\n   - 与主线程通过 postMessage 通信。\n\n4. **Service Worker**\n   - 独立线程，可拦截网络请求、缓存资源。\n\n前端意义：\n- 理解浏览器多进程有助于排查性能和安全问题。\n- 利用 Worker 避免主线程阻塞。\n\n注意：\n- JS 单线程指的是主线程单线程。\n- Worker 不能访问 DOM。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 把\"JS 单线程\"夸大成\"浏览器只有一个线程\"：单线程指的是渲染进程里的 JS 主线程，同进程还有合成线程、光栅化线程等，Web Worker/Service Worker 更是独立线程；主线程与 GUI 渲染互斥这一点也常答漏。\n- 认为 Web Worker 可以直接操作 DOM 或读写主线程变量：Worker 没有 DOM/BOM 访问权，通信靠 postMessage 结构化克隆（传值不传引用）；SharedArrayBuffer 是真共享内存，但需要 COOP/COEP 响应头开启跨源隔离，且要自行用 Atomics 做同步。\n- 死守\"一个标签页 = 一个渲染进程\"：站点隔离（Site Isolation）下同页跨域 iframe 会拆到不同进程，浏览器也会按策略复用进程，进程数并非与标签页一一对应。\n- 答不出多进程架构的收益：单个渲染进程崩溃不拖垮整个浏览器、恶意页面被沙箱隔离、GPU/网络能力收拢到独立进程便于管控——只背\"进程开销大\"而说不出为什么浏览器仍选多进程。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 进程是资源分配单位，线程是调度单位。浏览器是多进程架构，每个标签页独立渲染进程。主线程单线程，Worker 在独立线程。\n\n---\n\n<a id=\"FB-53-CO-B-018\"></a>",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-017"
+    },
+    {
+      "id": "FB-53-CO-B-018",
+      "title": "解释一下浏览器的事件委托（Event Delegation）。",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "53",
+      "domainName": "计算机基础",
+      "domainIds": [
+        "53"
+      ],
+      "roles": [
+        "初级"
+      ],
+      "tags": [
+        "事件委托",
+        "冒泡",
+        "性能",
+        "前端"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请说明事件委托的原理和优势。",
+      "answer": "事件委托：\n- 利用事件冒泡机制，将事件监听器绑定到父元素上。\n- 通过 event.target 判断实际触发事件的子元素。\n\n优势：\n1. **减少内存占用**\n   - 不需要给每个子元素绑定事件。\n   - 特别适合大量子元素（如列表）。\n\n2. **动态元素支持**\n   - 新增子元素无需重新绑定事件。\n\n3. **代码简洁**\n   - 统一管理事件处理逻辑。\n\n示例：\n```js\nul.addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log(e.target.textContent);\n  }\n});\n```\n\n注意：\n- 不冒泡的事件（如 focus、blur）不能委托。\n- 需要正确判断 target，避免误触发。\n- 复杂交互可能需要 stopPropagation 配合。\n\n适用场景：\n- 长列表、表格、动态菜单。\n- 大量相似元素需要相同事件处理。",
+      "scoring": "- 能准确理解问题并给出结构化回答（40%）\n- 能结合实际案例或数据说明（30%）\n- 能体现业务思维与技术落地的结合（30%）",
+      "mistakes": "- 对不冒泡的事件做委托且不接管：`focus/blur/mouseenter/mouseleave` 不冒泡，挂父元素根本收不到；要么改用捕获阶段（addEventListener 第三参 true），要么换成可冒泡的 `focusin/focusout/mouseover`。\n- 直接拿 `e.target` 当目标元素：用户点到 `<li>` 里的 `<span>` 或图标时匹配失败，正确做法是从 `e.target` 沿 DOM 向上 `closest('li')`，同时用 `currentTarget.contains` 兜底边界。\n- 委托回调里无脑 `event.stopPropagation()`：把文档级的其他监听（埋点 SDK 的点击采集、全局 ESC 关闭弹层）一并掐死，线上埋点丢失还找不到原因。\n- 委托滥用与类型误用：scroll/resize 等高频事件不冒泡语义不清（scroll 在元素上不冒泡）且缺少节流；iframe、shadow DOM 内事件要经 composedPath 处理，普通 target 判断会拿到宿主元素。",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 事件委托把监听器绑到父元素，利用冒泡通过 event.target 判断子元素。优点是减少内存、支持动态元素、代码简洁。不冒泡的事件不能委托。\n\n---",
+      "sourceFile": "by-domain/53-computer-science.md",
+      "url": "/interview-bank/by-domain/53-computer-science#FB-53-CO-B-018"
+    }
+  ]
+}

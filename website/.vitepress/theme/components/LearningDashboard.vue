@@ -37,6 +37,7 @@
         <div v-else class="empty-tip">已完成当前阶段推荐，继续保持！</div>
       </div>
 
+      <ReviewQuestions />
       <div class="dashboard-grid">
         <div class="dashboard-section">
           <h4>🔥 学习热力图</h4>
@@ -76,7 +77,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
-import * as echarts from 'echarts';
+import ReviewQuestions from './ReviewQuestions.vue';
 
 const domainGroups = [
   { name: '基础层', ids: ['javascript','typescript','browser','network','security','html-css','a11y','data-structures-algorithms','design-patterns'] },
@@ -97,6 +98,12 @@ const fileInputRef = ref(null);
 let heatmapChart = null;
 let radarChart = null;
 let trendChart = null;
+let echartsLib = null;
+
+async function ensureECharts() {
+  if (!echartsLib) echartsLib = await import('echarts');
+  return echartsLib;
+}
 
 const weeklyMinutes = computed(() => {
   const records = data.value?.studyTime || {};
@@ -198,7 +205,7 @@ function getLastNDates(n) {
 function renderHeatmap() {
   if (!heatmapRef.value) return;
   if (heatmapChart) heatmapChart.dispose();
-  heatmapChart = echarts.init(heatmapRef.value);
+  heatmapChart = echartsLib.init(heatmapRef.value);
 
   const dates = getLastNDates(28);
   const records = studyTimeComputed.value;
@@ -242,7 +249,7 @@ function renderHeatmap() {
 function renderRadar() {
   if (!radarRef.value) return;
   if (radarChart) radarChart.dispose();
-  radarChart = echarts.init(radarRef.value);
+  radarChart = echartsLib.init(radarRef.value);
 
   const averages = domainGroups.map(group => {
     const values = group.ids.map(id => ratingsComputed.value[id]).filter(v => v > 0);
@@ -277,7 +284,7 @@ function renderRadar() {
 function renderTrend() {
   if (!trendRef.value) return;
   if (trendChart) trendChart.dispose();
-  trendChart = echarts.init(trendRef.value);
+  trendChart = echartsLib.init(trendRef.value);
 
   const history = [...quizHistoryComputed.value].reverse();
   const dates = history.map(h => h.date?.slice(0, 10) || '-');
@@ -312,12 +319,12 @@ function renderTrend() {
   trendChart.setOption(option);
 }
 
-function renderCharts() {
-  nextTick(() => {
-    renderHeatmap();
-    renderRadar();
-    renderTrend();
-  });
+async function renderCharts() {
+  await ensureECharts();
+  await nextTick();
+  renderHeatmap();
+  renderRadar();
+  renderTrend();
 }
 
 function handleResize() {

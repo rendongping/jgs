@@ -17,9 +17,9 @@
       ],
       "options": [
         "所有匹配的元素 NodeList",
-        "第一个匹配的元素",
         "HTMLCollection",
-        "布尔值"
+        "布尔值",
+        "第一个匹配的元素"
       ]
     },
     {
@@ -108,10 +108,10 @@
         "same-origin-policy"
       ],
       "options": [
+        "读取不同源的 localStorage",
         "读取不同源的 Cookie",
         "访问不同源的 DOM",
-        "向不同源发送 AJAX 请求（默认）",
-        "读取不同源的 localStorage"
+        "向不同源发送 AJAX 请求（默认）"
       ]
     },
     {
@@ -129,9 +129,9 @@
       ],
       "options": [
         "下一个宏任务",
-        "下一次重绘之前",
         "setTimeout 之后",
-        "DOMContentLoaded 之后"
+        "DOMContentLoaded 之后",
+        "下一次重绘之前"
       ]
     },
     {
@@ -169,10 +169,10 @@
         "performance"
       ],
       "options": [
-        "使用 transform 和 opacity 做动画",
-        "批量读写 DOM（读写分离）",
         "使用 DocumentFragment 批量插入",
-        "频繁读取 offsetHeight 等布局属性"
+        "频繁读取 offsetHeight 等布局属性",
+        "使用 transform 和 opacity 做动画",
+        "批量读写 DOM（读写分离）"
       ]
     },
     {
@@ -202,8 +202,8 @@
       ],
       "options": [
         "拦截网络请求",
-        "后台同步",
         "直接操作 DOM",
+        "后台同步",
         "实现离线缓存"
       ]
     },
@@ -222,8 +222,8 @@
       ],
       "options": [
         "HTML meta 标签",
-        "HTTP 响应头 Content-Security-Policy",
         "JavaScript API",
+        "HTTP 响应头 Content-Security-Policy",
         "Cookie"
       ]
     },
@@ -242,10 +242,10 @@
         "event-loop"
       ],
       "options": [
-        "宏任务包括 setTimeout、I/O、UI 事件",
         "微任务包括 Promise.then、queueMicrotask、MutationObserver",
         "微任务在当前事件循环末尾、下一个宏任务之前执行",
-        "所有异步任务优先级相同"
+        "所有异步任务优先级相同",
+        "宏任务包括 setTimeout、I/O、UI 事件"
       ]
     },
     {
@@ -262,9 +262,9 @@
       ],
       "options": [
         "监听 DOM 变化",
-        "观察性能指标条目",
         "拦截网络请求",
-        "捕获用户点击"
+        "捕获用户点击",
+        "观察性能指标条目"
       ]
     },
     {
@@ -280,8 +280,8 @@
         "web-vitals"
       ],
       "options": [
-        "首次内容绘制时间",
         "最大可见内容元素的渲染时间",
+        "首次内容绘制时间",
         "累积布局偏移",
         "首次输入延迟"
       ]

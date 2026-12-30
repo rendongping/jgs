@@ -280,9 +280,9 @@ graph LR
 
 参考以下已存在的优质文档：
 
-- `level-01-foundation/javascript/01-学习文档.md`
-- `level-03-architecture/system-architecture/01-学习文档.md`
-- `level-04-leadership/strategy/01-学习文档.md`
+- `level-01-foundation/F01-javascript/01-学习文档.md`
+- `level-03-architecture/A01-system-architecture/01-学习文档.md`
+- `level-04-leadership/L03-strategy/01-学习文档.md`
 
 ---
 

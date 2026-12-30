@@ -1,0 +1,3272 @@
+{
+  "domain": "14",
+  "domainName": "设计体系与组件库",
+  "total": 95,
+  "questions": [
+    {
+      "id": "FB-14-CO-B-001",
+      "title": "什么是 Design Token？它解决了什么问题？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Design Token",
+        "设计变量",
+        "主题",
+        "一致性"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 Design Token 的概念，并说明它在前端组件库中的作用。",
+      "answer": "Design Token 是设计系统中用于存储视觉设计原子值（如颜色、字体、间距、圆角、阴影等）的命名变量。它们以平台无关的格式（通常是 JSON/YAML）定义，再派生为各端代码变量（CSS 自定义属性、Sass 变量、JS 对象等）。\n\n解决的问题：\n\n1. **设计与研发同源**：设计师和开发者引用同一份 Token，避免\"设计稿与代码各写各的\"。\n2. **主题切换**：通过替换 Token 值即可实现浅色/深色/品牌主题，无需改动组件代码。\n3. **一致性**：统一产品视觉语言，避免硬编码色值导致风格漂移。\n4. **可维护性**：全局样式变更只需改 Token 源文件。\n\n```css\n/* 由 Token 生成的 CSS 变量 */\n:root {\n  --color-primary-500: #1677ff;\n  --spacing-md: 16px;\n  --radius-base: 4px;\n}\n\n.button {\n  background: var(--color-primary-500);\n  padding: var(--spacing-md);\n  border-radius: var(--radius-base);\n}\n```",
+      "scoring": "- 概念准确性（40%）：能否说清 Token 是命名化的设计原子值\n- 解决的问题（40%）：一致性、主题、同源、可维护性\n- 举例能力（20%）：能否举出颜色/间距/圆角等 Token 示例",
+      "mistakes": "- 把 Design Token 简单等同于 CSS 变量\n- 认为 Token 只包含颜色，忽略 spacing、typography、shadow 等维度",
+      "followUps": "- Token 一般分为哪几个层级？（如 global、alias、component-specific）\n- 多主题下如何让 Token 值跟随主题切换？",
+      "related": "",
+      "resources": "- [W3C Design Tokens Community Group](https://www.w3.org/community/designtokens/)\n- [Salesforce Lightning Design System - Tokens](https://www.lightningdesignsystem.com/design-tokens/)",
+      "oralAnswer": "> Design Token 是设计系统中用于存储视觉设计原子值（如颜色、字体、间距、圆角、阴影等）的命名变量。 它们以平台无关的格式（通常是 JSON/YAML）定义，再派生为各端代码变量（CSS 自定义属性、Sass 变量、JS 对象等）。 设计与研发同源：设计师和开发者引用同一份 Token，避免\"设计稿与代码各写各的\"。 主题切换：通过替换 Token 值即可实现浅色/深色/品牌主题，无需改动组件代码。\n\n---\n\n<a id=\"FB-14-CO-B-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-001"
+    },
+    {
+      "id": "FB-14-CO-B-002",
+      "title": "原子设计（Atomic Design）的五个层级是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Atomic Design",
+        "组件分层",
+        "设计方法论"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明 Atomic Design 的五个层级，并举例说明每个层级在前端组件库中的对应物。",
+      "answer": "Atomic Design 由 Brad Frost 提出，将 UI 拆分为五个由小到大、逐层组合的层级：\n\n1. **Atoms（原子）**：不可再分的基础元素，如颜色、字体、按钮、输入框、图标。\n2. **Molecules（分子）**：由多个原子组成的简单组件，如搜索框（Input + Button）、标签页头。\n3. **Organisms（有机体/组织）**：相对复杂的组件组合，如导航栏、卡片、表单区块。\n4. **Templates（模板）**：页面级骨架，由多个 Organisms 组成，定义内容布局但不含真实数据。\n5. **Pages（页面）**：填充真实数据后的完整页面，是 Template 的实例。\n\n前端对应示例：\n\n```text\nAtoms    -> Button、Input、Typography\nMolecules -> SearchBar、FormItem\nOrganisms -> NavBar、ProductCard\nTemplates -> DashboardLayout、LoginPageLayout\nPages     -> HomePage、ProfilePage\n```",
+      "scoring": "- 五个层级名称与含义（50%）\n- 各层级能举出组件示例（30%）\n- 理解分层组合思想（20%）",
+      "mistakes": "- 把\"页面\"和\"模板\"混为一谈\n- 认为层级必须严格对应代码目录，忽略它是一种设计思维",
+      "followUps": "- 原子设计是否适合所有业务组件库？有什么缺点？\n- 你们项目中 Button 属于 Atom 还是 Molecule？",
+      "related": "",
+      "resources": "- [Atomic Design by Brad Frost](https://atomicdesign.bradfrost.com/)",
+      "oralAnswer": "> Atomic Design 由 Brad Frost 提出，将 UI 拆分为五个由小到大、逐层组合的层级： Atoms（原子）：不可再分的基础元素，如颜色、字体、按钮、输入框、图标。 Molecules（分子）：由多个原子组成的简单组件，如搜索框（Input + Button）、标签页头。 Organisms（有机体/组织）：相对复杂的组件组合，如导航栏、卡片、表单区块。\n\n---\n\n<a id=\"FB-14-CO-B-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-002"
+    },
+    {
+      "id": "FB-14-CO-B-003",
+      "title": "什么是受控组件（Controlled）和非受控组件（Uncontrolled）？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "受控组件",
+        "非受控组件",
+        "状态管理",
+        "表单"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释受控组件和非控组件的区别，并说明在组件库设计中如何选择。",
+      "answer": "- **受控组件**：组件的显示状态由外部传入的 `value` / `onChange` 控制，组件本身不持有状态。\n- **非受控组件**：组件内部自行管理状态，外部通过 `defaultValue` 或 ref 读取/操作。\n\n```jsx\n// 受控\n<Input value={text} onChange={e => setText(e.target.value)} />\n\n// 非受控\n<Input defaultValue=\"hello\" />\n```\n\n选择原则：\n\n- 需要实时校验、联动、提交前处理的场景优先使用**受控**。\n- 简单表单、快速使用、不希望父组件介入过多时可用**非受控**。\n- 组件库通常**同时支持两种模式**以兼顾灵活性与易用性。",
+      "scoring": "- 概念区分（50%）：value/defaultValue、onChange 的差异\n- 使用场景（30%）：何时用受控，何时用非受控\n- 组件库设计考量（20%）：是否应同时支持两种模式",
+      "mistakes": "- 认为组件库只需要受控组件\n- 混淆 `defaultValue` 和 `value` 的生效时机",
+      "followUps": "- 同时支持受控和非受控时，内部状态如何设计？\n- React 中如何判断当前是受控还是非受控？",
+      "related": "",
+      "resources": "- [React Docs - Controlled vs Uncontrolled Components](https://react.dev/learn/thinking-in-react#step-5-add-inverse-data-flow)",
+      "oralAnswer": "> - 受控组件：组件的显示状态由外部传入的 value / onChange 控制，组件本身不持有状态。 - 非受控组件：组件内部自行管理状态，外部通过 defaultValue 或 ref 读取/操作。 - 需要实时校验、联动、提交前处理的场景优先使用受控。 - 简单表单、快速使用、不希望父组件介入过多时可用非受控。\n\n---\n\n<a id=\"FB-14-CO-B-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-003"
+    },
+    {
+      "id": "FB-14-CO-B-004",
+      "title": "组件库 API 命名应该遵循哪些约定？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "API 设计",
+        "命名规范",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请列举组件库公共 API 命名时应遵循的通用约定，并举例说明。",
+      "answer": "1. **语义清晰**：props 名称应自解释，如 `disabled`、`loading`、`size`、`variant`。\n2. **避免缩写**：使用 `buttonText` 而非 `btnTxt`，`children` 保持 React 约定。\n3. **布尔属性采用正向语义**：`disabled` 优于 `notEnabled`；需要否定时用 `unmountOnExit` 等明确表达。\n4. **事件回调以 `on` 开头**：`onClick`、`onChange`、`onVisibleChange`。\n5. **受控/非受控配对**：`value` + `defaultValue`、`open` + `defaultOpen`。\n6. **样式相关属性统一**：`className`、`style` 保持框架原生约定；设计系统属性用 `size`、`type`、`status`。\n7. **避免暴露内部实现**：如不用 `antdPrefixCls`，而统一通过 ConfigProvider 配置。\n\n```jsx\n<Button type=\"primary\" size=\"large\" loading disabled>\n  Submit\n</Button>\n\n<Modal open={visible} onCancel={handleCancel} okText=\"确认\" />\n```",
+      "scoring": "- 命名清晰度（40%）\n- 事件与受控配对约定（30%）\n- 实际举例能力（30%）",
+      "mistakes": "- 使用拼音或内部黑话命名\n- 同一个概念在不同组件中命名不一致（如 `size` vs `dimension`）",
+      "followUps": "- 如何处理 `visible` 与 `open` 这类历史遗留命名冲突？\n- 跨组件的相同语义属性命名不一致时如何治理？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 语义清晰：props 名称应自解释，如 disabled、loading、size、variant。 避免缩写：使用 buttonText 而非 btnTxt，children 保持 React 约定。 布尔属性采用正向语义：disabled 优于 notEnabled；需要否定时用 unmountOnExit 等明确表达。 事件回调以 on 开头：onClick、onChange、onVisibleChange。\n\n---\n\n<a id=\"FB-14-CO-B-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-004"
+    },
+    {
+      "id": "FB-14-CO-B-005",
+      "title": "组件库中为什么要关注可访问性（a11y）？基础做法有哪些？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "可访问性",
+        "a11y",
+        "ARIA",
+        "键盘导航"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明在组件库中关注可访问性的原因，并列举至少 5 个基础做法。",
+      "answer": "原因：\n\n1. 满足法律法规与企业合规要求（如 WCAG 2.1 AA）。\n2. 提升产品覆盖人群（视障、行动不便、老年用户）。\n3. 改善所有用户的体验（键盘党、搜索引擎、自动化测试）。\n\n基础做法：\n\n1. 使用语义化 HTML（`<button>`、`<nav>`、`<main>`）。\n2. 为自定义组件补充 `role`、`aria-*` 属性。\n3. 保证键盘可达与可操作（Tab 顺序、Enter/Space 触发）。\n4. 提供焦点样式（`:focus-visible`）。\n5. 为图片/图标提供替代文本或 `aria-label`。\n6. 保证颜色对比度符合 WCAG 标准。\n7. 弹窗/浮层使用焦点管理与 `aria-hidden`。\n\n```jsx\n<button aria-label=\"关闭\" onClick={onClose}>\n  <CloseIcon aria-hidden=\"true\" />\n</button>\n```",
+      "scoring": "- 可访问性价值（30%）\n- 基础做法覆盖度（50%）\n- 能否写出 ARIA 示例（20%）",
+      "mistakes": "- 认为可访问性只服务于视障用户\n- 滥用 `div` + `onClick` 代替原生按钮",
+      "followUps": "- 如何测试组件的可访问性？\n- 自定义 Select 组件需要考虑哪些 ARIA 属性？",
+      "related": "",
+      "resources": "- [WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/)\n- [MDN - ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)",
+      "oralAnswer": "> 满足法律法规与企业合规要求（如 WCAG 2.1 AA）。 提升产品覆盖人群（视障、行动不便、老年用户）。 改善所有用户的体验（键盘党、搜索引擎、自动化测试）。 使用语义化 HTML（`<button>`、`<nav>`、`<main>`）。\n\n---\n\n<a id=\"FB-14-CO-B-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-005"
+    },
+    {
+      "id": "FB-14-CO-B-006",
+      "title": "主题切换在前端有哪些实现方式？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "主题切换",
+        "CSS 变量",
+        "Dark Mode",
+        "class 主题"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请列举前端实现主题切换（含深色模式）的常见方式，并比较它们的优缺点。",
+      "answer": "常见方式：\n\n1. **CSS 自定义属性（推荐）**\n   - 优点：运行时切换无闪烁、无 JS 重新渲染、性能高。\n   - 缺点：IE11 不支持（现代项目通常可接受）。\n\n2. **class 主题切换**\n   - 在 `html` 或容器元素上切换主题 class，CSS 选择器依赖该 class。\n   - 优点：兼容性好、可结合预处理器。\n   - 缺点：选择器冗长、灵活性不如 CSS 变量。\n\n3. **CSS-in-JS 动态注入**\n   - 通过主题对象动态生成样式。\n   - 优点：类型安全、与组件同构。\n   - 缺点：运行时开销大、SSR 水合风险。\n\n4. **加载不同 CSS 文件**\n   - 切换时替换 link 标签。\n   - 优点：简单直接。\n   - 缺点：切换时可能闪烁、请求额外资源。\n\n```css\n:root {\n  --bg: #fff;\n  --text: #000;\n}\n\n[data-theme=\"dark\"] {\n  --bg: #000;\n  --text: #fff;\n}\n```",
+      "scoring": "- 列出 3 种以上方式（40%）\n- 比较优缺点（40%）\n- 给出推荐方案及理由（20%）",
+      "mistakes": "- 忽略 SSR/首屏闪烁（FOUC）问题\n- 认为 CSS-in-JS 一定优于 CSS 变量",
+      "followUps": "- 如何根据系统主题偏好自动初始化？\n- 主题切换时如何让图表/图片也跟随变化？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> CSS 自定义属性（推荐） - 优点：运行时切换无闪烁、无 JS 重新渲染、性能高。 - 缺点：IE11 不支持（现代项目通常可接受）。 class 主题切换\n\n---\n\n<a id=\"FB-14-CO-B-007\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-006"
+    },
+    {
+      "id": "FB-14-CO-B-007",
+      "title": "组合（Composition）与配置（Configuration）式组件有什么区别？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "组合模式",
+        "配置式",
+        "组件设计",
+        "灵活性"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释组合式组件与配置式组件的区别，并各举一个例子。",
+      "answer": "- **配置式组件**：通过大量 props 控制内部渲染，API 集中但灵活性受限。\n\n```jsx\n<Table\n  columns={columns}\n  dataSource={data}\n  pagination=&#123;&#123; pageSize: 10 &#125;&#125;\n  rowSelection=&#123;&#123; type: 'checkbox' &#125;&#125;\n/>\n```\n\n- **组合式组件**：将 UI 拆分为多个可自由组合的子组件，通过 `children` 或显式插槽拼装。\n\n```jsx\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Age</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    {data.map(item => (\n      <TableRow key={item.id}>\n        <TableCell>{item.name}</TableCell>\n        <TableCell>{item.age}</TableCell>\n      </TableRow>\n    ))}\n  </TableBody>\n</Table>\n```\n\n对比：\n\n- 配置式上手快、API 收敛，适合通用场景；扩展点有限。\n- 组合式灵活、可定制性强，但学习成本略高、代码量更多。\n- 组件库通常二者结合：底层组合，上层封装配置式。",
+      "scoring": "- 概念区分（40%）\n- 各举一例（30%）\n- 使用场景分析（30%）",
+      "mistakes": "- 认为组合式一定优于配置式\n- 忽略组件库应面向不同开发者提供分层 API",
+      "followUps": "- Tabs 组件用组合式和配置式分别怎么设计？\n- 如何在组合式组件中保持样式与行为一致性？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 配置式组件：通过大量 props 控制内部渲染，API 集中但灵活性受限。 - 组合式组件：将 UI 拆分为多个可自由组合的子组件，通过 children 或显式插槽拼装。 - 配置式上手快、API 收敛，适合通用场景；扩展点有限。 - 组合式灵活、可定制性强，但学习成本略高、代码量更多。\n\n---\n\n<a id=\"FB-14-CO-B-008\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-007"
+    },
+    {
+      "id": "FB-14-CO-B-008",
+      "title": "BEM 命名规范是什么？在组件库 CSS 架构中如何应用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "BEM",
+        "CSS 命名",
+        "CSS 架构",
+        "命名空间"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释 BEM 命名规范，并说明在组件库中如何使用它来避免样式冲突。",
+      "answer": "BEM 是 Block-Element-Modifier 的缩写：\n\n- **Block**：独立的组件块，如 `.btn`、`.card`。\n- **Element**：块内部的子元素，用 `__` 连接，如 `.btn__icon`、`.card__title`。\n- **Modifier**：状态或变体，用 `--` 连接，如 `.btn--primary`、`.btn--disabled`。\n\n组件库应用：\n\n```css\n.ds-btn { }\n.ds-btn__icon { }\n.ds-btn__text { }\n.ds-btn--primary { }\n.ds-btn--large { }\n.ds-btn--disabled { }\n```\n\n为避免全局冲突，组件库通常还会加**统一前缀**（如 `ds-`、组件库名缩写），并通过构建工具生成哈希类名（CSS Modules）作为补充。",
+      "scoring": "- BEM 三层含义（40%）\n- 能写出规范示例（30%）\n- 提到前缀/命名空间避免冲突（30%）",
+      "mistakes": "- 层级过深，如 `.block__elem__sub__item`\n- 在 Element 上再嵌套 Block，破坏语义",
+      "followUps": "- BEM 和 CSS Modules 可以如何结合？\n- 原子化 CSS（如 Tailwind）是否还需要 BEM？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> BEM 是 Block-Element-Modifier 的缩写： - Block：独立的组件块，如 .btn、.card。 - Element：块内部的子元素，用 __ 连接，如 .btn__icon、.card__title。 - Modifier：状态或变体，用 -- 连接，如 .btn--primary、.btn--disabled。\n\n---\n\n<a id=\"FB-14-CO-B-009\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-008"
+    },
+    {
+      "id": "FB-14-CO-B-009",
+      "title": "Storybook 在组件库开发中的主要作用是什么？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Storybook",
+        "组件文档",
+        "视觉回归",
+        "开发环境"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请说明 Storybook 在组件库开发与维护中的主要用途。",
+      "answer": "Storybook 是组件库的独立开发与文档展示环境，主要作用：\n\n1. **隔离开发**：无需启动完整应用即可单独开发、调试组件。\n2. **交互文档**：通过 Stories 展示组件各状态与用法，作为设计与研发的单一事实来源。\n3. **设计评审**：设计师可在浏览器中直接查看组件，减少设计与实现偏差。\n4. **自动化测试**：\n   - 视觉回归测试（Chromatic、Loki）\n   - 交互测试（@storybook/addon-interactions）\n   - 可访问性测试（@storybook/addon-a11y）\n5. **文档生成**：可自动输出 Props 表、设计 Token 文档。\n\n```jsx\n// Button.stories.jsx\nexport const Primary = {\n  args: { type: 'primary', children: 'Hello' },\n};\n```",
+      "scoring": "- 说出 3 个以上核心作用（50%）\n- 提到文档与测试价值（30%）\n- 能写简单 Story 示例（20%）",
+      "mistakes": "- 认为 Storybook 只是写文档的工具\n- 忽略其在视觉回归和交互测试中的作用",
+      "followUps": "- 如何在 Storybook 中切换主题？\n- Storybook 的 Stories 如何与单元测试共享？",
+      "related": "",
+      "resources": "- [Storybook 官方文档](https://storybook.js.org/)",
+      "oralAnswer": "> Storybook 是组件库的独立开发与文档展示环境，主要作用： 隔离开发：无需启动完整应用即可单独开发、调试组件。 交互文档：通过 Stories 展示组件各状态与用法，作为设计与研发的单一事实来源。 设计评审：设计师可在浏览器中直接查看组件，减少设计与实现偏差。\n\n---\n\n<a id=\"FB-14-CO-B-010\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-009"
+    },
+    {
+      "id": "FB-14-CO-B-010",
+      "title": "组件库版本号为什么要遵循语义化版本（SemVer）？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "SemVer",
+        "版本管理",
+        "破坏性变更",
+        "依赖升级"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请解释 SemVer 版本号格式 `MAJOR.MINOR.PATCH`，并说明组件库为什么需要遵循它。",
+      "answer": "SemVer 格式 `MAJOR.MINOR.PATCH`：\n\n- **MAJOR**：破坏性变更（Breaking Change），不兼容的 API 修改。\n- **MINOR**：向后兼容的功能新增。\n- **PATCH**：向后兼容的问题修复。\n\n组件库遵循 SemVer 的原因：\n\n1. 使用者可以安全地升级 PATCH / MINOR 版本，无需修改业务代码。\n2. 明确告知用户何时存在破坏性变更，降低升级风险。\n3. 便于自动化工具（如 renovate、dependabot）判断升级安全级别。\n4. 在大型组织内维护多团队协作时，版本语义是沟通契约。",
+      "scoring": "- 三段含义（40%）\n- 对组件库用户的意义（40%）\n- 能否举例说明升级策略（20%）",
+      "mistakes": "- 把新功能发布为 PATCH\n- 认为小改动都不算 Breaking Change",
+      "followUps": "- 什么是 0.x 版本的 SemVer 约定？\n- 如何判定一次 API 修改是否属于 Breaking Change？",
+      "related": "",
+      "resources": "- [SemVer 规范](https://semver.org/lang/zh-CN/)",
+      "oralAnswer": "> SemVer 格式 MAJOR.MINOR.PATCH： - MAJOR：破坏性变更（Breaking Change），不兼容的 API 修改。 - MINOR：向后兼容的功能新增。 - PATCH：向后兼容的问题修复。\n\n---",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-010"
+    },
+    {
+      "id": "FB-14-SC-A-001",
+      "title": "如何基于 Design Token 实现多主题切换？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Design Token",
+        "多主题",
+        "CSS 变量",
+        "主题系统"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "假设你正在设计一个企业级组件库，需要支持浅色、深色以及多个品牌主题。请描述基于 Design Token 的主题切换方案。",
+      "answer": "方案分为 Token 层、构建层、运行时层：\n\n1. **Token 分层设计**\n   - **Global Token**：原始调色板、字体、间距等全局基础值。\n   - **Alias Token**：语义化别名，如 `--color-bg-default`、 `--color-text-primary`。\n   - **Component Token**：组件级 Token，如 `--button-bg-primary`。\n\n2. **主题数据源**\n   - 以 JSON 维护各主题：`light.json`、`dark.json`、`brand-a.json`。\n   - 使用 Style Dictionary 或 Theo 生成各平台变量。\n\n3. **运行时切换**\n   - 在 `:root` 或 `[data-theme]` 下注入对应 CSS 变量。\n   - 通过 JS 切换 `document.documentElement.dataset.theme`。\n\n```json\n// tokens/themes/light.json\n{\n  \"color\": {\n    \"bg\": { \"default\": { \"value\": \"#ffffff\" } },\n    \"text\": { \"primary\": { \"value\": \"#1f1f1f\" } }\n  }\n}\n```\n\n```css\n:root {\n  --color-bg-default: #ffffff;\n  --color-text-primary: #1f1f1f;\n}\n\n[data-theme=\"dark\"] {\n  --color-bg-default: #141414;\n  --color-text-primary: #e0e0e0;\n}\n```\n\n4. **SSR / 首屏优化**\n   - 通过内联脚本在 `<head>` 中读取本地存储/系统偏好设置主题，避免 FOUC。",
+      "scoring": "- Token 分层设计（30%）\n- 主题数据与构建流程（30%）\n- 运行时切换机制（25%）\n- SSR/FOUC 处理（15%）",
+      "mistakes": "- 所有颜色直接映射 Global Token，缺少语义层\n- 主题切换依赖 React 状态重渲染，导致闪烁",
+      "followUps": "- 如何让第三方业务组件也能消费你的 Token？\n- 如何实现局部主题（某一块区域用不同主题）？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 方案分为 Token 层、构建层、运行时层： Token 分层设计 - Global Token：原始调色板、字体、间距等全局基础值。 - Alias Token：语义化别名，如 --color-bg-default、 --color-text-primary。\n\n---\n\n<a id=\"FB-14-SC-A-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-001"
+    },
+    {
+      "id": "FB-14-SC-A-002",
+      "title": "设计一个组件库的深色模式（Dark Mode）方案时需要考虑哪些问题？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Dark Mode",
+        "深色模式",
+        "主题",
+        "对比度",
+        "图片"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请描述为组件库增加深色模式时，除了颜色反转之外还需要考虑哪些工程与设计问题。",
+      "answer": "1. **Token 语义化**：使用 `--color-bg-default` 而非 `--color-white`，避免\"白色变黑\"的硬编码思维。\n2. **对比度与可读性**：深色模式不是简单反色，需要重新校验 WCAG 对比度（如文字 4.5:1）。\n3. **阴影与层级**：深色模式下阴影效果变弱，常改用不透明蒙层或边框区分层级。\n4. **图片/图表适配**：提供 `dark` 图或让图表库消费主题 Token。\n5. **系统偏好同步**：监听 `prefers-color-scheme` 并支持用户覆盖。\n6. **闪烁问题**：SSR 时通过内联脚本优先设置主题 class。\n7. **第三方内容**：iframe、富文本、Markdown 渲染内容可能无法跟随主题。\n8. **可访问性**：焦点环、选中态在深色下要足够明显。\n\n```js\nconst mq = window.matchMedia('(prefers-color-scheme: dark)');\nif (mq.matches) setTheme('dark');\n```",
+      "scoring": "- Token 语义化（25%）\n- 对比度/层级/图片等视觉问题（35%）\n- 系统偏好与 FOUC（25%）\n- 第三方内容与边界场景（15%）",
+      "mistakes": "- 认为深色模式就是颜色取反\n- 忽略 `prefers-color-scheme` 与用户手动设置的优先级",
+      "followUps": "- 如果业务线只想部分页面支持深色模式，如何设计？\n- 如何验证深色模式的对比度是否符合 WCAG？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Token 语义化：使用 --color-bg-default 而非 --color-white，避免\"白色变黑\"的硬编码思维。 对比度与可读性：深色模式不是简单反色，需要重新校验 WCAG 对比度（如文字 4.5:1）。 阴影与层级：深色模式下阴影效果变弱，常改用不透明蒙层或边框区分层级。 图片/图表适配：提供 dark 图或让图表库消费主题 Token。\n\n---\n\n<a id=\"FB-14-SC-A-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-002"
+    },
+    {
+      "id": "FB-14-SC-A-003",
+      "title": "如何提高组件库的可组合性（Composability）？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "可组合性",
+        "复合组件",
+        "插槽",
+        "render props"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "在组件库设计中，如何让组件更易于组合和扩展？请给出具体策略。",
+      "answer": "1. **复合组件（Compound Components）**：将相关子组件作为命名空间暴露，共享内部状态。\n\n```jsx\n<Select>\n  <Select.Trigger />\n  <Select.Popover>\n    <Select.Option value=\"a\">A</Select.Option>\n  </Select.Popover>\n</Select>\n```\n\n2. **插槽/Render Props**：允许用户替换局部渲染。\n\n```jsx\n<Card title={({ Title }) => <Title as=\"h2\" />} />\n```\n\n3. **Hooks 暴露**：将逻辑抽成独立 Hooks，如 `useDisclosure`、 `useSelect`。\n4. **样式透传**：支持 `className`、 `style`、 `sx`、CSS 变量覆盖。\n5. **组件拆分粒度合理**：不过度封装，保留原子组件。\n6. **Context 共享隐式状态**：子组件通过 Context 访问父组件状态，无需层层传参。\n7. **as / polymorphic 支持**：允许用户改变渲染元素，如 `<Button as=\"a\" />`。",
+      "scoring": "- 说出 3 种以上组合策略（40%）\n- 能给出代码示例（30%）\n- 说明可组合性的收益与成本（30%）",
+      "mistakes": "- 为了组合而组合，导致 API 碎片化\n- 过度使用 Render Props 导致嵌套地狱",
+      "followUps": "- 复合组件与 Hooks 组合有什么区别？\n- 如何在组合式组件中保持无障碍属性正确？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 复合组件（Compound Components）：将相关子组件作为命名空间暴露，共享内部状态。 插槽/Render Props：允许用户替换局部渲染。 Hooks 暴露：将逻辑抽成独立 Hooks，如 useDisclosure、 useSelect。 样式透传：支持 className、 style、 sx、CSS 变量覆盖。\n\n---\n\n<a id=\"FB-14-CO-A-001\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-003"
+    },
+    {
+      "id": "FB-14-CO-A-001",
+      "title": "什么是 Headless UI？它解决了什么问题？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Headless UI",
+        "无头组件",
+        "逻辑与样式分离",
+        "可访问性"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 Headless UI 的概念，并说明它的优势和典型使用场景。",
+      "answer": "Headless UI 是指只提供组件行为逻辑、状态管理和可访问性支持，但不提供默认样式的组件库。代表项目：Radix UI、React Aria、Headless UI（Tailwind Labs）。\n\n解决的问题：\n\n1. **样式与行为解耦**：用户可完全自定义外观，不受组件库默认 UI 限制。\n2. **可访问性内置**：复杂交互（弹窗、下拉、日期选择）的键盘与屏幕阅读器行为由库负责。\n3. **设计系统自由度**：团队可基于 Headless 组件快速构建自有设计系统。\n4. **避免样式覆盖战争**：无需覆盖深层 CSS 选择器。\n\n```jsx\nimport * as Dialog from '@radix-ui/react-dialog';\n\n<Dialog.Root>\n  <Dialog.Trigger>Open</Dialog.Trigger>\n  <Dialog.Portal>\n    <Dialog.Overlay className=\"overlay\" />\n    <Dialog.Content className=\"content\">\n      <Dialog.Title>Title</Dialog.Title>\n    </Dialog.Content>\n  </Dialog.Portal>\n</Dialog.Root>\n```",
+      "scoring": "- 概念准确（40%）\n- 优势和典型库（30%）\n- 能写简单示例（30%）",
+      "mistakes": "- 把 Headless UI 等同于\"没有 UI\"\n- 认为 Headless 一定比普通组件库好",
+      "followUps": "- Headless 组件库如何管理样式类名约定？\n- 你们是否考虑过在组件库中引入 Headless 层？",
+      "related": "",
+      "resources": "- [Radix UI](https://www.radix-ui.com/)\n- [Headless UI](https://headlessui.com/)",
+      "oralAnswer": "> Headless UI 是指只提供组件行为逻辑、状态管理和可访问性支持，但不提供默认样式的组件库。 代表项目：Radix UI、React Aria、Headless UI（Tailwind Labs）。 样式与行为解耦：用户可完全自定义外观，不受组件库默认 UI 限制。 可访问性内置：复杂交互（弹窗、下拉、日期选择）的键盘与屏幕阅读器行为由库负责。\n\n---\n\n<a id=\"FB-14-SC-A-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-A-001"
+    },
+    {
+      "id": "FB-14-SC-A-004",
+      "title": "设计一个通用 Modal 组件时，API 应该如何设计？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Modal",
+        "API 设计",
+        "受控组件",
+        "可访问性"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一个通用 Modal 对话框组件的 API，包括核心 Props、事件、插槽与可访问性支持。",
+      "answer": "核心 Props：\n\n- `open` / `defaultOpen`：受控与非受控状态。\n- `onOpenChange(open: boolean, reason)`：状态变化回调，可携带原因（如点击蒙层、按 ESC）。\n- `title` / `children`：标题与内容。\n- `footer` / `okText` / `cancelText` / `onOk` / `onCancel`：底部操作区。\n- `mask` / `maskClosable` / `keyboard`：是否显示蒙层、点击蒙层关闭、ESC 关闭。\n- `width` / `className` / `style`：样式扩展。\n- `destroyOnClose`：关闭时是否卸载内容。\n- `zIndex` / `getContainer`：挂载点控制。\n- `aria-labelledby` / `aria-describedby`：可访问性。\n\n可访问性：\n\n- 焦点进入弹窗、关闭后焦点恢复。\n- 弹窗内焦点循环（Focus Trap）。\n- `role=\"dialog\"`、 `aria-modal=\"true\"`。\n\n```jsx\n<Modal\n  open={visible}\n  onOpenChange={setVisible}\n  title=\"确认删除\"\n  okText=\"删除\"\n  cancelText=\"取消\"\n  onOk={handleDelete}\n  maskClosable={false}\n>\n  删除后无法恢复，是否继续？\n</Modal>\n```",
+      "scoring": "- Props 设计完整度（40%）\n- 受控/非受控与事件设计（25%）\n- 可访问性支持（25%）\n- 扩展点考虑（10%）",
+      "mistakes": "- 缺少焦点管理\n- `onCancel` 和蒙层关闭没有区分 reason",
+      "followUps": "- 如何实现焦点陷阱（Focus Trap）？\n- 弹层嵌套时 z-index 与焦点如何管理？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - open / defaultOpen：受控与非受控状态。 - onOpenChange(open: boolean, reason)：状态变化回调，可携带原因（如点击蒙层、按 ESC）。 - title / children：标题与内容。 - footer / okText / cancelText / onOk / onCancel：底部操作区。\n\n---\n\n<a id=\"FB-14-SC-A-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-004"
+    },
+    {
+      "id": "FB-14-SC-A-005",
+      "title": "如何为组件库设计一致且可访问的键盘导航？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "键盘导航",
+        "a11y",
+        "焦点管理",
+        "ARIA"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请描述组件库中常见组件（Button、Tabs、Menu、Dialog）应遵循的键盘交互规范，以及如何在工程中落地。",
+      "answer": "常见组件键盘规范：\n\n1. **Button**：Enter / Space 触发。\n2. **Tabs**：Tab 进入 TabList，左右箭头切换 Tab，Tab 键进入面板。\n3. **Menu**：Enter / Space / 下箭头打开菜单，上下箭头移动焦点，Esc 关闭。\n4. **Dialog**：打开时焦点进入首焦元素，Tab 在弹窗内循环，Esc 关闭。\n5. **Select**：上下箭头切换选项，Enter 选中，Esc 关闭。\n\n工程落地：\n\n- 统一封装 `useFocusTrap`、`useRovingTabIndex`、`useDisclosure` 等 Hooks。\n- 在 Storybook 中增加交互测试与 a11y 插件。\n- 引入自动化测试：jest-axe、@axe-core/playwright。\n- 文档中明确标注键盘交互行为。\n- 设计师交付稿中标注焦点顺序与默认焦点。",
+      "scoring": "- 组件键盘规范覆盖度（40%）\n- 可复用 Hooks/工具设计（30%）\n- 测试与文档落地（30%）",
+      "mistakes": "- 只支持鼠标点击，忽略键盘操作\n- 弹窗打开后焦点未进入或关闭后未恢复",
+      "followUps": "- 如何处理复合组件中多个可聚焦元素的 roving tabindex？\n- 自定义组件如何决定默认焦点元素？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Button：Enter / Space 触发。 Tabs：Tab 进入 TabList，左右箭头切换 Tab，Tab 键进入面板。 Menu：Enter / Space / 下箭头打开菜单，上下箭头移动焦点，Esc 关闭。 Dialog：打开时焦点进入首焦元素，Tab 在弹窗内循环，Esc 关闭。\n\n---\n\n<a id=\"FB-14-CO-A-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-005"
+    },
+    {
+      "id": "FB-14-CO-A-002",
+      "title": "CSS-in-JS、CSS Modules、BEM 三种方案如何选型？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "CSS-in-JS",
+        "CSS Modules",
+        "BEM",
+        "样式方案"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请比较 CSS-in-JS、CSS Modules、BEM 三种组件库样式方案，并说明各自的优缺点与适用场景。",
+      "answer": "| 维度 | BEM | CSS Modules | CSS-in-JS |\n|------|-----|-------------|-----------|\n| 作用域隔离 | 依靠命名约定 | 构建时局部哈希 | 运行时/构建时局部作用域 |\n| 动态样式 | 依赖 CSS 变量/class 切换 | 有限 | 强，可直接使用 props |\n| 类型安全 | 无 | 有 class 映射 | 强，可主题类型推断 |\n| 运行时开销 | 无 | 无 | 有（尤其是运行时方案） |\n| SSR 支持 | 好 | 好 | 需注意抽离与水合 |\n| 包体积 | 小 | 小 | 可能增加依赖体积 |\n| 可读性 | 类名冗长 | 较差（哈希） | 较好 |\n\n选型建议：\n\n- **BEM**：传统项目、需要兼容旧浏览器、设计系统 Token 与类名体系成熟。\n- **CSS Modules**：中小型项目、需要作用域隔离但不想引入运行时开销。\n- **CSS-in-JS**：需要强主题动态样式、类型安全、与 React 深度集成；但要注意性能。\n\n组件库建议：底层用 CSS Modules 或原子化 CSS 保证轻量，文档站点可用 CSS-in-JS。",
+      "scoring": "- 三方案对比全面性（40%）\n- 优缺点分析（30%）\n- 给出合理选型建议（30%）",
+      "mistakes": "- 认为某一种方案绝对优于其他方案\n- 忽略 SSR 与运行时开销",
+      "followUps": "- Tailwind CSS 与上述方案是什么关系？\n- 如何在组件库中同时支持多种样式消费方式？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> | 维度 | BEM | CSS Modules | CSS-in-JS | |------|-----|-------------|-----------| | 作用域隔离 | 依靠命名约定 | 构建时局部哈希 | 运行时/构建时局部作用域 | | 动态样式 | 依赖 CSS 变量/class 切换 | 有限 | 强，可直接使用 props |\n\n---\n\n<a id=\"FB-14-SC-A-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-A-002"
+    },
+    {
+      "id": "FB-14-SC-A-006",
+      "title": "如何设计支持响应式的组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "响应式",
+        "断点",
+        "Breakpoint",
+        "Layout"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一套响应式支持方案，使组件能够根据视口或容器尺寸调整布局与样式。",
+      "answer": "方案一：**全局断点 Token**\n\n```js\nconst breakpoints = {\n  sm: '640px',\n  md: '768px',\n  lg: '1024px',\n  xl: '1280px',\n};\n```\n\n组件 props 支持对象形式：\n\n```jsx\n<Grid columns=&#123;&#123; sm: 1, md: 2, lg: 4 &#125;&#125; />\n<Space size=&#123;&#123; sm: 'sm', lg: 'lg' &#125;&#125; />\n```\n\n方案二：**CSS 媒体查询 + Token**\n\n```css\n.responsive-card {\n  padding: var(--space-sm);\n}\n@media (min-width: 768px) {\n  .responsive-card { padding: var(--space-lg); }\n}\n```\n\n方案三：**Container Query（容器查询）**\n\n适用于组件嵌入不同容器尺寸的场景：\n\n```css\n.card-container {\n  container-type: inline-size;\n}\n@container (min-width: 400px) {\n  .card { flex-direction: row; }\n}\n```\n\n工程落地：\n\n- 断点体系纳入 Design Token。\n- 提供 `useBreakpoint` / `useMediaQuery` Hooks。\n- 优先使用 CSS 媒体查询，避免 JS 监听导致重渲染。\n- 复杂布局组件支持 prop 对象语法，内部生成媒体查询。",
+      "scoring": "- 断点体系设计（30%）\n- 组件 prop 设计（30%）\n- CSS 媒体查询与容器查询运用（25%）\n- 性能考虑（15%）",
+      "mistakes": "- 所有响应式逻辑都用 JS resize 监听实现\n- 断点值硬编码在组件中",
+      "followUps": "- 服务端渲染时如何响应式渲染？\n- 如何实现容器查询的 polyfill/降级？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 方案一：全局断点 Token 组件 props 支持对象形式： 方案二：CSS 媒体查询 + Token 方案三：Container Query（容器查询）\n\n---\n\n<a id=\"FB-14-CO-A-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-006"
+    },
+    {
+      "id": "FB-14-CO-A-003",
+      "title": "视觉回归测试（Visual Regression Testing）是什么？",
+      "type": "CO",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "视觉回归",
+        "Chromatic",
+        "Loki",
+        "截图对比"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释视觉回归测试的原理，并说明它在组件库中的价值与常用工具。",
+      "answer": "视觉回归测试通过截图对比组件在不同版本下的渲染结果，自动发现样式或布局上的意外变化。\n\n原理：\n\n1. 在 CI 中为组件的关键状态生成截图基线（baseline）。\n2. 每次代码变更后重新截图，与基线进行像素级或感知哈希对比。\n3. 若差异超过阈值则标记为失败，等待人工确认。\n\n价值：\n\n- 捕获样式变更导致的 UI 回归。\n- 作为设计与研发之间的视觉契约。\n- 在重构 CSS、升级依赖时提供安全保障。\n\n常用工具：\n\n- **Chromatic**：与 Storybook 深度集成，支持协作评审。\n- **Loki**：轻量，基于 Storybook 截图。\n- **Percy**、**Applitools**：更成熟的商业方案。\n- **Playwright / Cypress**：自定义截图对比流程。",
+      "scoring": "- 原理解释（40%）\n- 价值说明（30%）\n- 工具列举与选型（30%）",
+      "mistakes": "- 把视觉回归等同于功能测试\n- 忽略动态内容（时间、动画）导致的误报",
+      "followUps": "- 如何降低视觉回归测试的误报率？\n- 动态数据或动画组件如何做视觉回归？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 视觉回归测试通过截图对比组件在不同版本下的渲染结果，自动发现样式或布局上的意外变化。 在 CI 中为组件的关键状态生成截图基线（baseline）。 每次代码变更后重新截图，与基线进行像素级或感知哈希对比。 若差异超过阈值则标记为失败，等待人工确认。\n\n---\n\n<a id=\"FB-14-SC-A-007\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-A-003"
+    },
+    {
+      "id": "FB-14-SC-A-007",
+      "title": "如何建立高效的 design-dev handoff（设计-研发交付）流程？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "设计交付",
+        "DesignOps",
+        "Handoff",
+        "Figma"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请描述一套组件库场景下，设计师与前端工程师之间的高效交付流程，包括工具、规范与协作机制。",
+      "answer": "1. **单一事实来源**：以组件库文档站点 + Storybook 作为设计实现的最终参考。\n2. **Design Token 双向同步**：\n   - 设计侧：Figma Variables 维护 Token。\n   - 研发侧：JSON/YAML 维护 Token，通过 Style Dictionary 生成代码。\n   - 借助 Figma Plugin 或 Tokens Studio 实现双向同步。\n3. **组件对应表**：每个 Figma 组件对应 Storybook Story 与代码组件。\n4. **设计稿标注规范**：使用 Figma Dev Mode / Inspect，标注 Token 名称而非具体色值。\n5. **走查与验收**：\n   - 设计师在 Storybook 中走查组件状态。\n   - 使用视觉回归测试对比 Figma 导出与组件截图。\n6. **变更管理**：Design Token 或组件变更需同步更新设计与代码，走 RFC 或变更日志。\n7. **定期设计-研发对齐会**：同步设计意图与技术约束。",
+      "scoring": "- 工具链完整性（30%）\n- Token 同步机制（30%）\n- 走查与验收流程（25%）\n- 变更管理（15%）",
+      "mistakes": "- 设计稿只提供图片，研发手写样式\n- 设计变更不通知研发，导致代码与设计不同步",
+      "followUps": "- 如何让设计师参与组件代码走查？\n- 设计 Token 与 Figma 变量不一致时如何解决？",
+      "related": "- [FB-14-SC-R-001 设计一套 DesignOps 与设计系统平台](#FB-14-SC-R-001)",
+      "resources": "",
+      "oralAnswer": "> 单一事实来源：以组件库文档站点 + Storybook 作为设计实现的最终参考。 Design Token 双向同步： - 设计侧：Figma Variables 维护 Token。 - 研发侧：JSON/YAML 维护 Token，通过 Style Dictionary 生成代码。\n\n---",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-007"
+    },
+    {
+      "id": "FB-14-SD-P-001",
+      "title": "如何从 0 到 1 设计一个企业级组件库？",
+      "type": "SD",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "组件库架构",
+        "Monorepo",
+        "构建",
+        "文档",
+        "测试"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请设计一个企业级前端组件库的完整技术方案，包括工程结构、构建输出、主题系统、文档、测试与发布流程。",
+      "answer": "1. **工程结构（Monorepo）**\n\n```text\npackages/\n  core/           # 基础工具与类型\n  tokens/         # Design Token 源数据\n  components/     # 组件源码\n  icons/          # 图标库\n  theme/          # 主题包\n  docs/           # 文档站点\ntools/\n  storybook/      # Storybook 配置\n  eslint-config/  # 共享 lint 配置\n```\n\n2. **技术栈选型**\n   - 框架：React / Vue（根据团队）\n   - 类型：TypeScript\n   - 样式：CSS Modules + PostCSS + CSS 变量\n   - 构建：Rollup / Vite Library Mode，输出 ESM、CJS、UMD 及类型声明\n   - 文档：Storybook + VitePress\n   - 测试：Vitest + React Testing Library + Playwright\n\n3. **Design Token 体系**\n   - JSON 源文件 + Style Dictionary 生成 CSS 变量 / JS 对象。\n   - 分层：Global / Alias / Component。\n\n4. **组件设计原则**\n   - 同时支持受控/非受控。\n   - API 一致、命名规范。\n   - 可访问性内置。\n   - 样式可覆盖。\n\n5. **构建输出**\n   - 全量包 + 按需引入（ESM tree-shaking）。\n   - 每个组件独立目录，含 `style.css`。\n\n6. **发布与治理**\n   - Changesets 管理版本与变更日志。\n   - SemVer 规范。\n   - 破坏性变更走 RFC。\n\n7. **质量保障**\n   - 单元测试、交互测试、视觉回归、a11y 测试。\n   - CI 中校验类型、lint、测试、构建。",
+      "scoring": "- 工程结构合理性（25%）\n- 技术栈与构建输出（25%）\n- Token 与主题系统（20%）\n- 测试与发布流程（20%）\n- 可访问性与 API 设计（10%）",
+      "mistakes": "- 缺少 Design Token 层，颜色硬编码\n- 只输出全量包，无法 tree-shaking",
+      "followUps": "- 如何平衡组件数量与维护成本？\n- 多业务线需求冲突时如何决策？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 工程结构（Monorepo） - 框架：React / Vue（根据团队） - 类型：TypeScript - 样式：CSS Modules + PostCSS + CSS 变量\n\n---\n\n<a id=\"FB-14-SC-P-001\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-P-001"
+    },
+    {
+      "id": "FB-14-SC-P-001",
+      "title": "组件库出现破坏性变更（Breaking Change）时应如何处理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Breaking Change",
+        "兼容性",
+        "迁移",
+        "版本策略"
+      ],
+      "frequency": "high",
+      "duration": "8-12 分钟",
+      "description": "组件库需要移除一个已废弃的 props 或修改默认行为，如何尽量减少对业务方的影响？",
+      "answer": "1. **提前标记弃用（Deprecation）**\n   - 在当前 MAJOR 版本中使用 `console.warn` 或 `process.env.NODE_ENV` 提示。\n   - 文档中标注弃用版本与替代方案。\n   - TypeScript 中标记 `@deprecated`。\n\n2. **提供兼容层**\n   - 在新版本中保留旧 props 映射，内部转换为新 API。\n   - 使用 codemod 自动迁移业务代码。\n\n3. **版本策略**\n   - 按 SemVer 提升 MAJOR 版本。\n   - 发布迁移指南（Migration Guide）。\n\n4. **灰度与验证**\n   - 在内部重点项目先行升级验证。\n   - 提供 beta / rc 版本供业务方提前适配。\n\n5. **沟通机制**\n   - 通过 RFC、变更日志、内部宣讲同步变更原因与影响面。\n   - 建立升级窗口期与技术支持。\n\n```js\n// 兼容层示例\nfunction Button({ type, variant, ...rest }) {\n  if (process.env.NODE_ENV !== 'production' && type) {\n    console.warn('[Button] `type` is deprecated, use `variant` instead.');\n  }\n  return <BaseButton variant={variant ?? type} {...rest} />;\n}\n```",
+      "scoring": "- 弃用与提示机制（25%）\n- 兼容层与 codemod（25%）\n- 版本与迁移指南（25%）\n- 沟通与验证（25%）",
+      "mistakes": "- 直接删除旧 API 而不提前通知\n- 将 Breaking Change 发布为 MINOR/PATCH",
+      "followUps": "- 如何评估一次改动是否为 Breaking Change？\n- 多版本并存时如何维护文档与示例？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 提前标记弃用（Deprecation） - 在当前 MAJOR 版本中使用 console.warn 或 process.env.NODE_ENV 提示。 - 文档中标注弃用版本与替代方案。 - TypeScript 中标记 @deprecated。\n\n---\n\n<a id=\"FB-14-CO-P-001\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-001"
+    },
+    {
+      "id": "FB-14-CO-P-001",
+      "title": "什么是复合组件（Compound Components）模式？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Compound Components",
+        "Context",
+        "组合模式",
+        "组件状态"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请解释复合组件模式，并说明它的实现方式、优势与适用场景。",
+      "answer": "复合组件模式将一组相关子组件挂载在一个父组件命名空间下，子组件通过 Context 共享父组件状态，彼此协作完成复杂 UI。\n\n实现方式：\n\n```jsx\nfunction Tabs({ children, defaultIndex = 0 }) {\n  const [activeIndex, setActiveIndex] = useState(defaultIndex);\n  return (\n    <TabsContext.Provider value=&#123;&#123; activeIndex, setActiveIndex &#125;&#125;>\n      {children}\n    </TabsContext.Provider>\n  );\n}\n\nTabs.List = function List({ children }) { /* ... */ };\nTabs.Tab = function Tab({ index, children }) {\n  const { activeIndex, setActiveIndex } = useContext(TabsContext);\n  return (\n    <button\n      role=\"tab\"\n      aria-selected={activeIndex === index}\n      onClick={() => setActiveIndex(index)}\n    >\n      {children}\n    </button>\n  );\n};\nTabs.Panel = function Panel({ index, children }) {\n  const { activeIndex } = useContext(TabsContext);\n  return activeIndex === index ? <div role=\"tabpanel\">{children}</div> : null;\n};\n```\n\n优势：\n\n- 灵活组合，用户可自定义结构。\n- 内部状态共享，API 自然。\n- 易于扩展子组件行为。\n\n适用场景：Tabs、Accordion、Select、Form 等具有内在状态关联的组件族。",
+      "scoring": "- 概念与实现（40%）\n- 能写出 Context 共享示例（30%）\n- 优势与适用场景（30%）",
+      "mistakes": "- 子组件单独使用时状态异常，缺少容错\n- 过度拆分导致 API 复杂",
+      "followUps": "- 复合组件与 Hooks 组合有什么区别？\n- 如何让子组件在父组件外部也能安全使用？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 复合组件模式将一组相关子组件挂载在一个父组件命名空间下，子组件通过 Context 共享父组件状态，彼此协作完成复杂 UI。 - 灵活组合，用户可自定义结构。 - 内部状态共享，API 自然。 - 易于扩展子组件行为。\n\n---\n\n<a id=\"FB-14-CO-P-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-001"
+    },
+    {
+      "id": "FB-14-CO-P-002",
+      "title": "受控组件与非受控组件同时支持时，内部状态如何设计？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "受控",
+        "非受控",
+        "内部状态",
+        "useControllableState"
+      ],
+      "frequency": "high",
+      "duration": "5-8 分钟",
+      "description": "请描述一种让组件同时支持受控和非受控模式的内部状态管理方案。",
+      "answer": "通用方案是使用 `useControllableState` Hook：\n\n```jsx\nfunction useControllableState({ value, defaultValue, onChange }) {\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const isControlled = value !== undefined;\n  const currentValue = isControlled ? value : internalValue;\n\n  const setValue = useCallback((next) => {\n    if (!isControlled) {\n      setInternalValue(next);\n    }\n    onChange?.(next);\n  }, [isControlled, onChange]);\n\n  return [currentValue, setValue];\n}\n```\n\n设计要点：\n\n1. 以 `value !== undefined` 判断是否受控。\n2. 受控模式下只读外部值，内部状态不更新。\n3. 非受控模式下更新内部状态，并回调 `onChange`。\n4. 避免在受控/非受控之间动态切换，React 会发出警告。\n5. 首次渲染后不可切换模式，设计阶段应明确。",
+      "scoring": "- Hook 实现正确性（40%）\n- 受控判断逻辑（30%）\n- 边界情况与警告处理（30%）",
+      "mistakes": "- 用 `value != null` 判断，导致空字符串等合法值被视为非受控\n- 受控模式下仍更新内部状态，导致双源 truth",
+      "followUps": "- 如果用户传入了 `value` 但没有传 `onChange`，会有什么风险？\n- 如何处理 `defaultValue` 只生效一次的语义？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 通用方案是使用 useControllableState Hook： 以 value !== undefined 判断是否受控。 受控模式下只读外部值，内部状态不更新。 非受控模式下更新内部状态，并回调 onChange。\n\n---\n\n<a id=\"FB-14-SC-P-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-002"
+    },
+    {
+      "id": "FB-14-SC-P-002",
+      "title": "如何设计可扩展的主题系统，支持业务线二次定制？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "主题系统",
+        "可扩展性",
+        "Token",
+        "定制",
+        "多品牌"
+      ],
+      "frequency": "high",
+      "duration": "8-12 分钟",
+      "description": "企业组件库需要被多个业务线使用，各业务线有自己的品牌色和局部样式。请设计一套可扩展的主题系统。",
+      "answer": "1. **Token 分层与命名空间**\n   - 基础 Token 不可覆盖或有限覆盖。\n   - 语义 Token 与组件 Token 开放覆盖。\n   - 使用前缀区分全局与业务线：`--ds-color-primary` vs `--biz-color-primary`。\n\n2. **主题配置入口**\n   - 提供 `ThemeProvider` 或 ConfigProvider 注入主题对象。\n   - 支持局部主题覆盖：`<ThemeProvider theme={customTheme}><BizPage /></ThemeProvider>`。\n\n3. **自定义方式**\n   - 覆盖已有 Token。\n   - 扩展新 Token（合并到主题对象）。\n   - 针对单个组件覆盖样式变量。\n\n```js\nconst customTheme = {\n  colors: {\n    primary: { 500: '#ff4d4f' },\n  },\n  components: {\n    Button: {\n      borderRadius: '999px',\n    },\n  },\n};\n```\n\n4. **编译时/运行时生成**\n   - 运行时根据主题对象生成 CSS 变量注入。\n   - 编译时通过 Style Dictionary 生成不同品牌 CSS 包。\n\n5. **类型安全**\n   - TypeScript 主题类型支持扩展，业务线通过模块声明合并新增 Token。\n\n6. **版本兼容**\n   - 文档明确可覆盖范围与稳定性级别。\n   - 避免内部重构导致业务覆盖失效。",
+      "scoring": "- Token 分层与命名空间（25%）\n- 配置入口与局部主题（25%）\n- 定制方式覆盖度（25%）\n- 类型安全与兼容性（25%）",
+      "mistakes": "- 所有 Token 都允许覆盖，导致系统失控\n- 业务线覆盖后升级组件库时样式被静默破坏",
+      "followUps": "- 如何防止业务线覆盖导致视觉一致性失控？\n- 多品牌场景下如何避免 CSS 变量名冲突？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Token 分层与命名空间 - 基础 Token 不可覆盖或有限覆盖。 - 语义 Token 与组件 Token 开放覆盖。 - 使用前缀区分全局与业务线：--ds-color-primary vs --biz-color-primary。\n\n---\n\n<a id=\"FB-14-CO-P-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-002"
+    },
+    {
+      "id": "FB-14-CO-P-003",
+      "title": "Design Token 如何与 Figma 设计变量保持同步？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Design Token",
+        "Figma",
+        "Tokens Studio",
+        "DesignOps"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请描述 Design Token 在设计与研发之间双向同步的方案与工具链。",
+      "answer": "1. **单一数据源（Single Source of Truth）**\n   - 选择 JSON 作为权威源，存储在 Git 仓库中。\n   - 或选择 Figma Variables 作为权威源，通过插件导出。\n\n2. **工具链**\n   - **Tokens Studio for Figma**：在 Figma 中管理 Token，支持导出 JSON 到 Git。\n   - **Style Dictionary / Theo**：将 JSON Token 转换为 CSS、SCSS、iOS、Android 变量。\n   - **Figma REST API**：自定义脚本同步变量。\n\n3. **同步流程**\n   - 设计侧修改 Token → Tokens Studio 提交 PR → CI 生成代码变量 → 发布新包。\n   - 研发侧新增 Token → 更新 JSON → 同步到 Figma → 设计侧评审。\n\n4. **冲突与治理**\n   - 权限控制：关键 Token 变更需 Design System 团队审批。\n   - 版本化：Token 与组件库版本绑定。\n   - 变更日志：记录 Token 增删改。\n\n5. **校验**\n   - CI 校验 Token 命名规范、引用完整性。\n   - 对比 Figma 与代码生成变量的差异。",
+      "scoring": "- 数据源与工具链（35%）\n- 同步流程双向性（30%）\n- 治理与校验（25%）\n- 冲突处理（10%）",
+      "mistakes": "- 只有单向同步，设计改后代码不同步\n- 无权限控制，导致 Token 随意增删",
+      "followUps": "- 设计师不会用 Git，如何降低协作门槛？\n- Token 命名冲突时按什么规则解决？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 单一数据源（Single Source of Truth） - 选择 JSON 作为权威源，存储在 Git 仓库中。 - 或选择 Figma Variables 作为权威源，通过插件导出。 - Tokens Studio for Figma：在 Figma 中管理 Token，支持导出 JSON 到 Git。\n\n---\n\n<a id=\"FB-14-SC-P-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-003"
+    },
+    {
+      "id": "FB-14-SC-P-003",
+      "title": "组件库大版本升级时，如何制定迁移方案？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "版本升级",
+        "迁移",
+        "codemod",
+        "Breaking Change"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "组件库从 v3 升级到 v4，包含大量 API 调整、样式重构和主题变更。请制定一套完整的迁移方案。",
+      "answer": "1. **事前评估**\n   - 梳理所有 Breaking Change 清单与影响面。\n   - 通过代码扫描统计业务方使用旧 API 的位置。\n   - 评估回滚成本与升级收益。\n\n2. **发布策略**\n   - 提前 1-2 个 MINOR 版本发布 deprecation 警告。\n   - 发布 v4 beta / rc，邀请重点项目试用。\n   - 保留 v3 的维护窗口期（如 6 个月安全更新）。\n\n3. **迁移工具**\n   - 编写 codemod（jscodeshift / ts-morph）自动替换 API。\n   - 提供迁移 CLI：`npx @ds/codemod v3-to-v4 ./src`。\n   - 提供迁移对照表与详细 Migration Guide。\n\n4. **兼容与兜底**\n   - v4 内部提供可选兼容包，降低一次性迁移压力。\n   - 对无法自动迁移的场景给出明确手动步骤。\n\n5. **验证机制**\n   - 业务方升级后跑通单元测试、E2E、视觉回归。\n   - 组件库团队提供升级支持渠道与答疑。\n\n6. **文档与培训**\n   - 发布升级博客、录制培训视频。\n   - 在文档站点提供 v3/v4 对比示例。",
+      "scoring": "- 影响评估（20%）\n- 发布与兼容策略（25%）\n- 迁移工具与文档（25%）\n- 验证与支持机制（20%）\n- 沟通与培训（10%）",
+      "mistakes": "- 不评估影响面直接强制升级\n- 缺少 codemod，依赖业务方手动替换",
+      "followUps": "- 如何处理业务方无法在短期内升级的情况？\n- codemod 无法覆盖的边界场景如何处理？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 梳理所有 Breaking Change 清单与影响面。 - 通过代码扫描统计业务方使用旧 API 的位置。 - 评估回滚成本与升级收益。 - 提前 1-2 个 MINOR 版本发布 deprecation 警告。\n\n---\n\n<a id=\"FB-14-CO-P-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-003"
+    },
+    {
+      "id": "FB-14-CO-P-004",
+      "title": "Render Props、Hooks 与 Compound Components 三种组合模式如何取舍？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Render Props",
+        "Hooks",
+        "Compound Components",
+        "组合模式"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请比较 Render Props、Hooks 与 Compound Components 三种模式的适用场景、优缺点，并说明在组件库中如何选择。",
+      "answer": "| 模式 | 优点 | 缺点 | 适用场景 |\n|------|------|------|---------|\n| **Render Props** | 灵活替换局部渲染，与组件生命周期结合 | 嵌套层级深，类型复杂 | 需要高度自定义渲染但保留状态控制 |\n| **Hooks** | 复用逻辑，无嵌套，类型友好 | 需要用户自己组合 JSX | 行为逻辑复用，如 useDisclosure、useSelect |\n| **Compound Components** | 结构清晰，状态隐式共享 | 子组件依赖父组件 Context | Tabs、Accordion、Select 等组件族 |\n\n选择原则：\n\n- 优先用 **Hooks** 暴露逻辑，用户自由组合。\n- 对结构强相关的组件族使用 **Compound Components**。\n- 在需要保留组件封装同时替换局部渲染时使用 **Render Props**。\n- 现代组件库通常以 Hooks + Compound Components 为主，Render Props 作为补充。",
+      "scoring": "- 三种模式对比（40%）\n- 优缺点分析（30%）\n- 选型原则（30%）",
+      "mistakes": "- 所有组件都用 Compound Components，导致 API 冗余\n- 忽视 Hooks 带来的组合自由度",
+      "followUps": "- 你设计过哪些 Hooks 来支持组件组合？\n- 如何在 Compound Components 中支持 Render Props？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> | 模式 | 优点 | 缺点 | 适用场景 | |------|------|------|---------| | Render Props | 灵活替换局部渲染，与组件生命周期结合 | 嵌套层级深，类型复杂 | 需要高度自定义渲染但保留状态控制 | | Hooks | 复用逻辑，无嵌套，类型友好 | 需要用户自己组合 JSX | 行为逻辑复用，如 useDisclosure、useSelect |\n\n---\n\n<a id=\"FB-14-SC-P-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-004"
+    },
+    {
+      "id": "FB-14-SC-P-004",
+      "title": "组件库的性能优化有哪些手段？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "性能优化",
+        "Tree Shaking",
+        "懒加载",
+        "渲染优化"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请描述组件库在包体积、运行时渲染、构建产物三个维度上的性能优化手段。",
+      "answer": "1. **包体积优化**\n   - ESM 输出，支持 Tree Shaking。\n   - 组件独立目录，业务方可按需引入。\n   - 图标按需加载或子路径导入。\n   - 依赖外部化（react、react-dom 不打包进产物）。\n   - 分析产物体积，使用 rollup-plugin-visualizer。\n\n2. **运行时渲染优化**\n   - 组件内部使用 `React.memo` 避免不必要重渲染。\n   - Context 拆分，避免大 Context 变化导致全树渲染。\n   - 使用 `useCallback` / `useMemo` 稳定回调与对象引用。\n   - 弹窗/复杂组件支持懒加载或 `destroyOnClose`。\n\n3. **构建产物优化**\n   - 多格式输出：ESM、CJS、UMD。\n   - 生成 sourcemap 与 d.ts 声明文件。\n   - CSS 产物压缩，提取为独立 CSS 文件。\n   - 对不支持 CSS 变量的环境提供降级产物。\n\n4. **文档与示例优化**\n   - Storybook 按需编译，避免全量 stories 构建过慢。\n   - 文档站点代码分割。\n\n```js\n// package.json 侧滑配置\n{\n  \"sideEffects\": [\"*.css\"]\n}\n```",
+      "scoring": "- 包体积优化（30%）\n- 运行时渲染优化（30%）\n- 构建产物优化（25%）\n- 文档与工程化优化（15%）",
+      "mistakes": "- 全量打包所有依赖\n- 滥用 memo，导致维护成本上升而收益有限",
+      "followUps": "- 如何验证业务方实际只打包了使用的组件？\n- 组件库中的 Context 如何设计才能避免渲染放大？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - ESM 输出，支持 Tree Shaking。 - 组件独立目录，业务方可按需引入。 - 图标按需加载或子路径导入。 - 依赖外部化（react、react-dom 不打包进产物）。\n\n---\n\n<a id=\"FB-14-CO-P-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-004"
+    },
+    {
+      "id": "FB-14-CO-P-005",
+      "title": "组件库 Monorepo 工程结构应如何组织？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Monorepo",
+        "组件库",
+        "工程结构",
+        "pnpm workspace"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请描述一个组件库 Monorepo 的典型目录结构，并说明各包的职责与依赖关系。",
+      "answer": "```text\nds/\n├── packages/\n│   ├── tokens/            # Design Token 源与生成物\n│   ├── theme/             # 主题包，依赖 tokens\n│   ├── components/        # 组件源码，依赖 tokens、theme、icons、shared\n│   ├── icons/             # 图标库\n│   ├── shared/            # 工具 Hooks、类型、常量\n│   └── docs/              # 文档站点\n├── tools/\n│   ├── storybook/         # Storybook 配置\n│   ├── eslint-config/     # 共享 ESLint 配置\n│   ├── tsconfig/          # 共享 TS 配置\n│   └── codemod/           # 迁移脚本\n├── package.json\n├── pnpm-workspace.yaml\n└── changesets/\n```\n\n职责与依赖：\n\n- `tokens`：不依赖其他包，被所有包消费。\n- `theme`：依赖 tokens，提供主题上下文与默认主题。\n- `shared`：被 components、docs 等使用。\n- `icons`：独立包，支持按需引入。\n- `components`：依赖 theme、shared、icons，发布为单一入口或多入口包。\n- `docs`：依赖 components，用于构建文档站点。\n\n工具选择：\n\n- pnpm workspace + Turborepo 管理任务与缓存。\n- Changesets 管理版本与变更日志。",
+      "scoring": "- 目录结构合理性（40%）\n- 包职责与依赖关系（30%）\n- 工具链选择（20%）\n- 可扩展性考虑（10%）",
+      "mistakes": "- 所有组件平铺在一个包中，无法按需引入\n- 包之间循环依赖",
+      "followUps": "- 是按组件分包好，还是统一一个 components 包好？\n- 如何处理跨包的类型循环依赖？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - tokens：不依赖其他包，被所有包消费。 - theme：依赖 tokens，提供主题上下文与默认主题。 - shared：被 components、docs 等使用。 - icons：独立包，支持按需引入。\n\n---",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-005"
+    },
+    {
+      "id": "FB-14-SD-R-001",
+      "title": "如何设计一个跨框架（React/Vue/Svelte）的组件库？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "跨框架",
+        "Web Components",
+        "Headless",
+        "设计系统"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "企业希望一套设计系统能同时服务 React、Vue 和其他技术栈。请设计一套跨框架组件库的技术架构。",
+      "answer": "方案一：**Headless 逻辑层 + 框架适配层**\n\n1. 核心逻辑用原生 TS 编写（状态机、可访问性、键盘事件）。\n2. 各框架提供适配层：React Hooks、Vue Composables、Svelte Stores。\n3. 样式层统一：CSS 变量 + 预定义 class，框架只负责绑定。\n\n```text\npackages/\n  core/          # 框架无关逻辑（状态机、a11y、utils）\n  react/         # React Hooks + JSX 组件\n  vue/           # Vue Composables + SFC\n  web-components/# Web Components 封装（可选）\n  styles/        # 共享 CSS\n```\n\n方案二：**Web Components**\n\n- 使用 Stencil、Lit 等工具构建自定义元素。\n- 优势：框架无关、原生集成。\n- 劣势：SSR 复杂、React/Vue 中事件与表单集成不够自然、可访问性支持有限。\n\n方案三：**Design Token + 文档规范 + 各框架独立实现**\n\n- 只统一 Token 与设计规范，各框架团队自行实现组件。\n- 成本最高但集成度最好，适合大型组织。\n\n推荐组合：\n\n- 复杂交互组件用 Headless 核心 + 框架适配，保证行为一致。\n- 简单展示组件可考虑 Web Components 或各框架独立实现。\n- 文档与 Storybook 统一展示各框架示例。",
+      "scoring": "- 跨框架策略选择合理性（30%）\n- 共享层与适配层设计（30%）\n- 可访问性与 SSR 考虑（20%）\n- 成本与维护性权衡（20%）",
+      "mistakes": "- 直接用 Web Components 解决所有问题，忽略框架集成体验\n- 完全独立实现，失去设计系统一致性",
+      "followUps": "- React 与 Vue 的响应式模型差异会如何影响共享逻辑设计？\n- 跨框架组件如何保证视觉回归测试覆盖？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 方案一：Headless 逻辑层 + 框架适配层 核心逻辑用原生 TS 编写（状态机、可访问性、键盘事件）。 各框架提供适配层：React Hooks、Vue Composables、Svelte Stores。 样式层统一：CSS 变量 + 预定义 class，框架只负责绑定。\n\n---\n\n<a id=\"FB-14-SD-R-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-001"
+    },
+    {
+      "id": "FB-14-SD-R-002",
+      "title": "如何设计一套 DesignOps 与设计系统平台？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "DesignOps",
+        "设计系统平台",
+        "治理",
+        "文档",
+        "度量"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一个支持多团队协作的设计系统平台，涵盖 Token 管理、组件库、文档、度量与治理。",
+      "answer": "平台核心模块：\n\n1. **Token 中心**\n   - 可视化 Token 管理（颜色、字体、间距、阴影）。\n   - 版本控制与变更审批。\n   - 自动同步到 Figma 与代码仓库。\n\n2. **组件库**\n   - Monorepo 组织，统一构建、测试、发布。\n   - 多框架适配（如需要）。\n   - 主题与定制能力。\n\n3. **文档站点**\n   - 设计与开发文档统一。\n   - 交互示例、API 说明、可访问性指南。\n   - 设计Token 可视化展示。\n\n4. **度量与监控**\n   - 组件使用覆盖率（哪些组件被多少业务使用）。\n   - 设计一致性指标（违规样式扫描）。\n   - 版本升级进度追踪。\n   - 性能与包体积监控。\n\n5. **治理流程**\n   - 新组件提案（RFC）与评审。\n   - 设计委员会与前端架构委员会。\n   - 变更日志与迁移指南。\n   - 贡献者指南与 Code Review 规范。\n\n6. **工具集成**\n   - CI/CD：构建、测试、视觉回归、发布。\n   - 设计工具：Figma Plugin。\n   - 沟通：升级公告、迁移支持。",
+      "scoring": "- 模块划分完整性（30%）\n- Token 与组件库设计（25%）\n- 度量与治理（25%）\n- 多团队协作机制（20%）",
+      "mistakes": "- 只关注组件代码，忽略设计与治理流程\n- 度量指标流于形式，无法驱动决策",
+      "followUps": "- 如何度量设计系统对业务的价值？\n- 平台由哪个团队维护？如何平衡中台与业务需求？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 可视化 Token 管理（颜色、字体、间距、阴影）。 - 版本控制与变更审批。 - 自动同步到 Figma 与代码仓库。 - Monorepo 组织，统一构建、测试、发布。\n\n---\n\n<a id=\"FB-14-SD-R-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-002"
+    },
+    {
+      "id": "FB-14-SD-R-003",
+      "title": "如何建设组件库的文档与开发者生态？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "文档",
+        "Storybook",
+        "开发者体验",
+        "生态",
+        "示例"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套组件库文档体系，使其同时服务设计师、前端开发者和产品经理，并促进组件的正确使用。",
+      "answer": "文档体系分层：\n\n1. **设计指南（For Designers）**\n   - 设计原则、品牌语言、使用规范。\n   - Figma 组件库链接与使用说明。\n   - 设计模式与反模式示例。\n\n2. **开发文档（For Developers）**\n   - 快速开始、安装、主题配置。\n   - 每个组件的 API 表、类型定义、默认值。\n   - 交互示例与代码沙箱（StackBlitz / CodeSandbox）。\n   - 可访问性说明与键盘交互。\n\n3. **贡献文档（For Contributors）**\n   - 环境搭建、代码规范、提交规范。\n   - 新组件 RFC 模板。\n   - 发布与变更日志流程。\n\n4. **自动化文档**\n   - 从 TypeScript 类型自动生成 API 表。\n   - 从 Token JSON 生成 Token 文档。\n   - Storybook 与文档站点集成。\n\n5. **可发现性**\n   - 全文搜索、标签分类。\n   - 设计 Token 与组件关联展示。\n   - 常见场景模板页面。\n\n6. **反馈与迭代**\n   - 每页提供\"反馈\"入口。\n   - 组件使用问题汇总为 FAQ。\n   - 定期根据搜索热词优化文档结构。",
+      "scoring": "- 受众分层清晰度（25%）\n- 文档内容覆盖度（25%）\n- 自动化与工具集成（25%）\n- 可发现性与反馈机制（25%）",
+      "mistakes": "- 文档只面向开发者，忽略设计师与产品经理\n- API 表手动维护，容易过期",
+      "followUps": "- 如何保证文档与代码版本同步？\n- 如何度量文档质量与使用率？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 设计指南（For Designers） - 设计原则、品牌语言、使用规范。 - Figma 组件库链接与使用说明。 - 设计模式与反模式示例。\n\n---\n\n<a id=\"FB-14-SD-R-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-003"
+    },
+    {
+      "id": "FB-14-SD-R-004",
+      "title": "如何构建组件库的视觉回归测试体系？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "视觉回归",
+        "Chromatic",
+        "CI",
+        "截图对比",
+        "Storybook"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套完整的视觉回归测试体系，覆盖组件库各状态、主题与视口，并能在 CI 中稳定运行。",
+      "answer": "1. **测试范围**\n   - 所有组件的核心状态 Story。\n   - 多主题（light / dark / brand）。\n   - 多视口（desktop / tablet / mobile）。\n   - 关键交互状态（hover / focus / disabled / loading）。\n\n2. **工具链**\n   - Storybook 作为组件展示基座。\n   - Chromatic / Loki / Percy 进行截图对比。\n   - Playwright 自定义截图流程作为补充。\n\n3. **基线管理**\n   - 主分支基线作为权威。\n   - PR 中生成差异报告，需人工审批。\n   - 基线更新通过 PR 合并触发。\n\n4. **稳定性保障**\n   - 禁用动画、固定字体、固定时间相关元素。\n   - 使用稳定的数据与固定随机种子。\n   - 统一浏览器版本与渲染环境（Docker）。\n\n5. **CI 集成**\n\n```yaml\n# 示例 CI 流程\n- name: Build Storybook\n  run: pnpm storybook:build\n- name: Visual Regression\n  run: pnpm chromatic --project-token=$&#123;&#123; secrets.CHROMATIC_TOKEN &#125;&#125;\n```\n\n6. **误报处理**\n   - 设置合理阈值。\n   - 对动态内容使用占位符或屏蔽区域。\n   - 定期 review 差异，优化测试用例。",
+      "scoring": "- 测试范围覆盖度（25%）\n- 工具链与基线管理（25%）\n- 稳定性保障措施（25%）\n- CI 集成与误报处理（25%）",
+      "mistakes": "- 只覆盖默认状态，忽略交互态与主题\n- 不稳定环境导致大量误报，团队失去信任",
+      "followUps": "- 视觉回归测试应该放在 PR 阶段还是发布阶段？\n- 如何处理跨浏览器渲染差异？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 所有组件的核心状态 Story。 - 多主题（light / dark / brand）。 - 多视口（desktop / tablet / mobile）。 - 关键交互状态（hover / focus / disabled / loading）。\n\n---\n\n<a id=\"FB-14-SD-R-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-004"
+    },
+    {
+      "id": "FB-14-SD-R-005",
+      "title": "如何设计支持多品牌的设计系统主题架构？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "多品牌",
+        "主题架构",
+        "Design Token",
+        "品牌定制"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "一家集团公司有多个子品牌，各品牌需要共享组件库但保持独立视觉风格。请设计一套多品牌主题架构。",
+      "answer": "1. **Token 分层**\n   - **Core Token**：所有品牌共享的基础尺度（如间距阶梯、字号阶梯）。\n   - **Brand Token**：各品牌独立的颜色、圆角、阴影等。\n   - **Component Token**：组件级映射，可品牌级覆盖。\n\n2. **主题包结构**\n\n```text\nthemes/\n  base/           # 基础 Token\n  brand-a/        # 品牌 A 覆盖\n  brand-b/        # 品牌 B 覆盖\n```\n\n3. **构建输出**\n   - 每个品牌生成独立 CSS 变量文件。\n   - 运行时通过 `data-brand` 属性切换。\n   - 支持按需加载品牌 CSS。\n\n4. **定制边界**\n   - 定义\"可定制\"与\"不可定制\"Token 白名单。\n   - 限制字体、布局结构等影响一致性的维度。\n\n5. **设计工具**\n   - Figma 中每个品牌对应一套变量模式（Variable Mode）。\n   - 设计稿导出时附带品牌标识。\n\n6. **运行时切换**\n\n```jsx\n<ThemeProvider brand=\"brand-a\">\n  <App />\n</ThemeProvider>\n```\n\n7. **治理**\n   - 品牌主题变更需 Design System 团队审批。\n   - 定期审计各品牌偏离度。",
+      "scoring": "- Token 分层与品牌隔离（30%）\n- 构建与运行时切换（25%）\n- 定制边界与治理（25%）\n- 设计工具协同（20%）",
+      "mistakes": "- 允许品牌无限制覆盖所有样式\n- 各品牌独立维护完整组件库，失去中台价值",
+      "followUps": "- 品牌 A 需要完全特殊的组件时如何处理？\n- 如何防止多品牌导致组件库代码复杂度失控？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - Core Token：所有品牌共享的基础尺度（如间距阶梯、字号阶梯）。 - Brand Token：各品牌独立的颜色、圆角、阴影等。 - Component Token：组件级映射，可品牌级覆盖。 - 每个品牌生成独立 CSS 变量文件。\n\n---\n\n<a id=\"FB-14-SD-R-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-005"
+    },
+    {
+      "id": "FB-14-SD-R-006",
+      "title": "如何治理与度量大型组件库的健康度？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "组件库治理",
+        "度量",
+        "健康度",
+        "覆盖率",
+        "质量"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套组件库治理与度量体系，帮助团队了解组件库质量、使用情况和演进方向。",
+      "answer": "1. **质量度量**\n   - 单元测试覆盖率、交互测试覆盖率。\n   - 视觉回归覆盖率。\n   - 可访问性扫描通过率（axe-core）。\n   - TypeScript 类型严格度。\n   - 代码重复率、圈复杂度。\n\n2. **使用度量**\n   - 各组件被业务方引用次数。\n   - 组件在页面中的实际渲染覆盖率。\n   - 废弃 API 的使用分布。\n   - 主题/定制使用率。\n\n3. **一致性度量**\n   - 设计稿与实现组件的匹配度。\n   - 业务线中违规样式（硬编码色值）扫描。\n   - Token 使用率。\n\n4. **演进度量**\n   - Breaking Change 数量与迁移进度。\n   - Issue / PR 响应时间。\n   - 版本发布频率。\n   - 社区/内部贡献量。\n\n5. **治理机制**\n   - 设立组件库委员会，定期 review 度量报告。\n   - 对低质量、低使用组件进行归档或重构。\n   - 将度量指标纳入团队 OKR。\n\n6. **工具链**\n   - 使用 AST 扫描业务代码统计组件使用。\n   - 搭建度量仪表盘（Docusaurus / 自建）。\n   - 集成到 CI 报告。",
+      "scoring": "- 度量维度全面性（30%）\n- 数据获取方式可行性（25%）\n- 治理机制（25%）\n- 工具链与落地（20%）",
+      "mistakes": "- 只关注代码质量，忽略使用情况\n- 度量指标过多却无法驱动行动",
+      "followUps": "- 发现某组件使用率低但维护成本高时如何处理？\n- 度量数据如何反馈到组件设计阶段？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 单元测试覆盖率、交互测试覆盖率。 - 视觉回归覆盖率。 - 可访问性扫描通过率（axe-core）。 - TypeScript 类型严格度。\n\n---\n\n<a id=\"FB-14-SC-R-001\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-006"
+    },
+    {
+      "id": "FB-14-SC-R-001",
+      "title": "从 0 到 1 建设组件库，如何进行技术选型？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "技术选型",
+        "组件库",
+        "构建工具",
+        "样式方案",
+        "测试"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "请从框架、样式、构建、文档、测试、发布六个方面，说明组件库 0 到 1 的技术选型思路。",
+      "answer": "1. **框架**\n   - 根据团队现状选择 React / Vue / 跨框架。\n   - 若需跨端，评估 React Native、Taro 等方案。\n\n2. **样式方案**\n   - 推荐 CSS Modules + CSS Variables：轻量、无运行时开销、Tree Shaking 友好。\n   - 需要强动态主题时可选 CSS-in-JS，但关注 SSR 与性能。\n   - 原子化 CSS（Tailwind）适合快速构建，但组件库长期维护需谨慎。\n\n3. **构建工具**\n   - Rollup / Vite Library Mode：输出 ESM/CJS/UMD，支持 Tree Shaking。\n   - tsup：快速打包 TS 库。\n   - 避免 Webpack 用于库构建（配置复杂、产物大）。\n\n4. **文档**\n   - Storybook：组件开发、交互测试、视觉回归。\n   - VitePress / Docusaurus：设计指南、使用文档。\n\n5. **测试**\n   - Vitest / Jest：单元测试。\n   - React Testing Library / Vue Test Utils：组件测试。\n   - Playwright：E2E 与视觉回归。\n   - Chromatic / Loki：视觉回归。\n\n6. **发布**\n   - pnpm workspace + Turborepo。\n   - Changesets 版本与 changelog。\n   - npm registry / 私有仓库。\n\n选型原则：优先选择团队熟悉、社区活跃、长期维护有保障的方案；避免过度追求新技术。",
+      "scoring": "- 六个维度覆盖度（40%）\n- 选型理由充分（30%）\n- 权衡与取舍（30%）",
+      "mistakes": "- 选型只看流行度，不看团队现状\n- 同时引入多种样式方案，增加维护成本",
+      "followUps": "- 如果三年后需要迁移框架，当前选型如何降低迁移成本？\n- 如何评估 CSS-in-JS 的运行时开销是否可接受？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 根据团队现状选择 React / Vue / 跨框架。 - 若需跨端，评估 React Native、Taro 等方案。 - 推荐 CSS Modules + CSS Variables：轻量、无运行时开销、Tree Shaking 友好。 - 需要强动态主题时可选 CSS-in-JS，但关注 SSR 与性能。\n\n---\n\n<a id=\"FB-14-SD-R-007\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-001"
+    },
+    {
+      "id": "FB-14-SD-R-007",
+      "title": "如何保障设计与研发实现的一致性？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "设计一致性",
+        "Design Token",
+        "交付流程",
+        "自动化校验"
+      ],
+      "frequency": "high",
+      "duration": "15-25 分钟",
+      "description": "请设计一套体系，持续保障设计稿与前端实现之间的一致性，减少设计与研发交付偏差。",
+      "answer": "1. **同源数据**\n   - Design Token 作为设计与研发共同数据源。\n   - Figma Variables 与代码 Token JSON 双向同步。\n\n2. **标准化交付**\n   - 设计稿标注使用 Token 名称而非具体数值。\n   - 组件状态与 Storybook Story 一一对应。\n   - 设计评审在 Storybook 中完成。\n\n3. **自动化校验**\n   - 业务代码扫描：检测硬编码色值/间距，推荐替换为 Token。\n   - 视觉回归：对比 Figma 导出图与组件截图。\n   - Token 一致性检查：CI 校验代码与 Token 源无偏差。\n\n4. **流程保障**\n   - 设计变更走 RFC，同步更新代码。\n   - 组件上线前设计师走查签字。\n   - 定期设计-研发对齐会。\n\n5. **工具链**\n   - Figma Plugin：导出 Token、标注组件链接。\n   - Style Dictionary：Token 转代码。\n   - Chromatic：视觉回归。\n   - 自定义 ESLint/Stylelint 规则。\n\n6. **度量与反馈**\n   - 统计设计返工率、视觉 bug 数量。\n   - 将一致性指标纳入团队考核。",
+      "scoring": "- 同源数据机制（25%）\n- 交付与评审流程（25%）\n- 自动化校验（25%）\n- 度量与持续改进（25%）",
+      "mistakes": "- 只依赖人工走查，无法规模化\n- Token 不同步，设计稿与代码各用各的",
+      "followUps": "- 视觉回归测试能否完全替代人工设计走查？\n- 设计师不参与代码，如何保证评审有效性？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - Design Token 作为设计与研发共同数据源。 - Figma Variables 与代码 Token JSON 双向同步。 - 设计稿标注使用 Token 名称而非具体数值。 - 组件状态与 Storybook Story 一一对应。\n\n---\n\n<a id=\"FB-14-CP-R-001\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-007"
+    },
+    {
+      "id": "FB-14-CP-R-001",
+      "title": "展望未来 3-5 年，设计系统与组件库会如何演进？",
+      "type": "CP",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "设计系统演进",
+        "AI",
+        "设计工具",
+        "跨平台",
+        "Web Components"
+      ],
+      "frequency": "low",
+      "duration": "10-15 分钟",
+      "description": "请谈谈你对设计系统与组件库未来发展趋势的看法，以及前端架构师应如何提前布局。",
+      "answer": "趋势判断：\n\n1. **AI 辅助设计与生成**\n   - AI 根据设计意图生成组件代码与 Token。\n   - 设计稿到代码的转换更加智能（Figma to Code）。\n   - 组件文档、测试用例、变更日志由 AI 辅助生成。\n\n2. **Design Token 标准化**\n   - W3C Design Tokens 格式规范逐渐统一。\n   - Token 成为设计与研发之间真正的\"通用语言\"。\n\n3. **跨平台与跨框架**\n   - 一套核心逻辑服务 Web、小程序、桌面端。\n   - Headless + 原生适配层成为主流。\n\n4. **可访问性内建**\n   - a11y 不再是可选项，而是组件库默认能力。\n   - 自动化可访问性测试成为 CI 标配。\n\n5. **实时协作与度量平台**\n   - 设计系统平台化，集成 Token、组件、文档、度量、治理。\n   - 设计与开发在同一平台实时协作。\n\n6. **性能与可持续发展**\n   - 更关注碳排放与包体积，推动绿色前端。\n   - 组件库按使用场景拆分，避免过度加载。\n\n布局建议：\n\n- 尽早将 Token 体系化、标准化。\n- 投资于 Headless 与跨框架能力建设。\n- 构建可度量、可治理的设计系统平台。\n- 保持对 AI 工具的敏感度，探索人机协作流程。",
+      "scoring": "- 趋势洞察深度（40%）\n- 与当前工作结合（30%）\n- 布局建议可行性（30%）",
+      "mistakes": "- 只谈技术趋势，忽略设计与组织变革\n- 观点空泛，没有结合自身项目思考",
+      "followUps": "- AI 生成代码对组件库质量保障提出哪些新要求？\n- 你们团队未来一年在设计系统上最重要的投资是什么？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> AI 辅助设计与生成 - AI 根据设计意图生成组件代码与 Token。 - 设计稿到代码的转换更加智能（Figma to Code）。 - 组件文档、测试用例、变更日志由 AI 辅助生成。\n\n---\n\n<a id=\"FB-14-SD-R-008\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CP-R-001"
+    },
+    {
+      "id": "FB-14-SD-R-008",
+      "title": "如何构建组件库的可访问性工程化体系？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "可访问性",
+        "a11y",
+        "工程化",
+        "自动化测试",
+        "WCAG"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套可访问性工程化体系，确保组件库从设计、开发到发布都能持续满足 WCAG 标准。",
+      "answer": "1. **设计阶段**\n   - 设计规范中明确颜色对比度、焦点样式、触摸目标尺寸。\n   - 设计稿标注 ARIA 角色、键盘交互流程。\n   - 提供可访问性检查清单模板。\n\n2. **开发阶段**\n   - 组件模板内置 a11y 属性（role、aria-*、键盘事件）。\n   - 封装 `useFocusTrap`、`useRovingTabIndex`、`useId` 等 Hooks。\n   - 使用语义化 HTML，避免 `div` 模拟按钮。\n\n3. **测试阶段**\n   - 单元测试：jest-axe 对每个组件做静态扫描。\n   - E2E 测试：键盘导航、屏幕阅读器关键路径。\n   - 视觉回归：焦点态、高对比度模式截图。\n   - 手动测试：使用 NVDA、VoiceOver 走查。\n\n4. **CI/CD 集成**\n\n```yaml\n- name: Accessibility Audit\n  run: pnpm test:a11y\n- name: Build Storybook\n  run: pnpm storybook:build\n- name: A11y Storybook Tests\n  run: pnpm test:storybook --a11y\n```\n\n5. **文档与培训**\n   - 每个组件文档包含键盘交互说明。\n   - 定期组织 a11y 培训与案例分享。\n   - 发布可访问性声明与合规报告。\n\n6. **度量与治理**\n   - 统计 a11y 问题数量、修复率。\n   - 将可访问性纳入组件上线标准。\n   - 定期第三方审计。",
+      "scoring": "- 全流程覆盖度（30%）\n- 自动化测试与 CI 集成（30%）\n- 工具与模板设计（20%）\n- 治理与培训（20%）",
+      "mistakes": "- 只依赖开发自觉，无工程化约束\n- 把 a11y 测试放在最后，上线前才发现大量问题",
+      "followUps": "- 如何说服业务方为可访问性投入资源？\n- 屏幕阅读器测试如何在 CI 中自动化？",
+      "related": "",
+      "resources": "- [WCAG 2.1 Quick Reference](https://www.w3.org/WAI/WCAG21/quickref/)\n- [axe-core](https://github.com/dequelabs/axe-core)",
+      "oralAnswer": "> - 设计规范中明确颜色对比度、焦点样式、触摸目标尺寸。 - 设计稿标注 ARIA 角色、键盘交互流程。 - 提供可访问性检查清单模板。 - 组件模板内置 a11y 属性（role、aria-*、键盘事件）。\n\n---\n\n<a id=\"FB-14-CO-B-011\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-008"
+    },
+    {
+      "id": "FB-14-CO-B-011",
+      "title": "什么是组件库的图标系统（Icon System）？有哪些常见方案？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "图标系统",
+        "Icon",
+        "SVG",
+        "字体图标",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释组件库中图标系统的作用，并列举至少三种常见的图标方案及其适用场景。",
+      "answer": "图标系统是组件库中用于统一图标资产、使用方式与视觉风格的子系统，作用包括：保证全产品图标风格一致；提供一致的尺寸、颜色、可访问性接口；支持主题切换与按需加载。\n\n常见方案：\n\n1. **SVG 图标（推荐）**\n   - 每个图标是一个独立 SVG 文件或 React/Vue 组件。\n   - 优点：矢量无损、支持多色与动态颜色、可通过 `currentColor` 继承文字色。\n   - 缺点：需要构建工具支持按需引入与 Tree Shaking。\n\n2. **Icon Font（字体图标）**\n   - 将图标做成字体文件，通过 CSS class 或 Unicode 使用。\n   - 优点：兼容性好、文件小、适合大量单色图标。\n   - 缺点：多色支持差、可访问性处理麻烦、子像素渲染可能模糊。\n\n3. **SVG Symbol / Sprite**\n   - 将多个图标合并成一个 symbol 集合，通过 `<use>` 引用。\n   - 优点：减少 HTTP 请求、支持缓存。\n   - 缺点：构建配置稍复杂、动态新增图标不够灵活。\n\n4. **CSS Background / Mask**\n   - 使用 CSS mask 或背景图实现图标。\n   - 优点：无额外 DOM。\n   - 缺点：可访问性差、颜色与尺寸控制受限。\n\n```jsx\n// SVG 图标组件示例\nimport { CloseIcon } from '@ds/icons';\n<CloseIcon size=\"16\" color=\"currentColor\" aria-label=\"关闭\" />\n```",
+      "scoring": "- 图标系统价值理解（30%）：一致性、可维护性、可访问性\n- 三种方案覆盖度（40%）：说出 SVG、Icon Font、Sprite 等\n- 方案优缺点与选型（30%）：能否结合组件库场景做推荐",
+      "mistakes": "- 把图标系统简单理解为“把图标放一起”\n- 忽略图标的可访问性（aria-label、role）\n- 选择字体图标但业务需要多色图标",
+      "followUps": "- 如何实现图标按需加载，避免全量打包？\n- 如果设计稿新增图标，如何同步到代码库？",
+      "related": "- [FB-14-SC-A-010 如何为组件库设计一套图标按需加载方案](#)",
+      "resources": "",
+      "oralAnswer": "> 图标系统是组件库中用于统一图标资产、使用方式与视觉风格的子系统，作用包括：保证全产品图标风格一致；提供一致的尺寸、颜色、可访问性接口；支持主题切换与按需加载。 SVG 图标（推荐） - 每个图标是一个独立 SVG 文件或 React/Vue 组件。 - 优点：矢量无损、支持多色与动态颜色、可通过 currentColor 继承文字色。\n\n---\n\n<a id=\"FB-14-CO-B-012\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-011"
+    },
+    {
+      "id": "FB-14-CO-B-012",
+      "title": "组件库中的 Slot/插槽机制有什么作用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "插槽",
+        "Slot",
+        "组合模式",
+        "组件扩展",
+        "灵活性"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释组件库中 Slot（插槽）机制的作用，并说明它与 props 传入内容的主要区别。",
+      "answer": "Slot/插槽机制允许组件在预定义位置接收外部传入的内容（DOM、组件或渲染逻辑），从而在不修改组件内部代码的情况下定制局部 UI。\n\n与 props 传入内容的区别：\n\n| 维度 | Props 传内容 | Slot 插槽 |\n|------|-------------|----------|\n| 控制能力 | 组件内部决定如何渲染 | 外部决定渲染什么 |\n| 灵活性 | 适合字符串、简单配置 | 适合复杂结构、交互、样式 |\n| 可组合性 | 低 | 高 |\n| 典型场景 | title、description | header、footer、extra、empty |\n\n```jsx\n// React 中常用 children/render props 模拟插槽\n<Card>\n  <Card.Header>自定义标题</Card.Header>\n  <Card.Body>内容区</Card.Body>\n  <Card.Footer actions={actions} />\n</Card>\n```\n\n作用：\n\n1. **提高扩展性**：业务方可在保留组件行为的同时替换局部 UI。\n2. **解耦内容与结构**：组件负责布局与交互，业务方负责内容。\n3. **支持多态渲染**：同一组件可呈现完全不同的外观。",
+      "scoring": "- 插槽概念准确性（40%）\n- 与 props 的区别（30%）\n- 能举出组件库中的插槽示例（30%）",
+      "mistakes": "- 把所有扩展点都用 props 实现，导致 API 臃肿\n- 滥用插槽导致组件内部结构失控\n- 忽略插槽内容与组件状态的上下文传递",
+      "followUps": "- Vue 的 slot 与 React 的 children/render props 有何异同？\n- 如何在插槽中共享组件内部状态？",
+      "related": "- [FB-14-CO-B-007 组合（Composition）与配置（Configuration）式组件有什么区别](#)",
+      "resources": "",
+      "oralAnswer": "> Slot/插槽机制允许组件在预定义位置接收外部传入的内容（DOM、组件或渲染逻辑），从而在不修改组件内部代码的情况下定制局部 UI。 与 props 传入内容的区别： | 维度 | Props 传内容 | Slot 插槽 | |------|-------------|----------|\n\n---\n\n<a id=\"FB-14-CO-B-013\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-012"
+    },
+    {
+      "id": "FB-14-CO-B-013",
+      "title": "如何理解组件的 Props 透传（Props Spreading）？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Props",
+        "透传",
+        "API 设计",
+        "组件封装",
+        "扩展性"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请解释什么是 Props 透传，并说明在组件库设计中应如何安全使用。",
+      "answer": "Props 透传是指将父组件接收到的 props 整体或部分传递给子组件（通常是底层 DOM 元素或原生组件），以减少重复声明、支持原生能力。\n\n```jsx\nfunction Button({ children, ...rest }) {\n  return <button {...rest}>{children}</button>;\n}\n```\n\n安全使用原则：\n\n1. **明确透传目标**：是透传给底层 DOM，还是内部子组件。\n2. **过滤内部 props**：避免将组件内部使用的 props（如 `loading`、`size`）传入 DOM 导致 React warning。\n3. **保留类型安全**：使用 TypeScript 的 `React.ComponentPropsWithoutRef` 推断原生属性。\n4. **控制优先级**：组件级 props 应覆盖透传的原生属性，避免行为冲突。\n\n```tsx\ntype ButtonProps = React.ComponentPropsWithoutRef<'button'> & {\n  loading?: boolean;\n};\n\nfunction Button({ loading, children, ...rest }: ButtonProps) {\n  return (\n    <button {...rest} disabled={rest.disabled || loading}>\n      {loading ? '加载中' : children}\n    </button>\n  );\n}\n```",
+      "scoring": "- 透传概念准确（40%）\n- 安全风险识别（30%）：过滤内部 props、避免非法 DOM 属性\n- 类型安全实践（30%）",
+      "mistakes": "- 直接 `<button {...props}>` 导致非法属性透传到 DOM\n- 透传后内部 props 与原生 props 冲突未处理\n- 为了透传而透传，破坏组件封装边界",
+      "followUps": "- 如何在不丢失类型的情况下实现 ref 透传？\n- 多层级组件透传时如何避免 props drilling？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Props 透传是指将父组件接收到的 props 整体或部分传递给子组件（通常是底层 DOM 元素或原生组件），以减少重复声明、支持原生能力。 明确透传目标：是透传给底层 DOM，还是内部子组件。 过滤内部 props：避免将组件内部使用的 props（如 loading、size）传入 DOM 导致 React warning。 保留类型安全：使用 TypeScript 的 React.ComponentPropsWithoutRef 推断原生属性。\n\n---\n\n<a id=\"FB-14-CO-B-014\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-013"
+    },
+    {
+      "id": "FB-14-CO-B-014",
+      "title": "什么是 CSS 自定义属性（CSS Variables）？在组件库中如何使用？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "CSS 变量",
+        "CSS 自定义属性",
+        "主题",
+        "Design Token",
+        "组件库"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 CSS 自定义属性的概念，并说明它在组件库主题系统中的作用。",
+      "answer": "CSS 自定义属性（CSS Variables）是原生支持的变量机制，以 `--` 开头，通过 `var()` 引用，可在运行时动态修改。\n\n```css\n:root {\n  --color-primary: #1677ff;\n  --spacing-md: 16px;\n}\n\n.button {\n  background: var(--color-primary);\n  padding: var(--spacing-md);\n}\n```\n\n在组件库中的作用：\n\n1. **主题切换**：通过修改根元素的 CSS 变量即可切换浅色/深色/品牌主题，无需重新编译。\n2. **Token 落地**：Design Token 通常以 CSS 变量形式输出，实现设计与代码同源。\n3. **局部覆盖**：业务方可在组件作用域内覆盖变量，实现细粒度定制。\n4. **运行时动态**：支持 JS 动态修改变量值，响应用户偏好或配置。\n\n```css\n[data-theme=\"dark\"] {\n  --color-primary: #3b82f6;\n}\n```",
+      "scoring": "- CSS 变量概念（40%）\n- 在组件库主题系统中的作用（40%）\n- 能否写出覆盖示例（20%）",
+      "mistakes": "- 将 CSS 变量与 Sass/Less 变量混为一谈\n- 忽略 IE11 兼容性（现代项目通常可忽略）\n- 变量命名无层级，导致维护困难",
+      "followUps": "- CSS 变量与 JS 主题对象各有什么优劣？\n- 如何实现组件级局部主题覆盖？",
+      "related": "- [FB-14-CO-B-001 什么是 Design Token？它解决了什么问题](#)",
+      "resources": "",
+      "oralAnswer": "> CSS 自定义属性（CSS Variables）是原生支持的变量机制，以 -- 开头，通过 var() 引用，可在运行时动态修改。 主题切换：通过修改根元素的 CSS 变量即可切换浅色/深色/品牌主题，无需重新编译。 Token 落地：Design Token 通常以 CSS 变量形式输出，实现设计与代码同源。 局部覆盖：业务方可在组件作用域内覆盖变量，实现细粒度定制。\n\n---\n\n<a id=\"FB-14-CO-B-015\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-014"
+    },
+    {
+      "id": "FB-14-CO-B-015",
+      "title": "组件库文档应该包含哪些核心内容？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "组件文档",
+        "Storybook",
+        "使用指南",
+        "API 文档",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明一份完整的组件库文档应包含哪些核心内容，并解释它们的价值。",
+      "answer": "完整组件库文档应包含：\n\n1. **设计指南（Design Guidelines）**\n   - 何时使用该组件、使用原则、与其他组件的关系。\n   - 价值：保证设计与研发对组件语义理解一致。\n\n2. **使用示例（Usage / Examples）**\n   - 常见用法、变体组合、完整代码片段。\n   - 价值：降低上手成本，减少错误使用。\n\n3. **API 参考（API Reference）**\n   - 每个 props 的名称、类型、默认值、是否必填。\n   - 价值：开发时快速查阅，减少源码阅读。\n\n4. **变更日志（Changelog）**\n   - 版本变更、破坏性变更、迁移说明。\n   - 价值：帮助业务方安全升级。\n\n5. **可访问性说明（Accessibility）**\n   - 键盘交互、ARIA 角色、焦点管理。\n   - 价值：满足合规要求，服务多元用户。\n\n6. **设计 Token 与主题（Tokens & Theming）**\n   - 组件消费的 Token、可定制变量、主题覆盖方式。\n   - 价值：支持二次定制与品牌扩展。",
+      "scoring": "- 核心内容覆盖度（50%）：至少说出 4 项\n- 各项内容价值解释（30%）\n- 是否有文档工具实践经验（20%）",
+      "mistakes": "- 只写 API，没有使用示例\n- 示例代码不可运行或与实际组件不符\n- 缺少变更日志导致升级困难",
+      "followUps": "- 如何让设计师也参与文档维护？\n- 文档站点如何与 Storybook 结合？",
+      "related": "- [FB-14-CO-B-009 Storybook 在组件库开发中的主要作用是什么](#)",
+      "resources": "",
+      "oralAnswer": "> 完整组件库文档应包含： 设计指南（Design Guidelines） - 何时使用该组件、使用原则、与其他组件的关系。 - 价值：保证设计与研发对组件语义理解一致。\n\n---\n\n<a id=\"FB-14-CO-B-016\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-015"
+    },
+    {
+      "id": "FB-14-CO-B-016",
+      "title": "什么是 Polymorphic Component（多态组件）？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "多态组件",
+        "Polymorphic",
+        "as",
+        "组件封装",
+        "TypeScript"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请解释 Polymorphic Component（多态组件）的概念，并举例说明它在组件库中的应用场景。",
+      "answer": "Polymorphic Component 是指可以通过一个 prop（通常是 `as`）改变其渲染元素类型的组件。它保留组件的样式与行为，但允许最终渲染为不同的 HTML 标签或组件。\n\n```tsx\n// Button 默认渲染为 <button>，也可渲染为 <a> 或 Link\n<Button as=\"a\" href=\"/home\">首页</Button>\n<Button as={Link} to=\"/home\">首页</Button>\n```\n\n应用场景：\n\n1. **语义化需求**：同一样式在不同场景需要不同标签（如 `button` vs `a`）。\n2. **路由集成**：与 React Router、Next.js Link 等路由组件结合。\n3. **保持设计一致性**：外观统一但底层元素由业务决定。\n\n实现要点：\n\n- 使用 TypeScript 泛型推断 `as` 对应的 props。\n- 过滤掉当前元素不支持的 props，避免传入非法属性。\n- 保留 ref 转发能力。",
+      "scoring": "- 概念准确性（40%）\n- 应用场景举例（30%）\n- 实现要点与类型安全（30%）",
+      "mistakes": "- 与“条件渲染”混淆\n- 忽略 `as` 改变后对应 props 的类型变化\n- 为了多态而多态，增加不必要的复杂度",
+      "followUps": "- 如何在 TypeScript 中优雅实现 Polymorphic 类型？\n- `as` 与 `component` 两种命名约定有何区别？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Polymorphic Component 是指可以通过一个 prop（通常是 as）改变其渲染元素类型的组件。 它保留组件的样式与行为，但允许最终渲染为不同的 HTML 标签或组件。 语义化需求：同一样式在不同场景需要不同标签（如 button vs a）。 路由集成：与 React Router、Next.js Link 等路由组件结合。\n\n---\n\n<a id=\"FB-14-CO-B-017\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-016"
+    },
+    {
+      "id": "FB-14-CO-B-017",
+      "title": "组件库中如何处理浏览器兼容性问题？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "浏览器兼容",
+        "Polyfill",
+        "CSS",
+        "组件库",
+        "渐进增强"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明组件库在开发和发布过程中应如何处理浏览器兼容性问题。",
+      "answer": "处理策略：\n\n1. **明确浏览器矩阵（Browser Matrix）**\n   - 在 README 中声明支持的浏览器及最低版本（如 Chrome 90+、Safari 14+、Edge 90+、Firefox 88+）。\n   - 根据目标用户调整，避免过度兼容旧浏览器。\n\n2. **构建时转译**\n   - 使用 Babel/SWC 将现代语法转译为兼容语法。\n   - 通过 `.browserslistrc` 控制目标浏览器。\n\n3. **CSS 前缀与 Polyfill**\n   - 使用 Autoprefixer 处理 CSS 前缀。\n   - 对 Container Query、Popover API 等新特性按需引入 polyfill 或提供降级方案。\n\n4. **渐进增强与优雅降级**\n   - 核心功能必须可用，增强体验可逐步启用。\n   - 例如：暗黑模式在不支持的浏览器中回退到默认主题。\n\n5. **测试覆盖**\n   - 在 Playwright/BrowserStack 中对主流浏览器做回归测试。\n   - 重点关注焦点管理、弹层、动画在低版本浏览器的表现。",
+      "scoring": "- 浏览器矩阵意识（25%）\n- 构建与转译策略（25%）\n- Polyfill 与降级方案（25%）\n- 测试覆盖（25%）",
+      "mistakes": "- 支持范围不明确，导致偶发兼容问题\n- 为了兼容旧浏览器引入大量 polyfill，显著增加包体积\n- 只在 Chrome 中测试就发布",
+      "followUps": "- 如何评估某个 CSS 新特性是否可以在组件库中使用？\n- 组件库是否应该在内部集成 polyfill，还是由业务方决定？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 明确浏览器矩阵（Browser Matrix） - 在 README 中声明支持的浏览器及最低版本（如 Chrome 90+、Safari 14+、Edge 90+、Firefox 88+）。 - 根据目标用户调整，避免过度兼容旧浏览器。 - 使用 Babel/SWC 将现代语法转译为兼容语法。\n\n---\n\n<a id=\"FB-14-CO-B-018\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-017"
+    },
+    {
+      "id": "FB-14-CO-B-018",
+      "title": "什么是 Tree Shaking？组件库如何支持它？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Tree Shaking",
+        "打包",
+        "ESM",
+        "按需加载",
+        "包体积"
+      ],
+      "frequency": "high",
+      "duration": "3-5 分钟",
+      "description": "请解释 Tree Shaking 的概念，并说明组件库应如何打包以支持 Tree Shaking。",
+      "answer": "Tree Shaking 是构建工具（如 Rollup、Webpack、Vite）在打包时移除未引用代码的优化技术，依赖 ES Module 的静态结构进行分析。\n\n组件库支持 Tree Shaking 的做法：\n\n1. **输出 ESM 格式**\n   - 在 `package.json` 中设置 `\"module\"`、`\"exports\"` 指向 ESM 产物。\n   - 提供 `\"sideEffects\"` 字段，明确哪些文件有副作用。\n\n2. **保持模块粒度**\n   - 每个组件独立文件，避免所有组件打包在一个 IIFE 中。\n   - 工具函数单独导出，避免间接引入未使用的模块。\n\n3. **避免副作用**\n   - 不在模块顶层修改全局对象或执行立即渲染。\n   - CSS 导入可标记为 sideEffects: true。\n\n```json\n{\n  \"main\": \"dist/cjs/index.js\",\n  \"module\": \"dist/esm/index.js\",\n  \"sideEffects\": [\"*.css\", \"*.less\"],\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/esm/index.js\",\n      \"require\": \"./dist/cjs/index.js\"\n    }\n  }\n}\n```",
+      "scoring": "- Tree Shaking 概念准确（40%）\n- ESM 与 sideEffects 配置（30%）\n- 模块粒度与副作用控制（30%）",
+      "mistakes": "- 只输出 UMD/CJS，无法被现代构建工具 Tree Shaking\n- 在组件库入口统一引入所有组件样式，导致全量加载\n- 误认为任何导入都能被 Tree Shaking",
+      "followUps": "- Tree Shaking 与按需引入（Babel Plugin Import）有什么区别？\n- 如何验证组件库在业务项目中的 Tree Shaking 效果？",
+      "related": "- [FB-14-SC-A-016 如何设计组件库的按需加载](#)",
+      "resources": "",
+      "oralAnswer": "> Tree Shaking 是构建工具（如 Rollup、Webpack、Vite）在打包时移除未引用代码的优化技术，依赖 ES Module 的静态结构进行分析。 组件库支持 Tree Shaking 的做法： - 在 package.json 中设置 \"module\"、\"exports\" 指向 ESM 产物。 - 提供 \"sideEffects\" 字段，明确哪些文件有副作用。\n\n---\n\n<a id=\"FB-14-SC-A-008\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-018"
+    },
+    {
+      "id": "FB-14-SC-A-008",
+      "title": "如何设计一个支持多尺寸变体的 Button 组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Button",
+        "尺寸变体",
+        "API 设计",
+        "组件设计",
+        "Design Token"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一个支持多种尺寸（如 small / medium / large）的 Button 组件，说明其 API、样式实现与可扩展性设计。",
+      "answer": "API 设计：\n\n```tsx\ntype ButtonSize = 'small' | 'medium' | 'large';\ntype ButtonVariant = 'solid' | 'outline' | 'ghost';\ntype ButtonStatus = 'primary' | 'success' | 'warning' | 'danger';\n\ninterface ButtonProps {\n  size?: ButtonSize;\n  variant?: ButtonVariant;\n  status?: ButtonStatus;\n  loading?: boolean;\n  disabled?: boolean;\n  children: React.ReactNode;\n}\n```\n\n样式实现：\n\n1. **尺寸 Token 化**\n   - 将 padding、font-size、height、icon-size 映射到 Design Token。\n   - 避免硬编码，便于主题覆盖。\n\n```css\n.ds-btn--small {\n  padding: var(--btn-padding-sm);\n  font-size: var(--font-size-sm);\n  height: var(--btn-height-sm);\n}\n```\n\n2. **变体组合**\n   - 尺寸、变体、状态独立组合，避免 class 爆炸。\n   - 使用 CSS 变量控制不同变体下的颜色。\n\n3. **可扩展性**\n   - 支持 `className` / `style` 覆盖。\n   - 提供 `--button-*` 级 CSS 变量供业务方定制。",
+      "scoring": "- API 设计合理性（30%）\n- 尺寸 Token 化与样式结构（30%）\n- 变体组合与可扩展性（25%）\n- 可访问性考虑（15%）：loading 时 disabled、焦点样式",
+      "mistakes": "- 尺寸参数与 padding/height 全部硬编码\n- 尺寸 × 变体 × 状态产生大量重复 CSS\n- 忽略 loading 状态下按钮的可访问性",
+      "followUps": "- 如果业务需要新增一个 xsmall 尺寸，改动范围有多大？\n- 如何在保持 API 简洁的同时支持图标按钮的独立尺寸？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 尺寸 Token 化 - 将 padding、font-size、height、icon-size 映射到 Design Token。 - 避免硬编码，便于主题覆盖。 - 尺寸、变体、状态独立组合，避免 class 爆炸。\n\n---\n\n<a id=\"FB-14-SC-A-009\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-008"
+    },
+    {
+      "id": "FB-14-SC-A-009",
+      "title": "设计一个通用 Form 组件时，如何统一校验与错误提示？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Form",
+        "表单",
+        "校验",
+        "错误提示",
+        "受控组件",
+        "组件设计"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一个通用 Form 组件，重点说明如何统一字段校验、错误提示与表单状态管理。",
+      "answer": "设计思路：\n\n1. **表单上下文（FormContext）**\n   - 通过 Context 管理字段值、校验状态、错误信息。\n   - 各表单组件通过 `useField` 注册自身，避免手动同步。\n\n2. **校验规则抽象**\n   - 提供 `rules` prop 支持必填、类型、正则、自定义函数。\n   - 支持同步与异步校验。\n\n```tsx\n<Form onSubmit={handleSubmit}>\n  <Form.Item name=\"email\" rules={[{ required: true }, { type: 'email' }]}>\n    <Input />\n  </Form.Item>\n  <Form.Item name=\"age\" rules={[{ min: 18, message: '年龄需大于 18' }]}>\n    <InputNumber />\n  </Form.Item>\n</Form>\n```\n\n3. **错误提示统一**\n   - 在 Form.Item 中统一渲染错误信息，保持样式一致。\n   - 支持错误位置配置（下方、右侧、tooltip）。\n\n4. **状态反馈**\n   - 校验中、成功、错误状态通过 UI 反馈（边框色、图标、消息）。\n   - 提交时统一收集并展示错误。\n\n5. **与受控组件集成**\n   - 通过 `value` / `onChange` 协议与 Input、Select 等组件对接。",
+      "scoring": "- 校验规则设计（30%）\n- 表单状态管理（25%）\n- 错误提示统一性（25%）\n- 与受控组件的集成（20%）",
+      "mistakes": "- 每个表单组件各自管理校验，缺乏统一协议\n- 异步校验未做竞态处理\n- 错误提示样式不统一，业务方各自实现",
+      "followUps": "- 如何处理表单字段之间的联动校验？\n- 表单性能优化（如大量字段时）有哪些手段？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 表单上下文（FormContext） - 通过 Context 管理字段值、校验状态、错误信息。 - 各表单组件通过 useField 注册自身，避免手动同步。 - 提供 rules prop 支持必填、类型、正则、自定义函数。\n\n---\n\n<a id=\"FB-14-SC-A-010\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-009"
+    },
+    {
+      "id": "FB-14-SC-A-010",
+      "title": "如何为组件库设计一套图标按需加载方案？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "图标系统",
+        "按需加载",
+        "Tree Shaking",
+        "SVG",
+        "构建优化"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "组件库图标数量通常很多，如何设计一套按需加载方案，避免业务项目打包全部图标？",
+      "answer": "方案一：**单文件单图标 + 统一入口按需导出**\n\n```ts\n// icons/index.ts 仅做重导出\nexport { default as CloseIcon } from './CloseIcon';\nexport { default as SearchIcon } from './SearchIcon';\n```\n\n业务方按需引入：\n\n```tsx\nimport { CloseIcon } from '@ds/icons';\n```\n\n构建工具通过 ESM Tree Shaking 自动剔除未使用图标。\n\n方案二：**子路径导入**\n\n```tsx\nimport CloseIcon from '@ds/icons/CloseIcon';\n```\n\n优点明确、无需 Tree Shaking；缺点路径记忆成本高。\n\n方案三：**Babel / Unplugin 自动转换**\n\n```ts\n// 配置插件将 { CloseIcon } from '@ds/icons' 转换为单文件导入\nimport CloseIcon from '@ds/icons/esm/CloseIcon';\n```\n\n工程配套：\n\n- `sideEffects` 正确声明，避免图标文件被误删。\n- 图标组件本身无额外依赖、无运行时状态。\n- 提供 SVG Sprite 模式作为替代，适合大量图标同时渲染场景。",
+      "scoring": "- 按需加载方案覆盖度（40%）\n- Tree Shaking 与 ESM 配合（30%）\n- 工程配置与边界场景（30%）",
+      "mistakes": "- 所有图标打包在一个文件中，无法按需加载\n- 图标组件依赖全局样式或运行时主题，导致副作用\n- 未配置 sideEffects，构建工具错误 Tree Shaking",
+      "followUps": "",
+      "related": "- [FB-14-CO-B-018 什么是 Tree Shaking](#)",
+      "resources": "",
+      "oralAnswer": "> 方案一：单文件单图标 + 统一入口按需导出 构建工具通过 ESM Tree Shaking 自动剔除未使用图标。 优点明确、无需 Tree Shaking；缺点路径记忆成本高。 方案三：Babel / Unplugin 自动转换\n\n---\n\n<a id=\"FB-14-SC-A-011\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-010"
+    },
+    {
+      "id": "FB-14-SC-A-011",
+      "title": "设计一个可复用的 Table 组件需要考虑哪些扩展点？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Table",
+        "表格",
+        "API 设计",
+        "可扩展性",
+        "组件设计"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请设计一个通用 Table 组件，列举其核心 API 与关键扩展点，并说明如何平衡通用性与易用性。",
+      "answer": "核心 API：\n\n```tsx\ninterface TableProps<T> {\n  columns: Column<T>[];\n  dataSource: T[];\n  rowKey: string | ((record: T) => string | number);\n  loading?: boolean;\n  pagination?: PaginationConfig | false;\n  rowSelection?: RowSelectionConfig<T>;\n  onRow?: (record: T, index: number) => RowConfig;\n}\n```\n\n关键扩展点：\n\n1. **列定义扩展**\n   - `render` 自定义单元格内容。\n   - `sorter`、`filters` 支持排序与筛选。\n   - `fixed`、`width` 支持固定列与宽度。\n\n2. **行操作扩展**\n   - `onRow` 配置行点击、双击、className。\n   - `rowSelection` 支持单选/多选/全选。\n\n3. **空状态与加载**\n   - `empty` 插槽自定义无数据展示。\n   - `loading` 统一加载骨架屏。\n\n4. **滚动与布局**\n   - 支持横向/纵向滚动、固定表头、固定列。\n   - 虚拟滚动优化大数据量渲染。\n\n5. **组合式 API**\n   - 提供 `<Table>`、`<Table.Column>`、`<Table.ColumnGroup>` 等复合组件，兼顾配置式与组合式用法。",
+      "scoring": "- 核心 API 完整性（30%）\n- 扩展点覆盖度（35%）\n- 通用性与易用性平衡（20%）\n- 性能考虑（15%）：虚拟滚动、分页",
+      "mistakes": "- 扩展点过多导致 API 复杂难用\n- 只支持配置式，无法满足复杂自定义需求\n- 忽略大数据量下的渲染性能",
+      "followUps": "- 如何实现表格列的拖拽排序？\n- 虚拟滚动与固定列同时存在时需要注意什么？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - render 自定义单元格内容。 - sorter、filters 支持排序与筛选。 - fixed、width 支持固定列与宽度。 - onRow 配置行点击、双击、className。\n\n---\n\n<a id=\"FB-14-SC-A-012\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-011"
+    },
+    {
+      "id": "FB-14-SC-A-012",
+      "title": "如何在组件库中实现平滑的动画与过渡效果？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "动画",
+        "过渡",
+        "Transition",
+        "CSS",
+        "性能",
+        "组件设计"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请说明在组件库中为 Modal、Toast、Menu 等组件实现动画与过渡效果时应考虑哪些问题，并给出方案。",
+      "answer": "核心原则：\n\n1. **优先使用 CSS 过渡/动画**\n   - `transition`、`animation` 性能优于 JS 动画。\n   - 使用 `transform` 与 `opacity`，避免触发布局重排。\n\n2. **进入/离开状态管理**\n   - 为组件定义 `enter`、`enter-active`、`exit`、`exit-active` 状态。\n   - 配合 React Transition Group / Vue Transition 等库管理生命周期。\n\n3. **可配置与可禁用**\n   - 提供 `duration`、`easing`、`animation` 等 prop。\n   - 支持 `prefers-reduced-motion`，尊重用户减少动画偏好。\n\n```css\n.modal-enter {\n  opacity: 0;\n  transform: scale(0.96);\n}\n.modal-enter-active {\n  opacity: 1;\n  transform: scale(1);\n  transition: opacity 200ms, transform 200ms ease-out;\n}\n```\n\n4. **弹层类组件特殊处理**\n   - 卸载时需要等待动画结束再真正移除 DOM。\n   - 处理多个弹层叠加时的动画时序。\n\n5. **性能与可访问性**\n   - 使用 `will-change` 谨慎优化。\n   - 动画不影响焦点管理与屏幕阅读器。",
+      "scoring": "- CSS 动画优先意识（25%）\n- 状态生命周期管理（30%）\n- 可配置与可访问性（25%）\n- 性能优化意识（20%）",
+      "mistakes": "- 使用 JS 逐帧修改 width/height/top/left 导致重排\n- 忽略 `prefers-reduced-motion`\n- 组件卸载时直接移除 DOM，导致退出动画丢失",
+      "followUps": "- 如何在 React 18 的并发模式下安全使用动画？\n- 如何对复杂布局变化（如高度展开）做平滑动画？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 优先使用 CSS 过渡/动画 - transition、animation 性能优于 JS 动画。 - 使用 transform 与 opacity，避免触发布局重排。 - 为组件定义 enter、enter-active、exit、exit-active 状态。\n\n---\n\n<a id=\"FB-14-SC-A-013\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-012"
+    },
+    {
+      "id": "FB-14-SC-A-013",
+      "title": "如何设计一个通用 Notification/Toast 组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Notification",
+        "Toast",
+        "消息提示",
+        "API 设计",
+        "组件设计"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一个全局消息提示组件（Notification / Toast），包括命令式调用 API、渲染位置、动画与状态管理。",
+      "answer": "命令式 API 设计：\n\n```ts\nToast.info('操作成功');\nToast.success({ content: '保存成功', duration: 3000 });\nToast.error({ content: '网络异常', closable: true });\nToast.loading('加载中...');\n```\n\n架构设计：\n\n1. **全局容器**\n   - 在 body 下挂载唯一容器，所有消息项按顺序渲染。\n   - 支持多个挂载位置（top-left、top-right、bottom-center 等）。\n\n2. **命令式调用与内部状态**\n   - 通过全局 store 或 ref 管理消息队列。\n   - 每个消息生成唯一 id，支持手动关闭。\n\n3. **自动关闭与生命周期**\n   - 默认 duration 后自动移除。\n   - 鼠标悬停时暂停计时，提升可访问性。\n\n4. **动画**\n   - 进入/离开动画使用 CSS transition。\n   - 队列更新时保持现有项位置稳定。\n\n5. **可访问性**\n   - 使用 `role=\"alert\"` / `role=\"status\"`。\n   - 提供 `aria-live` 区域，让屏幕阅读器播报。\n\n```tsx\nconst id = Toast.success('保存成功');\nToast.close(id);\n```",
+      "scoring": "- API 设计（30%）\n- 全局状态与容器管理（25%）\n- 动画与生命周期（20%）\n- 可访问性（15%）\n- 扩展性（10%）：自定义图标、操作按钮",
+      "mistakes": "- 命令式调用导致无法与 React 状态同步\n- 消息层叠顺序与 z-index 管理混乱\n- 自动关闭未考虑屏幕阅读器用户",
+      "followUps": "- 命令式 API 与声明式 API 如何共存？\n- 多实例消息如何避免重复渲染容器？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 命令式 API 设计： - 在 body 下挂载唯一容器，所有消息项按顺序渲染。 - 支持多个挂载位置（top-left、top-right、bottom-center 等）。 命令式调用与内部状态\n\n---\n\n<a id=\"FB-14-SC-A-014\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-013"
+    },
+    {
+      "id": "FB-14-SC-A-014",
+      "title": "如何为组件库设计一致的间距与布局系统？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "间距系统",
+        "Layout",
+        "Design Token",
+        "Space",
+        "Grid",
+        "组件设计"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请为组件库设计一套一致的间距与布局系统，使业务方在页面搭建时能够保持视觉节奏统一。",
+      "answer": "1. **间距 Token 体系**\n   - 定义基础单位（如 4px）与阶梯：4、8、12、16、20、24、32、40、48...\n   - 用语义化命名：`--space-xs`、`--space-sm`、`--space-md`、`--space-lg`。\n\n2. **通用布局组件**\n   - `Space`：控制子元素之间的水平/垂直间距，支持 `size`、`direction`、`align`。\n   - `Stack`：垂直堆叠，自动处理相邻元素间距。\n   - `Grid`：基于 12/24 列的栅格系统，支持响应式断点。\n   - `Divider`：统一分隔线。\n\n```jsx\n<Space size=\"large\" direction=\"vertical\">\n  <Input />\n  <Button>提交</Button>\n</Space>\n```\n\n3. **组件内部间距**\n   - 组件自身 padding、margin 统一引用 Token。\n   - 避免业务方随意写死 13px、17px 等不规则值。\n\n4. **文档与约束**\n   - 文档中给出常见布局模式。\n   - 通过 Stylelint/ESLint 扫描硬编码间距并提示替换。",
+      "scoring": "- Token 体系设计（30%）\n- 布局组件覆盖度（30%）\n- 组件内部间距一致性（20%）\n- 约束与文档落地（20%）",
+      "mistakes": "- 间距值随意定义，没有阶梯体系\n- 只提供 Grid，忽略日常小间距场景\n- 组件内部硬编码间距，无法随主题变化",
+      "followUps": "- 如何处理组件内部间距与业务外部间距的边界？\n- 响应式布局中间距是否需要随断点变化？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 间距 Token 体系 - 定义基础单位（如 4px）与阶梯：4、8、12、16、20、24、32、40、48... - 用语义化命名：--space-xs、--space-sm、--space-md、--space-lg。 - Space：控制子元素之间的水平/垂直间距，支持 size、direction、align。\n\n---\n\n<a id=\"FB-14-SC-A-015\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-014"
+    },
+    {
+      "id": "FB-14-SC-A-015",
+      "title": "组件库如何与 TypeScript 类型系统深度结合？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "TypeScript",
+        "类型推导",
+        "组件库",
+        "类型安全",
+        "泛型"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请说明在组件库开发与交付中，如何利用 TypeScript 提升 API 类型安全、开发体验与可维护性。",
+      "answer": "1. **组件 Props 类型化**\n   - 每个组件定义清晰的 interface，区分必填与可选。\n   - 使用 `React.ComponentPropsWithoutRef` 继承原生属性。\n\n2. **泛型组件**\n   - Table 的 `dataSource`、`columns` 支持泛型，保证 row 类型推导。\n   - Select、Cascader 等组件支持选项值类型推导。\n\n3. **联合类型与字面量类型**\n   - `size: 'small' | 'medium' | 'large'` 限制非法值。\n   - `status: 'primary' | 'success' | 'warning'` 保证语义一致。\n\n4. **Context 与 Hooks 类型**\n   - Form、ConfigProvider 等使用泛型 Context。\n   - 自定义 Hooks 返回类型明确，避免 any。\n\n5. **类型导出**\n   - 导出组件 Props 类型，方便业务方二次封装。\n   - 提供 `ComponentProps` 工具类型。\n\n```ts\nexport type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {\n  size?: 'small' | 'medium' | 'large';\n  loading?: boolean;\n};\n```",
+      "scoring": "- Props 类型设计（30%）\n- 泛型与推导应用（25%）\n- 联合类型约束（20%）\n- 类型导出与生态（25%）",
+      "mistakes": "- 大量使用 `any` 或 `Record<string, unknown>`\n- 不导出 Props 类型，业务方无法扩展\n- 泛型过度复杂，导致类型推断困难",
+      "followUps": "- 如何为 Polymorphic 组件编写准确的 TypeScript 类型？\n- 组件库升级时如何保持类型兼容？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件 Props 类型化 - 每个组件定义清晰的 interface，区分必填与可选。 - 使用 React.ComponentPropsWithoutRef 继承原生属性。 - Table 的 dataSource、columns 支持泛型，保证 row 类型推导。\n\n---\n\n<a id=\"FB-14-SC-A-016\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-015"
+    },
+    {
+      "id": "FB-14-SC-A-016",
+      "title": "如何设计组件库的按需加载（Tree Shaking + 按需引入）？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "按需加载",
+        "Tree Shaking",
+        "ESM",
+        "Babel Plugin",
+        "包体积"
+      ],
+      "frequency": "high",
+      "duration": "5-10 分钟",
+      "description": "请设计一套组件库按需加载方案，使业务项目只打包实际使用的组件和样式。",
+      "answer": "方案分层：\n\n1. **ESM 产物支持 Tree Shaking**\n   - 输出 `esm/` 目录，配置 `package.json` 的 `module`、`exports`、`sideEffects`。\n   - 组件独立文件，避免 barrel 文件引入未使用模块。\n\n2. **组件级子路径导入**\n\n```ts\nimport Button from '@ds/button';\nimport '@ds/button/style';\n```\n\n3. **Babel / Unplugin 自动转换**\n\n```ts\n// 配置插件\n{\n  libraryName: '@ds',\n  camel2DashComponentName: true,\n  style: true\n}\n// 将 import { Button } from '@ds' 转换为子路径导入并引入样式\n```\n\n4. **样式按需**\n   - 每个组件独立样式文件。\n   - 公共 Token/工具样式通过基础包引入，避免重复。\n\n5. **图标、工具函数独立包**\n   - `@ds/icons`、`@ds/utils` 单独发布，避免组件包臃肿。\n\n6. **验证与监控**\n   - 在示例项目中使用 `rollup-plugin-visualizer` / `webpack-bundle-analyzer` 验证打包体积。\n   - CI 中监控单组件引入体积。",
+      "scoring": "- ESM 与 Tree Shaking（30%）\n- 子路径与插件方案（25%）\n- 样式按需策略（25%）\n- 验证与监控（20%）",
+      "mistakes": "- 全部组件打包在一个入口，无法按需\n- 样式全量引入，抵消组件按需收益\n- sideEffects 配置错误导致样式被误删",
+      "followUps": "",
+      "related": "- [FB-14-CO-B-018 什么是 Tree Shaking](#)",
+      "resources": "",
+      "oralAnswer": "> ESM 产物支持 Tree Shaking - 输出 esm/ 目录，配置 package.json 的 module、exports、sideEffects。 - 组件独立文件，避免 barrel 文件引入未使用模块。 Babel / Unplugin 自动转换\n\n---\n\n<a id=\"FB-14-SC-P-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-016"
+    },
+    {
+      "id": "FB-14-SC-P-005",
+      "title": "如何设计一个支持动态表单的 Form Engine？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "表单引擎",
+        "动态表单",
+        "Form Engine",
+        "Schema",
+        "低代码",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请设计一个基于 JSON Schema 的动态表单引擎，支持根据配置渲染表单、校验规则与联动逻辑。",
+      "answer": "1. **Schema 协议设计**\n\n```json\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"username\": { \"type\": \"string\", \"title\": \"用户名\", \"required\": true },\n    \"role\": { \"type\": \"string\", \"enum\": [\"admin\", \"user\"], \"title\": \"角色\" },\n    \"adminCode\": { \"type\": \"string\", \"title\": \"管理员码\", \"visible\": \"role === 'admin'\" }\n  }\n}\n```\n\n2. **组件映射表（Widget Map）**\n   - `string` -> Input\n   - `number` -> InputNumber\n   - `boolean` -> Switch\n   - `enum` -> Select/Radio\n   - 支持自定义 widget 注册。\n\n3. **表单状态与校验**\n   - 统一 FormStore 管理字段值、校验状态、错误信息。\n   - 校验引擎支持 JSON Schema 校验 + 自定义规则函数。\n\n4. **联动与计算**\n   - 提供 `visible`、`disabled`、`value` 等表达式解析。\n   - 表达式可访问当前表单值，支持简单逻辑与函数扩展。\n\n5. **事件与提交**\n   - 标准化 `onChange`、`onSubmit`、`onReset`。\n   - 提交前统一校验并返回结构化错误。\n\n6. **扩展性**\n   - 允许注册自定义组件、自定义校验器、自定义布局。",
+      "scoring": "- Schema 协议设计（25%）\n- 组件映射与注册机制（25%）\n- 校验与状态管理（25%）\n- 联动逻辑与扩展性（25%）",
+      "mistakes": "- Schema 协议过于复杂，业务方难以上手\n- 联动逻辑硬编码，无法配置化\n- 忽略表单嵌套与数组字段场景",
+      "followUps": "- 动态表单引擎与低代码平台如何结合？\n- 如何保证复杂联动下的性能？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Schema 协议设计 组件映射表（Widget Map） - string -> Input - number -> InputNumber\n\n---\n\n<a id=\"FB-14-SC-P-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-005"
+    },
+    {
+      "id": "FB-14-SC-P-006",
+      "title": "组件库如何做 API 兼容与废弃治理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "API 兼容",
+        "废弃治理",
+        "Breaking Change",
+        "迁移",
+        "SemVer"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "组件库长期演进中必然会出现 API 调整。请说明如何设计一套 API 兼容与废弃治理机制。",
+      "answer": "1. **语义化版本控制**\n   - 破坏性变更必须提升 MAJOR 版本。\n   - 新功能提升 MINOR，修复提升 PATCH。\n\n2. **渐进式废弃（Deprecation）**\n   - 在 MAJOR 版本中标记 `deprecated`，输出控制台 warning。\n   - 文档中明确替代方案与移除时间线。\n\n```ts\nif (process.env.NODE_ENV !== 'production' && props.visible !== undefined) {\n  console.warn('[Button] `visible` is deprecated, use `open` instead.');\n}\n```\n\n3. **兼容层与 Codemod**\n   - 提供 Babel/JSCodeshift 脚本自动替换废弃 API。\n   - 在 breaking change 版本中保留临时兼容层。\n\n4. **迁移指南**\n   - 每个 MAJOR 版本发布详细迁移文档。\n   - 提供 before/after 代码对照与常见问题。\n\n5. **使用扫描与监控**\n   - 通过 AST 扫描业务代码中的废弃 API 使用情况。\n   - 在 CI 中告警，防止新版本发布前未迁移。\n\n6. **版本策略**\n   - 长期支持（LTS）版本，给予业务方足够迁移时间。\n   - 避免频繁发布破坏性变更。",
+      "scoring": "- 版本策略（25%）\n- 废弃标记与 warning（20%）\n- Codemod 与迁移工具（25%）\n- 监控与治理机制（30%）",
+      "mistakes": "- 直接删除 API，没有任何兼容期\n- warning 信息缺少替代方案\n- 没有迁移工具，业务方手动替换成本高",
+      "followUps": "",
+      "related": "- [FB-14-CO-B-010 组件库版本号为什么要遵循语义化版本](#)",
+      "resources": "",
+      "oralAnswer": "> - 破坏性变更必须提升 MAJOR 版本。 - 新功能提升 MINOR，修复提升 PATCH。 渐进式废弃（Deprecation） - 在 MAJOR 版本中标记 deprecated，输出控制台 warning。\n\n---\n\n<a id=\"FB-14-SC-P-007\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-006"
+    },
+    {
+      "id": "FB-14-SC-P-007",
+      "title": "如何设计支持国际化的组件库？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "国际化",
+        "i18n",
+        "Locale",
+        "RTL",
+        "组件库",
+        "多语言"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请为组件库设计一套国际化方案，覆盖文案、日期、数字、RTL 等场景。",
+      "answer": "1. **文案国际化**\n   - 组件内置默认文案（中文/英文）。\n   - 通过 `LocaleProvider` 或 `ConfigProvider` 注入当前语言包。\n   - 允许业务方覆盖特定文案。\n\n```tsx\n<ConfigProvider locale={zhCN}>\n  <App />\n</ConfigProvider>\n```\n\n2. **日期/数字/日历**\n   - 不内置完整 i18n 库，但提供格式化函数插槽。\n   - 与 dayjs、date-fns、Intl.NumberFormat 等库集成。\n\n3. **RTL（从右到左）支持**\n   - 通过 `[dir=\"rtl\"]` 或 CSS logical properties 支持布局镜像。\n   - 图标、弹层位置、动画方向需适配。\n\n4. **语言包结构**\n\n```ts\n{\n  locale: 'zh-CN',\n  common: { ok: '确定', cancel: '取消' },\n  datePicker: { placeholder: '请选择日期' }\n}\n```\n\n5. **按需加载语言包**\n   - 语言包单独打包，业务方按需引入。\n   - 避免组件库默认打包所有语言。\n\n6. **开发规范**\n   - 组件内所有文案必须从语言包读取。\n   - 提供语言包贡献指南。",
+      "scoring": "- 文案国际化设计（30%）\n- 日期/数字处理（20%）\n- RTL 支持（25%）\n- 语言包结构与按需加载（15%）\n- 开发规范（10%）",
+      "mistakes": "- 组件内部硬编码中文或英文\n- 默认打包所有语言，增加体积\n- 只做文案翻译，忽略 RTL 布局",
+      "followUps": "- 业务方如何覆盖组件库默认文案而不 fork 语言包？\n- 如何验证新增语言包的完整性？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 组件内置默认文案（中文/英文）。 - 通过 LocaleProvider 或 ConfigProvider 注入当前语言包。 - 允许业务方覆盖特定文案。 - 不内置完整 i18n 库，但提供格式化函数插槽。\n\n---\n\n<a id=\"FB-14-SC-P-008\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-007"
+    },
+    {
+      "id": "FB-14-SC-P-008",
+      "title": "组件库与低代码平台如何结合？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "低代码",
+        "组件库",
+        "Schema",
+        "物料",
+        "Design System",
+        "平台"
+      ],
+      "frequency": "medium",
+      "duration": "8-15 分钟",
+      "description": "请说明组件库如何向低代码平台输出物料，并保证设计一致性与运行时稳定性。",
+      "answer": "1. **物料化封装**\n   - 每个组件封装为低代码物料，包含渲染组件、Schema、属性面板配置、事件声明。\n   - 物料描述组件的 props、slots、events、默认值。\n\n```json\n{\n  \"componentName\": \"Button\",\n  \"title\": \"按钮\",\n  \"props\": [\n    { \"name\": \"type\", \"type\": \"string\", \"enum\": [\"primary\", \"default\"] },\n    { \"name\": \"children\", \"type\": \"string\" }\n  ]\n}\n```\n\n2. **属性面板与表单映射**\n   - 根据组件 Props 类型自动生成设置表单。\n   - 支持自定义 setter（如颜色选择器、图标选择器）。\n\n3. **设计一致性**\n   - 低代码平台消费的组件必须是组件库官方版本。\n   - 主题、Token、布局系统共用同一套 Design System。\n\n4. **运行时隔离**\n   - 物料运行在沙箱或 iframe 中，防止用户配置导致全局污染。\n   - 对动态表达式做安全校验。\n\n5. **版本管理**\n   - 组件库升级时，低代码平台物料需同步更新。\n   - 提供物料版本锁定，避免旧项目受 breaking change 影响。",
+      "scoring": "- 物料化封装设计（30%）\n- 属性面板生成（20%）\n- 设计一致性保障（20%）\n- 运行时安全与版本管理（30%）",
+      "mistakes": "- 低代码组件与业务组件各自维护，导致两套实现\n- 忽略属性面板的复杂类型支持（如函数、对象）\n- 没有版本隔离，组件库升级破坏历史页面",
+      "followUps": "- 如何让低代码物料同时支持 React 和 Vue？\n- 自定义 setter 如何与组件库表单组件结合？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 每个组件封装为低代码物料，包含渲染组件、Schema、属性面板配置、事件声明。 - 物料描述组件的 props、slots、events、默认值。 - 根据组件 Props 类型自动生成设置表单。 - 支持自定义 setter（如颜色选择器、图标选择器）。\n\n---\n\n<a id=\"FB-14-SC-P-009\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-008"
+    },
+    {
+      "id": "FB-14-SC-P-009",
+      "title": "如何设计组件库的插件与扩展机制？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "插件机制",
+        "扩展",
+        "Plugin",
+        "组件库",
+        "架构"
+      ],
+      "frequency": "low",
+      "duration": "8-15 分钟",
+      "description": "请为组件库设计一套插件与扩展机制，使业务方能够在不修改源码的情况下扩展组件行为或新增能力。",
+      "answer": "1. **全局配置扩展**\n   - `ConfigProvider` 支持全局设置主题、语言、图标前缀、组件默认 props。\n   - 允许注册自定义组件覆盖内置组件。\n\n2. **组件级 Hooks / 生命周期**\n   - 提供 `useComponent` 或 render hooks，让业务方注入前置/后置逻辑。\n   - 例如：Modal 打开前校验权限、表单提交前统一加埋点。\n\n3. **自定义渲染器**\n   - 允许替换默认渲染节点，如自定义 DatePicker 的日期单元格。\n   - 通过 render props 或 slots 实现。\n\n4. **插件注册 API**\n\n```ts\nimport { pluginManager } from '@ds/core';\n\npluginManager.register({\n  name: 'permission',\n  onBeforeMount: (component, props) => {\n    if (props.permission && !hasPermission(props.permission)) {\n      return { hidden: true };\n    }\n  }\n});\n```\n\n5. **扩展点约束**\n   - 明确哪些能力可扩展、哪些不可扩展，避免核心行为被破坏。\n   - 插件需声明版本兼容范围。\n\n6. **文档与示例**\n   - 提供插件开发指南与示例，降低扩展成本。",
+      "scoring": "- 扩展点设计全面性（30%）\n- 插件注册与生命周期（25%）\n- 安全性与约束（25%）\n- 文档与易用性（20%）",
+      "mistakes": "- 扩展点过多导致核心 API 不稳定\n- 插件无版本约束，升级时大面积失效\n- 扩展机制只支持全局，无法满足组件级需求",
+      "followUps": "- 插件机制与业务二次封装组件有什么区别？\n- 如何防止插件破坏组件库的可访问性？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - ConfigProvider 支持全局设置主题、语言、图标前缀、组件默认 props。 - 允许注册自定义组件覆盖内置组件。 组件级 Hooks / 生命周期 - 提供 useComponent 或 render hooks，让业务方注入前置/后置逻辑。\n\n---\n\n<a id=\"FB-14-SC-P-010\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-009"
+    },
+    {
+      "id": "FB-14-SC-P-010",
+      "title": "大型组件库如何做版本灰度与 AB 实验？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "灰度发布",
+        "AB 实验",
+        "组件库",
+        "版本管理",
+        "风险管控"
+      ],
+      "frequency": "low",
+      "duration": "8-15 分钟",
+      "description": "请设计一套组件库版本灰度与 AB 实验机制，使得新组件或新 API 能够在部分业务线先行验证，降低全量发布风险。",
+      "answer": "1. **多版本共存**\n   - 通过 npm alias 或 monorepo 子包同时安装多个版本。\n   - 例如 `@ds/button@2.x` 与 `@ds/button@3.x` 在同一应用内共存。\n\n2. **灰度开关**\n   - 组件库内部读取灰度配置，决定使用新/旧实现。\n   - 配置可来自服务端、环境变量或 AB 平台。\n\n```tsx\n<ConfigProvider experimental=&#123;&#123; newModal: true &#125;&#125;>\n  <App />\n</ConfigProvider>\n```\n\n3. **AB 实验集成**\n   - 与 AB 平台对接，按用户 ID、业务线、页面维度分流。\n   - 实验组使用新组件，对照组保持旧组件。\n\n4. **埋点与回滚**\n   - 对新组件关键路径埋点，监控错误率、性能、业务指标。\n   - 发现异常可快速关闭开关回滚到旧版本。\n\n5. **文档与治理**\n   - 实验组件标注为 experimental，明确到期时间。\n   - 实验到期后根据结果合并或清理代码。",
+      "scoring": "- 多版本共存方案（25%）\n- 灰度开关设计（25%）\n- AB 实验集成（20%）\n- 监控与回滚（20%）\n- 治理机制（10%）",
+      "mistakes": "- 没有实验到期机制，实验代码长期残留\n- 灰度开关散落在业务代码中，难以统一管理\n- 忽略新旧版本的样式/状态冲突",
+      "followUps": "- 同一页面内不同业务组件使用不同版本时如何避免样式冲突？\n- 如何度量组件升级对业务指标的影响？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 通过 npm alias 或 monorepo 子包同时安装多个版本。 - 例如 @ds/button@2.x 与 @ds/button@3.x 在同一应用内共存。 - 组件库内部读取灰度配置，决定使用新/旧实现。 - 配置可来自服务端、环境变量或 AB 平台。\n\n---\n\n<a id=\"FB-14-CO-P-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-010"
+    },
+    {
+      "id": "FB-14-CO-P-006",
+      "title": "什么是 Design Token 的 W3C 社区组规范？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Design Token",
+        "W3C",
+        "标准化",
+        "DTCG",
+        "Token 格式"
+      ],
+      "frequency": "low",
+      "duration": "5-10 分钟",
+      "description": "请介绍 W3C Design Tokens Community Group（DTCG）规范，以及它对组件库 Token 体系的影响。",
+      "answer": "W3C Design Tokens Community Group（DTCG）是一个致力于制定 Design Token 通用格式规范的社区组，目标让 Token 成为设计与研发之间的通用语言。\n\n核心规范要点：\n\n1. **统一 JSON 格式**\n   - 定义 Token 的标准 JSON 结构，包含 `$value`、`$type`、`$description`、`$extensions`。\n\n```json\n{\n  \"color-primary\": {\n    \"$value\": \"#1677ff\",\n    \"$type\": \"color\",\n    \"$description\": \"主品牌色\"\n  }\n}\n```\n\n2. **Token 类型系统**\n   - 明确支持 color、dimension、fontFamily、fontWeight、duration、cubicBezier 等类型。\n   - 类型信息帮助工具做转换与校验。\n\n3. **引用与别名**\n   - 支持 Token 引用其他 Token：`\"$value\": \"{color.brand.500}\"`。\n   - 鼓励建立 Global -> Alias -> Component 的分层引用。\n\n4. **对组件库的影响**\n   - 工具链互操作性增强（Figma、Style Dictionary、Tokens Studio 等）。\n   - 减少各团队自定义 Token 格式带来的迁移成本。\n   - 更容易实现设计工具到代码的自动化导出。",
+      "scoring": "- DTCG 规范认知（40%）\n- Token 格式与类型（30%）\n- 对组件库工程化的影响（30%）",
+      "mistakes": "- 把 DTCG 规范等同于某个具体工具\n- 忽略 `$type` 在跨平台转换中的作用\n- 认为 Token 只需要 `$value` 即可",
+      "followUps": "- 现有自定义 Token 格式如何迁移到 DTCG 格式？\n- DTCG 规范目前有哪些尚未覆盖的场景？",
+      "related": "",
+      "resources": "- [W3C Design Tokens Community Group](https://www.w3.org/community/designtokens/)\n- [DTCG Format Specification](https://design-tokens.github.io/community-group/format/)",
+      "oralAnswer": "> W3C Design Tokens Community Group（DTCG）是一个致力于制定 Design Token 通用格式规范的社区组，目标让 Token 成为设计与研发之间的通用语言。 统一 JSON 格式 - 定义 Token 的标准 JSON 结构，包含 $value、$type、$description、$extensions。 Token 类型系统\n\n---\n\n<a id=\"FB-14-CO-P-007\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-006"
+    },
+    {
+      "id": "FB-14-CO-P-007",
+      "title": "组件库中的状态机与交互模式如何抽象？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "状态机",
+        "交互模式",
+        "Hooks",
+        "Headless UI",
+        "可复用逻辑"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请说明组件库中常见的交互模式（如 Disclosure、Popover、Select）如何通过状态机或 Hooks 进行抽象复用。",
+      "answer": "组件库中大量组件共享类似的交互状态：打开/关闭、焦点管理、选中状态、键盘导航。通过状态机与 Hooks 抽象可以避免重复实现。\n\n常见抽象：\n\n1. **Disclosure 模式**\n   - 控制内容的显示/隐藏，如 Collapse、Accordion、Tooltip。\n   - 抽象为 `useDisclosure`，返回 `isOpen`、`open`、`close`、`toggle`。\n\n2. **Popover 模式**\n   - 浮层定位、触发器绑定、点击外部关闭、ESC 关闭。\n   - 抽象为 `usePopover`，返回 trigger props、content props、position。\n\n3. **Select 模式**\n   - 选项列表、高亮、选中、键盘导航。\n   - 抽象为 `useSelect`，管理 `highlightedIndex`、`selectedValue`、按键处理。\n\n4. **状态机表达**\n   - 复杂交互（如下拉菜单）可用 XState 或轻量状态机表达。\n   - 明确 idle、open、navigating、closing 等状态及转移条件。\n\n```ts\nconst disclosure = useDisclosure();\nconst popover = usePopover({ ...disclosure });\n```\n\n收益：\n\n- 行为一致：同模式组件共享键盘与焦点逻辑。\n- 样式解耦：Headless 层提供行为，业务方自定义 UI。\n- 测试聚焦：状态逻辑单独测试，减少组件测试负担。",
+      "scoring": "- 常见交互模式识别（30%）\n- Hooks 抽象能力（35%）\n- 状态机应用理解（20%）\n- 收益与成本分析（15%）",
+      "mistakes": "- 每个组件都独立实现打开/关闭逻辑\n- 抽象过度，导致 Hooks 接口复杂难用\n- 状态机与 UI 渲染耦合，难以复用",
+      "followUps": "- 如何处理多个交互模式叠加（如 Popover 内嵌 Select）？\n- 状态机抽象后，如何进行可访问性测试？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库中大量组件共享类似的交互状态：打开/关闭、焦点管理、选中状态、键盘导航。 通过状态机与 Hooks 抽象可以避免重复实现。 Disclosure 模式 - 控制内容的显示/隐藏，如 Collapse、Accordion、Tooltip。\n\n---\n\n<a id=\"FB-14-CO-P-008\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-007"
+    },
+    {
+      "id": "FB-14-CO-P-008",
+      "title": "如何评估组件库的 bundle size 与运行时性能？",
+      "type": "CO",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "Bundle Size",
+        "运行时性能",
+        "性能评估",
+        "组件库",
+        "监控"
+      ],
+      "frequency": "medium",
+      "duration": "5-10 分钟",
+      "description": "请说明组件库应从哪些维度评估 bundle size 与运行时性能，并列举常用工具与指标。",
+      "answer": "1. **Bundle Size 评估**\n   - **全量体积**：`dist` 目录所有产物大小。\n   - **单组件体积**：单独引入某个组件时增加的体积。\n   - **依赖体积**：第三方依赖（如日期库、动画库）占比。\n   - 工具：`rollup-plugin-visualizer`、`webpack-bundle-analyzer`、`size-limit`。\n\n2. **运行时性能指标**\n   - **首次渲染时间**：组件 mount 耗时。\n   - **重渲染开销**：复杂组件（Table、Select）更新耗时。\n   - **内存占用**：弹层未正确卸载、事件监听未清理导致的泄漏。\n   - **长任务**：主线程阻塞时间。\n\n3. **评估方法**\n   - 在 CI 中设置体积阈值，超过即失败。\n   - 使用 Lighthouse、React DevTools Profiler、Chrome Performance Panel。\n   - 对关键组件编写基准测试（Benchmark / Vitest bench）。\n\n4. **优化方向**\n   - 按需加载、Tree Shaking、代码分割。\n   - 减少运行时样式计算、避免不必要重渲染。\n   - 懒加载大型依赖（如图表、日期处理）。",
+      "scoring": "- Bundle Size 维度（30%）\n- 运行时性能指标（30%）\n- 工具与评估方法（25%）\n- 优化方向（15%）",
+      "mistakes": "- 只关注全量体积，忽略单组件体积\n- 没有 CI 监控，体积随版本缓慢膨胀\n- 把包体积小等同于运行时性能好",
+      "followUps": "- 如何为组件库设置合理的体积预算？\n- 运行时性能问题如何在业务环境中被及时发现？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Bundle Size 评估 - 全量体积：dist 目录所有产物大小。 - 单组件体积：单独引入某个组件时增加的体积。 - 依赖体积：第三方依赖（如日期库、动画库）占比。\n\n---\n\n<a id=\"FB-14-SD-R-009\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-P-008"
+    },
+    {
+      "id": "FB-14-SD-R-009",
+      "title": "如何设计一个企业级设计系统平台（Design System Platform）？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "设计系统平台",
+        "DesignOps",
+        "平台化",
+        "治理",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一个企业级设计系统平台，整合设计 Token、组件、文档、度量与治理，提升跨团队协作效率。",
+      "answer": "1. **平台定位与分层**\n   - **资产层**：Design Token、图标、插画、字体、组件代码。\n   - **工具层**：Figma Plugin、Token 转换工具、文档站点、Storybook。\n   - **应用层**：组件文档、设计指南、Token 浏览器、使用分析。\n   - **治理层**：贡献流程、评审机制、度量仪表盘、质量门禁。\n\n2. **核心模块**\n   - **Token 管理**：可视化编辑 Token，自动生成多平台代码。\n   - **组件库门户**：统一入口查看组件 API、示例、变更日志。\n   - **设计与代码同步**：Figma 组件与代码组件双向链接。\n   - **度量中心**：组件使用率、覆盖率、质量分数、迁移进度。\n   - **贡献与评审**：RFC 流程、PR 模板、自动化检查。\n\n3. **技术架构**\n   - 前端：VitePress / Docusaurus + Storybook 嵌入。\n   - 后端：Token 服务、用户权限、使用数据收集。\n   - 构建：Monorepo + Changesets + CI/CD。\n\n4. **协作流程**\n   - 设计变更 -> Token 更新 -> 代码同步 -> 文档更新 -> 发布通知。\n   - 所有变更可追溯，支持版本对比与回滚。",
+      "scoring": "- 平台分层与模块完整性（30%）\n- 设计与研发协同流程（25%）\n- 技术架构合理性（25%）\n- 治理与度量机制（20%）",
+      "mistakes": "- 平台只做文档展示，缺少设计与代码联动\n- 模块过多但没人维护，导致平台荒废\n- 忽略权限与审批流程，任何人都能修改核心 Token",
+      "followUps": "",
+      "related": "- [FB-14-SD-R-002 如何设计一套 DesignOps 与设计系统平台](#)",
+      "resources": "",
+      "oralAnswer": "> - 资产层：Design Token、图标、插画、字体、组件代码。 - 工具层：Figma Plugin、Token 转换工具、文档站点、Storybook。 - 应用层：组件文档、设计指南、Token 浏览器、使用分析。 - 治理层：贡献流程、评审机制、度量仪表盘、质量门禁。\n\n---\n\n<a id=\"FB-14-SD-R-010\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-009"
+    },
+    {
+      "id": "FB-14-SD-R-010",
+      "title": "如何构建跨团队的组件库贡献与 Review 流程？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "组件库治理",
+        "贡献流程",
+        "Code Review",
+        "Design Review",
+        "跨团队协作"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套跨团队贡献组件库的流程，确保外部业务团队提交的组件或修复符合设计系统标准。",
+      "answer": "1. **贡献准入标准**\n   - 明确组件纳入组件库的条件：通用性、复用度、维护成本、设计质量。\n   - 提供 RFC 模板，要求说明背景、API 设计、影响范围。\n\n2. **设计与研发双 Review**\n   - **Design Review**：设计师确认视觉、交互、Token 使用符合规范。\n   - **Code Review**：技术团队确认 API 设计、测试、文档、性能。\n   - **A11y Review**：可访问性负责人检查键盘与屏幕阅读器支持。\n\n3. **自动化检查**\n   - CI 运行单元测试、视觉回归、a11y 扫描、类型检查。\n   - Stylelint 检查硬编码色值/间距，要求使用 Token。\n\n4. **文档与发布**\n   - 新组件必须包含 API 文档、使用示例、可访问性说明。\n   - 通过 Changesets 自动管理版本与 Changelog。\n\n5. **贡献激励与培训**\n   - 定期举办组件库贡献培训。\n   - 在内部推广“组件贡献者”认证，提升积极性。",
+      "scoring": "- 准入标准清晰度（25%）\n- Review 流程完整性（30%）\n- 自动化检查覆盖度（25%）\n- 治理与培训机制（20%）",
+      "mistakes": "- 只接受来自组件库团队的代码，外部贡献门槛过高\n- Review 缺少设计侧参与，导致视觉不一致\n- 没有自动化检查，人工 Review 负担重且易遗漏",
+      "followUps": "- 如何处理业务方贡献的组件与通用组件的边界？\n- 贡献者众多时，如何统一 API 风格？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 明确组件纳入组件库的条件：通用性、复用度、维护成本、设计质量。 - 提供 RFC 模板，要求说明背景、API 设计、影响范围。 设计与研发双 Review - Design Review：设计师确认视觉、交互、Token 使用符合规范。\n\n---\n\n<a id=\"FB-14-SD-R-011\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-010"
+    },
+    {
+      "id": "FB-14-SD-R-011",
+      "title": "如何设计支持 AI 辅助的组件库生成与维护流程？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "AI",
+        "设计系统",
+        "组件生成",
+        "自动化",
+        "Figma to Code",
+        "维护"
+      ],
+      "frequency": "low",
+      "duration": "15-25 分钟",
+      "description": "随着 AI 发展，如何利用 AI 辅助组件库的设计、生成、测试与维护？请给出整体架构设计。",
+      "answer": "1. **设计稿转代码（Figma to Code）**\n   - 利用 AI 模型将 Figma 设计稿转换为组件代码草稿。\n   - 结合 Design Token 映射，优先使用已有 Token。\n   - 人工 Review 后合并，AI 输出作为起点而非终点。\n\n2. **Token 与文档生成**\n   - AI 根据设计变量自动生成 Token JSON 与 CSS 变量。\n   - 根据组件代码自动生成 API 文档与使用示例。\n\n3. **测试用例生成**\n   - AI 基于组件 Props 生成单元测试、交互测试、a11y 测试。\n   - 对已有组件，AI 辅助补充边界场景测试。\n\n4. **变更影响分析**\n   - AI 分析 PR 改动，预测受影响的业务方、可能的 Breaking Change。\n   - 自动生成迁移建议与 Codemod。\n\n5. **人机协作流程**\n   - AI 负责重复性、模式化工作；人类负责评审、创意与质量把关。\n   - 所有 AI 生成内容需通过 CI 与人工 Review。\n\n6. **风险管控**\n   - 建立 AI 生成内容的质量标准与回滚机制。\n   - 避免 AI 引入未经验证的可访问性或安全问题。",
+      "scoring": "- AI 应用场景覆盖度（30%）\n- 人机协作流程设计（25%）\n- 质量与风险管控（25%）\n- 对现有工作流的整合（20%）",
+      "mistakes": "- 完全依赖 AI 生成代码，缺乏人工 Review\n- 忽略 AI 生成代码与现有 Token/规范的兼容性\n- 没有明确的 AI 输出质量标准",
+      "followUps": "- AI 生成组件后，如何保持与现有组件库风格一致？\n- 如何防止 AI 引入版权或隐私风险？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 设计稿转代码（Figma to Code） - 利用 AI 模型将 Figma 设计稿转换为组件代码草稿。 - 结合 Design Token 映射，优先使用已有 Token。 - 人工 Review 后合并，AI 输出作为起点而非终点。\n\n---\n\n<a id=\"FB-14-SD-R-012\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-011"
+    },
+    {
+      "id": "FB-14-SD-R-012",
+      "title": "如何设计组件库的长期演进与 Deprecation 战略？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "长期演进",
+        "Deprecation",
+        "组件库治理",
+        "技术债",
+        "版本战略"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套组件库长期演进战略，包括新组件引入、旧组件下线、API 废弃与版本生命周期管理。",
+      "answer": "1. **组件生命周期定义**\n   - **Experimental**：实验阶段，不稳定，仅特定业务试用。\n   - **Stable**：正式发布，提供完整文档与长期支持。\n   - **Legacy**：不再新增功能，仅修复严重问题。\n   - **Deprecated**：已废弃，提供迁移方案，计划移除。\n\n2. **引入新组件流程**\n   - RFC 评审 -> 设计与代码实现 -> Review -> 实验发布 -> 稳定发布。\n   - 实验阶段收集使用反馈，稳定后去除 experimental 标记。\n\n3. **旧组件下线**\n   - 提前 2-3 个 MAJOR 版本标记废弃。\n   - 提供 Codemod 与迁移文档。\n   - 通过 AST 扫描监控业务方使用情况。\n\n4. **API 废弃机制**\n   - 控制台 warning（仅开发环境）。\n   - 文档中标注废弃状态与替代方案。\n   - 废弃 API 在下一个 MAJOR 版本移除或进入兼容层。\n\n5. **版本生命周期**\n   - 设定 LTS 版本与维护周期。\n   - 明确安全修复、Bug 修复、功能新增的支持范围。\n\n6. **沟通与培训**\n   - 定期发布路线图与升级公告。\n   - 组织升级培训与迁移答疑。",
+      "scoring": "- 生命周期定义（25%）\n- 废弃与下线机制（30%）\n- 迁移工具与监控（25%）\n- 沟通与培训（20%）",
+      "mistakes": "- 没有明确的组件生命周期状态\n- 废弃 API 直接删除，没有过渡期\n- 旧组件长期不清理，导致包体积膨胀",
+      "followUps": "",
+      "related": "- [FB-14-SC-P-006 组件库如何做 API 兼容与废弃治理](#)",
+      "resources": "",
+      "oralAnswer": "> - Experimental：实验阶段，不稳定，仅特定业务试用。 - Stable：正式发布，提供完整文档与长期支持。 - Legacy：不再新增功能，仅修复严重问题。 - Deprecated：已废弃，提供迁移方案，计划移除。\n\n---\n\n<a id=\"FB-14-SD-R-013\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-012"
+    },
+    {
+      "id": "FB-14-SD-R-013",
+      "title": "如何保障组件库在微前端架构下的样式与行为隔离？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "微前端",
+        "样式隔离",
+        "Shadow DOM",
+        "CSS 变量",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "在微前端架构中，多个子应用可能使用不同版本的同一组件库。请设计一套隔离方案，避免样式冲突与行为异常。",
+      "answer": "1. **CSS 隔离方案**\n   - **CSS Modules / 构建时哈希**：每个版本组件类名带唯一 hash，避免全局冲突。\n   - **CSS 变量命名空间**：不同版本使用不同 CSS 变量前缀，如 `--ds-v2-color-primary`。\n   - **Shadow DOM**：将组件封装在 Shadow Root 内，完全隔离样式，但需注意事件与主题传递。\n\n2. **JS 隔离方案**\n   - 避免组件库在全局注册状态或服务。\n   - 使用版本化的全局变量或 Symbol 避免冲突。\n   - 弹层（Modal、Tooltip）挂载到子应用容器而非全局 body。\n\n3. **主题与 Token 隔离**\n   - 不同子应用可独立配置主题，通过 CSS 变量作用域限定。\n   - 使用 `data-app-id` 或容器 class 限定 Token 生效范围。\n\n4. **事件与焦点管理**\n   - 焦点陷阱、键盘导航不应跨越子应用边界。\n   - 全局事件（如 ESC 关闭弹层）需限定在当前子应用。\n\n5. **版本管理**\n   - 尽量统一基座与主应用的组件库版本。\n   - 若必须多版本共存，通过 npm alias 或模块联邦实现隔离加载。",
+      "scoring": "- CSS 隔离方案（30%）\n- JS 运行时隔离（25%）\n- 主题与 Token 隔离（20%）\n- 事件与焦点边界（15%）\n- 版本管理策略（10%）",
+      "mistakes": "- 使用全局 class 名，导致不同版本互相覆盖\n- 弹层默认挂载到 body，跨越子应用边界\n- 忽略 CSS 变量全局生效带来的主题污染",
+      "followUps": "- Shadow DOM 方案下，组件库如何消费全局主题？\n- 微前端中如何共享组件库公共依赖？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - CSS Modules / 构建时哈希：每个版本组件类名带唯一 hash，避免全局冲突。 - CSS 变量命名空间：不同版本使用不同 CSS 变量前缀，如 --ds-v2-color-primary。 - Shadow DOM：将组件封装在 Shadow Root 内，完全隔离样式，但需注意事件与主题传递。 - 避免组件库在全局注册状态或服务。\n\n---\n\n<a id=\"FB-14-SD-R-014\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-013"
+    },
+    {
+      "id": "FB-14-SD-R-014",
+      "title": "如何设计一套组件库的语义化版本自动化与变更管理？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "SemVer",
+        "Changesets",
+        "版本自动化",
+        "变更管理",
+        "CI/CD"
+      ],
+      "frequency": "medium",
+      "duration": "15-25 分钟",
+      "description": "请设计一套组件库的版本自动化与变更管理流程，确保每次发布都能正确判定版本号、生成 Changelog 并通知业务方。",
+      "answer": "1. **变更收集（Changesets）**\n   - 每个 PR 必须附带 changeset 文件，声明变更类型（patch/minor/major）与影响范围。\n   - changeset 文件随代码一起提交，便于 Review。\n\n```md\n---\n\"@ds/core\": minor\n\"@ds/button\": patch\n---\n新增 Button loading 状态动画。\n```\n\n2. **版本号自动判定**\n   - CI 根据 changeset 聚合结果自动计算新版本号。\n   - Monorepo 中不同子包独立版本或统一版本策略可选。\n\n3. **Changelog 自动生成**\n   - 根据 changeset 生成每个包的 CHANGELOG.md。\n   - 分类展示 Features、Bug Fixes、Breaking Changes。\n\n4. **发布流程**\n   - 合并版本 PR 后自动触发 npm 发布。\n   - 同步发布 GitHub Release，包含变更摘要。\n\n5. **业务方通知**\n   - 通过内部公告、邮件列表、IM 机器人推送升级通知。\n   - 对 Breaking Change 提供迁移指南与 Codemod。\n\n6. **质量门禁**\n   - 发布前必须通过测试、类型检查、视觉回归。\n   - 禁止未提交 changeset 的 PR 合并。",
+      "scoring": "- Changeset 机制设计（25%）\n- 版本判定与 Changelog（25%）\n- 发布自动化（25%）\n- 通知与迁移机制（15%）\n- 质量门禁（10%）",
+      "mistakes": "- 手动修改版本号，容易出错\n- Changelog 与代码变更不同步\n- Breaking Change 未提前通知业务方",
+      "followUps": "",
+      "related": "",
+      "resources": "- [Changesets 官方文档](https://github.com/changesets/changesets)",
+      "oralAnswer": "> 变更收集（Changesets） - 每个 PR 必须附带 changeset 文件，声明变更类型（patch/minor/major）与影响范围。 - changeset 文件随代码一起提交，便于 Review。 - CI 根据 changeset 聚合结果自动计算新版本号。\n\n---\n\n<a id=\"FB-14-SC-R-002\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-014"
+    },
+    {
+      "id": "FB-14-SC-R-002",
+      "title": "如何从业务组件沉淀到通用组件库？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "业务组件",
+        "通用组件",
+        "组件沉淀",
+        "组件库建设",
+        "治理"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "请描述将业务线中的组件沉淀为组件库通用组件的流程与关键决策点。",
+      "answer": "1. **识别可沉淀组件**\n   - 统计组件在多个业务线的复用情况。\n   - 评估组件通用性、维护成本、设计稳定性。\n\n2. **抽象与解耦**\n   - 移除业务特定逻辑（如业务字段、权限判断、埋点）。\n   - 将业务逻辑通过 props、slots、render props 暴露给业务方。\n\n3. **API 重新设计**\n   - 从业务视角切换到通用视角，命名更语义化。\n   - 保证 API 与组件库现有风格一致。\n\n4. **设计与可访问性校准**\n   - 设计师确认视觉符合设计系统。\n   - 补充键盘导航、ARIA、焦点管理等可访问性支持。\n\n5. **文档与示例**\n   - 提供通用使用示例，避免暴露业务案例。\n   - 明确使用场景与不适用的场景。\n\n6. **渐进迁移**\n   - 先在组件库发布 experimental 版本。\n   - 选择一个业务线试点，收集反馈后稳定发布。\n   - 提供 Codemod 或迁移路径，逐步替换业务线旧实现。",
+      "scoring": "- 沉淀流程完整性（30%）\n- 业务解耦能力（25%）\n- API 通用化设计（25%）\n- 迁移策略（20%）",
+      "mistakes": "- 直接把业务代码复制到组件库，未做抽象\n- 忽略可访问性与设计规范校准\n- 一次性全量推广，导致多个业务线同时踩坑",
+      "followUps": "- 如何防止业务方不愿意使用通用组件？\n- 业务组件与通用组件的边界如何界定？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 统计组件在多个业务线的复用情况。 - 评估组件通用性、维护成本、设计稳定性。 - 移除业务特定逻辑（如业务字段、权限判断、埋点）。 - 将业务逻辑通过 props、slots、render props 暴露给业务方。\n\n---\n\n<a id=\"FB-14-SC-R-003\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-002"
+    },
+    {
+      "id": "FB-14-SC-R-003",
+      "title": "如何平衡组件库的一致性与业务灵活性？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "一致性",
+        "灵活性",
+        "组件库治理",
+        "定制",
+        "扩展",
+        "Design System"
+      ],
+      "frequency": "high",
+      "duration": "10-15 分钟",
+      "description": "组件库追求一致性，业务方需要灵活性。请谈谈如何在二者之间取得平衡。",
+      "answer": "1. **分层设计**\n   - **基础层**：原子组件（Button、Input）高度一致，限制定制。\n   - **复合层**：业务组件（ProductCard、UserProfile）允许更多自定义。\n   - **模式层**：提供可复用交互模式，业务方自由组合。\n\n2. **可定制边界**\n   - 明确哪些可变（颜色、间距、圆角）与哪些不可变（交互行为、可访问性）。\n   - 通过 Token 白名单控制可定制范围。\n\n3. **扩展机制**\n   - 提供 slots、render props、自定义 widget、主题变量等扩展点。\n   - 扩展点经过设计，避免破坏一致性。\n\n4. **治理与审查**\n   - 业务方深度定制需经过 Design Review。\n   - 定期审计业务线偏离度，识别可沉淀为通用能力的定制。\n\n5. **渐进策略**\n   - 初创业务优先使用标准组件快速上线。\n   - 成熟业务在标准组件无法满足时，通过扩展机制定制，并反馈给组件库。",
+      "scoring": "- 分层设计思路（25%）\n- 可定制边界定义（25%）\n- 扩展机制设计（25%）\n- 治理与反馈闭环（25%）",
+      "mistakes": "- 为了绝对一致，拒绝任何业务定制，导致业务方绕过组件库\n- 为了灵活，开放所有内部实现，导致风格失控\n- 没有反馈机制，业务定制无法回流到通用组件",
+      "followUps": "- 当业务方坚持特殊设计时，如何决策？\n- 如何度量业务线对组件库的一致性遵守程度？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 基础层：原子组件（Button、Input）高度一致，限制定制。 - 复合层：业务组件（ProductCard、UserProfile）允许更多自定义。 - 模式层：提供可复用交互模式，业务方自由组合。 - 明确哪些可变（颜色、间距、圆角）与哪些不可变（交互行为、可访问性）。\n\n---\n\n<a id=\"FB-14-SC-R-004\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-003"
+    },
+    {
+      "id": "FB-14-SC-R-004",
+      "title": "组件库团队如何与产品、设计、业务团队协作？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "架构师"
+      ],
+      "tags": [
+        "跨团队协作",
+        "DesignOps",
+        "产品协作",
+        "设计协作",
+        "组件库治理"
+      ],
+      "frequency": "medium",
+      "duration": "10-15 分钟",
+      "description": "组件库的成功不仅依赖技术，也依赖协作。请说明组件库团队应如何与产品、设计、业务团队高效协作。",
+      "answer": "1. **与产品团队协作**\n   - 参与产品需求评审，提前识别可复用组件与新组件需求。\n   - 提供组件能力地图，帮助产品经理评估实现成本。\n\n2. **与设计团队协作**\n   - 共同维护 Design Token 与 Figma 组件库。\n   - 建立 design-dev handoff 流程，设计稿直接使用 Token 命名。\n   - 设计评审在 Storybook 或设计系统平台完成。\n\n3. **与业务团队协作**\n   - 提供清晰文档、示例与技术支持渠道。\n   - 建立反馈机制（Issue、问卷、定期访谈），收集组件使用痛点。\n   - 鼓励业务团队贡献组件或提交 RFC。\n\n4. **流程与节奏**\n   - 固定版本发布节奏，让业务方有预期。\n   - 重大变更提前发布路线图与迁移计划。\n\n5. **度量与激励**\n   - 公开组件库使用率、满意度、贡献者榜单。\n   - 对积极贡献的团队与个人给予认可。",
+      "scoring": "- 各协作方职责清晰（35%）\n- 流程与机制设计（30%）\n- 反馈与改进闭环（20%）\n- 度量与激励（15%）",
+      "mistakes": "- 组件库团队闭门造车，不了解业务真实需求\n- 设计变更不通知研发团队，导致实现偏差\n- 缺少固定沟通机制，协作依赖个人关系",
+      "followUps": "- 当业务需求与组件库规范冲突时，如何决策？\n- 如何提升业务团队使用组件库的意愿？",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> - 参与产品需求评审，提前识别可复用组件与新组件需求。 - 提供组件能力地图，帮助产品经理评估实现成本。 - 共同维护 Design Token 与 Figma 组件库。 - 建立 design-dev handoff 流程，设计稿直接使用 Token 命名。\n\n---\n\n\n\n<a id=\"FB-14-CO-B-019\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-004"
+    },
+    {
+      "id": "FB-14-CO-B-019",
+      "title": "什么是组件库中的 spacing scale？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "Design Token",
+        "spacing",
+        "间距",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请解释组件库中 spacing scale 的概念及其作用。",
+      "answer": "Spacing scale 是一组预定义的间距值（如 4px、8px、16px、24px、32px），作为 Design Token 的一部分，用于统一组件和页面中的间距。\n\n示例：\n\n```css\n:root {\n  --spacing-xs: 4px;\n  --spacing-sm: 8px;\n  --spacing-md: 16px;\n  --spacing-lg: 24px;\n  --spacing-xl: 32px;\n}\n```\n\n作用：\n\n1. 保持视觉一致性，避免开发者随意写 `margin: 13px` 等魔法数值。\n2. 降低设计和开发之间的沟通成本。\n3. 便于主题切换和多品牌适配。\n4. 与布局系统、栅格系统对齐。\n\n实践建议：\n\n- 使用 4px 或 8px 作为基础单位。\n- 优先使用 Token 而不是硬编码数值。\n- 在 Figma 中同步定义 spacing token。",
+      "scoring": "- 说明 spacing scale 含义（40%）\n- 列举作用（40%）\n- 提到与 Figma 同步（20%）",
+      "mistakes": "- 把 spacing scale 和 color token 混为一谈\n- 允许开发者随意使用非标准间距",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> spacing scale 就是一组预定义的间距值，比如 4、8、16、24、32px，作为 Design Token。作用是统一组件和页面间距，避免乱写魔法数值，也方便主题切换。设计稿里也要同步定义这些 token。\n\n---\n\n<a id=\"FB-14-CO-B-020\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-019"
+    },
+    {
+      "id": "FB-14-CO-B-020",
+      "title": "什么是 Container Queries？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "CSS",
+        "Container Queries",
+        "响应式",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请解释 CSS Container Queries 是什么，以及它在组件库中的价值。",
+      "answer": "Container Queries 是 CSS 的一种新特性，允许元素根据其所在容器的大小而不是视口大小来调整样式。\n\n示例：\n\n```css\n.card-container {\n  container-type: inline-size;\n}\n\n@container (min-width: 400px) {\n  .card {\n    display: flex;\n    flex-direction: row;\n  }\n}\n```\n\n在组件库中的价值：\n\n1. **组件自适应性**：组件能根据自身容器宽度响应，而不是依赖全局视口。\n2. **复用性提升**：同一个组件在不同布局中表现一致。\n3. **减少媒体查询耦合**：不再需要在页面层写大量 `@media`。\n\n注意事项：\n\n- 需要给容器声明 `container-type`。\n- 旧浏览器需要 polyfill 或 fallback。",
+      "scoring": "- 说明 Container Queries 含义（40%）\n- 与 media query 区别（30%）\n- 组件库价值（30%）",
+      "mistakes": "- 认为 Container Queries 完全替代 Media Queries\n- 忽略容器声明和浏览器兼容",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Container Queries 是让组件根据它所在容器的大小来响应，而不是整个视口。组件库里用它可以让组件更自适、复用性更高，同一个组件放不同布局里表现一致。要给容器声明 container-type，旧浏览器要处理兼容。\n\n---\n\n<a id=\"FB-14-CO-B-021\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-020"
+    },
+    {
+      "id": "FB-14-CO-B-021",
+      "title": "组件库中为什么要避免 magic number？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "magic number",
+        "Design Token",
+        "可维护性",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "2-3 分钟",
+      "description": "请说明组件库中为什么要避免 magic number，以及替代方案。",
+      "answer": "Magic number 指代码中没有明确含义、随意写出的数值（如 `width: 37px`、`margin-left: 13px`）。\n\n避免原因：\n\n1. **不可维护**：后人不知道这个数值的业务含义。\n2. **不一致**：容易出现 `13px`、`14px`、`15px` 等相近但不同的值。\n3. **难以主题化**：换主题时需要逐个查找替换。\n4. **设计协作困难**：设计师和开发者无法对齐。\n\n替代方案：\n\n1. 使用 Design Token：\n   ```css\n   padding: var(--spacing-md);\n   ```\n2. 使用语义化变量：\n   ```css\n   --modal-width: 560px;\n   ```\n3. 使用计算表达式：\n   ```css\n   width: calc(var(--spacing-md) * 7);\n   ```",
+      "scoring": "- 说明 magic number 危害（40%）\n- 替代方案具体（40%）\n- 提到 Design Token（20%）",
+      "mistakes": "- 认为只要注释一下就可以保留 magic number\n- 把部分合理常量也当成 magic number 过度抽象",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> magic number 就是代码里随便写的没含义的数值，比如 13px、37px。它们难维护、不一致、也不好换主题。应该用 Design Token 或语义化变量替代，比如 `padding: var(--spacing-md)`、定义 `--modal-width`。\n\n---\n\n<a id=\"FB-14-CO-B-022\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-021"
+    },
+    {
+      "id": "FB-14-CO-B-022",
+      "title": "什么是 CSS 的 layer (@layer) ？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "CSS",
+        "@layer",
+        "层叠",
+        "组件库"
+      ],
+      "frequency": "low",
+      "duration": "2-3 分钟",
+      "description": "请解释 CSS `@layer` 的作用，以及它在组件库中的应用场景。",
+      "answer": "`@layer` 是 CSS Cascade Layers 特性，允许开发者将 CSS 规则分组到不同的层中，从而更精细地控制层叠顺序，而不依赖选择器优先级或 `!important`。\n\n示例：\n\n```css\n@layer reset, base, components, utilities;\n\n@layer base {\n  body { margin: 0; }\n}\n\n@layer utilities {\n  .hidden { display: none; }\n}\n```\n\n后声明的层优先级更高（utilities 会覆盖 base），但同一层内仍按选择器优先级和顺序决定。\n\n在组件库中的应用：\n\n1. **隔离基础样式和工具类**：\n   - reset、base 放在低优先级层。\n   - utilities 放在高优先级层，方便业务覆盖。\n\n2. **避免业务样式被组件库意外覆盖**：\n   - 组件样式放在独立层，业务层可以方便覆盖。\n\n3. **减少 !important 使用**：\n   - 通过层控制覆盖关系，代码更清晰。",
+      "scoring": "- 说明 @layer 作用（40%）\n- 说明层叠顺序规则（30%）\n- 组件库应用场景（30%）",
+      "mistakes": "- 认为 @layer 可以完全替代选择器优先级\n- 忽略浏览器兼容性",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> `@layer` 是 CSS 的层叠层特性，可以把样式分到不同层里控制优先级，比如 reset、base、components、utilities。后声明的层优先级更高。组件库里可以用它隔离基础样式和业务覆盖样式，减少 !important。\n\n---\n\n<a id=\"FB-14-CO-B-023\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-022"
+    },
+    {
+      "id": "FB-14-CO-B-023",
+      "title": "组件库中如何处理 focus 状态？",
+      "type": "CO",
+      "level": "B",
+      "levelName": "基础",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "初级",
+        "高级"
+      ],
+      "tags": [
+        "focus",
+        "a11y",
+        "组件库",
+        "键盘导航"
+      ],
+      "frequency": "medium",
+      "duration": "3-5 分钟",
+      "description": "请说明组件库中如何设计和实现一致的 focus 状态，兼顾可访问性和视觉美观。",
+      "answer": "一、设计原则：\n\n1. **可见性**：焦点指示器必须清晰可见，不能隐藏。\n2. **一致性**：所有可聚焦元素使用统一的 focus ring 样式。\n3. **不破坏布局**：focus ring 不应导致布局跳动。\n\n二、实现方式：\n\n1. **使用 outline**：\n   ```css\n   :focus-visible {\n     outline: 2px solid var(--color-primary);\n     outline-offset: 2px;\n   }\n   ```\n2. **使用 box-shadow**：\n   ```css\n   :focus-visible {\n     box-shadow: 0 0 0 2px var(--color-primary);\n   }\n   ```\n\n三、区分 focus 和 focus-visible：\n\n- `:focus`：鼠标点击也会触发，可能破坏视觉。\n- `:focus-visible`：只在键盘导航时显示焦点环，更推荐。\n\n四、键盘导航支持：\n\n- 保证 Tab 顺序合理。\n- 对复杂组件（Menu、Tabs）实现 roving tabindex。\n- 焦点 trapped 在 Modal 内。\n\n五、与 Design Token 结合：\n\n- focus color、outline width、offset 都使用 token。\n- 深色模式下保持对比度。",
+      "scoring": "- 说明 focus 设计原则（30%）\n- 实现方式具体（30%）\n- 区分 focus/focus-visible（20%）\n- 键盘导航（20%）",
+      "mistakes": "- 直接 `outline: none` 导致键盘用户找不到焦点\n- 鼠标点击也显示 focus ring，影响视觉",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库 focus 状态要可见、一致、不破坏布局。推荐用 `:focus-visible` 只在键盘导航时显示 focus ring，可以用 outline 或 box-shadow 实现。复杂组件要做好 Tab 顺序和 roving tabindex。focus 颜色、宽度用 Design Token，深色模式保持对比度。\n\n---\n\n<a id=\"FB-14-SC-A-017\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-CO-B-023"
+    },
+    {
+      "id": "FB-14-SC-A-017",
+      "title": "如何设计一个 DatePicker 组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "DatePicker",
+        "组件设计",
+        "日期处理",
+        "可访问性"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请设计一个通用的 DatePicker 组件，说明核心 API、状态管理和可扩展点。",
+      "answer": "一、核心 API 设计：\n\n```tsx\ninterface DatePickerProps {\n  value?: Date | null;\n  defaultValue?: Date;\n  onChange?: (date: Date | null) => void;\n  minDate?: Date;\n  maxDate?: Date;\n  disabled?: boolean;\n  disabledDate?: (date: Date) => boolean;\n  format?: string;\n  locale?: Locale;\n  showTime?: boolean;\n}\n```\n\n二、状态管理：\n\n1. **受控模式**：`value` + `onChange`。\n2. **非受控模式**：`defaultValue` + 内部状态。\n3. **视图状态**：当前展示月份、选中年/月/日、时间选择状态。\n4. **使用日期库**：\n   - 推荐 `date-fns`、`dayjs` 或原生 `Intl.DateTimeFormat`。\n   - 避免自己写日期算法，容易出错。\n\n三、可扩展点：\n\n1. `renderCell`：自定义日期单元格渲染。\n2. `renderFooter`：自定义底部操作区。\n3. `presets`：快捷选择（今天、昨天、最近7天）。\n4. `dateRender`：高亮特定日期。\n\n四、可访问性：\n\n1. 键盘导航：上下左右切换日期，Enter 选中，Esc 关闭面板。\n2. ARIA：使用 `role=\"grid\"`、`aria-selected`、`aria-disabled`。\n3. 焦点管理：打开面板时焦点进入面板，关闭时回到输入框。\n\n五、性能考虑：\n\n- 日期面板数据可预生成或虚拟化。\n- 避免在每次渲染时重新计算整个月份日期。",
+      "scoring": "- API 设计合理（30%）\n- 状态管理清晰（25%）\n- 可扩展点（20%）\n- 可访问性（15%）\n- 性能意识（10%）",
+      "mistakes": "- 自己实现复杂日期逻辑\n- 忽略键盘和屏幕阅读器支持",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> DatePicker 要设计受控和非受控 API，包括 value、onChange、minDate、maxDate、disabledDate、format 这些。状态有当前展示月份和选中值。用 date-fns 或 dayjs 处理日期，别自己写算法。提供 renderCell、presets 等扩展点。键盘导航和 ARIA 要做好。\n\n---\n\n<a id=\"FB-14-SC-A-018\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-017"
+    },
+    {
+      "id": "FB-14-SC-A-018",
+      "title": "如何设计一个支持虚拟滚动的 Select？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Select",
+        "虚拟滚动",
+        "性能",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "当 Select 组件选项数量达到上万时，如何设计虚拟滚动以保证性能？",
+      "answer": "一、虚拟滚动原理：\n\n只渲染可视区域内的选项，配合一个高度占位元素模拟完整列表高度。滚动时动态更新可视窗口内容。\n\n二、核心计算：\n\n1. 每个选项固定高度 `itemHeight`。\n2. 可视区能显示 `visibleCount = Math.ceil(containerHeight / itemHeight) + buffer` 个选项。\n3. `startIndex = Math.floor(scrollTop / itemHeight)`。\n4. `offsetY = startIndex * itemHeight`。\n5. 渲染 `items.slice(startIndex, startIndex + visibleCount)`。\n\n三、API 设计：\n\n```tsx\ninterface VirtualSelectProps {\n  options: Option[];\n  itemHeight?: number;\n  visibleCount?: number;\n  buffer?: number;\n  value?: string | string[];\n  onChange?: (value) => void;\n}\n```\n\n四、实现细节：\n\n1. 使用 `transform: translateY(offsetY)` 定位可视选项。\n2. 监听滚动容器 `onScroll`，用 `requestAnimationFrame` 节流。\n3. 键盘导航时，需要滚动到选中项：`scrollTop = selectedIndex * itemHeight`。\n4. 多选时保持已选项在列表中的高亮状态。\n\n五、可访问性：\n\n1. 使用 `role=\"listbox\"`、`role=\"option\"`。\n2. 键盘上下键移动焦点，并同步滚动。\n3. 屏幕阅读器能正确播报选项总数和当前位置。\n\n六、可变高度处理：\n\n- 如果选项高度不固定，需要预先测量或动态计算。\n- 可用 `react-window` 或 `react-virtualized` 等成熟库。",
+      "scoring": "- 虚拟滚动原理清晰（25%）\n- 计算逻辑具体（25%）\n- 键盘和可访问性（20%）\n- 可变高度处理（15%）\n- 是否推荐成熟库（15%）",
+      "mistakes": "- 一次性渲染所有选项\n- 滚动监听不做节流，导致卡顿",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 虚拟滚动 Select 只渲染可视区选项，用一个占位元素模拟总高度。根据 scrollTop 算 startIndex 和 offsetY，渲染可视选项加 buffer。滚动用 requestAnimationFrame 节流，键盘上下键要同步滚动。选项多且高度固定时推荐 react-window。还要做 ARIA 和键盘导航。\n\n---\n\n<a id=\"FB-14-SC-A-019\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-018"
+    },
+    {
+      "id": "FB-14-SC-A-019",
+      "title": "如何设计一个 Skeleton 加载组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Skeleton",
+        "加载",
+        "组件设计",
+        "UX"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个 Skeleton 骨架屏组件，说明其使用场景、实现方式和可定制性。",
+      "answer": "一、使用场景：\n\n1. 页面首次加载，数据尚未返回时。\n2. 列表、卡片、表单等结构化内容加载。\n3. 避免使用统一 loading spinner 造成的闪烁感。\n\n二、实现方式：\n\n1. **基础元素**：\n   - `Skeleton.Text`：文本占位。\n   - `Skeleton.Circle`：头像占位。\n   - `Skeleton.Rect`：矩形占位。\n\n2. **动画**：\n   - 常用 shimmer 动画（渐变扫过）。\n   - 使用 CSS `background-size`、`background-position` 动画。\n\n```css\n@keyframes shimmer {\n  0% { background-position: -200% 0; }\n  100% { background-position: 200% 0; }\n}\n\n.skeleton {\n  background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);\n  background-size: 200% 100%;\n  animation: shimmer 1.5s infinite;\n}\n```\n\n三、可定制性：\n\n1. `width`、`height`、`borderRadius` 支持传入。\n2. `active` 控制是否显示动画。\n3. `rows` 控制文本行数。\n4. 支持组合成复杂布局：\n   ```tsx\n   <Skeleton>\n     <Skeleton.Circle size={40} />\n     <Skeleton.Text rows={3} />\n   </Skeleton>\n   ```\n\n四、可访问性：\n\n1. 使用 `aria-busy=\"true\"` 和 `aria-live` 提示加载状态。\n2. 避免屏幕阅读器朗读骨架内容。\n3. 加载完成后焦点应回到主要内容。\n\n五、注意事项：\n\n- 骨架屏结构应与真实内容结构一致，减少布局跳动。\n- 不要滥用骨架屏，简单加载可用 spinner。",
+      "scoring": "- 使用场景合理（20%）\n- 实现方式具体（30%）\n- 可定制性（25%）\n- 可访问性（15%）\n- 注意事项（10%）",
+      "mistakes": "- 骨架屏和真实内容结构差异大，加载后跳动明显\n- 动画造成性能问题或视觉疲劳",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Skeleton 用于数据加载时展示内容结构，减少等待焦虑。可以设计 Text、Circle、Rect 几种基础形状，用 CSS shimmer 动画。支持 width、height、圆角、行数等定制。要注意和真实内容结构一致，避免跳动。加载状态用 aria-busy 提示。\n\n---\n\n<a id=\"FB-14-SC-A-020\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-019"
+    },
+    {
+      "id": "FB-14-SC-A-020",
+      "title": "如何设计一个 Steps 步骤条组件？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "Steps",
+        "组件设计",
+        "状态",
+        "可访问性"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请设计一个 Steps 步骤条组件，说明状态定义、API 设计和可访问性支持。",
+      "answer": "一、状态定义：\n\n1. **wait**：未开始。\n2. **process**：当前进行中。\n3. **finish**：已完成。\n4. **error**：当前步骤出错。\n5. **disabled**：不可点击。\n\n二、API 设计：\n\n```tsx\ninterface StepsProps {\n  current: number;\n  items: StepItem[];\n  direction?: 'horizontal' | 'vertical';\n  size?: 'small' | 'default' | 'large';\n  onChange?: (index: number) => void;\n  status?: 'process' | 'error';\n}\n\ninterface StepItem {\n  title: string;\n  description?: string;\n  icon?: React.ReactNode;\n  disabled?: boolean;\n}\n```\n\n三、渲染逻辑：\n\n1. 每个步骤显示序号/图标、标题、描述。\n2. 当前步骤之前的连线为完成状态。\n3. 当前步骤高亮显示。\n4. 支持点击切换（如果允许）。\n\n四、可访问性：\n\n1. 使用 `role=\"list\"` 和 `role=\"listitem\"`。\n2. 当前步骤 `aria-current=\"step\"`。\n3. 已完成步骤 `aria-label=\"已完成：xxx\"`。\n4. 键盘导航：Tab 切换焦点，Enter 激活。\n\n五、扩展性：\n\n1. 支持自定义图标。\n2. 支持垂直布局和点状步骤条。\n3. 支持步骤内容联动（与 Form Wizard 结合）。",
+      "scoring": "- 状态定义清晰（25%）\n- API 合理（25%）\n- 渲染逻辑（20%）\n- 可访问性（15%）\n- 扩展性（15%）",
+      "mistakes": "- 状态之间转换逻辑混乱\n- 忽略键盘和屏幕阅读器支持",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> Steps 组件状态分 wait、process、finish、error、disabled。API 有 current、items、direction、onChange。每个步骤显示序号、标题、描述，当前步骤高亮。可访问性用 role=list、aria-current=step。还要支持自定义图标、垂直布局和点状样式。\n\n---\n\n<a id=\"FB-14-SC-A-021\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-020"
+    },
+    {
+      "id": "FB-14-SC-A-021",
+      "title": "组件库中如何实现响应式断点？",
+      "type": "SC",
+      "level": "A",
+      "levelName": "进阶",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "响应式",
+        "breakpoint",
+        "组件库",
+        "CSS"
+      ],
+      "frequency": "medium",
+      "duration": "5-8 分钟",
+      "description": "请说明组件库中如何定义和使用响应式断点，保证多设备一致性。",
+      "answer": "一、断点定义：\n\n作为 Design Token 统一维护：\n\n```css\n:root {\n  --breakpoint-sm: 640px;\n  --breakpoint-md: 768px;\n  --breakpoint-lg: 1024px;\n  --breakpoint-xl: 1280px;\n}\n```\n\n二、CSS Media Query 使用：\n\n```css\n.component {\n  padding: var(--spacing-sm);\n}\n\n@media (min-width: 768px) {\n  .component {\n    padding: var(--spacing-md);\n  }\n}\n```\n\n三、组件级响应式 API：\n\n```tsx\n<Grid columns={{ sm: 1, md: 2, lg: 3 }} />\n<Stack spacing={{ base: 2, md: 4 }} />\n```\n\n四、JS 中响应式处理：\n\n1. 使用 `matchMedia` API 监听断点变化。\n2. 提供 `useBreakpoint` hook：\n   ```ts\n   const breakpoint = useBreakpoint();\n   // 'sm' | 'md' | 'lg'\n   ```\n3. 避免在每次渲染时重复创建 matchMedia。\n\n五、与设计协同：\n\n- Figma 中同步定义断点和对应布局。\n- 文档中说明每个断点的推荐用法。\n- 移动端优先（mobile-first）或桌面优先策略要统一。",
+      "scoring": "- 断点定义方式（25%）\n- CSS 和 JS 实现（30%）\n- 组件级 API（20%）\n- 与设计协同（15%）\n- 性能意识（10%）",
+      "mistakes": "- 每个组件各自定义断点，导致不一致\n- JS 中大量监听 resize 导致性能问题",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 响应式断点应该作为 Design Token 统一维护，比如 sm、md、lg、xl。CSS 里用 media query，组件 API 可以支持对象形式 `{ sm: 1, md: 2 }`。JS 里用 matchMedia 做 useBreakpoint hook，不要监听 resize。设计稿里也要同步这些断点。\n\n---\n\n<a id=\"FB-14-SC-P-011\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-A-021"
+    },
+    {
+      "id": "FB-14-SC-P-011",
+      "title": "如何设计一个可拖拽的组件？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "拖拽",
+        "Dnd",
+        "组件设计",
+        "可访问性"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请设计一个可拖拽排序的列表组件，说明核心交互、状态管理和可访问性支持。",
+      "answer": "一、核心交互：\n\n1. **鼠标/触控拖拽**：\n   - mousedown/touchstart 开始拖拽。\n   - 创建 ghost 元素跟随指针。\n   - mousemove/touchmove 计算插入位置。\n   - mouseup/touchend 更新顺序。\n\n2. **键盘操作**：\n   - Space/Enter 选中当前项。\n   - 上下箭头移动位置。\n   - Space/Enter 放下。\n\n二、状态管理：\n\n```tsx\ninterface DndListState {\n  items: Item[];\n  activeId: string | null;\n  overId: string | null;\n}\n```\n\n三、API 设计：\n\n```tsx\ninterface SortableListProps {\n  items: Item[];\n  onReorder: (items: Item[]) => void;\n  renderItem: (item: Item, props: SortableItemProps) => React.ReactNode;\n}\n```\n\n四、库选择：\n\n- 推荐 `@dnd-kit`（现代、可访问性好）或 `react-beautiful-dnd`。\n- 复杂场景可用原生 HTML5 Drag and Drop，但可访问性差。\n\n五、可访问性：\n\n1. 拖拽项 `role=\"button\"` 或 `role=\"listitem\"`。\n2. 使用 `aria-grabbed`、`aria-dropeffect`。\n3. 屏幕阅读器播报当前位置和操作结果。\n4. 提供视觉提示：高亮当前项、插入位置指示线。\n\n六、性能：\n\n- 大量项时使用虚拟滚动。\n- 拖拽过程中不直接修改 DOM 顺序，只更新 transform。",
+      "scoring": "- 交互设计完整（30%）\n- 状态和 API 设计（25%）\n- 可访问性（25%）\n- 性能和库选择（20%）",
+      "mistakes": "- 只支持鼠标拖拽，忽略键盘用户\n- 拖拽时没有明确视觉反馈",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 可拖拽列表组件要支持鼠标和键盘两种操作。鼠标拖拽创建 ghost 元素，计算插入位置；键盘用空格选中和箭头移动。状态管理 activeId、overId 和 items。推荐 @dnd-kit，可访问性好。要做 ARIA 播报和视觉提示，大量项时加虚拟滚动。\n\n---\n\n<a id=\"FB-14-SC-P-012\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-011"
+    },
+    {
+      "id": "FB-14-SC-P-012",
+      "title": "如何设计组件库的国际化文案管理？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "国际化",
+        "i18n",
+        "组件库",
+        "文案管理"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请说明组件库如何管理内置文案（如 Button、Modal、Form 的默认提示），以支持多语言。",
+      "answer": "一、内置文案抽象：\n\n组件库不应直接写死中文或英文，而是提供默认 locale 对象，允许业务方覆盖。\n\n```ts\n// locale/zh-CN.ts\nexport default {\n  Button: { loading: '加载中' },\n  Modal: { ok: '确定', cancel: '取消' },\n  Form: { required: '该字段不能为空' }\n};\n```\n\n二、API 设计：\n\n```tsx\nimport { ConfigProvider } from '@scope/ui';\nimport zhCN from '@scope/ui/locale/zh-CN';\n\n<ConfigProvider locale={zhCN}>\n  <App />\n</ConfigProvider>\n```\n\n三、文案组织：\n\n1. 按组件分 namespace，避免 key 冲突。\n2. 提供 TypeScript 类型，支持 IDE 提示。\n3. 支持运行时覆盖：\n   ```tsx\n   <ConfigProvider locale={zhCN} localeOverrides={{ Modal: { ok: '好的' } }}>\n   ```\n\n四、与业务 i18n 框架集成：\n\n- 组件库本身不绑定具体 i18n 库（如 react-i18next）。\n- 提供 `locale` 注入机制，业务方可以把自己框架的翻译传给组件库。\n\n五、可扩展性：\n\n- 支持语言回退：找不到 `zh-CN` 时回退到 `zh`，再回退到 `en`。\n- 支持复数、日期、数字格式化（可借助 Intl API）。\n- 提供 CLI 或脚本帮助业务方提取和翻译文案。",
+      "scoring": "- 内置文案抽象方式（30%）\n- API 设计合理（25%）\n- 与业务 i18n 解耦（20%）\n- 回退和格式化（15%）\n- 工具支持（10%）",
+      "mistakes": "- 组件库直接硬编码中文\n- 绑定某个 i18n 框架，限制业务方选择",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库文案不能硬编码，要抽象成 locale 对象，按组件分 namespace。通过 ConfigProvider 注入，支持业务覆盖。不绑定具体 i18n 库，业务可以把自己框架的翻译传进来。还要支持语言回退、复数、日期格式化。\n\n---\n\n<a id=\"FB-14-SC-P-013\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-012"
+    },
+    {
+      "id": "FB-14-SC-P-013",
+      "title": "如何设计组件库的错误边界和降级策略？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "错误边界",
+        "Error Boundary",
+        "降级",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请说明组件库如何设计错误边界和降级策略，避免单个组件错误导致整个应用崩溃。",
+      "answer": "一、错误边界机制：\n\n1. React 使用 class component 的 `componentDidCatch` 或 `react-error-boundary`。\n2. Vue 使用 `errorCaptured` 钩子或 `onErrorCaptured`。\n\n二、组件库内置 Error Boundary：\n\n```tsx\ninterface SafeComponentProps {\n  fallback?: React.ReactNode;\n  onError?: (error: Error, info: ErrorInfo) => void;\n}\n```\n\n三、降级策略：\n\n1. **静默降级**：显示 fallback UI，如占位符或提示。\n2. **部分降级**：只隐藏出错子组件，其他组件正常显示。\n3. **重试机制**：提供“重新加载”按钮。\n4. **日志上报**：把错误信息发送到监控平台。\n\n四、使用方式：\n\n1. 全局包裹：在应用根节点包一层 Error Boundary。\n2. 局部包裹：对可能出错的复杂组件单独包裹。\n3. 组件库内部：每个独立组件自身具备一定容错能力。\n\n五、设计原则：\n\n- 默认行为要安全，不要让用户看到白屏。\n- fallback UI 风格要与组件库一致。\n- 提供 onError 回调，让业务方自定义处理。\n\n六、可访问性：\n\n- 错误提示要可读，不仅是空白。\n- 提供聚焦管理，错误发生时焦点移动到 fallback。",
+      "scoring": "- 错误边界实现（25%）\n- 降级策略多样（30%）\n- 使用方式（20%）\n- 设计原则和可访问性（15%）\n- 日志上报（10%）",
+      "mistakes": "- 只在应用根节点包 Error Boundary，局部组件崩溃范围大\n- 降级 UI 和组件库风格不一致",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库可以提供 SafeComponent 或内置 Error Boundary，捕获子组件错误后显示 fallback。降级可以静默显示占位、局部隐藏、提供重试按钮。全局和局部都可以包。错误要上报监控，fallback UI 风格要统一。还要把焦点移动到 fallback，提升可访问性。\n\n---\n\n<a id=\"FB-14-SC-P-014\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-013"
+    },
+    {
+      "id": "FB-14-SC-P-014",
+      "title": "组件库如何支持微前端下的样式隔离？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "微前端",
+        "样式隔离",
+        "CSS Modules",
+        "Shadow DOM",
+        "组件库"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请说明组件库在微前端架构下，如何支持样式隔离，避免子应用间互相污染。",
+      "answer": "一、组件库自身样式隔离：\n\n1. **CSS Modules**：\n   - 组件类名编译为唯一 hash，天然隔离。\n   - 适合 React/Vue 组件库。\n\n2. **BEM 命名规范**：\n   - 类名带组件前缀，降低冲突概率。\n\n3. **CSS-in-JS**：\n   - 样式随组件生成，作用域限定在组件内。\n   - 如 styled-components、emotion。\n\n二、微前端框架层面的隔离：\n\n1. **Shadow DOM**：\n   - 子应用挂载到 shadow root，样式完全隔离。\n   - 但组件库需要考虑 shadow root 内的 CSS 变量和事件传播。\n\n2. **CSS Scoped Prefix**：\n   - qiankun 等框架会自动给子应用样式加前缀。\n\n3. **构建时加前缀**：\n   - 组件库构建时为所有类名加统一前缀，如 `.app1-button`。\n\n三、Design Token 隔离：\n\n- 使用 CSS 变量时避免全局同名。\n- 组件库 CSS 变量加前缀：`--scope-color-primary`。\n\n四、实践建议：\n\n- 组件库不依赖全局样式，所有样式通过组件自身引入。\n- 提供无样式版本（Headless），让业务方自行决定样式方案。\n- 文档说明微前端下的集成方式。",
+      "scoring": "- 组件库自身隔离方案（35%）\n- 微前端框架层面方案（30%）\n- Token 隔离（15%）\n- 实践建议（20%）",
+      "mistakes": "- 组件库使用全局样式，子应用互相污染\n- 使用 Shadow DOM 但不处理 CSS 变量和事件冒泡",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库自身可以用 CSS Modules、BEM 或 CSS-in-JS 隔离样式。微前端框架可以用 Shadow DOM 或自动加前缀。CSS 变量要加前缀避免冲突。组件库尽量不依赖全局样式，必要时提供 Headless 版本。文档里要说清楚微前端集成方式。\n\n---\n\n<a id=\"FB-14-SC-P-015\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-014"
+    },
+    {
+      "id": "FB-14-SC-P-015",
+      "title": "如何设计组件库的埋点与可观测性？",
+      "type": "SC",
+      "level": "P",
+      "levelName": "深入",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "高级",
+        "专家"
+      ],
+      "tags": [
+        "组件库",
+        "埋点",
+        "可观测性",
+        "数据"
+      ],
+      "frequency": "low",
+      "duration": "8-12 分钟",
+      "description": "请说明组件库如何设计埋点和可观测性机制，帮助业务方分析组件使用情况。",
+      "answer": "一、埋点设计：\n\n1. **组件级埋点**：\n   - 在组件内部关键交互处触发事件，如 Button click、Modal open、Form submit。\n   - 通过统一的 `onTrack` 回调暴露给业务方。\n\n```tsx\ninterface ConfigProviderProps {\n  onTrack?: (event: TrackEvent) => void;\n}\n\ninterface TrackEvent {\n  component: string;\n  action: string;\n  payload?: Record<string, any>;\n}\n```\n\n2. **不强制绑定埋点库**：\n   - 组件库只提供事件和回调。\n   - 业务方将事件转发到自己的埋点系统（如神策、GrowingIO、GA）。\n\n二、可观测性：\n\n1. **性能指标**：\n   - 组件渲染耗时、首次交互时间。\n   - 使用 React Profiler、Vue devtools 或自定义 performance mark。\n\n2. **错误监控**：\n   - 组件内部捕获错误并上报。\n   - 统计各组件错误率。\n\n3. **使用率统计**：\n   - 通过静态分析或运行时注册，统计哪些组件被使用。\n\n三、隐私与合规：\n\n- 不采集敏感信息。\n- 提供关闭埋点的开关。\n- 遵循 GDPR、个人信息保护法等法规。\n\n四、数据应用：\n\n- 识别高频/低频组件，指导组件库演进。\n- 发现组件使用痛点，优化 API 设计。\n- 追踪 Breaking Change 的影响范围。",
+      "scoring": "- 埋点设计合理（30%）\n- 与业务解耦（20%）\n- 可观测性维度（25%）\n- 隐私合规（15%）\n- 数据应用（10%）",
+      "mistakes": "- 组件库直接集成特定埋点 SDK\n- 采集用户敏感信息导致合规风险",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库埋点可以通过 ConfigProvider 注入 onTrack 回调，在 Button、Modal、Form 等关键交互时触发事件，业务方转发到自己的埋点系统。可观测性还要看组件渲染性能、错误率和使用率。不能采集敏感信息，要提供关闭开关。数据用来指导组件库演进和 Breaking Change 影响分析。\n\n---\n\n<a id=\"FB-14-SD-R-015\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-P-015"
+    },
+    {
+      "id": "FB-14-SD-R-015",
+      "title": "如何设计组件库的 CI/CD 与发布流水线？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "组件库",
+        "CI/CD",
+        "发布",
+        "Monorepo",
+        "Storybook"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请设计一个企业级组件库的 CI/CD 与发布流水线，覆盖测试、文档、发布和站点部署。",
+      "answer": "一、CI 阶段：\n\n```\ninstall → lint → typecheck → unit test → visual regression → build\n```\n\n1. **lint/typecheck**：所有包通过才能继续。\n2. **单元测试**：覆盖核心组件和工具函数。\n3. **视觉回归测试**：用 Chromatic 或 Loki 对比组件截图。\n4. **构建**：打包 ES/CJS/UMD 产物，生成类型声明。\n\n二、PR 阶段：\n\n- 每个 PR 部署 Storybook preview URL。\n- 视觉回归测试生成差异报告。\n- 文档变更同步预览。\n\n三、发布阶段：\n\n1. 合并 main 后，根据 Changesets 自动计算版本。\n2. 生成 changelog。\n3. 构建并发布到 npm（按拓扑顺序）。\n4. 为文档站点和 Storybook 打 tag 并部署。\n\n四、文档站点：\n\n- 使用 VitePress/Docusaurus 搭建。\n- 自动从组件注释生成 API 文档。\n- 每次发布同步部署到 CDN。\n\n五、产物管理：\n\n- 产物包含 ES modules、CommonJS、UMD、类型声明。\n- 每个版本产物保留在 npm registry 和内部 registry。\n- Source Map 上传监控平台。\n\n六、安全：\n\n- npm publish 使用 CI automation token。\n- 核心包发布需要额外审批。\n- 发布前运行 npm audit。",
+      "scoring": "- CI 阶段完整（30%）\n- PR preview 和视觉回归（20%）\n- 发布流程清晰（25%）\n- 文档和安全（15%）\n- 产物管理（10%）",
+      "mistakes": "- 没有视觉回归，UI 变更无法及时发现\n- 发布流程手动化，容易出错",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库 CI 要跑 lint、typecheck、单元测试、视觉回归、构建。PR 自动部署 Storybook preview。发布时用 Changesets 自动算版本、生成 changelog、按拓扑顺序发布到 npm。文档站点用 VitePress，随发布一起部署。发布前跑 npm audit，核心包要审批。\n\n---\n\n<a id=\"FB-14-SD-R-016\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-015"
+    },
+    {
+      "id": "FB-14-SD-R-016",
+      "title": "如何构建组件库的开发者体验（DX）？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "组件库",
+        "DX",
+        "开发者体验",
+        "文档",
+        "工具链"
+      ],
+      "frequency": "low",
+      "duration": "8-12 分钟",
+      "description": "请说明如何提升组件库的开发者体验，让业务方愿意使用并高效开发。",
+      "answer": "一、文档体验：\n\n1. 每个组件有清晰的使用示例、API 表格、变更记录。\n2. Storybook 支持在线交互和参数调节。\n3. 搜索功能强大，支持按组件、API、场景查找。\n\n二、开发工具：\n\n1. 提供 CLI 脚手架，快速创建组件和示例。\n2. 类型提示完善，API 有详细 TypeScript 类型。\n3. 支持 Tree Shaking 和按需引入，减少打包体积。\n\n三、调试支持：\n\n1. 提供 devtools 插件，查看组件状态和 Design Token。\n2. 清晰的错误提示，指出常见用法错误。\n3. Source Map 完整，便于调试。\n\n四、反馈渠道：\n\n1. Issue 模板和快速响应机制。\n2. 内部技术支持群或频道。\n3. 定期用户满意度调研。\n\n五、迁移与升级：\n\n1. 提供 codemod 脚本，自动迁移 Breaking Change。\n2. 版本升级文档详细，包含 before/after 示例。\n3. 发布路线图透明，让业务方有预期。\n\n六、性能与稳定：\n\n1. 组件库构建产物体积小。\n2. 运行时性能好，无内存泄漏。\n3. 版本发布稳定，不频繁引入 regression。",
+      "scoring": "- 文档体验（25%）\n- 开发工具（20%）\n- 调试支持（15%）\n- 反馈与升级（20%）\n- 性能稳定（20%）",
+      "mistakes": "- 只关注组件实现，忽略文档和工具\n- 升级时没有迁移指南，业务方抵触",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 组件库 DX 要好，文档要清晰、有示例、可在线交互。提供 CLI、完善 TypeScript、支持按需引入。要有 devtools、清晰错误提示、Source Map。Issue 响应要快，升级提供 codemod 和详细迁移文档。最终性能稳定、体积小，业务方才愿意用。\n\n---\n\n<a id=\"FB-14-SD-R-017\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-016"
+    },
+    {
+      "id": "FB-14-SD-R-017",
+      "title": "如何设计组件库的暗色/浅色主题自动切换？",
+      "type": "SD",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "主题",
+        "暗色模式",
+        "自动切换",
+        "Design Token"
+      ],
+      "frequency": "medium",
+      "duration": "8-12 分钟",
+      "description": "请设计一个支持暗色/浅色主题自动切换的组件库方案。",
+      "answer": "一、Design Token 分层：\n\n```css\n:root {\n  /* 基础 token */\n  --color-gray-100: #f5f5f5;\n  --color-gray-900: #1a1a1a;\n  \n  /* 语义 token */\n  --color-bg: var(--color-gray-100);\n  --color-text: var(--color-gray-900);\n}\n\n[data-theme=\"dark\"] {\n  --color-bg: var(--color-gray-900);\n  --color-text: var(--color-gray-100);\n}\n```\n\n二、切换机制：\n\n1. **CSS 类切换**：\n   - 在 html 或 body 上切换 `data-theme`。\n   - 组件只依赖语义 token。\n\n2. **系统偏好自动检测**：\n   ```ts\n   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');\n   ```\n\n3. **持久化**：\n   - 用户手动选择后存入 localStorage。\n   - 下次访问优先使用用户选择，其次使用系统偏好。\n\n三、API 设计：\n\n```tsx\n<ThemeProvider\n  defaultTheme=\"system\"\n  storageKey=\"app-theme\"\n>\n  <App />\n</ThemeProvider>\n```\n\n四、避免闪烁：\n\n1. 在 HTML 渲染前通过 inline script 读取 localStorage 设置主题。\n2. 避免先渲染浅色再切换到暗色。\n\n五、图片和图标：\n\n- 提供暗色模式专用资源，或使用 mask/filter 调整。\n- 图标颜色跟随当前 token。\n\n六、可访问性：\n\n- 暗色模式下保持足够的颜色对比度（WCAG AA）。\n- 提供主题切换按钮，并有清晰的 aria-label。",
+      "scoring": "- Token 分层设计（25%）\n- 切换机制（25%）\n- API 设计（15%）\n- 避免闪烁（15%）\n- 可访问性（10%）\n- 图片处理（10%）",
+      "mistakes": "- 组件直接使用基础色值，不支持主题切换\n- 页面加载时先闪一下浅色",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 主题切换要用基础 token 和语义 token 分层，语义 token 在不同主题下映射不同基础色。切换通过 data-theme 属性，自动检测系统 prefers-color-scheme，用户选择存 localStorage。页面渲染前用 inline script 读主题避免闪烁。暗色模式要保证对比度，图标和图片也要适配。\n\n---\n\n<a id=\"FB-14-SC-R-005\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SD-R-017"
+    },
+    {
+      "id": "FB-14-SC-R-005",
+      "title": "如何从设计系统沉淀业务设计语言？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "设计系统",
+        "业务设计语言",
+        "沉淀",
+        "组件库"
+      ],
+      "frequency": "low",
+      "duration": "8-12 分钟",
+      "description": "请说明如何从多个业务线中沉淀出通用的业务设计语言，并反哺设计系统。",
+      "answer": "一、收集业务需求：\n\n1. 分析各业务线的页面和组件，找出共性模式。\n2. 通过设计师访谈、业务方问卷收集痛点。\n3. 建立组件需求池，按使用频率和影响面排序。\n\n二、抽象设计模式：\n\n1. 把业务组件抽象为通用模式，如列表页、详情页、表单页。\n2. 提取通用的交互流程：搜索、筛选、分页、批量操作。\n3. 定义业务语义 token，如 `color-success`、`color-warning`。\n\n三、验证与试点：\n\n1. 选择 1-2 个业务线试点，验证通用模式是否满足需求。\n2. 收集使用反馈，调整 API 和视觉。\n3. 确认稳定后纳入设计系统。\n\n四、反哺机制：\n\n1. 业务组件升级时评估是否可通用化。\n2. 建立贡献流程，业务团队可以提交 RFC。\n3. 对贡献者给予认可和激励。\n\n五、文档与培训：\n\n1. 沉淀业务设计语言文档，说明何时使用何种模式。\n2. 定期组织跨业务线的设计 review。\n3. 在新业务启动时推荐使用已沉淀的模式。\n\n六、度量：\n\n- 统计通用组件在不同业务线的复用率。\n- 收集业务方满意度，持续优化设计语言。",
+      "scoring": "- 需求收集（20%）\n- 抽象能力（25%）\n- 验证试点（20%）\n- 反哺机制（15%）\n- 度量（10%）\n- 文档培训（10%）",
+      "mistakes": "- 没有从业务提炼，直接照搬其他公司设计系统\n- 沉淀的组件不满足实际业务场景",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 从业务沉淀设计语言要先分析各业务线页面，找出共性模式，通过访谈收集痛点。然后抽象成通用组件和交互模式，选一两个业务试点验证，稳定后纳入设计系统。建立业务贡献流程，沉淀文档，统计复用率和满意度，持续优化。\n\n---\n\n<a id=\"FB-14-SC-R-006\"></a>",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-005"
+    },
+    {
+      "id": "FB-14-SC-R-006",
+      "title": "如何评估组件库的商业价值？",
+      "type": "SC",
+      "level": "R",
+      "levelName": "架构",
+      "domain": "14",
+      "domainName": "设计体系与组件库",
+      "domainIds": [
+        "14"
+      ],
+      "roles": [
+        "专家",
+        "架构师"
+      ],
+      "tags": [
+        "组件库",
+        "商业价值",
+        "ROI",
+        "设计系统"
+      ],
+      "frequency": "low",
+      "duration": "8-12 分钟",
+      "description": "请说明如何度量组件库的商业价值，向管理层证明投入是值得的。",
+      "answer": "一、效率指标：\n\n1. **开发效率**：\n   - 新页面开发时间缩短比例。\n   - 需求交付周期（lead time）变化。\n\n2. **设计效率**：\n   - 设计稿复用率。\n   - 设计-研发交付往返次数减少。\n\n二、质量指标：\n\n1. **线上缺陷率**：使用组件库后 bug 数下降比例。\n2. **视觉一致性评分**：品牌一致性提升。\n3. **可访问性合规率**。\n\n三、成本指标：\n\n1. **重复开发减少**：相同组件不再各业务线重复建设。\n2. **维护成本降低**：统一升级和修复，减少散落的维护点。\n3. **培训成本降低**：新人通过学习组件库快速上手。\n\n四、业务指标：\n\n1. **转化率/用户满意度**：一致体验带来的业务收益。\n2. **上线速度**：支持业务快速试错和创新。\n\n五、度量方法：\n\n1. 基线调研：组件库上线前的效率、质量数据。\n2. 持续跟踪：每季度采集关键指标。\n3. 案例收集：具体项目因组件库节省的时间和成本。\n4. 用户满意度：业务方和设计师的 NPS 调研。\n\n六、呈现方式：\n\n- 制作 ROI 报告，用数据说话。\n- 展示标杆业务线使用效果。\n- 与管理层定期复盘组件库投入产出。",
+      "scoring": "- 指标分类全面（35%）\n- 度量方法具体（25%）\n- 业务指标关联（20%）\n- 呈现方式（20%）",
+      "mistakes": "- 只讲技术价值，没有和商业指标挂钩\n- 没有基线数据，无法证明改进",
+      "followUps": "",
+      "related": "",
+      "resources": "",
+      "oralAnswer": "> 评估组件库商业价值可以从效率、质量、成本、业务四方面。效率看页面开发时间和设计稿复用率，质量看 bug 下降和一致性，成本看重复开发减少和维护成本降低，业务看转化率和上线速度。要有基线数据，持续跟踪，做 ROI 报告和满意度调研。\n\n---",
+      "sourceFile": "by-domain/14-design-system.md",
+      "url": "/interview-bank/by-domain/14-design-system#FB-14-SC-R-006"
+    }
+  ]
+}

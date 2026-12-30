@@ -1,6 +1,6 @@
 # JavaScript 面试题
 
-> 本题库共收录 **244** 道面试题（基础 103 / 进阶 112 / 深入 24 / 架构 5）。
+> 本题库共收录 **243** 道面试题（基础 103 / 进阶 111 / 深入 24 / 架构 5）。
 > 本文件收录 JavaScript 相关面试题，目标题量 300 道。
 > 题型覆盖：概念题、代码分析题、手写代码题、场景设计题。
 > 难度覆盖：基础、进阶、深入、架构。
@@ -330,12 +330,11 @@ var foo = function() {
 
 **参考答案**：
 
-输出顺序：
+实际输出：
 
 ```
 undefined
 ReferenceError: Cannot access 'b' before initialization
-foo
 ```
 
 解释：
@@ -870,10 +869,6 @@ p.sayHi(); // 沿原型链找到 sayHi
 > - 原型对象：每个函数都有 prototype 属性，指向该函数作为构造函数时创建的实例的原型。 - __proto__：每个对象都有 __proto__ 属性，指向其构造函数的原型对象。 - 原型链：对象在查找属性或方法时，先在自身查找，找不到则沿 __proto__ 向上查找，直到 Object.prototype，最终到 null。
 
 ---
-
-
----
-
 <a id="FB-01-CO-B-011"></a>
 ### FB-01-CO-B-011：解构赋值是什么？有哪些常见用法？
 
@@ -1690,9 +1685,6 @@ Object.prototype.toString.call(null); // '[object Null]'
 > typeof 返回字符串表示操作数类型，有 string、number、boolean、undefined、symbol、bigint、function、object 八种，其中 typeof null 是 object 属于历史 bug，数组也是 object 无法区分。instanceof 检查右侧构造函数的 prototype 是否在左侧对象的原型链上，但跨 iframe 失效，也不能判断原始值。精确判断用 Object.prototype.toString.call。
 
 ---
-
----
-
 <a id="FB-01-CO-B-021"></a>
 ### FB-01-CO-B-021：为什么 `0.1 + 0.2 !== 0.3`？如何处理浮点数精度问题？
 
@@ -1768,9 +1760,6 @@ Number.MAX_SAFE_INTEGER;        // 9007199254740991
 > JavaScript 数字是 IEEE 754 双精度浮点数，0.1 和 0.2 在二进制下是无限循环小数，存储时有截断误差，相加后得到 0.30000000000000004，所以不等于 0.3。处理方案：用 Number.EPSILON 做近似比较、金额换算成最小单位用整数计算、或用 decimal.js 等高精度库。另外尾数只有 52 位，安全整数上限是 2 的 53 次方减 1，超出用 bigint。
 
 ---
-
----
-
 <a id="FB-01-CO-B-022"></a>
 ### FB-01-CO-B-022：字符串是不可变的意味着什么？`new String` 和字符串字面量有什么区别？
 
@@ -1842,9 +1831,6 @@ eval(new String('2 + 2')); // String 对象（eval 只对原始字符串生效�
 > 字符串是原始值，创建后内容不可修改，所有方法如 slice、replace 都返回新字符串，直接给字符下标赋值会静默失败。字面量是 string 类型，new String 创建的是 object 包装对象，两者严格相等为 false，typeof 结果不同。字面量能调方法是因为引擎临时装箱。实践中不要使用 new String。
 
 ---
-
----
-
 <a id="FB-01-CO-B-023"></a>
 ### FB-01-CO-B-023：`Number()`、`String()`、`Boolean()` 的显式转换规则是什么？
 
@@ -1926,9 +1912,6 @@ parseInt('0x10');  // 16
 > Number 对字符串整体解析，空字符串转 0，null 转 0，undefined 转 NaN，对象先经 valueOf、toString 转原始值再转数字。Boolean 只有 false、0、负 0、0n、空字符串、null、undefined、NaN 这几个假值，空数组、空对象、字符串 'false' 都是真。parseInt 从头解析到非法字符，Number 是整体解析；parseInt 要先字符串化参数，且应显式传进制。
 
 ---
-
----
-
 <a id="FB-01-CO-B-024"></a>
 ### FB-01-CO-B-024：什么是作用域和作用域链？JavaScript 有哪几种作用域？
 
@@ -2007,9 +1990,6 @@ function f() {
 > 作用域是变量的可访问范围，JavaScript 采用词法作用域，由代码定义位置决定。分为全局作用域、函数作用域、块级作用域和模块作用域。查找变量时沿作用域链由内向外逐层查找，直到全局，找不到抛 ReferenceError。内层同名变量会遮蔽外层变量。
 
 ---
-
----
-
 <a id="FB-01-CO-B-025"></a>
 ### FB-01-CO-B-025：函数声明和函数表达式有什么区别？
 
@@ -2077,9 +2057,6 @@ let baz = function() { return 'expr'; };
 > 函数声明整体提升，声明前就能调用；函数表达式只提升变量声明，赋值留在原地，提前调用时 var 声明的报 TypeError，let 声明的报 ReferenceError。函数声明必须有名字，表达式可以匿名；命名函数表达式的名字只在函数内部可见。工程上建议先定义后使用，避免依赖提升。
 
 ---
-
----
-
 <a id="FB-01-CO-B-026"></a>
 ### FB-01-CO-B-026：什么是 IIFE？它和闭包有什么关系？ES6 之后还需要它吗？
 
@@ -2157,9 +2134,6 @@ const counter = (function() {
 > IIFE 是定义后立即执行的函数表达式，必须用括号把函数转成表达式。它创建独立作用域，ES5 时代用于避免全局污染和实现模块模式：IIFE 提供私有作用域，内部返回的函数引用私有变量形成闭包，外部只能通过公开接口操作私有状态。ES6 之后块级作用域和模块取代了大部分用途，但打包产物和一次性初始化脚本里仍能看到它。
 
 ---
-
----
-
 <a id="FB-01-CO-B-027"></a>
 ### FB-01-CO-B-027：为什么把对象方法赋值给变量再调用，`this` 会丢失？
 
@@ -2240,9 +2214,6 @@ class User {
 > this 的隐式绑定在调用时才确定，obj.method() 形式中 this 指向 obj；但把方法引用赋给变量后单独调用，就丢失了调用者信息，退化为默认绑定，严格模式下 this 是 undefined。常见丢失场景有赋值、回调传参、解构。修复方法：bind 硬绑定、调用处用箭头函数包装、或定义时使用箭头函数字段。
 
 ---
-
----
-
 <a id="FB-01-CO-B-028"></a>
 ### FB-01-CO-B-028：`call`、`apply`、`bind` 的区别和使用场景是什么？
 
@@ -2313,9 +2284,6 @@ bound('?');                              // 'Hi, Tom?' —— bind 支持参数�
 > call 和 apply 都立即执行并指定 this，区别是 call 参数逐个传、apply 参数用数组传；bind 不立即执行，返回绑定了 this 的新函数，还能预置参数实现偏应用。call 适合参数少的显式调用，apply 适合参数已是数组的场景，bind 适合事件回调和定时器这类需要稍后执行且固化 this 的场景。
 
 ---
-
----
-
 <a id="FB-01-CA-B-006"></a>
 ### FB-01-CA-B-006：下面代码的输出是什么？（typeof 与类型判断综合）
 
@@ -2397,9 +2365,6 @@ false
 > 关键点：typeof typeof 1 是 string，因为内层结果已是字符串；typeof NaN 是 number；typeof null 是 object 的历史 bug；数组 instanceof Object 为 true 因为原型链向上可达；null 和原始字符串 instanceof 任何构造函数都是 false，因为 null 没有原型链、'a' 是原始值不是 String 实例。
 
 ---
-
----
-
 <a id="FB-01-CA-B-007"></a>
 ### FB-01-CA-B-007：下面代码的输出是什么？（`+`、`-` 运算符的隐式转换）
 
@@ -2481,9 +2446,6 @@ NaN
 > 加号有一侧是字符串就拼接，否则两侧转数字；减、乘、除一律转数字；一元加号等价于 Number。所以 '5'+3 是 '53'，'5'-3 是 2。null 转数字是 0，undefined 是 NaN。数组参与运算先经 toString 转成逗号连接的字符串，所以 [1]+[2] 是 '12'，[1]-[2] 是 -1。
 
 ---
-
----
-
 <a id="FB-01-CA-B-008"></a>
 ### FB-01-CA-B-008：下面代码的输出是什么？（作用域遮蔽与参数提升）
 
@@ -2564,9 +2526,6 @@ undefined
 > foo 里 var x 声明提升到函数顶部，遮蔽了全局 x，所以第一行是 undefined，赋值后输出 2；函数内的 x 是局部绑定，全局仍是 1。bar 里形参 a 进入函数时已初始化为 10，体内重复的 var a 声明被忽略不会重置，所以先输出 10 再输出 3。如果换成 let，foo 第一行会因 TDZ 抛 ReferenceError。
 
 ---
-
----
-
 <a id="FB-01-CA-B-009"></a>
 ### FB-01-CA-B-009：下面代码的输出是什么？（闭包是否共享同一个变量）
 
@@ -2647,9 +2606,6 @@ console.log(fns[0](), fns[1](), fns[2]());
 > 每次调用 createCounters 都创建新的词法环境，a 和 b 的 count 各自独立，所以输出 2 和 0。而 var 循环里只有一个 i 绑定，三个函数闭包引用的是同一个 i 的引用而不是值快照，循环结束后 i 是 3，所以都返回 3。修复方法是把 var 换成 let 让每次迭代产生新绑定，或用 IIFE 传参。
 
 ---
-
----
-
 <a id="FB-01-CA-B-010"></a>
 ### FB-01-CA-B-010：下面代码的输出是什么？（this 的隐式绑定与绑定丢失）
 
@@ -2730,9 +2686,6 @@ undefined
 > user.greet() 隐式绑定输出 Tom；提取引用后单独调用 g() 丢失绑定，严格模式 this 是 undefined，访问属性抛 TypeError；obj2.g() 虽然函数来自 user，但隐式绑定看调用点，输出 Jerry；箭头函数没有自己的 this，继承定义处词法 this，对象字面量不构成作用域，所以输出 undefined。
 
 ---
-
----
-
 <a id="FB-01-CA-B-011"></a>
 ### FB-01-CA-B-011：下面代码的输出是什么？（原型属性遮蔽与属性检查）
 
@@ -2817,9 +2770,6 @@ true
 > 实例自有属性 name 遮蔽原型上的 name，所以先输出 Tom 和 hi Tom；delete 只删自有属性，之后沿原型链读到 proto。hasOwnProperty 只查自身所以是 false，in 运算符查整条原型链所以 name 和 sayHi 都是 true；p.constructor 也来自原型链，等于 Person。
 
 ---
-
----
-
 <a id="FB-01-CA-B-012"></a>
 ### FB-01-CA-B-012：下面代码的输出是什么？（ToPrimitive 与 valueOf / toString）
 
@@ -2907,9 +2857,6 @@ ToPrimitive 根据"提示"（hint）选择方法调用顺序：
 > 对象转原始值按提示走两条路：数字或默认提示先 valueOf 再 toString，字符串提示先 toString 再 valueOf，Symbol.toPrimitive 优先级最高。obj 的 valueOf 返回 42，所以 obj+1 是 43；模板字符串走 toString 得 'obj'。obj2 没有 valueOf，减法退化到 toString 得 '100' 再转数字。数组 toString 就是 join 逗号，所以 [1,2] 等于字符串 '1,2'。
 
 ---
-
----
-
 <a id="FB-01-SC-B-001"></a>
 ### FB-01-SC-B-001：商品列表点击任意按钮都提示最后一个商品，如何定位和修复？
 
@@ -3014,9 +2961,6 @@ document.body.appendChild(list);
 > 原因是 var 没有块级作用域，三次循环共享同一个 i，onclick 闭包捕获的是 i 的引用，点击时 i 已经是 3，访问 products[3] 越界。修复有三种：IIFE 把每轮的 i 传参创建独立作用域，兼容老代码；改用 let 让每次迭代产生新绑定，最简洁；或者用 dataset 加事件委托，只绑一个监听器，避免每轮一个闭包，长期最优。
 
 ---
-
----
-
 <a id="FB-01-SC-B-002"></a>
 ### FB-01-SC-B-002：类实例方法作为回调传入后 `this` 报 undefined，如何系统性修复？
 
@@ -3114,9 +3058,6 @@ onInput = (e) => { this.keyword = e.target.value; };
 > addEventListener 调用回调时 this 指向触发事件的 DOM 元素，所以方法里的 this 不是类实例，访问 this.history 抛 TypeError。修复：构造时 bind、注册处包箭头函数、或把方法定义为类字段箭头函数。取舍上 bind 保留原型方法可继承但易漏写，注册处包装解绑时拿不到同一引用，类字段一劳永逸但每实例一份拷贝且子类不能 super 调用。规范上建议纯事件回调统一用类字段箭头函数。
 
 ---
-
----
-
 <a id="FB-01-SC-B-003"></a>
 ### FB-01-SC-B-003：配置对象被下游函数悄悄修改引发串数据，如何防御？
 
@@ -3207,9 +3148,6 @@ function renderChart(option) {
 > 根因是对象是引用类型，传参传的是引用拷贝，函数内改属性直接改到同一块内存。防御要双侧做：调用方复用前深拷贝，推荐原生 structuredClone；组件库内部先克隆入参再修改，保持纯函数约定。浅拷贝不够因为嵌套数组仍共享。还可以用 Object.freeze 尽早暴露问题、TypeScript readonly 编译期拦截。大型高频场景可考虑结构共享方案控制拷贝成本。
 
 ---
-
----
-
 <a id="FB-01-SC-B-004"></a>
 ### FB-01-SC-B-004：引入第三方脚本后 `for...in` 遍历数组莫名多出一项，如何排查和根治？
 
@@ -3290,9 +3228,6 @@ for (const key in obj) {
 > 第三方 SDK 在 Array.prototype 上加了可枚举方法，for...in 会遍历原型链上所有可枚举属性，所以多出了 shuffle。数据本身没问题，问题在遍历方式。止血：数组改用下标循环或 for...of，for...of 走迭代器不受影响；对象遍历加 hasOwnProperty 过滤。根治：把补丁用 defineProperty 改成不可枚举、推动 SDK 升级，团队规范禁止数组用 for...in，CI 加防线。
 
 ---
-
----
-
 <a id="FB-01-CO-B-029"></a>
 ### FB-01-CO-B-029：宏任务和微任务分别有哪些常见成员？`queueMicrotask` 是做什么的？
 
@@ -3348,9 +3283,6 @@ setTimeout(() => console.log('macro'), 0);
 > 宏任务有 setTimeout、setInterval、I/O、script 整体；微任务有 Promise.then 回调、queueMicrotask、MutationObserver，Node 里还有 process.nextTick。事件循环每轮执行一个宏任务，然后清空整个微任务队列。queueMicrotask 就是手动注册一个微任务，等价于 Promise.resolve().then，但更语义化。
 
 ---
-
----
-
 <a id="FB-01-CO-B-030"></a>
 ### FB-01-CO-B-030：为什么说 Promise 的状态是不可逆的？executor 中多次调用 resolve 会怎样？
 
@@ -3420,9 +3352,6 @@ p.then(
 > Promise 只有 pending、fulfilled、rejected 三个状态，且只能从 pending 单向流转到 fulfilled 或 rejected。一旦 settled 就锁定，executor 里多次调用 resolve 或 reject 只有第一次生效，其余被静默忽略。这样保证 then 回调最多执行一次，结果可以被安全地多处订阅和缓存。
 
 ---
-
----
-
 <a id="FB-01-CO-B-031"></a>
 ### FB-01-CO-B-031：async 函数的返回值是什么？`return` 一个普通值会发生什么？
 
@@ -3488,9 +3417,6 @@ f4().then(v => console.log(v));            // undefined
 > async 函数永远返回 Promise。return 普通值得到 fulfilled 的 Promise；return 一个 Promise 时外层跟随它的状态而不是包两层；throw 得到 rejected；不写 return 得到值为 undefined 的 fulfilled Promise。所以调用 async 函数必须 await 或 then，否则拿到的是 Promise 本身。
 
 ---
-
----
-
 <a id="FB-01-CO-B-032"></a>
 ### FB-01-CO-B-032：`Promise.prototype.finally` 有什么作用？它的回调返回值会影响链式结果吗？
 
@@ -3562,9 +3488,6 @@ Promise.resolve('ok')
 > finally 无论成功失败都会执行，回调不接收参数，返回值被忽略，原来的结果或错误会原样透传给后面的 then 或 catch。唯一的例外是 finally 回调里自己抛错或返回 rejected Promise，链会以这个新错误失败。常用来做关闭 loading 这类清理工作。
 
 ---
-
----
-
 <a id="FB-01-CO-B-033"></a>
 ### FB-01-CO-B-033：Generator 函数的基本用法是什么？`next()` 的返回值结构是什么？
 
@@ -3630,9 +3553,6 @@ console.log(it.next());  // { value: undefined, done: true }
 > function* 声明的函数调用后不执行，返回一个生成器对象。每次调 next()，函数体执行到下一个 yield 暂停，返回 { value, done }；done 为 true 时表示函数 return 或执行完毕。生成器对象可直接 for...of，但拿不到 return 的值。常用于惰性序列和手动控制迭代。
 
 ---
-
----
-
 <a id="FB-01-CO-B-034"></a>
 ### FB-01-CO-B-034：`await` 后面可以跟非 Promise 值吗？会发生什么？
 
@@ -3706,8 +3626,6 @@ console.log('C');
 > await 可以跟任意值：普通值会被 Promise.resolve 包装，Promise 会跟随状态，thenable 会被调用 then 方法解开。重点是即使 await 一个普通值，后面的代码也不会同步执行，而是进入微任务队列异步恢复，所以 await 42 后面的 log 会晚于同步代码执行。
 
 ---
----
-
 <a id="FB-01-CA-B-013"></a>
 ### FB-01-CA-B-013：下面代码的输出顺序是什么？（await 让出微任务）
 
@@ -3779,9 +3697,6 @@ foo end
 > 输出是 script start、foo start、script end、foo end。关键是 async 函数在第一个 await 之前的代码同步执行，await 之后的部分被放进微任务队列，等同步代码跑完才恢复。一句话：await 把函数切成两段，前段同步、后段微任务。
 
 ---
-
----
-
 <a id="FB-01-CA-B-014"></a>
 ### FB-01-CA-B-014：下面代码的输出是什么？（Promise 链上 finally 的透传行为）
 
@@ -3853,9 +3768,6 @@ catch: bad
 > 输出依次是 finally-1、finally-2、then: ok、catch: bad。finally 的回调不接收参数、返回值被忽略，链上的值或错误原样透传，所以第一条链 then 拿到 ok，第二条链错误穿过 finally 被 catch 捕获。两条链之间按微任务注册顺序交错执行。
 
 ---
-
----
-
 <a id="FB-01-CA-B-015"></a>
 ### FB-01-CA-B-015：下面代码的输出是什么？（Promise 的 executor 是同步执行的）
 
@@ -3929,9 +3841,6 @@ then: done
 > 输出 start、executor、after resolve、end、then: done。new Promise 的 executor 是同步执行的，resolve 也不会中断它，所以前两行在构造时就输出；then 只是注册回调，回调进微任务队列，等同步代码 end 输出后才执行。
 
 ---
-
----
-
 <a id="FB-01-CA-B-016"></a>
 ### FB-01-CA-B-016：下面代码的输出是什么？（then 链上的值传递与穿透）
 
@@ -4005,9 +3914,6 @@ C: 10
 > 输出 A: 1、B: undefined、D: 7、C: 10。规则有两条：每个 then 的返回值决定下一个 then 的输入，不显式 return 就是 undefined，所以 B 拿到 undefined；then 不传回调时值会原样穿透，所以第二条链拿到 7。另外两条链的回调在同一微任务队列交错执行，B 返回 10 后 C 排在已入队的 D 后面，所以 D 先于 C 输出。
 
 ---
-
----
-
 <a id="FB-01-CA-B-017"></a>
 ### FB-01-CA-B-017：下面的 `try/catch` 能捕获到错误吗？输出是什么？（异步错误的捕获边界）
 
@@ -4084,8 +3990,6 @@ main();
 > 片段 1 捕获不到：then 回调在未来的微任务里执行，外层 try 的调用栈早已退出，throw 被 Promise 转化为 rejected 状态，最终变成 unhandled rejection。片段 2 能捕获：await 会把 rejected 的错误在当前断点重新抛出，等价于同步异常。所以 Promise 链要用 .catch 收尾，async 代码用 try/catch 包住 await。
 
 ---
----
-
 <a id="FB-01-SC-B-005"></a>
 ### FB-01-SC-B-005：页面初始化需要调用三个接口：先登录拿 token，再用 token 查用户信息，最后按用户 ID 拉订单列表。你会怎么组织这段异步代码？
 
@@ -4165,9 +4069,6 @@ const orders = await getOrders(user.id).catch((err) => {
 > 有依赖的就用 async/await 顺序写，try/catch 统一兜底；发现无依赖的接口改成 Promise.all 并行，总耗时从求和变取最大；某个模块允许失败时用 allSettled 或单请求 catch 降级，保证局部失败不拖垮整页。loading 统一在 finally 里关闭。
 
 ---
-
----
-
 <a id="FB-01-SC-B-006"></a>
 ### FB-01-SC-B-006：上传文件后后端异步转码，前端需要轮询任务状态直到完成。请设计这个轮询逻辑。
 
@@ -4237,9 +4138,6 @@ async function pollTask(taskId, { interval = 2000, timeout = 60000 } = {}) {
 > 用 async 函数加 while 循环：每次 await 查询，成功 return、失败 throw，否则 sleep 两秒再下一轮，超过 deadline 抛超时。不用 setInterval 是因为它不管上一次请求是否结束，弱网下请求会重叠乱序，而且清理点分散容易泄漏。可以再加指数退避和页面隐藏时暂停。
 
 ---
-
----
-
 <a id="FB-01-SC-B-007"></a>
 ### FB-01-SC-B-007：如何给任意一个接口请求加上 5 秒超时控制？
 
@@ -4322,8 +4220,6 @@ abort 后 fetch 会以 `AbortError` reject，浏览器会真正断开连接、�
 > 用 Promise.race 或手动包装一个 setTimeout reject 即可实现 5 秒超时。但要明确：超时只是放弃等待，原请求还在跑；真正取消要用 AbortController，abort 后 fetch 以 AbortError reject 并断开连接，新项目可以直接用 AbortSignal.timeout。工程上应把超时和取消封装进统一请求层。
 
 ---
----
-
 <a id="FB-01-CD-B-005"></a>
 ### FB-01-CD-B-005：手写一个 promisify 函数，把回调风格（error-first）的函数转换成返回 Promise 的函数。
 
@@ -4397,9 +4293,6 @@ readConfigAsync('').catch((e) => console.log(e.message)); // path required
 > 返回一个普通函数，内部 new Promise，把原函数用 call 绑定 this 调用，参数末尾追加 error-first 回调：有 err 就 reject，否则 resolve data。两个易错点：包装函数不能是箭头函数否则 this 丢失；err 分支不能漏。Node 里的 util.promisify 就是这个思路，还支持多回调值和 custom 自定义。
 
 ---
-
----
-
 <a id="FB-01-CO-B-035"></a>
 ### FB-01-CO-B-035：可选链 `?.` 和空值合并 `??` 是什么？和 `||` 有什么区别？
 
@@ -4469,9 +4362,6 @@ api.fetch?.();       // 方法存在才调用
 > `?.` 在左边是 null 或 undefined 时直接短路返回 undefined，不会抛错；`??` 只在左边是 null/undefined 时取右值，而 `||` 会把 0、空串、false 这些 falsy 值也替换掉。所以给配置项设默认值用 `??`，做真假判断用 `||`，深层取值用 `?.`，但别用它掩盖接口约定问题。
 
 ---
-
----
-
 <a id="FB-01-CO-B-036"></a>
 ### FB-01-CO-B-036：逻辑赋值运算符 `&&=`、`||=`、`??=` 是什么？有哪些实际用途？
 
@@ -4550,9 +4440,6 @@ opts.debug &&= !isProd;                        // 生产环境强制关闭 debug
 > 三个运算符分别是"与赋值、或赋值、空值赋值"：`a &&= b` 是 a 为真才赋 b，`a ||= b` 是 a 为 falsy 才赋 b，`a ??= b` 只在 a 是 null/undefined 时赋 b，且都有短路，右值只在真正赋值时才求值。最常用的是 `??=` 做惰性初始化和补默认配置，比如 `obj.cache ??= new Map()`。
 
 ---
-
----
-
 <a id="FB-01-CO-B-037"></a>
 ### FB-01-CO-B-037：`Array.prototype.at()` 和 `String.prototype.at()` 解决了什么问题？
 
@@ -4617,9 +4504,6 @@ arr.at(5);   // undefined
 > `at()` 是 ES2022 给数组和字符串加的索引方法，核心能力就是支持负数索引：`arr.at(-1)` 直接拿最后一个元素，不用再写 `arr[arr.length-1]`。越界返回 undefined 不抛错。要注意 `arr[-1]` 其实是访问属性名 "-1"，永远拿不到倒数元素；另外字符串上它是按 UTF-16 码元取的，对 emoji 这类代理对字符要小心。
 
 ---
-
----
-
 <a id="FB-01-CO-B-038"></a>
 ### FB-01-CO-B-038：BigInt 是什么？它和 Number 混用时有哪些坑？
 
@@ -4684,9 +4568,6 @@ JSON.stringify({ id: id.toString() }); // 序列化成字符串传输
 > BigInt 是 ES2020 加的原始类型，表示任意精度整数，解决 Number 只能安全表示 2^53 以内整数的问题，典型场景是后端雪花 ID。写法是数字加 n 或 BigInt()。混用有三个坑：算术运算不能和 Number 混算会抛 TypeError；比较可以混，`1n == 1` 为 true 但 `===` 为 false；JSON.stringify 遇到 BigInt 直接抛错，所以大整数在接口边界统一用字符串传输，进内存再转。
 
 ---
-
----
-
 <a id="FB-01-CO-B-039"></a>
 ### FB-01-CO-B-039：`Intl.NumberFormat` 有哪些常用格式化能力？
 
@@ -4762,9 +4643,6 @@ new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits
 > `Intl.NumberFormat` 是原生数字本地化格式化器，传 locale 和 options 创建实例再 format。常用四类：千分位、货币（`style:'currency'` 加币种，小数位自动按币种定）、百分比（`style:'percent'`，注意传的是比率，0.12 输出 12%）、紧凑记数（`notation:'compact'`，中文输出"1.2万"）。两个工程要点：实例要缓存复用，它不做汇率换算只做展示。
 
 ---
-
----
-
 <a id="FB-01-CO-B-040"></a>
 ### FB-01-CO-B-040：`Intl.DateTimeFormat` 如何本地化格式化日期？`dateStyle`/`timeStyle` 怎么用？
 
@@ -4837,9 +4715,6 @@ new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short', time
 > `Intl.DateTimeFormat` 传 locale 和 options 创建格式化器。两种配置方式：`dateStyle`/`timeStyle` 四档预设（full/long/medium/short），最贴合本地习惯；或者逐项传 year、month、day 等字段——两种方式互斥，混用会抛 TypeError。时区用 `timeZone` 传 IANA 名称，不传就是运行环境默认时区。它比手写字符串拼接强在字段顺序和分隔符自动随 locale 适配，工程上记得缓存实例、需要分段渲染用 formatToParts。
 
 ---
-
----
-
 <a id="FB-01-CO-B-041"></a>
 ### FB-01-CO-B-041：正则的命名捕获组是什么？在 `match`/`replace` 中怎么用？
 
@@ -4915,9 +4790,6 @@ m2.groups.a; // undefined
 > 命名捕获组是 ES2018 的语法，写法 `(?<name>...)`，匹配结果通过 `m.groups.name` 按名取值，`replace` 里用 `$<name>` 引用。它解决数字编号两大痛点：分组一增删 `$2`、`$3` 全错位，而且可读性差。注意点：替换字符串里必须带尖括号写 `$<name>`；未匹配的分组值是 undefined；`replace` 回调里 groups 是最后一个参数。
 
 ---
-
----
-
 <a id="FB-01-CO-B-042"></a>
 ### FB-01-CO-B-042：`String.prototype.matchAll` 和 `match` 有什么区别？
 
@@ -4989,9 +4861,6 @@ results[1].index;        // 3
 > `match` 带 g 只返回匹配子串的数组，分组和位置信息全丢；不带 g 只返回第一个匹配的完整信息。`matchAll` 返回每次匹配的完整结果迭代器——子串、数字分组、命名分组、index 都有，而且强制要求 g 标志，否则抛 TypeError。它内部克隆正则迭代，不污染原正则的 lastIndex。选型：只要子串列表用 match，要结构化提取用 matchAll，注意返回的是迭代器要展开才能用数组方法。
 
 ---
-
----
-
 <a id="FB-01-CA-B-018"></a>
 ### FB-01-CA-B-018：下面代码的输出是什么？（`??` 与 `||` 的区别）
 
@@ -5071,9 +4940,6 @@ info
 > 六行输出依次是 0、3、空字符串、'默认'、'auto'、'info'。关键区别：`??` 只认 null 和 undefined，所以 0 和空串都原样保留；`||` 认所有 falsy 值，所以 0 被换成 3、空串被换成'默认'。工程结论：重试次数、可清空文本这类 0 和空串是合法值的场景，必须用 `??` 设默认值。
 
 ---
-
----
-
 <a id="FB-01-CA-B-019"></a>
 ### FB-01-CA-B-019：下面代码的输出是什么？（正则 `g` 标志与 `lastIndex` 副作用）
 
@@ -5166,9 +5032,6 @@ false
 > 输出是 true、1、false、0、true、1、false。带 g 标志的正则是有状态的，test 从 lastIndex 往后匹配：第一次从 0 匹配到 a，lastIndex 变 1；第二次从 1 开始找不到返回 false，失败后 lastIndex 重置为 0；第三次又从 0 匹配成功。所以同一个 g 正则反复 test 会 true/false 交替。规避：纯判断别加 g，遍历匹配用 matchAll。
 
 ---
-
----
-
 <a id="FB-01-CA-B-020"></a>
 ### FB-01-CA-B-020：下面代码的输出是什么？（Proxy 的 get 拦截与默认值）
 
@@ -5246,9 +5109,6 @@ false
 > 输出是 1、'(未定义：b)'、true、false、1。关键点：只定义了 get trap，所以只有属性读取被拦截，dict.b 读到默认值字符串；但 `in` 走的是 has trap、`Object.keys` 走 ownKeys trap，都没定义就直接转发到 target，所以 b 依然"不存在"，keys 只有 a。这说明 Proxy 拦截是按操作类型分的，写一个 get 不会让对象在所有语义上都有这个键。
 
 ---
-
----
-
 <a id="FB-01-CA-B-021"></a>
 ### FB-01-CA-B-021：下面代码的输出是什么？（`Promise.allSettled` 与 `Promise.all`）
 
@@ -5323,9 +5183,6 @@ all fail: boom
 > 输出是 'fulfilled 42'、'rejected boom'、'all fail: boom'。`allSettled` 是 ES2020 的，永不 reject，等全部落定后返回 `{status, value/reason}` 数组；`Promise.all` 任一失败立即短路 reject。所以批量任务要"成败都要结果"用 allSettled，资源缺一不可用 all。另外 any 是取第一个成功、全败抛 AggregateError，race 是取第一个落定。
 
 ---
-
----
-
 <a id="FB-01-CA-B-022"></a>
 ### FB-01-CA-B-022：下面代码的输出是什么？（`Intl.NumberFormat` 货币与紧凑记数）
 
@@ -5402,9 +5259,6 @@ JP¥100
 > 输出依次是 '¥12,345.60'、'JP¥100'、'12K'、'1.2万'、'-¥0.50'。两个核心规则：货币小数位由币种决定——人民币 2 位所以补零，日元 0 位所以 99.5 四舍五入成 100；紧凑记数的单位随 locale 走，英文是 K/M/B，中文是万/亿。这些规则都来自 CLDR 数据库，所以不要用正则手写货币格式化，也记得缓存格式化器实例。
 
 ---
-
----
-
 <a id="FB-01-SC-B-008"></a>
 ### FB-01-SC-B-008：多语言电商页面：如何用 Intl API 统一处理价格、日期、数字的本地化展示？
 
@@ -5473,9 +5327,6 @@ priceFormatter('zh-CN', 'CNY').format(99.5); // "¥99.50"
 > 方案核心是一个缓存 Intl 实例的薄封装层。三个原则：币种以后端下发字段为准、不从 locale 猜；数据边界保持原始值——价格是字符串或最小单位整数避免浮点误差，日期是 ISO 字符串——只在渲染层用 Intl 格式化；价格用 NumberFormat 的 currency、日期用 DateTimeFormat 加用户本地时区、销量用 compact 记数。工程上注意两点：Intl 实例创建贵要缓存，SSR 时 Node 要 full-icu 且时区要和客户端一致避免 hydration 不匹配。
 
 ---
-
----
-
 <a id="FB-01-SC-B-009"></a>
 ### FB-01-SC-B-009：如何用正则对日志中的手机号/身份证做脱敏？给出方案与注意事项。
 
@@ -5627,9 +5478,6 @@ const nextId = () => Math.random();
 > 纯函数有两个条件：相同输入永远得到相同输出，并且没有副作用——不改外部变量、不改参数、不发请求。引用透明指的是函数调用可以直接被它的结果替换而不影响程序行为，所以纯函数可以被安全地缓存、测试和组合。像修改入参数组、依赖外部变量、用 Math.random，这些都不是纯函数。
 
 ---
-
----
-
 <a id="FB-01-CA-B-023"></a>
 ### FB-01-CA-B-023：下面代码的输出是什么？为什么 `try/catch` 捕获不到这两个错误？
 
@@ -5722,9 +5570,6 @@ Promise.reject(new Error('promise boom')).catch(e => console.log('caught2:', e.m
 > 输出是先打 done，然后两个错误都变成未捕获异常，catch 都不执行。因为 try/catch 只能捕获同一次同步执行栈里的异常：setTimeout 回调在下一轮宏任务重新入栈，外层 try 早没了；Promise.reject 只是标记拒绝，要 catch 或 await 消费。修复就是把 try 放进回调内部，或给 Promise 挂 .catch，全局兜底用 error 和 unhandledrejection 事件。
 
 ---
-
----
-
 <a id="FB-01-CO-B-044"></a>
 ### FB-01-CO-B-044：`throw` 可以抛出任意值吗？为什么应该抛 `Error` 对象而不是字符串？
 
@@ -5793,9 +5638,6 @@ throw new TypeError('id must be a number');
 > throw 语法上可以抛任意值，包括字符串和 null，但应该始终抛 Error 实例：Error 构造时自动记录 stack 调用栈，字符串没有定位信息；Error 支持 instanceof 分类；下游和监控 SDK 都按 err.message、err.name、err.stack 的统一约定消费，抛字符串会让这些全部失效。
 
 ---
-
----
-
 <a id="FB-01-CO-B-045"></a>
 ### FB-01-CO-B-045：JavaScript 中的栈内存和堆内存分别存什么？
 
@@ -5853,9 +5695,6 @@ function greet(name) {        // name（原始值）在栈帧
 > 栈是函数调用栈，存局部变量、参数和指向堆对象的引用，分配释放就是移动栈指针，很快但容量小，递归太深就栈溢出。堆存对象本体，由 GC 按可达性回收。关键细节是：被闭包捕获的变量会被提升到堆上的 context 对象，所以"原始值一定在栈"只是直觉说法，不是规范。
 
 ---
-
----
-
 <a id="FB-01-CO-B-046"></a>
 ### FB-01-CO-B-046：`performance.now()` 和 `Date.now()` 有什么区别？测性能应该用哪个？
 
@@ -5915,8 +5754,6 @@ console.log((performance.now() - t0).toFixed(3), 'ms');
 > Date.now 返回系统时钟的 Unix 毫秒时间戳，会被 NTP 校时和用户改时间影响而回拨；performance.now 是单调时钟，只增不减，还是亚毫秒精度的浮点数。所以测耗时一律用 performance.now，避免校时导致负耗时或精度不够；Date.now 适合记录事件发生的绝对时刻，两者不能混着做减法。
 
 ---
----
-
 <a id="FB-01-PE-B-001"></a>
 ### FB-01-PE-B-001：为什么"测一次耗时"的结果不靠谱？正确的微基准测量姿势是什么？
 
@@ -5989,9 +5826,6 @@ function bench(fn, iterations = 10000) {
 > 单次测量有四个坑：JIT 没预热时第一次最慢；GC 和系统调度造成抖动；返回值没消费会被死代码消除，测出 0ms；太快操作低于计时精度。正确做法是先跑一千次预热，再多轮批量采样取中位数，循环里把返回值赋给外部变量防止被优化掉，两个方案要交替执行保证环境一致。
 
 ---
-
----
-
 <a id="FB-01-CA-B-024"></a>
 ### FB-01-CA-B-024：下面位运算代码的输出是什么？
 
@@ -6067,9 +5901,6 @@ console.log(-8 >>> 2);
 > 输出依次是 1、7、6、-6、8、-2、1073741822。~5 是 -6 因为取反等于 -(x+1)；1 左移 3 位是乘 2 的 3 次方得 8。>> 是算术右移保留符号，-8 右移还是负数；>>> 是逻辑右移，先把 -8 当 32 位无符号数再补零，所以变成 1073741822 这样的大正数。
 
 ---
-
----
-
 <a id="FB-01-CO-B-047"></a>
 ### FB-01-CO-B-047：为什么 JavaScript 的位运算会先把操作数转换成 32 位有符号整数？
 
@@ -6133,9 +5964,6 @@ NaN | 0;              // 0：NaN 转 Int32 为 0
 > 规范规定位运算前操作数先经 ToInt32 转成 32 位整数：先 ToNumber 再截断小数，然后对 2 的 32 次方取模。所以 2³² 按位或 0 变成 0，2³¹ 变成 -2147483648，x|0 和 ~~x 取整只对 32 位范围有效。超出范围的大数要用 BigInt，它有自己的位运算符且不截断，但不能和 number 混算。
 
 ---
-
----
-
 <a id="FB-01-CA-B-025"></a>
 ### FB-01-CA-B-025：下面位运算应用代码的输出是什么？
 
@@ -6213,9 +6041,6 @@ false
 > 输出是 true、false、7、1、3 -3、-2147483648。权限掩码口诀：加用按位或，查用按位与，删用与上取反掩码。~~ 是向零截断取整，负数是 -3 不是 -4。最后一行 2 的 31 次方经 ToInt32 环绕成最小负数，说明位运算技巧只在 32 位范围内安全。
 
 ---
-
----
-
 <a id="FB-01-CO-B-048"></a>
 ### FB-01-CO-B-048：Web Worker 是什么？它和主线程之间有哪些通信方式？
 
@@ -6282,9 +6107,6 @@ Web Worker 让 JS 在**独立于主线程的后台线程**中运行，用于把 
 > Web Worker 是独立后台线程，把 CPU 密集计算移出主线程防止卡顿。它不能访问 DOM 和 window，全局对象是 self，但可以用 fetch、IndexedDB、importScripts。和主线程不共享对象，通信主要靠 postMessage 双向消息，数据默认结构化克隆拷贝；高频场景用 MessageChannel、BroadcastChannel，或者 SharedArrayBuffer 加 Atomics 共享内存。
 
 ---
-
----
-
 <a id="FB-01-CA-B-026"></a>
 ### FB-01-CA-B-026：下面代码的输出顺序是什么？（Promise.then 链与多个 setTimeout）
 
@@ -6356,9 +6178,6 @@ D
 > 先同步输出 E；两个 setTimeout 进宏任务队列，先 A 后 D；Promise 的第一个 then 进微任务队列。同步执行完先清微任务，输出 B，链上的第二个 then 随后也在本轮微任务中执行，输出 C；微任务清空后再依次执行宏任务 A、D。所以是 E、B、C、A、D。
 
 ---
-
----
-
 <a id="FB-01-CA-B-027"></a>
 ### FB-01-CA-B-027：下面代码的输出顺序是什么？（async 函数与 await 普通值）
 
@@ -6431,9 +6250,6 @@ foo end
 > 输出 start、foo start、end、foo end。foo() 调用后函数体先同步执行到第一个 await，打印 foo start；await 把后面的代码挂为微任务并让出主线程，外层继续打印 end；同步代码结束后清微任务，恢复 foo，打印 foo end。
 
 ---
-
----
-
 <a id="FB-01-CA-B-028"></a>
 ### FB-01-CA-B-028：下面代码的输出顺序是什么？（Promise executor 同步性与 finally）
 
@@ -6510,9 +6326,6 @@ console.log('6');
 > 输出 1、2、3、6、4 ok、5。new Promise 的 executor 同步执行，先打 2，resolve 不会中断它，接着打 3；then 回调进微任务；外层继续打 6；清微任务时 then 输出 4 ok，链上 Promise 兑现后 finally 再输出 5。
 
 ---
-
----
-
 <a id="FB-01-CP-B-005"></a>
 ### FB-01-CP-B-005：宏任务里再注册宏任务和微任务，输出顺序是什么？
 
@@ -6586,9 +6399,6 @@ t2
 > 输出 sync、t1、p1、t3、t2。t1 先注册先执行，执行时注册的 p1 是微任务，t1 一结束立刻清微任务输出 p1；t1 里注册的 t2 是宏任务，只能排到队尾，晚于先注册的 t3。规则就是：每跑完一个宏任务，清空全部微任务，再取下一个宏任务。
 
 ---
-
----
-
 <a id="FB-01-CA-B-029"></a>
 ### FB-01-CA-B-029：下面代码的输出是什么？（方法赋值给变量后 this 丢失）
 
@@ -6662,9 +6472,6 @@ undefined
 > 输出 42、undefined、100。obj.getCount() 是隐式绑定，this 是 obj；把方法赋给 fn 只复制了函数引用，fn() 独立调用走默认绑定，this 指向全局对象，全局没有 count 所以是 undefined；fn.call({count:100}) 显式指定 this，返回 100。this 看调用方式，不看函数从哪来。
 
 ---
-
----
-
 <a id="FB-01-CA-B-030"></a>
 ### FB-01-CA-B-030：下面代码的输出是什么？（解构出来的两个函数共享同一个闭包）
 
@@ -6740,9 +6547,6 @@ console.log(a());
 > 输出 1、2、3。数组里两个元素是同一个 inc 函数引用，解构出来的 a、b 共享同一个闭包环境，count 只有一份：a() 变 1，b() 变 2，a() 再变 3。想拿到独立计数，得再调一次 createCounters 生成新的词法环境。
 
 ---
-
----
-
 <a id="FB-01-CA-B-031"></a>
 ### FB-01-CA-B-031：下面代码的输出是什么？（对象字面量里的箭头函数方法）
 
@@ -6812,9 +6616,6 @@ undefined
 > 输出 undefined、10。对象字面量不产生 this 作用域，getValue 是箭头函数，this 在定义时词法捕获的是顶层 this，不是 obj，顶层没有 value 所以是 undefined；getValue2 是普通方法，obj 调用走隐式绑定，输出 10。箭头函数的 this 不能被调用方式或 bind 改变。
 
 ---
-
----
-
 <a id="FB-01-CP-B-006"></a>
 ### FB-01-CP-B-006：四种 this 绑定方式混用，逐行判断输出
 
@@ -6889,9 +6690,6 @@ B
 > 输出 undefined、A、B、B。show() 独立调用走默认绑定，全局没有 label；a.show() 隐式绑定到 a；show.call(b) 显式绑定到 b；bind(b) 生成硬绑定函数，之后再用 call(a) 也改不动，所以还是 B。优先级是 new 大于显式绑定，显式大于隐式，隐式大于默认。
 
 ---
-
----
-
 <a id="FB-01-CA-B-032"></a>
 ### FB-01-CA-B-032：下面代码的输出是什么？（`+` 运算符的字符串拼接陷阱）
 
@@ -6960,9 +6758,6 @@ console.log(true + 1);
 > 输出 '33'、'123'、'123'、'64'、2。加号从左到右算，每一步单独判断：两侧都是数字就做加法，出现字符串就改成拼接。1+2+'3' 先加成 3 再拼成 '33'；'1'+2+3 从头到尾都在拼接；true+1 没有字符串，true 转 1，结果是数字 2。
 
 ---
-
----
-
 <a id="FB-01-CA-B-033"></a>
 ### FB-01-CA-B-033：下面代码的输出是什么？（`==` 的 falsy 值与引用比较陷阱）
 
@@ -7041,9 +6836,6 @@ false
 > 依次是 true、true、false、true、false、true、true、false。要点三条：和数字或布尔比较时字符串一律转数字，所以 '0'==false、0==' '、0=='' 都成立；两侧都是字符串就直接比内容，'' 不等于 '0'；'false' 转数字是 NaN，所以 false=='false' 不成立；两个对象用 == 比的是引用，{}=={} 是 false。
 
 ---
-
----
-
 <a id="FB-01-CA-B-034"></a>
 ### FB-01-CA-B-034：下面代码的输出是什么？（typeof 判断系列）
 
@@ -7114,9 +6906,6 @@ string
 > 输出 object、undefined、number、object、function、string。typeof null 是 object 属于历史 bug：最早的引擎用类型标签判断，null 的表示碰巧和对象标签撞车，为了兼容一直保留。NaN 仍是 number；数组 typeof 不细分，得用 Array.isArray；typeof typeof 123 里层得到字符串 'number'，外层对字符串再 typeof，恒为 string。
 
 ---
-
----
-
 <a id="FB-01-CA-B-035"></a>
 ### FB-01-CA-B-035：下面代码的输出是什么？（var 提升遮蔽外层变量）
 
@@ -7195,9 +6984,6 @@ undefined
 > 输出 undefined、undefined、undefined、10。全局的 var a 提升但先未赋值，第一行是 undefined。函数 f 里的 var a 即使写在 if(false) 里，也提升到函数顶部，造出一个局部 a 遮蔽全局，所以 f 里两行都是局部 a 的 undefined；if 不执行，局部 a 从未赋值，全局 a 始终是 10。
 
 ---
-
----
-
 <a id="FB-01-CP-B-007"></a>
 ### FB-01-CP-B-007：默认参数里也有暂时性死区——找出这段代码里的两处错误并解释
 
@@ -7278,9 +7064,6 @@ ReferenceError
 > 输出 ReferenceError、3、ReferenceError。默认参数从左到右求值，f 里 a 的默认值引用右边还没初始化的 b，命中参数作用域的 TDZ；g 里 b 引用左边的 a 是合法的，得 3。let x = x ?? 1 是在初始化表达式里引用自己，照样 TDZ 抛错，?? 只能兜底 null 和 undefined，兜不住 ReferenceError；换成 var 才是 1。
 
 ---
-
----
-
 <a id="FB-01-CA-B-036"></a>
 ### FB-01-CA-B-036：下面代码的输出是什么？（原型属性与自有属性的区分）
 
@@ -7359,9 +7142,6 @@ true
 > 输出 dog、animal、true、false、true、true。name 是实例自有属性；species 挂在 Animal.prototype 上，读取沿原型链能找到，但 hasOwnProperty 只认自有，所以是 false。instanceof 检查的是构造函数的 prototype 在不在实例的原型链上，Animal 和 Object 都在，两个都是 true。
 
 ---
-
----
-
 <a id="FB-01-CA-B-037"></a>
 ### FB-01-CA-B-037：下面代码的输出是什么？（Object.create 与原型指向判断）
 
@@ -7561,11 +7341,11 @@ Promise.resolve(1)
 
 ---
 
-<a id="FB-01-CD-A-007"></a>
+<a id="FB-01-CD-A-003"></a>
 
 ---
 
-## 进阶题（112 道）{#advanced}
+## 进阶题（111 道）{#advanced}
 
 <a id="FB-01-CD-A-001"></a>
 ### FB-01-CD-A-001：手写 `call`、`apply`、`bind`。
@@ -8173,10 +7953,6 @@ console.log(user[id]); // 123
 > 创建唯一属性键：避免属性名冲突。 定义迭代协议：Symbol.iterator、Symbol.asyncIterator。 内置 Symbol 方法：Symbol.toPrimitive、Symbol.toStringTag、Symbol.hasInstance。 模拟私有属性：虽然不完全私有，但难以被常规枚举访问。
 
 ---
-
-
----
-
 <a id="FB-01-CO-A-005"></a>
 ### FB-01-CO-A-005：`Map`、`Set`、`WeakMap`、`WeakSet` 的区别和使用场景是什么？
 
@@ -9474,9 +9250,6 @@ run();
 > 词法作用域由定义位置决定变量查找，动态作用域沿调用栈查找；JavaScript 是词法作用域，内层函数永远看不到调用者的局部变量。this 看起来像动态作用域是因为它的值由调用点决定，但 this 本质是每次调用传入的隐式参数，和作用域链是两套机制。箭头函数没有自己的 this，沿词法作用域捕获外层 this，相当于把 this 词法化。eval 和 with 会破坏词法作用域，所以严格模式禁用。
 
 ---
-
----
-
 <a id="FB-01-CO-A-019"></a>
 ### FB-01-CO-A-019：执行上下文、词法环境和变量环境分别是什么？它们如何解释提升和 TDZ？
 
@@ -9540,9 +9313,6 @@ let b = 2;
 > 执行上下文是运行期环境对象，内含变量环境和词法环境：变量环境存 var 和函数声明，词法环境存 let、const、参数等。创建阶段 var 绑定初始化为 undefined、函数声明完整初始化、let 和 const 只创建绑定不初始化；执行阶段才赋值。访问未初始化绑定抛 ReferenceError，这段窗口就是 TDZ。所以准确说法是 let 也建立了绑定只是未初始化，而不是完全不提升。
 
 ---
-
----
-
 <a id="FB-01-CO-A-020"></a>
 ### FB-01-CO-A-020：闭包在内存中是如何表示的？V8 对闭包有哪些优化？为什么闭包会被认为"容易泄漏"？
 
@@ -9606,9 +9376,6 @@ function make() {
 > 规范上函数持有 [[Environment]] 指向定义时的词法环境记录，闭包捕获的是整个环境的引用，同一环境的多个闭包共享它。V8 会把被闭包引用的变量提升到堆上的 Context 对象，未引用的留在栈上；调试器打开或存在间接 eval 时优化会变保守。闭包被认为容易泄漏是因为环境共享导致连带保留——一个闭包活着，整份环境都活着，加上被存进全局缓存、定时器等长寿命容器。排查用 Heap Snapshot 过滤 Context。
 
 ---
-
----
-
 <a id="FB-01-CO-A-021"></a>
 ### FB-01-CO-A-021：什么是硬绑定和软绑定？多次 `bind` 的结果是什么？
 
@@ -9691,9 +9458,6 @@ g.call({ x: 2 });     // 2 —— 调用方显式 this 生效
 > bind 是硬绑定：一旦指定 this，之后的 call、apply、再次 bind 都无法改变，多次 bind 以第一次为准但参数会叠加；唯一例外是 new 调用，此时 this 指向新实例。软绑定是提供默认 this 但尊重调用方显式指定的模式，实现时判断 this 是否为空或全局对象来决定用默认值还是调用方的值。硬绑定用于事件回调防丢失，软绑定用于需要兜底上下文的库 API。
 
 ---
-
----
-
 <a id="FB-01-CO-A-022"></a>
 ### FB-01-CO-A-022：`Object.create(null)` 和 `{}` 有什么区别？什么时候应该用空原型对象？
 
@@ -9763,9 +9527,6 @@ Object.getPrototypeOf(b); // null
 > 普通对象字面量的原型是 Object.prototype，自带 hasOwnProperty、toString 等继承属性；Object.create(null) 原型为 null，是纯净字典。适合以任意字符串、特别是用户输入作为 key 的场景：toString、constructor 不会预先存在，__proto__ 赋值是普通属性而不是触发原型 setter，还能避免 hasOwnProperty 被覆盖。代价是失去继承方法、序列化要自理；语义化的任意 key 字典也可以考虑 Map。
 
 ---
-
----
-
 <a id="FB-01-CO-A-023"></a>
 ### FB-01-CO-A-023：`instanceof` 的原理是什么？如何手写实现？`Symbol.hasInstance` 有什么作用？
 
@@ -9852,9 +9613,6 @@ class EvenNumber {
 > instanceof 检查右侧构造函数的 prototype 是否在左侧对象的原型链上，与是否由它 new 出来无关；手写实现就是循环 Object.getPrototypeOf 直到 null。因此改写构造函数的 prototype 后旧实例判定变 false，跨 iframe 也会失效，库代码用 Array.isArray。Symbol.hasInstance 是右侧的静态钩子，定义后 instanceof 优先调用它，可以按能力特征做鸭子类型式的自定义判定。
 
 ---
-
----
-
 <a id="FB-01-CA-A-005"></a>
 ### FB-01-CA-A-005：下面代码的输出是什么？（this 四种绑定的优先级综合）
 
@@ -9950,9 +9708,6 @@ true
 > 绑定优先级是 new 高于 bind，bind 高于 call 和 apply，再高于隐式绑定和默认绑定。obj1.foo() 输出 1；call(obj2) 显式改向输出 2；bind 后再 call 无效仍输出 1；new 绑定函数时忽略绑定的 this，构造函数体和 inst.a 各打印一行 undefined；箭头函数词法捕获 makeArrow 调用时的 this 即 obj3，call 对它无效，输出 3。
 
 ---
-
----
-
 <a id="FB-01-CA-A-006"></a>
 ### FB-01-CA-A-006：下面代码的输出是什么？（ES5 寄生组合继承与原型链查找）
 
@@ -10051,9 +9806,6 @@ d ──__proto__──▶ Dog.prototype ──__proto__──▶ Animal.prototy
 > d 的原型链是 d 到 Dog.prototype 到 Animal.prototype 到 Object.prototype。d.eat() 命中子类重写版，内部用 Animal.prototype.eat.call(this) 借父类方法拼出 'Rex eats bones'。instanceof Dog 和 Animal 都为 true，因为 Object.create 把两级原型都接进了链；constructor 修正后指回 Dog；eat 在原型上不在实例上，hasOwnProperty 是 false。
 
 ---
-
----
-
 <a id="FB-01-CA-A-007"></a>
 ### FB-01-CA-A-007：下面代码的输出是什么？（提升 + 作用域链 + 闭包综合）
 
@@ -10139,9 +9891,6 @@ undefined
 > 输出是 undefined、outer-y、undefined。var x 提升到整个 outer 顶部，遮蔽全局的 let x，所以第一行是 undefined 而不是 global；if 不执行所以 x 一直未赋值。inner 被返回形成闭包，outer 的词法环境继续存活；调用时 y 取到 outer-y，x 在 outer 环境命中那个未赋值的 var 绑定，查找命中即停，不会再向外找到 global。
 
 ---
-
----
-
 <a id="FB-01-SC-A-001"></a>
 ### FB-01-SC-A-001：设计一个带私有状态的购物车模块：闭包、`class #` 私有字段、WeakMap 三种方案如何取舍？
 
@@ -10308,9 +10057,6 @@ Promise.resolve({ then(res) { setTimeout(() => res('t'), 0); } })
 > Promise.resolve 对普通值返回新的 fulfilled Promise；对原生 Promise 实例直接原样返回同一对象；对 thenable 则创建新 Promise 并异步解开它。而 new Promise(resolve => resolve(x)) 永远创建新对象，即使 x 是 Promise。实践中常用 Promise.resolve 归一化"值或 Promise"的输入。
 
 ---
-
----
-
 <a id="FB-01-CO-A-025"></a>
 ### FB-01-CO-A-025：`await` 的底层机制是什么？为什么说它是 Generator + Promise 的语法糖？
 
@@ -10374,9 +10120,6 @@ function* fGen() {
 > async/await 是 Generator 加 Promise 的语法糖：await 相当于把表达式包成 Promise 后 yield，函数挂起；引擎内置自动执行器，等 Promise settle 后用 next 把值送回，reject 时则用 throw 注入，所以 try/catch 能捕获。执行上每次 await 至少产生一次微任务跳转，ES2019 后 V8 把原来的三次跳转优化成了一次。
 
 ---
-
----
-
 <a id="FB-01-CO-A-026"></a>
 ### FB-01-CO-A-026：为什么 tree-shaking 只对 ES Module 有效，对 CommonJS 无能为力？
 
@@ -10448,9 +10191,6 @@ utils[someRuntimeKey]();             // 动态访问成员，无法确定用了�
 > tree-shaking 依赖编译期的静态依赖分析。ESM 的 import/export 只能写在顶层且绑定名是字面量，打包器不执行代码就能算出哪些导出没被用到并删除。CJS 的 require 是普通函数调用，可以拼路径、写进条件分支，exports 也能运行时动态赋值，静态分析无从下手。另外要用 sideEffects 字段告诉打包器哪些模块有副作用，否则 ESM 也不敢随便删。
 
 ---
-
----
-
 <a id="FB-01-CO-A-027"></a>
 ### FB-01-CO-A-027：`for await...of` 是什么？异步迭代器和普通迭代器有什么区别？
 
@@ -10526,8 +10266,6 @@ for await (const v of asyncIterable) {
 > 异步迭代器实现 Symbol.asyncIterator，next() 返回 Promise 版的 { value, done }。for await...of 每次迭代都串行 await 一次结果，也能兼容普通可迭代对象和 Promise 数组。典型场景是分页拉取和流式数据，比如 Node 流和 fetch 的流式响应都可以直接 for await 逐块处理。
 
 ---
----
-
 <a id="FB-01-CA-A-008"></a>
 ### FB-01-CA-A-008：下面代码的输出是什么？（Generator 的 next 传参与执行顺序）
 
@@ -10601,9 +10339,6 @@ R3: { value: 30, done: true }
 > 输出依次是 R1: 1、a = 10、R2: 2、b = 20、R3: { value: 30, done: true }。关键是 next(v) 传入的值会成为上一个 yield 表达式的值：a 拿到 10，b 拿到 20。第一次 next 的传参 100 被丢弃，因为还没有 yield 在等它。最后 return 30，done 为 true。
 
 ---
-
----
-
 <a id="FB-01-CA-A-009"></a>
 ### FB-01-CA-A-009：下面代码的输出顺序是什么？（async/await + Promise 链 + setTimeout 混合进阶）
 
@@ -10691,9 +10426,6 @@ console.log('9');
 > 输出 1、4、9、5、7、6、8、2、3。同步阶段输出 1、4、9，微任务队列里排着 run 的恢复和 then 链第一环；之后每次 await 恢复和 then 链的每一环都重新排到队尾，所以 5、7、6、8 交错输出；最后宏任务 setTimeout 输出 2，其内部微任务立即输出 3。
 
 ---
-
----
-
 <a id="FB-01-CA-A-010"></a>
 ### FB-01-CA-A-010：下面代码的输出是什么？（Promise.all 中一个 reject 后，其余任务还会继续吗）
 
@@ -10766,9 +10498,6 @@ p3 done          (约 150ms)
 > 输出顺序是 p2 reject、all fail: fail、p1 done、p3 done。Promise.all 是 fail-fast：p2 在 50ms 失败时 all 立即 reject；但 Promise 没有取消机制，p1、p3 已经在跑，它们的回调会照常执行。想等全部结束收集明细用 allSettled，想真正中止操作要配合 AbortController。
 
 ---
-
----
-
 <a id="FB-01-CA-A-011"></a>
 ### FB-01-CA-A-011：下面两个模块的输出顺序是什么？（ESM 的静态提升与求值顺序）
 
@@ -10837,9 +10566,6 @@ main end: 42
 > 输出 mod loaded、main start、main end: 42。ESM 的 import 是静态声明并会被提升：引擎在解析阶段先构建模块图、按依赖关系深度优先求值，所以依赖模块的顶层代码先于本模块任何语句执行，import 写在哪一行都一样。导入的 value 是活绑定而不是拷贝。
 
 ---
-
----
-
 <a id="FB-01-CA-A-012"></a>
 ### FB-01-CA-A-012：下面代码会发生什么？为什么 `timeout` 永远不输出？（微任务递归饥饿）
 
@@ -10914,8 +10640,6 @@ function loop() {
 > timeout 永远不输出，页面卡死。因为事件循环每轮要清空微任务队列，而清空期间新入队的微任务也在本轮执行，loop 不断自我注册导致队列永远清不空，事件循环推进不到下一个宏任务。换成 setTimeout 递归就正常：每次回调是独立宏任务，轮与轮之间可以渲染和处理其他任务。所以时间切片必须用宏任务，不能用微任务。
 
 ---
----
-
 <a id="FB-01-SC-A-002"></a>
 ### FB-01-SC-A-002：前端需要对 10 万条数据做批量计算（如格式化、校验）后再渲染，直接 for 循环会卡死页面。如何利用事件循环解决这个问题？
 
@@ -10989,9 +10713,6 @@ chunkSize 的取舍：每片建议控制在 8–16ms 内（一帧预算），太
 > 用时间切片：把循环按 chunkSize 拆成多段，每段结束后 setTimeout 让出主线程，浏览器在片间插入渲染和事件处理，页面就不卡了。关键是必须用宏任务分片，微任务分片会因饥饿规则在同一轮全部执行完。chunk 控制在 10 毫秒左右，或者按时间预算动态切片。计算量再大就考虑 rAF 逐帧推进、requestIdleCallback 或 Web Worker。
 
 ---
-
----
-
 <a id="FB-01-SC-A-003"></a>
 ### FB-01-SC-A-003：搜索联想框中用户快速输入，旧请求的响应比新请求晚返回，导致列表展示了过期结果。如何解决这个接口竞态问题？
 
@@ -11075,8 +10796,6 @@ async function onInput(keyword) {
 > 两种方案：一是序号校验，每次发起请求递增一个序号，响应回来时序号不是最新就丢弃，通用但旧请求仍占资源；二是 AbortController，发新请求前 abort 掉旧的，真正断开连接，但要注意 AbortError 不能当错误提示。再叠加 200ms 防抖减少请求量。生产上推荐防抖加 AbortController 的组合。
 
 ---
----
-
 <a id="FB-01-CD-A-016"></a>
 ### FB-01-CD-A-016：手写 `Promise.allSettled`，要求返回结果与原生行为一致。
 
@@ -11166,9 +10885,6 @@ myAllSettled([
 > 核心三点：结果按下标写入保证顺序；用 Promise.resolve 归一化普通值和 thenable；成功失败两个分支都只记录结果，靠计数器判断是否全部 settle，所以永不 reject。空数组直接 resolve 空数组。它和 Promise.all 的本质区别就是 wait-for-all 对 fail-fast。
 
 ---
-
----
-
 <a id="FB-01-CD-A-017"></a>
 ### FB-01-CD-A-017：手写一个带重试机制的异步函数 `retry`，支持重试次数、间隔和指数退避。
 
@@ -11249,9 +10965,6 @@ retry(flaky, { times: 3, delay: 100 }).then(console.log); // ok on 3
 > 用递归 attempt 加剩余次数实现：Promise.resolve().then(fn) 兼容同步抛错，成功直接 resolve，失败时次数用完就以最后一次错误 reject，否则 setTimeout 延迟后递归，随后把间隔乘以 backoff 实现退避。工程上还要区分可重试错误，并加 jitter 防止惊群。
 
 ---
-
----
-
 <a id="FB-01-CD-A-018"></a>
 ### FB-01-CD-A-018：用 async/await 实现一个红绿灯循环：红灯亮 3 秒、绿灯亮 2 秒、黄灯亮 1 秒，无限循环切换。
 
@@ -11342,9 +11055,6 @@ setTimeout(() => { stopped = true; }, 10000); // 10 秒后优雅停止
 > 把 sleep 包成返回 Promise 的函数，然后 while 循环套 for...of：每轮打印灯名、await sleep 对应时长。停止方案是每轮检查外部标志位优雅退出，或者封装支持 AbortSignal 的 sleep。两个易错点：不能用 forEach 写异步循环，它不等待；sleep 必须包成 Promise，否则 await 立即返回。
 
 ---
-
----
-
 <a id="FB-01-CD-A-019"></a>
 ### FB-01-CD-A-019：用 Generator 实现惰性求值的 `range`、`map`、`filter`、`take`，并组合出"前 5 个偶数的平方"。
 
@@ -11507,9 +11217,6 @@ proxy.secret;              // TypeError: Cannot perform 'get' on a proxy that ha
 > Proxy 的 handler 有 13 个 trap，对应对象的内部方法：读写 get/set、`in` 走 has、删除走 deleteProperty、枚举走 ownKeys、还有原型、apply、construct 等。两个重点：一是 trap 不能违反不变量，比如 target 上有不可配置属性时 get 不能返回假值，否则抛 TypeError；二是 `Proxy.revocable` 返回 proxy 和 revoke，revoke 后所有操作抛错，典型用在能力授予场景——把受限视图交给插件或第三方代码，用完一键回收，不用管引用被传到哪。
 
 ---
-
----
-
 <a id="FB-01-CO-A-029"></a>
 ### FB-01-CO-A-029：Reflect 的方法与 `Object` 同名方法有何差异？`receiver` 参数有什么用？
 
@@ -11590,9 +11297,6 @@ const p = new Proxy(target, {
 > Reflect 和 Object 同名方法两类差异：一是错误模型，Object.defineProperty 失败抛异常，Reflect.defineProperty 返回 false，更适合在 trap 里组合判断；二是 API 形态，Reflect 把 `in`、`delete` 这些语法操作变成函数，且每个方法都和 Proxy trap 一一镜像。receiver 参数决定 getter 里 this 指向谁——Proxy 转发时必须写 `Reflect.get(t, key, receiver)`，否则继承链上访问时 getter 的 this 会错绑到 target，Vue3 响应式就是这么做的。
 
 ---
-
----
-
 <a id="FB-01-CO-A-030"></a>
 ### FB-01-CO-A-030：TC39 标准装饰器和 TypeScript 实验装饰器有什么区别？
 
@@ -11668,9 +11372,6 @@ class Svc {
 > 这是两套不兼容的规范。TS 实验装饰器是 2015 年旧提案：方法装饰器收 target/key/descriptor，直接改 descriptor，还有参数装饰器，NestJS 的 @Body 就靠它。TC39 标准装饰器收 value 和 context，通过返回新函数包装，context 里有 kind、name、addInitializer，支持 accessor 自动访问器，但没有参数装饰器，emitDecoratorMetadata 那套反射元数据也没有等价物。求值顺序也不同，legacy 是实例成员、静态成员、类；标准是静态元素、实例元素、类。TS 5 起默认按标准编译，开 experimentalDecorators 走 legacy，两者不能混用，NestJS 这类生态还在渐进迁移。
 
 ---
-
----
-
 <a id="FB-01-CO-A-031"></a>
 ### FB-01-CO-A-031：除了 NumberFormat，Intl 家族还有哪些 API？各自解决什么问题？
 
@@ -11774,9 +11475,6 @@ new Intl.DisplayNames('zh-CN', { type: 'language' }).of('ja'); // "日语"
 > Intl 是一整套本地化服务。重点记六个：Collator 做本地化排序，解决 sort 按码元排对中文无意义的问题；Segmenter 按字素/词/句分段，emoji 家庭组合算一个字符、中文能按词典分词，做字数统计必用；PluralRules 给出各语言的复数类别，i18n 框架靠它选文案；RelativeTimeFormat 输出"昨天/3天前"；ListFormat 按本地习惯连接列表"甲、乙和丙"；DisplayNames 给语言、地区的标准译名，语言切换器不用自己维护翻译表。共同思路是：这些规则都来自 CLDR，手写实现不了，一律交给 Intl。
 
 ---
-
----
-
 <a id="FB-01-CO-A-032"></a>
 ### FB-01-CO-A-032：正则的 `u`/`v`/`s` 标志和后行断言分别解决了什么问题？
 
@@ -11859,9 +11557,6 @@ new Intl.DisplayNames('zh-CN', { type: 'language' }).of('ja'); // "日语"
 > 四个特性各解决一类问题：`s` 让点号能匹配换行，不用再写 `[\s\S]`；`u` 按 Unicode 码点处理并启用 `\p{属性}`，emoji 算一个字符、能匹配任意语言字母；`v` 是 ES2024 的超集，字符类支持交集差集运算，还能用 `\p{RGI_Emoji}` 匹配完整的 ZWJ emoji 序列；后行断言 `(?<=...)` 做零宽的前文约束，比如只取美元符号后面的金额。工程上注意两点：后行断言要 Safari 16.4+，babel 转不了正则语义只能改写模式；`u` 开启后转义检查更严格。
 
 ---
-
----
-
 <a id="FB-01-CO-A-033"></a>
 ### FB-01-CO-A-033：Temporal 的核心类型体系是怎样的？`Instant`、`ZonedDateTime`、`PlainDateTime` 如何选型和互转？
 
@@ -11942,9 +11637,6 @@ Temporal.PlainDateTime.from('2025-11-02T01:30:00')
 > Temporal 的类型分两条线：绝对时间线——Instant 是纳秒级时间戳，ZonedDateTime 是它加 IANA 时区的完整时刻；挂钟时间——PlainDateTime、PlainDate、PlainTime 是不带地点的日历格子，Duration 是时长。选型口诀：存储传输用 Instant，展示和时区计算用 ZonedDateTime，生日闹钟这类本地概念用 Plain 系列——千万别把生日存成 UTC 时间戳。转换规则：Instant 和 ZonedDateTime 互转必须给时区，Plain 转 ZonedDateTime 要处理夏令时歧义。算术也分两种语义：日历加法和精确时长加法。落地上是 Stage 3，Firefox 139 已默认启用，其他环境用 @js-temporal/polyfill。
 
 ---
-
----
-
 <a id="FB-01-CO-A-034"></a>
 ### FB-01-CO-A-034：ES2023 的数组不可变方法 `with`/`toSorted`/`toReversed`/`toSpliced` 是什么？为什么需要它们？
 
@@ -12022,9 +11714,6 @@ const sortedOld = [...list].sort((a, b) => a - b);
 > ES2023 给数组加了四个非突变方法：`with` 替换下标、`toSorted`、`toReversed`、`toSpliced`，都是返回新数组、原数组不动，省掉 `[...arr].sort()` 的样板。动机是 React/Redux 的不可变数据流——原地 sort 会让浅比较失效导致不渲染。三个坑：返回的是浅拷贝；`with` 索引越界抛 RangeError 而不是静默扩容；`toSorted` 无参还是按字符串序。同期还有 `findLast`/`findLastIndex`。
 
 ---
-
----
-
 <a id="FB-01-CA-A-013"></a>
 ### FB-01-CA-A-013：下面代码的输出是什么？（Proxy + Reflect 的 receiver 与 getter 中的 this）
 
@@ -12116,9 +11805,6 @@ p2.x;     // 1：this === p2，沿原型读到 target._x
 > 两行都输出 1。child 没有 x，沿原型链触发代理的 get trap，此时 trap 的第三个参数 receiver 其实是 child；但代码里 `Reflect.get(t, key)` 省略了 receiver，默认等于 target，所以 getter 里的 this 绑到 target，读到 `_x` 是 1。修复就是 `Reflect.get(t, key, receiver)` 透传，之后 child.x 是 2、p.x 是 1。要点：`target[key]` 和省略 receiver 的 Reflect.get 等价，都是同一个 bug；Vue3 响应式正是靠透传 receiver 保证依赖收集和 getter this 正确。
 
 ---
-
----
-
 <a id="FB-01-CA-A-014"></a>
 ### FB-01-CA-A-014：下面代码的匹配结果是什么？（命名捕获组 + 后行断言）
 
@@ -12194,9 +11880,6 @@ console.log(all.map(x => x.index).join(','));
 > 输出是 '19.99'、'19.99'、4，然后 '19.99,5'、'4,22'。后行断言 `(?<=\$)` 是零宽的，只约束前文不进结果，所以匹配子串不含美元符号，¥100 因为前面是 ¥ 被排除。match 无 g 返回首个匹配及 groups、index；matchAll 必须带 g，拿到 19.99 和 5 两次匹配。常见踩坑：以为 m[0] 含 $、matchAll 忘加 g 抛 TypeError、正则里 `$` 忘转义变成行尾断言。
 
 ---
-
----
-
 <a id="FB-01-CA-A-015"></a>
 ### FB-01-CA-A-015：下面代码的输出是什么？（Intl.RelativeTimeFormat 与 Intl.ListFormat）
 
@@ -12276,9 +11959,6 @@ console.log(list.format(['甲']));
 > 六行输出：'昨天'、'后天'、'1天前'、'3小时前'、'甲、乙和丙'、'甲'。核心考点是 `numeric: 'auto'` 会用本地化习语——负一天在中文是"昨天"而不是"1天前"，'always' 才强制数值形式；负值表示过去、正值表示未来。ListFormat 按本地习惯连词，中文是顿号加"和"。这些措辞都来自 CLDR，手写拼接处理不了其他语言的语序和复数，所以相对时间和列表文案应该交给 Intl。
 
 ---
-
----
-
 <a id="FB-01-CA-A-016"></a>
 ### FB-01-CA-A-016：下面代码会发生什么？（Proxy.revocable 撤销后的行为）
 
@@ -12362,9 +12042,6 @@ TypeError - has
 > 输出是 'get a'、1、'TypeError - read'、'TypeError - has'。revoke 的语义是把 proxy 和 handler/target 彻底解绑：之后任何触发 trap 的操作——读、写、in、keys——都不再进 handler，直接抛 TypeError。注意第二组里没有 'get a' 日志，说明 trap 完全没执行。价值在于能力回收：把受限视图交给插件或沙箱代码，宿主一键 revoke 让所有已分发引用立即失效，而且这是引擎层保证，不依赖 trap 写得没漏洞。
 
 ---
-
----
-
 <a id="FB-01-CA-A-017"></a>
 ### FB-01-CA-A-017：下面装饰器代码的输出顺序是什么？（TypeScript 实验装饰器求值顺序）
 
@@ -12457,9 +12134,6 @@ legacy（experimentalDecorators）语义下，装饰器在**类定义时**应用
 > 输出是 'prop dec: name'、'method dec: greet'、'static dec: version'、'class dec'，然后是 '--- new ---'。legacy 语义下装饰器在类定义时应用：实例成员按声明序、然后静态成员、类装饰器最后——类装饰器放最后是为了能看到成员装饰器加工完的类。`new` 不会再触发。注意区分两个顺序：装饰器表达式自上而下求值，但应用按分组规则；多重装饰器 `@f @g` 应用时是 g 先 f 后。标准 TC39 装饰器顺序不同，静态元素先于实例元素。
 
 ---
-
----
-
 <a id="FB-01-SC-A-004"></a>
 ### FB-01-SC-A-004：用 Proxy 设计一个表单状态追踪与校验库，如何拦截嵌套对象的变更？
 
@@ -12569,9 +12243,6 @@ function createFormState(raw, { validators = {}, onChange } = {}) {
 > 方案是递归惰性代理：根对象包 Proxy，get 时把子对象按需包装并用 WeakMap 缓存代理，set 时拼接完整路径、标 dirty、跑该字段校验、通知路径订阅者。四个关键点：WeakMap 缓存保证同一对象永远返回同一代理，引用比较不抖动；惰性下钻避免初始化递归爆栈和循环引用死循环；set trap 必须返回布尔否则严格模式赋值抛错；对外要区分读写走代理、序列化用 toRaw 拿原始对象。局限是新增子树首次读取才被代理，数组路径按下标拼。
 
 ---
-
----
-
 <a id="FB-01-SC-A-005"></a>
 ### FB-01-SC-A-005：设计一个跨时区日程组件，Temporal 未普及时如何选型与降级？
 
@@ -12660,9 +12331,6 @@ function nextOccurrence(rule, timeZone, afterMs) {
 > 核心决策是数据模型分两类：单次事件存 UTC 时间戳加 IANA 时区；重复事件存"规则+时区"——每周三 10 点是挂钟规则，夏令时切换后 UTC 时刻必须重算，存时间戳序列必漂移。渲染层 Temporal 优先：Instant 换算、ZonedDateTime 展示；能力检测缺失时三层兜底——轻需求用 Intl.DateTimeFormat 的 timeZone 选项，复杂换算用 Luxon/date-fns-tz，要完整语义再动态加载 @js-temporal/polyfill。另外注意夏令时不存在/重复时刻的 disambiguation、SSR 与客户端 tz 数据版本差异、datetime-local 输入是 PlainDateTime 语义必须叠加用户时区。
 
 ---
-
----
-
 <a id="FB-01-SC-A-006"></a>
 ### FB-01-SC-A-006：用户可自定义正则的搜索功能，如何防止 ReDoS 回溯爆炸？
 
@@ -12785,9 +12453,6 @@ const next = produce(state, draft => {
 > 不可变数据让变化可预测，还能用引用比较做廉价变更检测，这是 React 浅比较优化的前提。实现上：展开运算符是浅拷贝只保护第一层；Object.freeze 是浅冻结，嵌套对象照样能改；Immer 用 Proxy 拦截草稿修改，产出新对象并做结构共享，只复制被修改的路径，其余子树共享引用。
 
 ---
-
----
-
 <a id="FB-01-CA-A-018"></a>
 ### FB-01-CA-A-018：下面代码的输出是什么？这段代码在函数式编程视角下有什么问题？
 
@@ -12867,9 +12532,6 @@ false
 > 输出是 [2,4,6,8]、10、false、10。false 是因为 map 每次返回新数组。问题在于第一个回调有副作用，偷偷改了外部 counters，结果依赖执行次数——比如 React StrictMode 双调用就会让 total 翻倍。求和应该用 reduce 显式表达成返回值，map 的回调保持纯净。
 
 ---
-
----
-
 <a id="FB-01-CO-A-036"></a>
 ### FB-01-CO-A-036：高阶函数、柯里化和部分应用（Partial Application）有什么区别？
 
@@ -12930,9 +12592,6 @@ add.bind(null, 1, 2)(3);          // 6，一次固定两个也行
 > 高阶函数是接收函数作参数或返回函数的函数，柯里化和部分应用都是它的具体形态。柯里化把 n 元函数拆成一串一元调用链，add(1)(2)(3)；部分应用是一次性固定前几个参数、返回收剩余参数的新函数，bind 就是原生实现。区别是柯里化强制一元链式调用，部分应用只做一次参数预填充。
 
 ---
-
----
-
 <a id="FB-01-PE-A-001"></a>
 ### FB-01-PE-A-001：函数记忆化（Memoize）在什么场景能提升性能？什么场景反而更慢？
 
@@ -13012,9 +12671,6 @@ function memoize(fn, { maxSize = 100, keyFn = (...args) => JSON.stringify(args) 
 > memoize 只对纯函数、计算昂贵、调用有重复的场景有效。反例：计算比 key 序列化还便宜、命中率低、缓存无上限导致内存膨胀。实现上我用 Map 做带 LRU 淘汰的缓存，超容量删掉最久未用的键，key 默认 JSON.stringify 但要允许自定义，因为对象参数 stringify 有很多坑。
 
 ---
-
----
-
 <a id="FB-01-CA-A-019"></a>
 ### FB-01-CA-A-019：下面 Promise 链的输出是什么？`catch` 的位置如何影响链的行为？
 
@@ -13093,9 +12749,6 @@ then3 recovered
 > 输出是 then1 start、catch1 boom、then3 recovered。throw 之后链变成 rejected，错误跳过所有没有 onRejected 的 then，被最近的 catch 接住；catch 里 return 一个普通值会让链恢复成 fulfilled，所以 then3 继续执行，catch2 不触发。注意 then 的第二个参数只处理上游拒绝，捕获不了它自己回调里抛的错。
 
 ---
-
----
-
 <a id="FB-01-CA-A-020"></a>
 ### FB-01-CA-A-020：下面自定义错误类的代码输出是什么？`instanceof` 判断链如何工作？
 
@@ -13183,9 +12836,6 @@ string
 > 输出是三个 true，然后 name 是 NotFoundError、status 404、message user missing，stack 是字符串。extends 建立的原型链让 instanceof 三级都成立，这样上层 catch 可以按错误层级分类处理。工程上有个坑：class extends Error 转译到 ES5 会断原型链，需要 Object.setPrototypeOf 修复。
 
 ---
-
----
-
 <a id="FB-01-SC-A-007"></a>
 ### FB-01-SC-A-007：设计一个文件批量上传功能的错误处理与重试策略。
 
@@ -13281,8 +12931,6 @@ async function uploadAll(files, limit = 3) {
 > 核心是先把错误分类：网络错误、5xx、429 可重试，4xx 直接失败。重试用指数退避加随机抖动，最多 3 次。每个文件是独立任务，用并发限制 3 个的控制器加 allSettled 语义执行，单张失败不影响整体。最后汇总出成功列表和带原因、重试次数的失败列表，方便 UI 做"仅重传失败项"。
 
 ---
----
-
 <a id="FB-01-CO-A-037"></a>
 ### FB-01-CO-A-037：标记清除和引用计数两种 GC 算法有什么区别？为什么循环引用是引用计数的死穴？
 
@@ -13345,9 +12993,6 @@ async function uploadAll(files, limit = 3) {
 > 引用计数按被引用次数归零即回收，即时但处理不了循环引用——两个对象互相引用，外部已经访问不到，计数却不为零。早期 IE 的 DOM 交叉引用就这么泄漏的。标记清除从根出发做可达性遍历，循环引用的小团体只要从根不可达就整体回收，代价是有 STW 停顿，所以现代引擎都基于标记清除，再做分代、增量、并发优化。
 
 ---
-
----
-
 <a id="FB-01-CA-A-021"></a>
 ### FB-01-CA-A-021：找出下面代码中的内存泄漏点，并给出修复方案。
 
@@ -13451,9 +13096,6 @@ function createTracker(el) {
 > 三个泄漏点：history 无界增长；bigSnapshot 十万级数组被定时器和 click 两个闭包长期持有；监听器和定时器生命周期不对称，只清一边另一边还挂着。修复就是只捕获需要的标量、缓存加上限、add 配 remove 收口到一个 dispose 方法，组件卸载时统一调用。
 
 ---
-
----
-
 <a id="FB-01-PE-A-002"></a>
 ### FB-01-PE-A-002：用 Chrome DevTools 定位内存泄漏的完整操作流程是什么？
 
@@ -13520,9 +13162,6 @@ function createTracker(el) {
 > 先用 Performance 面板勾 Memory 录一段操作，看 GC 后谷底是否持续抬升来确认泄漏；然后操作前后各拍一个堆快照，用 Comparison 按 Size Delta 排序，随操作次数等比增长的对象就是泄漏源，重点看 Detached HTMLElement；接着用 Retainers 沿引用链找到持有者，必要时用分配时间线直接跳到分配代码行。修复后重拍快照验证 Delta 归零，注意用无痕窗口避免扩展污染。
 
 ---
-
----
-
 <a id="FB-01-SC-A-008"></a>
 ### FB-01-SC-A-008：设计一个"对象被回收后缓存自动失效"的缩略图缓存。
 
@@ -13600,9 +13239,6 @@ function removeThumbnail(element) {
 > 用 WeakMap 做缓存，键是元素对象的弱引用，元素被 GC 后条目自动消失；再用 FinalizationRegistry 注册回收回调，释放 GPU 纹理这种堆外资源。最大的坑是 register 的 heldValue 不能直接或间接持有元素本身，否则形成强引用永远收不到回调，所以只传 textureId 标量。回调时机不确定，只当兜底，正常删除还是要走显式路径。
 
 ---
-
----
-
 <a id="FB-01-CA-A-022"></a>
 ### FB-01-CA-A-022：下面 `performance.mark` / `measure` 代码的输出是什么？各字段含义是什么？
 
@@ -13681,9 +13317,6 @@ console.log(mark.duration);
 > 输出是 measure、number、number、mark、0。mark 只记录时刻，duration 恒为 0；measure 算两个 mark 的间隔，duration 是毫秒浮点，startTime 等于起点 mark 的时刻。getEntriesByName 返回数组，同名 mark 会累积，所以长期页面测量完要 clearMarks 清理，否则取到历史残留。
 
 ---
-
----
-
 <a id="FB-01-PE-A-003"></a>
 ### FB-01-PE-A-003：`PerformanceObserver` 相比 `performance.getEntries()` 轮询有什么优势？如何用它采集长任务？
 
@@ -13758,9 +13391,6 @@ window.addEventListener('pagehide', () => observer.disconnect());
 > getEntries 是拉取，要自己轮询取全量再 diff，时机难把握；PerformanceObserver 是推送，浏览器按增量回调，还支持 buffered 补发注册前的历史条目。采集长任务就是 observe({ type: 'longtask', buffered: true })，回调里记录 startTime 和 duration 上报。50ms 阈值来自 RAIL 模型，主线程被占超过它就会卡顿。注意 Safari 不支持 longtask，要先查 supportedEntryTypes，卸载时 disconnect。
 
 ---
-
----
-
 <a id="FB-01-SC-A-009"></a>
 ### FB-01-SC-A-009：如何采集"用户点击按钮到界面更新完成"的完整耗时并上报？
 
@@ -13835,9 +13465,6 @@ window.addEventListener('pagehide', () => observer.disconnect());
 > 起点用 click 回调里的 event.timeStamp 打 mark，它和 performance.now 同一时基；终点是最大坑，状态更新不等于绘制完成，要等双重 requestAnimationFrame 后再 measure。上报时附带同窗口的长任务数据做归因，按 1%-5% 采样，服务端算 P95——平均值会掩盖卡顿用户。传输用 sendBeacon，在 pagehide 时冲刷队列防丢数。
 
 ---
-
----
-
 <a id="FB-01-SC-A-010"></a>
 ### FB-01-SC-A-010：用位掩码设计一个权限系统，并分析它的扩展性边界。
 
@@ -13917,8 +13544,6 @@ const revoke = (p, bit) => p & ~bit;
 > 权限位定义成 1 左移 n，角色就是若干位的或；判断用 (userPerm & need) === need，还能一次查多位；授予用或、回收用与上取反。优势是存一个整数、比较 O(1)，JWT 里很省空间。边界有三：JS 位运算只有 31 位左右可用；表达不了"只能删自己的"这种数据级权限；数字不自解释。权限点多或带数据维度时升级到 资源:动作 字符串权限码加 RBAC。
 
 ---
----
-
 <a id="FB-01-CO-A-038"></a>
 ### FB-01-CO-A-038：`structuredClone` 相比 `JSON.parse(JSON.stringify())` 解决了什么？哪些值仍然不能克隆？
 
@@ -13984,9 +13609,6 @@ const revoke = (p, bit) => p & ~bit;
 > structuredClone 是 HTML 规范结构化克隆算法的 API，postMessage 和 IndexedDB 用的也是它。相比 JSON 方案，它支持循环引用、Date、RegExp、Map、Set、ArrayBuffer、undefined 和 NaN。限制是不能克隆函数、Symbol 值和 DOM 节点，会抛 DataCloneError；而且原型链会丢，类实例克隆出来是普通对象，方法全没了。
 
 ---
-
----
-
 <a id="FB-01-CA-A-023"></a>
 ### FB-01-CA-A-023：下面 `structuredClone` 代码的输出或行为分别是什么？
 
@@ -14078,9 +13700,6 @@ structuredClone(rest); // OK
 > 片段一输出 false、true：克隆体是新对象，但内部循环引用指向克隆体自己。片段二 Map、TypeError、Date 全部按类型保留，instanceof 都是 true。片段三直接抛 DataCloneError，因为含有函数，而且结构化克隆是原子的，不会跳过坏属性返回部分结果，要容错得先自己剔除函数。
 
 ---
-
----
-
 <a id="FB-01-CA-A-024"></a>
 ### FB-01-CA-A-024：ArrayBuffer 被 transfer（转移）之后，原侧的行为是什么？
 
@@ -14176,9 +13795,6 @@ transfer vs 克隆的本质区别：
 > 输出是 0、true、8、false、false、undefined、TypeError。transfer 是零拷贝移交内存所有权：原 buffer 立刻 detached、长度归零；基于它的视图按索引读是 undefined、写被静默忽略，只有 set 这类方法才抛 TypeError。新 buffer 是另一个对象但接管同一块内存。postMessage 的 transfer 列表就是这个机制，用来避免主线程和 Worker 之间传大数据时的 O(n) 拷贝和双倍内存峰值。
 
 ---
-
----
-
 <a id="FB-01-SC-A-011"></a>
 ### FB-01-SC-A-011：主线程要把一个 200MB 的 ArrayBuffer 交给 Worker 处理，如何避免传输成为瓶颈？
 
@@ -14255,9 +13871,6 @@ workerB.postMessage({ shared }); // 多个 Worker 同时读同一块内存
 > 默认 postMessage 是结构化克隆，200MB 要完整拷贝一次，时间和内存都不可接受。首选 transfer 零拷贝移交所有权，适合单向流水线，代价是原侧 buffer 立刻失效。如果多个 Worker 要并行消费或反复读写，才用 SharedArrayBuffer 共享同一块内存，但需要 COOP/COEP 跨域隔离，多线程写入必须配 Atomics 同步。本场景是单向流水线，选 transfer。
 
 ---
-
----
-
 <a id="FB-01-PE-A-004"></a>
 ### FB-01-PE-A-004：把 50 万条数据的排序聚合迁移到 Web Worker，如何评估收益与成本？
 
@@ -14398,9 +14011,6 @@ p1-2
 > 输出 p1-1、p2-1、p2-2、p2-3、p1-2。p1 的第一个 then 返回了一个 Promise，链上的下一个 Promise 需要采纳这个 Promise 的状态，规范上要多花约两个微任务 tick 来解包 thenable；而 p2 链每个 then 都返回普通值，下一个 tick 就能继续，所以 p2 链一口气跑完三步，p1-2 反而最后执行。
 
 ---
-
----
-
 <a id="FB-01-CP-A-002"></a>
 ### FB-01-CP-A-002：Promise.race 与 Promise.all 混合 setTimeout 时输出什么？为什么？
 
@@ -14469,9 +14079,6 @@ all: [ 'p1', 'p2' ]
 > 输出 race: p2、outer timeout、all: [ 'p1', 'p2' ]。p2 的 0ms 定时器先注册先触发，race 立即以 p2 胜出；外层 setTimeout 注册更晚所以排第二；10ms 后 p1 兑现，all 凑齐两个结果输出，且结果数组按输入顺序 p1、p2 排列。race 不会取消输家，p1 的定时器照常执行，只是结果被忽略。
 
 ---
-
----
-
 <a id="FB-01-CA-A-026"></a>
 ### FB-01-CA-A-026：下面代码的输出顺序是什么？（async 函数多层嵌套 await）
 
@@ -14559,9 +14166,6 @@ timeout
 > 输出 script start、a1 start、a2 start、script end、a2 end、a1 end a2 result、timeout。a1 先同步跑到 await a2()，a2 同步输出 a2 start 后在 await null 处让出；外层继续输出 script end；清微任务时先恢复 a2 输出 a2 end 并兑现它的 Promise，再恢复 a1 输出 a1 end；最后才轮到宏任务 timeout。
 
 ---
-
----
-
 <a id="FB-01-CP-A-003"></a>
 ### FB-01-CP-A-003：微任务里再注册微任务会怎样？这段代码输出什么、如果改成无限递归会发生什么？
 
@@ -14639,9 +14243,6 @@ timeout
 > 输出 sync end、micro 1、micro 2、micro 3、timeout。事件循环在一个宏任务后会把微任务队列清空到底，执行期间新注册的微任务也在本轮继续执行。所以如果无限递归注册微任务，队列永远清不空，宏任务被饿死，页面直接卡死；改成 setTimeout 递归则每轮都是新宏任务，轮与轮之间能处理渲染和其他任务，不会卡死。
 
 ---
-
----
-
 <a id="FB-01-CA-A-027"></a>
 ### FB-01-CA-A-027：下面代码的输出是什么？（setTimeout 回调里的三种 this 写法）
 
@@ -14719,9 +14320,6 @@ undefined
 > 输出 undefined、100、100。start 由 counter 调用，this 是 counter。第一个回调是普通函数，被定时器独立调用走默认绑定，全局没有 seconds 输出 undefined；第二个是箭头函数，定义时捕获 start 的 this，输出 100；第三个用 bind 硬绑定了 counter，也输出 100。
 
 ---
-
----
-
 <a id="FB-01-CP-A-004"></a>
 ### FB-01-CP-A-004：链式调用为什么能连起来？链中途把方法摘出来调用会发生什么？
 
@@ -14797,9 +14395,6 @@ calc.print();
 > 两次 print 输出 3 和 13。链式能连起来是因为每个方法 return this，下一次调用仍然是对象方法调用。sub 被摘出来后 sub(3) 是独立调用，this 落到全局对象，执行的是给全局造一个 value 并赋成 NaN，calc 完全没被碰，所以后面 calc.print() 还是 13。严格模式下这行会直接抛 TypeError。
 
 ---
-
----
-
 <a id="FB-01-CA-A-028"></a>
 ### FB-01-CA-A-028：下面代码的输出是什么？（闭包内变量持久化且可变）
 
@@ -14877,9 +14472,6 @@ console.log(add5(1));
 > 输出 7、10、11、11。makeAdder(5) 生成一个独立环境，x 从 5 开始，add5(2) 变 7、add5(3) 累加到 10；makeAdder(10) 是另一个全新环境，add10(1) 得到 11；再回到 add5，x 在旧环境的 10 基础上加 1，还是 11。闭包抓的是变量引用不是快照，修改会持久化。
 
 ---
-
----
-
 <a id="FB-01-CP-A-005"></a>
 ### FB-01-CP-A-005：闭包变量与 this 无关——下面代码输出什么，偷走的方法为什么还能工作？
 
@@ -14960,9 +14552,6 @@ console.log(stolen());
 > 输出 2 1 和 2。每次 new Counter 都生成独立的词法环境，c1 的 count 被加两次是 2，c2 是 1。get 函数体里只用闭包变量 count、根本不用 this，所以被偷出来独立调用照样返回 2。代价是每个实例都新建函数对象、不能共享，也没法走原型继承；现在更推荐 class 加 # 私有字段，既私有又能把方法留在原型上。
 
 ---
-
----
-
 <a id="FB-01-CA-A-029"></a>
 ### FB-01-CA-A-029：下面代码的输出是什么？（Number、parseInt、一元加号的差异）
 
@@ -15042,9 +14631,6 @@ NaN
 > 输出 0、0、0、NaN、8、12、NaN、0.5。Number 和一元加号是整串转换：空串和空白串变 0，null 变 0，undefined 变 NaN，'12px' 整串不合法就是 NaN；parseInt/parseFloat 是前缀解析，从头上能解多少算多少，所以 '12px' 得 12、'.5px' 得 0.5。前导零在 ES5 之后不再按八进制，parseInt('08') 就是 8。
 
 ---
-
----
-
 <a id="FB-01-CA-A-030"></a>
 ### FB-01-CA-A-030：下面代码的输出是什么？（算术运算符的隐式转换）
 
@@ -15123,9 +14709,6 @@ NaN
 > 输出 2、'53'、2、10、NaN、0、'1,21'、'[object Object]'。规则是：减乘除一律把两边转数字，只有加号在一侧是字符串时才拼接；数组转原始值走 toString，[1] 变 '1'、[1,2] 变 '1,2'。最后 {}+[] 在表达式位置是 '[object Object]'，但在语句开头 {} 会被当成代码块，等价于 +[]，结果是 0。
 
 ---
-
----
-
 <a id="FB-01-CP-A-006"></a>
 ### FB-01-CP-A-006：valueOf 和 toString 谁先被调用？追踪这段代码的每一次转换
 
@@ -15226,9 +14809,6 @@ const obj2 = {
 > 输出依次是 valueOf called、11、toString called、obj、valueOf called、true、toString called、obj。ToPrimitive 看 hint：加号和双等号是 default，先试 valueOf；模板字符串和 String() 是 string，先试 toString；先调的方法返回原始值就短路。定义 Symbol.toPrimitive 后一个方法接收 hint 参数统一分流，valueOf 和 toString 都不再被自动调用。
 
 ---
-
----
-
 <a id="FB-01-CA-A-031"></a>
 ### FB-01-CA-A-031：下面代码的输出是什么？（typeof 与暂时性死区）
 
@@ -15303,9 +14883,6 @@ caught: ReferenceError
 > 输出 undefined 和 caught: ReferenceError。typeof 对从未声明的变量安全，返回 'undefined'；但 let 声明的 v 在函数入口就进入暂时性死区，console.log(v) 直接抛 ReferenceError 被 catch。思考题里换成 typeof v 一样抛错——typeof 的安全只对未声明变量成立，对 TDZ 变量无效。
 
 ---
-
----
-
 <a id="FB-01-CA-A-032"></a>
 ### FB-01-CA-A-032：下面代码的输出是什么？（函数声明与函数表达式的提升差异）
 
@@ -15391,9 +14968,6 @@ undefined
 > 输出 function、undefined、1、2、3。函数声明 foo 连定义一起提升，所以开头 typeof 就是 function；bar 是函数表达式，只有 var 的名字提升，值还是 undefined。之后 foo() 走声明版本得 1，bar 赋值后调用得 2，最后 var foo 赋值覆盖了函数声明，末次调用得 3。
 
 ---
-
----
-
 <a id="FB-01-CP-A-007"></a>
 ### FB-01-CP-A-007：改原型、加自有方法、再 delete——追踪五次 sayHi 调用的结果
 
@@ -15483,9 +15057,6 @@ Hello, Alice
 > 输出 Hi, Alice、Hello, Alice、Hey, Alice、Hello, Bob、Hello, Alice。实例持有的是原型对象的活引用，改 Person.prototype 上已存在的方法，所有实例立刻用新版；p1.sayHi 赋值是在 p1 上造自有属性，遮蔽原型方法但不影响 p2；delete 只删自有属性，删掉遮蔽后查找重新回到原型，所以 p1 又输出 Hello 版。
 
 ---
-
----
-
 <a id="FB-01-CP-A-008"></a>
 ### FB-01-CP-A-008：构造函数 return 一个对象会发生什么？new 的返回值规则综合判断
 
@@ -15568,75 +15139,6 @@ true
 > 输出 undefined 2、1 undefined、false、true。new 的流程是：建对象、链原型、以它为 this 执行构造器、最后看返回值——返回对象就用返回的对象，返回原始值就忽略。Foo 返回了 {b:2}，所以 f 就是那个字面量，this.a 丢在被废弃的临时对象上，f 的原型也不是 Foo.prototype，instanceof 是 false；Bar 返回原始值 100 被忽略，b 是正常实例。这个特性能做防御性构造器和单例，但会让 instanceof 失效，工程规范里一般禁止这么写。
 ---
 
-<a id="FB-01-CD-A-007"></a>
-### FB-01-CD-A-007：手写一个 `Promise.all`，并说明其特点。
-
-**题型**：手写代码题
-**难度**：🟡 进阶
-**岗位层级**：高级 / 专家
-**面试知识域**：01 JavaScript
-**标签**：es6、Promise、事件循环、异步、this
-**出现频率**：中频
-**预计回答时长**：5-8 分钟
-
-**题目描述**：
-手写一个 `Promise.all`，并说明其特点。。
-
-**参考答案**：
-
-```js
-function promiseAll(iterable) {
-  return new Promise((resolve, reject) => {
-    const arr = Array.from(iterable);
-    const result = new Array(arr.length);
-    let count = 0;
-    if (arr.length === 0) return resolve([]);
-
-    arr.forEach((item, index) => {
-      Promise.resolve(item).then(
-        value => {
-          result[index] = value;
-          count++;
-          if (count === arr.length) resolve(result);
-        },
-        reason => reject(reason)
-      );
-    });
-  });
-}
-```
-
-特点：
-- 输入可以是可迭代对象。
-- 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。
-- 任一 reject 就 reject。
-- 非 Promise 值会包装为 resolved Promise。
-
-**评分维度**：
-- 代码正确（50%）。
-- 处理空数组（12%）。
-- 说明结果顺序和失败短路特性（38%）。
-
----
-
-**常见错误**：
-
-- 用 `results.push(value)` 收集结果，导致结果顺序等于完成顺序而非输入顺序——正确做法是按下标 `result[index] = value` 存放。
-- 忘记处理空数组/空可迭代对象，`count === arr.length` 永远不成立，返回的 Promise 永远 pending。
-- 不用 `Promise.resolve(item)` 包装元素，传入普通值（如数字、字符串）时直接调用 `.then` 抛 TypeError。
-- 不理解“首个 reject 立即短路”的语义，写成等所有任务都结束后才取第一个错误 reject；或重复调用 `resolve`/`reject` 却说不清为什么不会出错（Promise 已 settled 后再次调用被忽略）。
-
-
-**口头回答版**：
-> （代码示例） 特点： - 输入可以是可迭代对象。 - 所有 Promise 都 resolve 才 resolve，结果顺序与输入一致。 - 任一 reject 就 reject。 - 非 Promise 值会包装为 resolved Promise。
-
----
-
-<a id="FB-01-CO-A-009"></a>
-
----
-
-<a id="FB-01-CO-A-009"></a>
 ### FB-01-CO-A-009：如何理解 `this` 的绑定规则？优先级是怎样的？
 
 **题型**：概念题
@@ -16510,10 +16012,6 @@ console.log(gen.next().value); // 1
 > - Iterator（迭代器）：实现了 next() 方法，返回 { value, done } 的对象。 - Iterable（可迭代对象）：实现了 Symbol.iterator 方法，返回迭代器的对象。 - Generator：是 Iterator 的一种实现，通过 function* 定义，使用 yield 暂停执行。 Generator 的应用场景：
 
 ---
-
-
----
-
 <a id="FB-01-CO-P-005"></a>
 ### FB-01-CO-P-005：JavaScript 中常见的内存泄漏场景有哪些？如何排查？
 
@@ -17638,8 +17136,6 @@ throw new Error('订单查询失败', { cause: originalError });
 - 提到自定义错误类和监控上报（30%）。
 
 ---
----
-
 > **领域编号**：F01 JavaScript  
 > **最后更新**：2026-06-24
 
@@ -17952,9 +17448,6 @@ class ScriptLoader {
 > Tooling（工具层）： - 使用 TypeScript 作为默认语言，减少运行时错误。 - 统一 ESLint + Prettier 配置，使用 @eslint/js + typescript-eslint。 - 引入 Husky + lint-staged，提交前自动格式化。
 
 ---
-
----
-
 <a id="FB-01-SD-R-003"></a>
 ### FB-01-SD-R-003：如何设计一个前端错误监控 SDK？
 

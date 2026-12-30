@@ -84,7 +84,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onUnmounted } from 'vue';
 import { useLearningData } from '../composables/useLearningData.js';
 
 const challenges = [
@@ -165,29 +165,29 @@ test('循环引用', () => {
     explanation: '通过 setTimeout 延迟执行；leading 选项控制是否首次立即执行；cancel 可清除定时器。',
     testScript: `
 {{USER_CODE}}
-test('防抖基本功能', () => {
+test('防抖基本功能', async () => {
   let count = 0;
   const fn = debounce(() => count++, 50);
   fn(); fn(); fn();
   assert(count === 0);
-  sleep(80);
+  await sleep(80);
   assert(count === 1);
 });
-test('leading 立即执行', () => {
+test('leading 立即执行', async () => {
   let count = 0;
   const fn = debounce(() => count++, 50, { leading: true });
   fn();
   assert(count === 1);
   fn(); fn();
-  sleep(80);
+  await sleep(80);
   assert(count === 1);
 });
-test('cancel 取消', () => {
+test('cancel 取消', async () => {
   let count = 0;
   const fn = debounce(() => count++, 50);
   fn();
   fn.cancel();
-  sleep(80);
+  await sleep(80);
   assert(count === 0);
 });
     `
@@ -279,12 +279,12 @@ runAsyncTests();
     explanation: '记录上次执行时间，控制执行频率；trailing 选项支持在周期结束时补一次执行。',
     testScript: `
 {{USER_CODE}}
-test('基本节流', () => {
+test('基本节流', async () => {
   let count = 0;
   const fn = throttle(() => count++, 50);
   fn(); fn(); fn();
   assert(count === 1);
-  sleep(60);
+  await sleep(60);
   fn();
   assert(count === 2);
 });
@@ -465,8 +465,19 @@ test('取消订阅', () => {
     explanation: '优先使用 IntersectionObserver 监听元素是否进入视口，不支持时降级直接加载。',
     testScript: `
 {{USER_CODE}}
-test('函数存在且不报错', () => {
-  assert(typeof lazyLoadImages === 'function');
+test('进入视口后替换图片地址并停止观察', () => {
+  const images = [{ dataset: { src: 'real.jpg' }, src: 'placeholder.jpg' }];
+  let observer = null;
+  window.IntersectionObserver = class {
+    constructor(callback) { this.callback = callback; observer = this; }
+    observe() {}
+    unobserve(image) { this.removed = image; }
+  };
+  window.document = { querySelectorAll: () => images };
+  lazyLoadImages();
+  observer.callback([{ target: images[0], isIntersecting: true }]);
+  assert(images[0].src === 'real.jpg');
+  assert(observer.removed === images[0]);
 });
     `
   },
@@ -488,10 +499,10 @@ test('函数存在且不报错', () => {
     testScript: `
 {{USER_CODE}}
 test('转义特殊字符', () => {
-  assert(escapeHtml('<script>alert(1)<\\/script>') === '&lt;script&gt;alert(1)&lt;/script&gt;');
+  assert(escapeHtml('<script>alert(1)<' + '/script>') === '&lt;script&gt;alert(1)&lt;/script&gt;');
 });
 test('转义引号', () => {
-  assert(escapeHtml('"\'\\'') === '&quot;&#39;&#39;');
+  assert(escapeHtml(String.fromCharCode(34, 39, 39)) === '&quot;&#39;&#39;');
 });
     `
   },
@@ -515,8 +526,24 @@ test('转义引号', () => {
     explanation: '使用 useState 管理状态，返回基于 step 的操作函数。',
     testScript: `
 {{USER_CODE}}
-test('useCounter 存在', () => {
-  assert(typeof useCounter === 'function');
+test('支持步进、递减和重置', () => {
+  let state = null;
+  window.React = {
+    useState(initial) {
+      state = { value: initial };
+      return [state.value, next => {
+        state.value = typeof next === 'function' ? next(state.value) : next;
+      }];
+    }
+  };
+  const { increment, decrement, reset } = useCounter(0, 2);
+  increment();
+  assert(state.value === 2);
+  decrement();
+  assert(state.value === 0);
+  increment();
+  reset();
+  assert(state.value === 0);
 });
     `
   },
@@ -556,8 +583,25 @@ test('useCounter 存在', () => {
     explanation: 'watchEffect 自动追踪 url 变化并重新请求；AbortController 用于取消请求和避免内存泄漏。',
     testScript: `
 {{USER_CODE}}
-test('useFetch 存在', () => {
-  assert(typeof useFetch === 'function');
+test('处理成功响应和卸载取消', async () => {
+  const unmountCallbacks = [];
+  window.Vue = {
+    ref: value => ({ value }),
+    watchEffect: fn => fn(),
+    onUnmounted: fn => unmountCallbacks.push(fn)
+  };
+  window.AbortController = class {
+    constructor() { this.signal = { aborted: false }; }
+    abort() { this.signal.aborted = true; }
+  };
+  window.fetch = async () => ({ ok: true, json: async () => ({ answer: 42 }) });
+  const url = window.Vue.ref('/data');
+  const state = useFetch(url);
+  await sleep(0);
+  assert(state.data.value.answer === 42);
+  assert(state.loading.value === false);
+  assert(state.error.value === null);
+  unmountCallbacks.forEach(fn => fn());
 });
     `
   },
@@ -591,8 +635,16 @@ test('useFetch 存在', () => {
     explanation: '计算可见起止索引，只渲染可见项；外层容器撑开总高度保持滚动条正确。',
     testScript: `
 {{USER_CODE}}
-test('VirtualList 存在', () => {
-  assert(typeof VirtualList === 'function');
+test('只渲染可见区域及一个缓冲项', () => {
+  window.React = {
+    useState: initial => [initial, () => {}],
+    createElement: (type, props, ...children) => ({ type, props, children })
+  };
+  const items = Array.from({ length: 100 }, (_, id) => ({ id, content: String(id) }));
+  const tree = VirtualList({ items, itemHeight: 30, containerHeight: 300 });
+  const inner = tree.children[0];
+  assert(inner.children.flat().length === 11);
+  assert(inner.props.style.height === 3000);
 });
     `
   },
@@ -630,11 +682,11 @@ test('TTLCache 基本读写', () => {
   cache.set('a', 1, 1000);
   assert(cache.get('a') === 1);
 });
-test('TTLCache 过期清理', () => {
+test('TTLCache 过期清理', async () => {
   const cache = new TTLCache();
   cache.set('a', 1, 10);
   assert(cache.get('a') === 1);
-  sleep(30);
+  await sleep(30);
   assert(cache.get('a') === undefined);
 });
 test('TTLCache delete', () => {
@@ -656,22 +708,38 @@ test('TTLCache delete', () => {
     examples: [{ input: 'asyncPool(2, [task1, task2, task3, task4])', output: '按并发度 2 依次执行 4 个任务' }],
     starter: 'function asyncPool(poolSize, tasks) {\n  // 你的实现\n}',
     solution: `function asyncPool(poolSize, tasks) {
+  if (!Number.isInteger(poolSize) || poolSize < 1) {
+    return Promise.reject(new RangeError('poolSize 必须是正整数'));
+  }
   return new Promise((resolve, reject) => {
     const results = new Array(tasks.length);
     let running = 0;
     let completed = 0;
     let index = 0;
+    let firstError = null;
+
+    function settle() {
+      if (completed !== tasks.length) return;
+      if (firstError) {
+        firstError.results = results;
+        reject(firstError);
+      } else {
+        resolve(results);
+      }
+    }
+
     function runNext() {
-      if (completed === tasks.length) return resolve(results);
+      settle();
       while (running < poolSize && index < tasks.length) {
         const currentIndex = index++;
         running++;
-        Promise.resolve(tasks[currentIndex]()).then(
+        Promise.resolve().then(() => tasks[currentIndex]()).then(
           value => {
             results[currentIndex] = { status: 'fulfilled', value };
           },
           reason => {
             results[currentIndex] = { status: 'rejected', reason };
+            if (!firstError) firstError = reason instanceof Error ? reason : new Error(String(reason));
           }
         ).finally(() => {
           running--;
@@ -683,7 +751,7 @@ test('TTLCache delete', () => {
     runNext();
   });
 }`,
-    explanation: '维护运行中任务数，循环启动新任务直到达到并发上限；任务完成时递归补充新任务。',
+    explanation: '限制并发数并等待全部任务结束；任一失败不会中断其他任务，全部完成后以首个错误拒绝，并在 error.results 中保留各项结果。',
     testScript: `
 {{USER_CODE}}
 async function runPoolTests() {
@@ -693,13 +761,37 @@ async function runPoolTests() {
     const tasks = Array(4).fill(0).map((_, i) => async () => {
       running++;
       maxRunning = Math.max(maxRunning, running);
-      sleep(20);
+      await sleep(20);
       running--;
       return i;
     });
     const results = await asyncPool(2, tasks);
     assert(maxRunning <= 2);
     assert(results.length === 4);
+    assert(results.every(result => result.status === 'fulfilled'));
+  });
+  test('失败不影响其他任务但最终 reject', async () => {
+    let finished = 0;
+    const tasks = [
+      async () => 1,
+      async () => { throw new Error('failed'); },
+      async () => { finished++; return 3; }
+    ];
+    let caught = null;
+    try {
+      await asyncPool(2, tasks);
+    } catch (error) {
+      caught = error;
+    }
+    assert(caught instanceof Error);
+    assert(finished === 1);
+    assert(caught.results.length === 3);
+    assert(caught.results[2].status === 'fulfilled');
+  });
+  test('poolSize 非法时快速失败', async () => {
+    let caught = null;
+    try { await asyncPool(0, []); } catch (error) { caught = error; }
+    assert(caught instanceof RangeError);
   });
 }
 runPoolTests();
@@ -716,15 +808,19 @@ runPoolTests();
     examples: [{ input: 'promptTemplate("你好 {{name}}", { name: "AI" })', output: '你好 AI' }],
     starter: 'function promptTemplate(template, variables) {\n  // 你的实现\n}',
     solution: `function promptTemplate(template, variables) {
-  return template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-    return variables && key in variables ? variables[key] : match;
+  return template.replace(/\\{\\{([\\w.]+)\\}\\}/g, (match, path) => {
+    const value = path.split('.').reduce((object, key) => object == null ? undefined : object[key], variables);
+    return value === undefined ? match : value;
   });
 }`,
-    explanation: '使用正则匹配 {{key}} 并从变量对象中取值替换。',
+    explanation: '按属性路径逐层读取嵌套对象；路径不存在时保留原始占位符。',
     testScript: `
 {{USER_CODE}}
 test('基本插值', () => {
   assert(promptTemplate('你好 {{name}}', { name: 'AI' }) === '你好 AI');
+});
+test('嵌套对象属性', () => {
+  assert(promptTemplate('你好 {{user.profile.name}}', { user: { profile: { name: 'AI' } } }) === '你好 AI');
 });
 test('多个变量', () => {
   assert(promptTemplate('{{a}} + {{b}} = {{c}}', { a: 1, b: 2, c: 3 }) === '1 + 2 = 3');
@@ -836,19 +932,26 @@ runComposeTests();
   }
   allow(key) {
     const now = Date.now();
-    const windowStart = Math.floor(now / this.windowMs) * this.windowMs;
-    if (!this.windows.has(key) || this.windows.get(key).start !== windowStart) {
-      this.windows.set(key, { start: windowStart, count: 0 });
+    const cutoff = now - this.windowMs;
+    const recent = (this.windows.get(key) || []).filter(timestamp => timestamp > cutoff);
+    if (recent.length >= this.maxRequests) {
+      this.windows.set(key, recent);
+      return false;
     }
-    const record = this.windows.get(key);
-    if (record.count < this.maxRequests) {
-      record.count++;
-      return true;
+    recent.push(now);
+    this.windows.set(key, recent);
+    return true;
+  }
+  cleanup() {
+    const cutoff = Date.now() - this.windowMs;
+    for (const [key, timestamps] of this.windows) {
+      const recent = timestamps.filter(timestamp => timestamp > cutoff);
+      if (recent.length) this.windows.set(key, recent);
+      else this.windows.delete(key);
     }
-    return false;
   }
 }`,
-    explanation: '按时间窗口分桶记录每个 key 的请求次数，超过阈值则拒绝。',
+    explanation: '为每个 key 保存窗口内的时间戳，请求时先移除过期记录，再判断是否达到上限；cleanup 可定期清理空窗口。',
     testScript: `
 {{USER_CODE}}
 test('限流基本逻辑', () => {
@@ -862,6 +965,16 @@ test('不同 key 隔离', () => {
   limiter.allow('user1');
   limiter.allow('user1');
   assert(limiter.allow('user2') === true);
+});
+test('过期请求滑出窗口后恢复并清理', async () => {
+  const limiter = new RateLimiter(2, 30);
+  assert(limiter.allow('user1') === true);
+  assert(limiter.allow('user1') === true);
+  assert(limiter.allow('user1') === false);
+  await sleep(40);
+  assert(limiter.allow('user1') === true);
+  limiter.cleanup();
+  assert(limiter.windows.get('user1').length === 1);
 });
     `
   },
@@ -955,18 +1068,30 @@ const showAnswer = ref(false);
 const checkResult = ref(null);
 const running = ref(false);
 
-const { data, setChallengeCode, getChallengeCode } = useLearningData();
+const { data, isReady, setChallengeCode, getChallengeCode } = useLearningData();
 
 const current = computed(() => challenges.find(c => c.id === selectedId.value));
 
-watch(current, (c) => {
-  if (c) {
+watch([current, isReady], ([c, ready]) => {
+  if (c && ready) {
     const saved = typeof window !== 'undefined' ? getChallengeCode(c.id) : '';
     code.value = saved || c.starter || '';
     showAnswer.value = false;
     checkResult.value = null;
   }
 }, { immediate: true });
+
+let saveTimer = null;
+watch(code, value => {
+  if (!current.value) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => setChallengeCode(current.value.id, value), 300);
+});
+
+onUnmounted(() => {
+  clearTimeout(saveTimer);
+  if (current.value) setChallengeCode(current.value.id, code.value);
+});
 
 function selectChallenge(id) {
   if (current.value) {
